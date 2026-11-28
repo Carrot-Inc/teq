@@ -717,6 +717,13 @@ early_param_kind_own_bound	pass	-
 either_merge_adders	pass	-	
 either_right	pass	-	
 else_between_widths_brace_lambda	pass	-	
+empty_alternatives_after_guard	pass	-	
+empty_alternatives_binder	pass	-	
+empty_alternatives_fallback	pass	-	
+empty_alternatives_guarded	pass	-	
+empty_alternatives_nested	pass	-	
+empty_alternatives_scrutinee_once	pass	-	
+empty_alternatives_sole_case	pass	-	
 empty_args_ext_apply	pass	-	
 empty_args_given_apply	pass	-	
 empty_failures	pass	-	

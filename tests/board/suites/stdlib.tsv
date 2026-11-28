@@ -715,6 +715,13 @@ early_param_kind_own_bound	pass	-
 either_merge_adders	pass	-	
 either_right	pass	-	
 else_between_widths_brace_lambda	pass	-	
+empty_alternatives_after_guard	fail	-	SyntaxError: Unexpected token ')'
+empty_alternatives_binder	fail	-	SyntaxError: Unexpected token ')'
+empty_alternatives_fallback	fail	-	SyntaxError: Unexpected token ')'
+empty_alternatives_guarded	fail	-	SyntaxError: Unexpected token ')'
+empty_alternatives_nested	fail	-	SyntaxError: Unexpected token ')'
+empty_alternatives_scrutinee_once	fail	-	SyntaxError: Unexpected token ')'
+empty_alternatives_sole_case	fail	-	SyntaxError: Unexpected token ')'
 empty_args_ext_apply	pass	-	
 empty_args_given_apply	pass	-	
 empty_failures	pass	-	

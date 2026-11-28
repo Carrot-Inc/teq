@@ -709,6 +709,13 @@ cases/early_param_kind_own_bound	pass	-
 cases/either_merge_adders	pass	-	
 cases/either_right	pass	-	
 cases/else_between_widths_brace_lambda	pass	-	
+cases/empty_alternatives_after_guard	pass	-	
+cases/empty_alternatives_binder	pass	-	
+cases/empty_alternatives_fallback	pass	-	
+cases/empty_alternatives_guarded	pass	-	
+cases/empty_alternatives_nested	pass	-	
+cases/empty_alternatives_scrutinee_once	pass	-	
+cases/empty_alternatives_sole_case	pass	-	
 cases/empty_args_ext_apply	pass	-	
 cases/empty_args_given_apply	pass	-	
 cases/empty_failures	pass	-	

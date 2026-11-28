@@ -909,17 +909,13 @@ impl<'a> Gen<'a> {
                 }
             }
             // Each alternative but the last in a labelled block it leaves where it fails, the
-            // match of one leaving the whole. None (a macro's `Alternatives(Nil)`; no source writes it) tests
-            // nothing, as master writes it: its labelled block alone, whose label master binds all the same.
+            // match of one leaving the whole.
             Step::Alts { ref alts, .. } => {
-                let matched = self.lir.label();
                 let Some((last, rest)) = alts.split_last() else {
-                    let result = self.lir.push(Kind::Unit, ErasedType::V);
-                    let stmts = self.lir.list(&[]);
-                    let body = self.lir.push(Kind::Block { stmts, result }, ErasedType::V);
-                    out.push(self.lir.push(Kind::Labeled { label: matched, body }, ErasedType::V));
-                    return Some(next);
+                    out.push(self.lir.push(Kind::Break { label: fail, value: None }, ErasedType::V));
+                    return None;
                 };
+                let matched = self.lir.label();
                 // An alternative binds no variable: one that can never match leaves its block all the same.
                 let mut may = false;
                 let mut nodes = Vec::new();

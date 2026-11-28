@@ -717,6 +717,13 @@ early_param_kind_own_bound	pass	-
 either_merge_adders	pass	-	
 either_right	pass	-	
 else_between_widths_brace_lambda	pass	-	
+empty_alternatives_after_guard	fail	-	< 2
+empty_alternatives_binder	fail	-	< 3
+empty_alternatives_fallback	fail	-	< 3
+empty_alternatives_guarded	fail	-	< 3
+empty_alternatives_nested	fail	-	< 1
+empty_alternatives_scrutinee_once	fail	-	< 3
+empty_alternatives_sole_case	fail	-	< scala.MatchError
 empty_args_ext_apply	pass	-	
 empty_args_given_apply	pass	-	
 empty_failures	pass	-	
