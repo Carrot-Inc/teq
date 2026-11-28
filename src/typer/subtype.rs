@@ -6892,7 +6892,7 @@ impl<'a> Worker<'a> {
     /// `info_overrides`, and where the match is loose (`overrides`' `matchLoosely`) the two
     /// compared again with a method of one empty clause read as a value of its result
     /// (`widenNullaryMethod`), where one of them is such a method.
-    fn info_overrides_loosely(&mut self, a: &MethodSig, b: &MethodSig, loose: bool) -> bool {
+    pub(super) fn info_overrides_loosely(&mut self, a: &MethodSig, b: &MethodSig, loose: bool) -> bool {
         if self.info_overrides(a, b) {
             return true;
         }

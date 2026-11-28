@@ -394,7 +394,7 @@ neg/i11101.scala	same
 neg/i11103.scala	same	
 neg/i11118.scala	same	
 neg/i11130.scala	subset	1/2 lines
-neg/i11170.scala	accepts	
+neg/i11170.scala	same	
 neg/i11208.scala	accepts	
 neg/i11208a.scala	accepts	
 neg/i11214.scala	same	
@@ -1171,7 +1171,7 @@ neg/i533	oos	java
 neg/i5332.scala	same	
 neg/i5397.scala	different	not found: {}
 neg/i5427.scala	superset	+1 lines: no given instance
-neg/i5433.scala	accepts	
+neg/i5433.scala	same	
 neg/i5445.scala	same	
 neg/i5453	oos	java
 neg/i5455.scala	same	

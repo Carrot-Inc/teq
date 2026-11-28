@@ -2196,8 +2196,8 @@ pub struct Worker<'a> {
     /// and written by the lock's holder (`note_mixin_super`, `bind_mixin_supers`), joined to
     /// `mixin_supers` at the merge.
     pub shared_mixin_supers: std::sync::Arc<std::sync::Mutex<FxMap<ClassId, Vec<crate::tir::SuperCall>>>>,
-    /// The (class, member) pairs whose super call was reported unbindable.
-    pub super_problems_told: FxMap<(ClassId, SymId), ()>,
+    /// The mixing class, trait and member of each super call already diagnosed.
+    pub super_problems_told: FxMap<(ClassId, ClassId, SymId), ()>,
     /// What the last binding of the mixins' super calls saw: how many of the program's classes
     /// it bound, and each trait's calls (`bind_mixin_supers`).
     pub mixins_bound: (usize, FxMap<ClassId, Vec<crate::tir::SuperCall>>),

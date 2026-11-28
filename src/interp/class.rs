@@ -2246,11 +2246,6 @@ impl<'a, 't> Interp<'a, 't> {
         }
     }
 
-    pub(super) fn super_accessor(&mut self, class: ClassId, tr: ClassId, member: SymId) -> Option<Option<SymId>> {
-        let ti = self.tclass_index(class)?;
-        self.prog().classes[ti].super_accessors.iter().find(|a| a.of_trait == tr && a.member == member && a.getter.is_none()).map(|a| a.target)
-    }
-
     // ---- invocation ----
 
     /// The member an instance of `class` runs for a call of `s`: an extension method and a

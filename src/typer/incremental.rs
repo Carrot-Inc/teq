@@ -529,7 +529,7 @@ impl<'a> Worker<'a> {
         self.subclasses = super::overload::SubclassIndex::default();
         self.anon_sites.retain(|&(f, _, site), _| if in_place { !of(site.map_or(f, |(sf, _)| sf)) } else { !of(f) && site.map_or(true, |(sf, _)| !of(sf)) });
         self.mixin_supers.retain(|c, _| !class_in(c));
-        self.super_problems_told.retain(|(c, _), _| !class_in(c));
+        self.super_problems_told.retain(|(c, _, _), _| !class_in(c));
         // The outer-this field of an inner class is named by the class's position, which the
         // edit may have moved.
         let renamed: Vec<(SymId, String)> = self

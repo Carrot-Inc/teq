@@ -324,7 +324,6 @@ i11081.scala	marks: no error where 2 are marked
 i11100.scala	marks: no error where 1 are marked
 i11118.scala	check: diagnostic 1 of 2: scalac's is warning i11118.scala:2:13 pattern's type (Any, Any) does not match the right hand side expression's type (Int, Int, Int); teq's is error i11118.scala:2:5 pattern definitions are only supported inside bl
 i11130.scala	marks: 1 errors where 2 are marked
-i11170.scala	marks: no error where 1 are marked
 i11208.scala	marks: no error where 1 are marked
 i11208a.scala	marks: no error where 1 are marked
 i11214.scala	check: diagnostic 1 of 2: scalac's is warning i11214.scala:4:25 cannot override val parameter value name in trait Pet; teq's is error i11214.scala:4:7 parameterized trait Pet is indirectly implemented, needs to be implemented directly so th
@@ -984,7 +983,6 @@ i5328.scala	marks: 4 errors where 1 are marked: i5328.scala:7:7: expected ']', f
 i533	java source: teq reads none
 i5397.scala	marks: error on an unmarked line i5397.scala:7: Cannot rewrite recursive call: it is not in tail position
 i5427.scala	marks: 6 errors where 2 are marked: i5427.scala:11:8: no given instance of type Foo[A] was found for parameter f1
-i5433.scala	marks: no error where 1 are marked
 i5445.scala	check: diagnostic 1 of 1: scalac's is error i5445.scala:4:11 object creation impossible, since def polymorphic[x]: Int in trait A in object Test is not defined; teq's is error i5445.scala:4:11 object creation impossible, since def polymorph
 i5453	java source: teq reads none
 i5455.scala	check: diagnostic 1 of 3: scalac's is error i5455.scala:32:18 type Nat is not a member of object Library.Nat; teq's is error i5455.scala:32:18 type Nat not found

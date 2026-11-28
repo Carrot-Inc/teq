@@ -242,7 +242,6 @@ right_assoc_swap_lambda	< 42
 right_assoc_swap_lift_type	< C
 right_assoc_swap_lift_type_equality	< wide
 string_constant_fold_surrogates	< folded to the pair
-super_rebind_result	< text
 trait_empty_parameters	< empty
 tuple_apply_known_prefix	< 2
 type_checks_nested_package_clauses	< mine 1

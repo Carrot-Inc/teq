@@ -13997,7 +13997,7 @@ impl<'a> Worker<'a> {
     }
 
     /// `Seq[T]`, or `Array[T]`, of a repeated parameter's element `T`.
-    fn spliced_formal(&mut self, elem: TypeId, array: bool) -> Option<TypeId> {
+    pub(super) fn spliced_formal(&mut self, elem: TypeId, array: bool) -> Option<TypeId> {
         let c = if array { self.b.array } else { self.seq_class()? };
         Some(self.applied_class(c, &[elem]))
     }

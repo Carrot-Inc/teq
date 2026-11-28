@@ -381,7 +381,7 @@ i11101.scala	pass	-
 i11103.scala	pass	-	
 i11118.scala	fail	-	check: diagnostic 1 of 2: scalac's is warning i11118.scala:2:13 pattern's type (Any, Any) does not match the right hand side expression's type (Int, Int, Int); teq's is error i11118.scala:2:5 unreachable case: type (Int, Int, Int) is not a 
 i11130.scala	fail	-	marks: 1 errors where 2 are marked
-i11170.scala	fail	-	marks: no error where 1 are marked
+i11170.scala	pass	-	
 i11208.scala	fail	-	marks: no error where 1 are marked
 i11208a.scala	fail	-	marks: no error where 1 are marked
 i11214.scala	fail	-	check: diagnostic 1 of 2: scalac's is warning i11214.scala:4:25 cannot override val parameter value name in trait Pet; teq's is error i11214.scala:4:7 parameterized trait Pet is indirectly implemented, needs to be implemented directly so th
@@ -535,7 +535,7 @@ i14386.scala	fail	-	marks: 6 errors where 3 are marked: i14386.scala:30:2: Incom
 i14401.scala	fail	-	marks: 1 errors where 5 are marked
 i14401b.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i14401b.scala:5:18 forward reference to x extends over the definition of x (on line 6); teq's is error i14401b.scala:5:18 Not found: x
 i14401c.scala	fail	-	check: diagnostic 1 of 1: error i14401c.scala:5:18, line 2 of the message: scalac's is ---------------------------------------------------------------------------------------------------------------------; teq's is nothing
-i14415.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i14415.scala:21:7 error overriding method m in trait C of type (a: Int): Int;; teq's is error i14415.scala:21:7 method m is accessed from super in trait C; class X has no concrete m behind that tr
+i14415.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i14415.scala:21:7 error overriding method m in trait C of type (a: Int): Int;; teq's is error i14415.scala:21:7 Member method m of mixin trait C is missing a concrete super implementation in class
 i14432.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i14432.scala:13:34 No given instance of type scala.deriving.Mirror.Of[example.Foo] was found for parameter x of method summon in object Predef. Failed to synthesize an instance of type scala.deriv
 i14432a.scala	fail	-	marks: 2 errors where 1 are marked: i14432a.scala:14:44: No given instance of type Mirror.Of[Foo] was found.
 i14432b.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i14432b.scala:15:44 No given instance of type scala.deriving.Mirror.Of[example.Foo] was found for parameter x of method summon in object Predef. Failed to synthesize an instance of type scala.deri
@@ -1124,7 +1124,7 @@ i533	fail	-	marks: no error where 1 are marked
 i5332.scala	pass	-	
 i5397.scala	fail	-	marks: error on an unmarked line i5397.scala:7: Cannot rewrite recursive call: it is not in tail position
 i5427.scala	fail	-	marks: 6 errors where 2 are marked: i5427.scala:11:8: No given instance of type Foo[A] was found for parameter f1 of method test2 in object Test
-i5433.scala	fail	-	marks: no error where 1 are marked
+i5433.scala	pass	-	
 i5445.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i5445.scala:4:11 object creation impossible, since def polymorphic[x]: Int in trait A in object Test is not defined; teq's is error i5445.scala:4:11 object creation impossible, since def polymorph
 i5453	fail	-	check: diagnostic 1 of 1: scalac's is error S.scala:2:16 error overriding method foo in class J of type (): String;; teq's is error S.scala:2:16 error overriding method foo in class J of type (): String: method foo of type (): Int has incom
 i5455.scala	fail	-	check: diagnostic 1 of 3: scalac's is error i5455.scala:32:18 type Nat is not a member of object Library.Nat; teq's is error i5455.scala:32:18 type Nat not found

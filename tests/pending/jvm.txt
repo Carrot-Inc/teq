@@ -236,7 +236,6 @@ std_method_joined_and_called	verify
 std_small_members	backend
 string_constant_fold_surrogates	output
 string_f_targ	verify
-super_rebind_result	verify
 thread_sync_queue_handoff	compile
 toplevel_init_given_objects	output
 trait_empty_parameters	compile

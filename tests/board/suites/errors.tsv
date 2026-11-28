@@ -1158,6 +1158,7 @@ printstream_varargs_override_conflict_class_trait	fail	-	exit code 0
 printstream_varargs_override_conflict_two_traits	fail	-	exit code 0
 printstream_varargs_super_call	pass	-	
 printstream_varargs_super_call_jvm	pass	-	
+printstream_varargs_super_call_without_override_jvm	pass	-	
 printstream_varargs_unimplemented	pass	-	
 printstream_varargs_unimplemented_jvm	pass	-	
 private_ctor	pass	-	
@@ -1319,6 +1320,9 @@ space_sequence_library	pass	-
 splice_conversion_ambiguous	pass	-	
 splice_conversion_ambiguous.check	fail	-	< tests/errors/splice_conversion_ambiguous.scala:10:36: error: Found: X
 splice_union_mismatch	pass	-	
+stackable_trait_missing_super	pass	-	
+stackable_trait_needs_implementation	pass	-	
+stackable_trait_two_missing_supers	pass	-	
 statement_eta_expansion	pass	-	
 std_app_args_protected	pass	-	
 std_app_main_final	pass	-	
@@ -1345,7 +1349,7 @@ super_call_of_annotated_method_dead_branch	pass	-
 super_call_of_annotated_method_dead_branch.check	pass	-	
 super_call_then_global_read	pass	-	
 super_call_then_global_read.check	pass	-	
-super_rebind_incompatible_result	fail	-	exit code 0
+super_rebind_incompatible_result	pass	-	
 superclass_deferred_any_member	pass	-	
 syntax	pass	-	
 synthesized_collision_after_typer_error	pass	-	
@@ -1376,6 +1380,7 @@ trait_parent_list_left_over	pass	-
 trait_parent_plain_list_left_over	pass	-	
 trait_parent_using_only_omitted	pass	-	
 trait_parent_using_only_reordered	pass	-	
+trait_super_java_varargs	pass	-	
 transparent_widened_ascription	pass	-	
 try_superclass_constructor_argument_jvm	pass	-	
 tuple1_as_binary_constructor	pass	-	

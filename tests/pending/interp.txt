@@ -254,7 +254,6 @@ std_small_members	unsupported
 string_constant_fold_surrogates	output
 super_call_interface_order	compile
 super_call_object_members_jvm	unsupported
-super_rebind_result	unsupported
 sync_break_direct	compile
 sync_exits_jvm	compile
 trait_class_parent_scala_number	compile

@@ -1,5 +1,30 @@
 # These qualified-super observations differ from scalac and are not yet mended. None is a mapping.
 # cell	target	class	teq	scalac
+classlib	scalac-client-over-teq/jvm	refused	not supported yet: B.super from a class nested in B	A
+classlib	teq-client-over-scalac/interp	refused	not supported yet: B.super from a class nested in B (in the body of classlib.B.f)	A
+classlib	teq-client-over-scalac/js	refused	not supported yet: B.super from a class nested in B (in the body of classlib.B.f)	A
+classlib	teq-split/interp	refused	not supported yet: B.super from a class nested in B	A
+classlib	teq-split/js	refused	not supported yet: B.super from a class nested in B	A
+classlib	teq-split/jvm	refused	not supported yet: B.super from a class nested in B	A
+classlib	teq-whole/interp	refused	not supported yet: B.super from a class nested in B	A
+classlib	teq-whole/js	refused	not supported yet: B.super from a class nested in B	A
+classlib	teq-whole/jvm	refused	not supported yet: B.super from a class nested in B	A
+decl	scalac-client-over-teq/jvm	refused	not supported yet: T.super from a class nested in T	ok
+decl	teq-split/interp	refused	not supported yet: T.super from a class nested in T	ok
+decl	teq-split/js	refused	not supported yet: T.super from a class nested in T	ok
+decl	teq-split/jvm	refused	not supported yet: T.super from a class nested in T	ok
+decl	teq-whole/interp	refused	not supported yet: T.super from a class nested in T	ok
+decl	teq-whole/js	refused	not supported yet: T.super from a class nested in T	ok
+decl	teq-whole/jvm	refused	not supported yet: T.super from a class nested in T	ok
+outer	teq-client-over-scalac/interp	crash	interp: exit 3 the local $this1gp2lq2_0 is not in scope	outer
+outer	teq-client-over-scalac/js	differs	node: exit 1 teq-client-over-scalac.js:207	outer
+outer	teq-client-over-scalac/jvm	refused	jvm backend: Client$package$.run: the local $this1gp2lq2_0 is not in scope of the generated method	outer
+outer	teq-split/interp	crash	interp: exit 3 the local $this1u8odto_20 is not in scope	outer
+outer	teq-split/js	differs	node: exit 1 teq-split.js:207	outer
+outer	teq-split/jvm	refused	jvm backend: Client$package$.run: the local $this1u8odto_20 is not in scope of the generated method	outer
+outer	teq-whole/interp	crash	interp: exit 3 the local $this1u8odto_20 is not in scope	outer
+outer	teq-whole/js	differs	node: exit 1 teq-whole.js:207	outer
+outer	teq-whole/jvm	refused	jvm backend: Client$package$.run: the local $this1u8odto_20 is not in scope of the generated method	outer
 qs_class_A_b_def0	accessor-entry	refused	not supported yet: B.super from a class nested in B	member[1]\n32\t7\tDEFDEF\tlen=8\tname=["SUPERACCESSOR",["EXPANDPREFIX",["UTF8","m"],["UTF8","A"]]]\tref=11\nempty-rhs ARTIFACT
 qs_class_A_b_def0	from-tasty-members	refused	not supported yet: B.super from a class nested in B	public class g_qs_class_A_b_def0.A {\n  public g_qs_class_A_b_def0.A();\n    descriptor: ()V\n\n  public java.lang.String m();\n    descriptor: ()Ljava/lang/String;\n}\npublic class g_qs_class_A_b_def0.B$Inner {\n  private final g_qs_class_A_b_def0.B $outer;\n    descriptor: Lg_qs_class_A_b_def0/B;\n  public g_qs_class_A_b_def0.B$Inner(g_qs_class_A_b_def0.B);\n    descriptor: (Lg_qs_class_A_b_def0/B;)V\n\n  public java.lang.String f();\n    descriptor: ()Ljava/lang/String;\n\n  public final g_qs_class_A_b_def0.B g_qs_class_A_b_def0$B$Inner$$$outer();\n    descriptor: ()Lg_qs_class_A_b_def0/B;\n}\npublic class g_qs_class_A_b_def0.B extends g_qs_class_A_b_def0.A {\n  public g_qs_class_A_b_def0.B();\n    descriptor: ()V\n\n  public abstract java.lang.String m$super$A();\n    descriptor: ()Ljava/lang/String;\n\n  public java.lang.String m();\n    descriptor: ()Ljava/lang/String;\n}
 qs_class_A_b_def0	from-tasty-over-teq	refused	not supported yet: B.super from a class nested in B	Exception in thread "main" java.lang.AbstractMethodError: Receiver class g_qs_class_A_b_def0.B does not define or inherit an implementation of the resolved method 'abstract java.lang.String m$super$A()' of class g_qs_class_A_b_def0.B.
@@ -84,3 +109,22 @@ qs_trait_none_b_def1	from-tasty-over-teq	refused	not supported yet: T.super from
 qs_trait_none_b_def1	pickle-listing	refused	not supported yet: T.super from a class nested in T	DEFDEF ["UTF8","<init>"] STABLE | DEFDEF ["SUPERACCESSOR",["EXPANDED",["EXPANDPREFIX",["UTF8","g_qs_trait_none_b_def1"],["UTF8","T"]],["UTF8","m"]]] empty-rhs ARTIFACT | DEFDEF ["UTF8","m"] OVERRIDE | TYPEDEF ["UTF8","Inner"]
 qs_trait_none_b_def1	scalac-client-over-teq	refused	not supported yet: T.super from a class nested in T	A
 qs_trait_none_b_def1	teq-over-scalac	refused	not supported yet: T.super from a class nested in T (in the body of g_qs_trait_none_b_def1.T.f)	A
+split	scalac-client-over-teq/jvm	refused	not supported yet: T.super from a class nested in T	U\nU
+split	teq-client-over-scalac/interp	refused	not supported yet: Plain.super from a class nested in Plain (in the body of split.Plain.f)	U\nU
+split	teq-client-over-scalac/js	refused	not supported yet: Plain.super from a class nested in Plain (in the body of split.Plain.f)	U\nU
+split	teq-client-over-scalac/jvm	differs	java: exit 1 Exception in thread "main" java.lang.AbstractMethodError: Receiver class C does not define or inherit an implementation of the resolved method 'abstract java.lang.String split$T$$m$super$U()' of interface split.T.	U\nU
+split	teq-split/interp	refused	not supported yet: T.super from a class nested in T	U\nU
+split	teq-split/js	refused	not supported yet: T.super from a class nested in T	U\nU
+split	teq-split/jvm	refused	not supported yet: T.super from a class nested in T	U\nU
+split	teq-whole/interp	refused	not supported yet: T.super from a class nested in T	U\nU
+split	teq-whole/js	refused	not supported yet: T.super from a class nested in T	U\nU
+split	teq-whole/jvm	refused	not supported yet: T.super from a class nested in T	U\nU
+traitlib	scalac-client-over-teq/jvm	refused	not supported yet: T.super from a class nested in T	U
+traitlib	teq-client-over-scalac/interp	refused	not supported yet: T.super from a class nested in T (in the body of traitlib.T.f)	U
+traitlib	teq-client-over-scalac/js	refused	not supported yet: T.super from a class nested in T (in the body of traitlib.T.f)	U
+traitlib	teq-split/interp	refused	not supported yet: T.super from a class nested in T	U
+traitlib	teq-split/js	refused	not supported yet: T.super from a class nested in T	U
+traitlib	teq-split/jvm	refused	not supported yet: T.super from a class nested in T	U
+traitlib	teq-whole/interp	refused	not supported yet: T.super from a class nested in T	U
+traitlib	teq-whole/js	refused	not supported yet: T.super from a class nested in T	U
+traitlib	teq-whole/jvm	refused	not supported yet: T.super from a class nested in T	U

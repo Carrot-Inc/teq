@@ -683,12 +683,7 @@ impl<'a, 't> Interp<'a, 't> {
             DefaultOf::Method(s) => {
                 let s = match (mixin, &recv) {
                     (Some(tr), Some(Value::Obj(o))) => {
-                        let class = o.class;
-                        let found = match self.mixin_super_target(class, tr, s) {
-                            Some(t) => Some(t),
-                            None => self.typer.mixin_super_target_of(class, tr, s),
-                        };
-                        found.flatten().unwrap_or(s)
+                        self.typer.mixin_super_target_of(o.class, tr, s).unwrap_or(s)
                     }
                     _ => s,
                 };
@@ -1652,19 +1647,6 @@ impl<'a, 't> Interp<'a, 't> {
         }
     }
 
-    /// The member `super.s` inside trait `tr` names for an instance of `class`: bound in the
-    /// class, or in the superclass that was the first to mix the trait in.
-    fn mixin_super_target(&mut self, class: ClassId, tr: ClassId, s: SymId) -> Option<Option<SymId>> {
-        let mut at = Some(class);
-        while let Some(k) = at {
-            if let Some(a) = self.super_accessor(k, tr, s) {
-                return Some(a);
-            }
-            at = self.syms().class(k).superclass;
-        }
-        None
-    }
-
     /// `super[C].s(args)`: the definition of `C`. A member of a local trait called with its
     /// proxies, each the proxy itself as the caller reads it (`typer::proxies`), runs in a scope
     /// below the caller's, where it reads the values of the block, a `var` in its own place, as
@@ -1799,16 +1781,8 @@ impl<'a, 't> Interp<'a, 't> {
             SuperTarget::Mixin(tr) => {
                 let Value::Obj(o) = &this else { return self.unsupported("a mixin super call on a value") };
                 let class = o.class;
-                let mut found = self.mixin_super_target(class, tr, s);
-                // A class whose record has no binding for the trait (another worker's class, or
-                // one checked before the trait's body was typed, as scala-library's
-                // `CachedReverse` is while a macro runs) is bound by the same rule from the class
-                // records, which are not changed for it.
-                if found.is_none() {
-                    found = self.typer.mixin_super_target_of(class, tr, s);
-                }
-                match found {
-                    Some(Some(t)) => {
+                match self.typer.mixin_super_target_of(class, tr, s) {
+                    Some(t) => {
                         let Owner::Class(owner) = self.syms().sym(t).owner else { return self.unsupported("a super accessor to a non-member") };
                         lead = self.typer.fun_of_sym.get(&t).map_or(0, |&f| self.prog().funs[f.idx()].captures as usize);
                         let n = self.syms().dispatch_name(t);

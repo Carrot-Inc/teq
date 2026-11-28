@@ -680,7 +680,7 @@ impl<'a> Worker<'a> {
             }
             let Some(members) = self.mixin_supers.get(&tr).cloned() else { continue };
             for m in members {
-                let Some(target) = self.mixin_super_target_in(&bases, pos, m.member) else { continue };
+                let Some(target) = self.rebind_super(k, tr, &bases[pos + 1..], m.member, None, false).flatten() else { continue };
                 let Some(&f) = self.fun_of_sym.get(&target) else { continue };
                 let fun = &self.prog.funs[f.idx()];
                 for &s in &fun.params[..fun.captures as usize] {

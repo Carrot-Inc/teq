@@ -45,6 +45,10 @@ impl<'a> Worker<'a> {
     pub fn member_sig_seen_from(&mut self, sym: SymId, c: ClassId) -> MethodSig {
         let sig = self.sig_of(sym).clone();
         let Owner::Class(k) = self.syms.sym(sym).owner else { return sig };
+        self.sig_in_subclass(sig, k, c)
+    }
+
+    pub(super) fn sig_in_subclass(&mut self, sig: MethodSig, k: ClassId, c: ClassId) -> MethodSig {
         if k == c || self.syms.class(k).tparams.is_empty() {
             return sig;
         }
@@ -2698,11 +2702,18 @@ impl<'a> Worker<'a> {
     /// type.
     pub fn refinement_info_matches(&mut self, member: SymId, owner_ty: TypeId, sig: &MethodSig) -> bool {
         let theirs = self.sig_arc(member);
-        let shape = |s: &MethodSig| s.clauses.iter().map(|c| c.params.len()).collect::<Vec<_>>();
-        if theirs.tparams.len() != sig.tparams.len() || shape(&theirs) != shape(sig) {
+        let subst = self.owner_subst(owner_ty);
+        self.matching_method_infos(&theirs, sig, subst, false)
+    }
+
+    pub(super) fn matching_method_infos(&mut self, theirs: &MethodSig, sig: &MethodSig, mut subst: Subst, loose: bool) -> bool {
+        let common = theirs.clauses.len().min(sig.clauses.len());
+        if theirs.tparams.len() != sig.tparams.len()
+            || theirs.clauses.iter().zip(&sig.clauses).any(|(x, y)| x.params.len() != y.params.len())
+            || theirs.clauses[common..].iter().chain(&sig.clauses[common..]).any(|cl| !loose || !cl.params.is_empty())
+        {
             return false;
         }
-        let mut subst = self.owner_subst(owner_ty);
         for (&p, &q) in theirs.tparams.iter().zip(&sig.tparams) {
             if p != q {
                 let to = self.types.param(q);

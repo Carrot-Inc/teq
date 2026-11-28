@@ -587,9 +587,6 @@ qs_trait_plain_i_def1	jvm	differs	java: exit 1 Exception in thread "main" java.l
 qw_badrebind	interp	refused-other	not supported yet: C.super from a class nested in C	REFUSED\tclass Fail cannot be defined due to a conflict between its parents when
 qw_badrebind	js	refused-other	not supported yet: C.super from a class nested in C	REFUSED\tclass Fail cannot be defined due to a conflict between its parents when
 qw_badrebind	jvm	refused-other	not supported yet: C.super from a class nested in C	REFUSED\tclass Fail cannot be defined due to a conflict between its parents when
-qw_badrebindtwin	interp	accepted	X@41c67ea6	REFUSED\tclass Fail cannot be defined due to a conflict between its parents when
-qw_badrebindtwin	js	accepted	X@1	REFUSED\tclass Fail cannot be defined due to a conflict between its parents when
-qw_badrebindtwin	jvm	accepted	java: exit 1 Exception in thread "main" java.lang.ClassCastException: class X cannot be cast to class Y (X and Y are in unnamed module of loader 'app')	REFUSED\tclass Fail cannot be defined due to a conflict between its parents when
 qw_bothmodes	interp	refused	not supported yet: Both.super from a class nested in Both	Mid,A
 qw_bothmodes	js	refused	not supported yet: Both.super from a class nested in Both	Mid,A
 qw_bothmodes	jvm	refused	not supported yet: Both.super from a class nested in Both	Mid,Mid

@@ -1,9 +1,9 @@
 // expect: 13:16: error: not supported yet: an override of PrintStream.printf on the JVM
 // expect: 15:16: error: not supported yet: an override of PrintStream.format on the JVM
-// expect: 18:7: error: Member method printf of mixin trait T is missing a concrete super implementation in class C.
-// expect: 19:7: error: Member method format of mixin trait U is missing a concrete super implementation in class D.
-// expect: 20:7: error: Member method printf of mixin trait V is missing a concrete super implementation in class E.
-// expect: 5 errors found
+// absent: 18:7: error: Member method printf of mixin trait T is missing a concrete super implementation in class C.
+// absent: 19:7: error: Member method format of mixin trait U is missing a concrete super implementation in class D.
+// absent: 20:7: error: Member method printf of mixin trait V is missing a concrete super implementation in class E.
+// expect: 2 errors found
 // teq: --target jvm
 // A trait's super call of the JDK's PrintStream.printf or format: the trait's super accessor is a Scala member
 // (a Seq after ElimRepeated), the JDK's member behind the trait takes an array, so scalac's ResolveSuper finds

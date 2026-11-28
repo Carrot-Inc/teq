@@ -300,10 +300,13 @@ impl<'a> Worker<'a> {
         self.complete_class(class);
         let bases: Vec<ClassId> = self.syms.class(class).base_types.iter().map(|&(b, _)| b).filter(|&b| b != class).collect();
         let mut overridden: Vec<String> = Vec::new();
+        let name = self.syms.sym(m).name;
+        let target_name = self.target_name_of(m).unwrap_or(name);
+        let sig = self.super_member_info(m, class, class);
         for b in bases {
             self.complete_class(b);
-            if let Some(s) = self.concrete_super_member(b, m) {
-                if self.syms.sym(s).mods & mods::DEPRECATED == 0 {
+            if let Some((s, _)) = self.matching_decl(class, b, name, None, target_name, &sig, false) {
+                if !self.is_abstract_member(s) && self.syms.sym(s).mods & mods::DEPRECATED == 0 {
                     overridden.push(self.name_str(self.syms.sym(s).name));
                 }
             }

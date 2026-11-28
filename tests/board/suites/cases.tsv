@@ -3267,7 +3267,8 @@ super_call_java_library_template	pass	-
 super_call_java_superclass	pass	-	
 super_call_kinds	pass	-	
 super_call_object_members_jvm	cannot run	-	the JVM's platform
-super_rebind_result	fail	-	< text
+super_rebind_overloaded_generic	pass	-	
+super_rebind_result	pass	-	
 suppression_disabled	pass	-	
 suppression_inheritance	pass	-	
 symbol_name	pass	-	

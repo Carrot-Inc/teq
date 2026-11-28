@@ -1047,57 +1047,164 @@ impl<'a> Worker<'a> {
         place
     }
 
-    /// The member of class `b` a call of `member` through `super` may run: of an overloaded
-    /// name, the alternative with the member's parameters; none private or abstract.
-    pub(super) fn concrete_super_member(&mut self, b: ClassId, member: SymId) -> Option<SymId> {
-        let name = self.syms.sym(member).name;
-        let m = *self.syms.class(b).members.get(&name)?;
-        let alts: Option<Vec<SymId>> = self.syms.alternatives(m).map(|alts| alts.to_vec());
-        let m = match alts {
-            Some(alts) => alts.into_iter().find(|&a| self.identical_parameters(member, a))?,
-            None => m,
-        };
-        (!self.is_private(m) && !self.is_abstract_member(m)).then_some(m)
+    /// The selected member's info in the trait of the super call, as seen again from the mixing class.
+    pub(super) fn super_member_info(&mut self, member: SymId, owner: ClassId, base: ClassId) -> MethodSig {
+        let sig = self.member_sig_seen_from(member, owner);
+        let sig = self.sig_in_subclass(sig, owner, base);
+        let prefix = self.this_prefix(base);
+        let sig = self.sig_seen_from(Arc::new(sig), prefix, member);
+        Arc::unwrap_or_clone(sig)
     }
 
-    /// The target of a call of `member` through `super` in the trait at `at` of a class's
-    /// linearisation `bases`: the first class after the trait that has it concrete.
-    pub(super) fn mixin_super_target_in(&mut self, bases: &[ClassId], at: usize, member: SymId) -> Option<SymId> {
-        bases[at + 1..].iter().copied().find_map(|b| self.concrete_super_member(b, member))
-    }
-
-    /// Where a call of `member` through `super` in trait `tr` goes for an instance of `class`,
-    /// by the rule `bind_mixin_supers` binds it with, read from the class records alone: in the
-    /// class of `class`'s superclass chain that mixes `tr` in, the class after `tr` that has the
-    /// member concrete; `Some(None)` for a member of `Any` none has; `None` where nothing binds
-    /// it. What the interpreter asks where the class's `TClass` has no binding: a class another
-    /// worker checked, or one checked before the trait's body was typed, whose published record
-    /// is not changed for it.
-    pub fn mixin_super_target_of(&mut self, class: ClassId, tr: ClassId, member: SymId) -> Option<Option<SymId>> {
-        let mut at = Some(class);
-        let mut steps = 0;
-        while let Some(k) = at {
-            let info = self.syms.class(k);
-            let superclass = info.superclass.filter(|_| info.kind != ClassKind::Trait);
-            let bases: Vec<ClassId> = info.base_types.iter().map(|&(b, _)| b).collect();
-            let inherited = superclass.is_some_and(|s| self.syms.class(s).base_types.iter().any(|&(b, _)| b == tr));
-            if let Some(pos) = bases.iter().skip(1).position(|&b| b == tr).filter(|_| !inherited) {
-                let name = self.syms.sym(member).name;
-                let of_any = self.syms.sym(member).def.is_none() && matches!(name, names::TO_STRING | names::HASH_CODE | names::EQUALS | names::CLONE);
-                return match self.mixin_super_target_in(&bases, pos + 1, member) {
-                    Some(t) if self.syms.sym(t).kind != SymKind::Def => None,
-                    Some(t) => Some(Some(t)),
-                    None if of_any => Some(None),
-                    None => None,
-                };
+    /// ResolveSuper runs after ElimRepeated. The accessor itself is always Scala-defined.
+    fn elim_super_repeated(&mut self, sig: &mut MethodSig, java: bool) {
+        for p in sig.clauses.iter_mut().filter_map(|c| c.params.last_mut()).filter(|p| p.repeated) {
+            if let Some(t) = self.spliced_formal(p.ty, java) {
+                p.ty = t;
+                p.repeated = false;
             }
-            at = superclass;
-            steps += 1;
-            if steps > self.syms.classes.len() {
-                break;
+        }
+    }
+
+    /// The non-private declaration matching a member at `base.thisType` (SymDenotations.matchingDecl,
+    /// ResolveSuper.rebindSuper). CrossVersionChecks compares the infos before ElimRepeated.
+    pub(super) fn matching_decl(&mut self, base: ClassId, decl: ClassId, name: Name, mix: Option<Name>, target_name: Name, acc: &MethodSig, elim_repeated: bool) -> Option<(SymId, MethodSig)> {
+        let mut i = 0;
+        while let Some(m) = self.own_alternative(decl, name, i) {
+            i += 1;
+            let Owner::Class(owner) = self.syms.sym(m).owner else { continue };
+            if owner != decl || self.is_private(m) || mix.is_some_and(|n| self.syms.class(owner).name != n)
+                || self.target_name_of(m).unwrap_or(name) != target_name
+            {
+                continue;
+            }
+            let mut other = self.super_member_info(m, base, base);
+            if elim_repeated && other.clauses.iter().any(|c| c.params.last().is_some_and(|p| p.repeated)) {
+                let java = self.syms.sym(m).java_defined || self.java_class_or_std_standin(owner);
+                self.elim_super_repeated(&mut other, java);
+            }
+            if self.matching_method_infos(&other, acc, Vec::new(), true) {
+                return Some((m, other));
             }
         }
         None
+    }
+
+    /// ResolveSuper.rebindSuper (Scala 3.8.4). `after` starts immediately after the trait
+    /// declaring the accessor. An implicit Object target has no teq member declaration.
+    pub(super) fn rebind_super(&mut self, base: ClassId, tr: ClassId, after: &[ClassId], member: SymId, mix: Option<Name>, report: bool) -> Option<Option<SymId>> {
+        let name = self.syms.sym(member).name;
+        let target_name = self.target_name_of(member).unwrap_or(name);
+        let mut acc = self.super_member_info(member, tr, base);
+        self.elim_super_repeated(&mut acc, false);
+        let report = report && !self.super_problems_told.contains_key(&(base, tr, member));
+        let mut errors = Vec::new();
+        let found = after.iter().find_map(|&b| self.matching_decl(base, b, name, mix, target_name, &acc, true)
+            .filter(|&(m, _)| !self.is_abstract_member(m)));
+        let target = match found {
+            Some((m, other)) => {
+                let Owner::Class(owner) = self.syms.sym(m).owner else { unreachable!() };
+                let aligned = self.renamed_info(&acc, &other);
+                if !self.info_overrides_loosely(&other, &aligned, true) && report {
+                    errors.push(self.illegal_super_accessor(base, tr, owner, member, &acc, &other, target_name));
+                }
+                if self.syms.sym(m).kind == SymKind::Def {
+                    Some(Some(m))
+                } else {
+                    if report {
+                        errors.push(format!("parent {} has a super call which binds to the value {}.{}. Super calls can only target methods.",
+                            self.class_description(tr), self.class_path(owner), self.name_str(name)));
+                    }
+                    None
+                }
+            }
+            None if self.syms.sym(member).def.is_none() && matches!(name, names::TO_STRING | names::HASH_CODE | names::EQUALS | names::CLONE) => Some(None),
+            None => {
+                if report {
+                    errors.push(format!("Member method {} of mixin {} is missing a concrete super implementation in {}.",
+                        self.name_str(mix.unwrap_or(name)), self.class_description(tr), self.class_description(base)));
+                }
+                None
+            }
+        };
+        if !errors.is_empty() {
+            self.super_problems_told.insert((base, tr, member), ());
+            self.told_once("a super call's problem");
+            let (file, span) = (self.syms.class(base).file, self.syms.class(base).span);
+            for msg in errors {
+                self.diags.late_error_by(crate::source::Group::PruneErasedDefs, file, span, msg);
+                self.diags.yielding();
+            }
+        }
+        target
+    }
+
+    fn illegal_super_accessor(&mut self, base: ClassId, tr: ClassId, owner: ClassId, member: SymId, acc: &MethodSig, other: &MethodSig, target_name: Name) -> String {
+        let name = self.syms.sym(member).name;
+        let mut static_acc = self.super_member_info(member, tr, tr);
+        self.elim_super_repeated(&mut static_acc, false);
+        let parents = self.syms.class(tr).parents.clone();
+        let parent = parents.into_iter().rev().find_map(|p| {
+            let c = self.class_of(p)?;
+            let bases = self.syms.class(c).base_types.clone();
+            bases.iter().any(|&(b, _)| self.matching_decl(tr, b, name, None, target_name, &static_acc, true).is_some()).then_some(c)
+        });
+        let parent = parent.map_or_else(|| "SomeParent".to_string(), |c| self.name_str(self.syms.class(c).name));
+        let name = self.name_str(name);
+        let cls = self.name_str(self.syms.class(base).name);
+        let mixin = self.name_str(self.syms.class(tr).name);
+        let resolved = self.name_str(self.syms.class(owner).name);
+        let base = self.class_description(base);
+        let tr = self.class_description(tr);
+        let widened = |w: &mut Self, sig: &MethodSig| {
+            if sig.tparams.is_empty() && sig.clauses.is_empty() { w.show(sig.ret) } else { w.show_method_info(sig) }
+        };
+        let (other, acc) = (widened(self, other), widened(self, acc));
+        format!("{base} cannot be defined due to a conflict between its parents when
+implementing a super-accessor for {name} in {tr}:
+
+1. One of its parent ({mixin}) contains a call super.{name} in its body,
+   and when a super-call in a trait is written without an explicit parent
+   listed in brackets, it is implemented by a generated super-accessor in
+   the class that extends this trait based on the linearization order of
+   the class.
+2. Because {resolved} comes before {mixin} in the linearization
+   order of {cls}, and because {resolved} overrides {name},
+   the super-accessor in {cls} is implemented as a call to
+   super[{resolved}].{name}.
+3. However,
+   {other} (the type of super[{resolved}].{name} in {cls})
+   is not a subtype of
+   {acc} (the type of {name} in {tr}).
+   Hence, the super-accessor that needs to be generated in {cls}
+   is illegal.
+
+Here are two possible ways to resolve this:
+
+1. Change the linearization order of {cls} such that
+   {mixin} comes before {resolved}.
+2. Alternatively, replace super.{name} in the body of {tr} by a
+   super-call to a specific parent, e.g. super[{parent}].{name}")
+    }
+
+    /// The superclass which first mixes in the trait owns its accessor, including when an
+    /// interpreter worker sees a class whose TClass does not have its forwarders yet.
+    pub fn mixin_super_target_of(&mut self, mut class: ClassId, tr: ClassId, member: SymId) -> Option<SymId> {
+        loop {
+            let info = self.syms.class(class);
+            if let Some(s) = info.superclass.filter(|&s| self.syms.class(s).base_types.iter().any(|&(b, _)| b == tr)) {
+                class = s;
+                continue;
+            }
+            if let Some(i) = self.prog_index.class(&self.prog, class) {
+                if let Some(a) = self.prog.classes[i].super_accessors.iter().find(|a| a.of_trait == tr && a.member == member && a.getter.is_none()) {
+                    return a.target;
+                }
+            }
+            let pos = info.base_types.iter().position(|&(b, _)| b == tr)?;
+            let after: Vec<_> = info.base_types[pos + 1..].iter().map(|&(b, _)| b).collect();
+            return self.rebind_super(class, tr, &after, member, None, false).flatten();
+        }
     }
 
     fn bind_mixin_supers_unlocked(&mut self) {
@@ -1154,78 +1261,14 @@ impl<'a> Worker<'a> {
                 let Some(members) = calls.get(&tr).cloned() else { continue };
                 for call in members {
                     let member = call.member;
-                    // A getter selected on `super`: the one of the member the target takes the
-                    // default from, as `findDefaultGetter` selects it after the trait.
-                    if let Some(index) = call.getter {
-                        let target = self.mixin_super_target_in(&bases, at, member).filter(|&t| self.syms.sym(t).kind == SymKind::Def);
-                        if let Some(d) = target.and_then(|t| self.default_declarer(t, index as usize)) {
-                            accessors.push(SuperAccessor { of_trait: tr, member, target: Some(d), getter: Some(index) });
-                        }
-                        continue;
-                    }
-                    let name = self.syms.sym(member).name;
-                    let concrete = |t: &mut Self, b: ClassId| t.concrete_super_member(b, member);
-                    let target = self.mixin_super_target_in(&bases, at, member);
-                    // A class without any implementation has been told that it needs one.
-                    let implemented = bases.iter().copied().any(|b| match concrete(self, b) {
-                        Some(m) => !self.is_abstract_override(m),
-                        None => false,
-                    });
-                    // The binding is redone as library traits are typed; a problem is told once.
-                    let told = |t: &mut Self| !t.super_problems_told.insert((c, member), ()).is_none();
-                    let of_any = self.syms.sym(member).def.is_none()
-                        && matches!(name, names::TO_STRING | names::HASH_CODE | names::EQUALS | names::CLONE);
-                    match target {
-                        Some(t) if self.syms.sym(t).kind != SymKind::Def => {
-                            let Owner::Class(owner) = self.syms.sym(t).owner else { continue };
-                            let msg = format!(
-                                "parent {} has a super call which binds to the value {}.{}. Super calls can only target methods.",
-                                self.class_description(tr),
-                                self.name_str(self.syms.class(owner).name),
-                                self.name_str(name)
-                            );
-                            let (file, span) = (self.syms.class(c).file, self.syms.class(c).span);
-                            if !told(self) {
-                                self.told_once("a super call's problem");
-                                self.diags.error_by(crate::source::Group::PruneErasedDefs, file, span, msg);
-                            }
-                        }
-                        // `ResolveSuper.rebindSuper` (ResolveSuper.scala 124): a trait's super accessor is a Scala
-                        // member, which the JDK's varargs member behind the trait does not match.
-                        Some(t) if self.is_std_stream_format(t) => {
-                            let msg = format!(
-                                "Member method {} of mixin {} is missing a concrete super implementation in {}.",
-                                self.name_str(name),
-                                self.class_description(tr),
-                                self.class_description(c)
-                            );
-                            let (file, span) = (self.syms.class(c).file, self.syms.class(c).span);
-                            if !told(self) {
-                                self.told_once("a super call's problem");
-                                self.diags.error_by(crate::source::Group::PruneErasedDefs, file, span, msg);
-                            }
-                        }
-                        Some(_) => accessors.push(SuperAccessor { of_trait: tr, member, target, getter: None }),
-                        None if of_any => accessors.push(SuperAccessor { of_trait: tr, member, target, getter: None }),
-                        None if !implemented => {}
-                        None => {
-                            let msg = format!(
-                                "{} is accessed from super in {}; {} has no concrete {} behind that trait",
-                                self.member_description(member, None),
-                                self.class_description(tr),
-                                self.class_description(c),
-                                self.name_str(name)
-                            );
-                            let (file, span) = (self.syms.class(c).file, self.syms.class(c).span);
-                            if !told(self) {
-                                self.told_once("a super call's problem");
-                                // The reference refuses such a class in its overriding checks
-                                // (`RefChecks`: an `abstract override` member's rules, conflicting
-                                // members), before `ResolveSuper` reaches it.
-                                self.diags.error_by(crate::source::Group::RefChecks, file, span, msg);
-                            }
-                        }
-                    }
+                    let Some(target) = self.rebind_super(c, tr, &bases[at + 1..], member, None, call.getter.is_none()) else { continue };
+                    let target = if let Some(index) = call.getter {
+                        let Some(d) = target.and_then(|t| self.default_declarer(t, index as usize)) else { continue };
+                        Some(d)
+                    } else {
+                        target
+                    };
+                    accessors.push(SuperAccessor { of_trait: tr, member, target, getter: call.getter });
                 }
             }
             // Written only where they changed: a shared record is copied to be changed.
@@ -3478,6 +3521,10 @@ impl<'a> Worker<'a> {
         }
     }
 
+    fn java_class_or_std_standin(&mut self, class: ClassId) -> bool {
+        self.is_java_class(class) || self.source(self.syms.class(class).file).is_std && self.jdk_rooted(self.package_of_class(class))
+    }
+
     /// `Checking.checkAnnotClass`: a Java class an annotation interface, a Scala class an
     /// `scala.annotation.Annotation`. `@assumeSafe`'s branch is the safe mode's (`Feature.safeEnabled`), which teq
     /// does not read.
@@ -3485,10 +3532,7 @@ impl<'a> Worker<'a> {
         // `JavaDefined`: read from a class file, a std's stand-in for the JDK's (the JVM back end's `java_defined`), or
         // `java.lang.Object`, which teq's `AnyRef` is.
         let object = class == self.b.any_ref;
-        let java = object || self.is_java_class(class) || {
-            let std = self.source(self.syms.class(class).file).is_std;
-            std && self.jdk_rooted(self.package_of_class(class))
-        };
+        let java = object || self.java_class_or_std_standin(class);
         if java {
             if self.syms.class(class).mods & mods::JAVA_ANNOTATION == 0 {
                 let shown = if object { "class Object".to_string() } else { self.shown(super::referents::Referent::Class(class)).0 };

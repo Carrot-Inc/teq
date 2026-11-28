@@ -83,3 +83,63 @@ qs_trait_A_b_def1	teq-over-scalac	A
 qs_trait_A_b_def1	pickle-listing	DEFDEF ["UTF8","<init>"] STABLE | DEFDEF ["SUPERACCESSOR",["EXPANDPREFIX",["EXPANDED",["EXPANDPREFIX",["UTF8","g_qs_trait_A_b_def1"],["UTF8","T"]],["UTF8","m"]],["UTF8","A"]]] empty-rhs ARTIFACT | DEFDEF ["UTF8","m"] OVERRIDE | TYPEDEF ["UTF8","Inner"]
 qs_trait_A_b_def1	from-tasty-members	public class g_qs_trait_A_b_def1.A {\n  public g_qs_trait_A_b_def1.A();\n    descriptor: ()V\n\n  public java.lang.String m(int);\n    descriptor: (I)Ljava/lang/String;\n}\npublic class g_qs_trait_A_b_def1.C extends g_qs_trait_A_b_def1.A implements g_qs_trait_A_b_def1.T {\n  public g_qs_trait_A_b_def1.C();\n    descriptor: ()V\n\n  public java.lang.String m(int);\n    descriptor: (I)Ljava/lang/String;\n\n  public java.lang.String g_qs_trait_A_b_def1$T$$m$super$A(int);\n    descriptor: (I)Ljava/lang/String;\n}\npublic class g_qs_trait_A_b_def1.T$Inner {\n  private final g_qs_trait_A_b_def1.T $outer;\n    descriptor: Lg_qs_trait_A_b_def1/T;\n  public g_qs_trait_A_b_def1.T$Inner(g_qs_trait_A_b_def1.T);\n    descriptor: (Lg_qs_trait_A_b_def1/T;)V\n\n  public java.lang.String f();\n    descriptor: ()Ljava/lang/String;\n\n  public final g_qs_trait_A_b_def1.T g_qs_trait_A_b_def1$T$Inner$$$outer();\n    descriptor: ()Lg_qs_trait_A_b_def1/T;\n}\npublic interface g_qs_trait_A_b_def1.T {\n  public abstract java.lang.String g_qs_trait_A_b_def1$T$$m$super$A(int);\n    descriptor: (I)Ljava/lang/String;\n\n  public static java.lang.String m$(g_qs_trait_A_b_def1.T, int);\n    descriptor: (Lg_qs_trait_A_b_def1/T;I)Ljava/lang/String;\n\n  public default java.lang.String m(int);\n    descriptor: (I)Ljava/lang/String;\n}
 qs_trait_A_b_def1	accessor-entry	member[1]\n24\t7\tDEFDEF\tlen=15\tname=["SUPERACCESSOR",["EXPANDPREFIX",["EXPANDED",["EXPANDPREFIX",["UTF8","g_qs_trait_A_b_def1"],["UTF8","T"]],["UTF8","m"]],["UTF8","A"]]]\tref=11\nempty-rhs ARTIFACT
+split	scalac-client-over-teq/jvm	U\nU
+split	teq-client-over-scalac/js	U\nU
+split	teq-client-over-scalac/interp	U\nU
+split	teq-client-over-scalac/jvm	U\nU
+split	teq-split/js	U\nU
+split	teq-split/interp	U\nU
+split	teq-split/jvm	U\nU
+split	teq-whole/js	U\nU
+split	teq-whole/interp	U\nU
+split	teq-whole/jvm	U\nU
+decl	scalac-client-over-teq/jvm	ok
+decl	teq-client-over-scalac/js	ok
+decl	teq-client-over-scalac/interp	ok
+decl	teq-client-over-scalac/jvm	ok
+decl	teq-split/js	ok
+decl	teq-split/interp	ok
+decl	teq-split/jvm	ok
+decl	teq-whole/js	ok
+decl	teq-whole/interp	ok
+decl	teq-whole/jvm	ok
+inline	scalac-client-over-teq/jvm	PIN	Exception in thread "main" java.lang.AbstractMethodError: Receiver class Client$I$B$1 does not define or inherit an implementation of the resolved method 'abstract java.lang.String super$m()' of class Client$I$B$1.
+inline	teq-client-over-scalac/js	PIN	Referring to non-existent method Client$I$B$1.super$m()java.lang.String
+inline	teq-client-over-scalac/interp	PIN	Referring to non-existent method Client$I$B$1.super$m()java.lang.String
+inline	teq-client-over-scalac/jvm	PIN	Exception in thread "main" java.lang.AbstractMethodError: Receiver class Client$I$B$1 does not define or inherit an implementation of the resolved method 'abstract java.lang.String super$m()' of class Client$I$B$1.
+inline	teq-split/js	PIN	Referring to non-existent method Client$I$B$1.super$m()java.lang.String
+inline	teq-split/interp	PIN	Referring to non-existent method Client$I$B$1.super$m()java.lang.String
+inline	teq-split/jvm	PIN	Exception in thread "main" java.lang.AbstractMethodError: Receiver class Client$I$B$1 does not define or inherit an implementation of the resolved method 'abstract java.lang.String super$m()' of class Client$I$B$1.
+inline	teq-whole/js	PIN	Referring to non-existent method Client$I$B$1.super$m()java.lang.String
+inline	teq-whole/interp	PIN	Referring to non-existent method Client$I$B$1.super$m()java.lang.String
+inline	teq-whole/jvm	PIN	Exception in thread "main" java.lang.AbstractMethodError: Receiver class Client$I$B$1 does not define or inherit an implementation of the resolved method 'abstract java.lang.String super$m()' of class Client$I$B$1.
+outer	scalac-client-over-teq/jvm	outer
+outer	teq-client-over-scalac/js	outer
+outer	teq-client-over-scalac/interp	outer
+outer	teq-client-over-scalac/jvm	outer
+outer	teq-split/js	outer
+outer	teq-split/interp	outer
+outer	teq-split/jvm	outer
+outer	teq-whole/js	outer
+outer	teq-whole/interp	outer
+outer	teq-whole/jvm	outer
+classlib	scalac-client-over-teq/jvm	A
+classlib	teq-client-over-scalac/js	A
+classlib	teq-client-over-scalac/interp	A
+classlib	teq-client-over-scalac/jvm	A
+classlib	teq-split/js	A
+classlib	teq-split/interp	A
+classlib	teq-split/jvm	A
+classlib	teq-whole/js	A
+classlib	teq-whole/interp	A
+classlib	teq-whole/jvm	A
+traitlib	scalac-client-over-teq/jvm	U
+traitlib	teq-client-over-scalac/js	U
+traitlib	teq-client-over-scalac/interp	U
+traitlib	teq-client-over-scalac/jvm	U
+traitlib	teq-split/js	U
+traitlib	teq-split/interp	U
+traitlib	teq-split/jvm	U
+traitlib	teq-whole/js	U
+traitlib	teq-whole/interp	U
+traitlib	teq-whole/jvm	U

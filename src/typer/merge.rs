@@ -2072,7 +2072,7 @@ pub(super) fn untyped_tables<'w>(w: &'w mut Worker, mode: TablesMode) -> Vec<Tab
             *c = m.class(*c);
             *s = m.sym(*s);
         }
-        map(m, super_problems_told, |r, (c, s)| (r.class(c), r.sym(s)), |_, _| {});
+        map(m, super_problems_told, |r, (c, tr, s)| (r.class(c), r.class(tr), r.sym(s)), |_, _| {});
         map(m, inference_failed, |r, s| r.sym(s), |_, _| {});
         map(m, mixin_supers, |r, c| r.class(c), |r, calls| {
             for k in calls.iter_mut() {

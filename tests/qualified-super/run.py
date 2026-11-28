@@ -132,9 +132,12 @@ def check_pending(path, label, actual, update, add_new):
         kept = actual if add_new else previous & actual
         header = ("# These qualified-super observations differ from scalac and are not yet mended. None is a mapping.\n"
                   "# cell\ttarget\tclass\tteq\tscalac\n")
+        # The temporary file is made 0600; the list keeps its own mode.
+        mode = path.stat().st_mode & 0o777 if path.exists() else 0o644
         with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as tmp:
             tmp.write(header)
             tmp.writelines(line + "\n" for line in sorted(kept))
+        Path(tmp.name).chmod(mode)
         Path(tmp.name).replace(path)
         print(f"{label} --update: records removed {len(removed)}, records added {len(kept - previous)}")
     failed = (0 if update else len(removed)) + (0 if add_new else len(added))

@@ -3197,6 +3197,7 @@ cases/super_call_java_library_template	pass	-
 cases/super_call_java_superclass	pass	-	
 cases/super_call_kinds	pass	-	
 cases/super_call_object_members_jvm	pass	-	
+cases/super_rebind_overloaded_generic	pass	-	
 cases/super_rebind_result	pass	-	
 cases/suppression_disabled	pass	-	
 cases/suppression_inheritance	pass	-	

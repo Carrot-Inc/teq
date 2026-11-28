@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Compare separately compiled qualified-super libraries and clients with expected-products.tsv.
+For pairs, JVM legs use the scalac JVM reference and js and interp use Scala.js.
 Write out/qualified-super/products.tsv. A refusal or difference is a table entry.
 --check compares differences with pending-products.txt (exit 1 on a mismatch).
 --update removes stale records; --update --add-new also records new differences.
@@ -10,19 +11,24 @@ from collections import Counter
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 
 from gen import QUALIFIERS, program
 from record import JARS
-from run import HERE, LIB, NODE, OUT, TEQ, check_pending, classify, command, field, pending_args
+from run import CLASSES, HERE, LIB, NODE, OUT, TEQ, check_pending, classify, command, field, pending_args, unfield
 
 sys.path.insert(0, str(HERE.parent / "tasty/representation"))
 from oracle import InjectivityFailure, MODIFIERS, enc_nodes, name_json_text, record_line, tag_children, tag_owners
 
 LEGS = ("scalac-client-over-teq", "from-tasty-over-teq", "teq-over-scalac", "pickle-listing",
         "from-tasty-members", "accessor-entry")
+PAIRS = ("split", "decl", "inline", "outer", "classlib", "traitlib")
+TARGETS = ("js", "interp", "jvm")
+PAIR_LEGS = {"scalac-client-over-teq": ("jvm",), "teq-client-over-scalac": TARGETS,
+             "teq-split": TARGETS, "teq-whole": TARGETS}
 REFERENCE = HERE / "expected-products.tsv"
 SCALA = ["scala-cli", "compile", "-S", "3.8.4", "--server=false", "-color:never"]
 
@@ -41,6 +47,10 @@ def split_library(work, name, source):
     (row / "Library.scala").write_text(library)
     (row / "Client.scala").write_text(source.splitlines()[0] + "\n\n@main " + main)
     return row
+
+
+def copy_pair(work, name):
+    return shutil.copytree(HERE / "pairs" / name, work / name)
 
 
 def scala_command(row, args, *, regenerated_main=False):
@@ -79,9 +89,13 @@ def compile_jvm_client(row, library, classes):
     return scala_command(row, [*SCALA, "--classpath", library, "Client.scala", "-d", classes])
 
 
+def jvm_command(main, *classes):
+    cp = os.pathsep.join(map(str, (*classes, LIB)))
+    return ["java", "-XX:-UsePerfData", "-cp", cp, main]
+
+
 def run_jvm_client(row, client, library, *, regenerated=False):
-    cp = os.pathsep.join(map(str, (client, library, LIB)))
-    args = ["java", "-XX:-UsePerfData", "-cp", cp, f"g_{row.name}.runCell"]
+    args = jvm_command(f"g_{row.name}.runCell", client, library)
     if regenerated:
         return scala_command(row, args, regenerated_main=True)
     return command(args, row, "java")
@@ -159,30 +173,41 @@ def pickle_members(row, library):
     return ("out", listing), entry
 
 
-def teq_clients(row, library):
-    args = ["--sourceroot", row, "--classpath", library, "Client.scala"]
-    js = command([TEQ, "compiler", "build", *args, "-o", "client.js"], row, "js build", compile_step=True)
+def js_interp(row, args, output="client.js"):
+    js = command([TEQ, "compiler", "build", *args, "-o", output], row, "js build", compile_step=True)
     if js[0] == "out":
-        js = command([NODE, "client.js"], row, "node")
+        js = command([NODE, output], row, "node")
     interp = command([TEQ, "interp", *args], row, "interp", compile_step=True)
+    return js, interp
+
+
+def teq_clients(row, library):
+    js, interp = js_interp(row, ["--sourceroot", row, "--classpath", library, "Client.scala"])
     if js == interp:
         return js
     kind = next((k for k in ("crash", "refused") if k in (js[0], interp[0])), "run error")
     return kind, f"js {js[0]}: {js[1]} | interp {interp[0]}: {interp[1]}"
 
 
+def teq_library(row, products):
+    return command([TEQ, "compiler", "build", "--target", "jvm", "--products", products,
+                    "--sourceroot", row, "--classpath", LIB, "Library.scala"], row, "jvm build", compile_step=True)
 
-def observations(row, expected):
+
+def scalac_over_teq(row, products, main):
+    client = row / "client-teq"
+    result = compile_jvm_client(row, products, client)
+    if result[0] == "out":
+        result = command(jvm_command(main, client, products), row, "java")
+    return result
+
+
+def observations(row):
     scalac = scalac_library(row)
     products = row / "teq"
-    build = command([TEQ, "compiler", "build", "--target", "jvm", "--products", products,
-                     "--sourceroot", row, "--classpath", LIB, "Library.scala"], row, "jvm build", compile_step=True)
-
+    build = teq_library(row, products)
     if build[0] == "out":
-        teq_client = row / "client-teq"
-        direct = compile_jvm_client(row, products, teq_client)
-        if direct[0] == "out":
-            direct = run_jvm_client(row, teq_client, products)
+        direct = scalac_over_teq(row, products, f"g_{row.name}.runCell")
         scalac_client = row / "client-scalac"
         require(row, "scalac client", compile_jvm_client(row, scalac, scalac_client))
         regenerated, members = from_tasty(row, products, scalac_client)
@@ -191,11 +216,47 @@ def observations(row, expected):
         direct = regenerated = members = listing = entry = build
 
     results = (direct, regenerated, teq_clients(row, scalac), listing, members, entry)
-    for leg, (kind, actual) in zip(LEGS, results):
-        reference = expected[row.name, leg]
-        actual = field(actual)
-        yield row.name, leg, classify(kind, actual, (reference,)), actual, reference
+    yield from zip(LEGS, results)
 
+
+def pair_clients(row, library, leg):
+    libraries = [library] if library else []
+    sources = ["Client.scala"] if library else ["Library.scala", "Client.scala"]
+    args = ["--sourceroot", row, *sources]
+    js_args = [*args, "--classpath", library] if library else args
+    js, interp = js_interp(row, js_args, f"{leg}.js")
+    yield "js", js
+    yield "interp", interp
+
+    cp = os.pathsep.join(map(str, (*libraries, LIB)))
+    classes = row / f"{leg}-jvm"
+    jvm = command([TEQ, "compiler", "build", *args, "--target", "jvm", "--classpath", cp, "-o", classes],
+                  row, "jvm build", compile_step=True)
+    if jvm[0] == "out":
+        jvm = command(jvm_command("TeqMain", classes, *libraries), row, "java")
+    yield "jvm", jvm
+
+
+def pair_observations(row):
+    scalac = scalac_library(row)
+    products = row / "teq"
+    build = teq_library(row, products)
+    direct = scalac_over_teq(row, products, "run") if build[0] == "out" else build
+    yield "scalac-client-over-teq/jvm", direct
+    for leg, library in (("teq-client-over-scalac", scalac), ("teq-split", products), ("teq-whole", None)):
+        if library == products and build[0] != "out":
+            results = ((target, build) for target in TARGETS)
+        else:
+            results = pair_clients(row, library, leg)
+        for target, result in results:
+            yield f"{leg}/{target}", result
+
+
+def rows(work):
+    for name, source in libraries():
+        yield name, observations(split_library(work, name, source))
+    for name in PAIRS:
+        yield name, pair_observations(copy_pair(work, name))
 
 
 def main():
@@ -203,11 +264,15 @@ def main():
     expected = {}
     for line in REFERENCE.read_text().splitlines():
         if not line.startswith("#"):
-            name, leg, value = line.split("\t")
+            name, leg, value, *diagnostic = line.split("\t")
+            if len(diagnostic) != int(value == "PIN"):
+                raise ValueError(f"invalid reference for {name} {leg}")
             if (name, leg) in expected:
                 raise ValueError(f"duplicate reference for {name} {leg}")
-            expected[name, leg] = value
-    if expected.keys() != {(name, leg) for name, _ in libraries() for leg in LEGS}:
+            expected[name, leg] = tuple(map(unfield, (value, *diagnostic)))
+    keys = {(name, leg) for name, _ in libraries() for leg in LEGS}
+    keys.update((name, f"{leg}/{target}") for name in PAIRS for leg, targets in PAIR_LEGS.items() for target in targets)
+    if expected.keys() != keys:
         raise ValueError("libraries, legs and expected-products.tsv disagree")
     counts = Counter()
     pending = set()
@@ -217,14 +282,19 @@ def main():
         table = work / "products.tsv"
         with table.open("w") as fh:
             print("library", "leg", "class", "teq", "reference", sep="\t", file=fh)
-            for name, source in libraries():
-                for result in observations(split_library(work, name, source), expected):
+            for name, results in rows(work):
+                for leg, (kind, actual) in results:
+                    reference = expected.pop((name, leg))
+                    verdict = classify(kind, actual, reference)
+                    result = (name, leg, verdict, field(actual), field("\t".join(reference)))
                     print(*result, sep="\t", file=fh)
-                    counts[result[2]] += 1
-                    if result[2] != "same":
+                    counts[verdict] += 1
+                    if verdict not in ("same", "pinned"):
                         pending.add("\t".join(result))
+        if expected:
+            raise ValueError(f"missing observations: {sorted(expected)}")
         table.replace(OUT / "products.tsv")
-    totals = ", ".join(f"{counts[v]} {v}" for v in ("same", "refused", "differs", "crash"))
+    totals = ", ".join(f"{counts[v]} {v}" for v in CLASSES)
     print(f"products.py: {sum(counts.values())} rows, {totals}; products.tsv written")
     if args.check or args.update:
         return check_pending(args.pending, "qualified-super products", pending, args.update, args.add_new)
