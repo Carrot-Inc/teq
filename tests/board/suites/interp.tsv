@@ -1233,6 +1233,10 @@ harmonize_literals	pass	-
 harmonize_runtime	pass	-	
 hashing	pass	-	
 hashing_doubles	pass	-	
+helper_binding_equality	pass	-	
+helper_binding_hash	pass	-	
+helper_binding_interpolation	pass	-	
+helper_binding_sequence	pass	-	
 hidden_owner_scala	pass	-	
 hk_alias_erasure_override_jvm	pass	-	
 hk_alias_lower_bound	pass	-	

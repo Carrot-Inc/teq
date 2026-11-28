@@ -7,6 +7,7 @@ use crate::lir::{Arith, Capture, Cast, Catch, Caught, Comparing, ErasedType, Exc
 use super::gen::{rank_type, CallRoute, CaptureArgument, CtorArguments, CtorDefault, DefaultRoute, ExtensionRoute, Extras, FieldRoute, Fit, Gen, GetterArgument, Held, HeldIn, NewRoute, PassedCapture, Referenced, ReturnTarget, Site, StaticCallRoute, StaticRoute, SuperArguments, ThisValue, ViaArguments, ViaRoute};
 use super::lifted::Placed;
 use super::names::*;
+use super::Helper;
 use crate::ast::ListRef;
 use crate::classfile::ACC_STATIC;
 use crate::source::FileId;
@@ -360,7 +361,7 @@ impl<'a> Gen<'a> {
             BoolXor => (ErasedType::Z, Arith::Xor),
             // Universal equality is the runtime's; `!=` is its negation as a value.
             Eq | Ne => {
-                let helper = self.cx.helpers.required("equal");
+                let helper = self.cx.input.reach.jvm_helpers.get(Helper::Equal).expect("required runtime helper");
                 let method = self.mref(helper);
                 let object = ErasedType::object();
                 let left = self.lower_expr(a, &object);

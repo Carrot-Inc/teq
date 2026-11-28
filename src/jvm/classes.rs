@@ -6,6 +6,7 @@ use super::free;
 use super::gen::*;
 use super::lifted::{Folded, Placed};
 use super::names::*;
+use super::Helper;
 use super::plan::{begun_method_def, field_access, method_access, MODULE_FIELD};
 use super::runtime::LAUNCHER;
 use crate::ast::mods;
@@ -4906,7 +4907,7 @@ impl<'a> Gen<'a> {
     fn vc_equality(&mut self, u: &ErasedType, mine: LirId, theirs: LirId) -> LirId {
         let how = match u {
             ErasedType::L(name) if name.starts_with('[') => Comparing::Identity,
-            ErasedType::L(name) if self.maybe_boxed(name) => return self.lower_helper("equal", &[mine, theirs], ErasedType::Z),
+            ErasedType::L(name) if self.maybe_boxed(name) => return self.lower_helper(Helper::Equal, &[mine, theirs], ErasedType::Z),
             ErasedType::L(_) => {
                 let object = ErasedType::object();
                 Comparing::Equality(method_ref(Invoke::Static, &Rc::from("java/util/Objects"), false, "equals", &[object.clone(), object], &ErasedType::Z))
@@ -5130,16 +5131,16 @@ impl<'a> Gen<'a> {
                     let seed = g.lir.int(0xcafebabeu32 as i32);
                     let name = g.lir.text(&display, string.clone());
                     let name_hash = g.lir.call(&hash_code, name, &[]);
-                    let mut hash = g.lower_helper("mix", &[seed, name_hash], ErasedType::I);
+                    let mut hash = g.lower_helper(Helper::Mix, &[seed, name_hash], ErasedType::I);
                     for (i, (name, ty)) in field_refs.iter().enumerate() {
                         let instance = g.lir.this(this.clone());
                         let read = g.lir.field(instance, &owner, name, ty.clone());
                         let value = g.lower_adapt_from_sym(read, fields[i], ty, &object);
-                        let element = g.lower_helper("anyHash", &[value], ErasedType::I);
-                        hash = g.lower_helper("mix", &[hash, element], ErasedType::I);
+                        let element = g.lower_helper(Helper::AnyHash, &[value], ErasedType::I);
+                        hash = g.lower_helper(Helper::Mix, &[hash, element], ErasedType::I);
                     }
                     let arity = g.lir.int(field_refs.len() as i32);
-                    let finished = g.lower_helper("finalizeHash", &[hash, arity], ErasedType::I);
+                    let finished = g.lower_helper(Helper::FinalizeHash, &[hash, arity], ErasedType::I);
                     g.lir.ret(finished)
                 }
             });
@@ -5189,7 +5190,7 @@ impl<'a> Gen<'a> {
                     let theirs = g.lir.field(other, &owner, name, ty.clone());
                     let differs = match ty {
                         ErasedType::L(_) => {
-                            let equal = g.lower_helper("equal", &[mine, theirs], ErasedType::Z);
+                            let equal = g.lower_helper(Helper::Equal, &[mine, theirs], ErasedType::Z);
                             g.lir.not(equal)
                         }
                         _ => g.lir.compare(Relation::Ne, Comparing::Numbers, mine, theirs),

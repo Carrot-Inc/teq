@@ -66,7 +66,7 @@ pub struct StdInput {
 /// The files the std entered always: what the language's own constructs need without naming
 /// it (tuples, `Product`, `Conversion`, the evidence classes, `scala.reflect.Enum`, the
 /// members of the builtin classes), what every program calls (`println`), and the JVM runtime
-/// when the target is the JVM, which its backend calls by name.
+/// when the target is the JVM, which its backend calls.
 const STD_CORE: [&str; 5] = ["<std>/core.scala", "<std>/prelude.scala", "<std>/evidence.scala", "<std>/enum.scala", "<std>/jvm.scala"];
 
 /// The builtin classes of package `scala`, whose names never reach a same-named definition of

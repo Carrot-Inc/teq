@@ -149,6 +149,7 @@ given_object_singleton_scope	error: No given instance of type Box[(O.G : T)] was
 given_open_variable_tapir_joins	error: cannot resolve import: sttp not found
 given_owners	output differs
 given_publish_during_init	output differs
+helper_binding_interpolation	throw NotImplementedError.$new1();
 import_value_type_member	RangeError: Maximum call stack size exceeded
 impure_function_alias	error: type ImpureFunction1 not found
 inference_leftovers_retired	TypeError: CanEqual$(...).derived is not a function

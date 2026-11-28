@@ -298,7 +298,7 @@ impl<'a> Gen<'a> {
                 TemplateRoute::Member(lookup)
             }
             "$pf($0, $1)" => {
-                let &c = self.cx.helpers.classes.get("PartialFunctionImpl")?;
+                let c = self.cx.input.reach.partial_function?;
                 let owner = self.class_name(c);
                 let params = self.ctor_param_types(c);
                 TemplateRoute::Made(Rc::new(reference(Invoke::Special, &*owner, "<init>", params, ErasedType::V)))

@@ -1,0 +1,2 @@
+standard equality
+invokevirtual scala/runtime/user$package$.equal:(Ljava/lang/Object;Ljava/lang/Object;)Z

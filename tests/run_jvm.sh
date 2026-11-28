@@ -446,6 +446,7 @@ elif [ -z "$VERSION" ]; then
   case_listing super_call_interface_order || status=1
   case_listing boolean_line_marks || status=1
   case_listing if_join_value_throw || status=1
+  case_listing equality_helper_initialization || status=1
   case_listing underlying_line || status=1
   case_listing wide_branch || status=1
   final_select || status=1

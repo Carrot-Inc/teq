@@ -23,6 +23,7 @@ mod plan;
 pub mod analysis;
 pub mod api;
 mod runtime;
+pub(crate) use runtime::{Helper, Helpers};
 mod write;
 
 use crate::ast::mods;
@@ -150,7 +151,6 @@ pub struct Cx<'a> {
     /// Per file the top-level functions and the index of its val group.
     pub file_funs: Vec<Vec<FunId>>,
     pub file_group: Vec<u32>,
-    pub helpers: runtime::Helpers,
     /// Per trait the members its `super` calls name, which it declares as abstract accessors.
     pub super_called: FxMap<ClassId, Vec<crate::tir::SuperCall>>,
     /// Per file the offsets its lines start at, made when a line of the file is first asked.
@@ -266,7 +266,6 @@ impl<'a> Cx<'a> {
             file_modules: Vec::new(),
             file_funs: vec![Vec::new(); input.sources.len()],
             file_group: vec![u32::MAX; input.sources.len()],
-            helpers: runtime::Helpers::default(),
             super_called: FxMap::default(),
             line_starts: input.sources.iter().map(|_| std::sync::OnceLock::new()).collect(),
             pkg_paths: (0..syms.pkgs.len()).map(|_| std::sync::OnceLock::new()).collect(),
@@ -363,7 +362,6 @@ impl<'a> Cx<'a> {
         for (g, (file, _)) in cx.layout.file_groups.iter().enumerate() {
             cx.file_group[file.0 as usize] = g as u32;
         }
-        cx.helpers = runtime::Helpers::find(&cx);
         lap.done("tables: the rest", 0);
         cx
     }
@@ -1052,8 +1050,8 @@ const SPARSE_UNITS: usize = 64;
 pub fn emit(input: Input, classpath: &mut crate::classpath::Classpath, kept: Option<&mut kept::Kept>) -> Output {
     let mut lap = crate::measure::Lap::begin(crate::measure::Pass::Emit);
     let mut cx = Cx::new(input, &mut lap);
-    if !cx.helpers.missing.is_empty() {
-        let errors = cx.helpers.missing.iter().map(|name| format!("the runtime helper {} is missing", name)).collect();
+    if cx.input.reach.jvm_helpers.get(Helper::Equal).is_none() {
+        let errors = vec!["the runtime helper equal is missing".to_string()];
         return Output { classes: Vec::new(), main_class: None, errors, refused: Vec::new(), main_classes: Vec::new(), inits: Vec::new(), kept: kept::Use::default(), names: Vec::new(), twice: Vec::new() };
     }
     cx.read_classpath(classpath);
@@ -1375,10 +1373,10 @@ pub fn interpolators(typer: &mut crate::typer::Worker, runtime: PkgId) -> Vec<(S
     let Some(c) = typer.class_at(&["scala", "StringContext"]) else { return Vec::new() };
     typer.complete_class(c);
     let mut out = Vec::new();
-    for (member, helper) in [("s", "interpolateS"), ("raw", "interpolateRaw")] {
-        let (m, h) = (typer.interner.intern(member), typer.interner.intern(helper));
+    for (member, helper) in [("s", Helper::InterpolateS), ("raw", Helper::InterpolateRaw)] {
+        let (m, h) = (typer.interner.intern(member), typer.interner.intern(helper.name()));
         typer.demand_std(runtime, h, crate::stdindex::TERM);
-        let found = typer.syms.class(c).members.get(&m).copied().zip(typer.syms.entry_named(typer.interner, runtime, h).and_then(|e| e.term));
+        let found = typer.syms.class(c).members.get(&m).copied().zip(typer.std.jvm_helpers.get(helper));
         if let Some((m, h)) = found {
             let alts: Vec<SymId> = typer.syms.alternatives(m).map_or_else(|| vec![m], |a| a.to_vec());
             out.extend(alts.into_iter().filter(|&a| typer.syms.sym(a).kind == SymKind::Def).map(|a| (a, h)));

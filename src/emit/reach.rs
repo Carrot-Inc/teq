@@ -16,6 +16,7 @@
 use super::layout::{given_class_initialises_file, initialises_file, is_eager_top_val, Layout};
 use crate::ast::{mods, ListRef};
 use crate::intern::{FxMap, Interner, Name};
+use crate::jvm::{Helper, Helpers};
 use crate::names;
 use crate::source::FileId;
 use crate::symbols::*;
@@ -143,6 +144,8 @@ pub struct Reach {
     /// In link mode, the jar's `StringContext.s` and `raw` and the runtime's definitions that
     /// stand for them.
     pub interpolators: Vec<(SymId, SymId)>,
+    pub jvm_helpers: Helpers,
+    pub partial_function: Option<ClassId>,
     /// The registrations of the reflectively instantiatable classes and objects, in the order of
     /// their classes, once a lookup of `scala.scalajs.reflect.Reflect` is reached.
     pub reflective: Vec<(ClassId, TExprId)>,
@@ -212,6 +215,8 @@ impl Reach {
             external_bodies: Vec::new(),
             roots: Vec::new(),
             interpolators: Vec::new(),
+            jvm_helpers: Helpers::default(),
+            partial_function: None,
             reflective: Vec::new(),
             reflective_reached: false,
             partial_values: false,
@@ -735,6 +740,9 @@ fn differences(typer: &Worker, kept: &Reach, fresh: &Reach, out: &mut Vec<String
     same("reflective proxies", proxies(kept) == proxies(fresh));
     same("the uses of element names", kept.uses_element_names == fresh.uses_element_names);
     same("the uses of isAssignableFrom", kept.uses_assignable_from == fresh.uses_assignable_from);
+    if typer.jvm {
+        same("JVM helpers", kept.jvm_helpers == fresh.jvm_helpers && kept.partial_function == fresh.partial_function);
+    }
     same("interpolators", kept.interpolators == fresh.interpolators);
     same("registrations", kept.reflective.iter().map(|&(c, e)| (c, e)).eq(fresh.reflective.iter().copied()) && kept.reflective_reached == fresh.reflective_reached);
     same("partial function values", kept.partial_values == fresh.partial_values);
@@ -1165,8 +1173,6 @@ struct JvmHelpers {
     /// The definitions and classes of package `scala.runtime` by name.
     terms: FxMap<String, SymId>,
     classes: FxMap<String, ClassId>,
-    always: Vec<SymId>,
-    seq_pattern: Option<SymId>,
     partial_function: Option<ClassId>,
     /// In link mode, the jar's `StringContext.s` and `raw` with the runtime's definitions that
     /// stand for them (`Gen::call_interpolator`).
@@ -1181,8 +1187,6 @@ impl JvmHelpers {
         let mut out = JvmHelpers {
             terms: FxMap::default(),
             classes: FxMap::default(),
-            always: Vec::new(),
-            seq_pattern: None,
             partial_function: None,
             interpolators: Vec::new(),
             jdk_classes: typer
@@ -1201,12 +1205,6 @@ impl JvmHelpers {
                 out.classes.insert(typer.interner.get(name).to_string(), c);
             }
         }
-        let term = |name: &str| {
-            let n = typer.interner.intern(name);
-            typer.syms.entry_named(typer.interner, pkg, n).and_then(|e| e.term)
-        };
-        out.always = ["equal", "anyHash", "mix", "finalizeHash"].iter().filter_map(|n| term(n)).collect();
-        out.seq_pattern = term("seqPattern");
         let n = typer.interner.intern("PartialFunctionImpl");
         out.partial_function = typer.syms.scoped(typer.interner, pkg, n).and_then(|e| e.class);
         if typer.link_mode() {
@@ -1583,6 +1581,8 @@ impl Walker {
         let mut w = Walker::new(Cx::of(typer), setup.array_seq, layout, std_files, typer.link_mode());
         w.abstract_syms = typer.abstract_members();
         if let Some(helpers) = &setup.helpers {
+            w.reach.jvm_helpers = typer.std.jvm_helpers;
+            w.reach.partial_function = helpers.partial_function;
             w.reach.interpolators = helpers.interpolators.clone();
             w.jvm = Some(helpers.clone());
         }
@@ -1688,12 +1688,14 @@ impl Walker {
     }
 
     fn roots(&mut self, cx: Cx) {
-        for s in self.jvm.as_ref().map_or(Vec::new(), |j| j.always.clone()) {
-            self.reach_static(cx, s);
-        }
         // A match that fails throws `scala.MatchError`, which the JVM backend names in every
         // match; the JavaScript runtime makes do without the class until the program catches.
         if self.jvm.is_some() {
+            for role in [Helper::Equal, Helper::AnyHash, Helper::Mix, Helper::FinalizeHash] {
+                if let Some(s) = self.reach.jvm_helpers.get(role) {
+                    self.reach_static(cx, s);
+                }
+            }
             if let Some(c) = self.runtime_exceptions.iter().copied().find(|&c| cx.interner.get(cx.syms.class(c).name) == "MatchError") {
                 self.reach_class(cx, c);
             }
@@ -3705,7 +3707,10 @@ impl Meet for Walker {
     }
 
     fn pat_seq(&mut self, cx: Cx) {
-        if let Some(s) = self.jvm.as_ref().and_then(|j| j.seq_pattern) {
+        if self.jvm.is_none() {
+            return;
+        }
+        if let Some(s) = self.reach.jvm_helpers.get(Helper::SeqPattern) {
             self.reach_static(cx, s);
         }
     }

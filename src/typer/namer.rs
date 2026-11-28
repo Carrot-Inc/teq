@@ -707,6 +707,11 @@ impl<'a> Worker<'a> {
                 let jvm = self.jvm;
                 // A std stand-in's markers are read of an annotated definition alone.
                 let is_std = !def.annots.is_empty() && self.source(file).is_std;
+                if jvm && matches!(owner, Owner::Package(_)) {
+                    if let Some(role) = self.std.jvm_helper(file, self.interner.get(def.name)) {
+                        self.std_mut().jvm_helpers.bind(role, sym);
+                    }
+                }
                 let def_name = if jvm { self.interner.get(def.name).to_string() } else { String::new() };
                 {
                     let ast = self.ast(file);

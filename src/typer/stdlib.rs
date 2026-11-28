@@ -101,6 +101,7 @@ impl std::ops::Deref for StdCell {
 
 pub struct StdFiles {
     pub slots: Vec<StdSlot>,
+    pub jvm_helpers: crate::jvm::Helpers,
     index: std::sync::atomic::AtomicPtr<StdIndex>,
     /// The indexes replaced, kept for the readers that still hold one.
     retired: Vec<Box<StdIndex>>,
@@ -128,6 +129,7 @@ impl Default for StdFiles {
     fn default() -> StdFiles {
         StdFiles {
             slots: Vec::new(),
+            jvm_helpers: Default::default(),
             index: std::sync::atomic::AtomicPtr::new(Box::into_raw(Box::new(StdIndex::default()))),
             retired: Vec::new(),
             slot_of_file: FxMap::default(),
@@ -151,6 +153,14 @@ impl Drop for StdFiles {
 impl StdFiles {
     pub fn slot_of(&self, file: FileId) -> Option<usize> {
         self.slot_of_file.get(&file).map(|&i| i as usize)
+    }
+
+    pub(super) fn jvm_helper(&self, file: FileId, name: &str) -> Option<crate::jvm::Helper> {
+        let slot = &self.slots[self.slot_of(file)?];
+        if slot.file != file {
+            return None;
+        }
+        crate::jvm::Helper::declared(slot.index.path, name)
     }
 
     /// The index over the definitions, as it stands.

@@ -5,6 +5,7 @@
 use crate::lir::{Catch, Caught, Comparing, ErasedType, ExceptionHandler, Invoke, Kind, LabelId, LirId, MethodRef, Relation, TempId};
 use super::gen::{Gen, MAX_TUPLE_ARITY};
 use super::names::*;
+use super::Helper;
 use crate::tir::*;
 use crate::types::{ClassId, SymId};
 use std::rc::Rc;
@@ -89,7 +90,7 @@ impl<'a> Gen<'a> {
                     return self.lir.push(Kind::Compare { relation: Relation::Eq, how: Comparing::Identity, left: expected, right: value }, ErasedType::Z);
                 }
                 let value = self.lower_temp(temp, ty, &object);
-                return self.lower_helper_test("equal", &[expected, value]);
+                return self.lower_helper(Helper::Equal, &[expected, value], ErasedType::Z);
             }
             // The test of each member of a union, of both of an intersection (`TypeTestsCasts.transformTypeTest`'s
             // `OrType` and `AndType`): each side with its own member of the tested type, in the order
@@ -148,16 +149,11 @@ impl<'a> Gen<'a> {
         self.lir.push(Kind::StaticCall { method, args, order: None }, ErasedType::Z)
     }
 
-    /// A test by the runtime's helper `name` over the values (`Gen::lower_helper`).
-    fn lower_helper_test(&mut self, name: &str, values: &[LirId]) -> LirId {
-        self.lower_helper(name, values, ErasedType::Z)
-    }
-
-    /// The runtime's helper `name` applied to the values; where the build's runtime has none,
+    /// The runtime's helper applied to the values; where the build's runtime has none,
     /// reported, and false or zero by the type `ty` its result would have.
-    pub(super) fn lower_helper(&mut self, name: &str, values: &[LirId], ty: ErasedType) -> LirId {
-        let Some(&helper) = self.cx.helpers.defs.get(name) else {
-            self.unsupported(&format!("the runtime helper {} is missing", name));
+    pub(super) fn lower_helper(&mut self, role: Helper, values: &[LirId], ty: ErasedType) -> LirId {
+        let Some(helper) = self.cx.input.reach.jvm_helpers.get(role) else {
+            self.unsupported(&format!("the runtime helper {} is missing", role.name()));
             return match ty {
                 ErasedType::Z => self.lir.push(Kind::Bool(false), ErasedType::Z),
                 _ => self.lir.push(Kind::Int(0), ErasedType::I),
@@ -1031,7 +1027,7 @@ impl<'a> Gen<'a> {
         }
         let expected = self.lower_expr(e, &object);
         let value = self.lower_temp_as(temp, ty, &object);
-        let equal = self.lower_helper_test("equal", &[expected, value]);
+        let equal = self.lower_helper(Helper::Equal, &[expected, value], ErasedType::Z);
         self.lower_fail_unless(equal, fail, out);
     }
 
@@ -1105,7 +1101,7 @@ impl<'a> Gen<'a> {
         let sequence = self.lower_adapt(value, ty, &object);
         let count = self.lir.push(Kind::Int(items as i32), ErasedType::I);
         let has_rest = self.lir.push(Kind::Bool(rest), ErasedType::Z);
-        let Some(&helper) = cx.helpers.defs.get("seqPattern") else {
+        let Some(helper) = cx.input.reach.jvm_helpers.get(Helper::SeqPattern) else {
             self.unsupported("the runtime helper seqPattern is missing");
             out.push(self.lir.push(Kind::Break { label: fail, value: None }, ErasedType::V));
             return false;

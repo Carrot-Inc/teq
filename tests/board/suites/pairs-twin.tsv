@@ -1222,6 +1222,10 @@ cases/harmonize_literals	pass	-
 cases/harmonize_runtime	pass	-	
 cases/hashing	pass	-	
 cases/hashing_doubles	pass	-	
+cases/helper_binding_equality	pass	-	
+cases/helper_binding_hash	pass	-	
+cases/helper_binding_interpolation	pass	-	
+cases/helper_binding_sequence	pass	-	
 cases/hidden_owner_scala	pass	-	
 cases/hk_alias_erasure_override_jvm	pass	-	
 cases/hk_alias_lower_bound	pass	-	
