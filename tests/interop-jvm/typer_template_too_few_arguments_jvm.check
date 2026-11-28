@@ -1,0 +1,8 @@
+jvm backend: Main$.main: the JavaScript template $0.$ordinal
+jvm backend: Main$.main: the JavaScript template $equals($0, $1)
+jvm backend: Main$.main: the JavaScript template $getClass($0)
+jvm backend: Main$.main: the JavaScript template $hashCode($0)
+jvm backend: Main$.main: the JavaScript template $identityHash($0)
+jvm backend: Main$.main: the JavaScript template $productPrefix($0)
+jvm backend: Main$.main: the JavaScript template $synchronized($0, $1)
+7 constructs not supported by the JVM backend

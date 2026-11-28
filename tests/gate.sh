@@ -203,6 +203,7 @@ machine=(
   "errors ./tests/run_errors.sh"
   "parser ./tests/parser.sh"
   "interop ./tests/run_interop.sh"
+  "interop-jvm ./tests/run_interop_jvm.sh"
   "dce ./tests/dce.sh"
   "split ./tests/split.sh"
   "split-watch ./tests/split-watch.sh"

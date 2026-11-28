@@ -92,6 +92,7 @@ suite cases         ./tests/run.sh
 suite errors        ./tests/run_errors.sh
 suite parser        ./tests/parser.sh
 suite interop       ./tests/run_interop.sh
+suite interop-jvm   ./tests/run_interop_jvm.sh
 suite dce           ./tests/dce.sh
 suite size          ./teq interp tests/size.scala
 suite fix           ./teq interp tests/fix.scala

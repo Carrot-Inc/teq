@@ -29,6 +29,10 @@ parser@16 27
 interop 2
 # estimated: interop on sixteen CPUs, from its 2 s on eight by every measured line's ratio 0.89 (17 lines)
 interop@16 2
+# estimated: interop-jvm on eight CPUs and on sixteen, from its 59 s (47 programs, eight at once) on a twenty-CPU
+# machine under load
+interop-jvm 60
+interop-jvm@16 45
 dce 1
 # estimated: dce on sixteen CPUs, from its 0 s on eight by every measured line's ratio 0.89 (17 lines)
 dce@16 0
