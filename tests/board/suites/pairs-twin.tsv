@@ -2831,6 +2831,9 @@ cases/root_method_calls	pass	-
 cases/root_method_singleton_chain	pass	-	
 cases/runtime_exception_caught	pass	-	
 cases/runtime_objects	pass	-	
+cases/runtime_package_equal	pass	-	
+cases/runtime_package_equal_and_is_number	pass	-	
+cases/runtime_package_is_number	pass	-	
 cases/sam_by_name_repeated	pass	-	
 cases/sam_conversion	pass	-	
 cases/sam_conversion_after_overloaded_apply	fail	-	jvm @278: the record's pair Givens$$anon$ms75ld_1155.apply(_$0: Name): String > scala.Function1.apply(v1: T1): R differs in descriptor and the walk does not bridge it (not-overriding)

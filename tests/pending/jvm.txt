@@ -221,6 +221,8 @@ right_assoc_swap_lambda	compile
 right_assoc_swap_lift_type	output
 right_assoc_swap_lift_type_equality	output
 right_assoc_swap_local_receiver_default	backend
+runtime_package_equal_and_is_number	a program's declaration in package scala.runtime is taken for the standard source's of the same name
+runtime_package_is_number	a program's declaration in package scala.runtime is taken for the standard source's of the same name
 scala2_auto_application	output
 scala_package_member_before_predef	output
 script_bounded_output	compile

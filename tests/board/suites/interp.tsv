@@ -2897,6 +2897,9 @@ root_method_calls	pass	-
 root_method_singleton_chain	pass	-	
 runtime_exception_caught	pass	-	
 runtime_objects	pass	-	
+runtime_package_equal	pass	-	
+runtime_package_equal_and_is_number	pass	-	
+runtime_package_is_number	pass	-	
 sam_by_name_repeated	pass	-	
 sam_conversion	pass	-	
 sam_conversion_after_overloaded_apply	pass	-	
