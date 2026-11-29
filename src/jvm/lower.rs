@@ -386,11 +386,11 @@ impl<'a> Gen<'a> {
             Eq | Ne => {
                 let helper = self.cx.input.reach.jvm_helpers.get(Helper::Equal).expect("required runtime helper");
                 let method = self.mref(helper);
+                let receiver = self.lir.module(&method.owner);
                 let object = ErasedType::object();
                 let left = self.lower_expr(a, &object);
                 let right = self.lower_expr(b, &object);
-                let args = self.lir.list(&[left, right]);
-                let equal = self.lir.push(Kind::Helper { method, args }, ErasedType::Z);
+                let equal = self.lir.call(&method, receiver, &[left, right]);
                 if op == Eq {
                     return equal;
                 }
@@ -2952,14 +2952,13 @@ impl<'a> Gen<'a> {
     /// lowers it as scalac does, applied to the context and the arguments at its parameters.
     fn lower_interpolator(&mut self, r: TExprId, s: SymId, helper: SymId, args: ListRef) -> LirId {
         let method = self.mref(helper);
+        let receiver = self.lir.module(&method.owner);
         let params = method.params.clone();
         let context = self.lower_expr(r, &params[0]);
         let (args, None) = self.lower_arguments(Some(s), args, &params[1..]) else { unreachable!("an interpolator takes its arguments as written") };
         let mut items = vec![context];
         items.extend_from_slice(&self.lir.lists()[args.start as usize..(args.start + args.len) as usize]);
-        let args = self.lir.list(&items);
-        let ret = method.ret.clone();
-        self.lir.push(Kind::Helper { method, args }, ret)
+        self.lir.call(&method, receiver, &items)
     }
 
     /// `value`, of the type `from`, as a value of the type `to`.

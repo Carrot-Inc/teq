@@ -6039,26 +6039,6 @@ impl<'a> Gen<'a> {
         pattern_variables(self.cx.input.prog, pat, &mut vars);
         vars
     }
-
-    // ---- primitive operations ----
-
-    /// The runtime's helper `m` applied to its arguments, which are evaluated: its object goes
-    /// under them.
-    pub(super) fn invoke_helper(&mut self, m: &MethodRef) {
-        let mark = self.code.locals_mark();
-        let mut temps = Vec::new();
-        for t in m.params.iter().rev() {
-            temps.push((self.store_new(t), t.clone()));
-        }
-        let owner_type = ErasedType::L(m.owner.clone());
-        self.getstatic(&m.owner, "MODULE$", &owner_type);
-        for (slot, t) in temps.iter().rev() {
-            self.load(*slot, t);
-        }
-        self.code.locals_release(mark);
-        self.invoke_mref(m);
-    }
-
 }
 
 /// `ScalaRunTime`'s method that does the operation `name` (`array_apply`, `array_update`,

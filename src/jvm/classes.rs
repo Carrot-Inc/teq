@@ -811,7 +811,7 @@ impl<'a> Gen<'a> {
     fn interface_super_call(&self, id: LirId) -> Option<(&Rc<str>, u32)> {
         let (method, at) = match &self.lir.node(id).kind {
             Kind::SuperCall { method, place, .. } => (method, place.as_ref().filter(|(file, _)| *file == self.line_file).map_or(u32::MAX, |(_, end)| *end)),
-            Kind::Call { method, at: None, .. } | Kind::StaticCall { method, .. } | Kind::LiftedCall { method, .. } | Kind::Helper { method, .. } => (method, u32::MAX),
+            Kind::Call { method, at: None, .. } | Kind::StaticCall { method, .. } | Kind::LiftedCall { method, .. } => (method, u32::MAX),
             Kind::New { ctor, .. } | Kind::InitCall { ctor, .. } => (ctor, u32::MAX),
             Kind::Compare { how: Comparing::Ordering(m) | Comparing::Equality(m), .. } => (m, u32::MAX),
             _ => return None,

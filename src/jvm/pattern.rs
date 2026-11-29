@@ -155,9 +155,8 @@ impl<'a> Gen<'a> {
             return self.lower_failure(Refusal::MissingRuntimeHelper(role.name()), ty, None);
         };
         let method = self.mref(helper);
-        let ret = method.ret.clone();
-        let args = self.lir.list(values);
-        self.lir.push(Kind::Helper { method, args }, ret)
+        let receiver = self.lir.module(&method.owner);
+        self.lir.call(&method, receiver, values)
     }
 
     /// `scrut match { cases }` at the type `want`, or in return position where there is none:
@@ -1097,10 +1096,9 @@ impl<'a> Gen<'a> {
             return false;
         };
         let method = self.mref(helper);
-        let ret = method.ret.clone();
-        let args = self.lir.list(&[sequence, count, has_rest]);
-        let parts = self.lir.push(Kind::Helper { method, args }, ret.clone());
-        let init = self.lower_adapt(parts, &ret, &array);
+        let receiver = self.lir.module(&method.owner);
+        let parts = self.lir.call(&method, receiver, &[sequence, count, has_rest]);
+        let init = self.lower_adapt(parts, &method.ret, &array);
         let parts = self.lir.temp();
         out.push(self.lir.push(Kind::Let { temp: parts, init }, ErasedType::V));
         let held = self.lir.push(Kind::Temp(parts), array.clone());

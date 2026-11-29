@@ -1241,6 +1241,17 @@ helper_binding_equality	pass	-
 helper_binding_hash	pass	-	
 helper_binding_interpolation	fail	-	throw NotImplementedError.$new1();
 helper_binding_sequence	pass	-	
+helper_call_case_fields	pass	-	
+helper_call_equality_order	pass	-	
+helper_call_equality_values	fail	-	output differs
+helper_call_finally_operand	pass	-	
+helper_call_first_use	pass	-	
+helper_call_interpolation	fail	-	throw NotImplementedError.$new1();
+helper_call_monitor	fail	-	output differs
+helper_call_nested	pass	-	
+helper_call_return_finally	pass	-	
+helper_call_sequence	pass	-	
+helper_call_throw_order	pass	-	
 hidden_owner_scala	pass	-	
 hk_alias_erasure_override_jvm	pass	-	
 hk_alias_lower_bound	pass	-	

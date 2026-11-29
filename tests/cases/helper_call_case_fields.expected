@@ -1,0 +1,11 @@
+hash first
+hash second
+hash first
+hash second
+true
+equals first
+equals second
+true
+equals first
+equals second
+false

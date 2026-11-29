@@ -338,9 +338,6 @@ pub enum Kind {
     Or(LirId, LirId),
     /// A boolean: the relation between two operands.
     Compare { relation: Relation, how: Comparing, left: LirId, right: LirId },
-    /// The runtime's helper applied: the arguments are evaluated in order, then the helper's
-    /// object, which is not an operand.
-    Helper { method: Rc<MethodRef>, args: List },
     /// `then` where the condition holds, `otherwise` where it does not; with no `otherwise`
     /// nothing is left.
     If { cond: LirId, then: LirId, otherwise: Option<LirId> },
@@ -822,7 +819,7 @@ impl Body {
                 out.extend([*cond, *then]);
                 out.extend(*otherwise);
             }
-            Kind::Helper { args, .. } | Kind::New { args, .. } | Kind::InitCall { args, .. } | Kind::StaticCall { args, .. } => out.extend(self.items(*args)),
+            Kind::New { args, .. } | Kind::InitCall { args, .. } | Kind::StaticCall { args, .. } => out.extend(self.items(*args)),
             Kind::ArrayOf { items, .. } | Kind::Concat { parts: items, .. } => out.extend(self.items(*items)),
             Kind::Call { receiver, args, .. } | Kind::SuperCall { receiver, args, .. } => {
                 out.push(*receiver);

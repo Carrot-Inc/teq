@@ -239,10 +239,6 @@ impl<'a> Gen<'a> {
                 self.iconst(0);
                 self.code.bind(done);
             }
-            Kind::Helper { method, args } => {
-                self.write_arguments(args, None)?;
-                self.invoke_helper(&method);
-            }
             // A jump out of a labelled block where the condition holds.
             Kind::If { cond, then, otherwise: None } if matches!(self.lir.node(then).kind, Kind::Break { value: None, .. }) => {
                 let Kind::Break { label, .. } = self.lir.node(then).kind else { unreachable!("a break, by the guard") };
