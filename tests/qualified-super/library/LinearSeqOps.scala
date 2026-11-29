@@ -1,0 +1,2 @@
+class C extends scala.collection.AbstractSeq[Int] with scala.collection.LinearSeq[Int] { override def iterator: Iterator[Int] = Iterator(1); override def length: Int = 1; override def apply(i: Int): Int = 1; override def isEmpty: Boolean = false; override def head: Int = 1; override def tail: scala.collection.LinearSeq[Int] = List.empty[Int] }
+object Main { def main(args: Array[String]): Unit = { println(new C().sameElements(Vector(1))) } }

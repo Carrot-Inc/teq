@@ -1078,7 +1078,7 @@ impl<'a> Worker<'a> {
                 // class's selectors `_1`..`_n` are the class's own (`mods::SELECTOR`), a library's
                 // compiler-made members its pickle's (`Loaded::synthetic_members`).
                 let synthetic = self.loaded.as_ref().is_some_and(|l| l.synthetic_members.contains_key(&m));
-                if out.contains(&name) || info.mods & (mods::PRIVATE | mods::SELECTOR) != 0 || synthetic || info.scoped_private || name == crate::names::INIT {
+                if out.contains(&name) || info.mods & (mods::PRIVATE | mods::SELECTOR) != 0 || synthetic || info.imported_super_accessor() || info.scoped_private || name == crate::names::INIT {
                     continue;
                 }
                 let given = info.mods & mods::GIVEN != 0 || info.kind == SymKind::Given;

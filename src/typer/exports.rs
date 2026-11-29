@@ -1373,6 +1373,9 @@ impl<'a> Worker<'a> {
             let src_members = &self.syms.class(src).members;
             for &s in &info.member_order {
                 let sym = self.syms.sym(s);
+                if sym.imported_super_accessor() {
+                    continue;
+                }
                 let defined = own.map_or(false, |m| m.contains_key(&sym.name));
                 // What `src` defines under the name stands for what it inherits under it.
                 let overridden = inherited && src_members.contains_key(&sym.name);

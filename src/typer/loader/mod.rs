@@ -13,6 +13,7 @@ pub mod occurrences;
 pub mod places;
 mod provenance;
 pub mod shapes;
+mod super_accessors;
 pub(super) mod types;
 
 use super::profile::{About, Kind, Outcome};
@@ -100,6 +101,7 @@ pub struct Loaded {
     /// (`Worker::loader_done`): what a lookup outside the lock takes for "nothing to enter".
     files_done: SharedMap<CpFile, ()>,
     pub classes: SharedMap<ClassId, LClass>,
+    super_members: SharedMap<SymId, (Name, Option<u32>)>,
     pub syms: SharedMap<SymId, LSym>,
     pub aliases: SharedMap<AliasId, LAlias>,
     /// `scala.Predef`, whose members every file sees.
@@ -384,6 +386,7 @@ impl Loaded {
             product_synthetics: FxMap::default(),
             default_getters: FxMap::default(),
             synthetic_members: FxMap::default(),
+            super_members: SharedMap::default(),
             exported_members: FxMap::default(),
             declared_names: FxMap::default(),
             product_class_places: FxMap::default(),
@@ -1153,8 +1156,11 @@ impl<'a> Worker<'a> {
 
     /// A TASTy name as teq names it: `TastyUnpickler.readNameContents`' `UNIQUE` read back as its kind's derived name
     /// (`uniqueNameKindOfSeparator(separator)(original, num)`) for the kinds teq derives (`ContextBoundParamName`'s
-    /// `evidence$`, `WildcardParamName`'s `_$`, of no underlying name: `Interner::unique`), every other by its text.
+    /// `evidence$`, `WildcardParamName`'s `_$`, of no underlying name) and `SUPERACCESSOR` read by kind.
     pub(super) fn tasty_name(&self, tasty: &TastyFile, n: u32) -> Name {
+        if matches!(tasty.names.get(n as usize), Some(crate::tasty::TName::SuperAccessor(_))) {
+            return self.interner.super_accessor(&tasty.name(n));
+        }
         if let Some(crate::tasty::TName::Unique { separator, num, underlying: None }) = tasty.names.get(n as usize) {
             match tasty.simple(*separator) {
                 Some("evidence$") => return self.interner.unique("evidence$", *num),
@@ -1952,32 +1958,6 @@ impl<'a> Worker<'a> {
             }
             self.enter_loaded_member(c, lc.file, e, explicit_apply);
         }
-        // A trait of another module that calls members through `super` has their accessors
-        // in its pickle: the classes of this build that mix it in bind them, as for the
-        // program's own traits (`Worker::bind_mixin_supers`).
-        if kind == ClassKind::Trait && self.loaded.as_ref().map_or(false, |l| l.is_product_class(c)) {
-            let tasty = self.tasty(lc.file);
-            // A getter's accessor (`super$T$$m$default$N`) names the member and its parameter.
-            let called: Vec<(Name, Option<u32>)> = sig
-                .index
-                .members
-                .iter()
-                .filter(|e| e.tag == tags::DEFDEF && e.flags.has(tags::ARTIFACT))
-                .filter_map(|e| super_accessor_member(&tasty, e.name))
-                .map(|(n, getter)| (self.interner.intern(&n), getter))
-                .collect();
-            for (name, getter) in called {
-                let parents: Vec<TypeId> = self.syms.class(c).parents.clone();
-                let found = parents.iter().rev().find_map(|&p| self.find_member(p, name).map(|(m, _)| m));
-                if let Some(m) = found {
-                    let calls = self.mixin_supers.entry(c).or_default();
-                    let call = crate::tir::SuperCall { member: m, getter };
-                    if !calls.contains(&call) {
-                        calls.push(call);
-                    }
-                }
-            }
-        }
         if self.syms.class(c).base_types.len() > 1 {
             self.mark_members_meeting_inherited(c);
             self.join_unrelated_inherited(c);
@@ -2025,6 +2005,9 @@ impl<'a> Worker<'a> {
             self.syms.class_mut(c).has_statements |= has_statements;
         }
         self.syms.class_mut(c).state().set(Completion::Done);
+        if kind == ClassKind::Trait && product_class {
+            self.import_super_accessors(c, lc.file, &sig.index.members);
+        }
         // The names the members go by in JavaScript are settled before any call to them is
         // walked: the reach dispatches by name, and a watch session's later builds meet the
         // names as settled. They are settled once the outermost completion is done, since
@@ -2506,7 +2489,13 @@ impl<'a> Worker<'a> {
     fn enter_loaded_member(&mut self, c: ClassId, file: u32, e: &Entry, explicit_apply: bool) {
         let tasty = self.tasty(file);
         let f = e.flags;
-        if f.has(tags::ARTIFACT) || f.has(tags::OBJECT) {
+        let super_member = if e.tag == tags::DEFDEF && !e.has_body && (f.has(tags::ARTIFACT) || f.has(tags::SCALA2SUPERACCESSOR))
+            && self.syms.class(c).kind == ClassKind::Trait {
+            super_accessor_member(&tasty, e.name)
+        } else {
+            None
+        };
+        if ((f.has(tags::ARTIFACT) || f.has(tags::SCALA2SUPERACCESSOR)) && super_member.is_none()) || f.has(tags::OBJECT) {
             return;
         }
         let product = self.loaded.as_ref().map_or(false, |l| l.cp.is_products(l.file(file).cp));
@@ -2526,7 +2515,7 @@ impl<'a> Worker<'a> {
         // `apply`: a member of the companion (`Desugar.classDef`), which constructs with the
         // companion's own enclosing instance, and which a jar's bodies call on the companion,
         // its `this` included.
-        if f.has(tags::SYNTHETIC) && !f.has(tags::CASEACCESSOR) {
+        if f.has(tags::SYNTHETIC) && !f.has(tags::CASEACCESSOR) && super_member.is_none() {
             let supplied = match tasty.simple(e.name) {
                 // A product's is a member of its companion, as `Desugar.classDef` makes it; a
                 // library's static case companion's stands for the constructor, as before.
@@ -2608,6 +2597,11 @@ impl<'a> Worker<'a> {
             info.member_order.retain(|&m| Some(m) != object);
         }
         let sym = self.syms.new_sym(name, kind, m, Owner::Class(c), file_id, None, Span::default());
+        if let Some((name, getter)) = super_member {
+            self.syms.sym_mut(sym).mark_imported_super_accessor();
+            let name = self.interner.intern(&name);
+            self.loaded_mut().super_members.insert(sym, (name, getter));
+        }
         // `@uncheckedOverride` marks it as an override for a class that inherits it (`RefChecks.isMarkedOverride`).
         self.syms.sym_mut(sym).unchecked_override = e.unchecked_override;
         // An abstract var is read through its getter (`typer::setters`).
@@ -3550,6 +3544,11 @@ fn package_segment(seg: &str) -> std::borrow::Cow<'_, str> {
 /// The member a super accessor `super$a$b$C$$m` calls: `m`.
 fn super_accessor_member(tasty: &TastyFile, n: crate::tasty::NameRef) -> Option<(String, Option<u32>)> {
     let crate::tasty::TName::SuperAccessor(u) = tasty.names.get(n as usize)? else { return None };
+    match tasty.names.get(*u as usize)? {
+        crate::tasty::TName::Expanded(..) => {}
+        crate::tasty::TName::DefaultGetter(e, _) if matches!(tasty.names.get(*e as usize), Some(crate::tasty::TName::Expanded(..))) => {}
+        _ => return None,
+    }
     Some(unexpanded_super_member(tasty, *u))
 }
 

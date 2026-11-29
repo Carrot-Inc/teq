@@ -480,7 +480,7 @@ pub struct SymInfo {
     /// Whether the method has a name of its own in the output, and that name: an alternative of an
     /// overloaded name.
     pub dispatch: Dispatch,
-    completion_flags: u8,
+    flags: u8,
 }
 
 /// What a value export's forwarder reaches: its qualifier, the path the clause's qualifier is
@@ -515,27 +515,37 @@ impl Forward {
 impl SymInfo {
     const COMPLETION_NOTED: u8 = 1;
     const GETTER_UNCHECKED_VARIANCE: u8 = 2;
+    const IMPORTED_SUPER_ACCESSOR: u8 = 4;
+
+    /// A bodyless super accessor declaration read from a trait's pickle.
+    pub fn imported_super_accessor(&self) -> bool {
+        self.flags & Self::IMPORTED_SUPER_ACCESSOR != 0
+    }
+
+    pub fn mark_imported_super_accessor(&mut self) {
+        self.flags |= Self::IMPORTED_SUPER_ACCESSOR;
+    }
 
     /// Whether the completion of the signature recorded a demand of another completion or a
     /// report of its own (`DiagOwner::sig`): a later reader depends on what it demanded, as a
     /// reader of a completed denotation does on its completer's work (`Worker::demand_sig_read`).
     pub fn completion_noted(&self) -> bool {
-        self.completion_flags & Self::COMPLETION_NOTED != 0
+        self.flags & Self::COMPLETION_NOTED != 0
     }
 
     /// The completed default getter returned its parameter type under `@uncheckedVariance`.
     pub fn getter_unchecked_variance(&self) -> bool {
-        self.completion_flags & Self::GETTER_UNCHECKED_VARIANCE != 0
+        self.flags & Self::GETTER_UNCHECKED_VARIANCE != 0
     }
 
     pub fn set_completed_sig(&mut self, sig: Arc<MethodSig>, noted: bool, getter_unchecked_variance: bool) {
         self.sig = Some(sig);
-        self.completion_flags &= Self::COMPLETION_NOTED;
+        self.flags &= !Self::GETTER_UNCHECKED_VARIANCE;
         if noted {
-            self.completion_flags |= Self::COMPLETION_NOTED;
+            self.flags |= Self::COMPLETION_NOTED;
         }
         if getter_unchecked_variance {
-            self.completion_flags |= Self::GETTER_UNCHECKED_VARIANCE;
+            self.flags |= Self::GETTER_UNCHECKED_VARIANCE;
         }
     }
 
@@ -1614,7 +1624,7 @@ impl Symbols {
             synthetic: false,
             default_getter: false,
             dispatch: Dispatch::UNKNOWN,
-            completion_flags: 0,
+            flags: 0,
         }))
     }
 

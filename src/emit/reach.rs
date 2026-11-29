@@ -813,7 +813,11 @@ fn compute_now(typer: &mut Worker, array_seq: Option<ClassId>, js_visible: bool,
 fn rounds<'a, T: Typing<'a>>(t: &mut T, mut w: Walker, setup: &mut Setup, lap: &mut crate::measure::Lap, stop: &dyn Fn() -> bool) -> Option<(Reach, Walker)> {
     if setup.js_visible {
         let w0 = t.w();
-        w.reach.js_names = setup.exported.iter().map(|&s| w0.interner.get(w0.syms.sym(s).name).to_string()).collect();
+        w.reach.js_names = setup.exported.iter()
+            .map(|&s| w0.syms.sym(s))
+            .filter(|sym| !sym.imported_super_accessor())
+            .map(|sym| w0.interner.get(sym.name).to_string())
+            .collect();
     }
     w.library = t.w().loaded.is_some();
     w.products = t.w().open_world;

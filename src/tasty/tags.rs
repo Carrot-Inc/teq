@@ -69,6 +69,8 @@ pub const SPLITCLAUSE: u8 = 46;
 pub const TRACKED: u8 = 47;
 pub const SUBMATCH: u8 = 48;
 pub const INTO: u8 = 49;
+/// Private to the in-memory Scala 2 transcode.
+pub const SCALA2SUPERACCESSOR: u8 = 50;
 
 pub const SHAREDTERM: u8 = 60;
 pub const SHAREDTYPE: u8 = 61;
@@ -200,6 +202,7 @@ pub fn is_modifier(tag: u8) -> bool {
             | ENUM
             | LOCAL
             | SYNTHETIC
+            | SCALA2SUPERACCESSOR
             | ARTIFACT
             | MUTABLE
             | FIELDACCESSOR

@@ -242,51 +242,70 @@ impl TastyFile {
     }
 
     pub fn write_name(&self, name: NameRef, out: &mut String) {
+        self.write_name_parts(name, out);
+    }
+
+    /// Append the name and return where its last component starts (Names.split).
+    fn write_name_parts(&self, name: NameRef, out: &mut String) -> usize {
+        let start = out.len();
         let Some(n) = self.names.get(name as usize) else {
             out.push_str("<bad name>");
-            return;
+            return start;
         };
         match n {
-            TName::Simple(_) => out.push_str(self.simple(name).unwrap_or("<bad utf8>")),
+            TName::Simple(_) => {
+                out.push_str(self.simple(name).unwrap_or("<bad utf8>"));
+                start
+            }
             TName::Qualified(a, b) => self.write_joined(*a, ".", *b, out),
             TName::Expanded(a, b) => self.write_joined(*a, "$$", *b, out),
             TName::ExpandPrefix(a, b) => self.write_joined(*a, "$", *b, out),
             TName::Unique { separator, num, underlying } => {
-                if let Some(u) = underlying {
-                    self.write_name(*u, out);
-                }
+                let last = underlying.map_or(start, |u| self.write_name_parts(u, out));
                 self.write_name(*separator, out);
                 out.push_str(&num.to_string());
+                last
             }
             TName::DefaultGetter(u, index) => {
-                self.write_name(*u, out);
+                let last = self.write_name_parts(*u, out);
                 out.push_str("$default$");
                 out.push_str(&(index + 1).to_string());
+                last
             }
             TName::SuperAccessor(u) => {
-                out.push_str("super$");
-                self.write_name(*u, out);
+                let last = self.write_name_parts(*u, out);
+                out.insert_str(last, "super$");
+                if last > start && out[start..].contains(['<', '>']) {
+                    let sanitized = out[start..].replace(['<', '>'], "$");
+                    out.replace_range(start.., &sanitized);
+                }
+                last
             }
             TName::InlineAccessor(u) => {
                 out.push_str("inline$");
                 self.write_name(*u, out);
+                start
             }
             TName::ObjectClass(u) => {
-                self.write_name(*u, out);
+                let last = self.write_name_parts(*u, out);
                 out.push('$');
+                last
             }
             TName::BodyRetainer(u) => {
-                self.write_name(*u, out);
+                let last = self.write_name_parts(*u, out);
                 out.push_str("$retainedBody");
+                last
             }
-            TName::Signed { original, .. } => self.write_name(*original, out),
+            TName::Signed { original, .. } => self.write_name_parts(*original, out),
         }
     }
 
-    fn write_joined(&self, a: NameRef, sep: &str, b: NameRef, out: &mut String) {
+    fn write_joined(&self, a: NameRef, sep: &str, b: NameRef, out: &mut String) -> usize {
         self.write_name(a, out);
         out.push_str(sep);
+        let last = out.len();
         self.write_name(b, out);
+        last
     }
 
     /// The name without what marks it as the class of an object or as one of several overloads.

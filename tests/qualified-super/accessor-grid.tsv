@@ -1,0 +1,131 @@
+producer	kind	certain	base stage	base exit	base output	scalac stage	scalac exit	scalac output
+2.13.18	class	A, B	run	0	left,right	run	0	left,right
+2.13.18	primitive	I, J	run	0	left,right	run	0	left,right
+2.13.18	string	java.lang.String, A	run	0	left,right	run	0	left,right
+2.13.18	unit	scala.runtime.BoxedUnit, A	run	0	left,right	run	0	left,right
+2.13.18	any	java.lang.Object, A	run	0	left,right	run	0	left,right
+2.13.18	anyref	java.lang.Object, A	run	0	left,right	run	0	left,right
+2.13.18	null	free, I	run	0	left,right	run	0	left,right
+2.13.18	nothing	free, I	run	0	left,right	run	0	left,right
+2.13.18	applied	scala.collection.immutable.List, scala.collection.immutable.Vector	run	0	left,right	run	0	left,right
+2.13.18	tuple	scala.Tuple2, scala.Tuple3	run	0	left,right	run	0	left,right
+2.13.18	function	scala.Function1, scala.Function2	run	0	left,right	run	0	left,right
+2.13.18	by_name	free, B	run	0	left,right	run	0	left,right
+2.13.18	repeated	free, B	run	0	left,right	run	0	left,right
+2.13.18	intersection	{A, Z}, {B, Z}	run	0	left,right	run	0	left,right
+2.13.18	union	free, free				producer	1	"Library.scala:11: error: not found: type |\n  def f(x: A1 | A2): String = ""left""\n              ^\nLibrary.scala:12: error: not found: type |\n  def f(x: B1 | B2): String = ""right""\n              ^\nLibrary.scala:15: error: not found: type |\n  def both: String = super.f(null.asInstanceOf[A1 | A2]) + "","" + super.f(null.asInstanceOf[B1 | B2])\n                                                  ^\nLibrary.scala:15: error: not found: type |\n  def both: String = super.f(null.asInstanceOf[A1 | A2]) + "","" + super.f(null.asInstanceOf[B1 | B2])\n                                                                                              ^\n4 errors\nCompilation failed"
+2.13.18	singleton	free, free	run	0	left,right	run	0	left,right
+2.13.18	constant	free, free	run	0	left,right	run	0	left,right
+2.13.18	refinement	free, free	run	0	left,right	run	0	left,right
+2.13.18	existential	scala.collection.immutable.List, scala.collection.immutable.Vector	run	0	left,right	run	0	left,right
+2.13.18	value_class	I, J	run	0	left,right	run	0	left,right
+2.13.18	abstract_member	A, B	run	0	left,right	run	0	left,right
+2.13.18	method_parameter	A, B	run	0	left,right	run	0	left,right
+2.13.18	higher_kinded	free, free	run	0	left,right	run	0	left,right
+2.13.18	annotation	free, free	run	0	left,right	run	0	left,right
+2.13.18	match_type	free, free				producer	1	Library.scala:5: error: ';' expected but 'match' found.\nobject Types { type M[X] = X match { case A => A }; type N[X] = X match { case B => B } }\n                             ^\nLibrary.scala:5: error: ';' expected but 'match' found.\nobject Types { type M[X] = X match { case A => A }; type N[X] = X match { case B => B } }\n                                                                  ^\n2 errors\nCompilation failed
+2.13.18	this_type	free, A				producer	1	"Library.scala:12: error: overloaded method f with alternatives:\n  (x: grid_this_type.A)String <and>\n  (x: Calls.this.type)String\n cannot be applied to (grid_this_type.Calls)\n  def both: String = super.f(this) + "","" + super.f(null.asInstanceOf[A])\n                           ^\n1 error\nCompilation failed"
+2.13.18	java_raw	java.util.List, java.util.Map	run	0	left,right	run	0	left,right
+2.13.18	java_generic_array	java.lang.Object[], java.lang.String[]	run	0	left,right	run	0	left,right
+2.13.18	bound_cycle	free, free				producer	1	"Library.scala:6: error: cyclic aliasing or subtyping involving type P\ntrait Parent[P <: Q, Q <: P] {\n             ^\nLibrary.scala:11: error: cyclic aliasing or subtyping involving type P\ntrait Calls[P <: Q, Q <: P] extends Parent[P, Q] {\n            ^\nLibrary.scala:12: error: ambiguous reference to overloaded definition,\nboth method f in trait Parent of type (x: Q): String\nand  method f in trait Parent of type (x: P): String\nmatch argument types (P)\n  def both: String = super.f(null.asInstanceOf[P]) + "","" + super.f(null.asInstanceOf[Q])\n                           ^\n3 errors\nCompilation failed"
+2.13.18	unbounded	java.lang.Object, A	run	0	left,right	run	0	left,right
+2.13.18	refined_method	free, free	run	0	left,right	run	0	left,right
+2.13.18	refined_implicit_method	free, free	run	0	left,right	run	0	left,right
+2.13.18	bound_class	A, B	run	0	left,right	run	0	left,right
+2.13.18	array_bound_class	A[], B[]	run	0	left,right	run	0	left,right
+2.13.18	bound_any	java.lang.Object, A	run	0	left,right	run	0	left,right
+2.13.18	array_bound_any	free, A[]	run	0	left,right	run	0	left,right
+2.13.18	bound_anyref	java.lang.Object, A	run	0	left,right	run	0	left,right
+2.13.18	array_bound_anyref	java.lang.Object[], A[]	run	0	left,right	run	0	left,right
+2.13.18	bound_anyval	free, A	run	0	left,right	run	0	left,right
+2.13.18	array_bound_anyval	free, A[]	run	0	left,right	run	0	left,right
+2.13.18	bound_matchable	free, A				producer	1	Library.scala:6: error: not found: type Matchable\ntrait Parent[P <: Matchable, Q <: A] {\n                  ^\nLibrary.scala:11: error: not found: type Matchable\ntrait Calls[P <: Matchable, Q <: A] extends Parent[P, Q] {\n                 ^\n2 errors\nCompilation failed
+2.13.18	array_bound_matchable	free, A[]				producer	1	Library.scala:6: error: not found: type Matchable\ntrait Parent[P <: Matchable, Q <: A] {\n                  ^\nLibrary.scala:11: error: not found: type Matchable\ntrait Calls[P <: Matchable, Q <: A] extends Parent[P, Q] {\n                 ^\n2 errors\nCompilation failed
+2.13.18	bound_singleton	free, A	run	0	left,right	run	0	left,right
+2.13.18	array_bound_singleton	free, A[]	run	0	left,right	run	0	left,right
+2.13.18	bound_universal	Universal, A	run	0	left,right	run	0	left,right
+2.13.18	array_bound_universal	free, A[]	run	0	left,right	run	0	left,right
+2.13.18	bound_null	free, A	run	0	left,right	run	0	left,right
+2.13.18	array_bound_null	free, A[]	run	0	left,right	run	1	"Exception in thread ""main"" java.lang.AbstractMethodError: Receiver class Mixed does not define or inherit an implementation of the resolved method 'abstract java.lang.String grid_array_bound_null$Calls$$super$f(java.lang.Object[])' of interface grid_array_bound_null.Calls.\n\tat grid_array_bound_null.Calls.both(Library.scala:12)\n\tat grid_array_bound_null.Calls.both$(Library.scala:12)\n\tat Mixed.both(Client.scala:2)\n\tat Main$.main(Client.scala:6)\n\tat Main.main(Client.scala)"
+2.13.18	bound_nothing	free, A	run	0	left,right	run	0	left,right
+2.13.18	array_bound_nothing	free, A[]	run	0	left,right	run	1	"Exception in thread ""main"" java.lang.AbstractMethodError: Receiver class Mixed does not define or inherit an implementation of the resolved method 'abstract java.lang.String grid_array_bound_nothing$Calls$$super$f(java.lang.Object[])' of interface grid_array_bound_nothing.Calls.\n\tat grid_array_bound_nothing.Calls.both(Library.scala:12)\n\tat grid_array_bound_nothing.Calls.both$(Library.scala:12)\n\tat Mixed.both(Client.scala:2)\n\tat Main$.main(Client.scala:6)\n\tat Main.main(Client.scala)"
+2.13.18	bound_primitive	I, J	run	0	left,right	run	0	left,right
+2.13.18	array_bound_primitive	free, A[]	run	0	left,right	run	0	left,right
+2.13.18	bound_value_class	I, J	run	0	left,right	run	0	left,right
+2.13.18	array_bound_value_class	free, A[]	run	0	left,right	run	0	left,right
+2.13.18	bound_intersection	{A, Z}, {B, Z}	run	0	left,right	run	0	left,right
+2.13.18	array_bound_intersection	free, free	run	0	left,right	run	0	left,right
+2.13.18	bound_recursive	A, B	run	0	left,right	run	0	left,right
+2.13.18	bound_prefix	free, free	run	0	left,right	run	0	left,right
+2.13.18	array_class	A[], B[]	run	0	left,right	run	0	left,right
+2.13.18	array_primitive	I[], J[]	run	0	left,right	run	0	left,right
+2.13.18	array_string	java.lang.String[], A[]	run	0	left,right	run	0	left,right
+2.13.18	array_applied	free, free	run	0	left,right	run	0	left,right
+2.13.18	array_value_class	free, free	run	0	left,right	run	0	left,right
+2.13.18	array_abstract_member	A[], B[]	run	0	left,right	run	0	left,right
+2.13.18	array_intersection	free, free	run	0	left,right	run	0	left,right
+3.8.4	class	A, B	run	0	left,right	run	0	left,right
+3.8.4	primitive	I, J	run	0	left,right	run	0	left,right
+3.8.4	string	java.lang.String, A	run	0	left,right	run	0	left,right
+3.8.4	unit	scala.runtime.BoxedUnit, A	run	0	left,right	run	0	left,right
+3.8.4	any	java.lang.Object, A	run	0	left,right	run	0	left,right
+3.8.4	anyref	java.lang.Object, A	run	0	left,right	run	0	left,right
+3.8.4	null	free, I	run	0	left,right	run	0	left,right
+3.8.4	nothing	free, I	run	1	"Exception in thread ""main"" java.lang.ClassCastException: Cannot cast to scala.Nothing\n\tat grid_nothing.Calls.both(Library.scala:12)\n\tat Main$.main(Client.scala:6)\n\tat TeqMain.main(Unknown Source)"	run	1	"Exception in thread ""main"" java.lang.ClassCastException: Cannot cast to scala.Nothing\n\tat grid_nothing.Calls.both(Library.scala:12)\n\tat grid_nothing.Calls.both$(Library.scala:11)\n\tat Mixed.both(Client.scala:2)\n\tat Main$.main(Client.scala:6)\n\tat Main.main(Client.scala)"
+3.8.4	applied	scala.collection.immutable.List, scala.collection.immutable.Vector	run	0	left,right	run	0	left,right
+3.8.4	tuple	scala.Tuple2, scala.Tuple3	run	0	left,right	run	0	left,right
+3.8.4	function	scala.Function1, scala.Function2	run	0	left,right	run	0	left,right
+3.8.4	by_name	free, B	run	0	left,right	run	0	left,right
+3.8.4	repeated	free, B	run	0	left,right	run	0	left,right
+3.8.4	intersection	{A, Z}, {B, Z}	run	0	left,right	run	0	left,right
+3.8.4	union	free, free	run	0	left,right	run	0	left,right
+3.8.4	singleton	free, free	run	0	left,right	run	0	left,right
+3.8.4	constant	free, free	run	0	left,right	run	0	left,right
+3.8.4	refinement	free, free	run	0	left,right	run	0	left,right
+3.8.4	existential	scala.collection.immutable.List, scala.collection.immutable.Vector	run	0	left,right	run	0	left,right
+3.8.4	value_class	I, J	run	0	left,right	run	0	left,right
+3.8.4	abstract_member	A, B	run	0	left,right	run	0	left,right
+3.8.4	method_parameter	A, B	run	0	left,right	run	0	left,right
+3.8.4	higher_kinded	free, free	run	0	left,right	run	0	left,right
+3.8.4	annotation	free, free	run	0	left,right	run	0	left,right
+3.8.4	match_type	free, free	run	0	left,right	run	0	left,right
+3.8.4	this_type	free, A	run	1	"Exception in thread ""main"" java.lang.NoSuchMethodError: 'java.lang.String java.lang.Object.f(grid_this_type.Calls)'\n\tat Mixed.grid_this_type$Calls$$super$f(Client.scala)\n\tat grid_this_type.Calls.both(Library.scala:12)\n\tat Main$.main(Client.scala:6)\n\tat TeqMain.main(Unknown Source)"	run	0	left,right
+3.8.4	java_raw	java.util.List, java.util.Map	run	0	left,right	run	0	left,right
+3.8.4	java_generic_array	java.lang.Object[], java.lang.String[]	run	0	left,right	run	0	left,right
+3.8.4	bound_cycle	free, free				producer	1	-- [E140] Cyclic Error: Library.scala:6:13 \n6 |trait Parent[P <: Q, Q <: P] {\n  |             ^\n  |illegal cyclic type reference: upper bound Q of type P refers back to the type itself\n  |\n  | Run with -explain-cyclic for more details.\n-- [E140] Cyclic Error: Library.scala:11:12 \n11 |trait Calls[P <: Q, Q <: P] extends Parent[P, Q] {\n   |            ^\n   |illegal cyclic type reference: upper bound Q of type P refers back to the type itself\n   |\n   | Run with -explain-cyclic for more details.\n2 errors found\nCompilation failed
+3.8.4	unbounded	java.lang.Object, A	run	0	left,right	run	0	left,right
+3.8.4	refined_method	free, free	run	0	left,right	run	0	left,right
+3.8.4	refined_implicit_method	free, free	run	0	left,right	run	0	left,right
+3.8.4	bound_class	A, B	run	0	left,right	run	0	left,right
+3.8.4	array_bound_class	A[], B[]	run	0	left,right	run	0	left,right
+3.8.4	bound_any	java.lang.Object, A	run	0	left,right	run	0	left,right
+3.8.4	array_bound_any	free, A[]	run	0	left,right	run	0	left,right
+3.8.4	bound_anyref	java.lang.Object, A	run	0	left,right	run	0	left,right
+3.8.4	array_bound_anyref	java.lang.Object[], A[]	run	0	left,right	run	0	left,right
+3.8.4	bound_anyval	free, A	run	0	left,right	run	0	left,right
+3.8.4	array_bound_anyval	free, A[]	run	0	left,right	run	0	left,right
+3.8.4	bound_matchable	free, A	run	0	left,right	run	0	left,right
+3.8.4	array_bound_matchable	free, A[]	run	0	left,right	run	0	left,right
+3.8.4	bound_singleton	free, A	run	0	left,right	run	0	left,right
+3.8.4	array_bound_singleton	free, A[]	run	0	left,right	run	0	left,right
+3.8.4	bound_universal	Universal, A	run	0	left,right	run	0	left,right
+3.8.4	array_bound_universal	free, A[]	run	0	left,right	run	0	left,right
+3.8.4	bound_null	free, A	run	0	left,right	run	0	left,right
+3.8.4	array_bound_null	free, A[]	run	0	left,right	run	0	left,right
+3.8.4	bound_nothing	free, A	run	1	"Exception in thread ""main"" java.lang.ClassCastException: Cannot cast to scala.Nothing\n\tat grid_bound_nothing.Calls.both(Library.scala:12)\n\tat Main$.main(Client.scala:6)\n\tat TeqMain.main(Unknown Source)"	run	1	"Exception in thread ""main"" java.lang.ClassCastException: Cannot cast to scala.Nothing\n\tat grid_bound_nothing.Calls.both(Library.scala:12)\n\tat grid_bound_nothing.Calls.both$(Library.scala:11)\n\tat Mixed.both(Client.scala:2)\n\tat Main$.main(Client.scala:6)\n\tat Main.main(Client.scala)"
+3.8.4	array_bound_nothing	free, A[]	run	0	left,right	run	0	left,right
+3.8.4	bound_primitive	I, J	run	0	left,right	run	0	left,right
+3.8.4	array_bound_primitive	free, A[]	run	0	left,right	run	0	left,right
+3.8.4	bound_value_class	I, J	run	0	left,right	run	0	left,right
+3.8.4	array_bound_value_class	free, A[]	run	0	left,right	run	0	left,right
+3.8.4	bound_intersection	{A, Z}, {B, Z}	run	0	left,right	run	0	left,right
+3.8.4	array_bound_intersection	free, free	run	0	left,right	run	0	left,right
+3.8.4	bound_recursive	A, B	run	0	left,right	run	0	left,right
+3.8.4	bound_prefix	free, free	run	0	left,right	run	0	left,right
+3.8.4	array_class	A[], B[]	run	0	left,right	run	0	left,right
+3.8.4	array_primitive	I[], J[]	run	0	left,right	run	0	left,right
+3.8.4	array_string	java.lang.String[], A[]	run	0	left,right	run	0	left,right
+3.8.4	array_applied	free, free	run	0	left,right	run	0	left,right
+3.8.4	array_value_class	free, free	run	0	left,right	run	0	left,right
+3.8.4	array_abstract_member	A[], B[]	run	0	left,right	run	0	left,right
+3.8.4	array_intersection	free, free	run	0	left,right	run	0	left,right

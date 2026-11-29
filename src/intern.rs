@@ -80,6 +80,7 @@ pub struct Interner {
     full_chunks: UnsafeCell<Vec<String>>,
     /// The derived names made (`unique`), by separator and number: the writer's, under the lock.
     unique: UnsafeCell<Vec<(&'static str, u32, Name)>>,
+    super_accessors: UnsafeCell<FxMap<&'static str, Name>>,
 }
 
 unsafe impl Sync for Interner {}
@@ -95,6 +96,7 @@ impl Interner {
             chunk: UnsafeCell::new(String::with_capacity(CHUNK_SIZE)),
             full_chunks: UnsafeCell::new(Vec::new()),
             unique: UnsafeCell::new(Vec::new()),
+            super_accessors: UnsafeCell::new(FxMap::default()),
         };
         crate::names::prefill(&mut i);
         i
@@ -134,6 +136,26 @@ impl Interner {
         let n = Name(self.add_slot(&format!("{}{}", separator, num)));
         made.push((separator, num, n));
         n
+    }
+
+    /// A `SuperAccessorName` (NameKinds.scala 386) has a distinct identity from a written identifier.
+    #[cold]
+    pub fn super_accessor(&self, text: &str) -> Name {
+        let _held = self.serial.hold();
+        // SAFETY: all accesses to the map hold the writer's lock.
+        let names = unsafe { &mut *self.super_accessors.get() };
+        if let Some(&name) = names.get(text) {
+            return name;
+        }
+        let name = Name(self.add_slot(text));
+        names.insert(self.strs.get(name.0 as usize).text, name);
+        name
+    }
+
+    pub fn has_super_accessors(&self) -> bool {
+        let _held = self.serial.hold();
+        // SAFETY: read under the same lock as `super_accessor`.
+        unsafe { !(*self.super_accessors.get()).is_empty() }
     }
 
     /// Every derived name (`unique`) with its separator and number: what a merge of this interner's names into another

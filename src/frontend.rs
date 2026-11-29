@@ -482,7 +482,9 @@ pub fn uses_quotes(asts: &Asts, files: &[SourceFile]) -> bool {
 /// The names of a parser thread's interner `local` as the build's interner `into` has them: a derived name (a
 /// placeholder's `WildcardParamName`, an evidence's `ContextBoundParamName`: `Interner::unique`, dotty's `UniqueName`
 /// whatever the build holds) made again of its kind, every other by its text.
+/// Only the loader makes super accessor names, on the build's interner.
 fn merge_names(local: &Interner, into: &Interner) -> Vec<Name> {
+    debug_assert!(!local.has_super_accessors(), "only the loader makes super accessor names, on the build's interner");
     let mut map: Vec<Option<Name>> = vec![None; local.len()];
     for (separator, num, n) in local.derived_names() {
         map[n.0 as usize] = Some(into.unique(separator, num));
@@ -611,6 +613,18 @@ mod tests {
         assert_eq!(build.unique_parts(placeholder), Some(("_$", 0)));
         assert!(parsed[0].lambda_params.iter().any(|p| p.name == placeholder));
         assert!(!parsed[0].lambda_params.iter().any(|p| p.name == written));
+    }
+
+    #[test]
+    fn merged_accessor_spelling_stays_a_written_name() {
+        let local = Interner::new();
+        let text = "T$$super$f";
+        let written = local.intern(text);
+        let build = Interner::new();
+        let accessor = build.super_accessor(text);
+        let map = merge_names(&local, &build);
+        assert_eq!(map[written.0 as usize], build.intern(text));
+        assert_ne!(map[written.0 as usize], accessor);
     }
 
     #[test]

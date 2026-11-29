@@ -1080,6 +1080,9 @@ impl<'a> Worker<'a> {
                     return;
                 }
                 let Some(sym) = self.member_sym(cv, c, sig) else { return };
+                if self.imported_super_member(sym).is_some() {
+                    return;
+                }
                 let name = self.syms.sym(sym).name;
                 let span = cv.line(&format!("def {}", self.name_ref(name)));
                 cv.definition = format!("the body of {}.{}", self.class_path(c), self.name_ref(name));

@@ -40,6 +40,8 @@ enum NameKey {
     Simple(String),
     Qualified(u32, u32),
     ObjectClass(u32),
+    Pair(u8, u32, u32),
+    SuperAccessor(u32),
 }
 
 struct Writer<'a> {
@@ -247,6 +249,21 @@ impl<'a> Writer<'a> {
                     write_nat(&mut names, body.len() as u64);
                     names.extend_from_slice(&body);
                 }
+                NameKey::Pair(tag, a, b) => {
+                    let mut body = Vec::new();
+                    write_nat(&mut body, *a as u64);
+                    write_nat(&mut body, *b as u64);
+                    names.push(*tag);
+                    write_nat(&mut names, body.len() as u64);
+                    names.extend_from_slice(&body);
+                }
+                NameKey::SuperAccessor(u) => {
+                    let mut body = Vec::new();
+                    write_nat(&mut body, *u as u64);
+                    names.push(t::name::SUPERACCESSOR);
+                    write_nat(&mut names, body.len() as u64);
+                    names.extend_from_slice(&body);
+                }
                 NameKey::ObjectClass(u) => {
                     let mut body = Vec::new();
                     write_nat(&mut body, *u as u64);
@@ -312,9 +329,12 @@ impl<'a> Writer<'a> {
     fn skipped(&self, s: &LocalSym) -> bool {
         let name = self.p.name(s.name);
         let is_method = s.flags & f::METHOD != 0;
+        if is_method && s.flags & f::SUPERACCESSOR != 0 {
+            return false;
+        }
         name.ends_with(' ')
             || name.starts_with('<') && name != "<init>"
-            || s.flags & (f::BRIDGE | f::SPECIALIZED | f::SUPERACCESSOR | f::ARTIFACT | f::MACRO | f::EXPANDEDNAME) != 0
+            || s.flags & (f::BRIDGE | f::SPECIALIZED | f::ARTIFACT | f::MACRO | f::EXPANDEDNAME) != 0
             || s.flags & f::PARAMACCESSOR != 0
             || (s.flags & f::PRIVATE != 0 && s.within.is_none() && name != "<init>" && s.tag != pk::CLASSSYM && self.syms.contains_key(&s.owner))
             || name.ends_with("$extension")
@@ -669,9 +689,38 @@ impl<'a> Writer<'a> {
         });
     }
 
+    // Scala2Unpickler 474-486 unmangles the accessor and expands it in its declaring owner.
+    fn super_accessor(&mut self, s: &LocalSym) -> u32 {
+        let mut parts = Vec::new();
+        let mut owner = Some(s.owner);
+        while let Some(sym) = owner {
+            let part = self.p.name(self.p.sym_name(sym));
+            if !matches!(part, "<root>" | "_root_" | "<empty>") {
+                parts.push(self.simple(&decode_name(part)));
+            }
+            owner = self.p.owner_of(sym);
+        }
+        let mut parts = parts.into_iter().rev();
+        let first = parts.next().unwrap_or_else(|| self.simple("<empty>"));
+        let prefix = parts.fold(first, |p, n| self.name_id(NameKey::Pair(t::name::EXPANDPREFIX, p, n)));
+        let name = self.p.name(s.name);
+        let member = name.strip_prefix("super$").unwrap_or(name);
+        let getter = member.rsplit_once("$default$").and_then(|(m, i)| Some((m, i.parse::<u32>().ok()?.checked_sub(1)?)));
+        let n = self.simple(&decode_name(getter.map_or(member, |(m, _)| m)));
+        let expanded = self.name_id(NameKey::Pair(t::name::EXPANDED, prefix, n));
+        let inner = getter.map_or(expanded, |(_, i)| self.name_id(NameKey::Pair(t::name::DEFAULTGETTER, expanded, i)));
+        self.name_id(NameKey::SuperAccessor(inner))
+    }
+
     fn def(&mut self, i: u32, ctor: bool) {
         let s = self.syms[&i].clone();
-        let name = if ctor { self.simple("<init>") } else { self.simple(&self.source_name(s.name)) };
+        let name = if ctor {
+            self.simple("<init>")
+        } else if s.flags & f::SUPERACCESSOR != 0 {
+            self.super_accessor(&s)
+        } else {
+            self.simple(&self.source_name(s.name))
+        };
         self.define(i);
         self.sized(t::DEFDEF, |w| {
             w.nat(name);
@@ -716,7 +765,7 @@ impl<'a> Writer<'a> {
             } else {
                 w.ty(info);
             }
-            if s.flags & f::DEFERRED == 0 {
+            if s.flags & (f::DEFERRED | f::SUPERACCESSOR) == 0 {
                 w.byte(t::ELIDED);
                 if ctor {
                     w.unit();
@@ -748,7 +797,7 @@ impl<'a> Writer<'a> {
         let fl = s.flags;
         let qualified = s.within.filter(|&w| self.p.is_sym(w) && self.p.tag(w) != pk::NONESYM);
         if qualified.is_none() {
-            if fl & f::PRIVATE != 0 {
+            if fl & f::PRIVATE != 0 && fl & f::SUPERACCESSOR == 0 {
                 self.byte(t::PRIVATE);
             }
             if fl & f::PROTECTED != 0 {
@@ -757,7 +806,8 @@ impl<'a> Writer<'a> {
         }
         let class = matches!(kind, Kind::Class | Kind::ModuleClass);
         let trait_ = class && fl & f::TRAIT != 0;
-        let simple: [(u64, u8, bool); 9] = [
+        let simple: [(u64, u8, bool); 10] = [
+            (f::SUPERACCESSOR, t::SCALA2SUPERACCESSOR, kind == Kind::Term),
             (f::ABSTRACT, t::ABSTRACT, class && !trait_),
             (f::FINAL, t::FINAL, kind != Kind::Module),
             (f::SEALED, t::SEALED, class),

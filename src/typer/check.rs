@@ -797,7 +797,7 @@ impl<'a> Worker<'a> {
         self.note_mixin_super_call(c, crate::tir::SuperCall { member: m, getter: Some(index) });
     }
 
-    fn note_mixin_super_call(&mut self, c: ClassId, call: crate::tir::SuperCall) {
+    pub(super) fn note_mixin_super_call(&mut self, c: ClassId, call: crate::tir::SuperCall) {
         let mut shared = self.shared_class(c).then(|| self.shared_mixin_supers.lock().unwrap_or_else(|e| e.into_inner()));
         let calls = match &mut shared {
             Some(shared) => shared.entry(c).or_default(),
@@ -10076,7 +10076,7 @@ Here are two possible ways to resolve this:
                 at.copied()
             } {
                 // A deferred given is implemented by the search, or reported there.
-                if !self.is_abstract_member(m) || self.is_deferred_given(m) {
+                if !self.is_abstract_member(m) || self.is_deferred_given(m) || self.imported_super_member(m).is_some() {
                     continue;
                 }
                 // FirstTransform.scala:62-63 (3.8.4) drops Deferred from every @native method.

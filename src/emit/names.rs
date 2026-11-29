@@ -358,7 +358,9 @@ impl Renames {
             let c = ClassId(i as u32);
             if reach.classes.get(i).copied().unwrap_or(false) && primitive_trait(c) {
                 for &m in &info.member_order {
-                    kept.insert(member_name(m), ());
+                    if !syms.sym(m).imported_super_accessor() {
+                        kept.insert(member_name(m), ());
+                    }
                 }
             }
         }
@@ -370,6 +372,10 @@ impl Renames {
             }
             for &m in info.member_order.iter().chain(info.ctor_syms.iter().flatten()) {
                 let sym = syms.sym(m);
+                // A super forwarder takes its name from the call in the trait.
+                if sym.imported_super_accessor() {
+                    continue;
+                }
                 // A concrete var's setter has no output: its call is the var's assignment.
                 // The val of a companion the typer made that nothing reads has no output either.
                 let unread_companion = crate::tir::is_desugared_companion_val(syms, m) && !reach.fields_read[m.idx()] && !reach.init_read[m.idx()];
