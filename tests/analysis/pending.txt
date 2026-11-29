@@ -240,6 +240,12 @@ apptraitargs_a usedName stall.Tool Predef pending scalac Default
 apptraitblock_a usedName stall.Tool Nothing pending teq Default
 apptraitblock_a usedName stall.Tool Null pending teq Default
 apptraitblock_b Use$package start pending
+arrayboundedabi_b usedName arrayboundedabi.Use AnyRef pending scalac Default
+arrayobjectoverload_b arrayobjectoverload.Use$package run pending
+arrayobjectoverload_b usedName arrayobjectoverload.Use$package AnyRef pending scalac Default
+arrayoverload_b arrayoverload.Use$package run pending
+arrayoverload_b usedName arrayoverload.Use$package AnyRef pending scalac Default
+arrayprimitiveabi_b usedName arrayprimitiveabi.Use Nothing pending teq Default
 basic_a binaryDependency ma.Rect java.lang.String pending scalac jrt:/modules/java.base/java/lang/String.class,A.scala,DependencyByMemberRef
 basic_a usedName ma.Base Any pending scalac Default
 basic_a usedName ma.Rect AnyRef pending scalac Default
@@ -483,6 +489,21 @@ castinline_b usedName cib.Main$package x$proxy3 pending scalac Default
 castinline_b usedName cib.Main$package x$proxy4 pending scalac Default
 castinline_b usedName cib.Main$package x$proxy5 pending scalac Default
 castinline_b usedName cib.Main$package x$proxy6 pending scalac Default
+chaininlineaccess_a chaininlineaccess.Cell read pending
+chaininlineaccess_a usedName chaininlineaccess.Cell plus pending scalac Default
+chaininlineaccess_b chaininlineaccess.Mid read pending
+chaininlineaccess_c usedName chaininlineaccess.Use Cell_this pending scalac Default
+chaininlineaccess_c usedName chaininlineaccess.Use c$proxy1 pending scalac Default
+chaininlineaccess_c usedName chaininlineaccess.Use inline$plus pending scalac Default
+chaininlineaccess_c usedName chaininlineaccess.Use plus pending teq Default
+chaininlineprivate_b chaininlineprivate.Mid read pending
+chaininlineprivate_b usedName chaininlineprivate.Mid doubled pending scalac Default
+chaininlineprivate_c usedName chaininlineprivate.Use Mid_this pending scalac Default
+chaininlinereexport_a chaininlinereexport.A read pending
+chaininlinereexport_a usedName chaininlinereexport.A value pending scalac Default
+chaininlinereexport_b chaininlinereexport.Mid viaB pending
+chaininlinereexport_c usedName chaininlinereexport.Use inline$value pending scalac Default
+chaininlinereexport_c usedName chaininlinereexport.Use value pending teq Default
 classconstantchain_a usedName cca.Tags classOf pending scalac Default
 classconstantchain_b ccb.Use$package run pending
 cloneoverload_a usedName cloneoverload.C Any pending scalac Default
@@ -676,6 +697,13 @@ concretesetter_b usedName csb.Main$package x$1 pending scalac Default
 constantproducts_a binaryDependency constantproducts.T scala.Int pending teq jar:scala-library,Lib.scala,DependencyByMemberRef
 constantproducts_a usedName constantproducts.T Int pending teq Default
 constantproducts_b usedName constantproducts.Main T pending teq Default
+contextresultbridge_a contextresultbridge.CD c pending
+contextresultbridge_a contextresultbridge.CT c pending
+contextresultbridge_a usedName contextresultbridge.CD annotation pending teq Default
+contextresultbridge_a usedName contextresultbridge.CD scala pending teq Default
+contextresultbridge_a usedName contextresultbridge.CT annotation pending teq Default
+contextresultbridge_a usedName contextresultbridge.CT scala pending teq Default
+contextresultbridge_b usedName contextresultbridge.Use apply pending scalac Default
 copyextractors_a usedName pa.Code x$1 pending teq Default
 copyextractors_a usedName pa.Item AnyRef pending scalac Default
 copyextractors_b binaryDependency pb.Use scala.Some pending teq jar:scala-library,Use.scala,DependencyByMemberRef
@@ -1634,6 +1662,24 @@ erasureabi_b usedName eb.Use$package BV pending scalac Default
 erasureabi_b usedName eb.Use$package C pending scalac Default
 erasureabi_b usedName eb.Use$package D pending scalac Default
 erasureabi_b usedName eb.Use$package U pending scalac Default
+erasurearity23_a binaryDependency erasurearity23.Lib scala.PolyFunction pending scalac jar:scala-library,Lib.scala,DependencyByMemberRef
+erasurearity23_a usedName erasurearity23.Lib A pending scalac Default
+erasurearity23_a usedName erasurearity23.Lib PolyFunction pending scalac Default
+erasurearity23_b binaryDependency erasurearity23.Use scala.PolyFunction pending scalac jar:scala-library,Use.scala,DependencyByMemberRef
+erasurearity23_b usedName erasurearity23.Use PolyFunction pending scalac Default
+erasureerasedformal_a erasureerasedformal.Lib <header> pending
+erasureerasedformal_a erasureerasedformal.Lib Lib pending
+erasureerasedformal_a erasureerasedformal.Lib add pending
+erasureerasedformal_a erasureerasedformal.Proof <header> pending
+erasureerasedformal_a erasureerasedformal.Proof Proof pending
+erasureerasedformal_b erasureerasedformal.Use <header> pending
+erasureerasedformal_b erasureerasedformal.Use Use pending
+erasurenarrowconstant_a erasurenarrowconstant.Lib small pending
+erasurenarrowconstant_a erasurenarrowconstant.Lib wide pending
+erasurenarrowconstant_b binaryDependency erasurenarrowconstant.Use scala.Int pending teq jar:scala-library,Use.scala,DependencyByMemberRef
+erasurenarrowconstant_b usedName erasurenarrowconstant.Use Int pending teq Default
+erasurenarrowconstant_b usedName erasurenarrowconstant.Use byte2int pending teq Default
+erasurenarrowconstant_b usedName erasurenarrowconstant.Use short2int pending teq Default
 erasureoverride_a binaryDependency oa.Tr scala.Predef$ pending scalac jar:scala-library,Lib.scala,DependencyByMemberRef
 erasureoverride_a binaryDependency oa.Tr scala.Tuple2 pending teq jar:scala-library,Lib.scala,DependencyByMemberRef
 erasureoverride_a binaryDependency oa.Types scala.$times$colon pending scalac jar:scala-library,Lib.scala,DependencyByMemberRef
@@ -1657,6 +1703,10 @@ erasureoverride_b usedName ob.Sub asInstanceOf pending teq Default
 erasureoverride_b usedName ob.Use$package C pending scalac Default
 erasureoverride_b usedName ob.Use$package Types pending scalac Default
 erasureoverride_b usedName ob.Use$package U pending scalac Default
+erasureprefixbound_a usedName erasureprefixbound.Lib A pending teq Default
+erasureprefixbound_a usedName erasureprefixbound.Lib Any pending teq Default
+erasureprefixbound_b usedName erasureprefixbound.Use A pending teq Default
+erasureprimitivebound_a usedName erasureprimitivebound.Lib Any pending teq Default
 expandanon_a binaryDependency eaa.Hello java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,Hello.scala,LocalDependencyByInheritance
 expandanon_a classDependency eaa.Hello Make$$anon$1tklgbb_127$hjffzn_187 pending teq DependencyByMemberRef
 expandanon_a classDependency eaa.Hello Make$$anon$1tklgbb_127$hjffzn_233 pending teq DependencyByMemberRef
@@ -3906,6 +3956,7 @@ inlinetoplevelpath_b usedName itpb.Use$package + pending teq Default
 innercreators_b binaryDependency ib.Use ia.T pending teq products:innercreators_a/ia/T.class,Use.scala,DependencyByMemberRef
 innercreators_b ib.Ob make pending
 innercreators_b usedName ib.Use T pending teq Default
+innersecondary_b innersecondary.Use$package run pending
 intersectionmeet_main imm.Main$package run pending
 intersectionmeet_main usedName imm.Main$package apply pending scalac Default
 jarvalueclass_a binaryDependency jva.Mac scala.quoted.FromExpr$StringFromExpr pending teq jar:scala-library,Mac.scala,DependencyByMemberRef
@@ -4143,6 +4194,10 @@ ledgerwrapped_b binaryDependency lwb.Use scala.Tuple2$ pending scalac jar:scala-
 ledgerwrapped_b binaryDependency lwb.Use scala.package$ pending scalac jar:scala-library,Use.scala,DependencyByMemberRef
 ledgerwrapped_b usedName lwb.Use package pending scalac Default
 ledgerwrapped_b usedName lwb.Use scala;Tuple2;init; pending teq Default
+literalaccessor_a literalaccessor.C read pending
+literalaccessor_a usedName literalaccessor.C h pending scalac Default
+literalaccessor_b literalaccessor.Use$package run pending
+literalaccessor_b usedName literalaccessor.Use$package C_this pending scalac Default
 loaded_member_alias_override_a lmao.lib.Abstract inlined pending
 loaded_member_alias_override_a lmao.lib.Aliased <header> pending
 loaded_member_alias_override_a lmao.lib.Aliased Aliased pending
@@ -5193,6 +5248,21 @@ namedtuplesize_b usedName ntb.B$package x pending teq Default
 namedtuplesize_b usedName ntb.B$package x$proxy1 pending scalac Default
 namedtuplesize_b usedName ntb.B$package x$proxy2 pending scalac Default
 namedtuplesize_b usedName ntb.B$package xs pending teq Default
+nestedaccessordecoy_a nestedaccessordecoy.Outer$Q$.D read pending
+nestedaccessordecoy_a nestedaccessordecoy.Outer$Q$.Mid$$Inner read pending
+nestedaccessordecoy_a usedName nestedaccessordecoy.Outer$Q$.Mid$$Inner a$$b pending scalac Default
+nestedaccessordecoy_a usedName nestedaccessordecoy.Outer$Q$.Mid$$Inner inline$nestedaccessordecoy$Outer$Q$Mid$$Inner$$a$$b pending teq Default
+nestedaccessordecoy_a usedName nestedaccessordecoy.Outer$Q$.Mid$$Inner nestedaccessordecoy$Outer$Q$Mid$$Inner$$inline$a$$b pending scalac Default
+nestedaccessordecoy_b nestedaccessordecoy.Use$package run pending
+nestedaccessordecoy_b usedName nestedaccessordecoy.Use$package Mid$$Inner pending teq Default
+nestedaccessordecoy_b usedName nestedaccessordecoy.Use$package Mid$$Inner_this pending scalac Default
+nestedaccessordecoy_b usedName nestedaccessordecoy.Use$package nestedaccessordecoy$Outer$Q$Mid$$Inner$$inline$a$$b pending scalac Default
+nestedaccessordollars_a nestedaccessordollars.Outer$Q$.D read pending
+nestedaccessordollars_a nestedaccessordollars.Outer$Q$.Mid$$Inner read pending
+nestedaccessordollars_a usedName nestedaccessordollars.Outer$Q$.Mid$$Inner a$$b pending scalac Default
+nestedaccessordollars_a usedName nestedaccessordollars.Outer$Q$.Mid$$Inner inline$nestedaccessordollars$Outer$Q$Mid$$Inner$$a$$b pending teq Default
+nestedaccessordollars_a usedName nestedaccessordollars.Outer$Q$.Mid$$Inner nestedaccessordollars$Outer$Q$Mid$$Inner$$inline$a$$b pending scalac Default
+nestedaccessordollars_b (no-analysis) - pending
 nestedbounds_c usedName nbd.End End$$anon$1rshle_270;_$$anon;init; pending teq Default
 nestedbounds_c usedName nbd.End nbd;End$;_$$anon;init; pending teq Default
 nestedbounds_c usedName nbd.End nbd;End$;_$_$$anon;_$$anon;init; pending scalac Default
@@ -5691,6 +5761,16 @@ overrideparamtrait_b run <header> pending
 overrideparamtrait_b run run pending
 packageobjectparallel_a outerpk.innerpkg.package Mult pending
 packageobjectparallel_b outerpk.innerpkg.Use$package main pending
+passingaccessor_a passingaccessor.Cell number pending
+passingaccessor_a passingaccessor.Read apply pending
+passingaccessor_a passingaccessor.Read inline$number$i1 pending
+passingaccessor_a usedName passingaccessor.Read Read pending scalac Default
+passingaccessor_a usedName passingaccessor.Read inline$number$i1 pending scalac Default
+passingaccessor_a usedName passingaccessor.Read x$0 pending scalac Default
+passingaccessor_b passingaccessor.Use$package run pending
+passingaccessor_b usedName passingaccessor.Use$package c$proxy1 pending scalac Default
+passingaccessor_b usedName passingaccessor.Use$package inline$number$i1 pending scalac Default
+passingaccessor_b usedName passingaccessor.Use$package number pending teq Default
 patdefsynthetic_a pds.Held $1$ pending
 patdefsynthetic_a pds.Held $2 pending
 patdefsynthetic_a pds.Held $2$ pending
@@ -6663,8 +6743,12 @@ sumordinal_b usedName Use$package MirroredMonoType pending scalac Default
 sumordinal_b usedName Use$package S pending scalac Default,PatMatTarget
 sumordinal_b usedName Use$package Tuple$package pending scalac Default
 sumordinal_b usedName Use$package Tuple2 pending teq Default
+superaccessorarray_a (no-analysis) - pending
+superaccessorarray_b (no-analysis) - pending
 superaccessorchain_b scb.Use$package run pending
 superaccessorgeneric_b sgb.Use$package run pending
+superaccessoroverload_a (no-analysis) - pending
+superaccessoroverload_b (no-analysis) - pending
 syntheticnamed_a binaryDependency snm.Api scala.Function1 pending teq jar:scala-library,Api.scala,DependencyByMemberRef
 syntheticnamed_a binaryDependency snm.Api scala.PolyFunction pending scalac jar:scala-library,Api.scala,DependencyByMemberRef
 syntheticnamed_a usedName snm.Api A pending scalac Default
@@ -6694,6 +6778,8 @@ syntheticunnamed_c binaryDependency snu.End scala.Function1 pending teq jar:scal
 syntheticunnamed_c binaryDependency snu.End scala.PolyFunction pending scalac jar:scala-library,End.scala,DependencyByMemberRef
 syntheticunnamed_c usedName snu.End Function1 pending teq Default
 syntheticunnamed_c usedName snu.End PolyFunction pending scalac Default
+targeterasure_a targeterasure.N f pending
+targeterasure_b targeterasure.Use$package run pending
 targetname_a binaryDependency tna.Vec java.lang.String pending scalac jrt:/modules/java.base/java/lang/String.class,Api.scala,DependencyByMemberRef
 targetname_a usedName tna.Vec AnyRef pending scalac Default
 targetname_a usedName tna.Vec String pending scalac Default
