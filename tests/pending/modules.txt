@@ -2,6 +2,7 @@ arraychaininline	arraychaininline classes
 companionprivateequality	classes, subset, jvm-run, scalac-b, scalac-run, over-scalac; queued: a companion's inline call of a private member, over the products and over a scalac-built library
 companionprivatenamed	classes, subset, jvm-run, scalac-b, scalac-run, over-scalac; queued: a companion's inline call of a private member, over the products and over a scalac-built library
 ctoraccess	ctoraccess bundle
+ctorgetterlocalnull	ctorgetterlocalnull members
 defaultsimpurereceiver	defaultsimpurereceiver js-run
 erasurearity23	erasurearity23 calls
 erasurebottomglb	erasurebottomglb calls

@@ -1004,7 +1004,7 @@ impl<'a> Gen<'a> {
     }
 
     /// `f` over a signature's erasure (`bottom_markers`).
-    fn in_signature<T>(&mut self, f: impl FnOnce(&mut Self) -> T) -> T {
+    pub(super) fn in_signature<T>(&mut self, f: impl FnOnce(&mut Self) -> T) -> T {
         let before = std::mem::replace(&mut self.bottom_markers, true);
         let out = f(self);
         self.bottom_markers = before;
@@ -4613,7 +4613,7 @@ impl<'a> Gen<'a> {
             let mut params = self.anon_ctor_params(c);
             let captures = params.len();
             params.extend(before);
-            let ret = self.default_getter_ret(self.ctor_clause_shape(c, via, i).1, |_| types[i].clone());
+            let ret = self.ctor_getter_shape(c, via, i, types).1;
             let desc = method_desc(&params, &ret);
             let getter = MethodRef { owner, owner_is_interface: false, name: format!("$lessinit$greater$default${}", n + i + 1), params, ret, desc, kind: Invoke::Static };
             return CtorDefault::Captured(captures, getter);
@@ -4629,22 +4629,9 @@ impl<'a> Gen<'a> {
             return CtorDefault::Jar(getter);
         }
         let params: Vec<ErasedType> = before.collect();
-        let ret = self.default_getter_ret(self.ctor_clause_shape(c, via, i).1, |_| types[i].clone());
+        let ret = self.ctor_getter_shape(c, via, i, types).1;
         let desc = method_desc(&params, &ret);
         CtorDefault::Static(MethodRef { owner, owner_is_interface: self.cx.is_interface(c), name, params, ret, desc, kind: Invoke::Static })
-    }
-
-    /// The type a default's getter returns where the typer gives it no type of its own: for a by-name parameter the
-    /// value, the erasure of the parameter's result type (`by_name`), as scalac's getter returns it and the caller's
-    /// thunk around the getter's call returns it; for any other the parameter's type (`param`). One rule for the
-    /// getters of a method (`Gen::default_getter_shape`) and of a constructor (`Gen::ctor_default_route`, the getters
-    /// `Gen::ctor_default_getters` and the companions' writers write), and for the type a constructor's default is
-    /// left as (`Gen::default_route`).
-    pub(super) fn default_getter_ret(&mut self, by_name: Option<TypeId>, param: impl FnOnce(&mut Self) -> ErasedType) -> ErasedType {
-        match by_name {
-            Some(t) => self.erase(t),
-            None => param(self),
-        }
     }
 
     /// Where the clause of the declared parameter `i` of `c`'s primary constructor, or of its secondary constructor
@@ -4657,12 +4644,21 @@ impl<'a> Gen<'a> {
         }
     }
 
-    /// The getter of default `i` on the companion `module` of `c`, as scalac's companion has
-    /// it: it takes the parameters of the clauses before the default's and returns the
-    /// parameter's type, a by-name parameter's value.
+    fn ctor_getter_shape(&mut self, c: ClassId, via: Option<SymId>, i: usize, types: &[ErasedType]) -> (usize, ErasedType) {
+        let (before, _) = self.ctor_clause_shape(c, via, i);
+        let cx = self.cx;
+        let nth = |clauses: &[ClauseSig]| clauses.iter().flat_map(|cl| cl.params.iter()).nth(i).map(|p| (p.ty, p.by_name));
+        let declared = match via {
+            Some(s) => cx.input.syms.sym(s).sig.as_ref().and_then(|sig| nth(&sig.clauses)),
+            None => nth(&cx.input.syms.class(c).ctor),
+        };
+        let of = via.map_or(DefaultOf::Ctor(c), DefaultOf::Method);
+        (before, self.ctor_getter_ret(of, i, declared, |_| types[i].clone()))
+    }
+
+    /// The companion's getter takes the parameters of the clauses before the default's.
     fn companion_getter(&mut self, module: Rc<str>, c: ClassId, via: Option<SymId>, i: usize, types: &[ErasedType]) -> MethodRef {
-        let (before, by_name) = self.ctor_clause_shape(c, via, i);
-        let ret = self.default_getter_ret(by_name, |_| types[i].clone());
+        let (before, ret) = self.ctor_getter_shape(c, via, i, types);
         let params = types[..before].to_vec();
         let desc = method_desc(&params, &ret);
         MethodRef { owner: module, owner_is_interface: false, name: format!("$lessinit$greater$default${}", i + 1), params, ret, desc, kind: Invoke::Virtual }
@@ -5027,10 +5023,7 @@ impl<'a> Gen<'a> {
         // own where the parameter's type names the method's type parameters (`a$default$1[A]:
         // String`), as scalac's class file has it; the parameter's otherwise.
         let own = self.cx.input.getters.and_then(|t| crate::typer::getters::getter_type(t, self.cx.input.syms, crate::tir::DefaultOf::Method(s), i)).filter(|&t| !self.cx.input.types.same(t, p.ty));
-        let ret = match own {
-            Some(t) => self.erase(t),
-            None => self.default_getter_ret(p.by_name.then_some(p.ty), |_| m.params[before + k].clone()),
-        };
+        let ret = self.default_getter_ret(own.or(p.by_name.then_some(p.ty)), |_| m.params[before + k].clone());
         GetterShape { index: before + k + 1, before, ret, by_name: p.by_name }
     }
 

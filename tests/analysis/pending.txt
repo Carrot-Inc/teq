@@ -684,11 +684,12 @@ copyextractors_b usedName pb.Use $1$ pending scalac Default
 copyextractors_b usedName pb.Use <byname> pending teq Default
 copyextractors_b usedName pb.Use Some pending teq Default
 copyextractors_b usedName pb.Use pa;Item;init; pending teq Default
-ctordefaultclauses_a cdc.Holder$.In $lessinit$greater$default$2 pending
 ctordefaultclauses_a usedName cdc.Holder$.In AnyRef pending scalac Default
 ctordefaultclauses_a usedName cdc.TopCase AnyRef pending scalac Default
 ctordefaultclauses_b usedName cdc.Main x$1 pending scalac Default
 ctordefaultclauses_b usedName cdc.Main y$1 pending scalac Default
+ctorgetterlocalnull_a usedName cgln.Lib AnyRef pending scalac Default
+ctorgetterlocalnull_b cglnuse.Use$package main pending
 ctororder_a usedName coa.A A pending scalac Default
 ctororder_a usedName coa.B B pending scalac Default
 ctororder_a usedName coa.B x$1 pending scalac Default
@@ -711,6 +712,7 @@ defaultgettersmember_a usedName lib.Lib $1$ pending scalac Default
 defaultgettersmember_b usedName Main $1$ pending scalac Default
 defaultgettersmember_b usedName Main $2$ pending scalac Default
 defaultgettersmember_b usedName Main $3$ pending scalac Default
+defaults_a (stale-mapping) da.Client query$default$2 default-getter-type pending
 defaultsgivenreceiver_b dgivuse.Use$package main pending
 defaultsgivenreceiver_b usedName dgivuse.Use$package a$1 pending scalac Default
 defaultsgivenreceiver_b usedName dgivuse.Use$package c$1 pending scalac Default
@@ -2430,7 +2432,6 @@ fpclassnoparams_a usedName a2.K C pending scalac Default
 fpclassnoparams_a usedName a2.K Object pending teq Default
 fpclassnoparams_a usedName a2.K a2;C;init; pending scalac Default
 fpclassnoparams_a usedName a2.K java;lang;Object;init; pending teq Default
-fpctorforms_a a2.ByN $lessinit$greater$default$1 pending
 fpctorforms_a a2.ByN b pending
 fpctorforms_a a2.JK <parents> pending
 fpctorforms_a a2.JK ArrayListSpliterator pending
@@ -3324,7 +3325,6 @@ genericdefaults_a (relation) libraryClasses jar:scala-library pending teq scala.
 genericdefaults_a binaryDependency gda.Box scala.Double pending scalac jar:scala-library,Defs.scala,DependencyByMemberRef
 genericdefaults_a binaryDependency gda.Defs java.lang.String pending scalac jrt:/modules/java.base/java/lang/String.class,Defs.scala,DependencyByMemberRef
 genericdefaults_a gda.Defs c$default$1 pending
-genericdefaults_a gda.Defs d$default$2 pending
 genericdefaults_a gda.Defs e$default$1 pending
 genericdefaults_a usedName gda.Box Double pending scalac Default
 genericdefaults_a usedName gda.Defs String pending scalac Default
@@ -5231,15 +5231,11 @@ nesteddefaults_a usedName nda.O.K AnyRef pending scalac Default
 nesteddefaults_b binaryDependency ndb.Use$package nda.O$K$$ pending teq products:nesteddefaults_a/nda/O.class,Use.scala,DependencyByMemberRef
 nesteddefaults_b ndb.Use$package run pending
 nesteddefaults_b usedName ndb.Use$package K$ pending teq Default
-nesteddefaultsbyname_a ndb2.Outer.Item $lessinit$greater$default$1 pending
 nesteddefaultsbyname_a ndb2.Outer.Item a pending
-nesteddefaultsbyname_a ndb2.Outer.Pair $lessinit$greater$default$2 pending
 nesteddefaultsbyname_a ndb2.Outer.Pair y pending
 nesteddefaultsbyname_a usedName ndb2.Outer.Item AnyRef pending scalac Default
 nesteddefaultsbyname_b binaryDependency ndb2.Main ndb2.Outer$Pair$$ pending teq products:nesteddefaultsbyname_a/ndb2/Outer.class,Main.scala,DependencyByMemberRef
 nesteddefaultsbyname_b usedName ndb2.Main Pair$ pending teq Default
-nesteddefaultsbynamechain_a ndbc.Outer.Item $lessinit$greater$default$1 pending
-nesteddefaultsbynamechain_a ndbc.Outer.Item $lessinit$greater$default$2 pending
 nesteddefaultsbynamechain_a ndbc.Outer.Item a pending
 nesteddefaultsbynamechain_a ndbc.Outer.Item b pending
 nesteddefaultsbynamechain_a usedName ndbc.Outer.Item AnyRef pending scalac Default

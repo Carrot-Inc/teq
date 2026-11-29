@@ -1,0 +1,3 @@
+# scalac 3.8.4's getter of the local class L's default (`x: A = null`, `A >: Null`): it returns the default's inferred
+# `Null`, erased in a signature to the runtime's `Null$`.
+a cgln/L\$\$[^/$]+ $lessinit$greater$default$1()Lscala/runtime/Null$;

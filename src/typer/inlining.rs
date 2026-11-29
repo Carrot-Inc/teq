@@ -1984,7 +1984,7 @@ impl<'a> Worker<'a> {
             if !self.syms.sym(sym).state().get().is_complete() {
                 return self.note_read_owner(from, sym);
             }
-            let noted = self.syms.sym(sym).completion_noted && self.sig_owner(sym).is_some();
+            let noted = self.syms.sym(sym).completion_noted() && self.sig_owner(sym).is_some();
             self.inlining.noted[i] = if noted { 1 } else { 2 };
         }
         if self.inlining.noted[i] != 1 {

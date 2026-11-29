@@ -34,13 +34,42 @@ pub struct GetterTable {
 /// writers give the getter as scalac's pickle and class file have it (`a$default$1[A]: String` of
 /// `x: A = "hi"`); none where no getter exists or it is not complete.
 pub(crate) fn getter_type(table: &GetterTable, syms: &Symbols, of: DefaultOf, index: usize) -> Option<TypeId> {
+    getter_result(table, syms, of, index).map(|(ty, _)| ty)
+}
+
+/// The completed result and whether `rhsType` annotated it with `@uncheckedVariance`.
+fn getter_result(table: &GetterTable, syms: &Symbols, of: DefaultOf, index: usize) -> Option<(TypeId, bool)> {
     let g = *table.of.get(&(of, index as u32))?;
     let info = syms.sym(g);
     let ret = info.sig.as_ref()?.ret;
-    (ret != ERROR).then_some(ret)
+    (ret != ERROR).then_some((ret, info.getter_unchecked_variance()))
 }
 
 impl<'a> Worker<'a> {
+    pub(crate) fn written_getter_result(&self, of: DefaultOf, index: usize, param: &ParamSig) -> (TypeId, bool) {
+        if let Some(result) = getter_result(&self.getters, &self.syms, of, index) {
+            return result;
+        }
+        // Namer.exportForwarders forwards the target getter as seen from the export path.
+        let mut current = of;
+        let mut target_index = index;
+        while let DefaultOf::Method(s) = current {
+            let Some(fwd) = self.syms.forward_of(s) else { break };
+            if let Some(pm) = fwd.path_method {
+                let leading = self.syms.sig(pm).clauses.iter().map(|c| c.params.len()).sum();
+                let Some(i) = target_index.checked_sub(leading) else { break };
+                target_index = i;
+            }
+            current = DefaultOf::Method(fwd.target);
+            if let Some((_, unchecked)) = getter_result(&self.getters, &self.syms, current, target_index) {
+                return (param.ty, unchecked);
+            }
+        }
+        // Without a completion, keep the parameter type. widenExpr rules out the
+        // annotated branch of Namer.rhsType for a by-name parameter.
+        (param.ty, !param.by_name)
+    }
+
     /// The getters of the program's members' defaults (`Desugar.addDefaultGetters`): a method's,
     /// a secondary constructor's and a class's primary constructor's. A block's method's defaults
     /// are typed with the block, which owns what they report and traverses them with the method.
@@ -164,8 +193,8 @@ impl<'a> Worker<'a> {
     /// getter's own owner (`DiagOwner::sig` at the default), its tree kept as the getter's
     /// initialiser for its method's record (`fill_getters`) and its type as the getter's
     /// signature (`rhsType`).
-    pub(super) fn complete_getter(&mut self, g: SymId, of: DefaultOf, index: u32) -> (MethodSig, bool) {
-        let Some(site) = self.getter_site(of, index as usize) else { return (MethodSig::value(ERROR), false) };
+    pub(super) fn complete_getter(&mut self, g: SymId, of: DefaultOf, index: u32) -> (MethodSig, bool, bool) {
+        let Some(site) = self.getter_site(of, index as usize) else { return (MethodSig::value(ERROR), false, false) };
         let owner = crate::source::DiagOwner::sig(site.file, self.syms.sym(g).span.start);
         let outer_owner = self.enter_owner(owner);
         let marks = (self.inlining.demands.len(), self.diags.items.len());
@@ -215,7 +244,7 @@ impl<'a> Worker<'a> {
             DefaultOf::Method(m) => super::context::Entered::Def(m),
             DefaultOf::Ctor(c) => super::context::Entered::Class(c),
         };
-        let (typed, ret) = self.where_made("getter", entered, |t| {
+        let (typed, ret, unchecked) = self.where_made("getter", entered, |t| {
             let outer_ctor = match ctor_outer {
                 Some(bound) => Some(std::mem::replace(&mut t.ctor_outer, Some(bound))),
                 None => None,
@@ -235,10 +264,10 @@ impl<'a> Worker<'a> {
         if self.forked && self.shared_sym(g) && self.syms.body_cells.claim(g.0) {
             self.publish_body(g);
         }
-        (MethodSig::value(ret), noted)
+        (MethodSig::value(ret), noted, unchecked)
     }
 
-    fn type_getter(&mut self, site: &GetterSite) -> (TExprId, TypeId) {
+    fn type_getter(&mut self, site: &GetterSite) -> (TExprId, TypeId, bool) {
         let owners_depth = self.sites.owners.len();
         match (site.member, site.class) {
             (Some(m), _) => self.sites.owners.push(SiteOwner::Sym(m)),
@@ -294,14 +323,14 @@ impl<'a> Worker<'a> {
             }
         }
         self.interpolate_open(var_mark, tp, Some(pt));
-        let ret = self.default_getter_result(pt, default_tp, tp);
+        let (ret, unchecked) = self.default_getter_result(pt, &site.param, tp);
         self.proto_vars = outer_proto;
         self.ext_scope = outer_ext_scope;
         self.env.frames.pop();
         self.sites.owners.truncate(owners_depth);
         self.plain_member = outer_plain;
         let stored = if site.param.by_name { self.prog.add(TExpr::Lambda(ast::ListRef::EMPTY, te)) } else { te };
-        (stored, ret)
+        (stored, ret, unchecked)
     }
 
     /// The companion object of the class `c`, which its constructor's getters are members of
@@ -489,23 +518,22 @@ impl<'a> Worker<'a> {
     /// `Namer.inferredResultType`'s `rhsType` for a default getter: the parameter's type where
     /// the approximation changed nothing and the default's type conforms to it, frozen; otherwise
     /// the default's type, widened as an inferred result is.
-    fn default_getter_result(&mut self, pt: TypeId, default_tp: TypeId, tp: TypeId) -> TypeId {
-        if pt == default_tp {
+    fn default_getter_result(&mut self, pt: TypeId, param: &ParamSig, tp: TypeId) -> (TypeId, bool) {
+        // `widenExpr` makes a by-name prototype distinct from its parameter's `ExprType`.
+        if !param.by_name && pt == param.ty {
             // The parameter's type itself where the default conforms to it, frozen (`frozen_<:<`).
             let mark = self.snapshot();
-            let conforms = self.is_sub(tp, default_tp);
+            let conforms = self.is_sub(tp, param.ty);
             self.rollback(&mark);
             if conforms {
-                return default_tp;
+                return (param.ty, true);
             }
         }
-        let t = self.solve_inferred(tp);
+        let t = self.fully_defined(tp);
+        let t = self.simplified(t);
         let t = self.widen_annotated_singleton(t);
-        if matches!(self.types.get(t), Type::Term(_) | Type::Select(..)) {
-            let widened = self.widen_path(t);
-            return self.widen_lit(widened);
-        }
-        self.widen_lit(t)
+        let t = if matches!(self.types.get(t), Type::Term(_) | Type::Select(..)) { self.widen_path(t) } else { t };
+        (self.widen_inferred(t, &[pt]), false)
     }
 
     /// The traversal reaches the getters of `of` (`Typer.typedStats` after the method, at the

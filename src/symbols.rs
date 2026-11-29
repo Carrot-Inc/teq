@@ -480,11 +480,7 @@ pub struct SymInfo {
     /// Whether the method has a name of its own in the output, and that name: an alternative of an
     /// overloaded name.
     pub dispatch: Dispatch,
-    /// Whether the completion of the signature recorded a demand of another completion or a
-    /// report of its own (`DiagOwner::sig`): a later reader depends on what it demanded, as a
-    /// reader of a completed denotation does on its completer's work (`Worker::demand_sig_read`).
-    /// Written before the signature is published.
-    pub completion_noted: bool,
+    completion_flags: u8,
 }
 
 /// What a value export's forwarder reaches: its qualifier, the path the clause's qualifier is
@@ -517,6 +513,32 @@ impl Forward {
 }
 
 impl SymInfo {
+    const COMPLETION_NOTED: u8 = 1;
+    const GETTER_UNCHECKED_VARIANCE: u8 = 2;
+
+    /// Whether the completion of the signature recorded a demand of another completion or a
+    /// report of its own (`DiagOwner::sig`): a later reader depends on what it demanded, as a
+    /// reader of a completed denotation does on its completer's work (`Worker::demand_sig_read`).
+    pub fn completion_noted(&self) -> bool {
+        self.completion_flags & Self::COMPLETION_NOTED != 0
+    }
+
+    /// The completed default getter returned its parameter type under `@uncheckedVariance`.
+    pub fn getter_unchecked_variance(&self) -> bool {
+        self.completion_flags & Self::GETTER_UNCHECKED_VARIANCE != 0
+    }
+
+    pub fn set_completed_sig(&mut self, sig: Arc<MethodSig>, noted: bool, getter_unchecked_variance: bool) {
+        self.sig = Some(sig);
+        self.completion_flags &= Self::COMPLETION_NOTED;
+        if noted {
+            self.completion_flags |= Self::COMPLETION_NOTED;
+        }
+        if getter_unchecked_variance {
+            self.completion_flags |= Self::GETTER_UNCHECKED_VARIANCE;
+        }
+    }
+
     /// The type alias a case class's field is declared as (`SymInfo::declared_alias_id`).
     pub fn declared_alias(&self) -> Option<AliasId> {
         self.declared_alias_id.checked_sub(1).map(AliasId)
@@ -1592,7 +1614,7 @@ impl Symbols {
             synthetic: false,
             default_getter: false,
             dispatch: Dispatch::UNKNOWN,
-            completion_noted: false,
+            completion_flags: 0,
         }))
     }
 

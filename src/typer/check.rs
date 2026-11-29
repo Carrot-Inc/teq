@@ -4146,9 +4146,9 @@ Here are two possible ways to resolve this:
     fn complete_sig_inner(&mut self, sym: SymId, file: FileId, def_id: Option<DefId>, owner: Owner, kind: SymKind, span: Span) -> Arc<MethodSig> {
         // A default's getter, a member of its own (`super::getters`).
         if let Some(&(of, index)) = self.getters.link.get(&sym) {
-            let (sig, noted) = self.complete_getter(sym, of, index);
+            let (sig, noted, unchecked) = self.complete_getter(sym, of, index);
             let sig = Arc::new(sig);
-            self.publish_sig_noted(sym, sig.clone(), noted);
+            self.publish_sig_noted(sym, sig.clone(), noted, unchecked);
             self.outermost_completion_done();
             return sig;
         }
@@ -4220,7 +4220,7 @@ Here are two possible ways to resolve this:
             self.leave_owner(outer, false);
         }
         let sig = Arc::new(sig);
-        self.publish_sig_noted(sym, sig.clone(), noted);
+        self.publish_sig_noted(sym, sig.clone(), noted, false);
         // What waited for the outermost completion runs once this signature is done.
         self.outermost_completion_done();
         sig
@@ -4244,12 +4244,12 @@ Here are two possible ways to resolve this:
     /// A type variable this worker instantiated is replaced by its instance first: another
     /// worker cannot follow it (`TVars`).
     fn publish_sig(&mut self, sym: SymId, sig: Arc<MethodSig>) {
-        self.publish_sig_noted(sym, sig, false)
+        self.publish_sig_noted(sym, sig, false, false)
     }
 
     /// `publish_sig`, with whether the completion recorded a demand or a report
     /// (`SymInfo::completion_noted`), published with the signature.
-    fn publish_sig_noted(&mut self, sym: SymId, sig: Arc<MethodSig>, noted: bool) {
+    fn publish_sig_noted(&mut self, sym: SymId, sig: Arc<MethodSig>, noted: bool, getter_unchecked_variance: bool) {
         let sig = if self.forked && self.shared_sym(sym) { self.zonked_sig(sig) } else { sig };
         #[cfg(debug_assertions)]
         if self.forked && self.shared_sym(sym) && crate::types::view::probing() {
@@ -4270,20 +4270,14 @@ Here are two possible ways to resolve this:
             let done = self.completion_done();
             self.with_loader_for(crate::measure::Hold::Publication, |w| {
                 let sig = w.published_sig(sig, "a shared symbol's signature (publish_sig)");
-                w.syms.sym_mut(sym).sig = Some(sig);
-                if noted {
-                    w.syms.sym_mut(sym).completion_noted = true;
-                }
+                w.syms.sym_mut(sym).set_completed_sig(sig, noted, getter_unchecked_variance && done == Completion::Done);
                 w.publish_class_bodies();
                 w.syms.sym(sym).state().set(done);
             });
         } else {
             let done = self.completion_done();
             let mut s = self.syms.sym_mut(sym);
-            s.sig = Some(sig);
-            if noted {
-                s.completion_noted = true;
-            }
+            s.set_completed_sig(sig, noted, getter_unchecked_variance && done == Completion::Done);
             s.state().set(done);
         }
     }

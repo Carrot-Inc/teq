@@ -8,7 +8,7 @@
 //! parameter of a lambda type by its binder's address and its position: nothing is inferred
 //! from a name.
 
-use crate::tir::synthetic;
+use crate::tir::{synthetic, DefaultOf};
 use super::buf::{Slot, TreeBuf};
 use super::names::{Names, SigParam};
 use super::{Product, Unit, UnitKind};
@@ -3192,7 +3192,7 @@ impl<'w, 'a> P<'w, 'a> {
             // parameters bound as the trait's base type binds them.
             let sig = self.w.member_sig_seen_from(m, c);
             if let Some(index) = call.getter {
-                self.super_getter_accessor(&full, &info, &sig, index as usize);
+                self.super_getter_accessor(&full, m, &info, &sig, index as usize);
                 continue;
             }
             let addr = self.buf.addr();
@@ -3214,9 +3214,10 @@ impl<'w, 'a> P<'w, 'a> {
 
     /// The accessor of `super.m$default$N` in a trait, beside the member's: abstract, an
     /// artifact, of the getter's shape (`superInfo`): the method's type parameters, the clauses
-    /// before the parameter's, its type `@uncheckedVariance`.
-    fn super_getter_accessor(&mut self, full: &str, info: &SymInfo, sig: &MethodSig, index: usize) {
-        let Some((declared_index, pos, ty)) = getter_place(self.w, info, sig, index) else { return };
+    /// before the parameter's, and the getter's result annotation.
+    fn super_getter_accessor(&mut self, full: &str, member: SymId, info: &SymInfo, sig: &MethodSig, index: usize) {
+        let Some((declared_index, pos, param)) = getter_place(self.w, info, sig, index) else { return };
+        let (_, unchecked) = self.w.written_getter_result(DefaultOf::Method(member), index, param);
         let order = declared_clause_order(self.w, info, sig);
         let declared: Vec<ClauseSig> = order.iter().map(|&i| sig.clauses[i].clone()).collect();
         let addr = self.buf.addr();
@@ -3227,8 +3228,7 @@ impl<'w, 'a> P<'w, 'a> {
         let tmark = self.tparams.len();
         let pmark = self.params.len();
         self.getter_params(&sig.tparams, &declared[..pos]);
-        self.mark_tree();
-        self.unchecked_variance(ty);
+        self.getter_result_tree(param.ty, unchecked);
         self.tparams.truncate(tmark);
         self.params.truncate(pmark);
         self.write_flags(&[ARTIFACT]);
@@ -4409,7 +4409,7 @@ impl<'w, 'a> P<'w, 'a> {
     }
 
     /// `m$default$N` for each parameter with a default, beside the method: the method's type
-    /// parameters and the clauses before the parameter's, its type `@uncheckedVariance`.
+    /// parameters and the clauses before the parameter's, with the completed getter's result.
     fn default_getters(&mut self, s: SymId, info: &SymInfo, sig: &MethodSig) {
         let name = self.name(info.name);
         // An inline method's defaults are its stored definition's, which a held body lacks.
@@ -4447,10 +4447,8 @@ impl<'w, 'a> P<'w, 'a> {
                     let default = typed.get(starts[ci] + k).copied().flatten();
                     // A getter is inline where its parameter is (`Desugar.defaultGetters`).
                     let inline = self.w.syms.sym(p.sym).mods & mods::INLINE != 0;
-                    // The getter's type as its completion gave it (`inferredResultType`), the
-                    // parameter's where nothing refers to the method's type parameters.
-                    let gty = crate::typer::getters::getter_type(&self.w.getters, &self.w.syms, crate::tir::DefaultOf::Method(s), starts[ci] + k).unwrap_or(p.ty);
-                    self.default_getter(&name, index, &sig.tparams, &declared[..pos], gty, self.canonical(gty) == self.canonical(p.ty), access, info.synthetic, exported, inline, producer, default);
+                    let (gty, unchecked) = self.w.written_getter_result(DefaultOf::Method(s), starts[ci] + k, p);
+                    self.default_getter(&name, index, &sig.tparams, &declared[..pos], gty, unchecked, access, info.synthetic, exported, inline, producer, default);
                 }
                 index += 1;
             }
@@ -4483,12 +4481,7 @@ impl<'w, 'a> P<'w, 'a> {
         // it (`inferredResultType`: `AnnotatedType(defaultTp, UncheckedVarianceAnnot)`), else the
         // default's own (`foo$default$1[T]: String` of `x: T = "abc"`), from which a downstream's
         // calls infer the method's type arguments.
-        self.mark_tree();
-        if unchecked {
-            self.unchecked_variance(ty);
-        } else {
-            self.ty(ty);
-        }
+        self.getter_result_tree(ty, unchecked);
         match default.filter(|_| producer == Producer::Default) {
             Some(e) => {
                 let mark = self.body_begin();
@@ -4524,7 +4517,16 @@ impl<'w, 'a> P<'w, 'a> {
         self.buf.end_length(len);
     }
 
-    /// `T @uncheckedVariance`, the type of a default getter.
+    fn getter_result_tree(&mut self, ty: TypeId, unchecked: bool) {
+        self.mark_tree();
+        if unchecked {
+            self.unchecked_variance(ty);
+        } else {
+            self.ty(ty);
+        }
+    }
+
+    /// `T @uncheckedVariance`, the annotated result of a default getter.
     fn unchecked_variance(&mut self, t: TypeId) {
         self.buf.byte(ANNOTATEDTYPE);
         let len = self.buf.begin_length();
@@ -5338,8 +5340,8 @@ impl<'w, 'a> P<'w, 'a> {
             for p in &clause.params {
                 if p.has_default {
                     let default = typed.get(index as usize).copied().flatten();
-                    let gty = crate::typer::getters::getter_type(&self.w.getters, &self.w.syms, crate::tir::DefaultOf::Ctor(k), index as usize).unwrap_or(p.ty);
-                    self.default_getter("<init>", index, &tparams, &clauses[..ci], gty, self.canonical(gty) == self.canonical(p.ty), access, false, false, false, Producer::Default, default);
+                    let (gty, unchecked) = self.w.written_getter_result(DefaultOf::Ctor(k), index as usize, p);
+                    self.default_getter("<init>", index, &tparams, &clauses[..ci], gty, unchecked, access, false, false, false, Producer::Default, default);
                 }
                 index += 1;
             }
@@ -5359,8 +5361,8 @@ impl<'w, 'a> P<'w, 'a> {
                 for p in &clause.params {
                     if p.has_default {
                         let default = typed.get(index as usize).copied().flatten();
-                        let gty = crate::typer::getters::getter_type(&self.w.getters, &self.w.syms, crate::tir::DefaultOf::Method(s), index as usize).unwrap_or(p.ty);
-                        self.default_getter("<init>", index, &tparams, &sig.clauses[..ci], gty, self.canonical(gty) == self.canonical(p.ty), access, false, false, false, Producer::Default, default);
+                        let (gty, unchecked) = self.w.written_getter_result(DefaultOf::Method(s), index as usize, p);
+                        self.default_getter("<init>", index, &tparams, &sig.clauses[..ci], gty, unchecked, access, false, false, false, Producer::Default, default);
                     }
                     index += 1;
                 }
@@ -8254,8 +8256,8 @@ thread_local! {
 /// right-associative extension's first explicit clause before its receiver's, as scalac's
 /// `paramss` hold them, every other method's in order.
 /// Where the parameter at `index` of `sig`, counted across its clauses, stands among the
-/// declared clauses (`declared_clause_order`): its getter's index, its clause's place, its type.
-pub(super) fn getter_place(w: &Worker, info: &SymInfo, sig: &MethodSig, index: usize) -> Option<(usize, usize, TypeId)> {
+/// declared clauses (`declared_clause_order`): its getter's index, its clause's place, the parameter.
+fn getter_place<'a>(w: &Worker, info: &SymInfo, sig: &'a MethodSig, index: usize) -> Option<(usize, usize, &'a ParamSig)> {
     let order = declared_clause_order(w, info, sig);
     let starts: Vec<usize> = sig.clauses.iter().scan(0, |acc, c| {
         let at = *acc;
@@ -8265,7 +8267,7 @@ pub(super) fn getter_place(w: &Worker, info: &SymInfo, sig: &MethodSig, index: u
     let ci = (0..sig.clauses.len()).find(|&ci| starts[ci] <= index && index < starts[ci] + sig.clauses[ci].params.len())?;
     let pos = order.iter().position(|&o| o == ci)?;
     let before: usize = order[..pos].iter().map(|&o| sig.clauses[o].params.len()).sum();
-    Some((before + index - starts[ci], pos, sig.clauses[ci].params[index - starts[ci]].ty))
+    Some((before + index - starts[ci], pos, &sig.clauses[ci].params[index - starts[ci]]))
 }
 
 pub(super) fn declared_clause_order(w: &Worker, info: &SymInfo, sig: &MethodSig) -> Vec<usize> {

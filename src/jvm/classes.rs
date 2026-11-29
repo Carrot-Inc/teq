@@ -3328,6 +3328,24 @@ impl<'a> Gen<'a> {
         self.lir.init(&ctor, &args)
     }
 
+    /// A getter returning its own type has method-signature erasure. Otherwise it uses the
+    /// JVM representation of its parameter.
+    pub(super) fn default_getter_ret(&mut self, result: Option<TypeId>, param: impl FnOnce(&mut Self) -> ErasedType) -> ErasedType {
+        match result {
+            Some(t) => self.in_signature(|g| g.erase(t)),
+            None => param(self),
+        }
+    }
+
+    /// The type a constructor's getter `i` returns, one rule for its writers and its call sites: the getter's own
+    /// completed type where it is not the parameter's (`Namer.inferredResultType`), else a by-name parameter's value,
+    /// else the parameter's representation (`declared`: the parameter's type and whether it is by-name).
+    pub(super) fn ctor_getter_ret(&mut self, of: DefaultOf, i: usize, declared: Option<(TypeId, bool)>, param: impl FnOnce(&mut Self) -> ErasedType) -> ErasedType {
+        let own = declared.and_then(|(ty, _)| self.cx.input.getters.and_then(|t| crate::typer::getters::getter_type(t, self.cx.input.syms, of, i)).filter(|&t| t != ty));
+        let by_name = declared.and_then(|(ty, by_name)| by_name.then_some(ty));
+        self.default_getter_ret(own.or(by_name), param)
+    }
+
     /// The defaults of a constructor of a class whose companion is not static (an inner or a
     /// local class), as static getters of the class: each takes what the class captures, then
     /// the parameters of the clauses before the default's own, as a companion's getter does.
@@ -3352,14 +3370,12 @@ impl<'a> Gen<'a> {
             before.extend(params[captures..upto.min(i)].iter().map(|&p| MethodParam::declared(Some(p), self.sym_type(p))));
             // The getter's type as the typer completed it (`Namer.inferredResultType`), the
             // parameter's where nothing refers to the class's type parameters.
-            let declared_ty = clauses.iter().flat_map(|c| c.params.iter()).nth(i - captures).map(|p| p.ty);
-            let own = of.and_then(|of| self.cx.input.getters.and_then(|t| crate::typer::getters::getter_type(t, self.cx.input.syms, of, i - captures))).filter(|&t| Some(t) != declared_ty);
-            let by_name_ty = super::gen::clause_shape(clauses, i - captures).1;
-            let ret = match own {
-                Some(t) => self.erase(t),
-                None => self.default_getter_ret(by_name_ty, |g| g.sym_type(params[i])),
+            let declared_param = clauses.iter().flat_map(|c| c.params.iter()).nth(i - captures).map(|p| (p.ty, p.by_name));
+            let ret = match of {
+                Some(of) => self.ctor_getter_ret(of, i - captures, declared_param, |g| g.sym_type(params[i])),
+                None => self.default_getter_ret(declared_param.and_then(|(ty, b)| b.then_some(ty)), |g| g.sym_type(params[i])),
             };
-            let by_name = by_name_ty.is_some();
+            let by_name = declared_param.is_some_and(|(_, b)| b);
             let types: Vec<ErasedType> = before.iter().map(|p| p.ty.clone()).collect();
             let flags = MethodFlags { is_static: true, ..MethodFlags::PUBLIC };
             self.held_context(flags, &format!("$lessinit$greater$default${}", i + 1), &method_desc(&types, &ret), &before, ret.clone(), &[d], MethodSite::default());

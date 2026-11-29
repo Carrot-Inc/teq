@@ -9,6 +9,7 @@ use super::names::*;
 use super::Cx;
 use super::names::encode;
 use crate::symbols::*;
+use crate::tir::DefaultOf;
 use crate::types::*;
 use std::rc::Rc;
 
@@ -818,7 +819,7 @@ impl<'a> Gen<'a> {
         // The captures after the enclosing instance are the companion's own fields.
         let clauses = syms.class(k).ctor.clone();
         let n = tc.captures;
-        self.inner_getters_of(tc.ctor_params[0], &tc.ctor_params[n..], &tc.ctor_defaults[n..], &clauses, outer, outer_of);
+        self.inner_getters_of(DefaultOf::Ctor(k), tc.ctor_params[0], &tc.ctor_params[n..], &tc.ctor_defaults[n..], &clauses, outer, outer_of);
         for &f in &tc.ctors {
             let fun = &cx.input.prog.funs[f.idx()];
             if !cx.input.reach.funs[f.idx()] || fun.defaults.iter().all(Option::is_none) || fun.params.is_empty() {
@@ -827,13 +828,13 @@ impl<'a> Gen<'a> {
             let clauses: Vec<ClauseSig> = syms.sym(fun.sym).sig.as_ref().map_or(Vec::new(), |sig| sig.clauses.clone());
             let declared: usize = clauses.iter().map(|cl| cl.params.len()).sum();
             let lead = fun.params.len().saturating_sub(declared).max(1);
-            self.inner_getters_of(fun.params[0], &fun.params[lead..], &fun.defaults, &clauses, outer, outer_of);
+            self.inner_getters_of(DefaultOf::Method(fun.sym), fun.params[0], &fun.params[lead..], &fun.defaults, &clauses, outer, outer_of);
         }
     }
 
     /// `inner_companion_default_getters` of one constructor: its enclosing instance `outer_sym`, its
     /// declared parameters and their defaults, parallel.
-    fn inner_getters_of(&mut self, outer_sym: SymId, params: &[SymId], defaults: &[Option<crate::tir::TExprId>], clauses: &[ClauseSig], outer: &ErasedType, outer_of: &dyn Fn(&mut Self) -> LirId) {
+    fn inner_getters_of(&mut self, of: DefaultOf, outer_sym: SymId, params: &[SymId], defaults: &[Option<crate::tir::TExprId>], clauses: &[ClauseSig], outer: &ErasedType, outer_of: &dyn Fn(&mut Self) -> LirId) {
         let mut start = 0;
         for cl in clauses {
             let before: Vec<(Option<SymId>, ErasedType)> = params[..start.min(params.len())].iter().map(|&p| (Some(p), self.sym_type(p))).collect();
@@ -841,7 +842,7 @@ impl<'a> Gen<'a> {
             for (j, p) in cl.params.iter().enumerate() {
                 let i = start + j;
                 let Some(d) = defaults.get(i).copied().flatten() else { continue };
-                let ret = self.default_getter_ret(p.by_name.then_some(p.ty), |g| g.sym_type(params[i]));
+                let ret = self.ctor_getter_ret(of, i, Some((p.ty, p.by_name)), |g| g.sym_type(params[i]));
                 let site = super::classes::MethodSite::default();
                 self.hold_member(MethodFlags::PUBLIC, &format!("$lessinit$greater$default${}", i + 1), &method_desc(&before_types, &ret), &before, ret.clone(), &[d], site, "inner companion's default getter", |g| {
                     let held = outer_of(g);
@@ -875,7 +876,8 @@ impl<'a> Gen<'a> {
                 }
                 let before: Vec<(Option<SymId>, ErasedType)> = tc.ctor_params[1..1 + start].iter().map(|&p| (Some(p), self.sym_type(p))).collect();
                 let before_types: Vec<ErasedType> = before.iter().map(|p| p.1.clone()).collect();
-                let ret = self.sym_type(tc.ctor_params[1 + i]);
+                let p = &cl.params[k];
+                let ret = self.ctor_getter_ret(DefaultOf::Ctor(c), i, Some((p.ty, p.by_name)), |g| g.sym_type(tc.ctor_params[1 + i]));
                 let getter = format!("$lessinit$greater$default${}", i + 1);
                 if self.plan.has_method(&getter, &method_desc(&before_types, &ret)) {
                     continue;
@@ -1191,7 +1193,7 @@ impl<'a> Gen<'a> {
         let clauses = syms.class(c).ctor.clone();
         // A local class's captures lead its parameters: its companion holds them as its own.
         let n = tc.captures;
-        self.companion_default_getters(&tc.ctor_params[n..], &tc.ctor_defaults[n..], &clauses);
+        self.companion_default_getters(DefaultOf::Ctor(c), &tc.ctor_params[n..], &tc.ctor_defaults[n..], &clauses);
         for &f in &tc.ctors {
             let fun = &cx.input.prog.funs[f.idx()];
             if !cx.input.reach.funs[f.idx()] || fun.defaults.iter().all(Option::is_none) {
@@ -1200,13 +1202,13 @@ impl<'a> Gen<'a> {
             let clauses: Vec<ClauseSig> = syms.sym(fun.sym).sig.as_ref().map_or(Vec::new(), |sig| sig.clauses.clone());
             let declared: usize = clauses.iter().map(|cl| cl.params.len()).sum();
             let lead = fun.params.len().saturating_sub(declared);
-            self.companion_default_getters(&fun.params[lead..], &fun.defaults, &clauses);
+            self.companion_default_getters(DefaultOf::Method(fun.sym), &fun.params[lead..], &fun.defaults, &clauses);
         }
     }
 
     /// A by-name parameter's getter returns the value, as a method's (`emit_fun`), which the
     /// constructor's caller passes as a thunk calling the getter.
-    fn companion_default_getters(&mut self, params: &[SymId], defaults: &[Option<crate::tir::TExprId>], clauses: &[ClauseSig]) {
+    fn companion_default_getters(&mut self, of: DefaultOf, params: &[SymId], defaults: &[Option<crate::tir::TExprId>], clauses: &[ClauseSig]) {
         let mut start = 0;
         for cl in clauses {
             let size = cl.params.len();
@@ -1215,7 +1217,7 @@ impl<'a> Gen<'a> {
             for i in start..(start + size).min(params.len()) {
                 let Some(d) = defaults.get(i).copied().flatten() else { continue };
                 let by_name = cl.params[i - start].by_name;
-                let ret = self.default_getter_ret(by_name.then_some(cl.params[i - start].ty), |g| g.sym_type(params[i]));
+                let ret = self.ctor_getter_ret(of, i, Some((cl.params[i - start].ty, by_name)), |g| g.sym_type(params[i]));
                 self.hold_member(MethodFlags::PUBLIC, &format!("$lessinit$greater$default${}", i + 1), &method_desc(&before_types, &ret), &before, ret.clone(), &[d], super::classes::MethodSite::default(), "companion's default getter", |g| {
                     let value = g.lower_default_value(d, by_name, &ret);
                     g.lir.ret(value)
