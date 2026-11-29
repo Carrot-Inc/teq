@@ -4252,7 +4252,10 @@ localcaseapply_a usedName lca.Mac lca;Mac$;_$Pair;init; pending scalac Default
 localcaseapply_a usedName lca.Mac lca;Mac$;_$Part;init; pending scalac Default
 localcaseapply_a usedName lca.Mac x$1 pending scalac Default
 localcaseapply_a usedName lca.Mac x$2 pending scalac Default
+localclass_a usedName lca.Shapes Any pending scalac Default
 localclass_b (stale-mapping) lcb.Use$package run annotation-tree pending
+localclass_b lcb.Use$package run pending
+localclass_b usedName lcb.Use$package toInt pending scalac Default
 localclasstrait_a usedName lct.Host $thisn1im7s_1217$proxy pending teq Default
 localclasstrait_a usedName lct.Host O$T$$$outer pending teq Default
 localclasstrait_a usedName lct.Host O;_$$anon;init; pending teq Default

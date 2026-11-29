@@ -10,7 +10,7 @@
 # class by its name and kind, definition by definition, and zinc's hashes of it (`apiHash`,
 # `extraHash`, the name hashes); the dependencies per referring class and part, exactly, and the
 # stored relations beside them. Documented mappings are in tests/analysis/expected.txt and
-# outstanding differences in tests/analysis/pending.txt. An unlisted or stale difference fails.
+# outstanding differences in tests/analysis/pending.txt. Compared projects fail on unlisted or stale records.
 # Cases marked `exact` allow only pending records. A teq build without a dump requires
 # `<project> (no-analysis) - pending`. Then tests/analysis/relations.txt: the hash of a name
 # that must change, or stay, from one project to another, on both sides. Before sbt starts,
@@ -23,7 +23,8 @@
 # fails, the suite fails.
 #
 #   tests/analysis.sh [--update [--add-new]] [case...]      TEQ names the binary (target/release/teq by default)
-#   --update removes stale pending records for the cases run; --add-new also records new ones.
+#   --update removes stale records. --add-new also records new ones.
+#   Whole runs carry skipped projects' records and mark unenumerated projects' records stale.
 #
 # The dumps and comparisons go to target/analysis-results/. The exit code says whether every
 # project passed.
@@ -76,6 +77,7 @@ fi
 tail -1 "$out/compare_test.txt"
 
 cases=()
+skipped=()
 if (( ${#selected[@]} )); then
   for c in "${selected[@]}"; do
     if [ -d "tests/modules/$c" ]; then cases+=("$root/tests/modules/$c"); else cases+=("$root/tests/analysis/cases/$c"); fi
@@ -85,11 +87,13 @@ else
     c=$(basename "$d")
     # A case whose downstream is refused by design (`expect-errors.txt`) has no analysis to
     # compare, and its failed compile would end sbt's batch.
-    [ -f "$d/expect-errors.txt" ] && continue
-    # a case tests/modules.sh expects to fail (tests/pending/modules.txt) has no analysis to compare
-    grep -q "^$c\([[:space:]]\|\$\)" tests/pending/modules.txt 2> /dev/null && continue
+    if [ -f "$d/expect-errors.txt" ] ||
+       grep -q "^$c\([[:space:]]\|\$\)" tests/pending/modules.txt 2> /dev/null; then
+      skipped+=("$d")
+      continue
+    fi
     cases+=("$root/tests/modules/$c")
-  done
+  done > "$out/skipped"
   for d in tests/analysis/cases/*/; do
     [ -d "$d" ] && cases+=("$root/${d%/}")
   done
@@ -97,7 +101,7 @@ fi
 
 # The projects of each case, in their order: a module case's modules, a plain case itself.
 projects=()
-for d in "${cases[@]}"; do
+case_projects() for d in "$@"; do
   c=$(basename "$d")
   found=0
   for m in a b c main; do
@@ -108,6 +112,12 @@ for d in "${cases[@]}"; do
   done
   [ $found = 0 ] && projects+=("$c")
 done
+for d in "${skipped[@]}"; do
+  case_projects "$d"
+  for p in "${projects[@]}"; do echo "$p $c"; done >> "$out/skipped"
+  projects=()
+done
+case_projects "${cases[@]}"
 
 commands=""
 for p in "${projects[@]}"; do
@@ -133,8 +143,13 @@ next=$out/next.pending
 : > "$next"
 if (( ${#selected[@]} )); then
   cat "$out/unselected.pending" >> "$next"
-elif (( !update )) && [[ -s $out/unselected.pending ]]; then
-  sed 's/^/stale   /' "$out/unselected.pending"
+else
+  awk -v stale="$out/stale.pending" 'FILENAME == ARGV[1] {skipped[$1]; next}
+    $1 in skipped {print; next} {print > stale}' \
+    "$out/skipped" "$out/unselected.pending" >> "$next" || exit 1
+fi
+if (( !update )) && [[ -s $out/stale.pending ]]; then
+  sed 's/^/stale   /' "$out/stale.pending"
   fail=$((fail + 1))
 fi
 
