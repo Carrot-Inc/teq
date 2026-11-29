@@ -52,4 +52,4 @@ object Selectable:
 final class DummyImplicit
 
 object DummyImplicit:
-  implicit def dummyImplicit: DummyImplicit = new DummyImplicit
+  implicit val dummyImplicit: DummyImplicit = new DummyImplicit

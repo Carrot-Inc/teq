@@ -17,6 +17,10 @@ notes of its GitHub release, which carries the binaries (`teq-<version>-<classif
   @unchecked`, an `Int` field under a nested case class's pattern) throws the value's `MatchError` after its right side
   ran, or the match takes the next case, as under scalac, where the build aborted ("no entry found for key") or refused
   the program ("the local a is not in scope of the generated method").
+- `scala.DummyImplicit.dummyImplicit` is a val, as scala-library 3.8.4's is (`implicit val`), where teq's std had a
+  def: an inline call that takes it for a using clause and leaves it unused binds no argument, so `import h.*` over a
+  transparent inline given with a `(using DummyImplicit)` clause that expands to an object is a pure path, as under
+  scalac.
 - On the JVM a super call whose argument holds a branch, a match or a try (`super.g(1, if n > 0 then 2 else 3)`) no
   longer fails to load ("VerifyError: Bad type on operand stack").
 - On the JVM and JavaScript, a class whose superclass comes through a trait read from a library or an upstream module

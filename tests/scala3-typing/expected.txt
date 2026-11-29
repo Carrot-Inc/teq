@@ -685,7 +685,7 @@ neg/i17089.scala	same
 neg/i1708b.scala	accepts	
 neg/i17121.scala	accepts	
 neg/i17122.scala	same	
-neg/i17123.scala	subset	10/11 lines
+neg/i17123.scala	same	
 neg/i17132.min.scala	accepts	
 neg/i17132.scala	different	Recursion limit exceeded.
 neg/i17149.scala	same	
