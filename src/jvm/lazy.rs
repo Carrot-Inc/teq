@@ -292,7 +292,7 @@ impl<'a> Gen<'a> {
 
     /// Whether the erased type `tp` is a class `LazyValControlState` derives from (2.5).
     fn control_state_super(&self, tp: &ErasedType) -> bool {
-        matches!(tp, ErasedType::L(n) if self.cx.control_state_bases.iter().any(|b| **b == **n))
+        tp.name().is_some_and(|n| self.cx.control_state_bases.iter().any(|b| **b == **n))
     }
 
     /// The getter of a `@threadUnsafe` member `getter` of the type `ty` over its container and flag
@@ -345,7 +345,7 @@ impl<'a> Gen<'a> {
         let object = ErasedType::object();
         let tp = h.ty.clone();
         let tested: Rc<str> = match &tp {
-            ErasedType::L(n) => n.clone(),
+            ErasedType::L(n) | ErasedType::Underlying(n) => n.clone(),
             prim => Rc::from(prim.box_class()),
         };
         let r = self.lir.temp();

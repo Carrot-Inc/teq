@@ -1031,7 +1031,7 @@ impl<'a> Gen<'a> {
         // the class itself: no test, and its one field is the value.
         if cx.input.syms.class(c).value_class {
             let u = self.vc_underlying(c);
-            let held = if self.is_vc_mark(&u) { self.is_vc_mark(ty) } else { *ty == u };
+            let held = if u.is_vc_mark() { ty.is_vc_mark() } else { *ty == u };
             if held {
                 let mut may = true;
                 if let Some(Step::Let { rhs: Rhs::Field(..), .. }) = then.first() {

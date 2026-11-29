@@ -7,13 +7,14 @@
 use crate::source::FileId;
 use crate::tir::TExprId;
 use crate::types::{ClassId, SymId};
+use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
 /// An erased type: a primitive, or a class or interface by its binary name with `/` between
 /// the packages (an array is its element's descriptor behind `[`). `V` is no value: the result
-/// of a method that returns `Unit`. The variants are spelled as the class file's descriptors
-/// spell them (docs/LIR.md, "The vocabulary").
-#[derive(Clone, PartialEq, Eq, Hash, Debug)]
+/// of a method that returns `Unit`. The named variants share the same descriptor and compare by name
+/// (docs/LIR.md, "The vocabulary").
+#[derive(Clone, Debug)]
 pub enum ErasedType {
     V,
     Z,
@@ -25,6 +26,40 @@ pub enum ErasedType {
     F,
     D,
     L(Rc<str>),
+    /// The underlying value of a value class whose box could also have this erased type.
+    Underlying(Rc<str>),
+}
+
+impl ErasedType {
+    pub fn name(&self) -> Option<&Rc<str>> {
+        match self {
+            Self::L(n) | Self::Underlying(n) => Some(n),
+            _ => None,
+        }
+    }
+}
+
+impl PartialEq for ErasedType {
+    fn eq(&self, other: &Self) -> bool {
+        match (self.name(), other.name()) {
+            (Some(a), Some(b)) => a == b,
+            _ => std::mem::discriminant(self) == std::mem::discriminant(other),
+        }
+    }
+}
+
+impl Eq for ErasedType {}
+
+impl Hash for ErasedType {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        match self.name() {
+            Some(name) => {
+                b'L'.hash(state);
+                name.hash(state);
+            }
+            None => std::mem::discriminant(self).hash(state),
+        }
+    }
 }
 
 /// How a method is reached: through the receiver's class, through an interface, with no
@@ -1266,6 +1301,32 @@ mod tests {
         let sizes = (std::mem::size_of::<ErasedType>(), std::mem::size_of::<Kind>(), std::mem::size_of::<Node>());
         println!("ErasedType {} Kind {} Node {}", sizes.0, sizes.1, sizes.2);
         assert_eq!(sizes, (24, 64, 104));
+    }
+
+    #[test]
+    fn underlying_references_have_the_same_erased_signature() {
+        use std::collections::hash_map::DefaultHasher;
+        let hash = |t: &ErasedType| {
+            let mut h = DefaultHasher::new();
+            t.hash(&mut h);
+            h.finish()
+        };
+        for name in ["java/lang/Object", "p/Bound"] {
+            let plain = ErasedType::L(Rc::from(name));
+            let underlying = ErasedType::Underlying(Rc::from(name));
+            assert!(!plain.is_vc_mark());
+            assert!(underlying.is_vc_mark());
+            assert!(!plain.is_vc_object());
+            assert_eq!(underlying.is_vc_object(), name == "java/lang/Object");
+            assert_eq!(plain, underlying);
+            assert_eq!(hash(&plain), hash(&underlying));
+            let (mut a, mut b) = (String::new(), String::new());
+            plain.desc(&mut a);
+            underlying.desc(&mut b);
+            assert_eq!(a, b);
+            assert_ne!(plain, ErasedType::I);
+            assert_ne!(underlying, ErasedType::I);
+        }
     }
 
     /// A method takes each role once: `repeated_role` finds a second instance, key, local or hidden value, and

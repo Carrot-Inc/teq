@@ -692,7 +692,7 @@ impl<'a> Gen<'a> {
             let mut slot = params[..first_param].iter().map(|p| if p.ty.wide() { 2 } else { 1 }).sum::<u16>();
             for (k, &s) in param_syms.iter().enumerate() {
                 let declared = self.sym_type(s);
-                if declared.is_object() && !self.is_vc_object(&declared) {
+                if matches!(&declared, ErasedType::L(n) if &**n == OBJECT) {
                     self.m.locals.insert(s, Local { slot, ty: declared, cell: false });
                 } else {
                     unboxed.push((s, (first_param + k) as u32, declared));
@@ -1341,7 +1341,7 @@ impl<'a> Gen<'a> {
     fn erased_need_no_java_sig<'t>(&self, mut types: impl Iterator<Item = &'t ErasedType>) -> bool {
         let cx = self.cx;
         types.all(|t| match t {
-            ErasedType::L(name) => !name.starts_with('[') && cx.class_named(name).is_some_and(|c| cx.input.syms.class(c).tparams.is_empty()),
+            ErasedType::L(name) | ErasedType::Underlying(name) => !name.starts_with('[') && cx.class_named(name).is_some_and(|c| cx.input.syms.class(c).tparams.is_empty()),
             _ => true,
         })
     }
@@ -4895,9 +4895,9 @@ impl<'a> Gen<'a> {
     /// scalac calls `BoxesRunTime.equals`), any other by `Objects.equals`.
     fn vc_equality(&mut self, u: &ErasedType, mine: LirId, theirs: LirId) -> LirId {
         let how = match u {
-            ErasedType::L(name) if name.starts_with('[') => Comparing::Identity,
-            ErasedType::L(name) if self.maybe_boxed(name) => return self.lower_helper(Helper::Equal, &[mine, theirs], ErasedType::Z),
-            ErasedType::L(_) => {
+            ErasedType::L(name) | ErasedType::Underlying(name) if name.starts_with('[') => Comparing::Identity,
+            ErasedType::L(name) | ErasedType::Underlying(name) if self.maybe_boxed(name) => return self.lower_helper(Helper::Equal, &[mine, theirs], ErasedType::Z),
+            ErasedType::L(_) | ErasedType::Underlying(_) => {
                 let object = ErasedType::object();
                 Comparing::Equality(method_ref(Invoke::Static, &Rc::from("java/util/Objects"), false, "equals", &[object.clone(), object], &ErasedType::Z))
             }
@@ -5178,7 +5178,7 @@ impl<'a> Gen<'a> {
                     let other = g.lir.kept(that, this.clone());
                     let theirs = g.lir.field(other, &owner, name, ty.clone());
                     let differs = match ty {
-                        ErasedType::L(_) => {
+                        ErasedType::L(_) | ErasedType::Underlying(_) => {
                             let equal = g.lower_helper(Helper::Equal, &[mine, theirs], ErasedType::Z);
                             g.lir.not(equal)
                         }

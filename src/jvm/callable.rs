@@ -63,14 +63,14 @@ fn type_name_order(a: &ErasedType, b: &ErasedType, result: bool) -> std::cmp::Or
             ErasedType::J => scala("Long"),
             ErasedType::F => scala("Float"),
             ErasedType::D => scala("Double"),
-            ErasedType::L(n) if n.starts_with('[') => {
+            ErasedType::L(n) | ErasedType::Underlying(n) if n.starts_with('[') => {
                 let mut of = segments(&parse_type(&n[1..]).0, false);
                 if let Some(last) = of.last_mut() {
                     last.push_str("[]");
                 }
                 of
             }
-            ErasedType::L(n) => {
+            ErasedType::L(n) | ErasedType::Underlying(n) => {
                 let module = n.ends_with('$');
                 let mut of: Vec<String> = n.trim_end_matches('$').split(|c| c == '/' || c == '$').map(str::to_string).collect();
                 if let (true, Some(last)) = (module, of.last_mut()) {

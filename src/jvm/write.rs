@@ -440,7 +440,7 @@ impl<'a> Gen<'a> {
                 match op {
                     Cast::Erased | Cast::Unchecked => {}
                     Cast::Checked => {
-                        let ErasedType::L(class) = &ty else { unreachable!("a class to test") };
+                        let Some(class) = ty.name() else { unreachable!("a class to test") };
                         self.checkcast(class);
                     }
                     Cast::Unbox => self.unbox(&ty),
@@ -1129,7 +1129,7 @@ impl<'a> Gen<'a> {
                     // The parameter that renders the part: a `String`'s own, `Object`'s for any
                     // other reference, a primitive's.
                     call.argument(match ty {
-                        ErasedType::L(ref n) if &**n != STRING => ErasedType::object(),
+                        ref t if t.is_ref() && !t.is_string() => ErasedType::object(),
                         t => t,
                     });
                 }

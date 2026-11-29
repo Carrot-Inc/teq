@@ -3629,6 +3629,10 @@ value_class_local_class_capture_serializable	fail	-	exception
 value_class_local_default_read_in_super_argument	pass	-	
 value_class_null_string_this_in_local_class	pass	-	
 value_class_renamed_equality	pass	-	
+value_class_repr_bound_bridge	pass	-	
+value_class_repr_extractor	pass	-	
+value_class_repr_lifted_object	pass	-	
+value_class_repr_refined_qualifier	pass	-	
 value_class_right_assoc_companion_load_order	fail	-	output
 value_class_right_assoc_companion_shapes	pass	-	
 value_class_right_assoc_infix_object_path	fail	-	output

@@ -219,7 +219,7 @@ impl<'a> Gen<'a> {
         }
         let cx = self.cx;
         match want {
-            ErasedType::L(name) => match cx.class_named(name).filter(|&c| cx.vc_with_outer(c)) {
+            ErasedType::L(name) | ErasedType::Underlying(name) => match cx.class_named(name).filter(|&c| cx.vc_with_outer(c)) {
                 Some(c) => Fit::ValueClass(c, crate::types::EMPTY_LIST, false),
                 None => fit,
             },
@@ -314,8 +314,8 @@ impl<'a> Gen<'a> {
             // An array of the kind its type names (an enum's `values` is a `Color[]`).
             TExpr::ArrayLit(items) => {
                 let array = match self.recorded(e) {
-                    Some(ErasedType::L(n)) if n.starts_with('[') => n,
-                    _ => Rc::from(OBJECT_ARRAY),
+                    Some(t) if t.name().is_some_and(|n| n.starts_with('[')) => t,
+                    _ => ErasedType::L(Rc::from(OBJECT_ARRAY)),
                 };
                 self.lower_array(items, &array)
             }
@@ -690,7 +690,7 @@ impl<'a> Gen<'a> {
                 let desc = method_desc(&params, &ErasedType::Z);
                 let method = MethodRef { owner: Rc::from("java/util/Objects"), owner_is_interface: false, name: "equals".to_string(), params, ret: ErasedType::Z, desc, kind: Invoke::Static };
                 (Comparing::Equality(Rc::new(method)), object.clone(), object)
-            } else if matches!(&ta, ErasedType::L(n) if n.starts_with('[')) {
+            } else if ta.name().is_some_and(|n| n.starts_with('[')) {
                 // An array's `==`, on the left of it: scalac tests a `null` side alone only where
                 // the left is a class.
                 (Comparing::ArrayEquality, object.clone(), object)
@@ -1138,11 +1138,11 @@ impl<'a> Gen<'a> {
     }
 
     /// A new array of the class `array` holding the items, each at its elements' type.
-    fn lower_array(&mut self, items: ListRef, array: &Rc<str>) -> LirId {
-        let elem = parse_type(&array[1..]).0;
+    fn lower_array(&mut self, items: ListRef, array: &ErasedType) -> LirId {
+        let elem = Self::array_element(array).expect("an array literal");
         let items: Vec<TExprId> = self.cx.input.prog.expr_list(items).to_vec();
         let lowered: Vec<LirId> = items.into_iter().map(|item| self.lower_expr(item, &elem)).collect();
-        self.lower_array_values(&lowered, ErasedType::L(array.clone()))
+        self.lower_array_values(&lowered, array.clone())
     }
 
     pub(super) fn allocation_element(array: &ErasedType) -> Result<ErasedType, Rc<Failure>> {
@@ -1215,7 +1215,7 @@ impl<'a> Gen<'a> {
         };
         let class = ErasedType::L(Rc::from("java/lang/Class"));
         // The class constant's text: a class's name, an array's descriptor (BCodeBodyBuilder.scala 609-614).
-        if let ErasedType::L(name) = &of {
+        if let Some(name) = of.name() {
             if !super::classfile::constant_text_fits(name, "") {
                 return self.lower_failure(Refusal::TypeNameTooLong, class, Some(e));
             }
@@ -1254,17 +1254,17 @@ impl<'a> Gen<'a> {
         };
         let value = self.lower_expr(inner, &object);
         let tested = match self.cx.input.prog.tests[test.idx()] {
-            TypeTest::Null => Some(Rc::from("scala/runtime/Null$")),
+            TypeTest::Null => Some(ErasedType::L(Rc::from("scala/runtime/Null$"))),
             // `FunctionXXL`, which teq's output has no class of: a function past 22 parameters is
             // an interface of its own arity here (docs/TARGETS.md), which no one class takes all of.
             TypeTest::Function(n) if n > 22 => None,
             _ => match self.erase(erased) {
-                ErasedType::L(c) if &*c != OBJECT && self.value_class_type(erased).is_none() => Some(c),
+                t if t.is_ref() && !t.is_object() && self.value_class_type(erased).is_none() => Some(t),
                 _ => None,
             },
         };
         match tested {
-            Some(class) => self.lir.push(Kind::Cast { value, op: Cast::Checked }, ErasedType::L(class)),
+            Some(ty) => self.lir.push(Kind::Cast { value, op: Cast::Checked }, ty),
             None => self.lir.push(Kind::Cast { value, op: Cast::Unchecked }, object),
         }
     }
@@ -1602,9 +1602,9 @@ impl<'a> Gen<'a> {
     fn lower_wrapped_spread(&mut self, array: TExprId, qualifier: Option<TExprId>) -> LirId {
         let t = self.static_type(array);
         let wrap = match &t {
-            ErasedType::L(d) if &**d == "[Lscala/runtime/BoxedUnit;" => "wrapUnitArray",
-            ErasedType::L(d) if d.starts_with("[L") || d.starts_with("[[") => "wrapRefArray",
-            ErasedType::L(d) => match &d[..] {
+            ErasedType::L(d) | ErasedType::Underlying(d) if &**d == "[Lscala/runtime/BoxedUnit;" => "wrapUnitArray",
+            ErasedType::L(d) | ErasedType::Underlying(d) if d.starts_with("[L") || d.starts_with("[[") => "wrapRefArray",
+            ErasedType::L(d) | ErasedType::Underlying(d) => match &d[..] {
                 "[Z" => "wrapBooleanArray",
                 "[B" => "wrapByteArray",
                 "[C" => "wrapCharArray",
@@ -1801,8 +1801,8 @@ impl<'a> Gen<'a> {
         } else {
             let own = self.static_type(first);
             let value = self.lower_expr(first, &own);
-            match (&own, &outer) {
-                (ErasedType::L(from), ErasedType::L(to)) if from != to && !self.is_subclass(from, to) => self.lower_adapt(value, &own, &outer),
+            match (own.name(), outer.name()) {
+                (Some(from), Some(to)) if from != to && !self.is_subclass(from, to) => self.lower_adapt(value, &own, &outer),
                 _ => value,
             }
         };
@@ -2461,20 +2461,19 @@ impl<'a> Gen<'a> {
     /// it, where its class is the parameter's (`Gen::spliced_array`); another sequence
     /// (`Stream.of(xs*)`) is copied into an array of the parameter's element class, as scalac's
     /// `scala.runtime.Arrays.seqToArray` does; any other value is the array.
-    fn lower_array_argument(&mut self, a: TExprId, array: &Rc<str>) -> LirId {
-        let want = ErasedType::L(array.clone());
+    fn lower_array_argument(&mut self, a: TExprId, want: &ErasedType, array: &str) -> LirId {
         if let Some(spliced) = self.spliced_array(a, array) {
             let t = self.static_type(spliced);
             let value = self.lower_expr(spliced, &t);
-            return self.lower_adapt(value, &t, &want);
+            return self.lower_adapt(value, &t, want);
         }
         if let TExpr::SeqLit(items) = self.cx.input.prog.expr(a) {
-            return self.lower_array(items, array);
+            return self.lower_array(items, want);
         }
         let t = self.static_type(a);
         let value = self.lower_expr(a, &t);
-        if !matches!(&t, ErasedType::L(name) if !name.starts_with('[') && &**name != OBJECT) {
-            return self.lower_adapt(value, &t, &want);
+        if !t.name().is_some_and(|name| !name.starts_with('[') && &**name != OBJECT) {
+            return self.lower_adapt(value, &t, want);
         }
         let (seq, class, object) = (ErasedType::L(Rc::from(SEQ)), ErasedType::L(Rc::from("java/lang/Class")), ErasedType::object());
         let sequence = self.lower_adapt(value, &t, &seq);
@@ -2484,7 +2483,7 @@ impl<'a> Gen<'a> {
         let desc = method_desc(&params, &object);
         let method = Rc::new(MethodRef { owner: Rc::from("scala/runtime/Arrays"), owner_is_interface: false, name: "seqToArray".to_string(), params, ret: object.clone(), desc, kind: Invoke::Static });
         let copied = self.lir.push(Kind::StaticCall { method, args, order: None }, object.clone());
-        self.lower_adapt(copied, &object, &want)
+        self.lower_adapt(copied, &object, want)
     }
 
     /// A call `e` of a member on a receiver.
@@ -2642,8 +2641,8 @@ impl<'a> Gen<'a> {
 
     /// An argument at the type of the parameter that takes it.
     fn lower_argument_at(&mut self, a: TExprId, want: &ErasedType) -> LirId {
-        match want {
-            ErasedType::L(array) if array.starts_with('[') => self.lower_array_argument(a, array),
+        match want.name() {
+            Some(array) if array.starts_with('[') => self.lower_array_argument(a, want, array),
             _ => self.lower_expr(a, want),
         }
     }

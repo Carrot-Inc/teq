@@ -760,13 +760,6 @@ pub struct Gen<'a> {
     /// The first method of each class of the unit whose code passed what a jump of the pass reaches
     /// (`Code::finish`): its class, its name, its descriptor and its definition where the writer knows it.
     pub too_large_methods: Vec<(Rc<str>, Option<(crate::source::FileId, crate::source::Span)>, String, String, Option<(crate::source::FileId, crate::source::Span)>)>,
-    /// The `Object` a value class over a type parameter erases to in link mode, told apart by
-    /// identity from the `Object` of a generic slot, where the value is boxed.
-    vc_object: Rc<str>,
-    /// The same for a class a value class conforms to and holds (`class V(val u: U) extends
-    /// AnyVal with U`): the underlying value's type, told apart by identity from the class's own
-    /// (a parameter declared `U`), where the value is boxed. By the class's binary name.
-    vc_marks: FxMap<Rc<str>, Rc<str>>,
     /// The receiver of a value class's parameter selected (`missing[V].u`), which is unboxed
     /// through the box's accessor without the null test (`vc_field_read`).
     pub(super) vc_select: Option<TExprId>,
@@ -850,8 +843,6 @@ impl<'a> Gen<'a> {
             checked_methods: FxMap::default(),
             writing_forwarders: false,
             too_large_methods: Vec::new(),
-            vc_object: Rc::from(OBJECT),
-            vc_marks: FxMap::default(),
             vc_select: None,
             alias_expansions: Default::default(),
             erasing_params: Vec::new(),
@@ -1714,7 +1705,7 @@ impl<'a> Gen<'a> {
         };
         let Some(arg) = arg else { return self.vc_underlying(c) };
         match self.erase_boxed_vc(arg) {
-            j if j.is_object() => ErasedType::L(self.vc_object.clone()),
+            ErasedType::L(n) | ErasedType::Underlying(n) if &*n == OBJECT => ErasedType::Underlying(n),
             j if !j.is_ref() => ErasedType::L(Rc::from(j.box_class())),
             j => j,
         }
@@ -1727,17 +1718,14 @@ impl<'a> Gen<'a> {
         if a == b {
             return true;
         }
-        let array = |t: &ErasedType| match t {
-            ErasedType::L(n) => n.strip_prefix('[').map(desc_type),
-            _ => None,
-        };
+        let array = |t: &ErasedType| t.name()?.strip_prefix('[').map(desc_type);
         match (array(a), array(b)) {
             (Some(ea), Some(eb)) => return self.erased_glb_first(&ea, &eb),
             (Some(_), None) => return true,
             (None, Some(_)) => return false,
             (None, None) => {}
         }
-        let (ErasedType::L(x), ErasedType::L(y)) = (a, b) else {
+        let (Some(x), Some(y)) = (a.name(), b.name()) else {
             return match (a.is_ref(), b.is_ref()) {
                 (false, true) => true,
                 (true, false) => false,
@@ -1969,7 +1957,7 @@ impl<'a> Gen<'a> {
             cur = elem;
         }
         let erased_array = |g: &mut Self, t: TypeId| match g.erase(t) {
-            ErasedType::L(n) if n.starts_with('[') => Some(n),
+            ErasedType::L(n) | ErasedType::Underlying(n) if n.starts_with('[') => Some(n),
             _ => None,
         };
         match innermost {
@@ -2040,14 +2028,14 @@ impl<'a> Gen<'a> {
             return None;
         }
         match self.array_type(Some(t)) {
-            ErasedType::L(n) if n.starts_with('[') => Some(n),
+            ErasedType::L(n) | ErasedType::Underlying(n) if n.starts_with('[') => Some(n),
             _ => None,
         }
     }
 
     pub fn array_element(t: &ErasedType) -> Option<ErasedType> {
         match t {
-            ErasedType::L(n) if n.starts_with('[') => Some(parse_type(&n[1..]).0),
+            ErasedType::L(n) | ErasedType::Underlying(n) if n.starts_with('[') => Some(parse_type(&n[1..]).0),
             _ => None,
         }
     }
@@ -2117,7 +2105,7 @@ impl<'a> Gen<'a> {
             self.erased_array_op("array_clone");
             return;
         }
-        let ErasedType::L(name) = array else { return };
+        let Some(name) = array.name() else { return };
         let object = ErasedType::object();
         self.invoke_desc(Invoke::Virtual, name, false, "clone", "()Ljava/lang/Object;", 0, &object);
         self.checkcast(name);
@@ -2138,7 +2126,7 @@ impl<'a> Gen<'a> {
         };
         match (atype, elem) {
             (Some(code), _) => self.code.op_u8(op::NEWARRAY, code),
-            (None, ErasedType::L(n)) => {
+            (None, ErasedType::L(n) | ErasedType::Underlying(n)) => {
                 let index = self.cw.cp.class(n);
                 self.code.op_u16(op::ANEWARRAY, index);
             }
@@ -2161,24 +2149,11 @@ impl<'a> Gen<'a> {
         self.vc_marked(c, t)
     }
 
-    pub fn is_vc_object(&self, t: &ErasedType) -> bool {
-        matches!(t, ErasedType::L(n) if Rc::ptr_eq(n, &self.vc_object))
-    }
-
-    /// Whether `t` is the marked type of a value class's underlying value (`vc_object`,
-    /// `vc_marks`), which a reference of the same descriptor is not.
-    pub fn is_vc_mark(&self, t: &ErasedType) -> bool {
-        match t {
-            ErasedType::L(n) => Rc::ptr_eq(n, &self.vc_object) || self.vc_marks.get(n).map_or(false, |m| Rc::ptr_eq(m, n)),
-            _ => false,
-        }
-    }
-
     /// `u` without the mark of a value class's underlying value (`vc_marked`): the ordinary type of
     /// that descriptor, which a parameter declared with the type takes.
     pub(super) fn vc_unmarked(&self, u: &ErasedType) -> ErasedType {
         match u {
-            ErasedType::L(n) if self.is_vc_mark(u) => ErasedType::L(Rc::from(&**n)),
+            ErasedType::Underlying(n) => ErasedType::L(n.clone()),
             _ => u.clone(),
         }
     }
@@ -2187,18 +2162,11 @@ impl<'a> Gen<'a> {
     /// that descriptor could be the box: `Object`, or a class `c` conforms to. dotty keeps the
     /// two apart as `ErasedValueType` and the class (`Erasure.scala` 385-406).
     fn vc_marked(&mut self, c: ClassId, j: ErasedType) -> ErasedType {
-        let ErasedType::L(n) = &j else { return j };
-        if self.is_vc_mark(&j) {
-            return j;
+        match j {
+            ErasedType::L(n) if &*n == OBJECT => ErasedType::Underlying(n),
+            ErasedType::L(n) if !n.starts_with('[') && self.vc_conforms(c, &n) => ErasedType::Underlying(n),
+            other => other,
         }
-        if j.is_object() {
-            return ErasedType::L(self.vc_object.clone());
-        }
-        if n.starts_with('[') || !self.vc_conforms(c, n) {
-            return j;
-        }
-        let n = n.clone();
-        ErasedType::L(self.vc_marks.entry(n.clone()).or_insert_with(|| Rc::from(&*n)).clone())
     }
 
     /// The value class a type is an instance of.
@@ -2277,10 +2245,10 @@ impl<'a> Gen<'a> {
         // A marked type is a value class's underlying value, whichever mark: the declaration's
         // `Object` of `V[A]` holds `V[U]`'s marked `U`, and the marked bound `U` of
         // `V[A <: U]` holds `V[R]`'s `R`.
-        if self.is_vc_mark(u) {
-            self.is_vc_mark(t)
+        if u.is_vc_mark() {
+            t.is_vc_mark()
         } else {
-            t == u || !t.is_ref() || u.is_ref() && self.is_vc_mark(t)
+            t == u || !t.is_ref() || u.is_ref() && t.is_vc_mark()
         }
     }
 
@@ -2401,7 +2369,7 @@ impl<'a> Gen<'a> {
         // A reference wanted that the value class is not (a jar descriptor's `Encoder` for
         // circe's `Exported[ConfiguredEncoder[Mode]]`, scalac's erasure of the type the
         // parameter declares) is the underlying value's own.
-        let underlying_wanted = u.is_ref() && matches!(want, ErasedType::L(n) if !n.starts_with('[') && !self.is_vc_mark(want) && !want.is_object() && !self.vc_conforms(c, n));
+        let underlying_wanted = u.is_ref() && matches!(want, ErasedType::L(n) if !n.starts_with('[') && !want.is_object() && !self.vc_conforms(c, n));
         let boxing = want.is_ref() && !self.holds_underlying(want, &u) && !underlying_wanted;
         match (self.holds_underlying(t, &u), boxing) {
             (true, true) => VcForm::Box(u),
@@ -2588,7 +2556,7 @@ impl<'a> Gen<'a> {
             ErasedType::J => VT::Long,
             ErasedType::F => VT::Float,
             ErasedType::D => VT::Double,
-            ErasedType::L(n) => VT::Object(self.cw.cp.class(n)),
+            ErasedType::L(n) | ErasedType::Underlying(n) => VT::Object(self.cw.cp.class(n)),
         }
     }
 
@@ -2918,7 +2886,7 @@ impl<'a> Gen<'a> {
         // kantan's `Exported[CellEncoder[LocalDate]]`): a jar passes the value class as its
         // underlying value wherever its signature names the class.
         let retag = |d: ErasedType, o: Option<&ErasedType>| match o {
-            Some(o) if *o == d || (self.is_vc_object(o) && d.is_ref()) => o.clone(),
+            Some(o) if *o == d || (o.is_vc_object() && d.is_ref()) => o.clone(),
             _ => d,
         };
         let params = desc_params.into_iter().enumerate().map(|(i, d)| retag(d, params.get(i))).collect();
@@ -3024,7 +2992,7 @@ impl<'a> Gen<'a> {
             ErasedType::J => (op::LLOAD, op::LLOAD_0),
             ErasedType::F => (op::FLOAD, op::FLOAD_0),
             ErasedType::D => (op::DLOAD, op::DLOAD_0),
-            ErasedType::L(_) => (op::ALOAD, op::ALOAD_0),
+            ErasedType::L(_) | ErasedType::Underlying(_) => (op::ALOAD, op::ALOAD_0),
             ErasedType::V => return,
         };
         self.code.var_insn(base, short, slot);
@@ -3041,7 +3009,7 @@ impl<'a> Gen<'a> {
             ErasedType::J => (op::LSTORE, op::LSTORE_0),
             ErasedType::F => (op::FSTORE, op::FSTORE_0),
             ErasedType::D => (op::DSTORE, op::DSTORE_0),
-            ErasedType::L(_) => (op::ASTORE, op::ASTORE_0),
+            ErasedType::L(_) | ErasedType::Underlying(_) => (op::ASTORE, op::ASTORE_0),
             ErasedType::V => return,
         };
         self.code.var_insn(base, short, slot);
@@ -3222,7 +3190,7 @@ impl<'a> Gen<'a> {
             ErasedType::J => op::LRETURN,
             ErasedType::F => op::FRETURN,
             ErasedType::D => op::DRETURN,
-            ErasedType::L(_) => op::ARETURN,
+            ErasedType::L(_) | ErasedType::Underlying(_) => op::ARETURN,
         };
         self.code.op(opcode);
         if *t != ErasedType::V {
@@ -3268,17 +3236,18 @@ impl<'a> Gen<'a> {
 
     /// What makes a value of `from` one of `to`, two types that differ.
     pub(super) fn adaptation(&self, from: &ErasedType, to: &ErasedType) -> Adaptation {
+        if let (Some(f), Some(t)) = (from.name(), to.name()) {
+            return if &**t == OBJECT || self.is_subclass(f, t) { Adaptation::Widen } else { Adaptation::Narrow };
+        }
         match (from, to) {
             (_, ErasedType::V) => Adaptation::Drop,
-            (ErasedType::V, ErasedType::L(_)) => Adaptation::Unit,
+            (ErasedType::V, t) if t.is_ref() => Adaptation::Unit,
             (ErasedType::V, _) => Adaptation::Zero,
-            (ErasedType::L(f), ErasedType::L(t)) if &**t == OBJECT || self.is_subclass(f, t) => Adaptation::Widen,
-            (ErasedType::L(_), ErasedType::L(_)) => Adaptation::Narrow,
             // A Char is a String of one character where the typer takes one for the other.
-            (ErasedType::L(f), ErasedType::C) if &**f == STRING => Adaptation::CharOfString,
-            (ErasedType::C, ErasedType::L(t)) if &**t == STRING => Adaptation::StringOfChar,
-            (ErasedType::L(_), _) => Adaptation::Unbox,
-            (_, ErasedType::L(_)) => Adaptation::Box,
+            (f, ErasedType::C) if f.is_string() => Adaptation::CharOfString,
+            (ErasedType::C, t) if t.is_string() => Adaptation::StringOfChar,
+            (f, _) if f.is_ref() => Adaptation::Unbox,
+            (_, t) if t.is_ref() => Adaptation::Box,
             _ => Adaptation::Convert,
         }
     }
@@ -3298,7 +3267,7 @@ impl<'a> Gen<'a> {
                 self.code.retype_top(vt);
             }
             Adaptation::Narrow => {
-                let ErasedType::L(t) = to else { unreachable!("a cast is to a class") };
+                let Some(t) = to.name() else { unreachable!("a cast is to a class") };
                 self.checkcast(t);
             }
             Adaptation::CharOfString => {
@@ -3310,7 +3279,7 @@ impl<'a> Gen<'a> {
             }
             Adaptation::Unbox => self.unbox(to),
             Adaptation::Box => {
-                let ErasedType::L(t) = to else { unreachable!("a box is a reference") };
+                let Some(t) = to.name() else { unreachable!("a box is a reference") };
                 let class = from.box_class();
                 let mut desc = String::from("(");
                 from.desc(&mut desc);
@@ -3552,7 +3521,7 @@ impl<'a> Gen<'a> {
                 None => ErasedType::object(),
             },
             TExpr::ArrayLit(_) => match self.recorded(e) {
-                Some(ErasedType::L(n)) if n.starts_with('[') => ErasedType::L(n),
+                Some(t) if t.name().is_some_and(|n| n.starts_with('[')) => t,
                 _ => ErasedType::L(Rc::from(OBJECT_ARRAY)),
             },
             TExpr::Spread(inner) => self.static_type(inner),
@@ -3804,7 +3773,7 @@ impl<'a> Gen<'a> {
             return false;
         }
         match &ret {
-            ErasedType::L(_) => {
+            ErasedType::L(_) | ErasedType::Underlying(_) => {
                 self.code.op(op::ACONST_NULL);
                 self.code.push(VT::Null);
             }
@@ -3838,7 +3807,7 @@ impl<'a> Gen<'a> {
         let result = match &t {
             _ if locked.is_err() => None,
             ErasedType::V => None,
-            ErasedType::L(_) => {
+            ErasedType::L(_) | ErasedType::Underlying(_) => {
                 self.code.op(op::ACONST_NULL);
                 self.code.push(VT::Null);
                 Some(self.store_new(&t))
@@ -4012,8 +3981,8 @@ impl<'a> Gen<'a> {
     /// and one for any other reference.
     pub fn rendered_as(t: &ErasedType) -> ErasedType {
         match t {
-            ErasedType::L(n) if &**n == STRING => t.clone(),
-            ErasedType::L(_) | ErasedType::V => ErasedType::object(),
+            _ if t.is_string() => t.clone(),
+            ErasedType::L(_) | ErasedType::Underlying(_) | ErasedType::V => ErasedType::object(),
             ErasedType::B | ErasedType::S => ErasedType::I,
             p => p.clone(),
         }
@@ -4021,8 +3990,8 @@ impl<'a> Gen<'a> {
 
     pub fn string_value_of(&mut self, t: &ErasedType) {
         let param = match t {
-            ErasedType::L(n) if &**n == STRING => return,
-            ErasedType::L(_) => ErasedType::object(),
+            _ if t.is_string() => return,
+            ErasedType::L(_) | ErasedType::Underlying(_) => ErasedType::object(),
             ErasedType::V => {
                 self.sconst("()");
                 return;
@@ -4227,7 +4196,7 @@ impl<'a> Gen<'a> {
     pub(super) fn push_class(&mut self, kind: &ErasedType) {
         let class = ErasedType::L(Rc::from("java/lang/Class"));
         match kind {
-            ErasedType::L(name) => {
+            ErasedType::L(name) | ErasedType::Underlying(name) => {
                 let i = self.cw.cp.class(name);
                 self.ldc(i);
                 let t = VT::Object(self.cw.cp.class("java/lang/Class"));
@@ -4336,29 +4305,30 @@ impl<'a> Gen<'a> {
                 },
             },
         };
-        let ErasedType::L(name) = erased else { return Ok(None) };
-        if name.starts_with('[') || super::runtime::ARRAY_MARKERS.contains(&&*name) {
+        let Some(name) = erased.name() else { return Ok(None) };
+        if name.starts_with('[') || super::runtime::ARRAY_MARKERS.contains(&&**name) {
             return Ok(None);
         }
-        let accessible = self.jvm_accessible(&name);
-        if accessible && &*name == owner {
+        let accessible = self.jvm_accessible(name);
+        if accessible && &**name == owner {
             return Ok(None);
         }
-        let target = if accessible && self.erased_derives(&name, owner) {
-            name
+        let qualifier = if accessible && self.erased_derives(name, owner) {
+            erased
         } else if self.jvm_accessible(owner) {
             return Ok(None);
         } else {
             match self.recorded(r) {
-                Some(ErasedType::L(n)) if n != name && !n.starts_with('[') && self.erased_derives(&n, owner) && self.jvm_accessible(&n) => n,
+                Some(t) if t.name().is_some_and(|n| n != name && !n.starts_with('[') && self.erased_derives(n, owner) && self.jvm_accessible(n)) => t,
                 _ => {
                     let reason = self.unwritable_reference(member, owner);
                     return Err(reason.on_lower(cx.input.prog.span_of(r)));
                 }
             }
         };
-        let interface = cx.classes_named(&target).any(|c| cx.is_interface(c));
-        Ok(Some(Site { qualifier: ErasedType::L(target.clone()), owner: target, interface }))
+        let owner = qualifier.name().expect("a named qualifier").clone();
+        let interface = cx.classes_named(&owner).any(|c| cx.is_interface(c));
+        Ok(Some(Site { qualifier, owner, interface }))
     }
 
     /// dotty's message of a reference `typedSelect` cannot adapt: "Unable to emit reference to
@@ -5107,9 +5077,10 @@ impl<'a> Gen<'a> {
             _ => return None,
         };
         let array = self.spread_conversion(s, args)?;
-        let ErasedType::L(class) = self.erase(self.recorded_type(array)?) else { return None };
+        let erased = self.erase(self.recorded_type(array)?);
+        let class = erased.name()?;
         let references = |d: &str| d.starts_with("[L") || d.starts_with("[[");
-        let fits = &*class == want || (references(want) && references(&class));
+        let fits = &**class == want || (references(want) && references(class));
         fits.then_some(array)
     }
 

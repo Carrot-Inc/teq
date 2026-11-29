@@ -613,15 +613,23 @@ impl ErasedType {
     }
 
     pub fn is_object(&self) -> bool {
-        matches!(self, ErasedType::L(n) if &**n == OBJECT)
+        self.name().is_some_and(|n| &**n == OBJECT)
+    }
+
+    pub fn is_vc_mark(&self) -> bool {
+        matches!(self, ErasedType::Underlying(_))
+    }
+
+    pub fn is_vc_object(&self) -> bool {
+        matches!(self, ErasedType::Underlying(n) if &**n == OBJECT)
     }
 
     pub fn is_ref(&self) -> bool {
-        matches!(self, ErasedType::L(_))
+        self.name().is_some()
     }
 
     pub fn is_string(&self) -> bool {
-        matches!(self, ErasedType::L(n) if &**n == STRING)
+        self.name().is_some_and(|n| &**n == STRING)
     }
 
     pub fn wide(&self) -> bool {
@@ -662,8 +670,8 @@ impl ErasedType {
             ErasedType::J => out.push('J'),
             ErasedType::F => out.push('F'),
             ErasedType::D => out.push('D'),
-            ErasedType::L(n) if n.starts_with('[') => out.push_str(n),
-            ErasedType::L(n) => {
+            ErasedType::L(n) | ErasedType::Underlying(n) if n.starts_with('[') => out.push_str(n),
+            ErasedType::L(n) | ErasedType::Underlying(n) => {
                 out.push('L');
                 out.push_str(n);
                 out.push(';');
@@ -683,8 +691,8 @@ impl ErasedType {
             ErasedType::J => s.strip_prefix('J'),
             ErasedType::F => s.strip_prefix('F'),
             ErasedType::D => s.strip_prefix('D'),
-            ErasedType::L(n) if n.starts_with('[') => s.strip_prefix(&**n),
-            ErasedType::L(n) => s.strip_prefix('L')?.strip_prefix(&**n)?.strip_prefix(';'),
+            ErasedType::L(n) | ErasedType::Underlying(n) if n.starts_with('[') => s.strip_prefix(&**n),
+            ErasedType::L(n) | ErasedType::Underlying(n) => s.strip_prefix('L')?.strip_prefix(&**n)?.strip_prefix(';'),
         }
     }
 
