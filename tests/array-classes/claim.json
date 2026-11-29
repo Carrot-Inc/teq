@@ -1,0 +1,12 @@
+{
+  "wrong allocation classes": 429,
+  "consumer-only at marked use": 897,
+  "class-value controls": 8,
+  "equal at marked use": 716,
+  "jointly successful": 2151,
+  "newly unequal at marked use": 0,
+  "newly failing": 0,
+  "consumer": 1419,
+  "equal": 2163,
+  "newly unequal": 0
+}

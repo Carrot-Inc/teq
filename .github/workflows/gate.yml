@@ -165,6 +165,10 @@ jobs:
             suites: gate-scripts.3/3
             minutes: 30
             jars: true
+          - group: array-classes
+            suites: array-classes
+            minutes: 30
+            jars: true
           - group: corpus
             suites: app planted asymptotics conversion-matrix kept-body-cut kept-body-lists workers
             minutes: 25

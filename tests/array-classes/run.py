@@ -1,0 +1,202 @@
+"""The JVM array-class matrix. --whole (default) builds every program. --tenth builds
+every tenth program of each maker/family set (the concrete Java overloads are distinct).
+--oracle builds with scalac 3.8.4 and compares with scalac.jsonl. --results DIR keeps
+the shards; --check reads them. --measure FIRST:END writes just those numbered shapes
+into DIR, for a subsequent complete --check. TEQ names the compiler and SL the library.
+
+Each known.tsv line names one cell, its kind, the row title for an independent difference,
+and just the fields in which its record departs from scalac. The class= instrumentation
+is compared separately from program output. A descriptor is read on every marked method.
+
+--claim FILE additionally checks the whole run's numerical fences against a JSON object
+(see claim.json). It may also name the printed counts of corrections.
+"""
+import argparse
+from collections import Counter, defaultdict
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory, mkdtemp
+from time import monotonic
+
+from check import (FIELDS, HERE, VERSION, baseline_counts, check_cell, delta, exact_ids, parse, read_known,
+                   read_oracle, read_shard)
+from generate import generate, shapes
+from observe import LIMITS, SCALA, SLOWEST, checked, measure
+from selftest import selftest
+
+
+BASE = ("wrong allocation classes", "consumer-only at marked use", "class-value controls", "equal at marked use",
+        "jointly successful")
+FENCES = (*BASE, "newly unequal at marked use", "newly failing")
+CHANGES = ("newly unequal", "corrected allocation classes", "marked-use consumers fully equal",
+           "class-value controls equal", "became equal")
+
+
+def sample(cells):
+    sets = defaultdict(list)
+    for key, cell in cells.items():
+        shard, entry = key.split("/")
+        shape = shapes[int(shard[1:])]
+        family = shape.typ if shape.family == "java" else shape.family
+        sets[cell.maker, family].append((entry, shard, key))
+    return {key for rows in sets.values() for _, _, key in sorted(rows)[::10]}
+
+
+def collect(args, results, matrix, selected):
+    results.mkdir(exist_ok=True, parents=True)
+    identity = results / "run.json"
+    mode = {"record": VERSION, "sample": "tenth" if args.tenth else "whole", "oracle": args.oracle}
+    if args.check:
+        header = parse(identity.read_text())
+        if not header.get("binary") or header != mode | {"binary": header["binary"]}:
+            raise ValueError(f"{identity}: run mode or version differs")
+        return header
+
+    binary = os.environ.get("TEQ", str(HERE.parents[1] / "target/release/teq"))
+    library = Path(os.environ["SL"]).resolve()
+    if not library.is_file():
+        raise ValueError(f"missing scala-library jar {library}")
+    header = mode | {"binary": "scalac " + SCALA if args.oracle else checked([binary, "--version"]).strip()}
+    if identity.exists():
+        if not args.measure or parse(identity.read_text()) != header:
+            raise ValueError(f"{results}: already holds a run")
+    else:
+        identity.write_text(json.dumps(header) + "\n")
+    lo, end = map(int, args.measure.split(":")) if args.measure else (0, len(matrix))
+    if not 0 <= lo < end <= len(matrix):
+        raise ValueError("invalid shape interval")
+    work = results / "work"
+    work.mkdir(exist_ok=True)
+    for sh in list(matrix)[lo:end]:
+        shard = results / (sh + ".json")
+        if shard.exists():
+            raise ValueError(f"{shard}: already measured")
+        build = Path(mkdtemp(prefix=sh + "-", dir=work))
+        sources, part = matrix[sh]
+        chosen = {n: c for n, c in part.items() if f"{sh}/{n}" in selected}
+        rows = measure(build, sources, chosen, args.oracle, binary, library)
+        record = build / "record.json"
+        record.write_text(json.dumps(header) + "\n" + json.dumps(rows))
+        record.rename(shard)
+        print(f"{sh}: {len(rows)} cells measured", flush=True)
+    if args.measure:
+        print(f"array-classes: measured shapes [{lo}, {end}); --check requires all {len(matrix)}")
+    return header
+
+
+def compare(args, results, suite, matrix):
+    start = monotonic()
+    cells = {f"{sh}/{n}": c for sh, (_, part) in matrix.items() for n, c in part.items()}
+    oracle = read_oracle(suite / "scalac.jsonl", cells)
+    known = read_known(suite / "known.tsv", cells, oracle)
+    selected = sample(cells) if args.tenth else set(cells)
+    baseline = {k: known.get(k, ("equal", row)) for k, row in oracle.items()}
+    full = baseline_counts(cells, oracle, baseline)
+    print("baseline fences: " + ", ".join(f"{k} {full[k]}" for k in BASE)
+          + ", permitted newly unequal 0, permitted newly failing 0", flush=True)
+    print(f"including enclosing descriptors: {full['consumer']} consumer-only, {full['equal']} equal", flush=True)
+    if args.tenth:
+        exact_ids("sample shards", matrix, {k.split("/")[0] for k in selected})
+        for field in ("maker", "shape"):
+            exact_ids(f"sample {field}s", {getattr(c, field) for c in cells.values()},
+                      {getattr(cells[k], field) for k in selected})
+        exact_ids("sample kinds", {v[0] for v in known.values()}, {known[k][0] for k in selected & known.keys()})
+
+    header = collect(args, results, matrix, selected)
+    if args.measure:
+        return 0
+
+    problems = []
+    counts = Counter()
+    fields = {field: Counter() for field in FIELDS}
+    matches = 0
+    for sh, (_, part) in matrix.items():
+        keys = {n for n in part if f"{sh}/{n}" in selected}
+        rows = read_shard(results / (sh + ".json"), keys, header)
+        for n in sorted(keys):
+            key = f"{sh}/{n}"
+            _, base = baseline[key]
+            actual = rows[n]
+            reference = oracle[key]
+            matches += actual == reference
+            expected = reference if args.oracle else base
+            for field in FIELDS:
+                if actual[field] != expected[field]:
+                    fields[field]["unexpected"] += 1
+                elif actual[field] != reference[field]:
+                    fields[field]["known"] += 1
+                else:
+                    fields[field]["equal"] += 1
+            if args.oracle:
+                for field, observed in delta(reference, actual).items():
+                    problems.append(f"{key} oracle {field}: expected {reference[field]!r}, observed {observed!r}")
+            else:
+                problems.extend(check_cell(key, cells[key], reference, base, actual, counts))
+    exact_ids("shards", set(matrix), {p.stem for p in results.glob("s*.json")})
+    for field, tally in fields.items():
+        print(f"{field}: {tally['equal']} equal, {tally['known']} known, {tally['unexpected']} unexpected")
+    if not args.oracle:
+        print("observed transitions: " + ", ".join(f"{k} {counts[k]}" for k in (*FENCES[-2:], *CHANGES)))
+    if args.claim:
+        counts.update(full)
+        claim = parse(args.claim.read_text())
+        exact_ids("claim", FENCES, set(claim) - set(CHANGES) - {"consumer", "equal"})
+        for key, expected in claim.items():
+            if type(expected) != int or expected != counts[key]:
+                problems.append(f"claim {key}: expected {expected!r}, observed {counts[key]}")
+    for p in problems:
+        print("FAIL " + p)
+    verdict = "RED" if problems else "GREEN"
+    if args.oracle:
+        result = f"scalac {SCALA}, {matches} of {len(selected)} cells match the record"
+    else:
+        result = (f"{len(selected)} cells, {matches} equal, {len(known.keys() & selected)} listed; "
+                  f"{counts['newly unequal at marked use']} newly unequal at marked use, {counts['newly failing']} newly failing, "
+                  f"{counts['became equal']} became equal and still listed")
+    if not args.check:
+        print(f"bounds: {LIMITS['build']} s a build, {LIMITS['cell']} s a cell; "
+              f"slowest build {SLOWEST['build']:.1f} s, slowest cell {SLOWEST['cell']:.1f} s")
+    print(f"array-classes: {result}; {monotonic() - start:.1f} s {verdict}")
+    return int(bool(problems))
+
+
+def run(args, results, suite, matrix):
+    try:
+        return compare(args, results, suite, matrix)
+    except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
+        print(f"FAIL array-classes: {error}")
+        return 1
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    size = parser.add_mutually_exclusive_group()
+    size.add_argument("--whole", action="store_true")
+    size.add_argument("--tenth", action="store_true")
+    parser.add_argument("--oracle", action="store_true")
+    parser.add_argument("--claim", type=Path)
+    parser.add_argument("--results", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--measure", metavar="FIRST:END")
+    args = parser.parse_args()
+    if (args.check or args.measure) and not args.results:
+        parser.error("--check and --measure need --results")
+    if args.claim and (args.tenth or args.measure or args.oracle):
+        parser.error("--claim requires a whole teq comparison")
+    selftest(run)
+    matrix = {f"s{i:02d}": generate(shape) for i, shape in enumerate(shapes)}
+    if args.results:
+        return run(args, args.results.resolve(), HERE, matrix)
+    with TemporaryDirectory(prefix="teq-array-classes.") as work:
+        return run(args, Path(work).resolve(), HERE, matrix)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
+        sys.exit(f"FAIL array-classes: {error}")
