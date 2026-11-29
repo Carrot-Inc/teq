@@ -742,7 +742,7 @@ impl<'a> Worker<'a> {
                 out.insert(s, binary);
             }
         }
-        (self.jvm_volatile, self.jvm_thread_unsafe) = self.source_marks();
+        (self.jvm_volatile, self.jvm_thread_unsafe, self.jvm_thrown_types) = self.source_marks();
         out
     }
 
@@ -750,20 +750,21 @@ impl<'a> Worker<'a> {
     /// `@scala.volatile` marks (`Worker::jvm_volatile`, `ACC_VOLATILE` on their fields), and their
     /// lazy members that `@scala.annotation.threadUnsafe` marks (`Worker::jvm_thread_unsafe`: dotty's
     /// `SymUtils.isThreadUnsafe`, which `LazyVals.transformLazyVal` asks of a field, never of a
-    /// local), each resolved
+    /// local), and the types the methods throw (`@scala.throws`, Definitions.scala 1096), each resolved
     /// as `target_name_of` resolves `@targetName`: by the class its type resolves to, dealiased,
     /// where the definition stands, whatever a program writes (an alias, a renaming import), not a
-    /// class of the program that takes the name; the std's annotations written `volatile` or
-    /// `threadUnsafe` alone.
+    /// class of the program that takes the name. Only the marks' names and their import aliases are read in the std.
     /// With `source_target_names`, before the reach, as a resolution may enter the annotation's
     /// class.
-    fn source_marks(&mut self) -> (FxMap<SymId, ()>, FxMap<SymId, ()>) {
+    fn source_marks(&mut self) -> (FxMap<SymId, ()>, FxMap<SymId, ()>, FxMap<SymId, Vec<TypeId>>) {
         let mut volatile_marks = FxMap::default();
         let mut unsafe_marks = FxMap::default();
+        let mut thrown_types = FxMap::default();
+        let throws = self.interner.lookup("throws");
         let volatile = self.interner.lookup("volatile");
         let thread_unsafe = self.interner.lookup("threadUnsafe");
-        if volatile.is_none() && thread_unsafe.is_none() {
-            return (volatile_marks, unsafe_marks);
+        if volatile.is_none() && thread_unsafe.is_none() && throws.is_none() {
+            return (volatile_marks, unsafe_marks, thrown_types);
         }
         let mut written_names: FxMap<FileId, Vec<Name>> = FxMap::default();
         for i in 0..self.syms.syms.len() {
@@ -777,14 +778,15 @@ impl<'a> Worker<'a> {
                 && info.mods & crate::ast::mods::INLINE == 0
                 && info.sig.as_ref().map_or(true, |sig| sig.tparams.is_empty() && sig.clauses.is_empty());
             let field = matches!(info.kind, SymKind::Val | SymKind::Var);
-            if !(field || given_alias) || self.loaded.as_ref().map_or(false, |l| l.syms.contains_key(&s)) {
+            let method = info.def.is_some() && matches!(info.kind, SymKind::Def | SymKind::Given);
+            if !(field || given_alias || method) || self.loaded.as_ref().map_or(false, |l| l.syms.contains_key(&s)) {
                 continue;
             }
             let (file, owner, at, name) = (info.file, info.owner, info.span.start, info.name);
             let lazy_member = owner != Owner::Local && ((info.kind == SymKind::Val && info.mods & crate::ast::mods::LAZY != 0) || given_alias);
             let ast = self.ast(file);
             // A definition's own annotations, or a class parameter's, its class's clause's.
-            let annots: Vec<crate::ast::Annot> = match (info.def, owner) {
+            let mut annots: Vec<crate::ast::Annot> = match (info.def, owner) {
                 (Some(d), _) => ast.def(d).annots.clone(),
                 (None, Owner::Class(c)) => {
                     let Some(cd) = self.syms.class(c).def.filter(|_| self.syms.class(c).file == file) else { continue };
@@ -798,10 +800,10 @@ impl<'a> Worker<'a> {
                 continue;
             }
             let names = written_names.entry(file).or_insert_with(|| {
-                let mut names: Vec<Name> = volatile.into_iter().chain(thread_unsafe).collect();
+                let mut names: Vec<Name> = volatile.into_iter().chain(thread_unsafe).chain(throws).collect();
                 for import in ast.imports.iter().chain(&ast.local_imports) {
                     if let crate::ast::ImportSel::Name(n, Some(alias)) = import.sel {
-                        if (Some(n) == volatile || Some(n) == thread_unsafe) && !names.contains(&alias) {
+                        if (Some(n) == volatile || Some(n) == thread_unsafe || Some(n) == throws) && !names.contains(&alias) {
                             names.push(alias);
                         }
                     }
@@ -809,26 +811,32 @@ impl<'a> Worker<'a> {
                 names
             });
             // A program's annotation is resolved whatever its spelling (`type V = scala.volatile`);
-            // the std's, written `volatile` or `threadUnsafe` alone.
+            // the std's, only under one of the names of the marks.
             let program = self.is_program_file(file);
-            let written: Vec<crate::ast::TyExprId> = annots.iter().filter(|a| program || names.contains(&a.name)).filter_map(|a| Some(ast.annot_new(a)?.0)).collect();
-            if written.is_empty() {
+            if !program {
+                annots.retain(|a| names.contains(&a.name));
+            }
+            if annots.is_empty() {
                 continue;
             }
             let env = self.env_at(file, owner, at);
-            let (is_volatile, is_unsafe) = self.with_env(env, |t| {
+            let (is_volatile, is_unsafe, exceptions) = self.with_env(env, |t| {
                 let mark = t.diags.items.len();
-                let mut found = (false, false);
-                for &ty in &written {
-                    let resolved = t.resolve_type_ctor(ty);
-                    let resolved = t.dealias(resolved);
-                    if let Type::Class(k, _) | Type::Ctor(k) = t.types.get(resolved) {
-                        found.0 |= field && t.is_scala_class(k, "volatile");
-                        found.1 |= lazy_member && t.is_scala_annotation_class(k, "threadUnsafe");
+                let mut found = (false, false, Vec::new());
+                for a in &annots {
+                    if method {
+                        found.2.extend(t.thrown_type(file, a.instance));
                     }
-                    // A definition that is no lazy member is asked for `@volatile` alone, as it was; a given
-                    // alias for `@threadUnsafe` alone.
-                    if (found.0 || !field) && (found.1 || !lazy_member) {
+                    if field || lazy_member {
+                        let Some((ty, _)) = ast.annot_new(a) else { continue };
+                        let resolved = t.resolve_type_ctor(ty);
+                        let resolved = t.dealias(resolved);
+                        if let Type::Class(k, _) | Type::Ctor(k) = t.types.get(resolved) {
+                            found.0 |= field && t.is_scala_class(k, "volatile");
+                            found.1 |= lazy_member && t.is_scala_annotation_class(k, "threadUnsafe");
+                        }
+                    }
+                    if !method && (found.0 || !field) && (found.1 || !lazy_member) {
                         break;
                     }
                 }
@@ -841,8 +849,11 @@ impl<'a> Worker<'a> {
             if is_unsafe {
                 unsafe_marks.insert(s, ());
             }
+            if !exceptions.is_empty() {
+                thrown_types.insert(s, exceptions);
+            }
         }
-        (volatile_marks, unsafe_marks)
+        (volatile_marks, unsafe_marks, thrown_types)
     }
 
     fn overrides_nothing(&mut self, m: SymId) -> bool {

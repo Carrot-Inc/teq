@@ -2687,7 +2687,7 @@ fn with_jvm_input<R>(
     let mut named: Vec<types::ClassId> = class_sites.iter().map(|&(_, c)| c).collect();
     named.sort_unstable();
     named.dedup();
-    let typer::Worker { prog, syms, file_pkgs, types, tvars, interner, loaded, entry_points, mixin_supers, jvm_volatile, jvm_thread_unsafe, getters, outer_this, .. } = typer;
+    let typer::Worker { prog, syms, file_pkgs, types, tvars, interner, loaded, entry_points, mixin_supers, jvm_volatile, jvm_thread_unsafe, jvm_thrown_types, getters, outer_this, .. } = typer;
     let product_inits = loaded.as_ref().map(|l| l.get_mut().cp.product_inits.clone()).unwrap_or_default();
     // A JVM build always reads the class path: scala-library is on it.
     let typer::loader::Loaded { cp, classes, java, target_names, product_target_names, volatile, .. } = loaded.as_ref().expect("a JVM build reads its class path").get_mut();
@@ -2710,6 +2710,7 @@ fn with_jvm_input<R>(
         volatile: Some(&*volatile),
         source_volatile: Some(&*jvm_volatile),
         source_thread_unsafe: Some(&*jvm_thread_unsafe),
+        source_thrown_types: Some(&*jvm_thrown_types),
         link: jvm::Link { jar_classes: &*classes },
         owned: owned.as_deref(),
         all_mains: opts.all_mains.then_some(entry_points.as_slice()),

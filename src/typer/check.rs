@@ -1953,6 +1953,29 @@ Here are two possible ways to resolve this:
         }
     }
 
+    /// `ThrownException.unapply` (Annotations.scala 369-381) on a source annotation.
+    pub(super) fn thrown_type(&mut self, file: FileId, instance: ast::ExprId) -> Option<TypeId> {
+        let ty = self.annotation_new_type(instance)?;
+        let applied = self.resolve_type_ctor(ty);
+        let applied = self.dealias(applied);
+        let class = self.annotation_type_class(applied)?;
+        if !self.is_scala_class(class, "throws") {
+            return None;
+        }
+        let class_constant = self.annotation_argument(file, instance).and_then(|arg| {
+            let operand = self.strip_cast(file, arg).unwrap_or(arg);
+            let ty = self.annot_argument_type(file, operand, None);
+            match self.constant_of_type(ty) {
+                Some(LitVal::Class(class)) => Some(class),
+                _ => None,
+            }
+        });
+        // A class constant carries Class[E]; the applied annotation carries throws[E].
+        let Type::Class(_, args) = self.types.get(class_constant.unwrap_or(applied)) else { return None };
+        let &[exception] = self.types.items(args) else { return None };
+        Some(self.dealias(exception))
+    }
+
     /// The read of the binder `p`'s information (`TypeRef.info` → `completeFrom`): a binder of a clause in completion
     /// `NotStarted` completes now; one `Touched` or `Checking` is a cycle (`CyclicReference`), named by the binder its
     /// completion's read met; `Provisional` and `Done` read their bounds. No binder of a clause in completion: nothing.

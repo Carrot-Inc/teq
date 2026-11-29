@@ -3310,6 +3310,11 @@ thread_wait_named_argument	pass	-
 thread_wait_notify	fail	-	error: Not found: type IllegalThreadStateException
 thread_wait_null_receiver	fail	-	output differs
 throwable_init_cause	pass	-	
+throws_generic_alias_over	pass	-	
+throws_generic_over	pass	-	
+throws_multiple_over	pass	-	
+throws_old_under	pass	-	
+throws_ordinary_under	pass	-	
 time_clock	fail	-	error: not supported on JavaScript: class ProcessBuilder java.lang.ProcessBuilder (a Java definition without an implementation in the std's
 time_formatter_value_widths	fail	-	error: not supported on JavaScript: method from of java.time.LocalDateTime (a Java definition without an implementation in the std's platfor
 time_formatter_widths	fail	-	error: not supported on JavaScript: method from of java.time.LocalDate (a Java definition without an implementation in the std's platform la

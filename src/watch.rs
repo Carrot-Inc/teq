@@ -1445,7 +1445,7 @@ fn finish_jvm(
     t.record_jdk_box_ancestry();
     let before_emit = t_emit.elapsed();
     let output = crate::typer::thread::run(|| {
-        let Worker { prog, syms, types, tvars, interner, file_pkgs, loaded, entry_points, jvm_volatile, jvm_thread_unsafe, getters, outer_this, .. } = &mut *t;
+        let Worker { prog, syms, types, tvars, interner, file_pkgs, loaded, entry_points, jvm_volatile, jvm_thread_unsafe, jvm_thrown_types, getters, outer_this, .. } = &mut *t;
         // A JVM build always reads the class path: scala-library is on it.
         let crate::typer::loader::Loaded { cp, classes, java, target_names, product_target_names, volatile, .. } = loaded.as_ref().expect("a JVM build reads its class path").get_mut();
         let input = jvm::Input {
@@ -1467,6 +1467,7 @@ fn finish_jvm(
             volatile: Some(&*volatile),
             source_volatile: Some(&*jvm_volatile),
             source_thread_unsafe: Some(&*jvm_thread_unsafe),
+            source_thrown_types: Some(&*jvm_thrown_types),
             link: jvm::Link { jar_classes: &*classes },
             owned: owned.as_deref(),
             all_mains: Some(entry_points.as_slice()),

@@ -3376,6 +3376,11 @@ thread_wait_named_argument	cannot run	-	the JVM's platform
 thread_wait_notify	cannot run	-	the JVM's platform
 thread_wait_null_receiver	cannot run	-	the JVM's platform
 throwable_init_cause	pass	-	
+throws_generic_alias_over	pass	-	
+throws_generic_over	pass	-	
+throws_multiple_over	pass	-	
+throws_old_under	pass	-	
+throws_ordinary_under	pass	-	
 time_clock	cannot run	-	the JVM's platform
 time_formatter_value_widths	cannot run	-	the JVM's platform
 time_formatter_widths	cannot run	-	the JVM's platform

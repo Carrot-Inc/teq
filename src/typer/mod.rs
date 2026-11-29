@@ -2268,6 +2268,8 @@ pub struct Worker<'a> {
     /// The lazy members of the sources that `@scala.annotation.threadUnsafe` marks, resolved in the same
     /// walk (`Worker::source_marks`).
     pub jvm_thread_unsafe: FxMap<SymId, ()>,
+    /// The types named by each source method's `scala.throws` annotations.
+    pub jvm_thrown_types: FxMap<SymId, Vec<TypeId>>,
     /// Whether the build writes a module's products (`--products`, either target): what it
     /// reads of upstream products keeps their link path's model, its pickles naming what
     /// scalac's do (a product's top-level definition through its file's object).
@@ -3690,6 +3692,7 @@ impl<'a> Worker<'a> {
             open_world: false,
             jvm_volatile: FxMap::default(),
             jvm_thread_unsafe: FxMap::default(),
+            jvm_thrown_types: FxMap::default(),
             writes_products: false,
             emits_bodies: true,
             withheld_met: 0,
@@ -4175,6 +4178,7 @@ impl<'a> Worker<'a> {
             open_world: self.open_world,
             jvm_volatile: FxMap::default(),
             jvm_thread_unsafe: FxMap::default(),
+            jvm_thrown_types: FxMap::default(),
             writes_products: self.writes_products,
             emits_bodies: self.emits_bodies,
             withheld_met: 0,

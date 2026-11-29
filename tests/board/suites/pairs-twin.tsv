@@ -3306,6 +3306,11 @@ cases/thread_wait_named_argument	pass	-
 cases/thread_wait_notify	pass	-	
 cases/thread_wait_null_receiver	pass	-	
 cases/throwable_init_cause	pass	-	
+cases/throws_generic_alias_over	pass	-	
+cases/throws_generic_over	pass	-	
+cases/throws_multiple_over	pass	-	
+cases/throws_old_under	pass	-	
+cases/throws_ordinary_under	pass	-	
 cases/time_clock	pass	-	
 cases/time_formatter_value_widths	pass	-	
 cases/time_formatter_widths	pass	-	

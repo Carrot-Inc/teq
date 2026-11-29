@@ -1281,6 +1281,22 @@ tailrec_return_js	pass	-
 tailrec_return_js_build	pass	-	
 tailrec_walk	pass	-	
 target_name_parenthesized	fail	-	exit code 0
+throws_cause_over	pass	-	
+throws_cause_over.check	pass	-	
+throws_control_over	pass	-	
+throws_control_over.check	pass	-	
+throws_lookalike_over	pass	-	
+throws_lookalike_over.check	pass	-	
+throws_old_over	pass	-	
+throws_old_over.check	pass	-	
+throws_ordinary_over	pass	-	
+throws_ordinary_over.check	pass	-	
+throws_qualified_over	pass	-	
+throws_qualified_over.check	pass	-	
+throws_renamed_over	pass	-	
+throws_renamed_over.check	pass	-	
+throws_type_alias_over	pass	-	
+throws_type_alias_over.check	pass	-	
 time_stopped_in_inline	fail	-	missing 'stopped in inline: 1 error'
 time_stopped_in_type	fail	-	missing 'error: Found: (1 : Int)'
 top_types_no_monitor_methods	fail	-	missing '6:25: error: value notify is not a member of Any'

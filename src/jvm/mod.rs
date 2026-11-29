@@ -71,6 +71,8 @@ pub struct Input<'a> {
     pub source_volatile: Option<&'a FxMap<SymId, ()>>,
     /// The sources' lazy members that `@threadUnsafe` marks (`Worker::jvm_thread_unsafe`).
     pub source_thread_unsafe: Option<&'a FxMap<SymId, ()>>,
+    /// The exception types of the source methods (`Worker::jvm_thrown_types`).
+    pub source_thrown_types: Option<&'a FxMap<SymId, Vec<TypeId>>>,
     pub link: Link<'a>,
     /// Per file, whether its classes are written (`--own`): the other program files are typed
     /// but their class files belong to another build. The std's files are always written.

@@ -1301,17 +1301,21 @@ impl<'a> Gen<'a> {
         self.cx.input.syms.sym(s).sig.as_ref().is_some_and(|sig| self.need_no_java_sig(sig.ret))
     }
 
-    /// Whether dotty writes no generic signature for the method `s` (`getGenericSignature`, BCodeHelpers.scala
+    /// Whether dotty writes no generic signature for a method `s` that this build writes (`getGenericSignature`, BCodeHelpers.scala
     /// 315-320 and 624-639; `javaSig`, GenericSignatures.scala 37-40 and 405-417), answered only where every arm
     /// reads so from teq's records: a method with a parameter clause (a parameterless one's `ExprType` needs one),
-    /// no type parameter of its own or of its extension, no by-name or repeated parameter and no `@throws`, whose
+    /// no type parameter of its own or of its extension, no by-name or repeated parameter, and whose thrown types,
     /// parameters' and result's types each `need_no_java_sig`. Every other method may have one: teq then accepts
     /// where dotty might refuse, never refuses where dotty compiles.
     fn dotty_writes_no_signature(&self, s: SymId) -> bool {
         let cx = self.cx;
         let info = cx.input.syms.sym(s);
         let Some(sig) = &info.sig else { return false };
-        if !sig.tparams.is_empty() || info.ext_tparams > 0 || sig.clauses.is_empty() || self.has_throws(s) {
+        if !sig.tparams.is_empty() || info.ext_tparams > 0 || sig.clauses.is_empty() {
+            return false;
+        }
+        let Some(thrown) = cx.input.source_thrown_types else { return false };
+        if thrown.get(&s).is_some_and(|types| types.iter().any(|&t| !self.need_no_java_sig(t))) {
             return false;
         }
         let params = sig.clauses.iter().flat_map(|c| &c.params);
@@ -1323,16 +1327,6 @@ impl<'a> Gen<'a> {
     fn declared_needs_no_java_sig(&self, s: SymId) -> bool {
         let info = self.cx.input.syms.sym(s);
         !info.by_name && info.sig.as_ref().map_or(true, |sig| sig.declared == NO_TYPE || self.need_no_java_sig(sig.declared))
-    }
-
-    fn has_throws(&self, s: SymId) -> bool {
-        let cx = self.cx;
-        let info = cx.input.syms.sym(s);
-        let Some(def) = info.def else { return false };
-        if info.file.0 as usize >= cx.input.asts.len() {
-            return true;
-        }
-        cx.input.asts[info.file.0 as usize].def(def).annots.iter().any(|a| cx.input.interner.get(a.name) == "throws")
     }
 
     /// dotty's `NeedsSigCollector` reading false (GenericSignatures.scala 498-528): no type parameter, no class with

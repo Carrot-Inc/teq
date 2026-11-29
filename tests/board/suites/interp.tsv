@@ -3376,6 +3376,11 @@ thread_wait_named_argument	pass	-
 thread_wait_notify	pass	-	
 thread_wait_null_receiver	pass	-	
 throwable_init_cause	pass	-	
+throws_generic_alias_over	pass	-	
+throws_generic_over	pass	-	
+throws_multiple_over	pass	-	
+throws_old_under	pass	-	
+throws_ordinary_under	pass	-	
 time_clock	pass	-	
 time_formatter_value_widths	pass	-	
 time_formatter_widths	pass	-	

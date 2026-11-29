@@ -313,7 +313,7 @@ worker_fields! {
         mixin_supers, shared_mixin_supers, super_problems_told, mixins_bound, inference_failed, any_members,
         anon_sites, outer_this, ctor_outer_params, outer_accessors, reflect_ctor_params, reflect_param_of,
         entry_points, deferred_bounds, unchecked_variance, variance_checked, main_name, choose_entry, open_world,
-        jvm_volatile, jvm_thread_unsafe, writes_products, emits_bodies, withheld_met, dialect, jvm, unit_ops,
+        jvm_volatile, jvm_thread_unsafe, jvm_thrown_types, writes_products, emits_bodies, withheld_met, dialect, jvm, unit_ops,
         java_serializable, interp, semantic, sem_records, form_passes, unsettled_std_entries, dispatch_pending,
         named_like, vals_by_accessor, suffixed_roots, prog_index, roots_memo, inherited_defaults_memo, inherited_named, subclasses,
         alternatives_named, inherited_pairs, loaded, std, entering_done, array_seq_asked, refinement_sigs,

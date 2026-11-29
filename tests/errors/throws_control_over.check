@@ -1,0 +1,4 @@
+tests/errors/throws_control_over.scala:7:7: error: Method signature is too long for the JVM
+    def countElementsInTheCurrentRequests(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1 error found
