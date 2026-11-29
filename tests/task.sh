@@ -2730,6 +2730,13 @@ else
 fi
 task stop > /dev/null
 
+# The fetch section's compiles see no coursier cache, so scala-library, which every case's classpath keeps beside the jars
+# under test, is the shared cache's: seeded here as a suite that resolved it earlier leaves it, so no case fetches it.
+# scala3-library is not seeded: x:lib:1.0 carries its bytes, and a seeded copy would be its sibling, not a fetch.
+[ -f "$lib" ] || { echo "FAIL: $lib is not in the coursier cache (incomplete validation)"; exit 1; }
+mkdir -p "$TEQ_CACHE_DIR/artifacts/$(shasum "$lib" | cut -d' ' -f1)" && cp "$lib" "$TEQ_CACHE_DIR/artifacts/$(shasum "$lib" | cut -d' ' -f1)/"
+# others <output> <key>...: the keys of the output's `teq: fetching` lines but those named, each a case's failure.
+others() { local out=$1; shift; printf '%s\n' "$out" | sed -nE 's/^teq: fetching ([^ ]+) \(.*/\1/p' | grep -vxF -f <(printf '%s\n' "$@") | tr '\n' ' '; }
 # The fetch: the jar served over loopback http, absent from an empty coursier cache.
 mkdir -p "$work/repo/x/lib/1.0" "$work/empty"
 cp "$lib3" "$work/repo/x/lib/1.0/lib-1.0.jar"
@@ -2757,16 +2764,16 @@ PY
 }
 fetch_export 0000000000000000000000000000000000000000
 out=$( (cd "$b" && COURSIER_CACHE=$work/empty timeout 150 "$TEQ" compile core 2>&1) )
-if [ $? = 1 ] && [[ "$out" == *"where the export pins"*"refused"* ]] && [ -z "$(find "$TEQ_CACHE_DIR/artifacts" -name '*lib-1.0.jar*' 2> /dev/null)" ]; then
+if [ $? = 1 ] && [[ "$out" == *"where the export pins"*"refused"* ]] && [ -z "$(find "$TEQ_CACHE_DIR/artifacts" -name '*lib-1.0.jar*' 2> /dev/null)" ] && [ -z "$(others "$out" x:lib:1.0)" ]; then
   pass "a fetched artifact whose sha1 is not the pinned one is refused, nothing left in the cache"
 else
-  fail "the refused fetch: $out"
+  fail "the refused fetch (fetched besides: $(others "$out" x:lib:1.0)): $out"
 fi
 (cd "$b" && timeout 30 "$TEQ" stop > /dev/null 2>&1)
 write_export 0.1.7-check.9 81
 fetch_export "$sha1"
 out=$( (cd "$b" && COURSIER_CACHE=$work/empty timeout 150 "$TEQ" compile core 2>&1) )
-if [ $? = 0 ] && [ -f "$TEQ_CACHE_DIR/artifacts/$sha1/lib-1.0.jar" ]; then pass "an artifact missing from coursier's cache is fetched into the shared cache, verified"; else fail "the fetch: $out"; fi
+if [ $? = 0 ] && [ -f "$TEQ_CACHE_DIR/artifacts/$sha1/lib-1.0.jar" ] && [ -z "$(others "$out" x:lib:1.0)" ]; then pass "an artifact missing from coursier's cache is fetched into the shared cache, verified"; else fail "the fetch (fetched besides: $(others "$out" x:lib:1.0)): $out"; fi
 # Offline: a version holding an `@`, from a repository with a port that is gone, its jar in
 # coursier's cache under coursier's escapes: the build takes that copy and fetches nothing.
 (cd "$b" && timeout 30 "$TEQ" stop > /dev/null 2>&1)
@@ -2787,10 +2794,10 @@ e["jars"]["x:lib:1.0@b"] = f"gone {sha1} {size}"
 open(file, "w", encoding="utf-8").write(lock.canonical(e))
 PY
 out=$( (cd "$b" && COURSIER_CACHE=$work/coursier timeout 150 "$TEQ" compile core 2>&1) )
-if [ $? = 0 ] && [ -z "$(find "$TEQ_CACHE_DIR/artifacts" -name 'lib-1.0@b.jar' 2> /dev/null)" ]; then
+if [ $? = 0 ] && [ -z "$(find "$TEQ_CACHE_DIR/artifacts" -name 'lib-1.0@b.jar' 2> /dev/null)" ] && [ -z "$(others "$out")" ]; then
   pass "a jar whose version holds an @, its repository gone, is coursier's copy under coursier's escapes, nothing fetched"
 else
-  fail "the offline jar with an @: $out"
+  fail "the offline jar with an @ (fetched besides: $(others "$out")): $out"
 fi
 (cd "$b" && timeout 30 "$TEQ" stop > /dev/null 2>&1)
 
@@ -2886,7 +2893,7 @@ order=$(grep "starting f1/compile" "$b/target/teq/task.log" | tail -1 | tr ':' '
 lines=$(printf '%s\n' "$out" | grep -c '^teq: fetching x:j[0-9d]:1 (')
 requests=$(sort "$cold/requests" | uniq -d | wc -l | tr -d ' ')
 j1=$(shasum "$cold/repo/x/j1/1/j1-1.jar" | cut -d' ' -f1)
-if [ $code = 0 ] && [ "$(cat "$cold/peak")" = 4 ] && [ "$lines" = 8 ] && [ "$(wc -l < "$cold/requests" | tr -d ' ')" = 8 ] && [ "$requests" = 0 ] &&
+if [ $code = 0 ] && [ -z "$(others "$out" x:j1:1 x:j2:1 x:j3:1 x:j4:1 x:j5:1 x:j6:1 x:j7:1 x:j8:1)" ] && [ "$(cat "$cold/peak")" = 4 ] && [ "$lines" = 8 ] && [ "$(wc -l < "$cold/requests" | tr -d ' ')" = 8 ] && [ "$requests" = 0 ] &&
   [ -f "$TEQ_CACHE_DIR/artifacts/$j1/j1-1.jar" ] && [ -f "$TEQ_CACHE_DIR/artifacts/$j1/jd-1.jar" ] && [ "$order" = "j1-1.jar j2-1.jar j3-1.jar j4-1.jar j5-1.jar j6-1.jar " ] && [ "$elapsed" -lt 30 ]; then
   pass "a cold fetch of two configurations: nine jars in ${elapsed} s, four transfers at most, eight requests (one per sha1), a line each on the client's stderr, the classpath's order kept"
 else
@@ -2902,7 +2909,7 @@ seen=$(grep -c '^teq: fetching x:jh:1 (' "$cold/held.out")
 touch "$cold/release"
 wait "$held"
 code=$?
-if [ "$seen" = 1 ] && [ $code = 0 ]; then pass "the client shows a jar's line while its transfer is under way"; else fail "the progress before the transfer's end ($seen lines seen, $code): $(cat "$cold/held.out")"; fi
+if [ "$seen" = 1 ] && [ $code = 0 ] && [ -z "$(others "$(cat "$cold/held.out")" x:jh:1)" ]; then pass "the client shows a jar's line while its transfer is under way"; else fail "the progress before the transfer's end ($seen lines seen, $code): $(cat "$cold/held.out")"; fi
 (cd "$b" && timeout 30 "$TEQ" stop > /dev/null 2>&1)
 cold_export "s m" ""
 started=$(date +%s)
@@ -2911,7 +2918,7 @@ code=$?
 elapsed=$(($(date +%s) - started))
 parts=$(find "$TEQ_CACHE_DIR/artifacts" -name '*.part' 2> /dev/null)
 daemon=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["pid"])' "$b/target/teq/daemon.json" 2> /dev/null)
-if [ $code = 1 ] && [[ "$out" == *"x:jm:1: GET http://127.0.0.1:$cport/x/jm/1/jm-1.jar answered 404"* ]] && [ -f "$cold/stalled" ] && [ "$elapsed" -lt 20 ] && [ -z "$parts" ] && [ -n "$daemon" ] && ! pgrep -P "$daemon" -x curl > /dev/null; then
+if [ $code = 1 ] && [ -z "$(others "$out" x:js:1 x:jm:1)" ] && [[ "$out" == *"x:jm:1: GET http://127.0.0.1:$cport/x/jm/1/jm-1.jar answered 404"* ]] && [ -f "$cold/stalled" ] && [ "$elapsed" -lt 20 ] && [ -z "$parts" ] && [ -n "$daemon" ] && ! pgrep -P "$daemon" -x curl > /dev/null; then
   pass "a failure beside a transfer that never ends: reported in ${elapsed} s naming its jar, the stalled curl ended, no partial file left"
 else
   stalled=no; [ -f "$cold/stalled" ] && stalled=yes
