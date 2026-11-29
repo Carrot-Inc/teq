@@ -7,6 +7,16 @@ notes of its GitHub release, which carries the binaries (`teq-<version>-<classif
 
 ## Unreleased
 
+- A program's own annotation class named `jvm`, `jvmLink`, `js` or `jvmEvidence`, defined or imported where the
+  definition stands, is an ordinary annotation, as under scalac: the annotated definition's body runs, where teq took
+  the annotation's text for JVM or JavaScript code (`@jvm("invokestatic java/lang/Math.abs(I)I") def f(x: Int) = x +
+  100` printed `f(-5)` as 5, not 95). A member without a body of an object annotated with such a class, or with a
+  program's own `native`, is refused, as scalac refuses it ("only classes can have declared but undefined members"),
+  and so is a class's own member under a program's own `native` ("class K needs to be abstract"); scala's `@native`
+  keeps its meaning, and so do teq's marks where no class of the name is in scope. Each name is resolved in the
+  definition's own scope, its imports included, whichever file asks: a subclass of a class with such a member needs to
+  be abstract, as scalac says, at any number of workers. A class inheriting scala's `@native` method without a body
+  needs no implementation of it, as under scalac, where teq said it needed to be abstract.
 - A product's TASTy gives a local case class's companion the `scala.deriving.Mirror.Product` parent and its
   `MirroredMonoType` and `fromProduct`, as scalac's does: a program compiled from teq's TASTy that summons the mirror
   of a case class local to a block ran into "ClassCastException: L$ cannot be cast to scala.deriving.Mirror$Product".

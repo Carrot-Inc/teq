@@ -2249,6 +2249,9 @@ impl<'a, 't> Interp<'a, 't> {
 
     fn apply_pending(&mut self, p: Pending, args: Vec<TreeRef>, applied: bool) -> R<TExprId> {
         let span = self.macro_ctx.as_ref().map_or(Span::default(), |c| c.site_span);
+        if let PendingKind::Sym(s) = p.kind {
+            self.typer.complete_marked_sig(s);
+        }
         // A member with a template (`Product.productPrefix`) is applied as the typer applies
         // it, by name, so that the call becomes the template and not a method of the receiver.
         let p = match p.kind {

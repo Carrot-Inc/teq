@@ -2654,6 +2654,7 @@ process_redirects	fail	-	error: not supported on JavaScript: class File java.io.
 process_streams	fail	-	error: not supported on JavaScript: class BufferedReader java.io.BufferedReader (a Java definition without an implementation in the std's pl
 product_element_names	pass	-	
 product_iterator	pass	-	
+program_annotation_named_jvm	pass	-	
 projection_prefix	pass	-	
 projection_sign_at_line_end	pass	-	
 prop_abs_negative_zero	pass	-	

@@ -263,6 +263,10 @@ pub(super) struct ParentSite {
     pub call: super::apply::CtorCall,
 }
 
+fn teq_mark_name(name: Name) -> bool {
+    matches!(name, names::JS | names::JVM | names::JVM_LINK | names::JVM_EVIDENCE)
+}
+
 impl<'a> Worker<'a> {
     /// The eager part of the signature phase: the completion of every class and alias of the
     /// program's files, and the export tables of the packages.
@@ -1694,14 +1698,15 @@ Here are two possible ways to resolve this:
         }
         let ast = self.ast(file);
         let def = ast.def(id);
+        let sym = self.def_syms.get(file.0 as usize, &id).copied();
         let lacks_body = match &def.kind {
             DefKind::Val { rhs, .. } => rhs.is_none(),
-            DefKind::Fun(f) => f.body.is_none() && !def.annots.iter().any(|a| a.name == names::JS || (a.name == names::JVM && self.jvm)),
+            DefKind::Fun(f) => f.body.is_none() && !self.has_teq_template(sym, file, def),
             _ => false,
         };
         // Both interop annotations report a missing body in their own terms.
         let is_interop = |a: &ast::Annot| a.name == names::JS_IMPORT || a.name == names::JS_EXPORT;
-        let misplaced = self.misplaced_abstract_member(def, true);
+        let misplaced = self.misplaced_abstract_member(sym, def, true);
         if lacks_body && !misplaced && !def.annots.iter().any(is_interop) {
             let msg = format!(
                 "{} needs a body; only @js and @jsImport definitions go without one",
@@ -1716,7 +1721,7 @@ Here are two possible ways to resolve this:
         }
         match &def.kind {
             DefKind::Val { .. } => {
-                if let Some(&sym) = self.def_syms.get(file.0 as usize, &id) {
+                if let Some(sym) = sym {
                     // A std val is typed where the program names it (`std_val_body`), as dotty's
                     // package lookup completes a member by its name: the prelude's `Stream`
                     // enters no file of a program that does not name it.
@@ -1729,7 +1734,7 @@ Here are two possible ways to resolve this:
                 }
             }
             DefKind::Fun(_) => {
-                if let Some(&sym) = self.def_syms.get(file.0 as usize, &id) {
+                if let Some(sym) = sym {
                     if !ast.main_proxies.is_empty() && self.idle_main_proxy(file, id) {
                         return;
                     }
@@ -1757,7 +1762,7 @@ Here are two possible ways to resolve this:
                 }
             }
             DefKind::Given(_) => {
-                let Some(&sym) = self.def_syms.get(file.0 as usize, &id) else { return };
+                let Some(sym) = sym else { return };
                 self.check_given(sym);
                 if let Some(init) = self.readable_init(sym) {
                     self.prog.top_vals.push((sym, init));
@@ -4190,6 +4195,8 @@ Here are two possible ways to resolve this:
         let sig_owner = self.sig_owner(sym);
         let outer_owner = sig_owner.map(|o| self.enter_owner(o));
         let marks = (self.inlining.demands.len(), self.diags.items.len());
+        // An inferred result types the body, which already needs the template decision.
+        self.clear_ordinary_marks(sym, file, def_id, span);
         let def = self.ast(file).def(def_id);
         // The signature, and the body an inferred result is read from, in the definition's own place, whatever
         // asked for it (`where_made`); a block's own definition in its block's frames.
@@ -4214,6 +4221,7 @@ Here are two possible ways to resolve this:
             let marked = self.with_env(env, |t| t.marked_by_annotation(file, def_id));
             self.shared_write(sym, |w| w.syms.sym_mut(sym).unchecked_override = marked);
         }
+        self.check_intrinsic_receiver(owner, sym);
         let mut noted = false;
         if let Some(outer) = outer_owner {
             noted = self.inlining.demands.len() > marks.0 || self.diags.items.len() > marks.1;
@@ -7669,7 +7677,7 @@ Here are two possible ways to resolve this:
             DefKind::Val { rhs, .. } => {
                 let Some(&sym) = self.def_syms.get(file.0 as usize, &d) else { return };
                 if rhs.is_none() && self.no_deferred_members(tclass.id) {
-                    self.misplaced_abstract_member(def, false);
+                    self.misplaced_abstract_member(Some(sym), def, false);
                 }
                 // A val of a jar's object or trait, and a jar's lazy val, is typed when the program
                 // reaches it and read through a getter, so that only what the program uses is
@@ -7728,7 +7736,7 @@ Here are two possible ways to resolve this:
             DefKind::Fun(_) => {
                 let Some(&sym) = self.def_syms.get(file.0 as usize, &d) else { return };
                 if self.no_deferred_members(tclass.id) {
-                    self.misplaced_abstract_member(def, false);
+                    self.misplaced_abstract_member(Some(sym), def, false);
                 }
                 if !self.defers_body(sym) {
                     // A member of an anonymous class in a library body is compiled with the
@@ -7877,7 +7885,7 @@ Here are two possible ways to resolve this:
     /// anonymous class): a member of an object or an anonymous class or a local, a def, a val or a
     /// var, and of a package a given (`givens_only`), whose other members say they need a body;
     /// reported when `def` is one. A JavaScript or JVM template or `@native` stands for a body.
-    pub(super) fn misplaced_abstract_member(&mut self, def: &ast::Def, givens_only: bool) -> bool {
+    pub(super) fn misplaced_abstract_member(&mut self, sym: Option<SymId>, def: &ast::Def, givens_only: bool) -> bool {
         let kind = match &def.kind {
             DefKind::Fun(f) if f.body.is_none() && def.mods & mods::GIVEN != 0 => "given instance",
             _ if givens_only => return false,
@@ -7886,8 +7894,18 @@ Here are two possible ways to resolve this:
             DefKind::Val { rhs: None, .. } => "value",
             _ => return false,
         };
-        let template = |a: &ast::Annot| matches!(a.name, names::JS | names::JS_IMPORT | names::JS_EXPORT | names::JVM | names::NATIVE);
-        if kind != "given instance" && def.annots.iter().any(template) {
+        // teq's templates (`js`, `jvm`, where the name resolves to no class), teq's interop (`jsImport`, `jsExport`),
+        // and scala's `native` by its class, so that a program's own class of the name is an ordinary annotation.
+        let mut stands_for_body = false;
+        for a in &def.annots {
+            stands_for_body |= match a.name {
+                names::JS | names::JVM => sym.is_some_and(|s| self.is_teq_mark(s, def.span, a)),
+                names::JS_IMPORT | names::JS_EXPORT => true,
+                names::NATIVE => sym.is_some_and(|s| self.is_scala_native(s, def.span, a)),
+                _ => false,
+            };
+        }
+        if kind != "given instance" && stands_for_body {
             return false;
         }
         let msg = format!("Declaration of {} {} not allowed here: only classes can have declared but undefined members", kind, self.name_str(def.name));
@@ -7908,10 +7926,21 @@ Here are two possible ways to resolve this:
         matches!(info.kind, ClassKind::Object | ClassKind::Anon) && info.js == JsKind::Scala && !self.is_library_class(c)
     }
 
-    /// Whether the definition of `m` carries `@native` (a JVM method whose body is native code).
-    fn annotated_native(&self, m: SymId) -> bool {
-        let info = self.syms.sym(m);
-        info.def.is_some_and(|d| self.ast(info.file).def(d).annots.iter().any(|a| a.name == names::NATIVE))
+    /// Whether the definition of `m` carries scala's `@native` (a JVM method whose body is native code).
+    fn annotated_native(&mut self, m: SymId) -> bool {
+        let (file, def) = {
+            let info = self.syms.sym(m);
+            (info.file, info.def)
+        };
+        let Some(d) = def else { return false };
+        let def = self.ast(file).def(d);
+        def.annots.iter().any(|a| a.name == names::NATIVE && self.is_scala_native(m, def.span, a))
+    }
+
+    fn is_scala_native(&mut self, sym: SymId, span: Span, a: &ast::Annot) -> bool {
+        let file = self.syms.sym(sym).file;
+        let Some((path, _)) = self.ast(file).annot_new(a) else { return false };
+        self.def_annotation_class(sym, span, path).is_some_and(|k| self.class_path(k) == "scala.native")
     }
 
     /// Whether an ancestor of `c` declares a def of the val `sym`'s name.
@@ -7931,14 +7960,14 @@ Here are two possible ways to resolve this:
 
     /// Per symbol, whether it is a member without a body, for the reach pass.
     pub fn abstract_members(&self) -> Vec<bool> {
-        (0..self.syms.syms.len()).map(|i| self.is_abstract_member(SymId(i as u32))).collect()
+        (0..self.syms.syms.len()).map(|i| self.known_abstract_member(SymId(i as u32))).collect()
     }
 
     /// `abstract_members` extended over the symbols made since `known` was: what a symbol was
     /// answered stays its answer.
     pub fn extend_abstract_members(&self, known: &mut Vec<bool>) {
         let first = known.len();
-        known.extend((first..self.syms.syms.len()).map(|i| self.is_abstract_member(SymId(i as u32))));
+        known.extend((first..self.syms.syms.len()).map(|i| self.known_abstract_member(SymId(i as u32))));
     }
 
     /// Whether `sym` is declared without a body, whatever template it carries; nothing is typed.
@@ -7951,7 +7980,7 @@ Here are two possible ways to resolve this:
     /// Whether `sym` is deferred, as dotty's `Deferred` flag says: abstract, and not an
     /// `abstract override` read from a pickle with its body, which `TreeUnpickler` leaves
     /// concrete (only a definition that lacks a body is `Deferred`).
-    pub(crate) fn is_deferred_member(&self, sym: SymId) -> bool {
+    pub(crate) fn is_deferred_member(&mut self, sym: SymId) -> bool {
         if !self.is_abstract_member(sym) {
             return false;
         }
@@ -8049,7 +8078,28 @@ Here are two possible ways to resolve this:
         s.intrinsic.is_some() && s.mods & mods::ABSTRACT != 0
     }
 
-    pub(crate) fn is_abstract_member(&self, sym: SymId) -> bool {
+    /// A program method's provisional template and evidence are settled by its signature.
+    /// The completing worker settles them before typing the result it may have to infer.
+    pub(crate) fn complete_marked_sig(&mut self, sym: SymId) {
+        if self.syms.sym_cells.get(sym.0) == Completion::Done {
+            return;
+        }
+        let s = self.syms.sym(sym);
+        let Some(d) = s.def else { return };
+        if s.kind != SymKind::Def || !self.program_file(s.file) || s.state().mine() {
+            return;
+        }
+        if self.ast(s.file).defs.get(d.idx()).is_some_and(|def| def.annots.iter().any(|a| teq_mark_name(a.name))) {
+            self.completed_sig(sym);
+        }
+    }
+
+    pub(crate) fn is_abstract_member(&mut self, sym: SymId) -> bool {
+        self.complete_marked_sig(sym);
+        self.known_abstract_member(sym)
+    }
+
+    pub(crate) fn known_abstract_member(&self, sym: SymId) -> bool {
         let s = self.syms.sym(sym);
         let declared_abstract = || {
             // A local symbol of a body typed again in a session keeps its place in the tree the
@@ -8515,6 +8565,17 @@ Here are two possible ways to resolve this:
         self.syms.sym(m).unchecked_override
     }
 
+    /// Namer.scala:894-904,1833-1840 (3.8.4) types the annotation class in the definition's annotContext.
+    fn def_annotation_class(&mut self, sym: SymId, span: Span, path: TyExprId) -> Option<ClassId> {
+        let info = self.syms.sym(sym);
+        if info.owner == Owner::Local {
+            self.in_block_frames(sym, |t| t.annotation_class(path))
+        } else {
+            let env = self.env_at(info.file, info.owner, span.start);
+            self.with_env(env, |t| t.annotation_class(path))
+        }
+    }
+
     /// Whether the definition `d` of `file` is marked by an annotation of the class
     /// `scala.annotation.unchecked.uncheckedOverride` (`RefChecks.isMarkedOverride`, RefChecks.scala 390 at 3.8.4, reads
     /// the symbol's annotation of that class), each annotation's class resolved in the environment at hand (the
@@ -8522,6 +8583,58 @@ Here are two possible ways to resolve this:
     /// path (dotty's Namer types an annotation's class ahead, `typedAheadAnnotationClass`); a program's own class of that
     /// name is another class. An instance of the class marks only where it types without an error of its own (its
     /// arguments and type arguments typed with it: the class takes none; `annotation_is_instance_of`).
+    /// teq's marks `js`, `jvm`, `jvmLink` and `jvmEvidence`, read by their names at naming, are teq's only where the
+    /// name resolves to no class (the std's, a test's stub): a program's own class of the name in the definition's
+    /// scope makes the annotation ordinary, as dotty reads an annotation by its class. Resolved in the definition's
+    /// place and cleared before its signature is published, so that no call reads the mark; the std defines no such
+    /// class.
+    fn clear_ordinary_marks(&mut self, sym: SymId, file: FileId, d: DefId, span: Span) {
+        if self.source(file).is_std {
+            return;
+        }
+        let marks: Vec<(crate::intern::Name, crate::ast::TyExprId)> = {
+            let ast = self.ast(file);
+            ast.def(d).annots.iter().filter(|a| teq_mark_name(a.name)).filter_map(|a| ast.annot_new(a).map(|(path, _)| (a.name, path))).collect()
+        };
+        if marks.is_empty() {
+            return;
+        }
+        let aside = self.deps_set_aside();
+        let named: Vec<_> = marks.into_iter().map(|(name, path)| (name, self.def_annotation_class(sym, span, path).is_some())).collect();
+        self.deps_leave(aside);
+        // The template is the target's marks' (`js`; on the JVM `jvmLink`, `jvm`, a bodyless `js`'s): cleared where
+        // each of them names a class.
+        let targets: &[crate::intern::Name] = if self.jvm { &[names::JVM, names::JVM_LINK, names::JS] } else { &[names::JS] };
+        let of_target: Vec<bool> = named.iter().filter(|(n, _)| targets.contains(n)).map(|&(_, c)| c).collect();
+        let template = !of_target.is_empty() && of_target.iter().all(|&c| c);
+        let evidence = named.iter().any(|&(n, c)| n == names::JVM_EVIDENCE && c);
+        if template || evidence {
+            self.shared_write(sym, |w| {
+                let mut s = w.syms.sym_mut(sym);
+                if template {
+                    s.intrinsic = None;
+                }
+                if evidence {
+                    s.jvm_evidence = false;
+                    s.std_evidence = false;
+                }
+            });
+        }
+    }
+
+    /// Whether a top-level definition's `js` (or `jvm` on the JVM) is teq's template, which stands for its body.
+    fn has_teq_template(&mut self, sym: Option<SymId>, file: FileId, def: &ast::Def) -> bool {
+        def.annots.iter().any(|a| {
+            (a.name == names::JS || (a.name == names::JVM && self.jvm))
+                && sym.map_or(self.source(file).is_std, |sym| self.is_teq_mark(sym, def.span, a))
+        })
+    }
+
+    fn is_teq_mark(&mut self, sym: SymId, span: Span, a: &ast::Annot) -> bool {
+        let file = self.syms.sym(sym).file;
+        self.source(file).is_std || self.ast(file).annot_new(a).is_none_or(|(path, _)| self.def_annotation_class(sym, span, path).is_none())
+    }
+
     pub(super) fn marked_by_annotation(&mut self, file: FileId, d: crate::ast::DefId) -> bool {
         const MARK: &str = "scala.annotation.unchecked.uncheckedOverride";
         let annots: Vec<(Option<crate::ast::TyExprId>, crate::ast::ExprId)> = {
@@ -9966,8 +10079,8 @@ Here are two possible ways to resolve this:
                 if !self.is_abstract_member(m) || self.is_deferred_given(m) {
                     continue;
                 }
-                // An own `@native` method has its body elsewhere.
-                if b == c && self.annotated_native(m) {
+                // FirstTransform.scala:62-63 (3.8.4) drops Deferred from every @native method.
+                if self.annotated_native(m) {
                     continue;
                 }
                 if (self.outer_accessors.get(&b) == Some(&m)) != (which == Abstracts::OuterAccessors) {

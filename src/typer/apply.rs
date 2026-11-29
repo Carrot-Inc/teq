@@ -7327,6 +7327,7 @@ impl<'a> Worker<'a> {
     }
 
     pub(super) fn build_call(&mut self, call: &MethodCall, args: ListRef) -> TExprId {
+        self.complete_marked_sig(call.sym);
         if super::setters::is_concrete_setter(&self.syms, call.sym) {
             if let Some(te) = self.setter_assignment(call, args) {
                 return te;

@@ -213,7 +213,7 @@ impl<'c> Recorder<'c> {
         self.events.push(Event::Part("made symbol"));
         self.events.push(Event::Fact(info.name.0 as u64));
         self.events.push(Event::Fact(info.mods as u64));
-        self.events.push(Event::Fact(info.is_extension as u64 | (info.scoped_private as u64) << 1 | (self.cx.typer.is_abstract_member(s) as u64) << 2));
+        self.events.push(Event::Fact(info.is_extension as u64 | (info.scoped_private as u64) << 1 | (self.cx.typer.known_abstract_member(s) as u64) << 2));
         self.events.push(Event::Fact(syms.dispatch_name(s).0 as u64));
         match info.kind {
             SymKind::Object(c) | SymKind::EnumValue(c) => {

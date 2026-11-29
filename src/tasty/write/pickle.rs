@@ -5780,7 +5780,7 @@ impl<'w, 'a> P<'w, 'a> {
         }
         for &(b, _) in info.base_types.iter().skip(1) {
             if let Some(&s) = self.w.syms.class(b).members.get(&n) {
-                let inherited: Vec<SymId> = alternatives(self, s).into_iter().filter(|&a| self.w.syms.sym(a).kind == SymKind::Def && !self.w.is_abstract_member(a)).collect();
+                let inherited: Vec<SymId> = alternatives(self, s).into_iter().filter(|&a| self.w.syms.sym(a).kind == SymKind::Def && !self.w.known_abstract_member(a)).collect();
                 candidates.extend(inherited);
             }
         }

@@ -2110,7 +2110,7 @@ impl<'a, 't> Interp<'a, 't> {
                     // Not where another method of the class goes by the name: that method answers
                     // it (`Program::bridge_name_held`).
                     let typer = &*self.typer;
-                    if typer.prog.bridge_name_held(&typer.syms, &|s| typer.is_abstract_member(s), &typer.prog.classes[ti], declared, implementation) {
+                    if typer.prog.bridge_name_held(&typer.syms, &|s| typer.known_abstract_member(s), &typer.prog.classes[ti], declared, implementation) {
                         continue;
                     }
                     let target = self.syms().dispatch_name(implementation);
@@ -2171,6 +2171,7 @@ impl<'a, 't> Interp<'a, 't> {
     /// declaration: the builtin registered under its qualified name.
     fn builtin_member(&mut self, k: ClassId, name: Name) -> Option<(Builtin, Rc<str>)> {
         let sym = self.dispatch_sym(k, name)?;
+        self.typer.complete_marked_sig(sym);
         let info = self.syms().sym(sym);
         if !matches!(info.kind, SymKind::Def | SymKind::Given) || info.owner != Owner::Class(k) {
             return None;

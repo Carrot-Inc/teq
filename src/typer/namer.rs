@@ -748,7 +748,6 @@ impl<'a> Worker<'a> {
                     }
                 }
                 self.def_syms.insert(file.0 as usize, id, sym);
-                self.check_intrinsic_receiver(owner, sym);
                 if f.is_extension {
                     match owner {
                         Owner::Package(p) => self.syms.pkgs[p.idx()]
@@ -945,7 +944,9 @@ impl<'a> Worker<'a> {
     }
 
     /// A template that spells `$0` for the first parameter would silently get the object.
-    fn check_intrinsic_receiver(&mut self, owner: Owner, sym: SymId) {
+    /// Run where the definition's signature is completed, once a mark that names a class is cleared
+    /// (`clear_ordinary_marks`).
+    pub(super) fn check_intrinsic_receiver(&mut self, owner: Owner, sym: SymId) {
         let Owner::Class(c) = owner else { return };
         let info = self.syms.sym(sym);
         let takes_object = self.syms.class(c).kind == ClassKind::Object && !info.is_extension;

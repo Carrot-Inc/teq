@@ -6323,7 +6323,7 @@ impl<'a> Worker<'a> {
             }
             DefKind::Fun(_) => {
                 let Some(&sym) = self.def_syms.get(file.0 as usize, &d) else { return };
-                if self.misplaced_abstract_member(def, false) {
+                if self.misplaced_abstract_member(Some(sym), def, false) {
                     return;
                 }
                 let sig = self.sig_arc(sym);

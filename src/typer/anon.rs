@@ -2068,10 +2068,10 @@ impl<'a> Worker<'a> {
                 }
                 seen.push(name);
                 // The first declaration in linearisation order decides; a concrete one closes the name.
-                let implemented = bases
-                    .iter()
-                    .filter_map(|&other| self.syms.class(other).members.get(&name).copied())
-                    .any(|s| !self.is_abstract_member(s));
+                let implemented = bases.iter().any(|&other| {
+                    let member = self.syms.class(other).members.get(&name).copied();
+                    member.is_some_and(|s| !self.is_abstract_member(s))
+                });
                 if implemented || !self.is_abstract_member(m) || self.implemented_by_any(m) {
                     continue;
                 }

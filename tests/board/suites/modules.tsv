@@ -483,6 +483,7 @@ overloadusing	pass	-
 overrideparamlevels	pass	-	
 overrideparamtrait	pass	-	
 overscalactraitvalwritten	fail	-	overscalactraitvalwritten over-scalac-js
+ownmarks	pass	-	
 packageobjectparallel	pass	-	
 parentargsread	fail	-	parentargsread classes
 passingaccessor	pass	-	

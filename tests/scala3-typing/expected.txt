@@ -3357,7 +3357,7 @@ pos/i20554-b	oos	java
 pos/i20554-c.scala	accepts	
 pos/i2056.scala	accepts	
 pos/i20572.scala	accepts	
-pos/i20588	rejects	{} needs to be abstract
+pos/i20588	accepts	
 pos/i2064.scala	accepts	
 pos/i2066.scala	accepts	
 pos/i2071.scala	accepts	

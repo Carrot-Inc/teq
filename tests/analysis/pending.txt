@@ -5759,6 +5759,44 @@ overrideparamtrait_b UC UC pending
 overrideparamtrait_b Use$package run pending
 overrideparamtrait_b run <header> pending
 overrideparamtrait_b run run pending
+ownmarks_a binaryDependency u.js java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,Defs.scala,DependencyByInheritance
+ownmarks_a binaryDependency u.js java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,Defs.scala,DependencyByMemberRef
+ownmarks_a binaryDependency u.js scala.annotation.Annotation pending scalac jar:scala-library,Defs.scala,DependencyByInheritance
+ownmarks_a binaryDependency u.js scala.annotation.Annotation pending scalac jar:scala-library,Defs.scala,DependencyByMemberRef
+ownmarks_a binaryDependency u.jvm java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,Defs.scala,DependencyByInheritance
+ownmarks_a binaryDependency u.jvm java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,Defs.scala,DependencyByMemberRef
+ownmarks_a binaryDependency u.jvm scala.annotation.Annotation pending scalac jar:scala-library,Defs.scala,DependencyByInheritance
+ownmarks_a binaryDependency u.jvm scala.annotation.Annotation pending scalac jar:scala-library,Defs.scala,DependencyByMemberRef
+ownmarks_a binaryDependency u.jvmEvidence java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,Defs.scala,DependencyByInheritance
+ownmarks_a binaryDependency u.jvmEvidence java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,Defs.scala,DependencyByMemberRef
+ownmarks_a binaryDependency u.jvmEvidence scala.annotation.Annotation pending scalac jar:scala-library,Defs.scala,DependencyByInheritance
+ownmarks_a binaryDependency u.jvmEvidence scala.annotation.Annotation pending scalac jar:scala-library,Defs.scala,DependencyByMemberRef
+ownmarks_a binaryDependency u.jvmLink java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,Defs.scala,DependencyByInheritance
+ownmarks_a binaryDependency u.jvmLink java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,Defs.scala,DependencyByMemberRef
+ownmarks_a binaryDependency u.jvmLink scala.annotation.Annotation pending scalac jar:scala-library,Defs.scala,DependencyByInheritance
+ownmarks_a binaryDependency u.jvmLink scala.annotation.Annotation pending scalac jar:scala-library,Defs.scala,DependencyByMemberRef
+ownmarks_a u.Defs f pending
+ownmarks_a u.Defs g pending
+ownmarks_a u.Defs h pending
+ownmarks_a u.Defs tagged pending
+ownmarks_a usedName u.Defs Null pending teq Default
+ownmarks_a usedName u.js Annotation pending scalac Default
+ownmarks_a usedName u.js Object pending teq Default
+ownmarks_a usedName u.js java;lang;Object;init; pending teq Default
+ownmarks_a usedName u.js scala;annotation;Annotation;init; pending scalac Default
+ownmarks_a usedName u.jvm Annotation pending scalac Default
+ownmarks_a usedName u.jvm Object pending teq Default
+ownmarks_a usedName u.jvm java;lang;Object;init; pending teq Default
+ownmarks_a usedName u.jvm scala;annotation;Annotation;init; pending scalac Default
+ownmarks_a usedName u.jvmEvidence Annotation pending scalac Default
+ownmarks_a usedName u.jvmEvidence Object pending teq Default
+ownmarks_a usedName u.jvmEvidence java;lang;Object;init; pending teq Default
+ownmarks_a usedName u.jvmEvidence scala;annotation;Annotation;init; pending scalac Default
+ownmarks_a usedName u.jvmLink Annotation pending scalac Default
+ownmarks_a usedName u.jvmLink Object pending teq Default
+ownmarks_a usedName u.jvmLink java;lang;Object;init; pending teq Default
+ownmarks_a usedName u.jvmLink scala;annotation;Annotation;init; pending scalac Default
+ownmarks_b d.Use$package run pending
 packageobjectparallel_a outerpk.innerpkg.package Mult pending
 packageobjectparallel_b outerpk.innerpkg.Use$package main pending
 passingaccessor_a passingaccessor.Cell number pending

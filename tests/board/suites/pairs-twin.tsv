@@ -2640,6 +2640,7 @@ cases/process_redirects	pass	-
 cases/process_streams	pass	-	
 cases/product_element_names	pass	-	
 cases/product_iterator	pass	-	
+cases/program_annotation_named_jvm	pass	-	
 cases/program_annotations_named_js_and_jvm_evidence	pass	-	
 cases/projection_prefix	pass	-	
 cases/projection_sign_at_line_end	pass	-	
