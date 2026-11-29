@@ -130,9 +130,11 @@ js_val_before_init_opaque	unsupported
 js_val_before_init_override	output
 js_val_before_init_owners	output
 js_val_before_init_split	exception
+js_val_before_init_vc_alias	exception
 js_val_before_init_vc_cycle	exception
 js_val_before_init_vc_identity	output
 js_val_before_init_vc_late	exception
+js_val_before_init_volatile_unit	output
 junit_comparison_failure	unsupported
 jvm_direct_interfaces	compile
 jvm_varargs_backing_arrays	output

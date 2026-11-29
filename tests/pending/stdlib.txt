@@ -209,13 +209,16 @@ js_val_before_init_edges	TypeError: Cannot mix BigInt and other types, use expli
 js_val_before_init_generic_vc	TypeError: Cannot read properties of undefined (reading 'x')
 js_val_before_init_names	output differs
 js_val_before_init_nothing	output differs
+js_val_before_init_null	output differs
 js_val_before_init_opaque	TypeError: Cannot mix BigInt and other types, use explicit conversions
 js_val_before_init_override	output differs
 js_val_before_init_owners	output differs
 js_val_before_init_split	TypeError: Cannot read properties of undefined (reading 'x')
+js_val_before_init_vc_alias	TypeError: Cannot read properties of undefined (reading 'i')
 js_val_before_init_vc_cycle	TypeError: Cannot read properties of undefined (reading 'x')
 js_val_before_init_vc_identity	output differs
 js_val_before_init_vc_late	TypeError: Cannot read properties of undefined (reading 'x')
+js_val_before_init_volatile_unit	output differs
 junit_comparison_failure	error: not supported on JavaScript: method valueOf of scala.String (a Java definition without an implementation in the std's platform layer)
 jvm_direct_interfaces	error: not supported on JavaScript: class AbstractList java.util.AbstractList (a Java definition without an implementation in the std's plat
 jvm_lazy_local_closure	error: not supported on JavaScript: class CountDownLatch java.util.concurrent.CountDownLatch (a Java definition without an implementation in
