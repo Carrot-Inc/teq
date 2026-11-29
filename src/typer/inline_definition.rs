@@ -1246,7 +1246,8 @@ impl<'a> Worker<'a> {
         let t = record.ty;
         let t = self.widen_path(t);
         let t = self.widen_lit(t);
-        Some(self.widen_or(t, &[]))
+        let t = self.widen_or(t, &[]);
+        Some(self.inferred_module_ref(t))
     }
 
     /// The type the check inferred, instantiated with the call's type arguments and its

@@ -1,0 +1,6 @@
+// tests/tasty/fixtures/MsChild.tasty (TASTy 28.8, 592 bytes)
+package fix.singletons
+@SourceFile class MsChild() extends Object, MsParent {
+  final val value: MsObject.type = ...
+  override def method: Option[Int] = ...
+}

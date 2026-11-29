@@ -1,0 +1,7 @@
+// tests/tasty/fixtures/MsPredef.tasty (TASTy 28.8, 545 bytes)
+package fix.singletons
+@SourceFile object MsPredef extends Object {
+  <synthetic> private def writeReplace(): AnyRef = ...
+  def predef: Predef.type = ...
+}
+

@@ -336,6 +336,12 @@ impl<'a> Worker<'a> {
             return false;
         }
         let ret = self.sig_of(s).ret;
+        if let Type::Term(m) | Type::Select(_, m) = self.types.get(ret) {
+            let object = self.syms.class(c);
+            if object.inner_object.or(object.module_sym) == Some(m) {
+                return true;
+            }
+        }
         let ret = self.dealias(ret);
         matches!(self.types.get(ret), Type::Class(k, a) if k == c && a == EMPTY_LIST)
     }
@@ -4691,7 +4697,7 @@ impl<'a> Worker<'a> {
                 let (tb, bty) = self.type_expr(body, ret);
                 let (tb, bty) = self.apply_context_to_open_result(body, tb, bty, ret);
                 let body_span = self.cur_ast().expr_span(body);
-                let adapted = self.widen_lambda_result(tb, bty, ret, Some(body), body_span);
+                let adapted = self.adapt_open_body(tb, bty, ret, Some(body), body_span);
                 self.refuse_method_value_dropped(body, tb, bty, adapted.1);
                 adapted
             }
@@ -4712,7 +4718,11 @@ impl<'a> Worker<'a> {
     /// given no result, its unions are widened as an inferred result's are.
     pub(in crate::typer) fn adapt_open_body(&mut self, tb: TExprId, bty: TypeId, ret: Option<TypeId>, written: Option<ExprId>, body_span: Span) -> (TExprId, TypeId) {
         let (tb, bty) = self.widen_lambda_result(tb, bty, ret, written, body_span);
-        (tb, if ret.is_none() { self.widen_unions(bty) } else { bty })
+        if ret.is_some() {
+            return (tb, bty);
+        }
+        let bty = self.widen_unions(bty);
+        (tb, self.inferred_module_ref(bty))
     }
 
     /// The body of a lambda whose expected function type gave the result `ret`, of type `bty`,

@@ -2077,6 +2077,7 @@ impl<'a> Worker<'a> {
                         Some(upper) => self.is_sub(upper, b),
                         None => false,
                     },
+                    Type::Refined(parent, _) => self.is_sub(parent, b),
                     Type::Inter(x, y) => {
                         let mark = self.snapshot();
                         if self.is_sub(x, b) {
@@ -2768,7 +2769,28 @@ impl<'a> Worker<'a> {
         // `TypeOps.simplify(tp.widenTermRefExpr)` before `widenInferred`.
         let t = self.simplified(t);
         let t = self.widen_lit(t);
-        self.widen_unions(t)
+        let t = self.widen_unions(t);
+        self.inferred_module_ref(t)
+    }
+
+    /// The last case of dotty's `ConstraintHandling.widenInferred` (3.8.4, lines 701–705).
+    pub(super) fn inferred_module_ref(&mut self, t: TypeId) -> TypeId {
+        let reference = match self.types.get(t) {
+            Type::Class(c, EMPTY_LIST) => {
+                let info = self.syms.class(c);
+                match (info.inner_object, info.owner) {
+                    (Some(s), Owner::Class(owner)) => Some(Type::Select(self.types.mk(Type::This(owner)), s)),
+                    _ => info.module_sym.map(Type::Term),
+                }
+            }
+            Type::Nested(prefix, inner) => {
+                let Type::Class(c, EMPTY_LIST) = self.types.get(inner) else { return t };
+                let info = self.syms.class(c);
+                info.inner_object.or(info.module_sym).map(|s| Type::Select(prefix, s))
+            }
+            _ => None,
+        };
+        reference.map_or(t, |r| self.types.mk(r))
     }
 
     /// `widen_or` of a union or an intersection at the head of `t`, a definition's or a
@@ -3510,14 +3532,16 @@ impl<'a> Worker<'a> {
     pub(super) fn widen_inferred(&mut self, choice: TypeId, uppers: &[TypeId]) -> TypeId {
         // A variable bounded by `Singleton` keeps its instance, as dotc's `isSingletonBounded`
         // does (`new A(r)` for `A[R <: Refl & Singleton]` is an `A[r.type]`).
-        if self.widens_nothing(choice) || self.singleton_bounded(uppers) {
-            return choice;
-        }
-        let single = self.widen_single(choice, true, uppers);
-        self.widen_or(single, uppers)
+        let widened = if self.widens_nothing(choice) || self.singleton_bounded(uppers) {
+            choice
+        } else {
+            let single = self.widen_single(choice, true, uppers);
+            self.widen_or(single, uppers)
+        };
+        self.inferred_module_ref(widened)
     }
 
-    /// Whether `widen_inferred` leaves `t` as it is: no singleton, no union at its head.
+    /// Whether the singleton and union widening steps can skip `t`.
     #[inline]
     fn widens_nothing(&self, t: TypeId) -> bool {
         !self.types.is_path(t) && !matches!(self.types.get(t), Type::Lit(_) | Type::Union(..) | Type::Inter(..))

@@ -1,0 +1,6 @@
+// tests/tasty/fixtures/MsOpaque.tasty (TASTy 28.8, 668 bytes)
+package fix.singletons
+@SourceFile opaque object MsOpaque extends Object {
+  <synthetic> private def writeReplace(): AnyRef = ...
+  opaque type T = Int
+}

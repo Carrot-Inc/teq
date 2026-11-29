@@ -1,4 +1,4 @@
-// expect: 15:29: error: Found:    (b.R : R)⏎Required: (O.this.R : R)
+// expect: 15:29: error: Found:    b.R.type⏎Required: O.this.R.type
 // expect: 24:7: error: class C has conflicting base types H.a.I and H.b.I
 // expect: 29:23: error: Found:    o.Item⏎Required: o2.Item
 // expect: 31:25: error: Found:    o.Item⏎Required: w.Item

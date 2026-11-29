@@ -326,6 +326,7 @@ impl<'a> Worker<'a> {
         let t = self.widen_path(t);
         let t = self.widen_lit(t);
         let t = self.widen_or(t, &[]);
+        let t = self.inferred_module_ref(t);
         (t != ERROR).then_some(t)
     }
 }

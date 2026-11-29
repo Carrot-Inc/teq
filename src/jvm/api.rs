@@ -2758,16 +2758,10 @@ impl<'r, 'a> Renderer<'r, 'a> {
                 let segs = package_segments(&f, *p);
                 self.this_path(g, &segs, segs.len())
             }
-            TType::TypeRef(prefix, n) => {
+            TType::TypeRef(prefix, n) | TType::TermRef(prefix, n) => {
                 let f = self.file(src);
                 let name = self.name(&f, *n);
                 let pre = self.prefix(g, src, prefix, scope, subst);
-                g.node_fmt(format_args!("[\"Projection\",{},{}]", pre, jstr(&name)))
-            }
-            TType::TermRef(prefix, n) => {
-                let f = self.file(src);
-                let name = self.name(&f, *n);
-                let pre = self.term_prefix(g, src, prefix, &name, scope, subst);
                 g.node_fmt(format_args!("[\"Projection\",{},{}]", pre, jstr(&name)))
             }
             TType::LocalType(addr, prefix) => {
@@ -3146,25 +3140,6 @@ impl<'r, 'a> Renderer<'r, 'a> {
             TType::This(inner) if matches!(**inner, TType::Package(_)) => self.ty(g, src, inner, scope, subst),
             other => self.ty(g, src, other, scope, subst),
         }
-    }
-
-    /// The prefix of the term `name` read through `prefix`: a package's own object is its
-    /// member, seen from the package's `this`; any other term of a package is a member of a
-    /// file's `$package` object, and the package stays as the path it was named by.
-    fn term_prefix(&mut self, g: &mut Graph, src: Src, prefix: &TType, name: &str, scope: &Scope, subst: &Subst) -> u32 {
-        if let Some((pkg, classes)) = self.ref_path(src, prefix) {
-            if classes.is_empty() && !pkg.is_empty() {
-                let object = self.resolve(&pkg, &[format!("{}$", name)]).is_some();
-                if !object {
-                    let (parent, last) = pkg.split_at(pkg.len() - 1);
-                    let parent = self.this_path(g, parent, parent.len());
-                    let last = self.package_names(&pkg, pkg.len()).pop().unwrap_or_else(|| last[0].clone());
-                    return g.node_fmt(format_args!("[\"Projection\",{},{}]", parent, jstr(&last)));
-                }
-                return self.this_path(g, &pkg, pkg.len());
-            }
-        }
-        self.prefix(g, src, prefix, scope, subst)
     }
 
     /// Whether the definition at `addr` is inside a class of its pickle.

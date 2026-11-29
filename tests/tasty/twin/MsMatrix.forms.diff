@@ -1,0 +1,50 @@
+14,18c14,18
+<   def lower[T >: MsObject.type](x: T): T = x
+<   val i: MsObject.type = id{[1](T)}[MsObject.type](MsObject)
+<   val r: MsObject.type = ref{[1](T)}[MsObject.type](MsObject)
+<   val bounded: MsObject.type = single{[1](T)}[MsObject.type](MsObject)
+<   val low: MsObject.type = lower{[1](T)}[MsObject.type](MsObject)
+---
+>   def lower[T >: MsObject$](x: T): T = x
+>   val i: MsObject.type = id{([1], java.lang.Object): java.lang.Object}[MsObject.type](MsObject)
+>   val r: MsObject.type = ref{([1], java.lang.Object): java.lang.Object}[MsObject.type](MsObject)
+>   val bounded: MsObject.type = single{([1], java.lang.Object): java.lang.Object}[MsObject.type](MsObject)
+>   val low: MsObject.type = lower{([1], java.lang.Object): java.lang.Object}[MsObject.type](MsObject)
+21,23c21,23
+<   val pair: (MsObject.type, Int) = Tuple2.apply{([2], java.lang.Object, java.lang.Object): Tuple2}[MsObject.type, Int](MsObject, 1)
+<   val pairOfObjects: (MsObject.type, MsObject.type) = Tuple2.apply{([2], java.lang.Object, java.lang.Object): Tuple2}[MsObject.type, MsObject.type](MsObject, MsObject)
+<   val list: List[MsObject$ | MsCompanion$] = List.apply{([1], scala.collection.immutable.Seq): java.lang.Object}[MsObject$ | MsCompanion$]([MsObject, MsCompanion]*)
+---
+>   val pair: (MsObject.type, Int) = new (MsObject.type, Int){([2], java.lang.Object, java.lang.Object): Tuple2}(MsObject, 1)
+>   val pairOfObjects: (MsObject.type, MsObject.type) = new (MsObject.type, MsObject.type){([2], java.lang.Object, java.lang.Object): Tuple2}(MsObject, MsObject)
+>   val list: List[MsObject$ | MsCompanion$] = List.apply{([1], scala.collection.immutable.Seq): scala.collection.immutable.List}[MsObject$ | MsCompanion$]([MsObject, MsCompanion]*)
+35c35
+<   val pkg: type = fix.singletons.msvalues.package
+---
+>   val pkg: type = package
+38c38
+<   val empty: Tuple$EmptyTuple.type = Tuple$EmptyTuple
+---
+>   val empty: EmptyTuple.type = EmptyTuple
+43,44c43,44
+<   val generator: List[MsObject.type] = List.apply{([1], scala.collection.immutable.Seq): java.lang.Object}[MsObject.type]([MsObject]*).map{([1], Function1): scala.collection.immutable.List}[MsObject.type](x => x)
+<   val anon: Object = {
+---
+>   val generator: List[MsObject.type] = List.apply{([1], scala.collection.immutable.Seq): scala.collection.immutable.List}[MsObject.type]([MsObject]*)
+>   val anon: AnyRef = {
+48c48
+<     (new $anon{(): fix.singletons.MsMatrix$._$$anon}(): Object)
+---
+>     (new $anon{(): fix.singletons.MsMatrix$._$$anon}(): AnyRef)
+51c51
+<   val by: MsObject.type = byname{[1](=> T)}[MsObject.type](MsObject)
+---
+>   val by: MsObject.type = byname{([1], Function0): java.lang.Object}[MsObject.type](MsObject)
+54c54
+<   val inCall: MsObject.type = in{}
+---
+>   val inCall: MsObject.type = in
+56c56
+<   given alias: MsObject.type = MsObject
+---
+>   given alias: MsObject$ = MsObject

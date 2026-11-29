@@ -572,6 +572,7 @@ impl<'a> Worker<'a> {
         let t = self.simplified(t);
         let t = self.widen_annotated_singleton(t);
         let t = if matches!(self.types.get(t), Type::Term(_) | Type::Select(..)) { self.widen_path(t) } else { t };
+        // `widen_inferred` ends in the module case (`inferred_module_ref`), as dotty's `widenInferred` does.
         (self.widen_inferred(t, &[pt]), false)
     }
 

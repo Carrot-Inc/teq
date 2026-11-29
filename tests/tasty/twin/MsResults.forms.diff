@@ -1,0 +1,50 @@
+8c8
+<   val written: None.type = None
+---
+>   val written: None$ = None
+20c20
+<   def projected: MsMembers#N.type = mk{()}().N
+---
+>   def projected: MsMembers#N.type = mk{(): fix.singletons.MsMembers}().N
+23c23
+<     (inner{}: None.type)
+---
+>     inner{}
+31c31
+<   def listed: List[None.type] = List.apply{([1], scala.collection.immutable.Seq): java.lang.Object}[None.type]([None]*)
+---
+>   def listed: List[None.type] = List.apply{([1], scala.collection.immutable.Seq): scala.collection.immutable.List}[None.type]([None]*)
+33c33
+<   def mapped: Map[Int, None.type] = Map.apply{([2], scala.collection.immutable.Seq): java.lang.Object}[Int, None.type]([ArrowAssoc{([1], java.lang.Object): java.lang.Object}[Int](1).->{([1], java.lang.Object): Tuple2}[None.type](None)]*)
+---
+>   def mapped: Map[Int, None.type] = Map.apply{([2], scala.collection.immutable.Seq): scala.collection.immutable.Map}[Int, None.type]([ArrowAssoc{([1], java.lang.Object): java.lang.Object}[Int](1).->{([1], java.lang.Object): Tuple2}[None.type](None)]*)
+35c35
+<   def mixed(c: Boolean): Object & IterableOnce[Nothing] = if c then None else Nil
+---
+>   def mixed(c: Boolean): IterableOnce[Nothing] = if c then None else Nil
+38,39c38,39
+<   def single[T <: Singleton](x: T, y: T): List[T] = List.apply{([1], scala.collection.immutable.Seq): java.lang.Object}[x.type | y.type]([x, y]*)
+<   val bounded: List[MsObject.type | MsCase.type] = single{[1](T, T)}[MsObject.type | MsCase.type](MsObject, MsCase)
+---
+>   def single[T <: Singleton](x: T, y: T): List[T] = List.apply{([1], scala.collection.immutable.Seq): scala.collection.immutable.List}[T]([x, y]*)
+>   val bounded: List[MsObject$ | MsCase$] = single{([1], java.lang.Object, java.lang.Object): scala.collection.immutable.List}[MsObject$ | MsCase$](MsObject, MsCase)
+41,43c41,43
+<   def token: Token.type = fix.singletons.msvalues.Token
+<   def javaField: Int = java.lang.Integer.MAX_VALUE
+<   given given_MsObject_type: MsObject.type = MsObject
+---
+>   def token: Token.type = Token
+>   def javaField: Int = Integer.MAX_VALUE
+>   given given: MsObject$ = MsObject
+46c46
+<   def generated: List[MsObject.type] = List.apply{([1], scala.collection.immutable.Seq): java.lang.Object}[Int]([1]*).map{([1], Function1): scala.collection.immutable.List}[MsObject.type](x => MsObject)
+---
+>   def generated: List[MsObject.type] = List.apply{([1], scala.collection.immutable.Seq): scala.collection.immutable.List}[Int]([1]*).map{([1], Function1): scala.collection.immutable.List}[MsObject.type](x => MsObject)
+48c48
+<   val eta: Int => MsObject.type = x => taking{(Int)}(x)
+---
+>   val eta: Int => MsObject.type = eta$0 => taking{(Int): fix.singletons.MsObject$}(eta$0)
+53c53
+<     (new $anon{(): fix.singletons.MsResults$._$$anon}(): Object)
+---
+>     (new $anon{(): fix.singletons.MsResults$._$$anon}(): AnyRef)

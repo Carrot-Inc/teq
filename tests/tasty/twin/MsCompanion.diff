@@ -1,0 +1,4 @@
+2c2
+< @SourceFile class MsCompanion[A](xs: package.List[A] = <default>) extends Object {
+---
+> @SourceFile class MsCompanion[A](xs: List[A] = <default>) extends Object {

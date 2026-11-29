@@ -9,6 +9,8 @@ use super::{NameRef, TName, TastyFile};
 /// --signatures`), which tells apart two overloads of one name.
 pub static SIGNATURES: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
+pub static REFERENCE_KINDS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
 pub struct Printer<'a> {
     pub file: &'a TastyFile,
     pub decoder: Decoder<'a>,
@@ -189,16 +191,12 @@ impl<'a> Printer<'a> {
     pub fn ty(&mut self, t: &TType) -> String {
         match t {
             TType::Package(p) => self.name(*p),
-            TType::TypeRef(prefix, n) => {
-                if self.file.is_object_class(*n) {
-                    return format!("{}.type", self.path(t));
-                }
-                format!("{}{}", self.prefix(prefix), self.name(*n))
+            t if self.is_module_class(t) => {
+                let suffix = if REFERENCE_KINDS.load(std::sync::atomic::Ordering::Relaxed) { "$" } else { ".type" };
+                format!("{}{}", self.path(t), suffix)
             }
+            TType::TypeRef(prefix, n) => format!("{}{}", self.prefix(prefix), self.name(*n)),
             TType::LocalType(addr, prefix) => {
-                if self.is_module_class(t) {
-                    return format!("{}.type", self.path(t));
-                }
                 let p = prefix.as_ref().map_or(String::new(), |p| self.prefix(p));
                 format!("{}{}", p, self.local_name(*addr))
             }

@@ -1,0 +1,4 @@
+4c4
+<   val w: MsObject$ | MsCompanion$ = single{[1](T, T)}[MsObject.type | MsCompanion.type](MsObject, MsCompanion)
+---
+>   val w: MsObject$ | MsCompanion$ = single{([1], java.lang.Object, java.lang.Object): java.lang.Object}[MsObject$ | MsCompanion$](MsObject, MsCompanion)

@@ -1,0 +1,8 @@
+// tests/tasty/fixtures/MsCompanion.tasty (TASTy 28.8, 921 bytes)
+package fix.singletons
+@SourceFile class MsCompanion[A](xs: package.List[A] = <default>) extends Object {
+}
+@SourceFile object MsCompanion extends Object {
+  <synthetic> private def writeReplace(): AnyRef = ...
+  def <init>$default$1[A]: Nil.type = ...
+}

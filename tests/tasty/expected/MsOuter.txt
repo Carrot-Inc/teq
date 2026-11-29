@@ -1,0 +1,5 @@
+// tests/tasty/fixtures/MsOuter.tasty (TASTy 28.8, 532 bytes)
+package fix.singletons
+@SourceFile class MsOuter() extends Object {
+  val inner: MsMembers = ...
+}

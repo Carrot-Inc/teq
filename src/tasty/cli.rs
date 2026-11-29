@@ -11,7 +11,7 @@ use std::time::Instant;
 
 fn usage() -> ! {
     eprintln!(
-        "usage: teq tasty [--full] <jar or .tasty file> [name-filter]   print the signatures\n\
+        "usage: teq tasty [--full] [--reference-kinds] <jar or .tasty file> [name-filter]   print the signatures\n\
          \x20      teq tasty --names <.tasty file>                         print the name table\n\
          \x20      teq tasty --trees <jar or .tasty file> [name-filter]    print the raw trees, positions and attributes\n\
          \x20      teq tasty --nodes <jar or .tasty file> [name-filter]    print the trees as one escaped record per node\n\
@@ -297,6 +297,7 @@ pub fn run(args: &[String]) -> ! {
             "--bodies" => mode = "bodies",
             "--term-stats" => mode = "term-stats",
             "--full" => full_names = true,
+            "--reference-kinds" => super::show::REFERENCE_KINDS.store(true, std::sync::atomic::Ordering::Relaxed),
             "--signatures" => super::show::SIGNATURES.store(true, std::sync::atomic::Ordering::Relaxed),
             _ if a.starts_with("--") => usage(),
             _ => rest.push(a),

@@ -1,0 +1,8 @@
+// tests/tasty/fixtures/package.tasty (TASTy 28.8, 792 bytes)
+package fix.singletons.msvalues
+@SourceFile object package extends Object {
+  <synthetic> private def writeReplace(): AnyRef = ...
+  object Token extends Object {
+    <synthetic> private def writeReplace(): AnyRef = ...
+  }
+}

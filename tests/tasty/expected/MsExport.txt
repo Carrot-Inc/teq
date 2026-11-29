@@ -1,0 +1,7 @@
+// tests/tasty/fixtures/MsExport.tasty (TASTy 28.8, 706 bytes)
+package fix.singletons
+@SourceFile object MsExport extends Object {
+  export MsResults.{plain}
+  <synthetic> private def writeReplace(): AnyRef = ...
+  <exported> final def plain: MsObject.type = ...
+}

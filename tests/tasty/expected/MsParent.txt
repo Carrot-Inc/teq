@@ -1,0 +1,6 @@
+// tests/tasty/fixtures/MsParent.tasty (TASTy 28.8, 542 bytes)
+package fix.singletons
+@SourceFile trait MsParent extends Object {
+  val value: AnyRef
+  def method: Option[Int]
+}

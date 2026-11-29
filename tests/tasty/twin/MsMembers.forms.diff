@@ -1,0 +1,8 @@
+13,15c13,15
+<   def seconds: TimeUnit = java.util.concurrent.TimeUnit.SECONDS
+<   final val fixedSeconds: TimeUnit.SECONDS.type = java.util.concurrent.TimeUnit.SECONDS
+<   final def finalSeconds: TimeUnit.SECONDS.type = java.util.concurrent.TimeUnit.SECONDS
+---
+>   def seconds: TimeUnit = TimeUnit.SECONDS
+>   final val fixedSeconds: TimeUnit = TimeUnit.SECONDS
+>   final def finalSeconds: TimeUnit = TimeUnit.SECONDS

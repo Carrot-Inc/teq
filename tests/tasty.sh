@@ -426,6 +426,13 @@ mkdir -p tests/tasty/twin
 for f in tests/tasty/fixtures/*.tasty; do
   echo "$(basename "$f" .tasty) $("$teq" tasty --names "$f" | awk '$2 == "simple" && $3 ~ /\.scala$/ { print $3; exit }')"
 done > "$twin/sources"
+twin_check() {
+  local products=$1
+  shift
+  # A reference to Predef as a value needs scala-library's module.
+  if [ "$name" = module_predef ]; then set -- "$@" --std=scala-library; fi
+  "$teq" compiler check --products "$products" "$@"
+}
 twin_units=()
 for src in tests/tasty/src/*.scala; do
   name=$(basename "$src" .scala)
@@ -438,7 +445,7 @@ for src in tests/tasty/src/*.scala; do
   srcs=("$src")
   # pext_dsl exports from pext_inlined: the two are one unit, as scalac compiled them.
   [ "$name" = pext_inlined ] && srcs+=(tests/tasty/src/pext_dsl.scala)
-  if ! "$teq" compiler check --products "$twin/$name" "${srcs[@]}" > "$twin/$name.log" 2>&1; then
+  if ! twin_check "$twin/$name" "${srcs[@]}" > "$twin/$name.log" 2>&1; then
     fail=$((fail + 1))
     said_fail "twin $name: $(head -3 "$twin/$name.log")"
     continue
@@ -470,6 +477,8 @@ for name in facades unmod33; do
   js_units+=("$name")
 done
 for name in "${twin_units[@]}"; do
+  kinds=()
+  case "$name" in module_singletons|module_predef) kinds=(--reference-kinds) ;; esac
   for t in $(cd "$twin/$name" && find . -name '*.tasty' | LC_ALL=C sort); do
     stem=$(basename "$t" .tasty)
     if [ ! -f "tests/tasty/fixtures/$stem.tasty" ]; then
@@ -478,8 +487,8 @@ for name in "${twin_units[@]}"; do
       continue
     fi
     expected="tests/tasty/twin/$stem.diff"
-    actual=$(diff <("$teq" tasty "tests/tasty/fixtures/$stem.tasty" | tail -n +2 | sed 's/<body@[0-9]*>/<body>/g') \
-                  <("$teq" tasty "$twin/$name/$t" | tail -n +2 | sed 's/<body@[0-9]*>/<body>/g'))
+    actual=$(diff <("$teq" tasty "${kinds[@]}" "tests/tasty/fixtures/$stem.tasty" | tail -n +2 | sed 's/<body@[0-9]*>/<body>/g') \
+                  <("$teq" tasty "${kinds[@]}" "$twin/$name/$t" | tail -n +2 | sed 's/<body@[0-9]*>/<body>/g'))
     if [ "$1" = "--update" ]; then
       if [ -n "$actual" ]; then printf '%s\n' "$actual" > "$expected"; else rm -f "$expected"; fi
     elif [ "$actual" == "$(cat "$expected" 2> /dev/null)" ]; then
@@ -494,11 +503,11 @@ for name in "${twin_units[@]}"; do
     # (tests/tasty/forms/normalize.py); what differs still is pinned in <stem>.forms.diff, whose
     # every line the section's table classifies.
     forms="tests/tasty/twin/$stem.forms.diff"
-    pkg=$("$teq" tasty "tests/tasty/fixtures/$stem.tasty" | sed -n 's/^package //p' | head -1)
+    pkg=$("$teq" tasty "${kinds[@]}" "tests/tasty/fixtures/$stem.tasty" | sed -n 's/^package //p' | head -1)
     qualified=$stem
     [ -n "$pkg" ] && [ "$pkg" != "<empty>" ] && qualified=$pkg.$stem
-    forms_actual=$(diff <("$teq" tasty --body --signatures "tests/tasty/fixtures/$stem.tasty" "$qualified" 2>&1 | tail -n +2 | python3 tests/tasty/forms/normalize.py) \
-                        <("$teq" tasty --body --signatures "$twin/$name/$t" "$qualified" 2>&1 | tail -n +2 | python3 tests/tasty/forms/normalize.py))
+    forms_actual=$(diff <("$teq" tasty "${kinds[@]}" --body --signatures "tests/tasty/fixtures/$stem.tasty" "$qualified" 2>&1 | tail -n +2 | python3 tests/tasty/forms/normalize.py) \
+                        <("$teq" tasty "${kinds[@]}" --body --signatures "$twin/$name/$t" "$qualified" 2>&1 | tail -n +2 | python3 tests/tasty/forms/normalize.py))
     if [ "$1" = "--update" ]; then
       if [ -n "$forms_actual" ]; then printf '%s\n' "$forms_actual" > "$forms"; else rm -f "$forms"; fi
     elif [ "$forms_actual" == "$(cat "$forms" 2> /dev/null)" ]; then
@@ -545,7 +554,7 @@ again_ok=1
 for name in "${twin_units[@]}" "${js_units[@]}"; do
   srcs=("tests/tasty/src/$name.scala")
   [ "$name" = pext_inlined ] && srcs+=(tests/tasty/src/pext_dsl.scala)
-  "$teq" compiler check --products "$twin/again/$name" "${srcs[@]}" > /dev/null 2>&1
+  twin_check "$twin/again/$name" "${srcs[@]}" > /dev/null 2>&1
   for t in $(cd "$twin/$name" && find . -name '*.tasty'); do
     cmp -s "$twin/$name/$t" "$twin/again/$name/$t" || { again_ok=0; said_fail "twin $name: a second build writes $t otherwise"; }
   done

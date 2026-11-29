@@ -2180,6 +2180,18 @@ else
   bad "partial_rebuild_val_now_def: one worker prints $(head -3 "$work/partial_rebuild_val_now_def.one" | tr '\n' ' ' | cut -c1-160), scalac stock-init shelf-init 33"
 fi
 
+# The result of a rebuilt def that returns an instance's nested object is seen through the
+# products path to that instance: Holder.inner.n has the type of Holder.inner.N.
+nested_def=tests/workers/partial_rebuild_nested_def
+rm -rf "${work:?}/partial_rebuild_nested_def_products"
+timeout 120 "$TEQ" compiler check --products "$work/partial_rebuild_nested_def_products" --sourceroot "$nested_def" "$nested_def/Stock.scala" "$nested_def/Counter.scala" --threads 1 > /dev/null 2>&1
+one partial_rebuild_nested_def 1 run "$nested_def/rebuilt/Stock.scala" "$nested_def/Use.scala" --classpath "$work/partial_rebuild_nested_def_products" > "$work/partial_rebuild_nested_def.one" 2>&1
+if [ "$(cat "$work/partial_rebuild_nested_def.one")" = "$(printf '%s\n' holder-init n-init 55)" ]; then
+  ok
+else
+  bad "partial_rebuild_nested_def: one worker prints $(head -3 "$work/partial_rebuild_nested_def.one" | tr '\n' ' ' | cut -c1-160), scalac holder-init n-init 55"
+fi
+
 # A given class the products hold whose type names a val of the sources built again, searched from that
 # val's own initialiser: the whole build sets the candidate aside there, its class being under
 # completion (dotty's `TempClassInfo`: the class has no parents yet), and the part build answers as

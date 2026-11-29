@@ -1,0 +1,14 @@
+2d1
+<   import MsColor.{Red, Blue}
+6,8c5,7
+<   <static> case Red: MsColor = $new{(Int, String)}(0, "Red")
+<   <static> case Blue: MsColor = $new{(Int, String)}(1, "Blue")
+<   <synthetic> private[this] val $values: Array[MsColor] = Array.apply{([1], scala.collection.immutable.Seq, scala.reflect.ClassTag): java.lang.Object}[MsColor]([Red, Blue]*)(apply{([1], java.lang.Class): scala.reflect.ClassTag}[MsColor](classOf{([1]): java.lang.Class}[MsColor]))
+---
+>   <static> case Red: MsColor = $new{(Int, java.lang.String): fix.singletons.MsColor}(0, "Red")
+>   <static> case Blue: MsColor = $new{(Int, java.lang.String): fix.singletons.MsColor}(1, "Blue")
+>   <synthetic> private[this] val $values: Array[MsColor] = Array.apply{([1], scala.collection.immutable.Seq, scala.reflect.ClassTag): java.lang.Object}[MsColor]([Red, Blue]*)(apply{(): scala.reflect.ClassTag}[MsColor](classOf{(): java.lang.Class}[MsColor]))
+16c15
+<     <synthetic> final class $anon() extends MsColor{(): fix.singletons.MsColor}(), scala.runtime.EnumValue, Singleton {
+---
+>     <synthetic> final class $anon() extends MsColor{(): fix.singletons.MsColor}(), EnumValue, Singleton {

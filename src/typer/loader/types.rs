@@ -1680,7 +1680,7 @@ impl<'a> Worker<'a> {
             let sym = self.rec_val(cx, addr, name, file_id);
             return Some(self.types.mk(Type::Select(this, sym)));
         }
-        let (prefix, sym) = match t {
+        let (receiver, sym) = match t {
             // A local selected through a path (`this.subtype.typeInfo`, as an export forwarder
             // is typed) keeps the path as its prefix.
             TType::LocalTerm(addr, path) => {
@@ -1751,7 +1751,21 @@ impl<'a> Worker<'a> {
                         return Some(self.refinement_sig(member).ret);
                     }
                     None => {
-                        let p = self.path_singleton(cx, prefix)?;
+                        let p = match &**prefix {
+                            TType::TermRef(..) | TType::LocalTerm(..) => self.path_singleton(cx, prefix)?,
+                            // A member read through a type prefix (`MsMembers#N.type`, a nested object
+                            // of an unstable receiver, which dotty's `widenInferred` keeps), on the
+                            // prefix read as a type, as dotty's unpickler makes the term reference:
+                            // the typer's own form, `inferred_module_ref`'s `Select(prefix, object)`.
+                            _ => {
+                                let p = self.map_type(cx, prefix);
+                                if !matches!(&**prefix, TType::ParamRef(..)) || !self.types.is_path(p) {
+                                    let (s, _) = self.find_member(p, name)?;
+                                    return Some(self.types.mk(Type::Select(p, s)));
+                                }
+                                p
+                            }
+                        };
                         // A static of a Java class (`TimeUnit.SECONDS`, the type scala-library's
                         // `duration.SECONDS` declares), its statics object's member.
                         let java_static = match self.types.get(p) {
@@ -1777,11 +1791,11 @@ impl<'a> Worker<'a> {
         };
         // A member of an object is read on it as the typer reads it (`object_member_path`): the
         // member itself where the object declares it, through the object where a trait does.
-        let object = prefix.and_then(|p| match self.types.get(p) {
+        let object = receiver.and_then(|p| match self.types.get(p) {
             Type::Class(c, _) if self.syms.class(c).kind == ClassKind::Object => Some(c),
             _ => None,
         });
-        let prefix = prefix.filter(|_| object.is_none());
+        let prefix = receiver.filter(|_| object.is_none());
         let info = self.syms.sym(sym);
         match info.kind {
             // An object nested in a class is a path through the instance (`AggregationOps.this.
@@ -1818,6 +1832,7 @@ impl<'a> Worker<'a> {
                         Some(p) => self.types.mk(Type::Select(p, sym)),
                         None => self.types.mk(Type::Term(sym)),
                     }),
+                    _ if plain && self.types.is_path(ret) => Some(receiver.map_or(ret, |p| self.seen_from_prefix(ret, p, sym))),
                     _ => None,
                 }
             }

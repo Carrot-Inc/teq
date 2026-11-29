@@ -1,0 +1,16 @@
+3c3
+<   def f: Object = {
+---
+>   def f: O$ = {
+7c7
+<     val x: O.type = O
+---
+>     val x: O$ = O
+10c10
+<   def g: List[Object] = {
+---
+>   def g: List[O$] = {
+14c14
+<     (List.apply{([1], scala.collection.immutable.Seq): java.lang.Object}[O.type]([O]*): List[Object])
+---
+>     List.apply{([1], scala.collection.immutable.Seq): scala.collection.immutable.List}[O$]([O]*)

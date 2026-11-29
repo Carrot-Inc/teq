@@ -354,6 +354,13 @@ impl<'a> Worker<'a> {
                 out.push_str(self.interner.get(self.syms.class(c).name));
                 out.push_str(".this");
             }
+            Type::Term(s) | Type::Select(_, s) if self.is_member_object(s) => {
+                match self.types.get(t) {
+                    Type::Select(p, _) => self.show_selection(p, self.syms.sym(s).name, out, true),
+                    _ => out.push_str(&self.module_path_name(s)),
+                }
+                out.push_str(".type");
+            }
             Type::Term(_) | Type::Select(..) => {
                 out.push('(');
                 self.show_path(t, out);
@@ -362,24 +369,7 @@ impl<'a> Worker<'a> {
                 self.show_into(under, out, false);
                 out.push(')');
             }
-            Type::Member(p, n) => {
-                match self.types.get(p) {
-                    Type::Term(_) | Type::Select(..) | Type::This(_) => self.show_path(p, out),
-                    Type::RecThis(_) => self.show_into(p, out, false),
-                    Type::Class(c, args) if self.syms.class(c).kind == ClassKind::Object => {
-                        out.push_str(self.interner.get(self.syms.class(c).name));
-                        self.show_args(args, out);
-                    }
-                    _ => {
-                        self.show_into(p, out, true);
-                        out.push('#');
-                        out.push_str(self.interner.get(n));
-                        return;
-                    }
-                }
-                out.push('.');
-                out.push_str(self.interner.get(n));
-            }
+            Type::Member(p, n) => self.show_selection(p, n, out, false),
             // `o.Item`, `Obj.Item`, `O#Item`, as dotty prints a class reference by its prefix.
             Type::Nested(p, c) => {
                 match self.types.get(p) {
@@ -500,6 +490,42 @@ impl<'a> Worker<'a> {
             out.push(')');
         }
         true
+    }
+
+    fn module_path_name(&self, s: SymId) -> String {
+        let info = self.syms.sym(s);
+        if let Owner::Package(p) = info.owner {
+            if self.files.as_slice().get(info.file.0 as usize).is_some_and(|f| f.is_std) && !self.in_jar(info.file) {
+                if let Some(name) = crate::tasty::write::std_library_name(&self.pkg_path(p), self.interner.get(info.name)) {
+                    return name;
+                }
+            }
+        }
+        self.full_name(super::referents::Referent::Sym(s))
+    }
+
+    fn show_selection(&self, p: TypeId, n: crate::intern::Name, out: &mut String, module: bool) {
+        match self.types.get(p) {
+            Type::Term(s) if module && self.is_member_object(s) => out.push_str(&self.module_path_name(s)),
+            Type::Select(q, s) if module => self.show_selection(q, self.syms.sym(s).name, out, true),
+            Type::Class(c, _) if module && self.syms.class(c).module_sym.is_some() => {
+                out.push_str(&self.module_path_name(self.syms.class(c).module_sym.unwrap()));
+            }
+            Type::Term(_) | Type::Select(..) | Type::This(_) => self.show_path(p, out),
+            Type::RecThis(_) => self.show_into(p, out, false),
+            Type::Class(c, args) if self.syms.class(c).kind == ClassKind::Object => {
+                out.push_str(self.interner.get(self.syms.class(c).name));
+                self.show_args(args, out);
+            }
+            _ => {
+                self.show_into(p, out, true);
+                out.push('#');
+                out.push_str(self.interner.get(n));
+                return;
+            }
+        }
+        out.push('.');
+        out.push_str(self.interner.get(n));
     }
 
     /// `x`, `x.y`, `C.this`.

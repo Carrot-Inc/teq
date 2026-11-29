@@ -528,7 +528,7 @@ impl<'a> Worker<'a> {
     /// bring unqualified, the package `scala`, the object `scala.Predef` or the package
     /// `java.lang` (`isOmittablePrefix`): `App`, `App.delayedInit`, `language.higherKinds` and
     /// `StringFormat.formatted`, beside `scala.collection.immutable.Stream`.
-    fn full_name(&self, r: Referent) -> String {
+    pub(super) fn full_name(&self, r: Referent) -> String {
         let (name, mut owner) = match r {
             Referent::Sym(s) => {
                 let info = self.syms.sym(s);

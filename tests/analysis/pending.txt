@@ -2430,7 +2430,6 @@ fpcaseobjectdefaults_a usedName a2.O Int pending scalac Default
 fpcaseobjectdefaults_a usedName a2.O Object pending teq Default
 fpcaseobjectdefaults_a usedName a2.O a2;C;init; pending scalac Default
 fpcaseobjectdefaults_a usedName a2.O java;lang;Object;init; pending teq Default
-fpcaseobjectgeneric_a a2.C $lessinit$greater$default$1 pending
 fpcaseobjectgeneric_a binaryDependency a2.O java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByInheritance
 fpcaseobjectgeneric_a binaryDependency a2.O java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByMemberRef
 fpcaseobjectgeneric_a binaryDependency a2.O scala.Int pending scalac jar:scala-library,A.scala,DependencyByMemberRef
@@ -2460,7 +2459,6 @@ fpclassdefaults_a usedName a2.K Int pending scalac Default
 fpclassdefaults_a usedName a2.K Object pending teq Default
 fpclassdefaults_a usedName a2.K a2;C;init; pending scalac Default
 fpclassdefaults_a usedName a2.K java;lang;Object;init; pending teq Default
-fpclassgeneric_a a2.C $lessinit$greater$default$1 pending
 fpclassgeneric_a binaryDependency a2.K java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByInheritance
 fpclassgeneric_a binaryDependency a2.K java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByMemberRef
 fpclassgeneric_a binaryDependency a2.K scala.Int pending scalac jar:scala-library,A.scala,DependencyByMemberRef
@@ -2662,7 +2660,6 @@ fpctorforms_a usedName a2.VaK Object pending teq Default
 fpctorforms_a usedName a2.VaK Va pending scalac Default
 fpctorforms_a usedName a2.VaK a2;Va;init; pending scalac Default
 fpctorforms_a usedName a2.VaK java;lang;Object;init; pending teq Default
-fpgenericdefaultparents_a a2.C $lessinit$greater$default$1 pending
 fpgenericdefaultparents_a binaryDependency a2.K java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByInheritance
 fpgenericdefaultparents_a binaryDependency a2.K java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByMemberRef
 fpgenericdefaultparents_a binaryDependency a2.K scala.Int pending scalac jar:scala-library,A.scala,DependencyByMemberRef
@@ -2693,7 +2690,6 @@ fpgivenclassdefaults_a usedName a2.A$package$.gp Object pending teq Default
 fpgivenclassdefaults_a usedName a2.A$package$.gp a2;C;init; pending scalac Default
 fpgivenclassdefaults_a usedName a2.A$package$.gp java;lang;Object;init; pending teq Default
 fpgivenclassgeneric_a a2.A$package$.gp a2;A$package$;gp;init; pending
-fpgivenclassgeneric_a a2.C $lessinit$greater$default$1 pending
 fpgivenclassgeneric_a binaryDependency a2.A$package$.gp java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByInheritance
 fpgivenclassgeneric_a binaryDependency a2.A$package$.gp java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByMemberRef
 fpgivenclassgeneric_a binaryDependency a2.A$package$.gp scala.None$ pending scalac jar:scala-library,A.scala,DependencyByMemberRef
@@ -2724,7 +2720,6 @@ fpgivenobjectdefaults_a usedName a2.A$package$.g Int pending scalac Default
 fpgivenobjectdefaults_a usedName a2.A$package$.g Object pending teq Default
 fpgivenobjectdefaults_a usedName a2.A$package$.g a2;C;init; pending scalac Default
 fpgivenobjectdefaults_a usedName a2.A$package$.g java;lang;Object;init; pending teq Default
-fpgivenobjectgeneric_a a2.C $lessinit$greater$default$1 pending
 fpgivenobjectgeneric_a binaryDependency a2.A$package$.g java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByInheritance
 fpgivenobjectgeneric_a binaryDependency a2.A$package$.g java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByMemberRef
 fpgivenobjectgeneric_a binaryDependency a2.A$package$.g scala.Int pending scalac jar:scala-library,A.scala,DependencyByMemberRef
@@ -2795,7 +2790,6 @@ fpinlineanondefaults_b binaryDependency Run a2.C pending scalac products:fpinlin
 fpinlineanondefaults_b binaryDependency Run java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,B.scala,LocalDependencyByInheritance
 fpinlineanondefaults_b usedName Run a2;C;init; pending scalac Default
 fpinlineanongeneric_a a2.Api make pending
-fpinlineanongeneric_a a2.C $lessinit$greater$default$1 pending
 fpinlineanongeneric_a binaryDependency a2.Api java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,LocalDependencyByInheritance
 fpinlineanongeneric_a binaryDependency a2.Api scala.Int pending scalac jar:scala-library,A.scala,DependencyByMemberRef
 fpinlineanongeneric_a binaryDependency a2.Api scala.None$ pending scalac jar:scala-library,A.scala,DependencyByMemberRef
@@ -2866,7 +2860,6 @@ fpinlinelocaldefaults_b usedName Run Run$;_$M;init; pending scalac Default
 fpinlinelocaldefaults_b usedName Run a2;C;init; pending scalac Default
 fpinlinelocalgeneric_a a2.Api mk pending
 fpinlinelocalgeneric_a a2.Api sub pending
-fpinlinelocalgeneric_a a2.C $lessinit$greater$default$1 pending
 fpinlinelocalgeneric_a binaryDependency a2.Api java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,LocalDependencyByInheritance
 fpinlinelocalgeneric_a binaryDependency a2.Api scala.Int pending scalac jar:scala-library,A.scala,DependencyByMemberRef
 fpinlinelocalgeneric_a binaryDependency a2.Api scala.None$ pending scalac jar:scala-library,A.scala,DependencyByMemberRef
@@ -3051,7 +3044,6 @@ fpobjectdefaults_a usedName a2.O Int pending scalac Default
 fpobjectdefaults_a usedName a2.O Object pending teq Default
 fpobjectdefaults_a usedName a2.O a2;C;init; pending scalac Default
 fpobjectdefaults_a usedName a2.O java;lang;Object;init; pending teq Default
-fpobjectgeneric_a a2.C $lessinit$greater$default$1 pending
 fpobjectgeneric_a binaryDependency a2.O java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByInheritance
 fpobjectgeneric_a binaryDependency a2.O java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByMemberRef
 fpobjectgeneric_a binaryDependency a2.O scala.Int pending scalac jar:scala-library,A.scala,DependencyByMemberRef
@@ -3089,19 +3081,10 @@ fppanonsite_b binaryDependency anon_site.Run anon_site.Base pending scalac produ
 fppanonsite_b binaryDependency anon_site.Run anon_site.Run$_$$anon pending scalac products:fppanonsite_a/anon_site/Api.class,B.scala,DependencyByMemberRef
 fppanonsite_b binaryDependency anon_site.Run java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,B.scala,LocalDependencyByInheritance
 fppanonsite_b usedName anon_site.Run anon_site;Base;init; pending scalac Default
-fpparentdefaulttargs_a a2.C $lessinit$greater$default$1 pending
-fpparentdefaulttargs_a a2.C2 $lessinit$greater$default$1 pending
-fpparentdefaulttargs_a a2.C2 $lessinit$greater$default$2 pending
-fpparentdefaulttargs_a a2.D $lessinit$greater$default$2 pending
-fpparentdefaulttargs_a a2.E $lessinit$greater$default$1 pending
 fpparentdefaulttargs_a a2.E <parents> pending
 fpparentdefaulttargs_a a2.E E pending
 fpparentdefaulttargs_a a2.E java;io;Serializable;init; pending
 fpparentdefaulttargs_a a2.E valueOf pending
-fpparentdefaulttargs_a a2.G $lessinit$greater$default$2 pending
-fpparentdefaulttargs_a a2.P $lessinit$greater$default$2 pending
-fpparentdefaulttargs_a a2.S $lessinit$greater$default$1 pending
-fpparentdefaulttargs_a a2.TP $lessinit$greater$default$1 pending
 fpparentdefaulttargs_a binaryDependency a2.GK scala.None$ pending scalac jar:scala-library,A.scala,DependencyByMemberRef
 fpparentdefaulttargs_a binaryDependency a2.K2 scala.None$ pending scalac jar:scala-library,A.scala,DependencyByMemberRef
 fpparentdefaulttargs_a binaryDependency a2.N1 scala.None$ pending scalac jar:scala-library,A.scala,DependencyByMemberRef
@@ -3279,7 +3262,6 @@ fptraitparentdefaults_a usedName a2.T3 Object pending teq Default
 fptraitparentdefaults_b binaryDependency Run a2.C pending scalac products:fptraitparentdefaults_a/a2/C.class,B.scala,LocalDependencyByInheritance
 fptraitparentdefaults_b binaryDependency Run java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,B.scala,LocalDependencyByInheritance
 fptraitparentdefaults_b usedName Run a2;C;init; pending scalac Default
-fptraitparentgeneric_a a2.C $lessinit$greater$default$1 pending
 fptraitparentgeneric_a binaryDependency a2.T3 java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByInheritance
 fptraitparentgeneric_a binaryDependency a2.T3 java.lang.Object pending teq jrt:/modules/java.base/java/lang/Object.class,A.scala,DependencyByMemberRef
 fptraitparentgeneric_a binaryDependency a2.T3 scala.Int pending scalac jar:scala-library,A.scala,DependencyByMemberRef
@@ -3374,8 +3356,6 @@ fpusingtraits_b usedName Run x$1$proxy1 pending scalac Default
 genericdefaults_a (relation) libraryClasses jar:scala-library pending teq scala.Int
 genericdefaults_a binaryDependency gda.Box scala.Double pending scalac jar:scala-library,Defs.scala,DependencyByMemberRef
 genericdefaults_a binaryDependency gda.Defs java.lang.String pending scalac jrt:/modules/java.base/java/lang/String.class,Defs.scala,DependencyByMemberRef
-genericdefaults_a gda.Defs c$default$1 pending
-genericdefaults_a gda.Defs e$default$1 pending
 genericdefaults_a usedName gda.Box Double pending scalac Default
 genericdefaults_a usedName gda.Defs String pending scalac Default
 genericdefaults_b binaryDependency gdb.Use scala.None$ pending scalac jar:scala-library,Use.scala,DependencyByMemberRef
@@ -3571,7 +3551,6 @@ importtypes_a binaryDependency ita.B scala.Int pending scalac jar:scala-library,
 importtypes_a usedName ita.B Int pending scalac Default
 importtypes_a usedName ita.B T pending scalac Default
 importtypes_a usedName ita.B m pending scalac Default
-importvalue p.Consts$package p pending
 inferliterals_a usedName inl.Defs * pending scalac Default
 inferliterals_a usedName inl.Defs ImpureFunction2 pending scalac Default
 inferliterals_b inlb.Use$package run pending

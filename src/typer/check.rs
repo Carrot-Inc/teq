@@ -4873,7 +4873,8 @@ Here are two possible ways to resolve this:
         };
         let Some(v) = constant else {
             let w = self.solve_inferred(adapted);
-            return if path(self, w) { self.widen_path(w) } else { w };
+            let w = if path(self, w) { self.widen_path(w) } else { w };
+            return self.inferred_module_ref(w);
         };
         // A constant that does not fit is the mismatch the right-hand side's typing reported: the inherited type.
         self.constant_into(v, t).map_or(t, |v| self.types.lit(v))
@@ -5749,6 +5750,7 @@ Here are two possible ways to resolve this:
                         let widened = self.widen_path(result_ty);
                         result_ty = self.widen_lit(widened);
                     }
+                    result_ty = self.inferred_module_ref(result_ty);
                     // A result of a primitive type an erased call gave is the primitive.
                     self.unbox_erased(e, result_ty)
                 }

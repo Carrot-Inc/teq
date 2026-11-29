@@ -1,4 +1,4 @@
-// expect: 9:23: error: Found:    (b.R : R)⏎Required: (a.R : R)
+// expect: 9:23: error: Found:    b.R.type⏎Required: a.R.type
 class O:
   object R
 
