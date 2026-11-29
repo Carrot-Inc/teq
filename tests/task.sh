@@ -2813,6 +2813,7 @@ timeout 900 python3 - "$cold/repo" "$cport" "$cold" <<'PY' > /dev/null 2>&1 &
 import http.server, os, sys, threading, time
 root, port, state = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 lock, running = threading.Lock(), [0, 0]
+stalled = threading.Event()
 class Repository(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         with open(os.path.join(state, "requests"), "a") as f:
@@ -2820,8 +2821,11 @@ class Repository(http.server.BaseHTTPRequestHandler):
         path = os.path.join(root, self.path.lstrip("/"))
         if "/js/" in self.path:
             open(os.path.join(state, "stalled"), "w").close()
+            stalled.set()
             time.sleep(600)
         if not os.path.isfile(path):
+            if self.path == "/x/jm/1/jm-1.jar":
+                stalled.wait(60)
             self.send_response(404)
             self.end_headers()
             return
@@ -2910,7 +2914,9 @@ daemon=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["pid"]
 if [ $code = 1 ] && [[ "$out" == *"x:jm:1: GET http://127.0.0.1:$cport/x/jm/1/jm-1.jar answered 404"* ]] && [ -f "$cold/stalled" ] && [ "$elapsed" -lt 20 ] && [ -z "$parts" ] && [ -n "$daemon" ] && ! pgrep -P "$daemon" -x curl > /dev/null; then
   pass "a failure beside a transfer that never ends: reported in ${elapsed} s naming its jar, the stalled curl ended, no partial file left"
 else
-  fail "the failure beside a stalled transfer ($code, ${elapsed} s, parts: $parts): $out"
+  stalled=no; [ -f "$cold/stalled" ] && stalled=yes
+  curls=unknown; [ -n "$daemon" ] && curls=$(pgrep -P "$daemon" -x curl | wc -l | tr -d ' ')
+  fail "the failure beside a stalled transfer ($code, ${elapsed} s, parts: $parts, stalled: $stalled, curl children: $curls): $out"
 fi
 (cd "$b" && timeout 30 "$TEQ" stop > /dev/null 2>&1)
 kill "$cserver" 2> /dev/null
