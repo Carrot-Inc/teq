@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The generated equality and the explicit call in Main.main. Rich equality uses the
 # file module in teq and BoxesRunTime in scalac (BCodeBodyBuilder.scala 1703–1715).
 set -o pipefail

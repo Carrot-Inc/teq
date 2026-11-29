@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/semanticdb/identity-run.sh <teq> <out dir> [cases|typing|all]: the transparency of the semantic typing
 # (tests/semanticdb/TABLE.md, section 6): `--semantic-types` makes the typer keep, as `Type::Retained`, what dotty's
 # types keep and teq's canonical ones erase, for teq fix's SemanticDB forms, and must change nothing else. `cases`:

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # A campaign of the property-based tests of proptests/ (proptests/README.md, "Campaigns"): short
 # discovery pieces on fresh seeds with shrinking off, each piece one property's test with its
 # own seed, database and work directory, several at a time; a shrink run for each failure as its

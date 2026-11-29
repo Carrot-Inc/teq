@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/github-release.sh <version> [publish | abandon | check] | --dry-run: the GitHub release of teq <version>,
 # the publication of its binaries (docs/DEVELOPING.md, "Releases"). The ship's three verbs:
 #

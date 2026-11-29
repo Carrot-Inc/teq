@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/trait_inits/list.sh <dir>: per class of the fixture, the `$init$` calls of its methods, in order, as
 # `<class> <method> <trait>`, from javap's code of the class files under <dir> (scalac's for trait_inits.expected,
 # teq's in tests/run_jvm.sh).

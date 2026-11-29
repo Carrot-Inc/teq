@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/mill-reference.scala's test verb holds `teq test`'s run to the oracle's inventory over the export's modules: a
 # stand-in teq lists each module's suites and prints a transcript, and the verb passes only where the export's modules,
 # the suites listed and run and the cases are tests.json's, identity for identity, every case passed

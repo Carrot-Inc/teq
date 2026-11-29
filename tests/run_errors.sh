@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Every tests/errors/*.scala, and every directory under tests/errors (a program with the files
 # next to it, such as a teq.toml), has to be rejected with all of its `// expect:` messages and
 # none of its `// absent:` ones (a diagnostic scalac does not give, at its line and column), and

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/anon_final/list.sh <dir>: the methods of the anonymous classes under <dir>, each class named by
 # the trait it implements (`anon(<trait>)`, the names scalac and teq give it apart, as is the package a quote's
 # copy is made in), with their descriptors and flags as tests/support/abi/listing.py reads them: scalac's for

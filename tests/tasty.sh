@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Golden tests of the TASTy reader: `teq tasty` over the fixtures under tests/tasty/fixtures
 # (compiled from tests/tasty/src with Scala 3.8.4; see tests/tasty/README) has to print what
 # tests/tasty/expected holds, and `teq tasty --body` the bodies of tests/tasty/src/bodies.scala.

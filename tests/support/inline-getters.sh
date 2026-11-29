@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/inline-getters.sh scalac <cells dir> | teq <cells dir> <tag> <teq binary> [<base tag>]: the runs of the
 # table of tests/support/inline_getters.py (`inline_getters.py cells <dir>` writes the cells, `inline_getters.py judge
 # <dir> <base> <head>` judges the runs). Not a suite of the gate: a table run by hand.

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The memory of a resident session: `teq compiler watch` kept open over edits (tests/watch-memory/driver.mjs),
 # its memory sampled after every build, against the budgets of tests/watch-memory/budgets.txt.
 # The sessions: the split JavaScript build, the resident check and the JVM build over the core

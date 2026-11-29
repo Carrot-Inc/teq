@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/pgo.sh [ship] [gen|train|use]: the release build guided by a profile (docs/SPEED.md, "The
 # release build"), the binary the budget measures. gen builds an instrumented binary under
 # target/pgo/gen; train runs it over the budget's programs (bench/programs.sh), the application

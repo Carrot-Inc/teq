@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/init-view/quotes.sh <teq>: the table of the `Quotes` a macro's pickled trees select the reflection API on
 # (tests/init-view/quotes.py). Each cell's macro file alone through tests/init-view-corpus.sh (scalac 3.8.4's own pickle
 # and its view, teq's products and their view), then each cell run by each compiler: the macro, then its client

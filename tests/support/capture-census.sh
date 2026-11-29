@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/capture-census.sh <census file>...: the capture's census (TEQ_CAPTURE_CENSUS)
 # summed over the builds that appended to the files: per construct
 # the nodes whose typed form is derived, captured, missing and unsupported, and the pickled ones

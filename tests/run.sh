@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Runs every tests/cases/*.scala through teq and compares the output with the .expected file.
 # Missing .expected files are produced with real Scala (scala-cli, the version below) on the
 # JDK the suites run on (`--jvm system`: without JAVA_HOME scala-cli takes a JDK 17 of its own,

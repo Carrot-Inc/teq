@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # stage.sh [<binary> [<os>-<arch>]]: copies a ship build into binaries/<classifier>/, whose binaries
 # bench/github-release.sh makes the GitHub release's assets once check.sh has checked the set. With a classifier named (bench/ship.sh's route, for a binary this
 # machine may not run): the binary's manifest beside it (<binary>.manifest, bench/ship-manifest.sh)

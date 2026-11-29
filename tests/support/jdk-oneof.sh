@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # jdk-oneof.sh <base teq> <out dir> [<head teq>]
 # Use a separate output directory for JDK_ONEOF_KIND=static (default) or instance.
 # Resume in the same directory. JDK_ONEOF_FROM and JDK_ONEOF_TO select an inclusive,

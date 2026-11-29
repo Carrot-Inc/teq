@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Builds every tests/cases program for the JVM with an assertion-enabled build (the cargo profile CHECKS_PROFILE names,
 # docs/DEVELOPING.md, "The assertion-enabled build"), whose debug assertions the release compiles out, so that an
 # assertion of the compiler fires where a program reaches it, and again with the release (TEQ) to compare their

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # getclass-receiver.sh <base teq> <empty out dir> [<head teq>]
 # Compile the scalac batch, then build and run each cell separately on its applicable teq legs.
 # TEQ=/path/to/teq getclass-receiver.sh --record|--check|--update [<empty output directory>]

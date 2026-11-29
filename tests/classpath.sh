@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Every tests/classpath/*.scala is checked with `--std=scala-library` against the jars its `// jars:` line
 # names (tests/support/jars.sh). A program without
 # `// expect:` lines has to check without an error; one with them has to be rejected with all

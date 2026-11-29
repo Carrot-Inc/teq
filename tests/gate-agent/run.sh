@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # run.sh <handle> <project> -t <seconds> <command>: the command in the project's mirror on the machine, in an
 # environment of the machine's own, as a login shell's: this machine's PATH, locale, temporary directory, coursier
 # cache and JDK and the stand-ins' own variables, then the machine's env file; nothing else of the caller's (the

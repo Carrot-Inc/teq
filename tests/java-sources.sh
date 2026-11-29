@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The program's Java sources read for their declarations (src/java, the reference's JavaParsers). Each directory of
 # tests/java-sources holds Scala and Java sources that scalac 3.8.4 accepts with the .java read as sources (javac then
 # compiling them against its output) and runs as its expected.txt, or refuses with every line of its refused.txt; a

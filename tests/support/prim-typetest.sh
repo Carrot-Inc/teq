@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/prim-typetest.sh <teq> <out dir>: the type patterns of a primitive scrutinee (tests/support/prim_typetest.py
 # writes the cells and judges them; its self-test runs first), each cell built on its own by scalac 3.8.4 (the sbt
 # boot's compiler jars) and by <teq> for the JVM against scala-library, beside the cells' shared classes, and run under

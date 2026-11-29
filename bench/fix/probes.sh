@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/fix/probes.sh <label> <teq> [kinds]: jzon's rules' phase at one worker, with the rules' CPU time from TEQ_FIX_TRACE,
 # for each shipped rule alone and for the cost probes of bench/fix/probes (an empty rule, a pre-order `traverse`, a
 # `collect` of every node, `tokens.toList`, a kind a token, three `is` a token, two extractors); with `kinds`, the ways to

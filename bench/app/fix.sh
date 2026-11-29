@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/app/fix.sh <checkout> <teq> <out dir>: the application's lint and rewrite rules under teq fix, the gate's
 # app-fix line (tests/gate.sh). The checkout's HEAD is copied by `git archive` into <out dir>/copy (nothing written in
 # the checkout); there `<teq> fix --check` runs every rule each configuration's file names (the lock's `scalafix`

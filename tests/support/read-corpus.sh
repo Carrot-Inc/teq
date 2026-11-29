@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/read-corpus.sh: the read gate over the corpora. Every program of
 # tests/cases, tests/split and tests/analysis/cases without jars, built in the product mode (`teq
 # check --products`, a Scala.js module's check build, its `// teq:` flags kept but the target's),

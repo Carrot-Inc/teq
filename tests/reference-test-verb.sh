@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The test verb of the JavaScript target's reference projects (bench/reference/scalajs.scala, Airstream's and
 # Laminar's) holds `teq test`'s run to the oracle's inventory: a stand-in teq writes the run's events where
 # `--events` names (the project, the suite, the selector, the status and the throwable, a line each, as `teq test

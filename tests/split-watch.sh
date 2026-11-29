@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Watch mode (`teq compiler watch`): a session is driven over stdin and every build it answers with is
 # compared with a fresh `teq compiler build --split` of the same sources, which has to be byte-identical.
 # First the scripted scenarios on a copy of tests/split/cycle: a body edit (typed incrementally,

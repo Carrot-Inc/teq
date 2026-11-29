@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/app/export-accept.sh <manifest> <build.json> <teq> <master teq> <out dir> [<landing's tree>]: the companion
 # of bench/app/export-identity.sh for a landing that changes the export on purpose. The identity check runs as it is
 # (its line printed, its failure on any difference kept for the gate's own line); this one passes only when both

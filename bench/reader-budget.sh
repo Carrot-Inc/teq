@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/reader-budget.sh <master teq> <landing teq> [runs]: what the library bodies' reading costs on the
 # classpath programs and the derivations after them (control, cats, money, chain, java_time, sttp_client,
 # zio_json_derive, kittens_derive, tapir_schemas), the two binaries taking turns run by run, each with a jar cache of its own

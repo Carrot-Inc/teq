@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Whether the test runner's committed class files (src/task/runner/dev/teq/runner/, embedded in
 # teq by src/task/runner.rs) are those of src/task/runner/Runner.java: compiled again with the
 # javac at hand (JAVAC, else JAVA_HOME's, else PATH's) under `--release 17` against

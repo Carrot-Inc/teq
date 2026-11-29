@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The equality of a class's pairs: master's JavaScript and class files against the head's, partitioned by the
 # head's record of each class's pairs (`TEQ_PAIRS_DUMP`, `Worker::class_pairs`): a program whose classes have their
 # own pairs alone is held to master byte for byte; one with an inherited pair to its value (master's, or the

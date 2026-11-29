@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The parser's recovery: the mutation suite over the
 # frozen corpus of tests/parser (no hang, no crash, no swallowed definition, no wrong owner, no
 # moved span but those tests/parser/exceptions.tsv allows, and no cascade above

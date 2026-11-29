@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # JS interop is not Scala, so these cases cannot be checked against scala-cli: every
 # tests/interop/<name>.scala (or directory) has a hand-checked <name>.expected file.
 # With a <name>.harness.mjs next to it the program is only built and the harness, which imports

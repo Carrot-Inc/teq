@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The runtime budget: teq's own output at the quick size of bench/runtime.sh, teq-dev under node
 # and teq-jvm under java with the flags `run_jvm` passes (tests/support/jars.sh), N runs per program (RUNTIME_RUNS,
 # default 3), against the medians recorded in bench/runtime-budgets.txt for the wall time of the

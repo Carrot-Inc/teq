@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The parallel typer at two and sixteen workers, where one worker's output has to be the others':
 # every scenario runs the same program at `--threads 1`, then at each count of WORKERS_COUNTS
 # (`2 16` by default), and compares what it prints, several times where the workers' schedule

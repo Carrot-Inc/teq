@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/tasty/representation/closure/semanticdb.sh <scala3 checkout> <work dir>: dotty 3.8.4's compiler sources,
 # `compiler/src` at the tag taken by `git archive` (the checkout is never moved off its own commit), compiled by scalac
 # 3.8.4 itself with the compiler project's options (project/Build.scala 184-195 at the tag) and `-Xsemanticdb`, up to

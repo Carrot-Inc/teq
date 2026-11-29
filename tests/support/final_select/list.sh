@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/final_select/list.sh <dir>: per class of the fixture, the fields its constructor writes other than the
 # parameter's own, each with every read of what it writes, in order: `param` where the constructor loads its parameter
 # (`iload_1`), `accessor` where it reads the field or calls the accessor, as `<class> <field> <read>,...`, from javap's

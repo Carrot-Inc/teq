@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # release.sh <handle>
 . "$(dirname "$0")/common.sh"
 m=$(machine_of "$1")

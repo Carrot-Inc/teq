@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/view-cost.sh <a> <b> [runs] [program...]: the cost of the type store's overlays and the worker
 # views at one worker through the fork, `teq compiler check` of each program
 # under two settings taking turns run by run, after one run

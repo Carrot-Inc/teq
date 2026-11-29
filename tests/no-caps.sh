@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Numeric cutoffs added since the base anywhere under src: a loop bounded by a literal, a depth, fuel, level or step
 # comparison, a length comparison or a `take` against a literal of three or more. Dotty walks a type or a tree to its
 # end; a limit it does have is a named constant (`Config.LogPendingSubTypesThreshold`, `-Xmax-inlines`), the JDK,

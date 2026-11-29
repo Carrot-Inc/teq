@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The planted slowdown (TEQ_BENCH_SLOW, src/planted.rs) on tests/planted/clock.scala, built with the switch unset and
 # set, to JavaScript and to the JVM: the four outputs are tests/planted/clock.expected, the clock's readings in code
 # (bare and qualified by java.lang.) are planted in the switched JavaScript and only there, and its name in the

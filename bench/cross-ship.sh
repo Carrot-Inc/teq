@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/cross-ship.sh [plain|arm|use|intel|linux-arm|linux-arm-build|linux-arm-suite|repeat|keys|windows]: the
 # ship builds of teq for the platforms other than the Linux x86-64 machine they are made on, guided by a profile
 # of bench/pgo.sh's training (docs/SPEED.md, "The ship from Linux"), linked by the pinned zig (bench/zig.sh).

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # One shard of tests/gate.sh, on a remote machine: the gate copies this file into out/gate/ of its mirror of the
 # landing worktree and starts it there under nohup with the shard's list (one suite a line: its name, then its
 # command, run from the mirror's root as tests/all.sh runs it). It takes the head's binary, and beside it builds what

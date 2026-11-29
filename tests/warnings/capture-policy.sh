@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Captures scalac 3.8.4's diagnostics and exit for each run of tests/warnings/policy.txt into
 # tests/warnings/expected/policy/<probe>@<n>.txt (the probe's n-th run, from 1), normalized by
 # tests/warnings/policy.py, scalac's own output kept under out/policy-capture. Run by hand when a probe or a run changes; needs scala-cli and a JDK;

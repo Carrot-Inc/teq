@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/pkgobj-given-import.sh scalac <cells dir> [<first> <last>] | teq <cells dir> <tag> <teq binary> [<first>
 # <last>] | over <cells dir> <tag>: the runs of the table of tests/support/pkgobj_given_import.py (`pkgobj_given_import.py cells <dir>` writes the
 # cells, `pkgobj_given_import.py judge <dir> <base> <head>` judges the runs), the cells of cells.txt's lines <first> to

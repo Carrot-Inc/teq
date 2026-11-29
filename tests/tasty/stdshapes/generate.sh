@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/tasty/stdshapes/generate.sh [--check]: every key of a library member a body can select
 # for a std definition (`TEQ_STD_SHAPES`), filtered by Check.scala to those scala-library 3.8.4,
 # scalajs-library and scalajs-dom resolve, into src/tasty/write/std_shapes.txt, the writer's

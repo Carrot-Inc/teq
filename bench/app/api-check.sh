@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/app/api-check.sh [--test] <teq> [<master teq>]: `teq compiler check` of the application's API side (its API
 # module and the modules it depends on, its generated sources included) on the JVM target, as its sbt build compiles
 # it: the sources of the module list APP_MODULES names (one module per line, its source directories or a source file

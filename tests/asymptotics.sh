@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The asymptotic probes: each program under tests/asymptotics runs an operation of the persistent
 # collections at three sizes a decade apart and prints PASS or FAIL per operation with the
 # growth it measured against the bound its cost allows (tests/asymptotics/probe.scala). They run

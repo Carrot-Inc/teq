@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The comparison machine's job of tests/gate.sh: the gate copies this file into out/compare/ of its mirror of the
 # landing worktree (~/rw/teq) and starts it there under nohup, with master's sources mirrored in GATE_MASTER_TREE
 # and the reference's in GATE_REFERENCE_TREE. It makes sure of master's and the reference's binaries, artifacts

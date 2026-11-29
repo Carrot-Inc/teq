@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The diagnostics of a program typed by attached workers against one worker's (`Worker::attach`, src/typer/mod.rs):
 # each case of tests/warnings/workers, a directory of files whose `runs` lists the runs (per line the exit teq gives at
 # one worker and teq's flags), is checked at `--threads 1`, under `TEQ_IDLE_WORKERS=0 --threads 2`, which keeps worker

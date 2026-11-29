@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/release-smoke.sh [--mirror <releases dir> <maven dir>] <version>: a release of the compiler, and the
 # plugin it selects (integrations/sbt/plugin-version.txt), as a new build meets them (docs/TARGETS.md, "Releases"),
 # on a Linux runner: after the publish and its read-back (from teq's GitHub release and Maven Central), or, with

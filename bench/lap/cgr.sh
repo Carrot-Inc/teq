@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # cgr.sh <name> <program>: cachegrind's instruction count of `teq compiler check` by $LX/teq-<name> in the
 # container, by function (and by line with a line-tables build) in $LX/cgr-<name>-<program>.fn.
 # The program's inputs, the coursier jars and the JDK are mounted at the host's paths, so the

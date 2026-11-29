@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The pool: each machine with its words, free or busy (tests/gate-agent/common.sh).
 . "$(dirname "$0")/common.sh"
 while read -r name words; do

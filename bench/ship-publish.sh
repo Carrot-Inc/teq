@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/ship-publish.sh [--resume] [--step <step>[,<step>...]] <version> [--plugin <plugin version>]: the publication
 # of a release the ship built,
 # qualified and staged under integrations/sbt/binary/binaries/ (bench/ship.sh --publish runs it; docs/TARGETS.md,

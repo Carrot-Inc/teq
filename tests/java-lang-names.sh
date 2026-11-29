@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/java-lang-names.sh [--update] [--add]: a java.lang class written in full (`java.lang.String`,
 # `_root_.java.lang.Integer`, `import java.lang.{String => S}`, `classOf[java.lang.Thread]`, ...) is the class scalac
 # 3.8.4 reads, on every target, and the user's own type of the simple name is not taken from it. The cells are

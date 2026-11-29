@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Runs every tests/cases program through `teq interp` and compares the output with
 # the same .expected files as tests/run.sh. The tests whose expectations come from Scala.js (a
 # `//> using platform js` directive: doubles print as JS prints them) are compared with

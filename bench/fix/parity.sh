@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/fix/parity.sh <teq> <corpus> <conf> <pairs> <workers...>: `teq fix`'s typing against `teq compiler check`'s at
 # the same worker count over the same inputs (fix-parallel-typing's table, §8), the pair interleaved `pairs` times per
 # count, cold (each run's TEQ_CACHE_DIR empty). Per count and pair, three runs:

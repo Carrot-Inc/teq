@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Constructor-only private parameters need no field; accessors and later uses still do.
 set -euo pipefail
 cd "$(dirname "$0")/.."

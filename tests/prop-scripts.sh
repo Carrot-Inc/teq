@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Checks of what tests/prop-campaign.sh decides by itself, without a campaign: the shrink queue,
 # `requeue` beside a save in flight, the environment that tells a trigger's failure, the
 # campaign's status and `collect`'s. Every check is bounded; the script exits 1 on a failure.

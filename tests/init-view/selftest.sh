@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/init-view/selftest.sh: the init-view judgments' own self-test, run by tests/init-view.sh after its judgments: the
 # mutations they must refuse, each with the verdict it must give: the suite fails closed.
 #

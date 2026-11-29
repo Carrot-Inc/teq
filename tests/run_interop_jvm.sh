@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Programs that reach this compiler's `@jvm` and `@js` marks and its JavaScript types on the JVM
 # with no class of the mark's name in the program. scalac rejects each (the mark's type is not
 # found, or the Scala.js package is absent), so each expectation is this compiler's own output:

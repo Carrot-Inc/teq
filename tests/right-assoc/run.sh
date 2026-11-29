@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/right-assoc/run.sh [--update|--add] [--only <prefix>]...: the right-associative calls' cells against scalac
 # 3.8.4's captured lines (tests/right-assoc/run.py), with TEQ (default ./target/release/teq) and scala-library's jar
 # (tests/support/jars.sh). Writes under out/right-assoc.

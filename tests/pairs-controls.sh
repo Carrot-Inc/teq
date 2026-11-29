@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The controls of the pairs' proofs: each changes one named pair of the record a class keeps, before anything reads
 # it (TEQ_PAIRS_CONTROL, crate::tir::pairs_control, under the pairs' dump alone), and the proofs must turn red on
 # that pair: the twin (tests/pairs-twin.sh: the stored record held to the enumeration) and the equality

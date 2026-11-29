@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The scalac oracle of the gate's app-scalac line (bench/app/diagnostics.py) over small programs, both compilers run:
 # tests/errors' numeric_narrowing.scala has its Float assignment, which scalac accepts and teq rejects, as a teq-only
 # difference among its others, and duplicates.scala's two definitions both compilers name alike agree; a known list

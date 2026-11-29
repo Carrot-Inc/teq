@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The reporting policy of warnings against scalac 3.8.4's (src/warnings.rs): each run of
 # tests/warnings/policy.txt, a probe of tests/warnings/policy with scalac's options, is checked
 # by teq with the flags they map to (tests/warnings/policy.py flags) and run by teq's interpreter,

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/release.sh <version> | --plugin <version> | --pin [--commit]: the commits around a ship (docs/TARGETS.md,
 # "Releases").
 #

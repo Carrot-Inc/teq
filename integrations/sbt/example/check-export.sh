@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The export's fixture (docs/TARGETS.md, "The export and the project verbs"): `sbt teqExportAll` over the
 # example, which takes teq as its build tool by a bare `teqBuildTool` in build.sbt (every project's setting in
 # sbt 2, which the export reads as the build's; the root files written anew), gives the same bytes

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The capture's completeness census over the test corpora: every
 # program of tests/cases and tests/split built in the product mode, a Scala.js module's check
 # build (`teq compiler check --products`) or, for a program that asks for the JVM target, the JVM

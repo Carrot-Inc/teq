@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/compare.sh <teq A> <teq B>: `teq compiler check --time` on every budget program with the two binaries
 # interleaved, run by run, so that the machine's load falls on both alike. Prints each phase per
 # program (the mean of the runs without the fastest and the slowest) and B's change against A; a

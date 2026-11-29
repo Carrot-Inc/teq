@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The module harness: programs of tests/modules split
 # into modules a, b and, for a diamond, c (b depends on a, c on a and b), each built in the
 # product mode (`--products`) as one program (whole) and module by module against the

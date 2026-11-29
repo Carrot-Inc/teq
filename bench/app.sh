@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The application corpus (bench/app) as a benchmark, on the release binary. For each side (frontend:
 # shared + frontend; api: shared + api; both under JS over the cats and sourcecode jars) the phases of
 # `teq compiler build --time` (parse, type, reach, emit, total, ms), the bytes of the development output

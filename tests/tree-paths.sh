@@ -1,9 +1,12 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/tree-paths.sh [--self-test] [file...]: no tracked file says where or how the work on the tree is run. Two
 # kinds of hit. An absolute path of a machine: a home directory with its login (Linux's `/home/<login>/`, macOS's
 # and Windows's `Users/<login>` under the root or a drive) or a session's temporary directory (`/tmp/tmp.<random>`,
 # macOS's `/var/folders/<xx>/`, `/tmp/claude-<n>`). The tree is public: such a path says where a recording was
 # made, and a generated list that holds one changes with the machine that writes it.
+# A script's first line is read the same way: one that names bash by a path of its own (`#!/bin/` + `bash`) runs
+# under whatever one machine keeps there (macOS's is 3.2, and the tree's scripts use the forms of 4 and later),
+# whatever the PATH holds; a script names bash through `env`. One script is left, by its path (SHELL_KEPT below).
 # A recorded compiler output names its file as the tree does (tests/errors/x.scala); a runner's note names a
 # checkout as the variable that holds it ($SCALA3) and a built file by its name alone.
 # And a word of the workflow (the patterns of WORDS below, generic words only): the names of who assigns the work,
@@ -60,6 +63,12 @@ WORDS = re.compile(
     r"|\b[0-9]{1,2}:[0-9]{2}(?::[0-9]{2})? ?(?:UTC|PST|PDT|PT|GMT|CET|CEST|EST|EDT)\b",
     re.IGNORECASE,
 )
+# A first line that names bash, and the one form that finds it on the PATH.
+SHELL = re.compile(r"#![^\n]*\bbash\b")
+SHELL_BY_ENV = re.compile(r"#! ?/usr/bin/env (?:-S )?bash\b")
+# The one script whose bytes enter the release images' recipe digest (bench/actions/image.sh reads it with the
+# Dockerfile): its first line changes when the images are next rebuilt, not before.
+SHELL_KEPT = {"bench/actions/toolchain.sh"}
 CLOCK = re.compile(r"[0-9]{1,2}:[0-9]{2}(?::[0-9]{2})? ?[A-Za-z]{2,4}")
 # What a comment's next line begins with, dropped where two lines are read as one; and the same over a whole text.
 CONTINUES = re.compile(r"^\s*(?://[/!]?|#|\*|--)?\s*")
@@ -115,6 +124,9 @@ def hits(path, name):
     allowed += [re.compile(a) for d, keys in ALLOWED_UNDER.items() if name.startswith(d) for a in keys]
     out = []
     text = data.decode("utf-8", "replace")
+    first = text.split("\n", 1)[0]
+    if SHELL.match(first) and not SHELL_BY_ENV.match(first) and name not in SHELL_KEPT:
+        out.append((1, first.strip() + " (a script names bash through env)"))
     # Most files hold nothing: one search of the whole text, its lines joined as below, before the lines are read.
     if not PATTERN.search(text) and not WORDS.search(JOINS.sub(" ", text)):
         return out
@@ -186,7 +198,23 @@ def self_test():
         if hits(w, "src/fix/engine.rs") or not hits(w, "src/typer/mod.rs"):
             print("tree-paths: the self-test's allowed word is not allowed in its file alone")
             return 1
-    print(f"tree-paths: self-test, {len(plants)} plants reported, {len(quiet)} lines left alone, a placeholder and a word in their files alone, a phrase over two lines")
+        # a script's first line: bash by a path of its own is reported, through env it is not, another shell's and
+        # another program's are not, the same words on a later line are not; the kept script under its own name alone
+        s = os.path.join(d, "s.sh")
+        own = "#!/bin/" + "bash"
+        firsts = [(own + "\necho\n", True), ("#!/usr/local/bin/" + "bash -e\n", True), ("#! /bin/" + "bash\n", True),
+                  ("#!/usr/bin/env bash\necho\n", False), ("#!/usr/bin/env -S bash -e\n", False), ("#!/bin/sh\n", False),
+                  ("#!/usr/bin/env python3\n", False), ("echo\n" + own + "\n", False)]
+        for text, reported in firsts:
+            open(s, "w").write(text)
+            if bool(hits(s, "tests/s.sh")) != reported:
+                print(f"tree-paths: the self-test's first line {text.splitlines()[0]!r} is {'not ' if reported else ''}reported")
+                return 1
+        open(s, "w").write(own + "\n")
+        if hits(s, "bench/actions/toolchain.sh") or not hits(s, "bench/actions/tools.sh"):
+            print("tree-paths: the self-test's kept script is not left alone under its own name alone")
+            return 1
+    print(f"tree-paths: self-test, {len(plants)} plants reported, {len(quiet)} lines left alone, a placeholder and a word in their files alone, a phrase over two lines, {len(firsts)} first lines of a script")
     return 0
 
 
@@ -196,6 +224,9 @@ if args[:1] == ["--self-test"]:
 if args:
     files = args
 else:
+    # The check of the tree begins with the check of itself: a pattern that no longer finds its plant finds nothing.
+    if self_test():
+        sys.exit(1)
     listed = subprocess.run(["git", "ls-files", "-z"], capture_output=True)
     if listed.returncode != 0:
         # The check's input is the list of tracked files: a copy of the tree without its repository has none.

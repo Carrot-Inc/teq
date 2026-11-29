@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Captures scalac 3.8.4's rewrite of each probe of tests/warnings/edits under -Wunused:imports
 # (`-rewrite` applies the actions of the unused imports' warnings, CheckUnused's `checkImports`)
 # into tests/warnings/expected/edits/<probe>.scala, and the unused imports scalac finds in the

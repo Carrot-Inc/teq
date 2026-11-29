@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # build.sh <name> <commit> [patch-python]: a release build of the commit's tree in /tmp/pt3-lap/<name>, the commit read
 # from the checkout LAP_TREE names (by default this one)
 set -e

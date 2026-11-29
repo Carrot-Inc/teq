@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The analysis against scalac's (docs/TARGETS.md, "The analysis graph"): every case is compiled
 # by scalac 3.8.4 through sbt 2.0.8's compiler bridge and built by teq with `--analysis-version`,
 # whose answer the plugin's adapter hands to zinc, each side through zinc 2.0.4's own incremental

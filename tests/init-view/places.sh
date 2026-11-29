@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/init-view/places.sh <base teq> <head teq>: the table of the places the TASTy writer takes from what the parser
 # read (tests/init-view/places.py): every cell's program through tests/init-view-corpus.sh with the base (scalac 3.8.4
 # first, the view of scalac's own pickles, the base's products and their view), then the head's products of each cell,

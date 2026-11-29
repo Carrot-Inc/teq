@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/default-getters/run.sh [--update|--add] [--only <prefix>]... [--jobs N]: the default getters' cells against
 # scalac 3.8.4's captured lines (tests/default-getters/run.py), with TEQ (default ./target/release/teq) and
 # scala-library's jar (tests/support/jars.sh). Writes under out/default-getters.

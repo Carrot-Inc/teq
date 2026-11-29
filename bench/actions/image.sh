@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/actions/image.sh build | login | record | tag | recipe: the ship's images (bench/actions/ship.Dockerfile;
 # docs/DEVELOPING.md, "Releases"), one per architecture, linux/amd64 (every build) and linux/arm64 (the aarch64
 # trainer's training), from one recipe. build, in the ship-image workflow (.github/workflows/ship-image.yml) or on

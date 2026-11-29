@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/init-view/environment.sh <scala-library jar> [corpus dir]: what scalac's dumps and the view depend on beside
 # the sources, on one line (dotty's tests differ between commits: java1 at main writes a type its 3.8.4 tag infers). The
 # suite (tests/init-view.sh) and the corpus runner (tests/init-view-corpus.sh) print it as their first line, with no

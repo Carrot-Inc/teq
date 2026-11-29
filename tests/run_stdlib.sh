@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Every program of tests/cases that uses no JavaScript interop and does not carry `// std: lean`, built with `--std=scala-library`
 # (scala-library from the coursier cache as the standard library, its bodies compiled from
 # TASTy) and compared with its .expected file (scalac's, a lean departure's tests/lean-expected aside).

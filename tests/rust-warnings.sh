@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The compiler's own Rust warnings, denied: `cargo check` of every target (the binary and its unit tests) under
 # the release profile and under the assertion-enabled one (`checks`), which compile different code (what
 # `cfg(debug_assertions)` gates), each with `-D warnings` added to the tree's flags. The checks have a target

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/app/workers-check.sh <teq>: the application API's diagnostics at one typer worker against those at the
 # default count, the build failing or passing the same way whatever the schedule (the gate's line app-workers), for
 # the main configuration and, where its lists are given, the test configuration. The main lists are api-check.sh's

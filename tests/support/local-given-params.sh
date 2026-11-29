@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/local-given-params.sh scalac <cells dir> [<first> <last>] | teq <cells dir> <tag> <teq binary> [<first>
 # <last>]: the runs of the table of tests/support/local_given_params.py (`local_given_params.py cells <dir>` writes the
 # cells, `local_given_params.py judge <dir> <base> <head>` judges the runs), the cells of cells.txt's lines <first> to

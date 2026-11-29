@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/actions/jars.sh fetch | pack <file> | restore <file>: the jars of the corpus and the suites on a machine of the
 # release workflow (docs/DEVELOPING.md, "Releases"), from the root of a checkout.
 #   fetch    every Maven jar tests/support/jars.sh names (its `$M2/...` paths, the coordinates), each missing one

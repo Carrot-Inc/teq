@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/ship-profiles.sh write <ship tree> <dir> | check <asset> | take <asset> <tag> <carry dir>: the profiles that
 # guided a release's binaries, published with the release as its asset teq-<version>-profiles.tar
 # (bench/github-release.sh), which the next release's builds take up in the place of trainings of their own

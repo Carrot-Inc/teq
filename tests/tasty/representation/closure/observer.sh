@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/tasty/representation/closure/observer.sh <work dir>: landing 1's entries, the Quotes API accessors the observer
 # calls (the observer observes and decides nothing, so its list is the API it calls).
 # Compiles the observer (`observe.scala`, `compiler/Scalac.scala`) and the reflection's probes beside it (`probes.scala`,

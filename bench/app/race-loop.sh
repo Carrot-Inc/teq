@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/app/race-loop.sh <teq> <runs> [<parallel> [<cpus> [<threads>]]]: bench/app/api-check.sh's check of the
 # application's API, <runs> times in batches of <parallel> at once (default 2), each check with --threads <threads>
 # (default 16) and, with <cpus>, pinned to those CPUs by `taskset -c` (`-` for none; four of the CPUs the process may

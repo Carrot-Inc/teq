@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The cost of macro expansion on the four programs of bench/macros/gen.py: each is typed with
 # --profile RUNS times (default 3) and the best run's type phase, the macro expansions' self
 # time and the time per expansion are printed, with the top of the histogram of the best run

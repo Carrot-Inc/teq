@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # get.sh <handle> <project> <path> <local path>: a file or a directory of the project's mirror copied here.
 . "$(dirname "$0")/common.sh"
 m=$(machine_of "$1")

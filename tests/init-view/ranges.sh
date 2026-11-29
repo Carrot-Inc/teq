@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/init-view/ranges.sh <base teq> <head teq> [<cell pattern>]: the language server's hover and definition answers
 # at the constructs of tests/init-view/places.py whose read of the source's text the parser is to record
 # (tests/init-view/ranges.py). Per cell: a `teq compiler watch --check --index` session over the cell alone, run by the

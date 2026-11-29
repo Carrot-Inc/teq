@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The client is compiled against scalac's library, and is to link against teq's library.
 # Usage: TEQ=/absolute/path/to/the/binary bash tests/support/member_meet/check.sh [output-dir]
 set -euo pipefail

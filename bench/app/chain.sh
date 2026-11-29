@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/app/chain.sh <build file> <teq> <out dir> frontend|api [<module bound>]: the application's modules built one
 # against another's products, as sbt compiles them: each module with --products, its upstream modules' product
 # directories on its class path, then all of them as one build; every .tasty and class file a module's manifest owns

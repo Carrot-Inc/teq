@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/pairs-calibrate.sh <dir> <teq A> <teq B> <start> <order> <load> [cycles]: one calibration sequence of the
 # machine's timing lines (docs/DEVELOPING.md, "The timing lines on a machine"): the budget and the runtime line of
 # bench/pairs.py, A as master and B as the head (one binary twice, or two builds of one commit), <cycles> cycles

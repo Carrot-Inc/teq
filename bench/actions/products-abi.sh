@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/actions/products-abi.sh <binary>: the number of the products the binary writes and reads (`teq --version
 # --verbose`, its line `products ABI <n>`) is the source's (src/products.rs, `PRODUCTS_ABI`), and the environment sets
 # no TEQ_PRODUCTS_ABI_BUMP, the build-time variable that raises the number for tests/products-abi.sh's second binary

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Builtin typing ancestors need runtime markers only when a reached consumer asks for them.
 set -euo pipefail
 cd "$(dirname "$0")/.."

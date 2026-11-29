@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The warnings about the cases of matches against scalac 3.8.4's: each probe of
 # tests/warnings/matches is checked with teq on the JavaScript target (teq's std) and on the JVM
 # against scala-library 3.8.4 from the coursier cache, whose collections the probes' overloads

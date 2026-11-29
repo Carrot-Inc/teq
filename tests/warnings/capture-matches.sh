@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Captures scalac 3.8.4's warnings about the cases of matches (exhaustivity, unreachable cases,
 # a block's match not made a partial function) for each probe of tests/warnings/matches into
 # tests/warnings/expected/matches/<probe>.txt, the oracle of tests/warnings/matches.sh, one

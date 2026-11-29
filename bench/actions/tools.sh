@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/actions/tools.sh <dir>: the coursier launcher (cs) and scala-cli of the gate's jobs (.github/workflows/gate.yml: the
 # jars job and every job that reads jars), from their GitHub release archives at pinned versions, each archive checked
 # against its pinned digest before it is unpacked into <dir>, and <dir> added to $GITHUB_PATH where that is set. Nothing is

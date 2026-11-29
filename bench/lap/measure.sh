@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # measure.sh <name> <binary> <runs> <programs...>: the minimum instructions retired of `teq compiler check`
 # over the runs, one line per program into /tmp/pt3-lap/m-<name>.txt
 cd "$(dirname "$0")/../.."

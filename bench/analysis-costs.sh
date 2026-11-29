@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # What the analysis graph costs (docs/TARGETS.md, "The analysis graph"), on the application corpus
 # (bench/app, generated at scale 1): the API side built for the JVM into its products as the
 # module model compiles a project (`teq compiler build --target jvm --products`), the frontend side

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/fix/capture.sh [--check] [--scalac] <Rule>/<Case>...: what scalafix itself, or scalac's symbols, make of a
 # case of tests/fix (tests/fix/REFERENCES.md), from the repository's root. The case's sources (input.scala and the
 # .scala files beside it) are compiled by scalac 3.8.4 with -Xsemanticdb against the case's `jars`

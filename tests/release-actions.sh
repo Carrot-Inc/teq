@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Checks of the release workflow's scripts without GitHub, the Portal or a build (docs/DEVELOPING.md, "Releases"):
 # the workflows' shape (actions pinned by digest, the gate's among them, no pull_request_target, permissions none by
 # default and written per job, the gate's jobs reading the contents alone, the secrets in the `release`

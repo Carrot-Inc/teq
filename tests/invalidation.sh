@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The invalidation oracle (docs/TARGETS.md, "The invalidation oracle"): what zinc 2.0.4's own
 # incremental compiler recompiles after each scenario's edit, on scalac 3.8.4's analysis
 # through sbt 2.0.8's compiler bridge and on teq's through the plugin's adapter. Per scenario of

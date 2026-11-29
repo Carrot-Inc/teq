@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/layout.sh <plain|pgo> [a|b|compare]: whether the budget's rows stand still under an edit that
 # changes nothing the compiler does. It builds the tree as it is (a), again with an unused function
 # added to the typer and kept in the binary (b), and compares the two binaries on every budget

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Type-only inline receivers are to keep their evaluation, but need no anonymous-class field.
 set -euo pipefail
 cd "$(dirname "$0")/.."

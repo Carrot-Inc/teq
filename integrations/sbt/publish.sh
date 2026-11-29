@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # publish.sh [--check | --preflight | --stage | --rehearse [<version>]]: publishes sbt-teq, the plugin, to Maven Central at its
 # own version, plugin-version.txt's (docs/TARGETS.md, "Releases"; bench/ship-release.sh). The compiler's binaries never go
 # to Central: this publishes the plugin alone, its two modules (sbt 2's and sbt 1's, one deployment at the one

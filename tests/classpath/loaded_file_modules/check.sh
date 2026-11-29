@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Loaded product file modules retain distinct declarations and source identities on
 # the non-JVM path (SymDenotations.scala:2514-2528, PackageClassDenotation.packageObjs).
 set -euo pipefail

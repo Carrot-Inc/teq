@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/app/export-identity.sh <build.json> <teq> <master teq> <out dir>: the application's export (the build file
 # sbt-teq's teqExport writes) built by <teq> into <out dir> with bench/app/export-build.mjs, and compared file by
 # file with master's build of the same inputs. Master's build is saved in out/app-export/<key> of this checkout, the

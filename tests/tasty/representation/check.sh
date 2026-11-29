@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/tasty/representation/check.sh <teq> <work dir> [--update]: the representation oracle (README.md). The fixtures'
 # products, scalac 3.8.4's and teq's, each read by the other compiler's reflection through observe.scala:
 #   S·S  scalac reading scalac's products, the reference;  S·T  scalac reading teq's;  T·S  teq reading scalac's.

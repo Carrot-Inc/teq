@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/fix/matrix.sh <label> <teq> [<base label> <base teq>]: the stage's matrix (fix-speed's table, §9): the three
 # corpora, the all-on and the application's settings, 1, 4, 8 and 16 workers, cold then warm; the frontend with every rule
 # cold at typing 1, 4, 8 and 16 × rules 1, 4, 8 and 16 (fix-parallel-typing); each rule alone over jzon at 1 and 8 workers. A base binary given runs once per corpus, settings and temperature (its rules' phase is serial),

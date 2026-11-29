@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # claim.sh <label> <machine>: the machine's handle, or a failure when it is claimed or not free.
 . "$(dirname "$0")/common.sh"
 grep -q "^$2 free" "$GATE_AGENT_ROOT/pool" || { echo "claim: $2 is not free" >&2; exit 1; }

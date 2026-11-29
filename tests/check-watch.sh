@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The resident check (`teq compiler watch --check`): a session is driven over stdin and every answer's
 # `diagnostics` is compared with what the edit should produce. The scenarios run on a copy of
 # tests/split/cycle: a clean first build, a type error and its fix (typed incrementally, since the

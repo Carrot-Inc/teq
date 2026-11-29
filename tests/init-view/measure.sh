@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/init-view/measure.sh <binary> <out dir> <corpus dir> <view binary> <init-view dir>: each unit of a corpus run's
 # outputs (its <set>/<unit>/ directories, as tests/init-view-corpus.sh leaves them) compiled by <binary> as
 # tests/init-view.sh compiles, printed by <view binary> (a teq with the initialization view), then poskinds.py against

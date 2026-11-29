@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The speed of the interpreter: the README benchmark's program (bench/gen.py, 51 files of 22
 # modules, its entry point runs every module) under `teq interp`, under node and under java,
 # plus a loop benchmark (10^7 iterations of integer arithmetic and a List fold) that gives

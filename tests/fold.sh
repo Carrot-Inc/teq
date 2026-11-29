@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Compile-time evaluation of inline arguments: tests/cases/inline_fold_std.scala is built and
 # its JavaScript searched for the constants the interpreter folded and for the calls that
 # have to stay (an effect, a computation over the budget, a method of the std's stand-in for a

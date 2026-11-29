@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/tasty/file-alone.sh <teq> <out dir> <unit dir>...: every file's TASTy as a function of the file alone. For each
 # unit (a directory: its .scala files at any depth, a tests/modules case's modules among them; a case with a
 # generate.py is made in a copy first), the whole unit is built into products once; then each of its files is built

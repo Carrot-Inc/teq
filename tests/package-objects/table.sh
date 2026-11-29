@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/package-objects/table.sh <teq> <out dir>: the package-object table (cells.py), every cell through its legs:
 # - scalac 3.8.4 (the oracle): its products' TASTy paths and its run's output (`java user.run`);
 # - teq's JVM build of the whole cell at 1 and at 8 workers (`--threads`): the manifest's shared paths, the TASTy

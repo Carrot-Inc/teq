@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/fix/corpora.sh: the three corpora of bench/fix/run.sh: bench/app's generated tree (bench/programs.sh's place,
 # out/budget/app), scala3's tests/pos/jzon at the 3.8.4 tag (from the checkout SCALA3 names, by default the scala3
 # harnesses': teq-ref/scala3 beside the main working tree, the git common directory's parent's sibling) into

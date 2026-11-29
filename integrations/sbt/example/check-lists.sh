@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The gate's application lists over the example (bench/app/app-lists.sh through sbt-teq's teqInputs), api standing for
 # the application's API side: the corpus generated into src/ and api's test fixtures added as check.sh adds them (an
 # inline def making an anonymous class among the main sources, the jar api/lib/util.jar packaged with scala-cli), the

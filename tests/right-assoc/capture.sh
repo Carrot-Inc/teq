@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/right-assoc/capture.sh [cell-prefix ...]: scalac 3.8.4's lines for the cells of tests/right-assoc/gen.py, the
 # suite's expectations. Run by hand where scalac is, when a cell or the generator changes (needs coursier and a JDK):
 # each cell built and run by scalac (a build bounded at 300 s, a run at 60 s), its line written to

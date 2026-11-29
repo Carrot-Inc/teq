@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Captures scalac 3.8.4's unused warnings of every kind (tests/warnings/kinds.py) for the files of
 # dotty's tests/warn that name -Wunused ($SCALA3/tests/warn), each under its own -Wunused, -Wconf,
 # -language, -source and -Y options, into tests/warnings/expected/kinds/<file>.txt, the oracle of

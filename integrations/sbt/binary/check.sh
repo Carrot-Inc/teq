@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # check.sh [<classifier>...]: checks the binaries of the release the checkout's head names (docs/TARGETS.md,
 # "Releases"; bench/ship-release.sh), which bench/ship.sh staged under binaries/<classifier>/ (stage.sh), as the
 # GitHub release's draft takes them (bench/github-release.sh), before the publication: the set is the classifiers

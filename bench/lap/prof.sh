@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # prof.sh <name> <binary> <program> <repeats>: leaf-function sample counts of `teq compiler check`, accumulated
 cd "$(dirname "$0")/../.."
 work=out/budget; . bench/programs.sh > /dev/null

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The compile-time budget: `teq compiler check --time` on the core-only benchmark (bench/gen.py, 51 files of
 # 22 modules), on every variant of bench/features.py, on the class-string validator of
 # bench/macros/gen.py (macro-cls: 4,000 macro sites), on the two sides of the application

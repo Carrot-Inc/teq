@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # count.sh <binary> <cache> <programs...>: instructions retired and page reclaims of `teq compiler check`, one run each
 cd "$(dirname "$0")/../.."
 work=out/budget; . bench/programs.sh > /dev/null

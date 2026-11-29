@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Captures scalac 3.8.4's `unused import` warnings under -Wunused:imports alone into the pinned
 # oracle of tests/warnings/unused-imports.sh, one `line:col:width` per warning in source order
 # (columns from 1). Without arguments: the files of dotty's tests/warn that name -Wunused:imports

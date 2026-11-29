@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Unpacks the sources jars of the census libraries from the coursier cache into <dir>, one
 # directory per library, for bench/census.py. A jar that the cache lacks is fetched by coursier
 # when `cs` is on the path, and skipped with a message otherwise.

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Functions past 22 parameters across the two compilers (on the JVM they are to be scala-library's
 # scala.runtime.FunctionXXL, as scalac 3.8.4 erases them, `Definitions.functionTypeErasure`).
 # tests/function-xxl/callee is an API that takes, returns, builds and applies a Function23, a spelled

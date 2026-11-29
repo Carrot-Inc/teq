@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The identities of the measurement's inputs: each corpus's files (a digest of their paths and bytes), the
 # configurations, the frontend's jars, and the binaries measured.
 cd "$(dirname "$0")/../.."

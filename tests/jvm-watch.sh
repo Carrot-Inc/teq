@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The JVM build under watch (`teq compiler watch --target jvm -o dir`): a session is driven over stdin
 # and the class files after every build are compared byte for byte with a fresh
 # `teq compiler build --target jvm --all-mains` of the same sources, every build linked against

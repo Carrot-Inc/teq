@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -o pipefail
 javap -v -p -classpath "$1" 'Layout$' | awk '
   /^  [^ ]|^}/ { method = ($0 == "  public int f(boolean);"); table = 0 }

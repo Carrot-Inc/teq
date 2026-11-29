@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -o pipefail
 javap -v -p -classpath "$1" 'Lines$' | awk '
   /^  [^ ]/ { method = ($3 ~ /^(argument|condition|branch)(And|Not|Equal)\(/); lines = 0; if (method) print $0 }

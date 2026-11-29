@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/app/api-scalac-diff.sh <teq> <out dir>: scalac 3.8.4 as the oracle of teq's diagnostics on the application's
 # API side, main and test (bench/app/diagnostics.py app, whose docstring has the passes, the records, their
 # comparison and the known list): the lists bench/app/app-lists.sh writes (APP_ROOT, APP_MODULES, APP_CLASSPATH,

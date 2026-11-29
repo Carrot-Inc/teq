@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The determinism of the parallel typer: every program of
 # tests/split and the application corpus of bench/app (its frontend, the same sources as the sbt
 # example builds them with one module per file for the pages and components, both with the class

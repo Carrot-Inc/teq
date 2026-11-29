@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The split output (`--split dir`): every program of tests/cases and tests/interop is built as a
 # directory of modules and run from its main.mjs against the same .expected file its single-file
 # build is checked with (a harness imports the entry in the place of the single file), but one of

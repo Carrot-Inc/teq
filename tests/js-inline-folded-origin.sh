@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Constant folding is to retain argument provenance for inline-body sharing.
 set -euo pipefail
 cd "$(dirname "$0")/.."

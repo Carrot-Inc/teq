@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Runtime performance of the output. Each program under bench/runtime is compiled by teq (dev,
 # --release and --target jvm), by Scala.js 1.20.1 through scala-cli (dev and full link, as a
 # script and as an ES module) and by scalac 3.8.4 (plain and with -opt); the outputs of all nine

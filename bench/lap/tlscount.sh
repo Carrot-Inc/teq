@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tlscount.sh <name> <program>: how often `teq compiler check` by $LX/teq-<name> reads the thread pointer
 # (`mrs tpidr_el0`, a thread-local's address), in all and by function into
 # $LX/tls-<name>-<program>.txt: on Linux an instruction, on Darwin a call of `_tlv_get_addr`, some

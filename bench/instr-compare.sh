@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/instr-compare.sh <master teq> <landing teq> [runs] [program...]: the instructions retired by `teq compiler check` of
 # the budget's programs (bench/programs.sh; realistic-frontend and realistic-api when none is named), the two
 # binaries taking turns run by run, each with a jar cache of its own, after one run each that warms the caches; per

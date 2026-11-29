@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The short conditional and the jump over the then arm of Wide.f.
 set -o pipefail
 javap -c -p -classpath "$1" 'Wide$' | awk '

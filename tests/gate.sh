@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The landing gate: tests/gate.sh <worktree> [--master <binary>] [--master-rev <revision>] [--app <build.json>]
 #   [--export-manifest <file>] [--lila <checkout>] [--airstream <checkout>] [--laminar <checkout>] [--tyrian <checkout>]
 #   [--indigo <checkout>] [--only <name,...>] [--with <name,...>] [--without <name,...>] [--record]

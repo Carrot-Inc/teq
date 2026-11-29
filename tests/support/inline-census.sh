@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/inline-census.sh <census file>...: what the definition check of inline bodies met
 # (TEQ_INLINE_CENSUS), each body counted once however many builds met it (by its
 # position and name): the bodies checked, failed by the first error, held back by form, and

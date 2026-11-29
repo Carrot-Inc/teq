@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Generates the corpus into src/, builds both sides with `sbt teqBuild` and runs them against scalac's
 # output recorded in bench/app/expected: the frontend under node, the API side's class files under java
 # with the jars of its description. Then `teqLinkJS` and `teqFullLinkJS` (the frontend project, and

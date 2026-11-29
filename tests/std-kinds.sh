@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/std-kinds.sh [--update] [--add]: the std's classes and objects are of the kinds scala-library 3.8.4
 # declares them with. A rule of dotty's that asks whether a class is a trait, sealed or final (a type test's
 # checkability, `TypeTestsCasts.typeArgsDeterminable`; a pattern's reachability) answers for a program by the

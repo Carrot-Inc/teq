@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The language server (`teq lsp`, docs/TARGETS.md "The language server"): tests/lsp/driver.mjs
 # starts it over a copy of tests/lsp/ws (two projects sharing a root, one for the JVM and one
 # for JavaScript with a macro, the teq.lock describing them written by the driver, and a

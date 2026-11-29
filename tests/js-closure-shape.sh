@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Builtin typing ancestors do not prevent a stateless function class becoming an arrow.
 set -euo pipefail
 cd "$(dirname "$0")/.."

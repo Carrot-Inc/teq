@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The dead-code pass: the output holds what the entry point or the exports reach and nothing
 # else. Each case under tests/dce is built, run under node against its .expected file, and then
 # searched for the JS names of definitions that have to be present or absent.

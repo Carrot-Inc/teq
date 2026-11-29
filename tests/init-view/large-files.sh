@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/init-view/large-files.sh <master teq> <head teq> <out dir> [rounds]: the CPU a `compiler check` takes of five
 # generated files, master's binary against the head's, with `--products` (the TASTy writer, which reads the parser's
 # record of places) and without (the record is not kept), each side run `rounds` times (3 by default) in turn and its

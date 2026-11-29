@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The application corpus (bench/app): generated from its seed at full scale, the frontend side built
 # by teq as a split JS bundle over the jars it reads (cats, sourcecode) and run under node against
 # scalac's output in bench/app/expected/frontend.txt, the API side likewise against api.txt, and the

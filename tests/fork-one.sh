@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The type store's overlays through the fork: the gate
 # of the crossings' migration, at one worker (the base's later growth, stage 2) and at two and more
 # (the peers' crossings and the interpreter's, stages 3 and 4), which tests/workers.sh (one worker

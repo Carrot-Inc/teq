@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Scala CLI scripts under `teq interp`: each run of tests/scripts/runs.sh (`run <name> <script> <argument>...`)
 # starts `teq interp tests/scripts/<script> -- <argument>...` and compares its stdout with <name>.expected, its
 # status with <name>.status (0 without one) and, where it fails, the first line of its stderr with

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Each flate2 backend against the JDK's deflate outputs (oracle.log), then for C zlib what was linked: the feature
 # graph, the binary's dynamic libraries, zlibVersion(). Then a host with system zlib simulated (a libz.so beside the
 # bundled headers on the compiler's paths, a target directory apart): the `zlib-c` feature still builds the bundled

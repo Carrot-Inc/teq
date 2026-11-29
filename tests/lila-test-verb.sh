@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/lila/lila.scala's test verb holds `teq test`'s run to the oracle's inventory: a stand-in teq
 # prints a transcript, and the verb passes only where every suite of the inventory ran in its project
 # with every case passed, no inventory or an empty one failing at the start

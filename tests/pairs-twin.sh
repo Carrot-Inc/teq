@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The twin of a class's own pairs: the pairs the record enumerates whose overriding member is the class's own,
 # against what the own pairs' walks record of them (the override check's pairs, the names, the accessor, the JVM's
 # bridges), 0 apart. tests/support/pairs_twin.py says the rest.

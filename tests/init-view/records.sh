@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/init-view/records.sh: sourced by the runners of tests/init-view: an output's sum, written by its producer right
 # after the output (tests/init-view/records.py reads it): `<step>.sum` beside `<step>.<ext>`, one line `<id> <bytes>
 # <sha256>`, the id the unit's directory's name and the output's path under it (`head:` before it where the producer

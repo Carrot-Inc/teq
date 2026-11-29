@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/package-objects/selection.sh <teq> <out dir>: the selection cells (selection.py). Per cell, its upstream modules
 # built in order by their writers (`teq`: `compiler build --target jvm --products`; `scalac`: scalac 3.8.4 `-d`;
 # `scalac2`: Scala 2.13.16 `-d`; `teq-<name>`: an earlier teq given as TEQ_WRITERS="name=/path ..."), each module's

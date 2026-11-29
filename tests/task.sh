@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # `teq` over a small hand-written export (docs/TARGETS.md, "The export and the project verbs"): a JVM project `app`
 # with a test configuration over a project `core` and a command generator, its libraries
 # scala-library and scala3-library pinned from the coursier cache. The first compile starts the

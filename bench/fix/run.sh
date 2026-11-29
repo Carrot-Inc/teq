@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/fix/run.sh <teq> <label> <corpus> <conf> <workers|-> <cold|warm> [extra env...]: one `teq compiler fix --check`
 # run, fix-verb's measurement (its report's "teq fix's times", its script recreated by fix-speed): TEQ_FIX_TRACE's
 # phases, /usr/bin/time -v's wall time and peak RSS, the exit, and a digest of both streams with the trace's own lines

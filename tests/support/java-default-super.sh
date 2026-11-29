@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # java-default-super.sh <base teq> <empty out dir> [<head teq>]
 # Compile the batch with scalac 3.8.4, run every cell, then judge against its own JVM output.
 set -eu

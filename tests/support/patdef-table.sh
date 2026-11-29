@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/patdef-table.sh <teq> <out dir> [<reference teq>]: the table of pattern definitions against scalac 3.8.4's own class
 # files (tests/support/patdef_table.py writes it and judges it; its self-test runs first). The local-scope cells check
 # each raw load and store slot in the disassemblies. The fixtures are built together by scalac 3.8.4 (the sbt boot's

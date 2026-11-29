@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/synchronized/list.sh <dir>: per method of sync.Blocks, the monitor instructions in order with the
 # throws and returns around them (`monitorenter`, `monitorexit`, `athrow`, `*return`), then its exception table's
 # entries by catch type, from javap's code of the class files under <dir> (scalac's for synchronized.expected, teq's

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # sbt for the stock Scala.js vite plugin under sbt 2: the plugin takes the last line sbt prints for
 # `print <task>` as the task's value, and sbt 2 follows the value with `[success] elapsed: N s`
 # and a terminal escape, which this wrapper, first on the PATH of check-scalajs-dev.mjs, drops

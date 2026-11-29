@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # sync.sh <handle> <tree>: the tree mirrored to the machine, its tracked and untracked files but what git ignores
 # (a teq-head's binary and manifest included): as the project of its directory's name when that is teq-<something>,
 # else as the project teq. The list is NUL-separated: a name git would quote (a byte past ASCII, as

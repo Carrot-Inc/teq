@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/actions/before-landing.sh [<hub remote> [<github remote>]]: what a landing checks and does before it moves
 # the hub's master (docs/DEVELOPING.md, "Releases"), from a checkout whose remotes are the hub (`origin` by default)
 # and GitHub (`github`), with gh holding a token that reads the repository's runs:

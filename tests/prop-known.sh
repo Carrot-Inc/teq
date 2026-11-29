@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/prop-known.sh <name>: whether the defect that an exclusion of proptests/src/known.rs keeps
 # out of the generators is repaired, and the case that retires the exclusion.
 #

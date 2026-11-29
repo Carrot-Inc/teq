@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/kept-body-lists/mutants/controls.sh [target dir]: the kept-body-lists suite's controls. Each <answer>.patch here
 # breaks one answer `filled_clause` (src/typer/loader/bodies.rs) gives a kept body's list, and the suite must fail on
 # every one of them:

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/new-cases.sh <base> [--plan]: every suite of the gate that makes tests out of the programs a change adds over
 # <base> (tests/cases, tests/errors, tests/modules), on those alone where the suite can be given names and whole where
 # it cannot, never with --update, each held to its lists; an owner runs it before a push. First the board's names

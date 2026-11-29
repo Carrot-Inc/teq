@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/actions/qualify.sh <classifier> <dir> [<identity bundle>]: a release's binary qualified natively on the
 # platform it is for, by a job of the release workflow (docs/DEVELOPING.md, "Releases"), from the root of a checkout
 # of the release's commit. <dir> is bench/ship.sh stage's (binaries/<classifier>/ or, held back, held/<classifier>/:

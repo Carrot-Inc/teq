@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/bodies-census.sh <file>...: the census of the right-hand sides (TEQ_BODIES_CENSUS)
 # of every build whose lines the files hold, summed: per producer the bodies
 # written, per reason those left ELIDED, in the C locale's order, the same on every machine.

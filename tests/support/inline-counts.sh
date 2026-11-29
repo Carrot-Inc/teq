@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/inline-counts.sh <counts file>...: the counts of the expansion by substitution
 # (TEQ_INLINE_COUNTS=<file>) summed over the builds that appended to the files: the
 # calls expanded by substitution and those left to the retype path, by reason, with the bridges

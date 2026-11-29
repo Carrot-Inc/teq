@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/actions/step.sh <steps> <carry dir> <out tar> [<in tar>...]: bench/ship.sh --step <steps> in a job of the
 # release workflow (docs/DEVELOPING.md, "Releases"), from the root of a checkout of the release's commit: the tars
 # of the jobs before it unpacked into <carry dir>, the steps run under GNU time where the machine has it (a runner

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The compiler as tests/fork-one.sh runs a suite with it: the real binary (FORK_ONE_TEQ) runs as
 # the suite asked, its arguments, input and streams where the suite put them, and the invocation
 # is kept under FORK_ONE_RECORDS for the runner's failure digests: the arguments, the directory,

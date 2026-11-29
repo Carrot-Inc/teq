@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # A loaded inline body's match over a selector ascribed with its own singleton type prints what
 # the whole program prints (Typer.typedMatch's `otherTpe.widen`), built for JavaScript and run in
 # the interpreter.

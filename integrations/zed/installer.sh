@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Builds the macOS installer of the extension, zed-teq-<version>.pkg under the output directory
 # (the first argument, else the repository's out/), from the bundle package.sh makes: a package
 # that installs under the user's home, without an administrator password, on Apple silicon

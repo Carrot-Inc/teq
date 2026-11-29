@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # teq.lock's conformance (docs/TARGETS.md, "The export and the project verbs", the format): the YAML 1.2
 # core-schema reader pinned in tests/lock (the `yaml` package, installed there by `npm ci` when
 # missing, and in integrations/vite by `npm install`, where vite-plugin-teq's reader takes it),

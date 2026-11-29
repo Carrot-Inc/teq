@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The plugin's two sbt axes (docs/TOOLING.md, "The plugin"): sbt-teq for sbt 1 (`sbt-teq_2.12_1.0`) and for sbt 2
 # (`sbt-teq_sbt2_3`), built from one source tree, over the two portable fixtures beside this script, each exported
 # under sbt 1.13.0 and sbt 2.0.8 from copies that differ in project/build.properties alone.

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Runs every tests/cases program through `teq compiler build --target jvm` and `java`, linked against
 # scala-library's jar (the JVM's one mode, the jar pinned on the class path and beside the
 # program under java), and compares the output with the same .expected files

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The initialization checker's view ALONE: teq's view of scalac's OWN pickles of tests/init-view's programs (the
 # classes initdump.py keeps beside scalac's dumps) against scalac's InitDump after `pickler`, line for line. No writer
 # of teq's is in it, so what differs is the view's, or a fact of scalac's typer the pickle does not carry

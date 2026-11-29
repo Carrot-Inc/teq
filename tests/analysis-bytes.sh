@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # What `--analysis-version 2` and `3` must leave alone (docs/TARGETS.md, "The analysis graph"):
 # the products of a build and the class files of a session are the same bytes with the request
 # and without it, and the graph and the dependencies are the same whatever the typer's threads

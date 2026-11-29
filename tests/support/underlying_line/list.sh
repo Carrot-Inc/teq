@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The complete LineNumberTable of the underlying-value selection in Underlying.f.
 set -o pipefail
 javap -v -p -classpath "$1" 'Underlying$' | awk '

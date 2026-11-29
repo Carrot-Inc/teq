@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The example's suites through sbt and through `teq test`, in two parts kept apart.
 #
 # sbt, in two server sessions (`sbt --client`), scalac's (TEQ_COMPILER=0) and teq's

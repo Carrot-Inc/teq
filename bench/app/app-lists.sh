@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/app/app-lists.sh <checkout> <project> <out dir>: the gate's lists of the application's API side, read from its
 # sbt build: sbt-teq's `teqInputs` of <project>'s Compile and Test configurations (integrations/sbt, Inputs.scala), the
 # plugin added to that run alone (sbt's -addPluginSbtFile) unless the build names it, written into <out dir>, which

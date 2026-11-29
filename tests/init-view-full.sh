@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The initialization checker's view (src/init/) held to scalac's WHOLE: the after-`pickler` dumps tests/init-view.sh
 # makes (scalac's through tests/init-view/InitDump.scala, teq's view of its products) compared line for line, the
 # symbols, flags, types and classes with the positions (tests/init-view/compare.py without --positions). Run after

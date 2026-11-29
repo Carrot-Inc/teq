@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/byname_ctor/list.sh <dir>: the fields bn.A's constructor writes other than the thunk's own, each with
 # every read the value it writes makes, in order: `param` where the constructor loads its parameter (`aload_1`),
 # `field` where it reads the thunk's field, `this` where a closure captures the instance, as `<field> <read>,...`, from

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # PackageClassDenotation.packageObjs (SymDenotations.scala:2514-2528): a Scala 2
 # package object is a declaration beside the Scala 3 file modules. Run from the repo root.
 set -euo pipefail

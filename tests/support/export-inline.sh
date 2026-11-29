@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/export-inline.sh scalac <cells dir> | teq <cells dir> <tag> <teq binary>: the runs of the table of
 # tests/support/export_inline.py (`export_inline.py cells <dir>` writes the cells, `export_inline.py judge <dir>
 # <tag>...` judges the runs). Not a suite of the gate: a table run by hand, about 15 minutes for scalac's side.

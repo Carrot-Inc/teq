@@ -2,6 +2,7 @@
 import csv
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -569,7 +570,8 @@ def judge(d):
 
 def selftest(d):
     d.mkdir(parents=True, exist_ok=True)
-    probe = subprocess.run([str(Path(__file__).with_name("getclass-receiver.sh")), "--check", str(d)],
+    # The planted PATH holds no program at all: the script runs under the bash this process's own PATH names.
+    probe = subprocess.run([shutil.which("bash"), str(Path(__file__).with_name("getclass-receiver.sh")), "--check", str(d)],
                            env={"PATH": str(d / "no-javap")}, capture_output=True, text=True, timeout=60)
     want_error = "getclass-receiver: no javap: the 12 signature legs cannot be checked"
     if (probe.returncode, probe.stderr.strip()) != (2, want_error):

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/actions/admit.sh: the admission of a run of the release workflow (.github/workflows/release.yml;
 # docs/DEVELOPING.md, "Releases"), its first job, from a whole checkout (every commit, the tags) of the
 # repository. It decides, from the run's event (GitHub's variables: GITHUB_REPOSITORY, GITHUB_REF,

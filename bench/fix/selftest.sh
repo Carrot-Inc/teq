@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/fix/selftest.sh <teq>: the runner's own checks, its saved controls: an
 # eight-worker run over the toy corpus accepted, its row appended; and each of these rejected, no row appended: the same
 # run serialized (`TEQ_FIX_PLANT=serial`, its record's every document on worker 0), its typing serialized

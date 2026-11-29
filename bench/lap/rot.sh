@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # rot.sh <runs> <program> <binary>...: instructions retired of `teq compiler check`, the binaries taking turns; min and median per binary
 runs=$1; prog=$2; shift 2
 args=$("$(dirname "$0")/args.sh" $prog)

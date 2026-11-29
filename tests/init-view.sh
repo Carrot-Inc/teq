@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The initialization checker's view (src/init/) held to scalac's: each program of tests/init-view/programs is
 # compiled by scalac 3.8.4 FIRST, through tests/init-view/InitDump.scala (initdump.py: the trees after `pickler` and
 # after `initChecker`, its header has the format), then by teq into products, whose view `TEQ_INIT_VIEW=<root> teq tasty`

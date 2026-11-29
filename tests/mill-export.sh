@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # mill-teq's export of a Mill build (docs/TOOLING.md, "The export of a Mill build") over the fixture
 # tests/mill-export/fixture, under each Mill of MILL_VERSIONS (default "1.0.6 1.1.10", the oldest Mill 1.x
 # the plugin serves and the newest it is checked on): the plugin built from integrations/mill by Mill and

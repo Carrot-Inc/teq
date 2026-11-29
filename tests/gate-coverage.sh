@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Whether the GitHub gate (.github/workflows/gate.yml) runs every suite tests/all.sh names: the suites its jobs
 # select (a matrix row's `suites:` line, a step's `tests/all.sh <suites>`; a suite as pieces, `modules.1/2`, each of
 # 1..n once over the jobs) and the ones its `# excluded: <suite>

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The std files a program enters are those it names, as dotty's package lookup completes a member by
 # its name (`SymDenotations.computeMembersNamed`): a std val or alias the program does not name enters
 # no file (the prelude's deprecated `Stream`, typed by its first reader, `Worker::std_val_body`). Read

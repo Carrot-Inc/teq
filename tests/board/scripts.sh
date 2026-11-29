@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The test scripts the stopped branch added and master's tests/all.sh does not run, each run as it is, a test of
 # the suite `branch-scripts` that passes when the script exits 0: tests/function-xxl.sh (a suite of the branch's
 # gate) and the five tests/js-*.sh. Held to tests/pending/branch-scripts.txt (tests/support/pending.sh; --update

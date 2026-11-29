@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/inline-routes.sh <teq> <case dir> <work dir> <scala-library jar>: the routes an expansion of an upstream's
 # inline method takes in a tests/modules case's last module, held to the case's inline-routes.txt. Every module is
 # built split on the JVM (`compiler build --target jvm --products`, each over the products of the ones before it), the

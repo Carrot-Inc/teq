@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The unused warnings of every kind against scalac 3.8.4 (src/typer/unused_defs.rs and
 # src/typer/unused.rs): every file of dotty's tests/warn that names -Wunused ($SCALA3/tests/warn)
 # is checked with teq under the -Wunused kinds, -Wconf and -language options its `//> using

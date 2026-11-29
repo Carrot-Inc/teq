@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Checks of the release scripts' decisions without the network (docs/DEVELOPING.md, "Releases"): CHANGELOG.md's
 # section as bench/changelog.sh reads it, bench/release.sh's refusal of a version without one and its two commits
 # (the compiler's bump, the plugin's), and

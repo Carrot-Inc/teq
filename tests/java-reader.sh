@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/java-reader.sh [--sample N]: the Java reader's scanner and parser against broken and unusual sources.
 # - ident: the characters an identifier may start with and go on with, src/java/ident.rs, against the JDK's own
 #   Character over all 1,114,112 code points (tests/java-reader/ident/gen.py --check): 0 apart.

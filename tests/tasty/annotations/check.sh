@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/tasty/annotations/check.sh <teq> <work dir>: the annotations' check. lib.scala's products,
 # scalac 3.8.4's and teq's (the lean std's check build and the JVM build over scala-library), each
 # read by scalac compiling inspect.scala and use.scala against

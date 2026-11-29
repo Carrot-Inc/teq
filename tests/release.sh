@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The GitHub release's asset names as the release scripts form and expect them
 # (bench/ship-release.sh's release_asset): teq-<version>-<classifier>, with .exe for Windows alone;
 # release_assets lists them beside SHA256SUMS and the manifest, and release_links (bench/release.sh --pin) names

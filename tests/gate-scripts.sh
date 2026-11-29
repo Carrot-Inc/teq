@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Checks of the gate's harnesses' own decisions, each against a stand-in that fails as a loaded or broken machine
 # fails (docs/DEVELOPING.md, "The landing gate"):
 #   oracle   tests/modules.sh over its misuse case with scala-cli a stand-in that exits as a timeout (124), is

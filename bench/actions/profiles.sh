@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/actions/profiles.sh <carry dir> <out tar>: the release workflow's profiles job (.github/workflows/release.yml;
 # docs/DEVELOPING.md, "Releases"), from the root of a checkout of the release's commit in the ship's image: whether
 # the release trains its profiles or takes up an earlier release's, and which. TEQ_TRAIN=true trains (the

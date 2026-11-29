@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/support/abi/expected.sh [name...]: writes tests/support/abi/<name>.expected from scalac 3.8.4's class files of
 # <name>.scala (every program of the corpus without names): javap's layout of the members the program's `// abi:`
 # line names, as listing.py lists them. tests/run_jvm.sh compares teq's class files of each program with it.

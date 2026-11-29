@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The constant reference under forced schedules: the cells of tests/constants/gen.py that the twelve pairs and one
 # control of each other kind take (all of them with --all), each a constant val read from another file, and each with
 # a target (the JVM, JavaScript), built once at one worker and once at four under

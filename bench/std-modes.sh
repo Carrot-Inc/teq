@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The two std modes measured on the same programs: the phases of `teq compiler build --time`, the output
 # in bytes (the development split, `--release`, and the release output through esbuild --minify
 # and gzip), the run time under node, whether the output matches scalac's (the program's

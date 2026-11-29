@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # `teq stage` and the export's `stage` block against sbt-native-packager: native-packager's
 # own `api/Docker/stage` (sbt compiling with scalac, TEQ_COMPILER unset) gives the tree the
 # export's mappings name, but for the files teq does not write (native-packager's generated

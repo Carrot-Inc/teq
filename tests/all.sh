@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Runs every suite in turn, or only the suites named as arguments (`tests/all.sh cases jvm`; a pieced suite's
 # one piece as `modules.1/2`), and
 # ends with one line per suite; exits non-zero when any failed or a name is unknown. The

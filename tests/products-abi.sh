@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/products-abi.sh <teq N> <teq N+1> <teq 0.1.11> <out dir>: the readers of teq's products against products of
 # another number (docs/TOOLING.md, "The products' number"; src/products.rs, PRODUCTS_ABI). <teq N> is a build of the
 # tree, <teq N+1> the same tree built with TEQ_PRODUCTS_ABI_BUMP=1 (another target directory), <teq 0.1.11> a teq

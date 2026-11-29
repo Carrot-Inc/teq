@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The unused-import warning against scalac 3.8.4: every file of dotty's tests/warn that names
 # -Wunused:imports or -Wunused:all ($SCALA3/tests/warn) and every probe of tests/warnings/probes is
 # checked with teq under --wunused imports, and teq's `unused import` lines (`line:col:width`, the

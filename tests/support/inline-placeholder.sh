@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # inline-placeholder.sh <base teq> <empty out dir> [<head teq>]
 # Each teq caller has its own compilation. Scalac can compile distinct packages in a batch.
 # Run the self-test first. Exit 1 on a difference on the last binary or an invalid record.

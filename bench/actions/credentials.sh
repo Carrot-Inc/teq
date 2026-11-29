@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/actions/credentials.sh write <dir> | remove <dir>: the credentials of the plugin's Central publication on a
 # runner of the release workflow (docs/DEVELOPING.md, "Releases"), from the `release` environment's secrets given
 # to this step alone as CENTRAL_USER, CENTRAL_PASSWORD and GPG_PRIVATE_KEY (an armored secret key without a

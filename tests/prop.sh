@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # The property-based tests of proptests/ (Hegel), against the release binary: a resident
 # session against a fresh build under generated edit sequences, generated expressions on the
 # three targets and under scalac, and the order of the inputs. A fixed case count and seed per

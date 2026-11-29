@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/ship.sh [--publish [--plugin <version>] | --step <step>[,<step>...] --carry <dir>] [<revision>]: the ship,
 # made on a Linux x86-64 machine (docs/SPEED.md, "The ship from Linux"), of the release the checkout names
 # (docs/TARGETS.md, "Releases": the version Cargo.toml and Cargo.lock agree on, which bench/release.sh bumps in a

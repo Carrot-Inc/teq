@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # cbuild.sh <name> <tree> [lt]: a release build of <tree> in the arm64 Linux container, the binary
 # to $LX/teq-<name>. The CPU is an Apple M1 (apple-m1) but for its RCpc loads, which valgrind
 # cannot decode; with `lt` the build carries line tables, for counts by source line.

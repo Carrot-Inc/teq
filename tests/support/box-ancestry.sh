@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # box-ancestry.sh <base teq> <fresh output directory> [<head teq>]
 # TEQ=/path/to/teq box-ancestry.sh --record|--check|--update [<empty output directory>]
 set -eu

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # getter-desc.sh <base teq> <out dir> [<head teq>]
 # GETTER_DESC_FROM and GETTER_DESC_TO select an inclusive, one-based slice.
 # Resume slices in the same directory, then run getter_desc.py judge <out dir>.

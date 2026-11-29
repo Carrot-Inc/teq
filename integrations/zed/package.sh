@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Packs the extension as Zed installs it, for a machine without the Rust toolchain: what Zed wrote
 # here when it built the dev extension (extension.wasm, grammars/scala.wasm) with the manifest, the
 # language files, the README, the licences, the repository's NOTICE and NOTICE-crates, the notices of the crates

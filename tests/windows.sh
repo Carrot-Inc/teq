@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/windows.sh: the smoke of the Windows binary on Windows itself, TEQ_EXE=<teq.exe>, in Git for Windows' bash
 # (the release workflow's Windows job, bench/actions/qualify-windows.sh; docs/DEVELOPING.md, "Releases"). The
 # native counterpart of tests/wine.sh, whose checks it runs where Windows answers them (NTFS, the Windows JDK's

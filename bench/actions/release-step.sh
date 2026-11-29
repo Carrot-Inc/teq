@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # bench/actions/release-step.sh draft | smoke | publish <step>[,<step>...] | assets <dir> [--against-draft] | pin
 #                               | site | conclude:
 # a release's publication in the release workflow (.github/workflows/release.yml; docs/DEVELOPING.md, "Releases"),

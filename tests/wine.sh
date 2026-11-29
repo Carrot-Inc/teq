@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # tests/wine.sh: the smoke of the Windows binary under wine on a Linux machine, TEQ_EXE=<teq.exe>
 # (target/cross/windows/x86_64-pc-windows-gnullvm/ship/teq.exe, bench/cross-ship.sh windows, by
 # default). Every path the binary is given is a Windows one, a drive letter and backslashes
