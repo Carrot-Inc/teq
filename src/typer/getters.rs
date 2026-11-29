@@ -8,6 +8,7 @@
 
 use std::sync::Arc;
 
+use super::inlining::{StatementPlace, TreeOwner};
 use super::site::SiteOwner;
 use super::{Frame, Worker};
 use crate::ast::{self, DefKind};
@@ -251,7 +252,8 @@ impl<'a> Worker<'a> {
             };
             let r = t.outside_inline(|t| {
                 t.dump_door("getter", entered);
-                t.with_env(env, |t| t.type_getter(&site))
+                let frame = t.getter_tree_owner(&site);
+                t.with_tree_owner(Some(frame), |t| t.with_env(env, |t| t.type_getter(&site)))
             });
             if let Some(outer) = outer_ctor {
                 t.ctor_outer = outer;
@@ -265,6 +267,43 @@ impl<'a> Worker<'a> {
             self.publish_body(g);
         }
         (MethodSig::value(ret), noted, unchecked)
+    }
+
+    /// The place the walk of the getter's own file gives its default, where another file's typing can
+    /// be the first to complete it. A block's definitions have no getter (`enter_getters`): their
+    /// defaults are typed with the block, under the frame in force.
+    fn getter_tree_owner(&self, site: &GetterSite) -> TreeOwner {
+        let ctor = match (site.member, site.owner) {
+            (Some(m), Owner::Class(c)) if self.syms.sym(m).name == crate::names::INIT => Some(c),
+            _ => site.class,
+        };
+        let member = |owner, d| (owner, d, StatementPlace::Def(site.file, d));
+        // Where the class has no written companion, the one made for its getters stands right after the class
+        // (Desugar.classDef appends `companionDefs` after it): the getter's trees come after the class's own.
+        let mut made_after = None;
+        let (mut enclosing, mut item, place) = ctor.map_or(member(site.owner, site.def), |c| {
+            let k = self.getter_companion(c).filter(|&k| !self.syms.class(k).synthetic_companion);
+            if let Some((k, d)) = k.and_then(|k| self.syms.class(k).def.map(|d| (k, d))) {
+                (Owner::Class(k), d, StatementPlace::At(self.ast(site.file).def(d).span.start))
+            } else {
+                let class = self.syms.class(c);
+                let d = class.def.unwrap();
+                let end = self.ast(site.file).def_range(d).end;
+                made_after = Some(end);
+                (class.owner, d, StatementPlace::At(end))
+            }
+        });
+        let statement = match enclosing { Owner::Class(c) => Some((c, place)), _ => None };
+        while let Owner::Class(c) = enclosing {
+            let class = self.syms.class(c);
+            if let Some(d) = class.def { item = d; }
+            enclosing = class.owner;
+        }
+        let item = match (statement, made_after) {
+            (None, Some(end)) => end,
+            _ => self.ast(site.file).def(item).span.start,
+        };
+        TreeOwner { floor: self.bodies_in_progress.len(), statement, item }
     }
 
     fn type_getter(&mut self, site: &GetterSite) -> (TExprId, TypeId, bool) {

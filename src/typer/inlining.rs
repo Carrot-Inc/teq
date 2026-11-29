@@ -105,6 +105,14 @@ pub(super) enum StatementPlace {
     Def(FileId, crate::ast::DefId),
 }
 
+/// The owning walk at a tree typed on demand. Only bodies entered inside the tree own its calls.
+#[derive(Clone, Copy)]
+pub(super) struct TreeOwner {
+    pub(super) floor: usize,
+    pub(super) statement: Option<(ClassId, StatementPlace)>,
+    pub(super) item: u32,
+}
+
 /// A local trait whose members' trees hold calls kept for the phase, or read such a trait's
 /// members: lifted after the phase from its expanded trees (`Worker::lift_deferred_traits`), as
 /// dotty's `LambdaLift` takes its free variables after `Inlining`; with the member whose tree
@@ -330,6 +338,7 @@ pub struct Inlining {
     /// member's body holds, and the item as the owner of what its typing reports outside its
     /// members' bodies (`Diagnostic::owner`).
     pub(super) item_place: u32,
+    pub(super) tree_owner: Option<TreeOwner>,
     /// The files a macro of the run met at typing time suspended (`Worker::typing_suspends`), typed
     /// again from their trees for the phase's second round.
     pub(super) typing_suspended: Vec<u32>,
@@ -599,7 +608,7 @@ impl Inlining {
             checked_classes_typing,
             template_ranks,
             reflect,
-            statement_place,
+            statement_place, tree_owner,
             rewrite_log,
             expanding,
             installed,
@@ -643,7 +652,7 @@ impl Inlining {
         v.empty("Inlining::reflect", reflect.as_ref().is_none_or(|memo| memo.holds_no_answer()));
         // What a call's typing held of its site is emptied where the call is kept (`Worker::keep_for_phase`).
         v.empty("a kept call's facts and bodies under way (PendingCall::gadt, bodies_in_progress)", kept.iter().all(|k| k.call.as_ref().is_none_or(|c| c.kept_clean())));
-        v.empty("Inlining::statement_place", statement_place.is_none());
+        v.empty("Inlining::statement_place", statement_place.is_none() && tree_owner.is_none());
         v.empty("Inlining::rewrite_log", rewrite_log.is_none());
         v.empty("Inlining::expanding", expanding.is_empty());
         v.empty("Inlining::installed", installed.is_none());
@@ -937,6 +946,7 @@ impl<'a> Worker<'a> {
         let call = call.map(|mut c| {
             c.gadt = Vec::new();
             c.bodies_in_progress = Vec::new();
+            if let Some(owner) = &mut c.tree_owner { owner.floor = 0; }
             c.of_bodies = true;
             c
         });
@@ -1024,7 +1034,7 @@ impl<'a> Worker<'a> {
             return;
         }
         let mut member = None;
-        for &s in self.bodies_in_progress.iter().rev() {
+        for &s in self.tree_bodies().iter().rev() {
             let info = self.syms.sym(s);
             if info.owner != crate::symbols::Owner::Local && !self.in_lifted_class(info.owner) {
                 member = Some(s);
@@ -1071,7 +1081,7 @@ impl<'a> Worker<'a> {
         if !holds {
             return false;
         }
-        let member = self.bodies_in_progress.iter().rev().copied().find(|&s| {
+        let member = self.tree_bodies().iter().rev().copied().find(|&s| {
             let info = self.syms.sym(s);
             info.owner != crate::symbols::Owner::Local && !self.in_lifted_class(info.owner)
         });
@@ -1381,6 +1391,22 @@ impl<'a> Worker<'a> {
         changed
     }
 
+    pub(super) fn with_tree_owner<R>(&mut self, owner: Option<TreeOwner>, f: impl FnOnce(&mut Self) -> R) -> R {
+        let outer = std::mem::replace(&mut self.inlining.tree_owner, owner);
+        let places = owner.map(|o| (
+            std::mem::replace(&mut self.inlining.statement_place, o.statement),
+            std::mem::replace(&mut self.inlining.item_place, o.item),
+        ));
+        let r = f(self);
+        if let Some(p) = places { (self.inlining.statement_place, self.inlining.item_place) = p; }
+        self.inlining.tree_owner = outer;
+        r
+    }
+
+    fn tree_bodies(&self) -> &[SymId] {
+        &self.bodies_in_progress[self.inlining.tree_owner.map_or(0, |o| o.floor)..]
+    }
+
     /// The place of a call deferred now in the phase's walk (`WalkOrder`): the innermost member
     /// whose body is typed (a local definition is its member's tree), else the item's.
     pub(super) fn walk_place(&mut self) -> WalkOrder {
@@ -1389,7 +1415,7 @@ impl<'a> Worker<'a> {
         // The innermost member typing whose tree is its own: a local definition's is its block's,
         // and so is a member's of a class of a block, which `LambdaLift` lifts after the phase.
         let mut member = None;
-        for &s in self.bodies_in_progress.iter().rev() {
+        for &s in self.tree_bodies().iter().rev() {
             let info = self.syms.sym(s);
             if info.owner != crate::symbols::Owner::Local && !self.in_lifted_class(info.owner) {
                 member = Some((s, info.file, info.span.start));
@@ -1511,6 +1537,8 @@ impl<'a> Worker<'a> {
         // suspended unit's tree.
         self.take_typing_suspended();
         if self.inlining.is_empty() && self.inlining.suspended.is_empty() {
+            #[cfg(debug_assertions)]
+            if !self.diags.typer_failed() { self.check_lost_calls(); }
             return;
         }
         if self.diags.typer_failed() {
@@ -1709,6 +1737,8 @@ impl<'a> Worker<'a> {
         // The phases after `Inlining` run where it reported no error: `Erasure`'s check of the
         // erased values, `TailRec`'s.
         if self.diags.items.iter().filter(|d| !d.is_warning).count() == errors {
+            #[cfg(debug_assertions)]
+            self.check_lost_calls();
             self.check_erased_after_phase(erased_mark);
             for (sym, f, file, span) in std::mem::take(&mut self.inlining.tailrec) {
                 let at = std::mem::replace(&mut self.env.file, file);
@@ -3045,6 +3075,31 @@ impl<'a> Worker<'a> {
         }
         let roots = self.program_roots();
         self.report_erased_values(mark, &roots);
+    }
+
+    #[cfg(debug_assertions)]
+    fn check_lost_calls(&self) {
+        use crate::tir::TExpr::{CallMethod, CallStatic};
+        // The program's own trees alone: a library body converted for a macro's run keeps the calls its own compilation
+        // left (tests/cases/macro_suspended_library_path_misses_waiting_call); a body an expansion copies is the program's.
+        let program = |w: &Self, s: SymId| w.program_file(w.syms.sym(s).file);
+        let own: Vec<crate::tir::TClass> = self.prog.classes.own().iter().filter(|tc| self.program_file(self.syms.class(tc.id).file)).cloned().collect();
+        let mut roots = self.class_roots(&own);
+        for &f in self.prog.top_funs.iter() {
+            let fun = &self.prog.funs[f.idx()];
+            if program(self, fun.sym) {
+                roots.extend(fun.body.into_iter().chain(fun.defaults.iter().flatten().copied()));
+            }
+        }
+        roots.extend(self.val_init.iter().filter(|(&v, _)| program(self, v)).map(|(_, &e)| e));
+        for node in roots.into_iter().flat_map(|root| self.prog.descendants(root)) {
+            if self.prog.is_kept(node) {
+                if let CallStatic(s, _) | CallMethod(_, s, _) = self.prog.expr(node) {
+                    assert!(!self.is_inline_callee(s) || self.inlining.kept.iter().any(|k| k.node == node),
+                        "internal error: lost kept inline call {}", self.sym_path(s));
+                }
+            }
+        }
     }
 
     /// Every tree the program's output holds: the functions' bodies and defaults, the classes'

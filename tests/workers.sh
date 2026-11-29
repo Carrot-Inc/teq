@@ -461,11 +461,11 @@ else
   same_output type_reread 4 check tests/workers/type_reread --std=scala-library --classpath "$JARS_CP"
 fi
 
-# one_jar <name> <scalac's output> <trials>: a JVM build of tests/workers/<name> at one worker, then <trials>
-# builds at each of two, four and eight workers: every build without a diagnostic and with the one-worker
+# one_jar <name> <scalac's output> <trials> [counts]: a JVM build of tests/workers/<name> at one worker, then <trials>
+# builds at each count (two, four and eight by default): every build without a diagnostic and with the one-worker
 # jar's bytes, and the jar printing what scalac's prints.
 one_jar() {
-  local name=$1 want=$2 trials=$3 t i said
+  local name=$1 want=$2 trials=$3 counts=${4:-"2 4 8"} t i said
   jars_of tests/workers/$name
   if [ -n "$JARS_MISSING" ]; then
     not_run "$name" "not in the coursier cache:$JARS_MISSING"
@@ -477,7 +477,7 @@ one_jar() {
     return
   fi
   for i in $(seq 1 "$trials"); do
-    for t in 2 4 8; do
+    for t in $counts; do
       said=$(timeout 120 "$TEQ" compiler build tests/workers/$name --target jvm --classpath "$JARS_CP" --threads $t -o "$work/$name.$t.jar" 2>&1)
       if [ $? -ne 0 ] || [ -n "$said" ] || ! cmp -s "$work/$name.one.jar" "$work/$name.$t.jar"; then
         bad "$name: $t workers do not build one worker's jar at trial $i: $(head -2 <<< "$said" | tr '\n' ' ' | cut -c1-200)"
@@ -492,6 +492,11 @@ one_jar() {
     bad "$name: the jar does not print scalac's output: $(head -2 <<< "$said" | tr '\n' ' ' | cut -c1-200)"
   fi
 }
+
+# A macro suspends the file demanding a default. The default's inline call belongs to its getter's file,
+# including when an override of an abstract method also has a callable body.
+one_jar default_inline_products $'true\n1726763373\n3\n<7>\ntrue\n<true,3>' 5 '2 4 8 16'
+one_jar default_inline_override $'true\n1' 5 '2 4 8 16'
 
 # The member side: a member of the JDK's class that a std class stands for and leaves out
 # (`Class.getResource`, `ArrayList.trimToSize`), which another worker read from the JDK between

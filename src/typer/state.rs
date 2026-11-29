@@ -148,10 +148,11 @@ impl PendingCall {
             outer_locals,
             for_map: _,
             gadt: _,
-            bodies_in_progress: _,
+            tree_owner, bodies_in_progress: _,
             sig: _, span: _, env: _, body_node: _, of_bodies: _, owner: _, completing: _, at_end: _,
             recv_this_written: _,
         } = self;
+        if let Some((c, _)) = tree_owner.and_then(|o| o.statement) { v.class(c); }
         let super::apply::MethodCall { recv, sym, owner_subst, ext_recv, prefix, refined: _ } = call;
         recv.iter().for_each(|&e| v.expr(e));
         v.sym(*sym);
@@ -212,6 +213,7 @@ pub(super) struct PendingCall {
     /// scalac's owner chain at the call, which a macro's `Symbol.spliceOwner` reads.
     pub(super) owners: Vec<super::site::SiteOwner>,
     pub(super) bodies_in_progress: Vec<crate::types::SymId>,
+    pub(super) tree_owner: Option<super::inlining::TreeOwner>,
     /// Whether the expansion stands at the end of the call it completes (an inline given found
     /// by a search, `InlineState::site_at_end`).
     pub(super) at_end: bool,
@@ -947,6 +949,7 @@ impl<'a> Worker<'a> {
             completing: self.inlining.completing.clone(),
             owners: self.sites.owners.clone(),
             bodies_in_progress: self.bodies_in_progress.clone(),
+            tree_owner: self.inlining.tree_owner,
             at_end: self.inline.site_at_end,
             for_map: None,
             outer_locals,
@@ -1429,10 +1432,10 @@ impl<'a> Worker<'a> {
         if let (Some(r), Some(w)) = (call.recv, p.recv_this_written) {
             self.inline.this_written.insert(r, w);
         }
-        let expanded = match env {
-            Some(env) => self.with_env(env, |t| t.expand_inline(&call, &sig, &subst, &args, ret_ty, span, expected)),
-            None => self.expand_inline(&call, &sig, &subst, &args, ret_ty, span, expected),
-        };
+        let expanded = self.with_tree_owner(p.tree_owner, |t| match env {
+            Some(env) => t.with_env(env, |t| t.expand_inline(&call, &sig, &subst, &args, ret_ty, span, expected)),
+            None => t.expand_inline(&call, &sig, &subst, &args, ret_ty, span, expected),
+        });
         self.inline.outer_locals = outer_locals;
         self.inline.site_at_end = at_end;
         self.inline.arg_types = arg_types;
