@@ -1,0 +1,212 @@
+BD5E-324-p1/isDecimalDouble false
+BD5E-324-p1/MinDouble false false 965097933 1
+MinDouble/BD5E-324-p1 false false 1 965097933
+BD5E-324-p1/D0.1 false false 965097933 -1507852285
+D0.1/BD5E-324-p1 false false -1507852285 965097933
+BD5E-324-p1/D1e23 false false 965097933 -2091620364
+D1e23/BD5E-324-p1 false false -2091620364 965097933
+BD5E-324-p1/F0.1 false false 965097933 1036831949
+F0.1/BD5E-324-p1 false false 1036831949 965097933
+BD4.9E-324-p1/isDecimalDouble false
+BD4.9E-324-p1/MinDouble false false 965097933 1
+MinDouble/BD4.9E-324-p1 false false 1 965097933
+BD4.9E-324-p1/D0.1 false false 965097933 -1507852285
+D0.1/BD4.9E-324-p1 false false -1507852285 965097933
+BD4.9E-324-p1/D1e23 false false 965097933 -2091620364
+D1e23/BD4.9E-324-p1 false false -2091620364 965097933
+BD4.9E-324-p1/F0.1 false false 965097933 1036831949
+F0.1/BD4.9E-324-p1 false false 1036831949 965097933
+BD0.1-p1/isDecimalDouble true
+BD0.1-p1/MinDouble false false -1507852285 1
+MinDouble/BD0.1-p1 false false 1 -1507852285
+BD0.1-p1/D0.1 true true -1507852285 -1507852285
+D0.1/BD0.1-p1 true true -1507852285 -1507852285
+BD0.1-p1/D1e23 false false -1507852285 -2091620364
+D1e23/BD0.1-p1 false false -2091620364 -1507852285
+BD0.1-p1/F0.1 false false -1507852285 1036831949
+F0.1/BD0.1-p1 false false 1036831949 -1507852285
+BD1E23-p1/isDecimalDouble true
+BD1E23-p1/MinDouble false false 1292092899 1
+MinDouble/BD1E23-p1 false false 1 1292092899
+BD1E23-p1/D0.1 false false 1292092899 -1507852285
+D0.1/BD1E23-p1 false false -1507852285 1292092899
+BD1E23-p1/D1e23 true false 1292092899 -2091620364
+D1e23/BD1E23-p1 true false -2091620364 1292092899
+BD1E23-p1/F0.1 false false 1292092899 1036831949
+F0.1/BD1E23-p1 false false 1036831949 1292092899
+BD0.10000000149011612-p1/isDecimalDouble true
+BD0.10000000149011612-p1/MinDouble false false -1507852285 1
+MinDouble/BD0.10000000149011612-p1 false false 1 -1507852285
+BD0.10000000149011612-p1/D0.1 true true -1507852285 -1507852285
+D0.1/BD0.10000000149011612-p1 true true -1507852285 -1507852285
+BD0.10000000149011612-p1/D1e23 false false -1507852285 -2091620364
+D1e23/BD0.10000000149011612-p1 false false -2091620364 -1507852285
+BD0.10000000149011612-p1/F0.1 false false -1507852285 1036831949
+F0.1/BD0.10000000149011612-p1 false false 1036831949 -1507852285
+BDdecimal(0.1f)-p1/MinDouble/rightHash 1
+MinDouble/BDdecimal(0.1f)-p1/leftHash 1
+BDdecimal(0.1f)-p1/D0.1/rightHash -1507852285
+D0.1/BDdecimal(0.1f)-p1/leftHash -1507852285
+BDdecimal(0.1f)-p1/D1e23/rightHash -2091620364
+D1e23/BDdecimal(0.1f)-p1/leftHash -2091620364
+BDdecimal(0.1f)-p1/F0.1/rightHash 1036831949
+F0.1/BDdecimal(0.1f)-p1/leftHash 1036831949
+BD5E-324-p2/isDecimalDouble false
+BD5E-324-p2/MinDouble false false 965097933 1
+MinDouble/BD5E-324-p2 false false 1 965097933
+BD5E-324-p2/D0.1 false false 965097933 -1507852285
+D0.1/BD5E-324-p2 false false -1507852285 965097933
+BD5E-324-p2/D1e23 false false 965097933 -2091620364
+D1e23/BD5E-324-p2 false false -2091620364 965097933
+BD5E-324-p2/F0.1 false false 965097933 1036831949
+F0.1/BD5E-324-p2 false false 1036831949 965097933
+BD4.9E-324-p2/isDecimalDouble true
+BD4.9E-324-p2/MinDouble true true 1 1
+MinDouble/BD4.9E-324-p2 true true 1 1
+BD4.9E-324-p2/D0.1 false false 1 -1507852285
+D0.1/BD4.9E-324-p2 false false -1507852285 1
+BD4.9E-324-p2/D1e23 false false 1 -2091620364
+D1e23/BD4.9E-324-p2 false false -2091620364 1
+BD4.9E-324-p2/F0.1 false false 1 1036831949
+F0.1/BD4.9E-324-p2 false false 1036831949 1
+BD0.1-p2/isDecimalDouble true
+BD0.1-p2/MinDouble false false -1507852285 1
+MinDouble/BD0.1-p2 false false 1 -1507852285
+BD0.1-p2/D0.1 true true -1507852285 -1507852285
+D0.1/BD0.1-p2 true true -1507852285 -1507852285
+BD0.1-p2/D1e23 false false -1507852285 -2091620364
+D1e23/BD0.1-p2 false false -2091620364 -1507852285
+BD0.1-p2/F0.1 false false -1507852285 1036831949
+F0.1/BD0.1-p2 false false 1036831949 -1507852285
+BD1E23-p2/isDecimalDouble true
+BD1E23-p2/MinDouble false false 1292092899 1
+MinDouble/BD1E23-p2 false false 1 1292092899
+BD1E23-p2/D0.1 false false 1292092899 -1507852285
+D0.1/BD1E23-p2 false false -1507852285 1292092899
+BD1E23-p2/D1e23 true false 1292092899 -2091620364
+D1e23/BD1E23-p2 true false -2091620364 1292092899
+BD1E23-p2/F0.1 false false 1292092899 1036831949
+F0.1/BD1E23-p2 false false 1036831949 1292092899
+BD0.10000000149011612-p2/isDecimalDouble true
+BD0.10000000149011612-p2/MinDouble false false -1507852285 1
+MinDouble/BD0.10000000149011612-p2 false false 1 -1507852285
+BD0.10000000149011612-p2/D0.1 true true -1507852285 -1507852285
+D0.1/BD0.10000000149011612-p2 true true -1507852285 -1507852285
+BD0.10000000149011612-p2/D1e23 false false -1507852285 -2091620364
+D1e23/BD0.10000000149011612-p2 false false -2091620364 -1507852285
+BD0.10000000149011612-p2/F0.1 false false -1507852285 1036831949
+F0.1/BD0.10000000149011612-p2 false false 1036831949 -1507852285
+BDdecimal(0.1f)-p2/MinDouble/rightHash 1
+MinDouble/BDdecimal(0.1f)-p2/leftHash 1
+BDdecimal(0.1f)-p2/D0.1/rightHash -1507852285
+D0.1/BDdecimal(0.1f)-p2/leftHash -1507852285
+BDdecimal(0.1f)-p2/D1e23/rightHash -2091620364
+D1e23/BDdecimal(0.1f)-p2/leftHash -2091620364
+BDdecimal(0.1f)-p2/F0.1/rightHash 1036831949
+F0.1/BDdecimal(0.1f)-p2/leftHash 1036831949
+BD5E-324-decimal32/isDecimalDouble false
+BD5E-324-decimal32/MinDouble false false 965097933 1
+MinDouble/BD5E-324-decimal32 false false 1 965097933
+BD5E-324-decimal32/D0.1 false false 965097933 -1507852285
+D0.1/BD5E-324-decimal32 false false -1507852285 965097933
+BD5E-324-decimal32/D1e23 false false 965097933 -2091620364
+D1e23/BD5E-324-decimal32 false false -2091620364 965097933
+BD5E-324-decimal32/F0.1 false false 965097933 1036831949
+F0.1/BD5E-324-decimal32 false false 1036831949 965097933
+BD4.9E-324-decimal32/isDecimalDouble true
+BD4.9E-324-decimal32/MinDouble true true 1 1
+MinDouble/BD4.9E-324-decimal32 true true 1 1
+BD4.9E-324-decimal32/D0.1 false false 1 -1507852285
+D0.1/BD4.9E-324-decimal32 false false -1507852285 1
+BD4.9E-324-decimal32/D1e23 false false 1 -2091620364
+D1e23/BD4.9E-324-decimal32 false false -2091620364 1
+BD4.9E-324-decimal32/F0.1 false false 1 1036831949
+F0.1/BD4.9E-324-decimal32 false false 1036831949 1
+BD0.1-decimal32/isDecimalDouble true
+BD0.1-decimal32/MinDouble false false -1507852285 1
+MinDouble/BD0.1-decimal32 false false 1 -1507852285
+BD0.1-decimal32/D0.1 true true -1507852285 -1507852285
+D0.1/BD0.1-decimal32 true true -1507852285 -1507852285
+BD0.1-decimal32/D1e23 false false -1507852285 -2091620364
+D1e23/BD0.1-decimal32 false false -2091620364 -1507852285
+BD0.1-decimal32/F0.1 false false -1507852285 1036831949
+F0.1/BD0.1-decimal32 false false 1036831949 -1507852285
+BD1E23-decimal32/isDecimalDouble true
+BD1E23-decimal32/MinDouble false false 1292092899 1
+MinDouble/BD1E23-decimal32 false false 1 1292092899
+BD1E23-decimal32/D0.1 false false 1292092899 -1507852285
+D0.1/BD1E23-decimal32 false false -1507852285 1292092899
+BD1E23-decimal32/D1e23 true false 1292092899 -2091620364
+D1e23/BD1E23-decimal32 true false -2091620364 1292092899
+BD1E23-decimal32/F0.1 false false 1292092899 1036831949
+F0.1/BD1E23-decimal32 false false 1036831949 1292092899
+BD0.10000000149011612-decimal32/isDecimalDouble true
+BD0.10000000149011612-decimal32/MinDouble false false -1507852285 1
+MinDouble/BD0.10000000149011612-decimal32 false false 1 -1507852285
+BD0.10000000149011612-decimal32/D0.1 true true -1507852285 -1507852285
+D0.1/BD0.10000000149011612-decimal32 true true -1507852285 -1507852285
+BD0.10000000149011612-decimal32/D1e23 false false -1507852285 -2091620364
+D1e23/BD0.10000000149011612-decimal32 false false -2091620364 -1507852285
+BD0.10000000149011612-decimal32/F0.1 false false -1507852285 1036831949
+F0.1/BD0.10000000149011612-decimal32 false false 1036831949 -1507852285
+BDdecimal(0.1f)-decimal32/MinDouble/rightHash 1
+MinDouble/BDdecimal(0.1f)-decimal32/leftHash 1
+BDdecimal(0.1f)-decimal32/D0.1/rightHash -1507852285
+D0.1/BDdecimal(0.1f)-decimal32/leftHash -1507852285
+BDdecimal(0.1f)-decimal32/D1e23/rightHash -2091620364
+D1e23/BDdecimal(0.1f)-decimal32/leftHash -2091620364
+BDdecimal(0.1f)-decimal32/F0.1/rightHash 1036831949
+F0.1/BDdecimal(0.1f)-decimal32/leftHash 1036831949
+BD5E-324-unlimited/isDecimalDouble false
+BD5E-324-unlimited/MinDouble false false 965097933 1
+MinDouble/BD5E-324-unlimited false false 1 965097933
+BD5E-324-unlimited/D0.1 false false 965097933 -1507852285
+D0.1/BD5E-324-unlimited false false -1507852285 965097933
+BD5E-324-unlimited/D1e23 false false 965097933 -2091620364
+D1e23/BD5E-324-unlimited false false -2091620364 965097933
+BD5E-324-unlimited/F0.1 false false 965097933 1036831949
+F0.1/BD5E-324-unlimited false false 1036831949 965097933
+BD4.9E-324-unlimited/isDecimalDouble true
+BD4.9E-324-unlimited/MinDouble true true 1 1
+MinDouble/BD4.9E-324-unlimited true true 1 1
+BD4.9E-324-unlimited/D0.1 false false 1 -1507852285
+D0.1/BD4.9E-324-unlimited false false -1507852285 1
+BD4.9E-324-unlimited/D1e23 false false 1 -2091620364
+D1e23/BD4.9E-324-unlimited false false -2091620364 1
+BD4.9E-324-unlimited/F0.1 false false 1 1036831949
+F0.1/BD4.9E-324-unlimited false false 1036831949 1
+BD0.1-unlimited/isDecimalDouble true
+BD0.1-unlimited/MinDouble false false -1507852285 1
+MinDouble/BD0.1-unlimited false false 1 -1507852285
+BD0.1-unlimited/D0.1 true true -1507852285 -1507852285
+D0.1/BD0.1-unlimited true true -1507852285 -1507852285
+BD0.1-unlimited/D1e23 false false -1507852285 -2091620364
+D1e23/BD0.1-unlimited false false -2091620364 -1507852285
+BD0.1-unlimited/F0.1 false false -1507852285 1036831949
+F0.1/BD0.1-unlimited false false 1036831949 -1507852285
+BD1E23-unlimited/isDecimalDouble true
+BD1E23-unlimited/MinDouble false false 1292092899 1
+MinDouble/BD1E23-unlimited false false 1 1292092899
+BD1E23-unlimited/D0.1 false false 1292092899 -1507852285
+D0.1/BD1E23-unlimited false false -1507852285 1292092899
+BD1E23-unlimited/D1e23 true false 1292092899 -2091620364
+D1e23/BD1E23-unlimited true false -2091620364 1292092899
+BD1E23-unlimited/F0.1 false false 1292092899 1036831949
+F0.1/BD1E23-unlimited false false 1036831949 1292092899
+BD0.10000000149011612-unlimited/isDecimalDouble true
+BD0.10000000149011612-unlimited/MinDouble false false 1036831949 1
+MinDouble/BD0.10000000149011612-unlimited false false 1 1036831949
+BD0.10000000149011612-unlimited/D0.1 false false 1036831949 -1507852285
+D0.1/BD0.10000000149011612-unlimited false false -1507852285 1036831949
+BD0.10000000149011612-unlimited/D1e23 false false 1036831949 -2091620364
+D1e23/BD0.10000000149011612-unlimited false false -2091620364 1036831949
+BD0.10000000149011612-unlimited/F0.1 true true 1036831949 1036831949
+F0.1/BD0.10000000149011612-unlimited true true 1036831949 1036831949
+BDdecimal(0.1f)-unlimited/MinDouble/rightHash 1
+MinDouble/BDdecimal(0.1f)-unlimited/leftHash 1
+BDdecimal(0.1f)-unlimited/D0.1/rightHash -1507852285
+D0.1/BDdecimal(0.1f)-unlimited/leftHash -1507852285
+BDdecimal(0.1f)-unlimited/D1e23/rightHash -2091620364
+D1e23/BDdecimal(0.1f)-unlimited/leftHash -2091620364
+BDdecimal(0.1f)-unlimited/F0.1/rightHash 1036831949
+F0.1/BDdecimal(0.1f)-unlimited/leftHash 1036831949

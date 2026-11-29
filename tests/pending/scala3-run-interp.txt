@@ -83,7 +83,6 @@ enum-values-order	run-error: LatinAlphabet2$A has no member name
 enums	compile-error: type Enumeration not found
 enums-java-compat	compile-error: object creation impossible, since it has 2 unimplemented members: valueOf, values
 enums-serialization-compat	compile-error: expected ')', found '@'
-equality	run-error: Exception in thread "main" java.lang.AssertionError: assertion failed: 5.0 ==
 erased-18	compile-error: expected ',' or ')', found identifier
 erased-19	compile-error: expected ',' or ')', found identifier
 erased-20	compile-error: expected ',' or ')', found identifier
@@ -434,7 +433,6 @@ nothing-var	compile-error: value getDeclaredFields is not a member of Class[Foo]
 null-lazy-val	compile-error: value getDeclaredFields is not a member of Class[_]
 null-val	compile-error: value getDeclaredFields is not a member of Class[_]
 null-var	compile-error: value getDeclaredFields is not a member of Class[_]
-numbereq	run-error: Exception in thread "main" java.lang.AssertionError: assertion failed: 0.0/class java.lang.Double != /class java.lang.Character
 option-extract	compile-error: value orElse is not a member of ExtractResult[B]
 ordinal-innerclass	compile-error: value asInstanceOf is not a member of Test.o.T
 outer-synchronized	compile-error: value getDeclaredMethods is not a member of Class[_]

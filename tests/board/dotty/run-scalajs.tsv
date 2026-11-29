@@ -1181,7 +1181,7 @@ t601.scala	pass	lean:pass
 t6011b.scala	pass	lean:pass	
 t6011c.scala	pass	lean:pass	
 t603.scala	pass	lean:pass	
-t6064.scala	pass	lean:fail	
+t6064.scala	pass	lean:pass	
 t6070.scala	pass	lean:pass	
 t6077_patmat_cse_irrefutable.scala	pass	lean:pass	
 t6089.scala	pass	lean:pass	

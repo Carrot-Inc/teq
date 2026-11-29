@@ -632,7 +632,6 @@ t5867	compile-error: UnrolledBuffer is not a member of the package
 t5879	compile-error: value merged is not a member of HashMap[Int, String]
 t5974	compile-error: type ObjectOutputStream not found
 t5986	compile-error: type mismatch: found Iterable[Foo], required Set[Foo]
-t6064	run-error: AssertionError [java.lang.AssertionError]: assertion failed
 t6090	run-error: Error: AssertionError: assertion failed
 t6114	compile-error: value clone is not a member of Iterable[Int]
 t6138	compile-error: test contains Java sources

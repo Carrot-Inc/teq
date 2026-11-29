@@ -88,31 +88,74 @@ impl<'a, 't> Interp<'a, 't> {
 
     /// `==`: cooperative equality between numbers and `equals` on objects.
     pub(super) fn equal(&mut self, a: &Value, b: &Value) -> R<bool> {
-        if a.same(b) {
+        if !a.is_number() && a.same(b) {
             return Ok(true);
         }
-        Ok(match (a, b) {
-            (Value::Null, _) | (_, Value::Null) => false,
-            (Value::Obj(o), _) => {
-                let class = o.class;
-                let m = self.member(class, crate::names::EQUALS);
-                match self.invoke_member(a.clone(), m, crate::names::EQUALS, vec![b.clone()])? {
-                    Value::Bool(r) => r,
-                    _ => false,
-                }
-            }
-            (Value::Char(c), n) if n.is_integral() => Some(*c as i64) == n.as_i64(),
-            (n, Value::Char(c)) if n.is_integral() => Some(*c as i64) == n.as_i64(),
-            // A number against a `BigInt` or `BigDecimal`: the object compares.
-            (n, Value::Obj(o)) if n.is_number() => {
-                let m = self.member(o.class, crate::names::EQUALS);
-                matches!(self.invoke_member(b.clone(), m, crate::names::EQUALS, vec![a.clone()])?, Value::Bool(true))
-            }
-            (Value::Class(x), Value::Class(y)) => x.qname == y.qname,
+        self.equals2(a, b)
+    }
+
+    fn object_subclass(&mut self, v: &Value, path: &[&str]) -> bool {
+        let Value::Obj(o) = v else { return false };
+        self.typer.class_at(path).is_some_and(|c| self.is_subclass(o.class, c))
+    }
+
+    fn boxed_number(&mut self, v: &Value) -> bool {
+        v.is_number() || self.object_subclass(v, &["java", "lang", "Number"])
+    }
+
+    fn equals2(&mut self, a: &Value, b: &Value) -> R<bool> {
+        if self.boxed_number(a) {
+            return self.equals_num_object(a, b);
+        }
+        if matches!(a, Value::Char(_)) {
+            return self.equals_char_object(a, b);
+        }
+        match (a, b) {
+            (Value::Null, _) => Ok(matches!(b, Value::Null)),
+            (Value::Obj(_), _) => self.equals_method(a, b),
             // A retained form (teq fix's SemanticDB typing) equals its canonical type.
-            (Value::Type(x), Value::Type(y)) => self.typer.types.same(*x, *y),
-            _ => false,
-        })
+            (Value::Type(x), Value::Type(y)) => Ok(self.typer.types.same(*x, *y)),
+            _ => Ok(false),
+        }
+    }
+
+    fn equals_num_object(&mut self, a: &Value, b: &Value) -> R<bool> {
+        if self.boxed_number(b) {
+            self.equals_num_num(a, b)
+        } else if matches!(b, Value::Char(_)) {
+            self.equals_num_char(a, b)
+        } else {
+            self.equals_method(a, b)
+        }
+    }
+
+    fn equals_num_num(&mut self, a: &Value, b: &Value) -> R<bool> {
+        if let Some(eq) = a.type_code().max(b.type_code()).compare(a, b) {
+            return Ok(eq);
+        }
+        let scala_number = &["scala", "math", "ScalaNumber"];
+        if self.object_subclass(b, scala_number) && !self.object_subclass(a, scala_number) {
+            self.equals_method(b, a)
+        } else {
+            self.equals_method(a, b)
+        }
+    }
+
+    fn equals_char_object(&mut self, a: &Value, b: &Value) -> R<bool> {
+        if matches!(b, Value::Char(_)) {
+            Ok(a.same(b))
+        } else if self.boxed_number(b) {
+            self.equals_num_char(b, a)
+        } else {
+            self.equals_method(a, b)
+        }
+    }
+
+    fn equals_num_char(&mut self, a: &Value, b: &Value) -> R<bool> {
+        match a.type_code().compare(a, b) {
+            Some(eq) => Ok(eq),
+            None => self.equals_method(a, b),
+        }
     }
 
     /// `x.equals(y)`, the method rather than `==`: a boxed number equals a box of its own class

@@ -516,6 +516,24 @@ impl Value {
         }
     }
 
+    pub(super) fn type_code(&self) -> BoxCode {
+        match self {
+            Value::Int(_) | Value::Short(_) | Value::Byte(_) => BoxCode::Int,
+            Value::Double(_) => BoxCode::Double,
+            Value::Long(_) => BoxCode::Long,
+            Value::Char(_) => BoxCode::Char,
+            Value::Float(_) => BoxCode::Float,
+            _ => BoxCode::Other,
+        }
+    }
+
+    fn as_f32(&self) -> Option<f32> {
+        match self {
+            Value::Long(l) => Some(*l as f32),
+            _ => self.as_f64().map(|d| d as f32),
+        }
+    }
+
     pub fn same(&self, other: &Value) -> bool {
         match (self, other) {
             (Value::Unit, Value::Unit) | (Value::Null, Value::Null) | (Value::Absent, Value::Absent) => true,
@@ -546,8 +564,23 @@ impl Value {
     }
 }
 
-/// Boxed numbers compare by value across their classes, as `BoxesRunTime.equals` has it.
-pub fn numbers_equal(a: &Value, b: &Value) -> bool {
+/// The promotion order of BoxesRunTime.typeCode.
+#[derive(Clone, Copy, Eq, Ord, PartialEq, PartialOrd)]
+pub(super) enum BoxCode { Char, Int, Long, Float, Double, Other }
+
+impl BoxCode {
+    pub(super) fn compare(self, a: &Value, b: &Value) -> Option<bool> {
+        Some(match self {
+            Self::Int => a.as_i32() == b.as_i32(),
+            Self::Long => a.as_i64() == b.as_i64(),
+            Self::Float => a.as_f32() == b.as_f32(),
+            Self::Double => a.as_f64() == b.as_f64(),
+            _ => return None,
+        })
+    }
+}
+
+fn numbers_equal(a: &Value, b: &Value) -> bool {
     if a.is_fractional() || b.is_fractional() {
         a.as_f64() == b.as_f64()
     } else {

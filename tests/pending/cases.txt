@@ -262,6 +262,15 @@ string_constant_fold_surrogates	< folded to the pair
 trait_empty_parameters	< empty
 tuple_apply_known_prefix	< 2
 type_checks_nested_package_clauses	< mine 1
+universal_equality_decimal_contexts	< BD5E-324-p1/isDecimalDouble false
+universal_equality_decimal_pairs	< BigDecimal/F65.5 false false 65 1115881472
+universal_equality_edges	< Char/F65.5 false false 65 1115881472
+universal_equality_float_text	< BD5E-324-p1/isDecimalFloat false
+universal_equality_floating	< Float/Char true true 65 65
+universal_equality_integral	< Byte/Char true true 65 65
+universal_equality_map_keys	< Long/lookup Some(1)
+universal_equality_objects	< BigInt/String false true 65 65
+universal_equality_scala_number	< Char/OwnScalaNumber true true 65 65
 unused_params_constant_bodies	> tests/cases/unused_params_constant_bodies.scala:18:10: warning: unused explicit parameter
 value_class_intersection_upcast	< a local: java.lang.ClassCastException
 value_class_right_assoc_companion_load_order	the companion's load against the operands (v,n1 for n1,v; b,w,n2 for w,b,n2); queued: the row "an infix right-associative call's left operand left unlifted", turned by the clause swap

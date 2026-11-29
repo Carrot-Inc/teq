@@ -279,6 +279,7 @@ typer_state_macro_info	output
 underlying_select_throw_line_jvm	exception
 union_erasure_bases	compile
 unit_printed	output
+universal_equality_float_text	output
 url_encoder	output
 value_class_field_constant_if	output
 value_class_intersection_upcast	output

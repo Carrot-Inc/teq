@@ -12,6 +12,8 @@ def objectHashCode(a: Any): Int
 def isNull(a: Any): Boolean
 @jvm("$0:L instanceof java/lang/Number")
 def isNumber(a: Any): Boolean
+@jvm("$0:L instanceof scala/math/ScalaNumber")
+def isScalaNumber(a: Any): Boolean
 @jvm("$0:L instanceof java/lang/Character")
 def isCharacter(a: Any): Boolean
 @jvm("$0:L instanceof java/lang/Integer")
@@ -32,10 +34,12 @@ def isBoxedBoolean(a: Any): Boolean
 def intValue(a: Any): Int
 @jvm("$0:L checkcast java/lang/Number invokevirtual java/lang/Number.longValue()J")
 def longValue(a: Any): Long
+@jvm("$0:L checkcast java/lang/Number invokevirtual java/lang/Number.floatValue()F")
+def floatValue(a: Any): Float
 @jvm("$0:L checkcast java/lang/Number invokevirtual java/lang/Number.doubleValue()D")
 def doubleValue(a: Any): Double
-@jvm("$0:L checkcast java/lang/Character invokevirtual java/lang/Character.charValue()C i2l")
-def charAsLong(a: Any): Long
+@jvm("$0:L checkcast java/lang/Character invokevirtual java/lang/Character.charValue()C")
+def charValue(a: Any): Char
 @jvm("$0:D d2f f2d")
 def throughFloat(d: Double): Double
 @jvm("$0:D d2f invokestatic scala/runtime/Statics.floatHash(F)I")
@@ -47,32 +51,59 @@ def longBitsHash(l: Long): Int
 @jvm("$0:I $1:I invokestatic java/lang/Integer.rotateLeft(II)I")
 def rotl(i: Int, distance: Int): Int
 
-// scala.runtime.BoxesRunTime.equals: boxed numbers compare by value across their classes.
-def equal(a: Any, b: Any): Boolean =
-  if a eq b then true
-  else if isNull(a) then false
-  else if isNumber(a) then
-    if isNumber(b) then numbersEqual(a, b)
-    else if isCharacter(b) then !isBoxedDouble(a) && longValue(a) == charAsLong(b)
-    else objectEquals(a, b)
-  else if isCharacter(a) then
-    if isNumber(b) then !isBoxedDouble(b) && longValue(b) == charAsLong(a)
-    else objectEquals(a, b)
+// scala.runtime.BoxesRunTime, including the receiver of equals for two non-primitive numbers.
+def equal(a: Any, b: Any): Boolean = (a eq b) || equals2(a, b)
+
+def equals2(a: Any, b: Any): Boolean =
+  if isNumber(a) then equalsNumObject(a, b)
+  else if isCharacter(a) then equalsCharObject(a, b)
+  else if isNull(a) then isNull(b)
   else objectEquals(a, b)
 
-def isBoxedIntegral(a: Any): Boolean = isBoxedInt(a) || isBoxedLong(a) || isBoxedByte(a) || isBoxedShort(a)
-def isBoxedFractional(a: Any): Boolean = isBoxedDouble(a) || isBoxedFloat(a)
+def typeCode(a: Any): Int =
+  if isBoxedInt(a) then 3
+  else if isBoxedDouble(a) then 6
+  else if isBoxedLong(a) then 4
+  else if isCharacter(a) then 0
+  else if isBoxedFloat(a) then 5
+  else if isBoxedByte(a) || isBoxedShort(a) then 3
+  else 7
 
-def numbersEqual(a: Any, b: Any): Boolean =
-  if isBoxedFractional(a) || isBoxedFractional(b) then
-    if isBoxedFractional(a) || isBoxedIntegral(a) then
-      if isBoxedFractional(b) || isBoxedIntegral(b) then doubleValue(a) == doubleValue(b)
-      else objectEquals(b, a)
-    else objectEquals(a, b)
-  else if isBoxedIntegral(a) && isBoxedIntegral(b) then longValue(a) == longValue(b)
-  // A `BigInt` or `BigDecimal` compares itself with a boxed number.
-  else if isBoxedIntegral(a) then objectEquals(b, a)
+def equalsNumObject(a: Any, b: Any): Boolean =
+  if isNumber(b) then equalsNumNum(a, b)
+  else if isCharacter(b) then equalsNumChar(a, b)
+  else if isNull(a) then isNull(b)
   else objectEquals(a, b)
+
+def equalsNumNum(a: Any, b: Any): Boolean =
+  val ac = typeCode(a)
+  val bc = typeCode(b)
+  (if bc > ac then bc else ac) match
+    case 3 => intValue(a) == intValue(b)
+    case 4 => longValue(a) == longValue(b)
+    case 5 => floatValue(a) == floatValue(b)
+    case 6 => doubleValue(a) == doubleValue(b)
+    case _ =>
+      if isScalaNumber(b) && !isScalaNumber(a) then objectEquals(b, a)
+      else if isNull(a) then isNull(b)
+      else objectEquals(a, b)
+
+def equalsCharObject(a: Any, b: Any): Boolean =
+  if isCharacter(b) then charValue(a) == charValue(b)
+  else if isNumber(b) then equalsNumChar(b, a)
+  else if isNull(a) then isNull(b)
+  else objectEquals(a, b)
+
+def equalsNumChar(a: Any, b: Any): Boolean =
+  if isNull(b) then isNull(a)
+  else
+    val ch = charValue(b)
+    typeCode(a) match
+      case 3 => intValue(a) == ch.toInt
+      case 4 => longValue(a) == ch.toLong
+      case 5 => floatValue(a) == ch.toFloat
+      case 6 => doubleValue(a) == ch.toDouble
+      case _ => objectEquals(a, b)
 
 // scala.runtime.Statics.anyHash: a whole Double hashes as the Int or Long it equals.
 def anyHash(x: Any): Int =

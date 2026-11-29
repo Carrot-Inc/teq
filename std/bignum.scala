@@ -6,7 +6,7 @@ package scala.math:
   import java.math.{BigDecimal as BigDec, BigInteger, MathContext}
   import scala.collection.immutable.NumericRange
 
-  final class BigDecimal(val bigDecimal: BigDec, val mc: MathContext) extends java.lang.Number, Ordered[BigDecimal]:
+  final class BigDecimal(val bigDecimal: BigDec, val mc: MathContext) extends ScalaNumber, Ordered[BigDecimal]:
     if bigDecimal eq null then throw new IllegalArgumentException("null value for BigDecimal")
     if mc eq null then throw new IllegalArgumentException("null MathContext for BigDecimal")
     def this(bigDecimal: BigDec) = this(bigDecimal, BigDecimal.defaultMathContext)
@@ -65,7 +65,7 @@ package scala.math:
     def isValidLong: Boolean = exactly(bigDecimal.longValueExact())
     def isDecimalDouble: Boolean =
       val d = toDouble
-      !d.isInfinite && equals(BigDecimal.decimal(d, mc))
+      !d.isInfinite && equals(BigDecimal.decimal(d))
     def isExactDouble: Boolean =
       val d = toDouble
       !d.isInfinite && equals(BigDecimal.exact(d))
@@ -98,12 +98,12 @@ package scala.math:
       case that: Double =>
         !that.isInfinite && {
           val d = toDouble
-          !d.isInfinite && d == that && equals(BigDecimal.decimal(d, mc))
+          !d.isInfinite && d == that && equals(BigDecimal.decimal(d))
         }
       case that: Float =>
         !that.isInfinite && {
           val f = toFloat
-          !f.isInfinite && f == that && equals(BigDecimal.decimal(f.toDouble, mc))
+          !f.isInfinite && f == that && equals(BigDecimal.decimal(f.toDouble))
         }
       case that: Long => isValidLong && toLong == that
       case that: Int => isValidInt && toInt == that
@@ -216,7 +216,7 @@ package scala.math:
     implicit def double2bigDecimal(d: Double): BigDecimal = decimal(d)
     implicit def javaBigDecimal2bigDecimal(x: BigDec): BigDecimal = if x == null then null else apply(x)
 
-  final class BigInt(val bigInteger: BigInteger) extends java.lang.Number, Ordered[BigInt]:
+  final class BigInt(val bigInteger: BigInteger) extends ScalaNumber, Ordered[BigInt]:
     private def wrap(b: BigInteger): BigInt = new BigInt(b)
     private def bothLong(that: BigInt): Boolean = isValidLong && that.isValidLong
 

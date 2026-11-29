@@ -1,0 +1,4 @@
+OwnScalaNumber/Int true true 65 65
+Int/OwnScalaNumber true true 65 65
+OwnScalaNumber/Char true true 65 65
+Char/OwnScalaNumber true true 65 65

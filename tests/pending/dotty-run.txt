@@ -54,7 +54,6 @@ enum-values.scala	enum-values.scala:66:32: type mismatch: found Color, required 
 enums-java-compat.scala	enums-java-compat.scala:10:6: object creation impossible, since it has 2 unimplemented members: valueOf, values
 enums-serialization-compat.scala	enums-serialization-compat.scala:36:15: expected ')', found '@'
 enums.scala	enums.scala:10:45: not found: Value
-equality.scala	run: exit 1: Exception in thread "main" java.lang.AssertionError: assertion failed: 5.0 ==
 erased-18.scala	erased-18.scala:7:15: expected ',' or ')', found identifier
 erased-19.scala	erased-19.scala:7:15: expected ',' or ')', found identifier
 erased-20.scala	erased-20.scala:6:18: expected ',' or ')', found identifier
@@ -300,7 +299,6 @@ nothing-val.scala	run: exit 1: Exception in thread "main" java.lang.AssertionErr
 nothing-var.scala	run: exit 1: Exception in thread "main" java.lang.AssertionError: assertion failed: field foo not erased
 null-val.scala	run: exit 1: Exception in thread "main" java.lang.AssertionError: assertion failed: field foo not erased
 null-var.scala	run: exit 1: Exception in thread "main" java.lang.AssertionError: assertion failed: field foo not erased
-numbereq.scala	run: exit 1: Exception in thread "main" java.lang.AssertionError: assertion failed: 0.0/class java.lang.Double != /class java.lang.Character
 option-extract.scala	option-extract.scala:20:11: value orElse is not a member of ExtractResult[B]
 ordinal-innerclass.scala	ordinal-innerclass.scala:18:65: value asInstanceOf is not a member of Test.o.T
 paramForwarding.scala	output: line 2: the .check has 'private final int B.theValue', the program printed 'private int B.theValue'

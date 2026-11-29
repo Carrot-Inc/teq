@@ -3563,6 +3563,17 @@ cases/unions	pass	-
 cases/unit_member_value_discarded	pass	-	
 cases/unit_printed	pass	-	
 cases/unit_wanted_function_not_written	pass	-	
+cases/universal_equality_ancestry	pass	-	
+cases/universal_equality_decimal_contexts	pass	-	
+cases/universal_equality_decimal_pairs	pass	-	
+cases/universal_equality_decimal_text	pass	-	
+cases/universal_equality_edges	pass	-	
+cases/universal_equality_float_text	pass	-	
+cases/universal_equality_floating	pass	-	
+cases/universal_equality_integral	pass	-	
+cases/universal_equality_map_keys	pass	-	
+cases/universal_equality_objects	pass	-	
+cases/universal_equality_scala_number	pass	-	
 cases/universal_trait_thunk_captures_boxed_receiver	pass	-	
 cases/unreachable_deep_split	pass	-	
 cases/unread_argument_of_a_library_member	pass	-	

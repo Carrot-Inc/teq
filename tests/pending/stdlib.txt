@@ -565,6 +565,15 @@ underlying_select_null_jvm	TypeError: Cannot read properties of null (reading 'i
 underlying_select_throw_line_jvm	TypeError: Cannot read properties of undefined (reading 'getLineNumber')
 union_erasure_bases	function $fail(n, m) { const c = $exc[n]; throw c ? new c(m) : new Error(n + ": " + m); }
 unit_printed	output differs
+universal_equality_decimal_contexts	output differs
+universal_equality_decimal_pairs	output differs
+universal_equality_decimal_text	output differs
+universal_equality_edges	output differs
+universal_equality_floating	output differs
+universal_equality_integral	output differs
+universal_equality_map_keys	output differs
+universal_equality_objects	output differs
+universal_equality_scala_number	output differs
 unused_params_constant_bodies	output differs
 value_class_field_constant_if	output differs
 value_class_intersection_upcast	output differs

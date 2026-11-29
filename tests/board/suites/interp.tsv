@@ -3634,6 +3634,17 @@ unions	pass	-
 unit_member_value_discarded	pass	-	
 unit_printed	fail	-	output
 unit_wanted_function_not_written	pass	-	
+universal_equality_ancestry	pass	-	
+universal_equality_decimal_contexts	pass	-	
+universal_equality_decimal_pairs	pass	-	
+universal_equality_decimal_text	pass	-	
+universal_equality_edges	pass	-	
+universal_equality_float_text	fail	-	output
+universal_equality_floating	pass	-	
+universal_equality_integral	pass	-	
+universal_equality_map_keys	pass	-	
+universal_equality_objects	pass	-	
+universal_equality_scala_number	pass	-	
 universal_trait_thunk_captures_boxed_receiver	pass	-	
 unreachable_deep_split	pass	-	
 unread_argument_of_a_library_member	pass	-	

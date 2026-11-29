@@ -208,7 +208,7 @@ enums-precise	pass	-
 enums-serialization-compat	fail	-	compile-error: expected ')', found '@'
 enums-thunk	pass	-	
 eq-xmethod	pass	-	
-equality	fail	-	run-error: Exception in thread "main" java.lang.AssertionError: assertion failed: 5.0 ==
+equality	pass	-	
 erased-18	fail	-	compile-error: expected ',' or ')', found identifier
 erased-19	fail	-	compile-error: expected ',' or ')', found identifier
 erased-20	fail	-	compile-error: expected ',' or ')', found identifier
@@ -1041,7 +1041,7 @@ null-val	fail	-	compile-error: value getDeclaredFields is not a member of Class[
 null-var	fail	-	compile-error: value getDeclaredFields is not a member of Class[_]
 nullAsInstanceOf	pass	-	
 nullInstanceEval	pass	-	
-numbereq	fail	-	run-error: Exception in thread "main" java.lang.AssertionError: assertion failed: 0.0/class java.lang.Double != /class java.lang.Character
+numbereq	pass	-	
 numeric-range	pass	-	
 opaque-immutable-array-xm	pass	-	
 opaque-inline2	pass	-	

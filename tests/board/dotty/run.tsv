@@ -198,7 +198,7 @@ enums-serialization-compat.scala	fail	interp:fail	enums-serialization-compat.sca
 enums-thunk.scala	pass	interp:pass	
 enums.scala	fail	interp:fail	enums.scala:10:45: Not found: Value
 eq-xmethod.scala	pass	interp:pass	
-equality.scala	fail	interp:fail	run: exit 1: Exception in thread "main" java.lang.AssertionError: assertion failed: 5.0 ==  
+equality.scala	pass	interp:pass	
 erased-18.scala	fail	interp:fail	erased-18.scala:7:15: expected ',' or ')', found identifier
 erased-19.scala	fail	interp:fail	erased-19.scala:7:15: expected ',' or ')', found identifier
 erased-20.scala	fail	interp:fail	erased-20.scala:6:18: expected ',' or ')', found identifier
@@ -972,7 +972,7 @@ null-val.scala	fail	interp:fail	run: exit 1: Exception in thread "main" java.lan
 null-var.scala	fail	interp:fail	run: exit 1: Exception in thread "main" java.lang.AssertionError: assertion failed: field foo not erased
 nullAsInstanceOf.scala	pass	interp:pass	
 nullInstanceEval.scala	pass	interp:pass	
-numbereq.scala	fail	interp:fail	run: exit 1: Exception in thread "main" java.lang.AssertionError: assertion failed: 0.0/class java.lang.Double !=  /class java.lang.Character
+numbereq.scala	pass	interp:pass	
 numeric-range.scala	pass	interp:pass	
 opaque-immutable-array-xm.scala	pass	interp:pass	
 opaque-inline2.scala	pass	interp:pass	

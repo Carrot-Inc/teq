@@ -3634,6 +3634,17 @@ unions	pass	-
 unit_member_value_discarded	pass	-	
 unit_printed	pass	-	
 unit_wanted_function_not_written	pass	-	
+universal_equality_ancestry	pass	-	
+universal_equality_decimal_contexts	fail	-	< BD5E-324-p1/F0.1 false false 965097933 1036831949
+universal_equality_decimal_pairs	fail	-	< BigDecimal/F65.5 false false 65 1115881472
+universal_equality_decimal_text	pass	-	
+universal_equality_edges	fail	-	< Char/F65.5 false false 65 1115881472
+universal_equality_float_text	fail	-	< BD5E-324-p1/isDecimalFloat false
+universal_equality_floating	fail	-	< Float/Char true true 65 65
+universal_equality_integral	fail	-	< Byte/Char true true 65 65
+universal_equality_map_keys	fail	-	< Long/lookup Some(1)
+universal_equality_objects	fail	-	< BigInt/String false true 65 65
+universal_equality_scala_number	fail	-	< Char/OwnScalaNumber true true 65 65
 universal_trait_thunk_captures_boxed_receiver	pass	-	
 unreachable_deep_split	pass	-	
 unread_argument_of_a_library_member	pass	-	
