@@ -331,6 +331,9 @@ macwire_wire_untyped	error: cannot resolve import: softwaremill not found
 macwire_wire_using	error: cannot resolve import: softwaremill not found
 macwire_wire_using_split	error: cannot resolve import: softwaremill not found
 mapped_class_constants	output differs
+match_disjoint_str_plain_constable	error: Found: 1
+match_disjoint_str_plain_constant_desc	error: Found: 1
+match_disjoint_str_plain_serializable	error: Found: 1
 member_retry_matrix	output differs
 member_retry_splice	output differs
 method_type_arg_kind	error: type argument P#F[Int] does not have the same kind as its bound [_]

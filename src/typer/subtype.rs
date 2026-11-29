@@ -2451,22 +2451,12 @@ impl<'a> Worker<'a> {
         xs.len() == ys.len() && xs.iter().zip(&ys).all(|(&x, &y)| self.is_same(x, y))
     }
 
-    /// `String` implements `java.lang.CharSequence` and `Comparable[String]`, whichever source
-    /// declares them; its members stay the std's extensions.
-    fn string_interface(&mut self, target: ClassId) -> Option<TypeId> {
-        let info = self.syms.class(target);
-        let Owner::Package(p) = info.owner else { return None };
-        if !self.pkg_is(p, "java.lang") {
-            return None;
-        }
-        match self.name_str(info.name).as_str() {
-            "CharSequence" => Some(self.types.class(target, &[])),
-            "Comparable" => {
-                let string = self.types.class(self.b.string, &[]);
-                Some(self.applied_class(target, &[string]))
-            }
-            _ => None,
-        }
+    /// String's real JDK parents outside `base_types`, with their type argument when applied
+    /// (dotty's `TypeComparer.scala` 3231-3236, 3274-3287). Array and function classes'
+    /// JavaScript interop parents belong to teq's subtyping only.
+    pub(super) fn string_interfaces(&mut self) -> impl Iterator<Item = (ClassId, Option<TypeId>)> {
+        self.find_string_interfaces();
+        [self.b.char_sequence.map(|c| (c, None)), self.b.comparable.map(|c| (c, Some(self.b.t_string)))].into_iter().flatten()
     }
 
     /// On JavaScript a function is a JavaScript function, a `js.Function` and so a `js.Object`.
@@ -2641,7 +2631,10 @@ impl<'a> Worker<'a> {
         let found = if hidden { None } else { self.base_type_of(c, target) };
         let bt = match found {
             Some(bt) => bt,
-            None if c == self.b.string => self.string_interface(target)?,
+            None if c == self.b.string => {
+                let (_, arg) = self.string_interfaces().find(|&(base, _)| base == target)?;
+                self.applied_class(target, arg.as_slice())
+            }
             None if c == self.b.array => self.array_interface(target)?,
             None if self.b.js_dynamic.is_some() && !self.jvm && matches!(self.syms.class(target).name, crate::names::FUNCTION | crate::names::OBJECT) && self.is_function_class(c) => self.function_interface(target)?,
             None => return None,

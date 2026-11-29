@@ -896,6 +896,28 @@ match_case_not_a_case_intersection_prefix_mismatch	fail	-	missing '11:28: error:
 match_case_not_a_case_param_bound	fail	-	missing '9:33: error: this match type case is not a match case once its pattern is approximated: Nothing'
 match_case_not_a_case_param_bound_mismatch	fail	-	missing '8:33: error: this match type case is not a match case once its pattern is approximated: Nothing'
 match_cases_without_region	pass	-	
+match_disjoint_arr_rev_cloneable	pass	-	
+match_disjoint_arr_rev_serializable	pass	-	
+match_disjoint_arr_union_cloneable	pass	-	
+match_disjoint_arr_union_serializable	pass	-	
+match_disjoint_byte_union_constant_desc	fail	-	exit code 0
+match_disjoint_fun_plain_js_function	fail	-	exit code 0
+match_disjoint_fun_plain_js_object	fail	-	exit code 0
+match_disjoint_fun_union_js_function	pass	-	
+match_disjoint_fun_union_js_object	pass	-	
+match_disjoint_lit_union_char_sequence	pass	-	
+match_disjoint_str_comparable_string	pass	-	
+match_disjoint_str_rev_char_sequence	pass	-	
+match_disjoint_str_rev_comparable	pass	-	
+match_disjoint_str_rev_constable	fail	-	exit code 0
+match_disjoint_str_rev_constant_desc	fail	-	exit code 0
+match_disjoint_str_rev_serializable	fail	-	exit code 0
+match_disjoint_str_union_char_sequence	pass	-	
+match_disjoint_str_union_comparable	pass	-	
+match_disjoint_str_union_constable	fail	-	exit code 0
+match_disjoint_str_union_constant_desc	fail	-	exit code 0
+match_disjoint_str_union_serializable	fail	-	exit code 0
+match_disjoint_string_default	fail	-	exit code 0
 match_prefix_spaces	pass	-	
 match_type_declared_no_cases	fail	-	missing '1:5: warning: Match type reduction failed since selector EmptyTuple.type'
 match_type_dependent	pass	-	

@@ -113,6 +113,16 @@ match_case_not_a_case_intersection_prefix	exit code 0
 match_case_not_a_case_intersection_prefix_mismatch	missing '11:28: error: this match type case is not a match case once its pattern is approximated: Nothing'
 match_case_not_a_case_param_bound	missing '9:33: error: this match type case is not a match case once its pattern is approximated: Nothing'
 match_case_not_a_case_param_bound_mismatch	missing '8:33: error: this match type case is not a match case once its pattern is approximated: Nothing'
+match_disjoint_byte_union_constant_desc	exit code 0
+match_disjoint_fun_plain_js_function	exit code 0
+match_disjoint_fun_plain_js_object	exit code 0
+match_disjoint_str_rev_constable	exit code 0
+match_disjoint_str_rev_constant_desc	exit code 0
+match_disjoint_str_rev_serializable	exit code 0
+match_disjoint_str_union_constable	exit code 0
+match_disjoint_str_union_constant_desc	exit code 0
+match_disjoint_str_union_serializable	exit code 0
+match_disjoint_string_default	exit code 0
 match_type_declared_no_cases	missing '1:5: warning: Match type reduction failed since selector EmptyTuple.type'
 match_type_pattern_wildcards	missing 'case B[_] => Int'
 message_disambiguation.check	< tests/errors/message_disambiguation.scala:6:43: error: Found: (x : Left.Token)

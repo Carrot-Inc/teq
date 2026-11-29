@@ -176,6 +176,9 @@ macro_type_lambda_bounds	output
 macro_unapply_seq_plan	compile
 map_key_contract	output
 mapped_class_constants	output
+match_disjoint_str_plain_constable	compile
+match_disjoint_str_plain_constant_desc	compile
+match_disjoint_str_plain_serializable	compile
 method_type_arg_kind	compile
 method_type_arg_kinds_accepted	compile
 mixin_getter_bridge_clash	output

@@ -190,6 +190,12 @@ macro_substitute_prefixed_parameter	< true
 macro_type_lambda_bounds	< true true true true
 macro_unapply_seq_plan	< two 1 2
 mapped_class_constants	< classOf[Array[String]]
+match_disjoint_arr_plain_cloneable	< 2
+match_disjoint_arr_plain_js_iterable	< 1
+match_disjoint_arr_plain_serializable	< 2
+match_disjoint_str_plain_constable	< 2
+match_disjoint_str_plain_constant_desc	< 2
+match_disjoint_str_plain_serializable	< 2
 method_type_arg_kind	< 1
 method_type_arg_kinds_accepted	< 77
 mixin_default_getter_bridge	< Dd

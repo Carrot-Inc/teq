@@ -154,6 +154,8 @@ pub struct Builtins {
     /// `java.lang.Number`, when a library defines it: scalac lets a numeric primitive compare
     /// with its subclasses.
     pub number: Option<ClassId>,
+    char_sequence: Option<ClassId>,
+    comparable: Option<ClassId>,
     /// `scala.scalajs.js.Dynamic`, when the Scala.js library is compiled in: its unknown members
     /// are emitted verbatim.
     pub js_dynamic: Option<ClassId>,
@@ -3308,6 +3310,8 @@ impl<'a> Worker<'a> {
             value_of: None,
             selectable: None,
             number: None,
+            char_sequence: None,
+            comparable: None,
             js_dynamic: None,
             throwable: None,
             js_exception: None,
@@ -5583,6 +5587,7 @@ impl<'a> Worker<'a> {
         self.b.value_of = self.entered_std_class("ValueOf");
         self.b.selectable = self.entered_std_class("Selectable");
         self.b.number = self.entered_java_lang_class("Number");
+        self.find_string_interfaces();
         self.b.js_dynamic = self.scalajs_class(crate::names::DYNAMIC);
         self.b.throwable = self.entered_java_lang_class("Throwable");
         self.b.js_exception = self.entered_js_class("JavaScriptException");
@@ -5614,6 +5619,15 @@ impl<'a> Worker<'a> {
         let p = self.phase(profile::Phase::StdClasses);
         self.find_std_classes();
         self.phase_end(p);
+    }
+
+    fn find_string_interfaces(&mut self) {
+        if self.b.char_sequence.is_none() {
+            self.b.char_sequence = self.entered_class_at(&["java", "lang", "CharSequence"]);
+        }
+        if self.b.comparable.is_none() {
+            self.b.comparable = self.entered_class_at(&["java", "lang", "Comparable"]);
+        }
     }
 
     /// Acts on the std files entered late by any worker since this worker last looked: the

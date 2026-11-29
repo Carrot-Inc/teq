@@ -700,8 +700,14 @@ impl<'a> Worker<'a> {
     fn common_base_with_disjoint_args(&mut self, a: TypeId, b: TypeId, c1: ClassId, c2: ClassId, depth: u32, pending: &mut Vec<(TypeId, TypeId)>) -> bool {
         self.complete_class(c1);
         self.complete_class(c2);
-        let bases2: Vec<ClassId> = self.syms.class(c2).base_types.iter().map(|&(b, _)| b).collect();
-        let common: Vec<ClassId> = self.syms.class(c1).base_types.iter().map(|&(b, _)| b).filter(|b| bases2.contains(b)).collect();
+        let mut bases2: Vec<ClassId> = self.syms.class(c2).base_types.iter().map(|&(b, _)| b).collect();
+        if c2 == self.b.string {
+            bases2.extend(self.string_interfaces().map(|(b, _)| b));
+        }
+        let mut common: Vec<ClassId> = self.syms.class(c1).base_types.iter().map(|&(b, _)| b).filter(|b| bases2.contains(b)).collect();
+        if c1 == self.b.string {
+            common.extend(self.string_interfaces().map(|(b, _)| b).filter(|b| bases2.contains(b)));
+        }
         for &bc in &common {
             if self.syms.class(bc).tparams.is_empty() || common.iter().any(|&other| other != bc && self.class_derives(other, bc)) {
                 continue;
@@ -788,7 +794,7 @@ impl<'a> Worker<'a> {
             return true;
         }
         self.complete_class(sub);
-        self.typer_derives(sub, sup)
+        self.typer_derives(sub, sup) || (sub == self.b.string && self.string_interfaces().any(|(base, _)| base == sup))
     }
 
     pub(super) fn is_final_class(&self, c: ClassId) -> bool {

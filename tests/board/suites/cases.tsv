@@ -2252,6 +2252,33 @@ marker_traits	pass	-
 match_abstract_member_type	pass	-	
 match_alias_declared_bound	pass	-	
 match_cases_in_interpolation_braces	pass	-	
+match_disjoint_arr_plain_cloneable	fail	-	< 2
+match_disjoint_arr_plain_integer	pass	-	
+match_disjoint_arr_plain_js_iterable	fail	-	< 1
+match_disjoint_arr_plain_runnable	pass	-	
+match_disjoint_arr_plain_serializable	fail	-	< 2
+match_disjoint_arr_runnable	pass	-	
+match_disjoint_arr_union_cloneable_sig	pass	-	
+match_disjoint_arr_union_js_iterable	pass	-	
+match_disjoint_char_sequence_exhaustivity	pass	-	
+match_disjoint_control	pass	-	
+match_disjoint_fin_alone	pass	-	
+match_disjoint_lit_plain_char_sequence	pass	-	
+match_disjoint_rev_runnable_arr	pass	-	
+match_disjoint_rev_runnable_str	pass	-	
+match_disjoint_str_comparable_int	pass	-	
+match_disjoint_str_integer	pass	-	
+match_disjoint_str_plain_char_sequence	pass	-	
+match_disjoint_str_plain_comparable	pass	-	
+match_disjoint_str_plain_constable	fail	-	< 2
+match_disjoint_str_plain_constant_desc	fail	-	< 2
+match_disjoint_str_plain_integer	pass	-	
+match_disjoint_str_plain_runnable	pass	-	
+match_disjoint_str_plain_serializable	fail	-	< 2
+match_disjoint_str_rev_char_sequence_sig	pass	-	
+match_disjoint_str_runnable	pass	-	
+match_disjoint_str_runnable_sig	pass	-	
+match_disjoint_str_union_char_sequence_sig	pass	-	
 match_nested_bound	pass	-	
 match_reduction_stack	pass	-	
 match_type_case_and_line	pass	-	

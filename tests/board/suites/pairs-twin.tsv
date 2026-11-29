@@ -2200,6 +2200,33 @@ cases/marker_traits	cannot run	-	no leg builds
 cases/match_abstract_member_type	pass	-	
 cases/match_alias_declared_bound	pass	-	
 cases/match_cases_in_interpolation_braces	pass	-	
+cases/match_disjoint_arr_plain_cloneable	pass	-	
+cases/match_disjoint_arr_plain_integer	pass	-	
+cases/match_disjoint_arr_plain_js_iterable	cannot run	-	no leg builds
+cases/match_disjoint_arr_plain_runnable	pass	-	
+cases/match_disjoint_arr_plain_serializable	pass	-	
+cases/match_disjoint_arr_runnable	pass	-	
+cases/match_disjoint_arr_union_cloneable_sig	pass	-	
+cases/match_disjoint_arr_union_js_iterable	pass	-	
+cases/match_disjoint_char_sequence_exhaustivity	pass	-	
+cases/match_disjoint_control	pass	-	
+cases/match_disjoint_fin_alone	pass	-	
+cases/match_disjoint_lit_plain_char_sequence	pass	-	
+cases/match_disjoint_rev_runnable_arr	pass	-	
+cases/match_disjoint_rev_runnable_str	pass	-	
+cases/match_disjoint_str_comparable_int	pass	-	
+cases/match_disjoint_str_integer	pass	-	
+cases/match_disjoint_str_plain_char_sequence	pass	-	
+cases/match_disjoint_str_plain_comparable	pass	-	
+cases/match_disjoint_str_plain_constable	cannot run	-	no leg builds
+cases/match_disjoint_str_plain_constant_desc	cannot run	-	no leg builds
+cases/match_disjoint_str_plain_integer	pass	-	
+cases/match_disjoint_str_plain_runnable	pass	-	
+cases/match_disjoint_str_plain_serializable	cannot run	-	no leg builds
+cases/match_disjoint_str_rev_char_sequence_sig	pass	-	
+cases/match_disjoint_str_runnable	pass	-	
+cases/match_disjoint_str_runnable_sig	pass	-	
+cases/match_disjoint_str_union_char_sequence_sig	pass	-	
 cases/match_nested_bound	pass	-	
 cases/match_reduction_stack	pass	-	
 cases/match_type_case_and_line	pass	-	

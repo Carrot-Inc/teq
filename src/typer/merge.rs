@@ -1697,6 +1697,8 @@ impl Remap {
             &mut b.value_of,
             &mut b.selectable,
             &mut b.number,
+            &mut b.char_sequence,
+            &mut b.comparable,
             &mut b.js_dynamic,
             &mut b.throwable,
             &mut b.js_exception,
