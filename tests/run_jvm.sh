@@ -28,6 +28,7 @@
 # naming it that the gate fails.
 # The underlying-value selection keeps its operand's line in the method's LineNumberTable (underlying_line/list.sh).
 # The wide branch in Wide.f skips its then arm with a wide jump (wide_branch/list.sh).
+# A frame's locals end at the last slot holding a value (frame_locals_end_at_a_value/list.sh, listed from scalac's class files).
 # Several tests run at once (JOBS, by default the number of cores).
 # `--java-output-version=N` writes the class files for that Java release in the place of the
 # default, against the same list.
@@ -449,6 +450,7 @@ elif [ -z "$VERSION" ]; then
   case_listing equality_helper_initialization || status=1
   case_listing underlying_line || status=1
   case_listing wide_branch || status=1
+  case_listing frame_locals_end_at_a_value || status=1
   final_select || status=1
   byname_ctor || status=1
   synchronized_shape || status=1

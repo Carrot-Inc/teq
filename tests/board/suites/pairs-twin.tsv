@@ -1001,6 +1001,7 @@ cases/forward_reference_accepted	pass	-
 cases/forward_reference_quoted_class	pass	-	
 cases/fractional_equals_method	pass	-	
 cases/frame_layouts	pass	-	
+cases/frame_locals_end_at_a_value	pass	-	
 cases/function_class_name_field	pass	-	
 cases/function_conversions	pass	-	
 cases/function_parent	pass	-	

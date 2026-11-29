@@ -850,7 +850,12 @@ impl Code {
             for f in frames {
                 let delta = (f.offset as i64 - previous - 1) as u16;
                 previous = f.offset as i64;
-                let locals: Vec<VT> = f.locals.iter().copied().filter(|t| *t != VT::Top2).collect();
+                let mut locals: Vec<VT> = f.locals.iter().copied().filter(|t| *t != VT::Top2).collect();
+                // A frame's locals end at the last slot that holds a value: a slot taken and not stored yet is no
+                // entry, as in scalac's class files (its frames are ASM's, which drop a frame's trailing tops).
+                while locals.last() == Some(&VT::Top) {
+                    locals.pop();
+                }
                 let common = before.iter().zip(&locals).take_while(|(a, b)| a == b).count();
                 let appended = locals.len() - common;
                 let chopped = before.len() - common;

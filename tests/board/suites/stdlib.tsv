@@ -1008,6 +1008,7 @@ forward_reference_accepted	pass	-
 forward_reference_quoted_class	pass	-	
 fractional_equals_method	pass	-	
 frame_layouts	pass	-	
+frame_locals_end_at_a_value	pass	-	
 function_class_name_field	pass	-	
 function_conversions	pass	-	
 function_parent	pass	-	
