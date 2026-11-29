@@ -39,12 +39,19 @@ pub enum ThisValue {
     Slot(ErasedType),
 }
 
+/// How the demand for a value class opens a possibly null box (Erasure.scala 292-317, 739-759).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum Opening {
+    Ordinary,
+    Direct,
+}
+
 /// How the value a node left is brought to the type wanted: one decision (`Gen::fit`), read
 /// by the lowering.
-pub enum Fit {
-    /// A value class's value, its box made or opened (`Gen::lower_value_class`), a null tested
-    /// for where the flag is set.
-    ValueClass(ClassId, TList, bool),
+pub(super) enum Fit {
+    /// A value class's value, its box made or opened (`Gen::lower_value_class`), with the opening
+    /// mode of the demand.
+    ValueClass(ClassId, TList, Opening),
     /// Through the type the typer recorded, where it knows more than the erased signature.
     Through(ErasedType),
     Direct,
@@ -757,9 +764,6 @@ pub struct Gen<'a> {
     /// The first method of each class of the unit whose code passed what a jump of the pass reaches
     /// (`Code::finish`): its class, its name, its descriptor and its definition where the writer knows it.
     pub too_large_methods: Vec<(Rc<str>, Option<(crate::source::FileId, crate::source::Span)>, String, String, Option<(crate::source::FileId, crate::source::Span)>)>,
-    /// The receiver of a value class's parameter selected (`missing[V].u`), which is unboxed
-    /// through the box's accessor without the null test (`vc_field_read`).
-    pub(super) vc_select: Option<TExprId>,
     /// The expansions of applied aliases (`alias_expansion`).
     alias_expansions: std::cell::RefCell<FxMap<(AliasId, TList), TypeId>>,
     /// The type parameters whose bounds are being erased, which a bound that names its own
@@ -840,7 +844,6 @@ impl<'a> Gen<'a> {
             checked_methods: FxMap::default(),
             writing_forwarders: false,
             too_large_methods: Vec::new(),
-            vc_select: None,
             alias_expansions: Default::default(),
             erasing_params: Vec::new(),
         }
@@ -2327,7 +2330,7 @@ impl<'a> Gen<'a> {
     pub(super) fn lower_to_sym(&mut self, value: LirId, from: &ErasedType, s: SymId) -> (LirId, ErasedType) {
         let declared = self.sym_type(s);
         let to = match self.sym_value_class(s) {
-            Some((c, args)) => self.lower_value_class(value, from, c, args, true, &declared, None),
+            Some((c, args)) => self.lower_value_class(value, from, c, args, Opening::Ordinary, &declared, None),
             None => self.lower_adapt(value, from, &declared),
         };
         (to, declared)
@@ -2337,7 +2340,7 @@ impl<'a> Gen<'a> {
     /// is boxed where a reference is wanted (a case class's `productElement` of a field of one).
     pub(super) fn lower_adapt_from_sym(&mut self, value: LirId, s: SymId, from: &ErasedType, want: &ErasedType) -> LirId {
         match self.sym_value_class(s) {
-            Some((class, args)) => self.lower_value_class(value, from, class, args, true, want, None),
+            Some((class, args)) => self.lower_value_class(value, from, class, args, Opening::Ordinary, want, None),
             None => self.lower_adapt(value, from, want),
         }
     }
@@ -2352,11 +2355,11 @@ impl<'a> Gen<'a> {
     }
 
     /// What bringing a value of the value class `c` applied to `args`, left as `t`, to `want` takes:
-    /// a boxed one is opened, after a null test where `null_safe` and the value is not statically
+    /// a boxed one is opened, after a null test in ordinary mode where the value is not statically
     /// the box, as dotty's `Boxing.unbox` opens a tree that is no subtype of the class (`Erasure.scala`
     /// 292-317 at 3.8.4); the underlying value is boxed where a reference other than the class's
     /// erasure is wanted (a type parameter, `Any`, a trait the class extends).
-    fn vc_form(&mut self, c: ClassId, args: TList, t: &ErasedType, want: &ErasedType, null_safe: bool) -> VcForm {
+    fn vc_form(&mut self, c: ClassId, args: TList, t: &ErasedType, want: &ErasedType, opening: Opening) -> VcForm {
         // A value dropped is adapted to nothing (dotty adapts toward a consumer alone,
         // `Erasure.Boxing.adaptToType`): a cast to the class whose value is dropped tests nothing.
         if *want == ErasedType::V {
@@ -2376,7 +2379,7 @@ impl<'a> Gen<'a> {
             // 392-393) and unboxes only toward an `ErasedValueType` (399-400), where the null branch is
             // (292-317).
             (false, true) => VcForm::Adapt,
-            (false, false) => VcForm::Open { null_safe: null_safe && *t != self.class_type(c) },
+            (false, false) => VcForm::Open { null_safe: opening == Opening::Ordinary && *t != self.class_type(c) },
         }
     }
 
@@ -2385,8 +2388,8 @@ impl<'a> Gen<'a> {
     /// value (`Gen::lower_vc_box`), a box opened by its accessor (`Gen::lower_vc_unbox`), and with
     /// the null test, `Gen::lower_vc_open_null_safe`. `of` is the expression of the typed IR
     /// `value` was lowered from, where there is one.
-    pub(super) fn lower_value_class(&mut self, value: LirId, from: &ErasedType, c: ClassId, args: TList, null_safe: bool, want: &ErasedType, of: Option<TExprId>) -> LirId {
-        match self.vc_form(c, args, from, want, null_safe) {
+    pub(super) fn lower_value_class(&mut self, value: LirId, from: &ErasedType, c: ClassId, args: TList, opening: Opening, want: &ErasedType, of: Option<TExprId>) -> LirId {
+        match self.vc_form(c, args, from, want, opening) {
             VcForm::Adapt => self.lower_adapt(value, from, want),
             VcForm::Box(u) => {
                 let underlying = self.lower_adapt(value, from, &u);
@@ -3536,12 +3539,10 @@ impl<'a> Gen<'a> {
         self.cx.input.prog.self_call(tail.sym, tail.params.len(), e)
     }
 
-    pub(super) fn fit(&mut self, e: TExprId, t: &ErasedType, want: &ErasedType) -> Fit {
+    pub(super) fn fit(&mut self, e: TExprId, t: &ErasedType, want: &ErasedType, opening: Opening) -> Fit {
         if let Some((c, args)) = self.expr_value_class(e) {
             if *t != ErasedType::V {
-                // A selection of the class's parameter (`Gen::lower_field_read`) opens the box with
-                // no null test.
-                return Fit::ValueClass(c, args, self.vc_select != Some(e));
+                return Fit::ValueClass(c, args, opening);
             }
         }
         // The typer knows more than the erased signature: `xs.head` of a `List[Int]`. A

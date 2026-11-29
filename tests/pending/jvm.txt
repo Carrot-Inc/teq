@@ -256,6 +256,9 @@ typer_state_macro_info	output
 union_erasure_bases	backend
 value_class_local_class_capture_field_types	output
 value_class_local_class_capture_serializable	exception
+value_class_opening_ordinary_widened	output; returning the widened value prints 7 where the cast to B should fail
+value_class_opening_outer	exception; reading the default argument casts the enclosing instance to Long and throws ClassCastException where the value should be 6
+value_class_opening_widened	output; reading the field through the widened intersection prints 7 where the cast to B should fail
 value_class_right_assoc_companion_load_order	output; queued: the row "an infix right-associative call's left operand left unlifted": the companion's load against the operands, turned by the clause swap
 value_class_right_assoc_infix_object_path	output; queued: the row "an infix right-associative call's left operand left unlifted": the companion's load against an operand that reads an object, turned by the clause swap
 vector_retention	compile

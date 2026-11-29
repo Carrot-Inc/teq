@@ -3693,6 +3693,14 @@ value_class_local_class_capture_field_types	fail	-	compile
 value_class_local_class_capture_serializable	fail	-	compile
 value_class_local_default_read_in_super_argument	pass	-	
 value_class_null_string_this_in_local_class	pass	-	
+value_class_opening_alternate_qualifier	fail	-	unsupported
+value_class_opening_branches	fail	-	exception
+value_class_opening_jar_signature	pass	-	
+value_class_opening_literal_null	fail	-	exception
+value_class_opening_ordinary_widened	fail	-	output
+value_class_opening_outer	pass	-	
+value_class_opening_tuple	pass	-	
+value_class_opening_widened	fail	-	output
 value_class_renamed_equality	pass	-	
 value_class_repr_bound_bridge	pass	-	
 value_class_repr_extractor	pass	-	

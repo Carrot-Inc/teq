@@ -35,3 +35,11 @@ trait Named:
 class BoundBox[T <: Named](t: T):
   def get: T = t
   def put(x: T): String = "box " + x.name
+
+type Payload[A] = A
+class Aliased[A](val x: Payload[A]) extends AnyVal
+class Cell[A](val x: A) extends AnyVal
+
+object ReferenceSlots:
+  def aliased(x: Aliased[String]): Aliased[String] = x
+  def bounded(x: Cell[? <: CharSequence]): Cell[? <: CharSequence] = x

@@ -582,6 +582,13 @@ value_class_library_equality	error: cannot resolve import: unieq not found
 value_class_library_equality_called	error: cannot resolve import: unieq not found
 value_class_local_class_capture_field_types	TypeError: $getClass(...).getDeclaredFields is not a function
 value_class_local_class_capture_serializable	error: not supported on JavaScript: class ObjectOutputStream java.io.ObjectOutputStream (a Java definition without an implementation in the
+value_class_opening_alternate_qualifier	error: cannot resolve import: cell not found
+value_class_opening_branches	TypeError: Cannot read properties of null (reading 'value')
+value_class_opening_jar_signature	error: cannot resolve import: erasure not found
+value_class_opening_literal_null	TypeError: Cannot read properties of null (reading 'value')
+value_class_opening_ordinary_widened	output differs: returning the widened value prints A@7 where the cast to B should fail.
+value_class_opening_tuple	TypeError: Cannot read properties of undefined (reading 'value')
+value_class_opening_widened	output differs: reading the field through the widened intersection prints () where the cast to B should fail.
 value_class_right_assoc_companion_load_order	the companion's load against the operands; queued: the row "an infix right-associative call's left operand left unlifted", turned by the clause swap
 value_class_right_assoc_infix_object_path	the companion's load against an operand that reads an object; queued: the row "an infix right-associative call's left operand left unlifted", turned by the clause swap
 view_import_renamed_prefixes	error: type mismatch: found 1, required Box[Int]

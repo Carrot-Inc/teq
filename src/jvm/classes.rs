@@ -1709,7 +1709,7 @@ impl<'a> Gen<'a> {
         self.hold_member(MethodFlags::PUBLIC, name, &method_desc(&own, ret), &typed, ret.clone(), &[], site, "value class box's forwarder", |g| {
             let receiver = g.lir.module(&module);
             let instance = g.lir.this(this.clone());
-            let mut args = vec![g.lower_value_class(instance, &this, c, EMPTY_LIST, false, &u, None)];
+            let mut args = vec![g.lower_value_class(instance, &this, c, EMPTY_LIST, Opening::Direct, &u, None)];
             for i in 0..own.len() {
                 args.push(g.param(i));
             }
@@ -1861,13 +1861,13 @@ impl<'a> Gen<'a> {
             for (i, (from, to)) in bm.params.iter().zip(&m.params).enumerate() {
                 let given = g.param(i);
                 args.push(match declared.get(i).and_then(|&t| g.value_class_type(t)) {
-                    Some((c, vargs)) => g.lower_value_class(given, from, c, vargs, true, to, None),
+                    Some((c, vargs)) => g.lower_value_class(given, from, c, vargs, Opening::Ordinary, to, None),
                     None => g.lower_adapt(given, from, to),
                 });
             }
             let result = g.lir.call(&target, receiver, &args);
             let result = match g.value_class_type(declared_ret) {
-                Some((c, vargs)) if m.ret != ErasedType::V => g.lower_value_class(result, &m.ret, c, vargs, true, &bm.ret, None),
+                Some((c, vargs)) if m.ret != ErasedType::V => g.lower_value_class(result, &m.ret, c, vargs, Opening::Ordinary, &bm.ret, None),
                 _ => g.lower_adapt(result, &m.ret, &bm.ret),
             };
             g.lir.ret(result)

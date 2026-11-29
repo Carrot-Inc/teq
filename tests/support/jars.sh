@@ -1293,6 +1293,8 @@ jar_of() {
     nestedcompanion-lib) nestedcompanion_lib_jar ;;
     javareview-lib) javareview_lib_jar ;;
     hiddenowner-lib) hidden_owner_jar ;;
+    valuequalifier-lib) scalac_trait_jar valuequalifier ;;
+    valuequalifier-scalac) scalac_use_jar valuequalifier valuequalifier-lib ;;
     bridgetrait-lib) bridge_trait_jar ;;
     inlineabi-v1) inline_abi_jar v1 ;;
     inlineabi-v2) inline_abi_jar v2 ;;

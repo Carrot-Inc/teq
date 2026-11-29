@@ -3620,6 +3620,12 @@ cases/value_class_local_class_capture_field_types	pass	-
 cases/value_class_local_class_capture_serializable	pass	-	
 cases/value_class_local_default_read_in_super_argument	pass	-	
 cases/value_class_null_string_this_in_local_class	pass	-	
+cases/value_class_opening_branches	pass	-	
+cases/value_class_opening_literal_null	pass	-	
+cases/value_class_opening_ordinary_widened	pass	-	
+cases/value_class_opening_outer	pass	-	
+cases/value_class_opening_tuple	pass	-	
+cases/value_class_opening_widened	pass	-	
 cases/value_class_renamed_equality	pass	-	
 cases/value_class_repr_bound_bridge	pass	-	
 cases/value_class_repr_extractor	pass	-	

@@ -3,7 +3,7 @@
 //! nested `if`s.
 
 use crate::lir::{Catch, Caught, Comparing, ErasedType, ExceptionHandler, Invoke, Kind, LabelId, LirId, MethodRef, Refusal, Relation, TempId};
-use super::gen::{Gen, MAX_TUPLE_ARITY};
+use super::gen::{Gen, Opening, MAX_TUPLE_ARITY};
 use super::names::*;
 use super::Helper;
 use crate::tir::*;
@@ -365,7 +365,7 @@ impl<'a> Gen<'a> {
     fn lower_temp_as(&mut self, temp: TempId, ty: &ErasedType, want: &ErasedType) -> LirId {
         let value = self.lir.push(Kind::Temp(temp), ty.clone());
         match self.vc_temps.get(&temp) {
-            Some(&(class, args)) if want.is_ref() => self.lower_value_class(value, ty, class, args, false, want, None),
+            Some(&(class, args)) if want.is_ref() => self.lower_value_class(value, ty, class, args, Opening::Direct, want, None),
             _ => self.lower_adapt(value, ty, want),
         }
     }
@@ -526,7 +526,7 @@ impl<'a> Gen<'a> {
                         Some(v) => {
                             let local = self.lir.push(Kind::Local(*v), e.clone());
                             match self.sym_value_class(*v).filter(|_| n > 1) {
-                                Some((c, args)) => self.lower_value_class(local, e, c, args, false, &tuple_elems[k], None),
+                                Some((c, args)) => self.lower_value_class(local, e, c, args, Opening::Direct, &tuple_elems[k], None),
                                 None => local,
                             }
                         }
@@ -648,7 +648,7 @@ impl<'a> Gen<'a> {
         let (init, declared) = match self.sym_value_class(sym) {
             Some((c, args)) => {
                 let declared = self.sym_type(sym);
-                (self.lower_value_class(read, &object, c, args, false, &declared, None), declared)
+                (self.lower_value_class(read, &object, c, args, Opening::Direct, &declared, None), declared)
             }
             None => self.lower_to_sym(read, &object, sym),
         };

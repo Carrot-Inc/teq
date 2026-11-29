@@ -285,6 +285,11 @@ value_class_field_constant_if	output
 value_class_intersection_upcast	output
 value_class_local_class_capture_field_types	compile
 value_class_local_class_capture_serializable	compile
+value_class_opening_alternate_qualifier	unsupported
+value_class_opening_branches	exception
+value_class_opening_literal_null	exception
+value_class_opening_ordinary_widened	output; returning the widened value prints A@7 where the cast to B should fail
+value_class_opening_widened	output; reading the field through the widened intersection prints null where the cast to B should fail
 value_class_right_assoc_companion_load_order	output; queued: the row "an infix right-associative call's left operand left unlifted": the companion's load against the operands, turned by the clause swap
 value_class_right_assoc_infix_object_path	output; queued: the row "an infix right-associative call's left operand left unlifted": the companion's load against an operand that reads an object, turned by the clause swap
 value_companion_strings	compile

@@ -4,7 +4,7 @@
 //! written is the output's bytes.
 
 use crate::lir::{Arith, Capture, Cast, Catch, Caught, Comparing, ErasedType, ExceptionHandler, Failure, FieldRole, Invoke, Kind, LiftedFrom, LiftedShape, LirId, List, MethodRef, ParamRole, Place, Refusal, Relation, Report, TempId};
-use super::gen::{rank_type, CallRoute, CallSite, CaptureArgument, CtorArguments, CtorDefault, DefaultRoute, ExtensionRoute, Extras, FieldRoute, Fit, Gen, GetterArgument, Held, HeldIn, NewRoute, PassedCapture, Referenced, ResolvedSite, ReturnTarget, StaticCallRoute, StaticRoute, SuperArguments, ThisValue, ViaArguments, ViaRoute};
+use super::gen::{rank_type, CallRoute, CallSite, CaptureArgument, CtorArguments, CtorDefault, DefaultRoute, ExtensionRoute, Extras, FieldRoute, Fit, Gen, GetterArgument, Held, HeldIn, NewRoute, Opening, PassedCapture, Referenced, ResolvedSite, ReturnTarget, StaticCallRoute, StaticRoute, SuperArguments, ThisValue, ViaArguments, ViaRoute};
 use super::lifted::Placed;
 use super::names::*;
 use super::Helper;
@@ -85,7 +85,11 @@ impl<'a> Gen<'a> {
 
     /// `e` brought to the type `want`.
     pub(super) fn lower_expr(&mut self, e: TExprId, want: &ErasedType) -> LirId {
-        let (id, forwarded) = self.lower_marked(e, want);
+        self.lower_expr_in(e, want, Opening::Ordinary)
+    }
+
+    fn lower_expr_in(&mut self, e: TExprId, want: &ErasedType, opening: Opening) -> LirId {
+        let (id, forwarded) = self.lower_marked(e, want, opening);
         let node = self.lir.node(id);
         // A jump where a value is wanted takes its arguments' positions: the operands it drops
         // under it are its place's.
@@ -133,17 +137,17 @@ impl<'a> Gen<'a> {
         self.lir.seq(&stmts, failure)
     }
 
-    fn lower_marked(&mut self, e: TExprId, want: &ErasedType) -> (LirId, bool) {
+    fn lower_marked(&mut self, e: TExprId, want: &ErasedType, opening: Opening) -> (LirId, bool) {
         let prog = self.cx.input.prog;
         if want.is_ref() {
             if let Some(wider) = self.widened_branches(e) {
-                let inner = self.lower_expr(e, &wider);
+                let inner = self.lower_expr_in(e, &wider, opening);
                 return (self.lower_adapt(inner, &wider, want), false);
             }
         }
         let id = match prog.expr(e) {
-            TExpr::Block(stmts, res) => self.lower_block(stmts, res, want),
-            TExpr::If(c, t, els) => self.lower_if(c, t, els, want),
+            TExpr::Block(stmts, res) => self.lower_block(stmts, res, want, opening),
+            TExpr::If(c, t, els) => self.lower_if(c, t, els, want, opening),
             TExpr::Match(scrut, _) => {
                 crate::tir::matcher::check(prog, crate::tir::matcher::Owner::Match(e), "jvm match");
                 self.lower_match(scrut, crate::tir::matcher::Owner::Match(e), Some(want))
@@ -195,8 +199,8 @@ impl<'a> Gen<'a> {
                     return (node, forwarded);
                 }
                 let t = self.lir.ty(node).clone();
-                let adapted = match self.fit_lowered(e, &t, want) {
-                    Fit::ValueClass(class, args, null_safe) => self.lower_value_class(node, &t, class, args, null_safe, want, Some(e)),
+                let adapted = match self.fit_lowered(e, &t, want, opening) {
+                    Fit::ValueClass(class, args, opening) => self.lower_value_class(node, &t, class, args, opening, want, Some(e)),
                     Fit::Through(s) => {
                         let through = self.lower_adapt(node, &t, &s);
                         self.lower_adapt(through, &s, want)
@@ -212,15 +216,15 @@ impl<'a> Gen<'a> {
     /// `Gen::fit` for a node the lowering made: besides, the underlying value of a class with an outer wanted as
     /// the class (a method's default getter called on its box) is boxed as the class, as master writes it
     /// (`Cx::vc_with_outer`).
-    fn fit_lowered(&mut self, e: TExprId, t: &ErasedType, want: &ErasedType) -> Fit {
-        let fit = self.fit(e, t, want);
+    fn fit_lowered(&mut self, e: TExprId, t: &ErasedType, want: &ErasedType, opening: Opening) -> Fit {
+        let fit = self.fit(e, t, want, opening);
         if matches!(fit, Fit::ValueClass(..)) || t.is_ref() || *t == ErasedType::V {
             return fit;
         }
         let cx = self.cx;
         match want {
             ErasedType::L(name) | ErasedType::Underlying(name) => match cx.class_named(name).filter(|&c| cx.vc_with_outer(c)) {
-                Some(c) => Fit::ValueClass(c, crate::types::EMPTY_LIST, false),
+                Some(c) => Fit::ValueClass(c, crate::types::EMPTY_LIST, Opening::Direct),
                 None => fit,
             },
             _ => fit,
@@ -513,30 +517,11 @@ impl<'a> Gen<'a> {
         }
     }
 
-    /// The expression a selection reads its member on, as dotty's `FirstTransform` leaves the
-    /// qualifier `r`: a block's result, and the branch an `if` over a constant takes
-    /// (`Gen::reduced_condition`), each as far as they go.
-    fn selected_operand(&self, r: TExprId) -> TExprId {
-        let prog = self.cx.input.prog;
-        let mut operand = r;
-        loop {
-            operand = match prog.expr(operand) {
-                TExpr::Block(_, res) => res,
-                TExpr::If(c, t, els) => match (self.reduced_condition(c), els) {
-                    (Reduced::Constant(true, _), _) => t,
-                    (Reduced::Constant(false, _), Some(e)) => e,
-                    _ => return operand,
-                },
-                _ => return operand,
-            };
-        }
-    }
-
     /// The branch an `if` over a constant takes, alone (`FirstTransform.transformIf`); none is
     /// `()` at the type wanted.
-    fn lower_taken(&mut self, branch: Option<TExprId>, want: &ErasedType) -> LirId {
+    fn lower_taken(&mut self, branch: Option<TExprId>, want: &ErasedType, opening: Opening) -> LirId {
         match branch {
-            Some(b) => self.lower_expr(b, want),
+            Some(b) => self.lower_expr_in(b, want, opening),
             None => {
                 let nothing = self.lir.push(Kind::Unit, ErasedType::V);
                 self.lower_adapt(nothing, &ErasedType::V, want)
@@ -705,9 +690,9 @@ impl<'a> Gen<'a> {
 
     /// A conditional whose value is wanted at `want`: each branch is brought to it; one with no
     /// `else` leaves the unit value where a value is wanted.
-    fn lower_if(&mut self, c: TExprId, t: TExprId, els: Option<TExprId>, want: &ErasedType) -> LirId {
+    fn lower_if(&mut self, c: TExprId, t: TExprId, els: Option<TExprId>, want: &ErasedType, opening: Opening) -> LirId {
         if let Reduced::Constant(v, _) = self.reduced_condition(c) {
-            return self.lower_taken(if v { Some(t) } else { els }, want);
+            return self.lower_taken(if v { Some(t) } else { els }, want, opening);
         }
         let cond = self.lower_cond(c);
         let (then, otherwise) = match els {
@@ -877,11 +862,11 @@ impl<'a> Gen<'a> {
     }
 
     /// A block, its statements lowered (`Gen::lower_block_statements`), its result at `want`.
-    fn lower_block(&mut self, stmts: ListRef, res: TExprId, want: &ErasedType) -> LirId {
+    fn lower_block(&mut self, stmts: ListRef, res: TExprId, want: &ErasedType, opening: Opening) -> LirId {
         let prog = self.cx.input.prog;
         let nodes = self.lower_block_statements(stmts);
         // The pure result of an ascribed block that is a statement is not evaluated (`Program::removed_bits`).
-        let result = if *want == ErasedType::V && prog.is_removed(res) { self.lir.push(Kind::Unit, ErasedType::V) } else { self.lower_expr(res, want) };
+        let result = if *want == ErasedType::V && prog.is_removed(res) { self.lir.push(Kind::Unit, ErasedType::V) } else { self.lower_expr_in(res, want, opening) };
         let stmts = self.lir.list(&nodes);
         self.lir.push(Kind::Block { stmts, result }, want.clone())
     }
@@ -2132,7 +2117,7 @@ impl<'a> Gen<'a> {
         let held = self.lir.ty(this).clone();
         let value = self.lower_adapt(this, &held, &u);
         let boxed = self.class_type(c);
-        self.lower_value_class(value, &u, c, EMPTY_LIST, false, &boxed, None)
+        self.lower_value_class(value, &u, c, EMPTY_LIST, Opening::Direct, &boxed, None)
     }
 
     /// The instance of the class `h` as the code holds it: an object's own, the instance the
@@ -2370,11 +2355,7 @@ impl<'a> Gen<'a> {
             // match's or a `try`'s branches are each adapted to the value class, a null to its zero.
             FieldRoute::Underlying(c) => {
                 let u = self.vc_underlying(c);
-                let operand = self.selected_operand(r);
-                let outer = self.vc_select.replace(operand);
-                let value = self.lower_expr(r, &u);
-                self.vc_select = outer;
-                value
+                self.lower_expr_in(r, &u, Opening::Direct)
             }
             FieldRoute::Own => {
                 let ty = self.sym_type(s);
