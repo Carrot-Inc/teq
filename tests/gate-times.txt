@@ -19,7 +19,7 @@
 # `head-wait` is no line: the seconds the shards past the builder's start their suites after the builder's shard
 # does (the builder builds the head, the others wait for its binary), by which the dealer starts their loads. It is
 # written from gates' lines (each shard's seconds less its suites'), --record keeping it as it is.
-cases 225
+cases 262
 cases@16 242
 errors 99
 # estimated: errors on sixteen CPUs, from its 115 s on eight by every measured line's ratio 0.89 (17 lines)
@@ -42,14 +42,13 @@ split.2/2 175
 # estimated: split.2/2 on sixteen CPUs, from its 166 s on eight by every measured line's ratio 0.89 (17 lines)
 split.2/2@16 148
 split-watch 674
-# estimated: split-watch on sixteen CPUs, from its 402 s on eight by every measured line's ratio 0.89 (17 lines)
-split-watch@16 357
+split-watch@16 450
 check-watch 19
 check-watch@16 28
 jvm-watch 329
-jvm-watch.1/2 202
+jvm-watch.1/2 301
 jvm-watch.1/2@16 199
-jvm-watch.2/2 199
+jvm-watch.2/2 264
 # estimated: jvm-watch.2/2 on sixteen CPUs, from its 234 s on eight by its family jvm's ratio 1.02 (1 lines)
 jvm-watch.2/2@16 239
 lsp 912
@@ -73,9 +72,8 @@ init-view 35
 init-view@16 35
 modules 392
 modules.1/2 773
-# estimated: modules.1/2 on sixteen CPUs, from its 534 s on eight by its family modules's ratio 0.59 (1 lines)
-modules.1/2@16 316
-modules.2/2 642
+modules.1/2@16 479
+modules.2/2 699
 modules.2/2@16 471
 right-assoc 110
 right-assoc-readers 1
@@ -96,7 +94,7 @@ default-getters 56
 tasty-exec 74
 # estimated: tasty-exec on sixteen CPUs, from its 57 s on eight by every measured line's ratio 0.89 (17 lines)
 tasty-exec@16 51
-analysis-bytes 323
+analysis-bytes 513
 # estimated: analysis-bytes on sixteen CPUs, from its 236 s on eight by every measured line's ratio 0.89 (17 lines)
 analysis-bytes@16 210
 classfile 30
@@ -104,7 +102,7 @@ classfile 30
 classfile@16 30
 classpath 150
 classpath@16 74
-stdlib 679
+stdlib 639
 # measured: stdlib on sixteen CPUs, in the gates of 25 Nov that preceded these rows
 stdlib@16 558
 app 20
@@ -118,7 +116,11 @@ jvm-21 147
 jvm-21@16 88
 # estimated: jvm-assertions, before a gate measured it: its two passes on sixteen CPUs at eight jobs (223 s by the
 # assertions binary, 40 s by the release, 25 Nov), and on eight CPUs the more for its build's minute beside them
-jvm-assertions 379
+jvm-assertions 421
+# estimated: array-classes (tests/array-classes/run.sh --tenth), 60 s before any gate has run it; kept off the kind
+# guest (-1) until a gate measures it there, as a line new to a kind is
+array-classes 60
+array-classes@guest -1
 jvm-assertions@16 270
 java-sources 14
 # measured: java-sources on sixteen CPUs, in the gates of 25 Nov that preceded these rows
@@ -190,13 +192,19 @@ gate-scripts@16 537
 # so a piece on eight CPUs takes about twice its time on sixteen or on a guest
 gate-scripts.1/3 576
 gate-scripts.1/3@16 311
-gate-scripts.1/3@guest 289
+# estimated: gate-scripts.1/3 on the kind guest, its piece as tests/support/piece-weights.txt now deals it (456 s
+# of the gate of 29 Nov's unit seconds); the next gate with --record writes its row
+gate-scripts.1/3@guest 456
 gate-scripts.2/3 576
 gate-scripts.2/3@16 311
-gate-scripts.2/3@guest 289
+# estimated: gate-scripts.2/3 on the kind guest, its piece as tests/support/piece-weights.txt now deals it (456 s
+# of the gate of 29 Nov's unit seconds); the next gate with --record writes its row
+gate-scripts.2/3@guest 456
 gate-scripts.3/3 576
 gate-scripts.3/3@16 311
-gate-scripts.3/3@guest 289
+# estimated: gate-scripts.3/3 on the kind guest, its piece as tests/support/piece-weights.txt now deals it (456 s
+# of the gate of 29 Nov's unit seconds); the next gate with --record writes its row
+gate-scripts.3/3@guest 456
 lila-export 30
 lila-compile 15
 lila-test 170
@@ -309,12 +317,13 @@ conversion-matrix@guest 6
 # seconds there (the later gate's where both ran one)
 dce@guest 1
 lsp.2/4@guest 300
-task@guest 244
+task@guest 282
+right-assoc@guest 86
 runner-classes@guest 1
 nir@guest 2
 app@guest 29
 std-entered@guest 0
-jvm@guest 89
+jvm@guest 123
 jvm-21@guest 80
 scala3-interp@guest 46
 kept-body-cut@guest 9
@@ -330,7 +339,7 @@ scala3-macros@guest 2
 products-twin.1/3 235
 products-twin.2/3 216
 products-twin.3/3 192
-classpath@guest 94
+classpath@guest 148
 cargo-test@guest 15
 lsp.3/4@guest 245
 jvm-watch.1/2@guest 303

@@ -57,38 +57,36 @@ lsp sourcesFailures 20
 lsp sourcesHeld 1
 lsp sourcesBackoff 12
 lsp sourcesPaths 9
-# tests/gate-scripts.sh's are each unit's seconds in one run of its three pieces on one machine of sixteen CPUs
-# (1289 s), the time from its body's start to the next unit's (the suite's own `each unit's seconds` line); driver-kind's
-# and outcomes' from a later such run, once the record's floor, the named programs' filter and the deleted tests'
-# entries had added their cells to them; driver-checks' from a run of the piece that held it on another machine of
-# sixteen CPUs; its driver's runs over stand-in machines are most of them. A unit of no seconds weighs 1.
-gate-scripts early 25
-gate-scripts pieces-lists 27
-gate-scripts pieces-stamps 71
+# tests/gate-scripts.sh's are each unit's seconds in the gate of stack eighty (29 Nov), its three pieces on three
+# machines of the kind guest (1369 s), the time from its body's start to the next unit's (the suite's own `each unit's
+# seconds` line); its driver's runs over stand-in machines are most of them. A unit of no seconds weighs 1.
+gate-scripts early 52
+gate-scripts pieces-lists 56
+gate-scripts pieces-stamps 107
 gate-scripts pieces-merge 1
-gate-scripts records 8
+gate-scripts records 9
 gate-scripts setup 1
-gate-scripts pieces-mutants 6
-gate-scripts driver-ship 35
-gate-scripts driver-unheld 9
-gate-scripts driver-record 79
-gate-scripts driver-wait 39
-gate-scripts driver-cpus 31
-gate-scripts driver-steps 62
+gate-scripts pieces-mutants 15
+gate-scripts driver-ship 56
+gate-scripts driver-unheld 12
+gate-scripts driver-record 83
+gate-scripts driver-wait 40
+gate-scripts driver-cpus 41
+gate-scripts driver-steps 87
 gate-scripts driver-checks 23
-gate-scripts driver-kind 330
-gate-scripts driver-off 47
-gate-scripts driver-guest-compare 83
-gate-scripts driver-holders 27
-gate-scripts driver-held-later 43
+gate-scripts driver-kind 105
+gate-scripts driver-off 58
+gate-scripts driver-guest-compare 99
+gate-scripts driver-holders 28
+gate-scripts driver-held-later 50
 gate-scripts driver-unnamed 9
 gate-scripts driver-without 31
 gate-scripts driver-two-holders 27
 gate-scripts driver-record-step 27
-gate-scripts driver-compare 139
-gate-scripts driver-pieces 30
+gate-scripts driver-compare 197
+gate-scripts driver-pieces 35
 gate-scripts board 2
 gate-scripts board-cap 71
-gate-scripts outcomes 22
-gate-scripts tools 4
-gate-scripts tail 3
+gate-scripts outcomes 39
+gate-scripts tools 5
+gate-scripts tail 2
