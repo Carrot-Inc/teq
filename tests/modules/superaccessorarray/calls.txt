@@ -1,0 +1,1 @@
+call superaccessorarray/Mixed toArray superaccessorarray/T toArray$ (Lsuperaccessorarray/T;[Ljava/lang/Object;)[Ljava/lang/Object; invokestatic

@@ -1,0 +1,3 @@
+call valuenestedgeneric/Use$ main valuenestedgeneric/Inner <init> (I)V invokespecial
+call valuenestedgeneric/Use$ main valuenestedgeneric/Api$ keep (Lvaluenestedgeneric/Inner;)Lvaluenestedgeneric/Inner; invokevirtual
+call valuenestedgeneric/Use$ main valuenestedgeneric/Inner n ()I invokevirtual

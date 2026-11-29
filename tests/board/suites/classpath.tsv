@@ -241,6 +241,7 @@ jvm/enum_ordinal_bound	pass	-
 jvm/enum_value_init_threads	pass	-	
 jvm/enum_value_order	pass	-	
 jvm/equals_can_equal	pass	-	
+jvm/erasureprimitivebound2	fail	-	< 17
 jvm/export_inherited_bridge	pass	-	
 jvm/form_codec_macro	pass	-	
 jvm/form_codec_macro_two	pass	-	
@@ -383,6 +384,7 @@ jvm/scala2_trait_volatile	pass	-
 jvm/scala2_traits_mixed	pass	-	
 jvm/scala2_traits_only	pass	-	
 jvm/scala2_traits_padded	pass	-	
+jvm/scala2intersection	pass	-	
 jvm/string_identity	pass	-	
 jvm/super_accessor_order	pass	-	
 jvm/tap_traverse_error_type	pass	-	

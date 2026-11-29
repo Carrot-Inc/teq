@@ -1,0 +1,3 @@
+call tags/erasurepure/Use$ main tags/erasurepure/Lib <init> ()V invokespecial
+call tags/erasurepure/Use$ main tags/erasurepure/Lib left (Ltags/erasurepure/Tag;)I invokevirtual
+call tags/erasurepure/Use$ main tags/erasurepure/Lib right (Ltags/erasurepure/Tag;)I invokevirtual

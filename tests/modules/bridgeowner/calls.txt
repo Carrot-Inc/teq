@@ -1,0 +1,4 @@
+call bridgeowner/Use$ direct bridgeowner/D get ()Ljava/lang/String; invokevirtual
+call bridgeowner/Use$ main bridgeowner/D <init> ()V invokespecial
+call bridgeowner/Use$ main bridgeowner/D <init> ()V invokespecial
+call bridgeowner/Use$ via bridgeowner/G get ()Ljava/lang/Object; invokeinterface

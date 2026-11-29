@@ -1,0 +1,2 @@
+call nestedaccessordollars/Use$package$ run nestedaccessordollars/Outer$Q$D <init> ()V invokespecial
+call nestedaccessordollars/Use$package$ run nestedaccessordollars/Outer$Q$D nestedaccessordollars$Outer$Q$Mid$$Inner$$inline$a$$b ()I invokevirtual

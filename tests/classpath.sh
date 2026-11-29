@@ -137,6 +137,14 @@ for src in tests/classpath/jvm/*.scala tests/classpath/jvm/*/; do
     | { grep -v '^WARNING: ' > "out/classpath/$name.actual" || true; }
   if [ "${PIPESTATUS[0]}" = 0 ] && diff -q "$expected" "out/classpath/$name.actual" > /dev/null; then
     if shown=$(diagnostics "out/classpath/$name.diagnostics" "$expected" "$src (jvm run)"); then
+      if [ -f "$src/calls.txt" ]; then
+        IFS=: read -ra producers <<< "$JARS_CP"
+        if ! detail=$(python3 tests/support/split-methods.py --check "$src/calls.txt" --sources "$src" "${producers[@]}" "out/classpath/$name.jar" 2>&1); then
+          said "jvm/$name" "FAIL $src (calls)" "$detail"
+          pending_fail "jvm/$name" "calls"
+          continue
+        fi
+      fi
       passed=$((passed + 1)); pending_pass "jvm/$name"
     else
       said "jvm/$name" "$shown"; pending_fail "jvm/$name" "the build's diagnostics"

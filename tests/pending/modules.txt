@@ -3,6 +3,12 @@ companionprivateequality	classes, subset, jvm-run, scalac-b, scalac-run, over-sc
 companionprivatenamed	classes, subset, jvm-run, scalac-b, scalac-run, over-scalac; queued: a companion's inline call of a private member, over the products and over a scalac-built library
 ctoraccess	ctoraccess bundle
 defaultsimpurereceiver	defaultsimpurereceiver js-run
+erasurearity23	erasurearity23 calls
+erasurebottomglb	erasurebottomglb calls
+erasureerasedformal	erasureerasedformal check-lean
+erasurenarrowconstant	erasurenarrowconstant subset
+erasureprefixbound	erasureprefixbound calls
+erasurepure	erasurepure check-lean
 exportinlinedefaults	exportinlinedefaults build
 exporttransparentdefault	exporttransparentdefault build
 functionxxl	functionxxl build
@@ -11,13 +17,17 @@ givenrankalias	givenrankalias over-scalac
 givenrankambiguous	givenrankambiguous over-scalac-errors
 inlineoverloadsequality	classes, subset, jvm-run, scalac-run; queued: two inaccessible overloads of one name called from inline methods, one accessor in the products
 inlineoverloadsnamed	classes, subset, jvm-run, scalac-run; queued: two inaccessible overloads of one name called from inline methods, one accessor in the products
+innersecondary	innersecondary bundle
 javasuperstable	javasuperstable bundle
 leanaliasowner	leanaliasowner scalac-lean-b
+literalaccessor	literalaccessor classes
 macroclausekinds	macroclausekinds build
 macroinlinearg	macroinlinearg build
 macrosuperseen	macrosuperseen build
 macrousingoverload	macrousingoverload scalac-b
 matchtypeinferred	matchtypeinferred build
+nestedaccessordecoy	nestedaccessordecoy classes
+nestedaccessordollars	nestedaccessordollars build
 overscalactraitvalwritten	overscalactraitvalwritten over-scalac-js
 parentargsread	parentargsread classes
 productserrorcall	productserrorcall diags
@@ -26,6 +36,9 @@ quote_pattern_outer_variable	quote_pattern_outer_variable subset
 stableconstructor	stableconstructor scalac-b
 stableparentargs	stableparentargs classes
 stableproductparent	stableproductparent classes
+superaccessorarray	superaccessorarray build
+superaccessoroverload	superaccessoroverload build
+targeterasure	targeterasure js-run
 traitsuperinlinedefault	traitsuperinlinedefault build
 unionarrays	unionarrays scalac-run
 unionlub	unionlub check

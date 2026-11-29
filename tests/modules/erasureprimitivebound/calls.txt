@@ -1,0 +1,2 @@
+call erasureprimitivebound/Use$ main erasureprimitivebound/Lib <init> ()V invokespecial
+call erasureprimitivebound/Use$ main erasureprimitivebound/Lib first ([I)I invokevirtual

@@ -1,0 +1,2 @@
+call targeterasure/Use$package$ run targeterasure/N$ texts (Lscala/collection/immutable/List;)Ljava/lang/String; invokevirtual
+call targeterasure/Use$package$ run targeterasure/N$ f (Lscala/collection/immutable/List;)Ljava/lang/String; invokevirtual

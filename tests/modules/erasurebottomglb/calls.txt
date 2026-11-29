@@ -1,0 +1,3 @@
+call erasurebottomglb/Use$ main erasurebottomglb/Lib <init> ()V invokespecial
+call erasurebottomglb/Use$ main erasurebottomglb/Lib left (Lscala/runtime/Null$;)I invokevirtual
+call erasurebottomglb/Use$ main erasurebottomglb/Lib right (Lscala/runtime/Null$;)I invokevirtual

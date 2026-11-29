@@ -1,0 +1,5 @@
+call erasurelubbases/Use$ main erasurelubbases/Lib <init> ()V invokespecial
+call erasurelubbases/Use$ main erasurelubbases/A <init> ()V invokespecial
+call erasurelubbases/Use$ main erasurelubbases/Lib ab (Lerasurelubbases/Right;)I invokevirtual
+call erasurelubbases/Use$ main erasurelubbases/B <init> ()V invokespecial
+call erasurelubbases/Use$ main erasurelubbases/Lib ba (Lerasurelubbases/Left;)I invokevirtual

@@ -1366,6 +1366,7 @@ jar_of() {
     sttp-shared-core-jvm) echo "$M2/com/softwaremill/sttp/shared/core_3/1.5.2/core_3-1.5.2.jar" ;;
     sttp-shared-ws-jvm) echo "$M2/com/softwaremill/sttp/shared/ws_3/1.5.2/ws_3-1.5.2.jar" ;;
     scala-collection-compat-jvm) echo "$M2/org/scala-lang/modules/scala-collection-compat_3/2.14.0/scala-collection-compat_3-2.14.0.jar" ;;
+    scala-library-213) echo "$M2/org/scala-lang/scala-library/2.13.18/scala-library-2.13.18.jar" ;;
     scala-library) echo "$M2/org/scala-lang/scala-library/3.8.4/scala-library-3.8.4.jar" ;;
     tasty-inspector) echo "$M2/org/scala-lang/scala3-tasty-inspector_3/3.8.4/scala3-tasty-inspector_3-3.8.4.jar" ;;
     scalajs-library) echo "$M2/org/scala-js/scalajs-library_2.13/1.22.0/scalajs-library_2.13-1.22.0.jar" ;;

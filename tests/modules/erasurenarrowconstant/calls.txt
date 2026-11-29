@@ -1,0 +1,3 @@
+call erasurenarrowconstant/Use$ main erasurenarrowconstant/Lib <init> ()V invokespecial
+call erasurenarrowconstant/Use$ main erasurenarrowconstant/Lib byte (B)B invokevirtual
+call erasurenarrowconstant/Use$ main erasurenarrowconstant/Lib short (S)S invokevirtual

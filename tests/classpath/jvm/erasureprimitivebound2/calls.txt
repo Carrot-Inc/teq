@@ -1,0 +1,2 @@
+call erasureprimitivebound2/Use$ main scala2lib/PrimitiveBound <init> ()V invokespecial
+call erasureprimitivebound2/Use$ main scala2lib/PrimitiveBound first (Ljava/lang/Object;)I invokevirtual

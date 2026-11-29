@@ -1,0 +1,2 @@
+call valuegenericabi/Use$ main valuegenericabi/Api$ add (Ljava/lang/Integer;)Ljava/lang/Integer; invokevirtual
+call valuegenericabi/Use$ main valuegenericabi/Api$ keep (Ljava/lang/Object;)Ljava/lang/Object; invokevirtual

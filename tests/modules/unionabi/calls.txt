@@ -1,0 +1,2 @@
+call unionabi/Use$ main unionabi/Both <init> ()V invokespecial
+call unionabi/Use$ main unionabi/Api$ keep (Ljava/lang/Object;)Ljava/lang/Object; invokevirtual

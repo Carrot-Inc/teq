@@ -1,0 +1,4 @@
+call nestedaccessordecoy/Use$package$ run nestedaccessordecoy/Outer$Q$D <init> ()V invokespecial
+call nestedaccessordecoy/Use$package$ run nestedaccessordecoy/Outer$Q$D nestedaccessordecoy$Outer$Q$Mid$$Inner$$inline$a$$b ()I invokevirtual
+call nestedaccessordecoy/Use$package$ run nestedaccessordecoy/Outer$Q$D b ()I invokevirtual
+call nestedaccessordecoy/Use$package$ run nestedaccessordecoy/Outer$Q$D nestedaccessordecoy$Outer$Q$Mid$$inline$Inner$$a$$b ()I invokevirtual

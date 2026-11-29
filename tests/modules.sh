@@ -92,6 +92,7 @@
 #            the split programs too, against their .expected); the interpreter builds and runs
 #            in one process, so a build's summary of unreported warnings is read apart from the
 #            program's lines (the whole build has the upstream's, the products build has not);
+#   calls    the split JVM client's invocations into upstream classes match calls.txt, when present;
 #   bundle   the two JavaScript builds byte-identical, as one file and split, in the development
 #            and the release output, and under each line of bundle-flags.txt; no string of
 #            absent.txt in either;
@@ -889,6 +890,11 @@ PY
       detail=""
       "$teq" compiler build --target jvm -o "$out/$name/whole.jar" --sourceroot "$dir" --classpath "$SL" "${all_srcs[@]}" > "$out/$name.run-whole.log" 2>&1 || { ok=0; detail="$(cat "$out/$name.run-whole.log")"; }
       "$teq" compiler build --target jvm -o "$out/$name/main.jar" --sourceroot "$(sroot "$down")" --classpath "$SL:$jdirs" "${down_srcs[@]}" > "$out/$name.run-split.log" 2>&1 || { ok=0; detail="$detail$(cat "$out/$name.run-split.log")"; }
+      if [ -f "$dir/calls.txt" ]; then
+        IFS=: read -ra producers <<< "$jdirs"
+        calls_detail=$(python3 tests/support/split-methods.py --check "$dir/calls.txt" "${producers[@]}" "$out/$name/main.jar" 2>&1)
+        result "$name" calls $(( $? == 0 )) "$calls_detail"
+      fi
       if [ $ok = 1 ]; then
         whole_out=$(timeout 60 java -XX:-UsePerfData -cp "$out/$name/whole.jar:$SL" TeqMain 2>&1)
         split_out=$(timeout 60 java -XX:-UsePerfData -cp "$out/$name/main.jar:$jdirs:$SL" TeqMain 2>&1)

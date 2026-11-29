@@ -21,7 +21,12 @@ appobjectblock	pass	-
 approxnarrow	fail	-	known over-scalac: scalac flattens a context function result that a context closure gives into the method's parameters (dotty's `ContextFunctionResults.annotateContextResults`: `widen(Function1, Strin
 apptraitargs	pass	-	
 apptraitblock	pass	-	
+arrayboundedabi	pass	-	
 arraychaininline	fail	-	arraychaininline classes
+arrayobjectoverload	pass	-	
+arrayoverload	pass	-	
+arrayprimitiveabi	pass	-	
+arrayunboundedabi	pass	-	
 basic	pass	-	
 batchremove	pass	-	
 besideany	pass	-	
@@ -31,6 +36,7 @@ bounds	pass	-
 boundsinferred	pass	-	
 boundslower	pass	-	
 boundspoly	pass	-	
+bridgeowner	pass	-	
 byname	pass	-	
 captureorder	pass	-	
 caseapply	pass	-	
@@ -42,6 +48,9 @@ caseobject	fail	-	known classes: `b`'s `List(Stop, Go, Lights.Amber)` takes the 
 castarrays	pass	-	
 castfolds	pass	-	
 castinline	pass	-	
+chaininlineaccess	pass	-	
+chaininlineprivate	pass	-	
+chaininlinereexport	pass	-	
 classconstantchain	pass	-	
 clonediamond	pass	-	
 cloneoverload	pass	-	
@@ -63,6 +72,7 @@ concretesetter	pass	-
 constant_chain	pass	-	
 constantpickle	pass	-	
 constantproducts	pass	-	
+contextresultbridge	pass	-	
 copyextractors	pass	-	
 ctoraccess	fail	-	ctoraccess bundle
 ctoraccessrefused	pass	-	
@@ -191,7 +201,15 @@ equalsalias	pass	-
 equalsorder	pass	-	
 erasedcallee	pass	-	
 erasureabi	pass	-	
+erasurearity23	fail	-	erasurearity23 calls
+erasurebottomglb	fail	-	erasurebottomglb calls
+erasureerasedformal	fail	-	erasureerasedformal check-lean
+erasurelubbases	pass	-	
+erasurenarrowconstant	fail	-	erasurenarrowconstant subset
 erasureoverride	pass	-	
+erasureprefixbound	fail	-	erasureprefixbound calls
+erasureprimitivebound	pass	-	
+erasurepure	fail	-	erasurepure check-lean
 expandanon	pass	-	
 expansionsingletonmember	fail	-	known classes: the same as inlinesam: the class b's expansion of a's inline body makes is named at the product's pseudo file's place (`Gauge$$anon$300osidpep0lc_13$1rc96ct_90`), the whole build's at G
 export	pass	-	
@@ -344,6 +362,8 @@ inlinestatementargs	pass	-
 inlinetoplevelpath	pass	-	
 inner	pass	-	
 innercreators	pass	-	
+innersecondary	fail	-	innersecondary bundle
+intersectionabi	pass	-	
 intersectionmeet	pass	-	
 jarvalueclass	pass	-	
 java	pass	-	
@@ -367,6 +387,7 @@ ledgerlocalclass	fail	-	known classes: the class an expansion of the product's i
 ledgeroverride	pass	-	
 ledgerreceiver	fail	-	deferred classes: an expansion of the upstream's inline methods over the products makes its anonymous classes and the upstream file's `$package` holder where the whole build places them otherwise (`$a
 ledgerwrapped	pass	-	
+literalaccessor	fail	-	literalaccessor classes
 loaded_member_alias_override	pass	-	
 loadedfilegivens	pass	-	
 loadedindirectkind	pass	-	
@@ -413,6 +434,8 @@ misuse	pass	-
 mixedparent	pass	-	
 mixinlosertrait	pass	-	
 namedtuplesize	pass	-	
+nestedaccessordecoy	fail	-	nestedaccessordecoy classes
+nestedaccessordollars	fail	-	nestedaccessordollars build
 nestedbounds	pass	-	
 nestedcallee	pass	-	
 nestedcase	pass	-	
@@ -461,6 +484,7 @@ overrideparamtrait	pass	-
 overscalactraitvalwritten	fail	-	overscalactraitvalwritten over-scalac-js
 packageobjectparallel	pass	-	
 parentargsread	fail	-	parentargsread classes
+passingaccessor	pass	-	
 patdefsynthetic	pass	-	
 patdefvalueclass	pass	-	
 pathclass	pass	-	
@@ -550,11 +574,15 @@ structoverload	pass	-
 summonerbody	pass	-	
 summonergiven	pass	-	
 sumordinal	pass	-	
+superaccessorarray	fail	-	superaccessorarray build
 superaccessorchain	pass	-	
 superaccessorgeneric	pass	-	
+superaccessoroverload	fail	-	superaccessoroverload build
+superaccessorplain	pass	-	
 symbolicpkg	pass	-	
 syntheticnamed	pass	-	
 syntheticunnamed	pass	-	
+targeterasure	fail	-	targeterasure js-run
 targetname	pass	-	
 toplevelprefix	pass	-	
 tostringreturn	pass	-	
@@ -577,6 +605,7 @@ typemembers	pass	-
 typenamedbinding	pass	-	
 typeselecttrees	pass	-	
 uncheckedoverride	pass	-	
+unionabi	pass	-	
 unionarrays	fail	-	unionarrays scalac-run
 unionlub	fail	-	unionlub check
 unitmembers	pass	-	
@@ -589,10 +618,14 @@ usingargument	pass	-
 usingctorparent	pass	-	
 usingspelled	pass	-	
 valaccessor	pass	-	
+valuearrayabi	pass	-	
 valueclass	pass	-	
 valueclassjoin	fail	-	valueclassjoin check-lean
 valueclasssuperequals	pass	-	
 valueexports	pass	-	
+valuegenericabi	pass	-	
+valuenestedgeneric	pass	-	
+valueparamresult	pass	-	
 varargs	pass	-	
 vcfamily	pass	-	
 volatilealias	pass	-	

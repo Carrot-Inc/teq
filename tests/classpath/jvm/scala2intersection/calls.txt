@@ -1,0 +1,5 @@
+call scala2intersection/Use$ main scala/math/Ordering$String$ max (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; invokevirtual
+call scala2intersection/Use$ main scala/runtime/RichInt$ max$extension (II)I invokevirtual
+call scala2intersection/Use$ main scala/collection/StringOps$ codePointStepper$extension (Ljava/lang/String;)Lscala/collection/IntStepper; invokevirtual
+call scala2intersection/Use$ main scala/collection/IntStepper nextStep ()Ljava/lang/Object; invokeinterface
+call scala2intersection/Use$ main scala/runtime/BoxesRunTime unboxToInt (Ljava/lang/Object;)I invokestatic

@@ -1,0 +1,2 @@
+call arrayobjectoverload/Use$package$ run arrayobjectoverload/O$ f ([Ljava/lang/Object;)I invokevirtual
+call arrayobjectoverload/Use$package$ run arrayobjectoverload/O$ f (Ljava/lang/String;)I invokevirtual

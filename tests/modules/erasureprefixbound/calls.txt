@@ -1,0 +1,3 @@
+call erasureprefixbound/Use$ main erasureprefixbound/Lib <init> ()V invokespecial
+call erasureprefixbound/Use$ main erasureprefixbound/Lib read (Lerasureprefixbound/Box;Ljava/lang/String;)I invokevirtual
+call erasureprefixbound/Use$ main erasureprefixbound/Lib read (I)I invokevirtual

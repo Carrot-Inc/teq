@@ -271,6 +271,25 @@ check "overerrors: the expected refusal over scalac's classes passes the check" 
 check "overerrors: a wrong refusal over scalac's classes fails the check" "$work/overwrong.log" \
   eval 'grep -qx "FAIL givenrankambiguous over-scalac-errors" "$work/overwrong.log" || { grep -qx "modules: 0 pass, 1 fail as tests/pending/modules.txt lists" "$work/overwrong.log" && grep -qx "> stand-in: a wrong refusal" "$work/overwrong.log"; }'
 
+# Calling through the generic base still prints the same value.
+mkdir -p "$work/bridgeclient"
+sed 's/def direct(d: D): String = d.get/def direct(d: D): String = (d: G[String]).get/' \
+  tests/modules/bridgeowner/b/Use.scala > "$work/bridgeclient/Use.scala"
+cat > "$work/bridgeclient/teq" <<'SH'
+#!/bin/bash
+case " $* " in
+  *"/bridgeowner/main.jar "*) set -- "${@:1:$#-1}" "$BRIDGE_CLIENT" ;;
+esac
+exec "$REAL_TEQ" "$@"
+SH
+chmod +x "$work/bridgeclient/teq"
+BRIDGE_CLIENT=$work/bridgeclient/Use.scala REAL_TEQ=$TEQ TEQ=$work/bridgeclient/teq \
+  timeout 300 tests/modules.sh bridgeowner > "$work/bridgeclient.log" 2>&1
+code=$?
+check "calls: changing the receiver to the generic base fails only the client instruction check" "$work/bridgeclient.log" \
+  eval '[ $code = 1 ] && [ "$(grep "^FAIL " "$work/bridgeclient.log")" = "FAIL bridgeowner calls" ] &&
+    grep -q "^+call bridgeowner/Use.* direct bridgeowner/G get ()Ljava/lang/Object; invokeinterface$" "$work/bridgeclient.log"'
+
 # A part of tasty-exec's regenerations that dies is reported with its status and stderr.
 mkdir -p "$work/parts"
 printf '#!/bin/bash\ncase " $* " in *" gate part.0 "*) echo "stand-in: part.0 killed" >&2; kill -9 $$ ;; esac\nexec "%s" "$@"\n' "$(command -v java)" > "$work/parts/java"

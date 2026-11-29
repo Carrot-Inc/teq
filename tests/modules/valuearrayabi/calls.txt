@@ -1,0 +1,3 @@
+call valuearrayabi/Use$ main valuearrayabi/Meter <init> (I)V invokespecial
+call valuearrayabi/Use$ main valuearrayabi/Api$ keep ([Lvaluearrayabi/Meter;)[Lvaluearrayabi/Meter; invokevirtual
+call valuearrayabi/Use$ main valuearrayabi/Meter n ()I invokevirtual

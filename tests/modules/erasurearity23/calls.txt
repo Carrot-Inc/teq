@@ -1,0 +1,4 @@
+call erasurearity23/Use$ main erasurearity23/Lib <init> ()V invokespecial
+call erasurearity23/Use$ main erasurearity23/Lib read (Lscala/runtime/FunctionXXL;)I invokevirtual
+call erasurearity23/Use$ main erasurearity23/Lib read (I)I invokevirtual
+call erasurearity23/Use$ main erasurearity23/Lib poly (Lscala/runtime/FunctionXXL;)I invokevirtual

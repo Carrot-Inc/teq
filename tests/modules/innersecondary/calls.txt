@@ -1,0 +1,3 @@
+call innersecondary/Use$package$ run innersecondary/Outer <init> (I)V invokespecial
+call innersecondary/Use$package$ run innersecondary/Outer$Inner <init> (Linnersecondary/Outer;)V invokespecial
+call innersecondary/Use$package$ run innersecondary/Outer$Inner total ()I invokevirtual

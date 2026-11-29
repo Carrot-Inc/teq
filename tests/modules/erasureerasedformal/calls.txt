@@ -1,0 +1,2 @@
+call erasureerasedformal/Use$ main erasureerasedformal/Lib <init> ()V invokespecial
+call erasureerasedformal/Use$ main erasureerasedformal/Lib add (II)I invokevirtual
