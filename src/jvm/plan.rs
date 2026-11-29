@@ -2,7 +2,7 @@
 //! takes it: a member's facts as a class file's access flags, the members recorded as they are
 //! declared, and what the emitters ask of the class's members.
 
-use crate::lir::{ClassDef, ClassFlags, ErasedType, FieldDef, FieldFlags, FieldRole, MethodDef, MethodFlags, MethodParam, Visibility};
+use crate::lir::{ClassDef, ClassFlags, ErasedType, FieldDef, FieldFlags, FieldRole, MethodDef, MethodFlags, MethodParam, Refusal, Visibility};
 use super::classfile::*;
 use super::gen::Gen;
 use super::names::*;
@@ -123,7 +123,7 @@ impl<'a> Gen<'a> {
     /// Enters a method in the class plan unless its name and descriptor already occur.
     pub(super) fn enter_method(&mut self, method: &MethodDef, desc: &str, what: &str) -> bool {
         if self.plan.has_method(method.name(), desc) {
-            self.unsupported(&format!("internal error: a second {} {}{} in the class", what, method.name(), desc));
+            self.deliver(Refusal::Message(format!("internal error: a second {} {}{} in the class", what, method.name(), desc)).on_lower(None));
             return false;
         }
         self.plan.methods.push(method.clone());
@@ -169,7 +169,7 @@ impl<'a> Gen<'a> {
         // BCodeHelpers.scala 529-531) and writes nothing of the class.
         if !constant_text_fits(&self.plan.name, "") {
             let message = if self.writing_mirror { "Mirror class name is too long for the JVM" } else { "Class name is too long for the JVM" };
-            self.name_too_long(message, None);
+            self.name_too_long(Refusal::Message(message.to_owned()), None);
             return Vec::new();
         }
         if let Some(limit) = cw.cp.unwritable() {
@@ -200,28 +200,21 @@ impl<'a> Gen<'a> {
             PoolLimit::Entries => format!("Error while emitting {}\nClass too large: {}", name, name),
             PoolLimit::Text => format!("Error while emitting {}\nUTF8 string too large", name),
         };
-        match self.plan.place {
-            Some((file, span)) => self.refused.push((file, span, message)),
-            None => self.unsupported(&message),
-        }
+        self.refuse_written(Refusal::Message(message), None);
         self.pool_too_large = true;
         Vec::new()
     }
 
     /// scalac's error for a name or a signature past a text constant's bytes, at `at` or else at
     /// the class's definition.
-    pub(super) fn name_too_long(&mut self, message: &str, at: Option<(crate::source::FileId, crate::source::Span)>) {
-        self.refuse_written(message, at);
+    pub(super) fn name_too_long(&mut self, reason: Refusal, at: Option<(crate::source::FileId, crate::source::Span)>) {
+        self.refuse_written(reason, at);
         self.long_name_refused = true;
     }
 
-    /// scalac's error `message` for what of the class being written a class file cannot hold, at `at` or
-    /// else at the class's definition.
-    pub(super) fn refuse_written(&mut self, message: &str, at: Option<(crate::source::FileId, crate::source::Span)>) {
-        match at.or(self.plan.place) {
-            Some((file, span)) => self.refused.push((file, span, message.to_string())),
-            None => self.unsupported(message),
-        }
+    /// Reports a class fault at its own place or at the class definition.
+    pub(super) fn refuse_written(&mut self, reason: Refusal, at: Option<(crate::source::FileId, crate::source::Span)>) {
+        self.deliver(reason.on_lower(at.or(self.plan.place)));
     }
 }
 

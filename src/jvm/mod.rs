@@ -215,8 +215,7 @@ struct SyncCx<'a>(&'a Cx<'a>);
 unsafe impl Sync for SyncCx<'_> {}
 unsafe impl Send for SyncCx<'_> {}
 
-/// A reference of the program the JVM cannot link, refused where it stands with the error's
-/// message (`Gen::refuse`).
+/// A JVM diagnostic delivered at a source span.
 pub type Refusal = (crate::source::FileId, crate::source::Span, String);
 
 pub struct Output {
@@ -1053,7 +1052,7 @@ pub fn emit(input: Input, classpath: &mut crate::classpath::Classpath, kept: Opt
     let mut lap = crate::measure::Lap::begin(crate::measure::Pass::Emit);
     let mut cx = Cx::new(input, &mut lap);
     if cx.input.reach.jvm_helpers.get(Helper::Equal).is_none() {
-        let errors = vec!["the runtime helper equal is missing".to_string()];
+        let errors = vec![crate::lir::Refusal::MissingRuntimeHelper(Helper::Equal.name()).message()];
         return Output { classes: Vec::new(), main_class: None, errors, refused: Vec::new(), main_classes: Vec::new(), inits: Vec::new(), kept: kept::Use::default(), names: Vec::new(), twice: Vec::new() };
     }
     cx.read_classpath(classpath);
@@ -1130,8 +1129,10 @@ pub fn emit(input: Input, classpath: &mut crate::classpath::Classpath, kept: Opt
                 let (name, bytes) = g.emit_unit(unit);
                 let mut classes = vec![Emitted { name, bytes: bytes.into(), source, of }];
                 classes.extend(g.extra_classes.drain(..).map(|(name, bytes)| Emitted { name, bytes: bytes.into(), source, of }));
+                let (mut errors, mut refused) = (Vec::new(), Vec::new());
+                g.drain_failures(&mut errors, &mut refused);
                 // The two arities every build declares, whichever memo answered the unit's.
-                done.push((i, classes, std::mem::take(&mut g.errors), std::mem::take(&mut g.refused), g.function_arities | 0b11));
+                done.push((i, classes, errors, refused, g.function_arities | 0b11));
             }
             done
         };
@@ -1217,8 +1218,7 @@ pub fn emit(input: Input, classpath: &mut crate::classpath::Classpath, kept: Opt
         if let Some(entry) = g.emit_main_class(main, &held_by_classpath) {
             classes.push(standalone(entry));
         }
-        errors.extend(std::mem::take(&mut g.errors));
-        refused.extend(std::mem::take(&mut g.refused));
+        g.drain_failures(&mut errors, &mut refused);
         arities |= g.function_arities;
         main_class = Some(runtime::LAUNCHER.to_string());
     }
@@ -1255,8 +1255,7 @@ pub fn emit(input: Input, classpath: &mut crate::classpath::Classpath, kept: Opt
                 }
             }
         }
-        errors.extend(std::mem::take(&mut g.errors));
-        refused.extend(std::mem::take(&mut g.refused));
+        g.drain_failures(&mut errors, &mut refused);
         arities |= g.function_arities;
     }
     arities |= 0b11;

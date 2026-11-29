@@ -2,7 +2,7 @@
 //! 3.8.4), over scala-library's runtime: a local's holder of the `LazyRef` family, read through an accessor and
 //! computed by an initialiser under the holder's monitor (`transformLocalDef`, `transformStats`).
 
-use crate::lir::{Capture, Comparing, ErasedType, FieldFlags, Invoke, Kind, LiftedShape, LirId, MethodFlags, MethodRef, Relation, Visibility};
+use crate::lir::{Capture, Comparing, ErasedType, FieldFlags, Invoke, Kind, LiftedShape, LirId, MethodFlags, MethodRef, Refusal, Relation, Visibility};
 use super::gen::*;
 use super::lifted::{LiftedBody, Placed};
 use super::names::*;
@@ -255,7 +255,7 @@ impl<'a> Gen<'a> {
         let h = self.lazy_holder(getter, ty);
         self.field(FieldFlags { volatile: true, ..FieldFlags::PRIVATE }, &h.container, &ErasedType::object(), None);
         let desc = method_desc(&[], ty);
-        self.hold_member(flags, getter, &desc, &[], ty.clone(), &[], super::classes::MethodSite::default(), "lazy member's getter", |g| g.lower_thread_safe_getter(&h));
+        self.hold_member(flags, getter, &desc, &[], ty.clone(), &[], super::classes::MethodSite::default(), "lazy member's getter", |g| g.lower_thread_safe_getter(&h, None));
         self.thread_safe_init(&h, &init);
     }
 
@@ -297,41 +297,41 @@ impl<'a> Gen<'a> {
 
     /// The getter of a `@threadUnsafe` member `getter` of the type `ty` over its container and flag
     /// (`mkThreadUnsafeDef`, LazyVals.scala 230-239): `if !flag then { container = rhs; flag = true }; container`,
-    /// the right-hand side the member's own or a trait's static (`HolderInit::TraitStatic`), none where it has none
-    /// (reported by the caller), held in the context `Gen::held_context` made (`Gen::hold_tree`).
-    pub fn thread_unsafe_getter(&mut self, getter: &str, ty: &ErasedType, init: Option<super::classes::HolderInit>) {
+    /// the right-hand side the member's own or a trait's static (`HolderInit::TraitStatic`).
+    pub fn thread_unsafe_getter(&mut self, getter: &str, ty: &ErasedType, init: Result<super::classes::HolderInit, LirId>) {
         use super::classes::HolderInit;
         let (container, flag) = self.thread_unsafe_names(getter);
         let owner = self.this_name.clone();
         let this = ErasedType::L(owner.clone());
         self.hold_tree("@threadUnsafe lazy val's getter", |g| {
-            let mut stmts = Vec::new();
-            if let Some(init) = init {
-                let receiver = g.lir.this(this.clone());
-                let set = g.lir.field(receiver, &owner, &flag, ErasedType::Z);
-                let unset = g.lir.push(Kind::Not(set), ErasedType::Z);
-                let value = match init {
-                    HolderInit::Expr(e) => g.lower_expr(e, ty),
-                    HolderInit::TraitStatic(base) => {
-                        let forwarder = method_ref(Invoke::Static, &base, true, &format!("{}$", getter), &[ErasedType::L(base.clone())], ty);
-                        let instance = g.lir.this(this.clone());
-                        g.lir.static_call(&forwarder, &[instance])
-                    }
-                    HolderInit::Module { .. } => unreachable!("a `@threadUnsafe` member's own or its trait's right-hand side"),
-                };
-                let receiver = g.lir.this(this.clone());
-                let stored = g.lir.store(receiver, &owner, &container, value);
-                let receiver = g.lir.this(this.clone());
-                let done = g.lir.bool(true);
-                let flagged = g.lir.store(receiver, &owner, &flag, done);
-                let unit = g.lir.unit();
-                let compute = g.lir.seq(&[stored, flagged], unit);
-                stmts.push(g.lir.push(Kind::If { cond: unset, then: compute, otherwise: None }, ErasedType::V));
-            }
             let receiver = g.lir.this(this.clone());
             let held = g.lir.field(receiver, &owner, &container, ty.clone());
+            let init = match init {
+                Ok(init) => init,
+                Err(failed) => return g.visited_before(&[held], failed),
+            };
+            let receiver = g.lir.this(this.clone());
+            let set = g.lir.field(receiver, &owner, &flag, ErasedType::Z);
+            let unset = g.lir.push(Kind::Not(set), ErasedType::Z);
+            let value = match init {
+                HolderInit::Expr(e) => g.lower_expr(e, ty),
+                HolderInit::TraitStatic(base) => {
+                    let forwarder = method_ref(Invoke::Static, &base, true, &format!("{}$", getter), &[ErasedType::L(base.clone())], ty);
+                    let instance = g.lir.this(this.clone());
+                    g.lir.static_call(&forwarder, &[instance])
+                }
+                HolderInit::Module { .. } => unreachable!("a `@threadUnsafe` member's own or its trait's right-hand side"),
+            };
+            let receiver = g.lir.this(this.clone());
+            let stored = g.lir.store(receiver, &owner, &container, value);
+            let receiver = g.lir.this(this.clone());
+            let done = g.lir.bool(true);
+            let flagged = g.lir.store(receiver, &owner, &flag, done);
+            let unit = g.lir.unit();
+            let compute = g.lir.seq(&[stored, flagged], unit);
+            let test = g.lir.push(Kind::If { cond: unset, then: compute, otherwise: None }, ErasedType::V);
             let answer = g.lir.ret(held);
-            g.lir.seq(&stmts, answer)
+            g.lir.seq(&[test], answer)
         });
     }
 
@@ -339,7 +339,7 @@ impl<'a> Gen<'a> {
     /// value> then r.asInstanceOf[T] else if r eq NullValue then null else x$lzyINITN()`, returned. A value is
     /// `r.isInstanceOf[T]`, or for a type a control state's class derives from `r != null &&
     /// !r.isInstanceOf[LazyValControlState]` (`immediateValueCondition`, 367-371).
-    pub(super) fn lower_thread_safe_getter(&mut self, h: &LazyHolder) -> LirId {
+    pub(super) fn lower_thread_safe_getter(&mut self, h: &LazyHolder, failed: Option<LirId>) -> LirId {
         let owner = self.this_name.clone();
         let this = ErasedType::L(owner.clone());
         let object = ErasedType::object();
@@ -370,15 +370,27 @@ impl<'a> Gen<'a> {
         let is_null_value = self.lir.push(Kind::Compare { relation: Relation::Eq, how: Comparing::Identity, left: value, right: marker }, ErasedType::Z);
         let null = self.lir.push(Kind::Null, object.clone());
         let null = self.lower_adapt(null, &object, &tp);
-        let desc = method_desc(&[], &object);
-        let init = Rc::new(MethodRef { owner: owner.clone(), owner_is_interface: false, name: h.init.clone(), params: Vec::new(), ret: object.clone(), desc, kind: Invoke::Special });
-        let receiver = self.lir.this(this);
-        let computed = self.lir.call(&init, receiver, &[]);
-        let computed = self.lower_adapt(computed, &object, &tp);
-        let otherwise = Some(self.lir.push(Kind::If { cond: is_null_value, then: null, otherwise: Some(computed) }, tp.clone()));
-        let answer = self.lir.push(Kind::If { cond, then, otherwise }, tp);
-        let answer = self.lir.ret(answer);
-        self.lir.seq(&[held], answer)
+        let receiver = self.lir.this(this.clone());
+        let (then, null, computed, result) = if failed.is_some() {
+            let then = self.lower_adapt(then, &tp, &ErasedType::V);
+            let null = self.lower_adapt(null, &tp, &ErasedType::V);
+            let receiver = self.lower_adapt(receiver, &this, &ErasedType::V);
+            (then, null, receiver, ErasedType::V)
+        } else {
+            let desc = method_desc(&[], &object);
+            let init = Rc::new(MethodRef { owner, owner_is_interface: false, name: h.init.clone(), params: Vec::new(), ret: object.clone(), desc, kind: Invoke::Special });
+            let computed = self.lir.call(&init, receiver, &[]);
+            (then, null, self.lower_adapt(computed, &object, &tp), tp)
+        };
+        let otherwise = Some(self.lir.push(Kind::If { cond: is_null_value, then: null, otherwise: Some(computed) }, result.clone()));
+        let answer = self.lir.push(Kind::If { cond, then, otherwise }, result);
+        match failed {
+            Some(failed) => self.lir.seq(&[held, answer], failed),
+            None => {
+                let answer = self.lir.ret(answer);
+                self.lir.seq(&[held], answer)
+            }
+        }
     }
 
     /// `x$lzyINITN`, the initialiser as dotty's `mkThreadSafeDef` builds it (LazyVals.scala 353-469): a loop with no
@@ -397,7 +409,7 @@ impl<'a> Gen<'a> {
         // Two lazy members of one name in one class would be a fault of the names (§8): never one dropped in silence.
         let init_desc = method_desc(&[], &object);
         if self.plan.has_method(&h.init, &init_desc) {
-            self.unsupported(&format!("internal error: a second lazy initialiser {} in the class", h.init));
+            self.deliver(Refusal::Message(format!("internal error: a second lazy initialiser {} in the class", h.init)).on_lower(None));
             return;
         }
         let flags = MethodFlags { visibility: Visibility::Private, ..MethodFlags::PUBLIC };
@@ -706,7 +718,7 @@ impl<'a> Gen<'a> {
             None => self.line_file,
         };
         let Some(numbers) = self.lazy_member_numbers_in(file, owner, getter) else {
-            self.unsupported(&format!("internal error: the lazy member {} has no number in its unit", getter));
+            self.deliver(Refusal::Message(format!("internal error: the lazy member {} has no number in its unit", getter)).on_lower(None));
             return (0, 0);
         };
         numbers

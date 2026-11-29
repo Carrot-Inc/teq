@@ -3,8 +3,8 @@
 //! constant pool refuse a write while one runs (`Gen::lowering`), since the order of what is
 //! written is the output's bytes.
 
-use crate::lir::{Arith, Capture, Cast, Catch, Caught, Comparing, ErasedType, ExceptionHandler, FieldRole, Invoke, Kind, LiftedFrom, LiftedShape, LirId, List, MethodRef, ParamRole, Place, Refusal, Relation, TempId};
-use super::gen::{rank_type, CallRoute, CaptureArgument, CtorArguments, CtorDefault, DefaultRoute, ExtensionRoute, Extras, FieldRoute, Fit, Gen, GetterArgument, Held, HeldIn, NewRoute, PassedCapture, Referenced, ReturnTarget, Site, StaticCallRoute, StaticRoute, SuperArguments, ThisValue, ViaArguments, ViaRoute};
+use crate::lir::{Arith, Capture, Cast, Catch, Caught, Comparing, ErasedType, ExceptionHandler, Failure, FieldRole, Invoke, Kind, LiftedFrom, LiftedShape, LirId, List, MethodRef, ParamRole, Place, Refusal, Relation, Report, TempId};
+use super::gen::{rank_type, CallRoute, CallSite, CaptureArgument, CtorArguments, CtorDefault, DefaultRoute, ExtensionRoute, Extras, FieldRoute, Fit, Gen, GetterArgument, Held, HeldIn, NewRoute, PassedCapture, Referenced, ResolvedSite, ReturnTarget, StaticCallRoute, StaticRoute, SuperArguments, ThisValue, ViaArguments, ViaRoute};
 use super::lifted::Placed;
 use super::names::*;
 use super::Helper;
@@ -113,10 +113,24 @@ impl<'a> Gen<'a> {
         self.lir.node_mut(id).of = Some(Place { expr: e, point, call, held: false });
     }
 
-    /// A form the target has no translation of, refused where it stands (`Kind::Refused`): no
-    /// value, nothing of the form evaluated.
-    pub(super) fn lower_refused(&mut self, refusal: Refusal) -> LirId {
-        self.lir.push(Kind::Refused(refusal), ErasedType::V)
+    pub(super) fn refused_node(&mut self, failure: Rc<Failure>, ty: ErasedType) -> LirId {
+        if matches!(failure.report, Report::Lower(_)) {
+            self.deliver(failure.clone());
+        }
+        self.lir.push(Kind::Refused(failure), ty)
+    }
+
+    pub(super) fn lower_failure(&mut self, reason: Refusal, ty: ErasedType, at: Option<TExprId>) -> LirId {
+        let place = at.and_then(|e| self.cx.input.prog.span_of(e));
+        self.refused_node(reason.on_lower(place), ty)
+    }
+
+    pub(super) fn visited_before(&mut self, values: &[LirId], failure: LirId) -> LirId {
+        let stmts: Vec<_> = values.iter().map(|&v| {
+            let ty = self.lir.ty(v).clone();
+            self.lower_adapt(v, &ty, &ErasedType::V)
+        }).collect();
+        self.lir.seq(&stmts, failure)
     }
 
     fn lower_marked(&mut self, e: TExprId, want: &ErasedType) -> (LirId, bool) {
@@ -176,6 +190,10 @@ impl<'a> Gen<'a> {
             | TExpr::ArrayLit(_) | TExpr::Index(..) | TExpr::JsImport(_) | TExpr::JsGlobal(..) | TExpr::JsSelect(..) | TExpr::ObjLit(_)
             | TExpr::Spread(_) | TExpr::Splice(_) => {
                 let (node, forwarded) = self.lower_node_with_place(e);
+                if matches!(self.lir.node(node).kind, Kind::Refused(_)) {
+                    self.lir.node_mut(node).ty = want.clone();
+                    return (node, forwarded);
+                }
                 let t = self.lir.ty(node).clone();
                 let adapted = match self.fit_lowered(e, &t, want) {
                     Fit::ValueClass(class, args, null_safe) => self.lower_value_class(node, &t, class, args, null_safe, want, Some(e)),
@@ -211,7 +229,12 @@ impl<'a> Gen<'a> {
 
     /// One node of the typed IR at the type it leaves.
     pub(super) fn lower_node(&mut self, e: TExprId) -> LirId {
-        self.lower_node_with_place(e).0
+        let node = self.lower_node_with_place(e).0;
+        if matches!(self.lir.node(node).kind, Kind::Refused(_)) {
+            let ty = self.recorded_erasure(e);
+            self.lir.node_mut(node).ty = ty;
+        }
+        node
     }
 
     /// The node and whether it forwards its qualifier's place (VCElideAllocations.scala 44-46 at 3.8.4).
@@ -310,7 +333,7 @@ impl<'a> Gen<'a> {
                 let value = self.lower_expr(inner, &t);
                 self.lir.push(Kind::Typed(value), t)
             }
-            TExpr::JsImport(_) | TExpr::JsGlobal(..) | TExpr::JsSelect(..) | TExpr::ObjLit(_) => self.lower_refused(Refusal::JavaScriptInterop),
+            TExpr::JsImport(_) | TExpr::JsGlobal(..) | TExpr::JsSelect(..) | TExpr::ObjLit(_) => self.refused_node(Refusal::JavaScriptInterop.on_write(), ErasedType::V),
             // Where the value leaves nothing (`Gen::lower_read_again` asks the node at the type it leaves).
             TExpr::Return(v) => self.lower_return(e, v, &ErasedType::V),
             TExpr::If(..) | TExpr::Match(..) | TExpr::Block(..) | TExpr::Throw(..) | TExpr::Try(_) => unreachable!("lowered by `Gen::lower_marked`"),
@@ -823,8 +846,9 @@ impl<'a> Gen<'a> {
             }
             ReturnTarget::NoDef => self.lower_expr(v, &object),
             ReturnTarget::Unknown => {
-                self.unsupported("internal error: a return out of a closure whose def is not known");
-                self.lower_expr(v, &object)
+                let failure = self.lower_failure(Refusal::UnknownReturnTarget, want.clone(), None);
+                let value = self.lower_expr(v, &object);
+                return self.visited_before(&[key, value], failure);
             }
         };
         let ctor = method_ref(Invoke::Special, &Rc::from(NON_LOCAL_RETURN), false, "<init>", &[object.clone(), object], &ErasedType::V);
@@ -972,14 +996,13 @@ impl<'a> Gen<'a> {
             | TExpr::Block(..) | TExpr::Assign(..) | TExpr::Match(..) | TExpr::Prim(..) | TExpr::Unary(..) | TExpr::StrConcat(_)
             | TExpr::ToStr(..) | TExpr::Js(..) | TExpr::TypeTest(..) | TExpr::Cast(..) | TExpr::ClassOf(..) | TExpr::SeqLit(_)
             | TExpr::ArrayLit(_) | TExpr::Index(..) | TExpr::JsImport(_) | TExpr::JsGlobal(..) | TExpr::JsSelect(..) | TExpr::ObjLit(_)
-            | TExpr::Spread(_) | TExpr::Return(_) | TExpr::Throw(..) | TExpr::Try(_) | TExpr::Splice(_) => return self.lower_refused(Refusal::AssignmentTarget),
+            | TExpr::Spread(_) | TExpr::Return(_) | TExpr::Throw(..) | TExpr::Try(_) | TExpr::Splice(_) => return self.refused_node(Refusal::AssignmentTarget.on_write(), ErasedType::V),
         };
         if !self.is_cell(sym) {
             // One the method does not hold as a local is reported where it is lowered: held
             // nowhere, or a capture held by value in a field.
             let Some(HeldIn::Local(ty)) = self.held_in(sym) else {
-                self.unsupported("assignment to a local that is not in scope");
-                return self.lir.push(Kind::Unit, ErasedType::V);
+                return self.lower_failure(Refusal::AssignmentOutsideScope, ErasedType::V, None);
             };
             let value = self.lower_expr(value, &ty);
             return self.lir.push(Kind::Assign { sym, value }, ErasedType::V);
@@ -1010,17 +1033,20 @@ impl<'a> Gen<'a> {
                     return self.lir.push(Kind::StaticFieldStore { owner: Rc::from(cf.name.as_str()), name, value }, ErasedType::V);
                 }
                 (false, Some(r)) => r,
-                (false, None) => return self.lower_refused(Refusal::JavaFieldWithoutReceiver(name)),
+                (false, None) => return self.refused_node(Refusal::JavaFieldWithoutReceiver(name).on_write(), ErasedType::V),
             };
-            let (receiver, owner) = self.lower_java_qualifier(r, s, &cf.name);
+            let (receiver, owner) = self.lower_java_qualifier(r, s, &cf.name, &ErasedType::V);
             let value = self.lower_expr(value, &t);
-            return self.lir.push(Kind::FieldStore { receiver, owner, name, value }, ErasedType::V);
+            return match owner {
+                Ok(owner) => self.lir.push(Kind::FieldStore { receiver, owner, name, value }, ErasedType::V),
+                Err(failure) => self.visited_before(&[receiver, value], failure),
+            };
         }
         let (receiver, at, m) = match r {
             Some(r) => {
                 let m = self.mref(s);
-                let site = self.invoke_site(r, s, &m);
-                (self.lower_receiver(r, s, &site), site.map(|site| (site.owner, site.interface)), m)
+                let (receiver, at) = self.lower_call_receiver(r, s, &m, &ErasedType::V);
+                (receiver, at, m)
             }
             None => {
                 let info = cx.input.syms.sym(s);
@@ -1028,26 +1054,29 @@ impl<'a> Gen<'a> {
                     Owner::Class(c) => self.lower_module(c),
                     _ => self.lower_file_module(info.file),
                 };
-                (receiver, None, self.mref(s))
+                (receiver, Ok(None), self.mref(s))
             }
         };
         let value = self.lower_expr(value, &m.ret);
         let args = self.lir.list(&[value]);
         let setter = Rc::new(self.setter_ref(&m));
-        self.lir.push(Kind::Call { method: setter, at, receiver, args, order: None }, ErasedType::V)
+        self.lower_selected_call(setter, at, receiver, args, None)
     }
 
     /// The receiver of a Java instance's field, and the class the reference names: the
     /// qualifier's where the reference points there (`Gen::qualifier_site`, as dotty's `fieldOp`
     /// names the receiver it is given), else the declaring one.
-    fn lower_java_qualifier(&mut self, r: TExprId, s: SymId, declaring: &str) -> (LirId, Rc<str>) {
-        match self.qualifier_site(r, declaring, Referenced::Sym(s)) {
-            Some(site) => (self.lower_expr(r, &site.qualifier), site.owner),
-            None => {
+    fn lower_java_qualifier(&mut self, r: TExprId, s: SymId, declaring: &str, ty: &ErasedType) -> (LirId, Result<Rc<str>, LirId>) {
+        let site = self.qualifier_site(r, declaring, Referenced::Sym(s));
+        let (qualifier, owner) = match site {
+            Ok(Some(site)) => (site.qualifier, Ok(site.owner)),
+            other => {
                 let owner: Rc<str> = Rc::from(declaring);
-                (self.lower_expr(r, &ErasedType::L(owner.clone())), owner)
+                let target = other.map(|_| owner.clone()).map_err(|f| self.refused_node(f, ty.clone()));
+                (ErasedType::L(owner), target)
             }
-        }
+        };
+        (self.lower_expr(r, &qualifier), owner)
     }
 
     /// What the scope holds for a local (`Gen::held_in`).
@@ -1080,7 +1109,7 @@ impl<'a> Gen<'a> {
     /// Refused where the library has no such class.
     fn lower_seq_literal(&mut self, e: TExprId, items: ListRef) -> LirId {
         if self.cx.input.array_seq.is_none() {
-            return self.lower_refused(Refusal::VarargsWithoutArraySeq);
+            return self.refused_node(Refusal::VarargsWithoutArraySeq.on_write(), ErasedType::V);
         }
         let elem = self.seq_literal_element(e);
         let held = if elem.is_ref() { ErasedType::object() } else { elem };
@@ -1099,8 +1128,7 @@ impl<'a> Gen<'a> {
         let array = ErasedType::L(Rc::from(OBJECT_ARRAY));
         let object = ErasedType::object();
         let boxed: Vec<LirId> = values.iter().map(|&value| self.lower_adapt(value, held, &object)).collect();
-        let items = self.lir.list(&boxed);
-        let boxed = self.lir.push(Kind::ArrayOf { items }, array.clone());
+        let boxed = self.lower_array_values(&boxed, array.clone());
         let param = if self.cx.linked_class(seq) { array.clone() } else { object };
         let wrapped = self.lower_adapt(boxed, &array, &param);
         let args = self.lir.list(&[wrapped]);
@@ -1114,8 +1142,34 @@ impl<'a> Gen<'a> {
         let elem = parse_type(&array[1..]).0;
         let items: Vec<TExprId> = self.cx.input.prog.expr_list(items).to_vec();
         let lowered: Vec<LirId> = items.into_iter().map(|item| self.lower_expr(item, &elem)).collect();
-        let items = self.lir.list(&lowered);
-        self.lir.push(Kind::ArrayOf { items }, ErasedType::L(array.clone()))
+        self.lower_array_values(&lowered, ErasedType::L(array.clone()))
+    }
+
+    pub(super) fn allocation_element(array: &ErasedType) -> Result<ErasedType, Rc<Failure>> {
+        Self::array_element(array).ok_or_else(|| Refusal::NewArrayOfUnknownElement.on_write())
+    }
+
+    /// An array literal allocates before its elements are evaluated, even when the allocation fails.
+    pub(super) fn lower_array_values(&mut self, values: &[LirId], array: ErasedType) -> LirId {
+        match Self::allocation_element(&array) {
+            Ok(element) => {
+                let items = self.lir.list(values);
+                self.lir.push(Kind::ArrayOf { element, items }, array)
+            }
+            Err(reason) => {
+                let length = self.lir.push(Kind::Int(values.len() as i32), ErasedType::I);
+                let failure = self.refused_node(reason, array.clone());
+                let allocation = self.visited_before(&[length], failure);
+                if values.is_empty() {
+                    return allocation;
+                }
+                let temp = self.lir.temp();
+                let binding = self.lir.keep(temp, allocation);
+                let result = self.lir.kept(temp, array);
+                let result = self.visited_before(values, result);
+                self.lir.seq(&[binding], result)
+            }
+        }
     }
 
     /// An object's instance; no value for an object that has none (`Gen::module_name`).
@@ -1136,8 +1190,7 @@ impl<'a> Gen<'a> {
         if super::classfile::constant_text_fits(text, "") {
             return self.lir.push(Kind::Str(Rc::from(text)), string);
         }
-        self.refuse(e, "String constant is too long for the JVM".to_string());
-        self.lir.push(Kind::Null, string)
+        self.lower_failure(Refusal::StringConstantTooLong, string, Some(e))
     }
 
     fn lower_class_of(&mut self, e: TExprId, c: ClassId, dims: u8) -> LirId {
@@ -1164,8 +1217,7 @@ impl<'a> Gen<'a> {
         // The class constant's text: a class's name, an array's descriptor (BCodeBodyBuilder.scala 609-614).
         if let ErasedType::L(name) = &of {
             if !super::classfile::constant_text_fits(name, "") {
-                self.refuse(e, "Type name is too long for the JVM".to_string());
-                return self.lir.push(Kind::Null, class);
+                return self.lower_failure(Refusal::TypeNameTooLong, class, Some(e));
             }
         }
         self.lir.push(Kind::ClassOf(of), class)
@@ -1233,11 +1285,12 @@ impl<'a> Gen<'a> {
         // (`Gen::object_member_site`, a value class's box).
         if !conv.is_rendering() && (self.expr_value_class(inner).is_some() || self.static_type(inner).is_ref()) {
             let (site, qualifier) = self.object_member_site(inner, "toString");
+            let at = self.lower_call_site(site, &string);
             let receiver = self.lower_expr(inner, &qualifier);
             let desc = method_desc(&[], &string);
             let method = Rc::new(MethodRef { owner: Rc::from(OBJECT), owner_is_interface: false, name: "toString".to_string(), params: Vec::new(), ret: string.clone(), desc, kind: Invoke::Virtual });
             let args = self.lir.list(&[]);
-            return self.lir.push(Kind::Call { method, at: site.map(|site| (site.owner, site.interface)), receiver, args, order: None }, string);
+            return self.lower_selected_call(method, at, receiver, args, None);
         }
         let t = self.static_type(inner);
         let value = self.lower_expr(inner, &t);
@@ -1447,7 +1500,7 @@ impl<'a> Gen<'a> {
             StaticRoute::EnumValue(case) => self.lower_own_enum_value(info.owner, case),
             StaticRoute::InlineVal => match self.inline_val_constant(s).flatten() {
                 Some(l) => self.lower_literal(l),
-                None => self.lower_refused(Refusal::InlineValWithoutConstant(Rc::from(cx.input.interner.get(info.name)))),
+                None => self.refused_node(Refusal::InlineValWithoutConstant(Rc::from(cx.input.interner.get(info.name))).on_write(), ErasedType::V),
             },
             StaticRoute::JavaField => {
                 let Some((cf, JMember::Field(i))) = cx.input.java_member(s) else { unreachable!("a Java field, by the route") };
@@ -1598,7 +1651,7 @@ impl<'a> Gen<'a> {
                 let value = self.lower_expr(a, &param);
                 return self.lir.push(Kind::Typed(value), u);
             }
-            NewRoute::Js => return self.lower_refused(Refusal::JavaScriptClass),
+            NewRoute::Js => return self.refused_node(Refusal::JavaScriptClass.on_write(), ErasedType::V),
         };
         let touch = self.touched_module(c);
         let name = self.class_name(c);
@@ -1609,8 +1662,8 @@ impl<'a> Gen<'a> {
     /// A new instance through the secondary constructor `s`.
     pub(super) fn lower_new_via(&mut self, s: SymId, args: ListRef) -> LirId {
         let (c, route) = match self.via_route(s, args) {
-            ViaRoute::Unowned => return self.lower_refused(Refusal::SecondaryConstructorOfNoClass),
-            ViaRoute::Js => return self.lower_refused(Refusal::JavaScriptClass),
+            ViaRoute::Unowned => return self.refused_node(Refusal::SecondaryConstructorOfNoClass.on_write(), ErasedType::V),
+            ViaRoute::Js => return self.refused_node(Refusal::JavaScriptClass.on_write(), ErasedType::V),
             ViaRoute::Instance(c, route) => (c, route),
         };
         let touch = self.touched_module(c);
@@ -1819,7 +1872,7 @@ impl<'a> Gen<'a> {
     /// getters.
     pub(super) fn lower_default(&mut self, of: DefaultOf, at: u32, args: ListRef) -> LirId {
         let (held, route) = match self.default_route(of, at, args) {
-            DefaultRoute::Refused(refusal) => return self.lower_refused(refusal),
+            DefaultRoute::Refused(refusal) => return self.refused_node(refusal, ErasedType::V),
             DefaultRoute::LocalDef(s, i) => return self.lower_local_default(s, i, args),
             DefaultRoute::Held(held, route) => (Some(held), *route),
             route => (None, route),
@@ -1866,7 +1919,14 @@ impl<'a> Gen<'a> {
                     None => self.lower_expr(r, &receiver_type),
                 };
                 let args = self.lower_getter_arguments(&args, held);
-                self.lower_getter_call_at(receiver, at, getter, &args, &want)
+                match at {
+                    Ok(at) => self.lower_getter_call_at(receiver, at, getter, &args, &want),
+                    Err(failure) => {
+                        let mut visited = vec![receiver];
+                        visited.extend(args);
+                        self.visited_before(&visited, failure)
+                    }
+                }
             }
             DefaultRoute::Extension { receiver: r, underlying, getter, args, want } => {
                 let module = self.lir.push(Kind::Module(getter.owner.clone()), ErasedType::L(getter.owner.clone()));
@@ -1891,11 +1951,9 @@ impl<'a> Gen<'a> {
     /// the arguments for them evaluated in the list's order (`Gen::reordered_operands`).
     fn lower_local_default(&mut self, s: SymId, i: usize, args: ListRef) -> LirId {
         if self.cx.fun_of_sym[s.idx()] == u32::MAX {
-            self.unsupported("the default of a local def without a body");
             let (def, _) = self.local_fun_shape(s);
             let want = def.params.get(i).cloned().unwrap_or_else(ErasedType::object);
-            let nothing = self.lir.push(Kind::Null, ErasedType::object());
-            return self.lower_adapt(nothing, &ErasedType::object(), &want);
+            return self.lower_failure(Refusal::LocalDefaultWithoutBody, want, None);
         }
         let (lifted, body) = self.local_default_shape(s, i);
         let (def, _) = self.local_fun_shape(s);
@@ -1908,9 +1966,7 @@ impl<'a> Gen<'a> {
             None => (0..before.min(priors.len())).collect(),
         };
         if taken.len() != types.len() || taken.iter().any(|&k| k >= priors.len()) {
-            self.unsupported("the default of a right-associative extension's receiver, whose getter takes the arguments of a clause the call gives after it");
-            let nothing = self.lir.push(Kind::Null, ErasedType::object());
-            return self.lower_adapt(nothing, &ErasedType::object(), &lifted.ret);
+            return self.lower_failure(Refusal::DefaultBeforeGetterArguments, lifted.ret.clone(), None);
         }
         let mut listed = taken.clone();
         listed.sort_unstable();
@@ -2061,12 +2117,11 @@ impl<'a> Gen<'a> {
         if let Some(this) = self.lower_this() {
             return this;
         }
-        self.unsupported("`this` outside of an instance");
         let t = match self.this_class {
             Some(c) => self.class_type(c),
             None => ErasedType::object(),
         };
-        self.lir.push(Kind::Null, t)
+        self.lower_failure(Refusal::ThisOutsideInstance, t, None)
     }
 
     /// The instance as a lifted method takes it: a value class's method runs on the underlying
@@ -2113,9 +2168,8 @@ impl<'a> Gen<'a> {
                 return self.lir.push(Kind::Field { receiver, owner, name }, t);
             }
         }
-        let name = self.cx.input.interner.get(self.cx.input.syms.class(h).name).to_string();
-        self.unsupported(&format!("the instance of {} where the generated method has none", name));
-        self.lir.push(Kind::Null, t)
+        let name = Rc::from(self.cx.input.interner.get(self.cx.input.syms.class(h).name));
+        self.lower_failure(Refusal::InstanceNotInScope(name), t, None)
     }
 
     /// What a closure captures of a local: what the scope holds for it (`Gen::lower_held`),
@@ -2133,9 +2187,8 @@ impl<'a> Gen<'a> {
             let owner = self.this_name.clone();
             return self.lir.push(Kind::Field { receiver, owner, name: Rc::from(field) }, t);
         }
-        let name = self.cx.input.interner.get(self.cx.input.syms.sym(s).name).to_string();
-        self.unsupported(&format!("the local {} is not in scope of the generated method", name));
-        self.lir.push(Kind::Null, ErasedType::object())
+        let name = Rc::from(self.cx.input.interner.get(self.cx.input.syms.sym(s).name));
+        self.lower_failure(Refusal::LocalNotInScope(name), ErasedType::object(), None)
     }
 
     /// The values a lifted method takes before its parameters, in its order: the instance
@@ -2188,8 +2241,7 @@ impl<'a> Gen<'a> {
         if let Some(own) = self.lower_own_key() {
             return own;
         }
-        self.unsupported("a non-local return of a lazy val whose method makes no key");
-        self.lir.push(Kind::Null, object)
+        self.lower_failure(Refusal::LazyReturnWithoutKey, object, None)
     }
 
     /// The key of the non-local returns the code throws (`lower_own_key`), reported where it holds none.
@@ -2197,8 +2249,7 @@ impl<'a> Gen<'a> {
         if let Some(own) = self.lower_own_key() {
             return own;
         }
-        self.unsupported("a non-local return of a def that makes no key");
-        self.lir.push(Kind::Null, ErasedType::object())
+        self.lower_failure(Refusal::ReturnWithoutKey, ErasedType::object(), None)
     }
 
     /// The key of the non-local returns of the code being lowered: the one a closure (or a local lazy val's accessor
@@ -2292,7 +2343,7 @@ impl<'a> Gen<'a> {
     /// accessor's call.
     fn lower_field_read(&mut self, r: TExprId, s: SymId, route: FieldRoute) -> LirId {
         match route {
-            FieldRoute::Js => self.lower_refused(Refusal::JavaScriptMember),
+            FieldRoute::Js => self.refused_node(Refusal::JavaScriptMember.on_write(), ErasedType::V),
             FieldRoute::Object(c) => self.lower_after_receiver(r, |g| g.lower_module(c)),
             FieldRoute::GivenObject { receiver_evaluated: true } => self.lower_after_receiver(r, |g| g.lower_given_object(s)),
             FieldRoute::GivenObject { receiver_evaluated: false } => self.lower_given_object(s),
@@ -2306,8 +2357,11 @@ impl<'a> Gen<'a> {
                 if f.access & ACC_STATIC != 0 {
                     return self.lir.push(Kind::StaticField { owner: Rc::from(cf.name.as_str()), name }, t);
                 }
-                let (receiver, owner) = self.lower_java_qualifier(r, s, &cf.name);
-                self.lir.push(Kind::Field { receiver, owner, name }, t)
+                let (receiver, owner) = self.lower_java_qualifier(r, s, &cf.name, &t);
+                match owner {
+                    Ok(owner) => self.lir.push(Kind::Field { receiver, owner, name }, t),
+                    Err(failure) => self.visited_before(&[receiver], failure),
+                }
             }
             // `missing[V].u` is the box's accessor on the reference, as scalac casts the qualifier
             // to the class and selects (`Erasure.scala` 733-737): a null throws. A block's result
@@ -2339,11 +2393,9 @@ impl<'a> Gen<'a> {
             FieldRoute::Accessor => {
                 let s = self.deferred_implementation(r, s).unwrap_or(s);
                 let m = self.mref(s);
-                let site = self.invoke_site(r, s, &m);
-                let receiver = self.lower_receiver(r, s, &site);
+                let (receiver, at) = self.lower_call_receiver(r, s, &m, &m.ret);
                 let args = self.lir.list(&[]);
-                let ret = m.ret.clone();
-                self.lir.push(Kind::Call { method: m, at: site.map(|site| (site.owner, site.interface)), receiver, args, order: None }, ret)
+                self.lower_selected_call(m, at, receiver, args, None)
             }
         }
     }
@@ -2356,8 +2408,33 @@ impl<'a> Gen<'a> {
         self.lir.seq(&[effect], value)
     }
 
-    fn lower_receiver(&mut self, r: TExprId, s: SymId, site: &Option<Site>) -> LirId {
-        let t = self.receiver_type(s, site);
+    pub(super) fn lower_call_site(&mut self, site: ResolvedSite, ty: &ErasedType) -> CallSite {
+        site.map(|s| s.map(|s| (s.owner, s.interface))).map_err(|failure| self.refused_node(failure, ty.clone()))
+    }
+
+    fn lower_call_receiver(&mut self, r: TExprId, s: SymId, method: &MethodRef, ty: &ErasedType) -> (LirId, CallSite) {
+        let site = self.invoke_site(r, s, method);
+        let t = self.receiver_type(s, site.as_ref().ok().and_then(Option::as_ref));
+        let at = self.lower_call_site(site, ty);
+        (self.lower_expr(r, &t), at)
+    }
+
+    pub(super) fn lower_selected_call(&mut self, method: Rc<MethodRef>, at: CallSite, receiver: LirId, args: List, order: Option<Rc<[usize]>>) -> LirId {
+        match at {
+            Ok(at) => {
+                let ret = method.ret.clone();
+                self.lir.push(Kind::Call { method, at, receiver, args, order }, ret)
+            }
+            Err(failure) => {
+                let mut visited = vec![receiver];
+                visited.extend_from_slice(&self.lir.lists()[args.start as usize..(args.start + args.len) as usize]);
+                self.visited_before(&visited, failure)
+            }
+        }
+    }
+
+    fn lower_receiver(&mut self, r: TExprId, s: SymId) -> LirId {
+        let t = self.receiver_type(s, None);
         self.lower_expr(r, &t)
     }
 
@@ -2421,16 +2498,14 @@ impl<'a> Gen<'a> {
             CallRoute::Interpolator(helper) => return self.lower_interpolator(r, s, helper, args),
             CallRoute::Proxied(t) => return self.lower_proxied_call(t, s, args),
             CallRoute::Lifted => return self.lower_lifted_member_call(r, s, args),
-            CallRoute::Js => return self.lower_refused(Refusal::JavaScriptMember),
+            CallRoute::Js => return self.refused_node(Refusal::JavaScriptMember.on_write(), ErasedType::V),
             CallRoute::Extension(c, route) => return self.lower_extension_call(r, s, args, c, route),
             CallRoute::Object(c) => return self.lower_after_receiver(r, |g| g.lower_module(c)),
         }
         let m = self.mref(s);
-        let site = self.invoke_site(r, s, &m);
-        let receiver = self.lower_receiver(r, s, &site);
+        let (receiver, at) = self.lower_call_receiver(r, s, &m, &m.ret);
         let (args, order) = self.lower_arguments(Some(s), args, &m.params);
-        let ret = m.ret.clone();
-        self.lir.push(Kind::Call { method: m, at: site.map(|site| (site.owner, site.interface)), receiver, args, order }, ret)
+        self.lower_selected_call(m, at, receiver, args, order)
     }
 
     /// The parameters `params` of the def `s` in its class file's order (`Gen::jvm_param_order`): a
@@ -2691,7 +2766,7 @@ impl<'a> Gen<'a> {
         let owner = match target {
             SuperTarget::Mixin(t) => {
                 let accessor = Rc::new(self.super_accessor_ref(t, s));
-                let receiver = self.lower_receiver(r, s, &None);
+                let receiver = self.lower_receiver(r, s);
                 let (args, order) = self.lower_arguments(Some(s), args, &accessor.params);
                 let ret = accessor.ret.clone();
                 return self.lir.push(Kind::Call { method: accessor, at: None, receiver, args, order }, ret);
@@ -2709,19 +2784,24 @@ impl<'a> Gen<'a> {
                 special.owner = self.class_name(c);
                 special.owner_is_interface = cx.input.syms.class(c).kind == ClassKind::Trait;
                 special.kind = Invoke::Special;
-                Rc::new(special)
+                Ok(Rc::new(special))
             }
-            _ => {
-                self.unsupported("not supported on the JVM yet: this super call");
-                m
-            }
+            _ => Err(self.lower_failure(Refusal::UnsupportedSuperCall, m.ret.clone(), None)),
         };
         // The receiver is the instance at its own class, as the verifier tracks it and `invokespecial` requires it
         // (JVMS 4.10.1.9), where a frame inside the arguments (a join, the code after a `return` or a `throw`) stands
         // over it; as `lower_object_super_call` takes it. A value class's extension method has no instance of its class
         // (`this` is the underlying value): its receiver stays the method's owner's.
-        let receiver = if self.underlying().is_some() { self.lower_receiver(r, s, &None) } else { self.lower_instance() };
-        let (args, order) = self.lower_arguments(Some(s), args, &method.params);
+        let receiver = if self.underlying().is_some() { self.lower_receiver(r, s) } else { self.lower_instance() };
+        let (args, order) = self.lower_arguments(Some(s), args, &m.params);
+        let method = match method {
+            Ok(method) => method,
+            Err(failure) => {
+                let mut values = vec![receiver];
+                values.extend_from_slice(&self.lir.lists()[args.start as usize..(args.start + args.len) as usize]);
+                return self.visited_before(&values, failure);
+            }
+        };
         let place = cx.input.prog.span_of(e).map(|(file, span)| (file, span.end));
         let ret = method.ret.clone();
         self.lir.push(Kind::SuperCall { method, receiver, args, order, place }, ret)
@@ -2772,8 +2852,7 @@ impl<'a> Gen<'a> {
         let m = self.mref(s);
         let extras = self.extras_of(&declared, None);
         let pm = self.proxied_mref(&m, &proxies, &extras);
-        let site = self.invoke_site(r, s, &m);
-        let mut receiver = self.lower_receiver(r, s, &site);
+        let (mut receiver, at) = self.lower_call_receiver(r, s, &m, &pm.ret);
         let mut nodes = Vec::new();
         for &p in &proxies {
             let want = self.anon_capture_type(p);
@@ -2789,9 +2868,8 @@ impl<'a> Gen<'a> {
         }
         nodes.extend(self.lower_extras(&extras));
         let held = self.lower_member_rest(s, args, k, &m.params, Some((r, &mut receiver)), &mut nodes);
-        let ret = pm.ret.clone();
         let args = self.lir.list(&nodes);
-        let call = self.lir.push(Kind::Call { method: Rc::new(pm), at: site.map(|site| (site.owner, site.interface)), receiver, args, order: None }, ret);
+        let call = self.lower_selected_call(Rc::new(pm), at, receiver, args, None);
         if held.is_empty() { call } else { self.lir.seq(&held, call) }
     }
 

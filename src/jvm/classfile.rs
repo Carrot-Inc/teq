@@ -635,6 +635,18 @@ impl Code {
         }
     }
 
+    /// A handler starts with only its exception. If the protected expression fails to produce a
+    /// value, its enclosing operands are those at the start of the range.
+    pub fn restore_stack_at(&mut self, start: Label) {
+        let (_, stack) = self.labels[start.0 as usize].frame.as_ref().expect("a bound protected range");
+        self.stack.clone_from(stack);
+        self.depth = self.stack.iter().map(|t| if t.wide() { 2 } else { 1 }).sum();
+    }
+
+    pub fn has_target(&self, l: Label) -> bool {
+        self.labels[l.0 as usize].frame.is_some()
+    }
+
     /// Binds the label here. The state becomes the one recorded at the first jump to it; code
     /// that falls into it has to agree with that state.
     pub fn bind(&mut self, l: Label) {

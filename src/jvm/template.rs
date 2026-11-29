@@ -3,9 +3,9 @@
 //! assembled from the text (`Gen::assemble`). Of the texts the typer makes itself, one that
 //! is a call becomes that call; `Gen::intrinsic` writes the others.
 
-use crate::lir::{Arith, Cast, Comparing, ErasedType, Invoke, Kind, LirId, MethodRef, Refusal, Relation};
+use crate::lir::{Arith, Cast, Comparing, ErasedType, Failure, Invoke, Kind, LirId, MethodRef, Refusal, Relation};
 use super::classfile::op;
-use super::gen::{erased_array_method, primitive_conversion, Gen, Referenced, Site};
+use super::gen::{erased_array_method, primitive_conversion, CallSite, Gen, Referenced};
 use super::intrinsic::{plain_op, single_form, split_method, tokenize, typer_text};
 use super::names::*;
 use super::write::arith_instruction;
@@ -117,7 +117,7 @@ pub(super) enum TemplateRoute {
     /// The call of one member over the last of the arguments.
     Single(Rc<MethodRef>),
     /// The tree its stack code is, over the arguments it names.
-    Tree(Rc<Tree>),
+    Tree(Rc<Tree>, Option<(ErasedType, ErasedType)>),
     /// The typer's text for a member of `Object`: called on the first argument, named on the
     /// class that argument points at (`Gen::object_member_site`), over the next ones.
     ObjectMember(Rc<MethodRef>),
@@ -140,7 +140,7 @@ pub(super) enum TemplateRoute {
     CompileTimeOnly,
     /// A template the JVM has no translation of, refused: a member with no `@jvm` template or
     /// body, or a JavaScript text of the typer's.
-    Refused(Refusal),
+    Refused(Rc<Failure>),
 }
 
 impl<'a> Gen<'a> {
@@ -153,8 +153,7 @@ impl<'a> Gen<'a> {
         read
     }
 
-    /// How the use `e` of a template is generated; a new array of a type that is no array's is
-    /// refused by `Gen::new_array`.
+    /// How the use `e` of a template is generated, including the array and element types for an allocation.
     pub(super) fn template_route(&mut self, e: TExprId, template: StrRef, args: &[TExprId]) -> TemplateRoute {
         let cx = self.cx;
         let text: &str = &cx.input.prog.strings[template.idx()];
@@ -168,7 +167,7 @@ impl<'a> Gen<'a> {
             return TemplateRoute::Refused(self.refused_template(template, text));
         }
         let tokens = || tokenize(text);
-        let refused = |what: &'static str, item: &str| TemplateRoute::Refused(Refusal::Template { what, item: Rc::from(item), text: Rc::from(text) });
+        let refused = |what: &'static str, item: &str| TemplateRoute::Refused(Refusal::Template { what, item: Rc::from(item), text: Rc::from(text) }.on_write());
         match &*self.template(text) {
             Template::Single(m) if args.len() >= m.params.len() + (m.kind != Invoke::Static) as usize => TemplateRoute::Single(m.clone()),
             Template::Single(_) => refused("instruction", &tokens()[0]),
@@ -177,11 +176,21 @@ impl<'a> Gen<'a> {
                 let beyond = tokens.iter().find(|t| t.strip_prefix('$').and_then(|r| r.split(':').next()?.parse::<usize>().ok()).is_some_and(|n| n >= args.len()));
                 refused("placeholder", beyond.map_or("", |t| t.as_str()))
             }
-            Template::Tree(tree) if tree.makes_array && Self::array_element(&self.recorded_erasure(e)).is_none() => TemplateRoute::Refused(Refusal::NewArrayOfUnknownElement),
-            Template::Tree(tree) => match self.tree_unfit(tree, args) {
-                None => TemplateRoute::Tree(tree.clone()),
-                Some(k) => refused("instruction", &tokens()[tree.at[k]]),
-            },
+            Template::Tree(tree) => {
+                let array = if tree.makes_array {
+                    let ty = self.recorded_erasure(e);
+                    match Self::allocation_element(&ty) {
+                        Ok(element) => Some((ty, element)),
+                        Err(failure) => return TemplateRoute::Refused(failure),
+                    }
+                } else {
+                    None
+                };
+                match self.tree_unfit(tree, args) {
+                    None => TemplateRoute::Tree(tree.clone(), array),
+                    Some(k) => refused("instruction", &tokens()[tree.at[k]]),
+                }
+            }
             Template::Unread(at) => {
                 let (what, item) = unread(&tokens(), *at);
                 refused(what, &item)
@@ -195,16 +204,16 @@ impl<'a> Gen<'a> {
     /// class; a typer's text that is JavaScript's alone. A primitive's class, a product's prefix and
     /// an unboxing with too few arguments (a program's own `@jvm` on a top-level def) are refused
     /// like the others.
-    fn refused_template(&mut self, template: StrRef, text: &str) -> Refusal {
+    fn refused_template(&mut self, template: StrRef, text: &str) -> Rc<Failure> {
         if let Some(name) = text.strip_prefix('!') {
             let owner = self.template_owner(template);
-            return Refusal::NoJvmBody { name: Rc::from(name), owner };
+            return Refusal::NoJvmBody { name: Rc::from(name), owner }.on_write();
         }
         match text {
             "$enumValues($0)" | "$enumValueOf($0, $1, $2, $3, $4)" | "$enumFromOrdinal($0, $1, $2)" | "$enumCaseOfOrdinal($0, $1, $2, $3, $4)" => Refusal::EnumLookupWithoutCompanion,
             "$pf($0, $1)" => Refusal::PartialFunctionWithoutRuntimeClass,
             _ => Refusal::JavaScriptTemplate(Rc::from(text)),
-        }
+        }.on_write()
     }
 
     /// A use of a template: its nodes, or its refusal. A member's template reached through `super`
@@ -225,14 +234,14 @@ impl<'a> Gen<'a> {
                 let std = cx.input.sources.get(cx.input.syms.sym(s).file.0 as usize).is_some_and(|f| f.is_std);
                 if !std {
                     let member = Rc::from(cx.input.interner.get(cx.input.syms.sym(s).name));
-                    return self.lower_refused(Refusal::SuperCallOfOwnTemplate { member });
+                    return self.refused_node(Refusal::SuperCallOfOwnTemplate { member }.on_write(), ErasedType::V);
                 }
                 return self.lower_super_call(e, r, s, ListRef { start: list.start + 1, len: list.len - 1 });
             }
         }
         match self.template_route(e, template, args) {
             TemplateRoute::Single(m) => self.lower_single(args, &m),
-            TemplateRoute::Tree(tree) => self.lower_tree(e, args, &tree),
+            TemplateRoute::Tree(tree, array) => self.lower_tree(e, args, &tree, array),
             TemplateRoute::ObjectMember(m) => self.lower_object_member(args, &m),
             TemplateRoute::Member(m) => self.lower_member(args, &m),
             TemplateRoute::Made(ctor) => {
@@ -254,7 +263,7 @@ impl<'a> Gen<'a> {
                 let made = self.lir.push(Kind::New { touch: None, ctor, args }, ErasedType::L(exception));
                 self.lir.push(Kind::Throw(made), ErasedType::V)
             }
-            TemplateRoute::Refused(refusal) => self.lower_refused(refusal),
+            TemplateRoute::Refused(refusal) => self.refused_node(refusal, ErasedType::V),
         }
     }
 
@@ -375,13 +384,14 @@ impl<'a> Gen<'a> {
     /// `Object`'s member called on the first argument, named on the class it points at.
     fn lower_object_member(&mut self, args: &[TExprId], m: &Rc<MethodRef>) -> LirId {
         let (site, qualifier) = self.object_member_site(args[0], &m.name);
+        let at = self.lower_call_site(site, &m.ret);
         let receiver = self.lower_expr(args[0], &qualifier);
         let mut operands: Vec<LirId> = Vec::with_capacity(m.params.len());
         for (a, p) in args[1..].iter().zip(&m.params) {
             operands.push(self.lower_expr(*a, p));
         }
         let operands = self.lir.list(&operands);
-        self.lir.push(Kind::Call { method: m.clone(), at: site.map(|site| (site.owner, site.interface)), receiver, args: operands, order: None }, m.ret.clone())
+        self.lower_selected_call(m.clone(), at, receiver, operands, None)
     }
 
     /// A member the typer's text names: the receiver at the member's class, each argument at the
@@ -405,27 +415,27 @@ impl<'a> Gen<'a> {
     /// the others is evaluated at, and where a virtual call points: the JDK's member called on
     /// the receiver is named on the class the receiver points at, as the program's members are
     /// (`Gen::method_site`).
-    pub(super) fn single_operands(&mut self, args: &[TExprId], kind: Invoke, owner: &Rc<str>, name: &str, desc: &str, params: &[ErasedType]) -> (usize, Vec<ErasedType>, Option<Site>) {
+    fn single_operands(&mut self, args: &[TExprId], m: &MethodRef) -> (usize, Vec<ErasedType>, CallSite) {
         let mut wanted: Vec<ErasedType> = Vec::new();
-        if kind != Invoke::Static {
-            wanted.push(ErasedType::L(owner.clone()));
+        if m.kind != Invoke::Static {
+            wanted.push(ErasedType::L(m.owner.clone()));
         }
-        wanted.extend(params.iter().cloned());
+        wanted.extend(m.params.iter().cloned());
         let skip = args.len().saturating_sub(wanted.len());
-        let mut site = None;
-        if matches!(kind, Invoke::Virtual | Invoke::Interface) && skip < args.len() {
-            site = self.method_site(args[skip], owner, kind == Invoke::Interface, name, desc, Referenced::Method(name));
-            if let Some(site) = &site {
+        let mut site = Ok(None);
+        if matches!(m.kind, Invoke::Virtual | Invoke::Interface) && skip < args.len() {
+            site = self.method_site(args[skip], &m.owner, m.kind == Invoke::Interface, &m.name, &m.desc, Referenced::Method(&m.name));
+            if let Ok(Some(site)) = &site {
                 wanted[0] = site.qualifier.clone();
             }
         }
-        (skip, wanted, site)
+        (skip, wanted, self.lower_call_site(site, &m.ret))
     }
 
     /// The operands are at the types the reference spells, one by one: an array among them is
     /// the argument's own value, never a varargs literal's.
     fn lower_single(&mut self, args: &[TExprId], m: &Rc<MethodRef>) -> LirId {
-        let (skip, wanted, site) = self.single_operands(args, m.kind, &m.owner, &m.name, &m.desc, &m.params);
+        let (skip, wanted, at) = self.single_operands(args, m);
         let mut operands: Vec<LirId> = Vec::with_capacity(wanted.len());
         for (a, w) in args[skip..].iter().zip(&wanted) {
             operands.push(self.lower_expr(*a, w));
@@ -436,7 +446,7 @@ impl<'a> Gen<'a> {
             return self.lir.push(Kind::StaticCall { method: m.clone(), args, order: None }, ret);
         }
         let args = self.lir.list(&operands[1..]);
-        self.lir.push(Kind::Call { method: m.clone(), at: site.map(|site| (site.owner, site.interface)), receiver: operands[0], args, order: None }, ret)
+        self.lower_selected_call(m.clone(), at, operands[0], args, None)
     }
 
     /// The type an argument is evaluated at where its placeholder names none: its static
@@ -455,7 +465,7 @@ impl<'a> Gen<'a> {
     /// The nodes of a tree's instructions, each over the nodes the ones before it left. An
     /// operand of a call is at the type the template gives it, which the parameter takes and
     /// need not equal.
-    fn lower_tree(&mut self, e: TExprId, args: &[TExprId], tree: &Tree) -> LirId {
+    fn lower_tree(&mut self, e: TExprId, args: &[TExprId], tree: &Tree, array: Option<(ErasedType, ErasedType)>) -> LirId {
         let mut stack: Vec<LirId> = Vec::new();
         // A `dup`'s temporary and the statements after it, which the template's value follows.
         let mut statements: Vec<LirId> = Vec::new();
@@ -600,8 +610,8 @@ impl<'a> Gen<'a> {
                 }
                 Op::NewArray => {
                     let length = take(&mut stack);
-                    let array = self.recorded_erasure(e);
-                    self.lir.push(Kind::NewArray { length }, array)
+                    let (array, element) = array.as_ref().expect("an array allocation has a known element");
+                    self.lir.push(Kind::NewArray { element: element.clone(), length }, array.clone())
                 }
                 Op::BuilderAppend | Op::BuilderInsert => {
                     let value = take(&mut stack);

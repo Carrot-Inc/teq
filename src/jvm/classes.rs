@@ -1,6 +1,6 @@
 //! Classes, traits, objects, enums and the module class of a file's top-level definitions.
 
-use crate::lir::{ClassFlags, Comparing, ErasedType, FieldFlags, FieldRole, Invoke, Kind, LiftedFrom, LirId, MethodDef, MethodFlags, MethodParam, MethodRef, ParamRole, Refusal, Relation, TempId, Visibility};
+use crate::lir::{ClassFlags, Comparing, ErasedType, Failure, FieldFlags, FieldRole, Invoke, Kind, LiftedFrom, LirId, MethodDef, MethodFlags, MethodParam, MethodRef, ParamRole, Refusal, Relation, TempId, Visibility};
 use super::classfile::*;
 use super::free;
 use super::gen::*;
@@ -106,7 +106,7 @@ enum SuperCall {
     /// What the superclass, a class nested in a class or local, captures first.
     Captured(ClassId, crate::ast::ListRef),
     /// No call where the superclass's constructor takes arguments, refused for this reason.
-    Refused(Refusal),
+    Refused(Rc<Failure>),
 }
 
 /// How a secondary constructor's call of another constructor of its class passes the
@@ -414,6 +414,7 @@ impl<'a> Gen<'a> {
         self.code.relax = self.relax;
         self.m = m;
         self.method_open = true;
+        self.unavailable.clear();
     }
 
     /// The one gate of a method of the class file, whatever writes it (`Gen::held_context`,
@@ -431,14 +432,14 @@ impl<'a> Gen<'a> {
                 if self.writing_mirror {
                     self.long_name_refused = true;
                 } else {
-                    self.name_too_long("Method signature is too long for the JVM", site.at);
+                    self.name_too_long(Refusal::Message("Method signature is too long for the JVM".to_owned()), site.at);
                     refused = true;
                 }
             }
             let (slots, count) = counted.unwrap_or_else(|| parameter_slots(&desc));
             if slots > MAX_PARAMETER_SLOTS {
                 let counted = if slots == count { "" } else { " (Long and Double count as 2)" };
-                self.refuse_written(&format!("Platform restriction: a parameter list's length cannot exceed {}{}.", MAX_PARAMETER_SLOTS, counted), site.at);
+                self.refuse_written(Refusal::Message(format!("Platform restriction: a parameter list's length cannot exceed {}{}.", MAX_PARAMETER_SLOTS, counted)), site.at);
                 refused = true;
             }
         }
@@ -469,7 +470,7 @@ impl<'a> Gen<'a> {
                     Wider::LambdaBody => format!("not supported on the JVM yet: the method {} would take {} argument slots, and a method handle allows {}", method.name(), written, limit),
                     Wider::No | Wider::Answered => format!("not supported on the JVM yet: the method {} would take {} argument slots, and a class file holds {}", method.name(), written, MAX_ARGUMENT_SLOTS),
                 };
-                self.refuse_written(&message, site.at);
+                self.refuse_written(Refusal::Message(message), site.at);
             }
         }
         self.checked_methods.insert((method.name().clone(), desc), ());
@@ -485,7 +486,7 @@ impl<'a> Gen<'a> {
         if code.underflow || code.misreserved {
             let line = code.last_line().map_or(String::new(), |l| format!(" at line {}", l));
             let fault = if code.underflow { "the operand stack model underflowed" } else { "internal error: a value stored in slots reserved for another width" };
-            self.unsupported(&format!("{} while writing {}{}{}", fault, m.name(), desc, line));
+            self.deliver(Refusal::Message(format!("{} while writing {}{}{}", fault, m.name(), desc, line)).on_write());
             return false;
         }
         let reached = !self.cw.overflow;
@@ -536,7 +537,7 @@ impl<'a> Gen<'a> {
         for (h, span) in held {
             let named = |k: &HeldMethod| k.method.name() == h.method.name() && k.desc == h.desc;
             if self.plan.has_method(h.method.name(), &h.desc) || kept.iter().any(|(k, _)| named(k)) {
-                self.unsupported(&format!("internal error: a second {} {}{} in the class", h.what, h.method.name(), h.desc));
+                self.deliver(Refusal::Message(format!("internal error: a second {} {}{} in the class", h.what, h.method.name(), h.desc)).on_lower(None));
                 continue;
             }
             kept.push((h, span));
@@ -734,15 +735,7 @@ impl<'a> Gen<'a> {
                 let ty = g.lir.ty(tail).clone();
                 g.lir.push(Kind::Block { stmts, result: tail }, ty)
             })),
-            (_, None) => {
-                self.unsupported("a local def without a body");
-                let ret = l.ret.clone();
-                HeldCode::Tree(self.lowering(|g| {
-                    let nothing = g.lir.push(Kind::Unit, ErasedType::V);
-                    let value = g.lower_adapt(nothing, &ErasedType::V, &ret);
-                    g.lir.ret(value)
-                }))
-            }
+            (_, None) => HeldCode::Tree(self.lowering(|g| g.lower_failure(Refusal::LocalDefWithoutBody, l.ret.clone(), None))),
         };
         let super_calls = self.prepare_held(&self.held_roots(&code), None);
         Box::new(self.hold_method(if lazy { "local lazy val's method" } else { "lifted method" }, code, super_calls))
@@ -855,7 +848,7 @@ impl<'a> Gen<'a> {
             // Refused where the second method of the name and descriptor was named (`Gen::lifted_entry`).
             Some(None) => return None,
             None => {
-                self.unsupported(&format!("internal error: the lifted method {} called has no entry in the class", method.name));
+                self.deliver(Refusal::Message(format!("internal error: the lifted method {} called has no entry in the class", method.name)).on_lower(None));
                 return None;
             }
         };
@@ -865,7 +858,7 @@ impl<'a> Gen<'a> {
             (LiftedFrom::LazyInitialiser, Placed::LazyInit(s)) => (self.lazy_method(s, true), None),
             (LiftedFrom::Default(i), Placed::Default(s, at)) if i as usize == at => self.local_default_method(s, at),
             _ => {
-                self.unsupported(&format!("internal error: the lifted method {} called as {:?} lifts another kind of definition", method.name, from));
+                self.deliver(Refusal::Message(format!("internal error: the lifted method {} called as {:?} lifts another kind of definition", method.name, from)).on_lower(None));
                 return None;
             }
         };
@@ -974,20 +967,21 @@ impl<'a> Gen<'a> {
         if let Some(line) = first_line {
             self.code.line(line);
         }
-        match code {
+        let _ = match code {
             HeldCode::Tree(tree) => self.write_body(tree),
             HeldCode::Def(body) => self.write_method_body(body),
             HeldCode::ModulePart(part) => {
+                let mut written = Ok(());
                 if let Some((stmts, kept)) = &part.head {
                     for &s in stmts {
-                        self.write(s);
+                        written = written.and(self.write(s));
                     }
-                    self.m.this_slot = Some(self.m.temps[kept]);
-                    debug_assert_eq!(self.m.temps[kept], 0, "an object's instance is its <clinit>'s first local (`MethodCx::instance_is_first_local`)");
+                    self.m.this_slot = if self.unavailable.contains(&super::write::Binding::Temp(*kept)) { None } else { Some(self.m.temps[kept]) };
+                    debug_assert!(self.m.this_slot.is_none() || self.m.this_slot == Some(0), "an object's instance is its <clinit>'s first local (`MethodCx::instance_is_first_local`)");
                 }
-                self.write_module_part(part.root, part.init, &part.fields);
+                written.and(self.write_module_part(part.root, part.init, &part.fields))
             }
-        }
+        };
         let written = self.end_method(method, &desc, attributes);
         if let Some(mut tree) = tree {
             std::mem::swap(&mut self.lir, &mut tree.lir);
@@ -1005,7 +999,7 @@ impl<'a> Gen<'a> {
     pub(super) fn write_entries(&mut self) -> bool {
         self.walking = true;
         if !self.pending.is_empty() || !self.pending_next.is_empty() {
-            self.refuse_written("internal error: a lifted body queued after the class's last round", None);
+            self.refuse_written(Refusal::Message("internal error: a lifted body queued after the class's last round".to_owned()), None);
             return false;
         }
         let mut recorded: Vec<(String, SuperPlace)> = Vec::new();
@@ -1105,15 +1099,13 @@ impl<'a> Gen<'a> {
     }
 
     /// Writes a def's body in return position, or its key and the `try` around its body.
-    fn write_method_body(&mut self, body: BodyTree) {
-        match body {
+    fn write_method_body(&mut self, body: BodyTree) -> super::write::Written {
+        let written = match body {
             BodyTree::Plain(tree) => self.write_body(tree),
-            BodyTree::Keyed { made, tree } => {
-                self.write(made);
-                self.write(tree);
-            }
-        }
+            BodyTree::Keyed { made, tree } => self.write(made).and(self.write(tree)),
+        };
         self.m.tail = None;
+        written
     }
 
     /// The calls of the def by itself in the tail positions of `e` that `Program::tail_self_calls` counts.
@@ -1374,7 +1366,7 @@ impl<'a> Gen<'a> {
         self.context = format!("{}.{}", self.this_name, name);
         let params: Vec<(Option<SymId>, ErasedType)> = self.class_file_params(fun.sym, &fun.params).iter().zip(&m.params).map(|(&s, t)| (Some(s), t.clone())).collect();
         if params.len() != m.params.len() {
-            self.unsupported("a def whose parameters differ from its signature");
+            self.deliver(Refusal::Message("a def whose parameters differ from its signature".to_owned()).on_lower(None));
             return;
         }
         match fun.body {
@@ -1447,7 +1439,7 @@ impl<'a> Gen<'a> {
         let k = fun.captures as usize;
         let declared = &fun.params[k..];
         if declared.len() != m.params.len() {
-            self.unsupported("a def whose parameters differ from its signature");
+            self.deliver(Refusal::Message("a def whose parameters differ from its signature".to_owned()).on_lower(None));
             return;
         }
         // A local trait's lifted member has its lifted method alone, as dotty's trait has it.
@@ -1469,7 +1461,7 @@ impl<'a> Gen<'a> {
                 // dotty's static forwarder of the getter, which teq does not write: refused at the trait as dotty's is.
                 if forwarded && slots + 1 > MAX_PARAMETER_SLOTS {
                     let counted = if slots == count { "" } else { " (Long and Double count as 2)" };
-                    self.refuse_written(&format!("Platform restriction: a parameter list's length cannot exceed {}{}.", MAX_PARAMETER_SLOTS, counted), None);
+                    self.refuse_written(Refusal::Message(format!("Platform restriction: a parameter list's length cannot exceed {}{}.", MAX_PARAMETER_SLOTS, counted)), None);
                 }
                 let dotty = match self.dotty_default_getter(fun.sym, i, shape.before) {
                     Dotty::Writes { name, no_generic_signature, .. } => Dotty::Writes { counted: Some((slots, count)), name, no_generic_signature: no_generic_signature && parameter_slots(&desc).0 == slots },
@@ -1622,7 +1614,13 @@ impl<'a> Gen<'a> {
     /// type, every tag the types hold (a `null` and `()` are no constant types here).
     pub(super) fn lower_literal(&mut self, l: LitId) -> LirId {
         let (kind, ty) = match self.cx.input.types.lit_val(l) {
-            LitVal::Class(t) => (Kind::ClassOf(self.class_constant(t)), ErasedType::L(Rc::from("java/lang/Class"))),
+            LitVal::Class(t) => {
+                let ty = ErasedType::L(Rc::from("java/lang/Class"));
+                match self.class_constant(t) {
+                    Ok(of) => (Kind::ClassOf(of), ty),
+                    Err(failure) => return self.refused_node(failure, ty),
+                }
+            }
             LitVal::Int(v) => (Kind::Int(v), ErasedType::I),
             LitVal::Byte(v) => (Kind::Int(v as i32), ErasedType::B),
             LitVal::Short(v) => (Kind::Int(v as i32), ErasedType::S),
@@ -2263,7 +2261,7 @@ impl<'a> Gen<'a> {
             });
         }
         if early_lookups.is_some_and(|n| self.lazy_holders.len() > n) {
-            self.unsupported("a lazy member the names walk did not number (its handle has no lookup)");
+            self.deliver(Refusal::Message("a lazy member the names walk did not number (its handle has no lookup)".to_owned()).on_lower(None));
         }
         // The methods of its code's local lazy vals, whichever class reads them.
         self.owned_lazy_methods(Some(c), info.file);
@@ -2574,8 +2572,7 @@ impl<'a> Gen<'a> {
                 for (name, _) in values {
                     items.push(g.lir.static_field(module, name, enum_type.clone()));
                 }
-                let items = g.lir.list(&items);
-                let made = g.lir.push(Kind::ArrayOf { items }, array.clone());
+                let made = g.lower_array_values(&items, array.clone());
                 g.lir.store_static(module, "$values", made)
             });
         }
@@ -2681,7 +2678,7 @@ impl<'a> Gen<'a> {
         let params = self.trait_params(b);
         let args = prog.expr_list(call.args).to_vec();
         if params.len() != args.len() {
-            self.part(parts, |g| g.lower_refused(Refusal::TraitArgumentsMismatch));
+            self.part(parts, |g| g.refused_node(Refusal::TraitArgumentsMismatch.on_write(), ErasedType::V));
             return false;
         }
         self.prelude(parts, &prog.stmts[call.prelude.range()]);
@@ -3036,11 +3033,11 @@ impl<'a> Gen<'a> {
             Some(args) => SuperCall::Declared(types, args),
             None if types.is_empty() => SuperCall::Declared(types, crate::ast::ListRef::EMPTY),
             // No call where the superclass takes arguments: an enum case without its enum's.
-            None if self.cx.input.syms.class(e).kind == ClassKind::Enum => SuperCall::Refused(Refusal::EnumCaseWithoutArguments),
+            None if self.cx.input.syms.class(e).kind == ClassKind::Enum => SuperCall::Refused(Refusal::EnumCaseWithoutArguments.on_write()),
             // The typer types every other call, a left-out argument as its default's getter (dotty's
             // `ensureConstrCall`), an anonymous class's over a trait too (`tir::parent_call_at_creation`):
             // a class left without one is refused where it stands, never written without its arguments.
-            None => SuperCall::Refused(Refusal::SuperCallWithoutArguments),
+            None => SuperCall::Refused(Refusal::SuperCallWithoutArguments.on_write()),
         }
     }
 
@@ -3192,7 +3189,7 @@ impl<'a> Gen<'a> {
     /// (`Gen::lower_via_arguments`, `Gen::lower_new_arguments`, `Gen::lower_unwritten_ctor_arguments`).
     fn lower_superclass_ctor(&mut self, k: &PrimaryCtor) -> LirId {
         if let SuperCall::Refused(why) = &k.route {
-            return self.lower_refused(why.clone());
+            return self.refused_node(why.clone(), ErasedType::V);
         }
         let leading = k.leading_params();
         let mut params: Vec<ErasedType> = leading.iter().map(|&i| self.m.params[i].1.clone()).collect();
@@ -3437,15 +3434,13 @@ impl<'a> Gen<'a> {
                 (None, None) => None,
             };
             let h = (!thread_unsafe).then(|| self.lazy_holder(&f.name, &f.ty));
-            if init.is_none() {
-                self.unsupported("a lazy member without an initialiser");
-            }
-            match h {
-                None => self.thread_unsafe_getter(&f.name, &f.ty, init),
+            let init = init.ok_or_else(|| self.lower_failure(Refusal::LazyMemberWithoutInitializer, f.ty.clone(), None));
+            match (h, init) {
+                (None, init) => self.thread_unsafe_getter(&f.name, &f.ty, init),
                 // `transformMemberDefThreadSafe`: the getter over the holder, the initialiser after it.
-                Some(h) => {
-                    self.hold_tree("lazy val's getter", |g| g.lower_thread_safe_getter(&h));
-                    holder = init.map(|init| (h, init));
+                (Some(h), init) => {
+                    self.hold_tree("lazy val's getter", |g| g.lower_thread_safe_getter(&h, init.as_ref().err().copied()));
+                    holder = init.ok().map(|init| (h, init));
                 }
             }
         } else {
@@ -5333,7 +5328,7 @@ impl<'a> Gen<'a> {
         }
         if clinit_first {
             if !self.lazy_holders.is_empty() {
-                self.unsupported("a lazy member the names walk did not number (its handle has no lookup)");
+                self.deliver(Refusal::Message("a lazy member the names walk did not number (its handle has no lookup)".to_owned()).on_lower(None));
             }
         } else {
             self.file_module_clinit(&fields);
@@ -5381,17 +5376,18 @@ impl<'a> Gen<'a> {
             let taken = if cx.linked_class(seq) { ErasedType::L(Rc::from(OBJECT_ARRAY)) } else { ErasedType::object() };
             method_ref(Invoke::Special, &self.class_name(seq), false, "<init>", &[taken], &ErasedType::V)
         });
-        let mut param = m.params.first().cloned();
-        if param.is_some() && repeated && wrap.is_none() {
-            self.unsupported("a repeated parameter of the entry point without ArraySeq");
-            param = None;
-        }
+        let param = m.params.first().cloned();
+        let missing = param.is_some() && repeated && wrap.is_none();
         let flags = MethodFlags { is_static: true, ..MethodFlags::PUBLIC };
         self.hold_member(flags, "main", "([Ljava/lang/String;)V", &[(None, args_type.clone())], ErasedType::V, &[], MethodSite::default(), "entry point", |g| {
             let receiver = match &module {
                 Some(module) => g.lir.module(module),
                 None => g.lir.unit(),
             };
+            if missing {
+                let failure = g.lower_failure(Refusal::RepeatedEntryWithoutArraySeq, ErasedType::V, None);
+                return g.visited_before(&[receiver], failure);
+            }
             let mut args = Vec::new();
             if let Some(param) = &param {
                 let given = g.param(0);

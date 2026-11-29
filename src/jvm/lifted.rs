@@ -15,7 +15,7 @@ use super::lazy::{sanitize, UnitVisitor, UnitWalk};
 use super::names::{encode, method_desc};
 use crate::ast::{mods, ListRef};
 use crate::intern::FxMap;
-use crate::lir::{Capture, LiftedShape};
+use crate::lir::{Capture, LiftedShape, Refusal};
 use crate::source::FileId;
 use crate::symbols::*;
 use crate::tir::*;
@@ -560,7 +560,7 @@ impl<'a> Gen<'a> {
             return entry.clone();
         }
         if self.walking {
-            self.refuse_written("internal error: a lifted method asked after the class's writing started", None);
+            self.refuse_written(Refusal::Message("internal error: a lifted method asked after the class's writing started".to_owned()), None);
         }
         let name = match p {
             Placed::Lambda(body, place) => self.lambda_name(body, place),
@@ -570,7 +570,7 @@ impl<'a> Gen<'a> {
         };
         let key = (name.clone(), method_desc(&shape.takes(), &shape.ret));
         if self.lifted_table.named.insert(key.clone(), Some(p)).is_some() {
-            self.unsupported(&format!("internal error: two lifted methods named {}{} in the class", key.0, key.1));
+            self.deliver(Refusal::Message(format!("internal error: two lifted methods named {}{} in the class", key.0, key.1)).on_lower(None));
             self.lifted_table.named.insert(key, None);
         }
         let entry = (name, self.lifted_place(p));
@@ -597,7 +597,7 @@ impl<'a> Gen<'a> {
         if let Some(name) = self.file_lifted_names(file).lambdas.get(&(body, place)) {
             return name.to_string();
         }
-        self.unsupported(&format!("internal error: the lambda of body {} has no name in its unit at its place {}", body.0, place));
+        self.deliver(Refusal::Message(format!("internal error: the lambda of body {} has no name in its unit at its place {}", body.0, place)).on_lower(None));
         format!("$anonfun$unnamed${}", body.0)
     }
 
@@ -608,7 +608,7 @@ impl<'a> Gen<'a> {
             return name.to_string();
         }
         let name = self.cx.input.interner.get(self.cx.input.syms.sym(s).name);
-        self.unsupported(&format!("internal error: the local definition {} has no name in its unit", name));
+        self.deliver(Refusal::Message(format!("internal error: the local definition {} has no name in its unit", name)).on_lower(None));
         format!("{}$unnamed${}", encode(name), s.0)
     }
 
@@ -620,7 +620,7 @@ impl<'a> Gen<'a> {
             return name.to_string();
         }
         let name = self.cx.input.interner.get(self.cx.input.syms.sym(s).name);
-        self.unsupported(&format!("internal error: the local lazy val {} has no number in its unit", name));
+        self.deliver(Refusal::Message(format!("internal error: the local lazy val {} has no number in its unit", name)).on_lower(None));
         format!("{}$lzyINIT$unnamed${}", encode(name), s.0)
     }
 
@@ -680,7 +680,7 @@ impl<'a> Gen<'a> {
             return name.to_string();
         }
         let name = self.cx.input.interner.get(self.cx.input.syms.sym(s).name);
-        self.unsupported(&format!("internal error: the default {} of the local def {} has no name in its unit", i + 1, name));
+        self.deliver(Refusal::Message(format!("internal error: the default {} of the local def {} has no name in its unit", i + 1, name)).on_lower(None));
         format!("{}$default${}$unnamed${}", encode(name), i + 1, s.0)
     }
 

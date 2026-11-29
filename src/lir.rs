@@ -376,7 +376,7 @@ pub enum Kind {
     /// A new array, of the node's type (an array class), that holds the items in order, each
     /// evaluated at the type of its elements. The class-file writer makes the array before it
     /// evaluates the items, which nothing observes.
-    ArrayOf { items: List },
+    ArrayOf { element: ErasedType, items: List },
     /// An element of an array read: the array, then the index, an `Int`. The node's type is the
     /// type of the array's elements.
     ArrayLoad { array: LirId, index: LirId },
@@ -389,7 +389,7 @@ pub enum Kind {
     ArrayClone(LirId),
     /// A new array of the node's type with `length` elements, an `Int`, each the zero of the
     /// type of its elements (null for a reference).
-    NewArray { length: LirId },
+    NewArray { element: ErasedType, length: LirId },
     /// `value.asInstanceOf[T]`, by what the cast does (`Cast`).
     Cast { value: LirId, op: Cast },
     /// `value` as a string, as `java.lang.String.valueOf` makes one of a value of its type: a
@@ -471,13 +471,48 @@ pub enum Kind {
     Switch { scrutinee: LirId, cases: Rc<[SwitchCase]>, default: LirId },
     /// A form the target has no translation of: the program is refused here, with the
     /// refusal's message, and nothing is evaluated. No value.
-    Refused(Refusal),
+    Refused(Rc<Failure>),
 }
 
-/// Why a form is refused (`Kind::Refused`): one variant a form no back end of the class-based
-/// targets translates, carrying what its message names.
+/// A lower-time failure keeps its source position when it has one. A write-time failure
+/// takes the context of each visit to the node in a held method.
+#[derive(Clone, Copy)]
+pub enum Report {
+    Lower(Option<(FileId, crate::source::Span)>),
+    Write,
+}
+
+pub struct Failure {
+    pub reason: Refusal,
+    pub report: Report,
+}
+
+impl Failure {
+    pub fn new(reason: Refusal, report: Report) -> Rc<Self> {
+        Rc::new(Self { reason, report })
+    }
+}
+
+/// A reason for refusing a lowered operation, or a fault reported directly by its generator.
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum Refusal {
+    /// A class or writer fault reported at its gate.
+    Message(String),
+    MissingRuntimeHelper(&'static str),
+    ValueClassWithoutAccessor,
+    InvalidClassConstant,
+    InvalidClassLiteralType,
+    UnwritableReference { member: Box<str>, declaring: Box<str>, enclosing: Box<str> },
+    UnknownReturnTarget,
+    AssignmentOutsideScope,
+    LocalDefaultWithoutBody,
+    DefaultBeforeGetterArguments,
+    ThisOutsideInstance,
+    LazyReturnWithoutKey,
+    ReturnWithoutKey,
+    UnsupportedSuperCall,
+    StringConstantTooLong,
+    TypeNameTooLong,
     /// JavaScript interop: `js.Dynamic`, a JavaScript import or global, an object literal.
     JavaScriptInterop,
     /// A member of a JavaScript type.
@@ -531,6 +566,9 @@ pub enum Refusal {
     /// Varargs in a build whose library has no `ArraySeq` teq reads (a Scala 2 scala-library alone
     /// on the class path).
     VarargsWithoutArraySeq,
+    RepeatedEntryWithoutArraySeq,
+    LocalDefWithoutBody,
+    LazyMemberWithoutInitializer,
     /// An assignment to a target that is no local, field or member.
     AssignmentTarget,
     /// A Java instance's field assigned with no receiver, which the typer does not make: an
@@ -541,9 +579,33 @@ pub enum Refusal {
 }
 
 impl Refusal {
+    pub fn on_lower(self, at: Option<(FileId, crate::source::Span)>) -> Rc<Failure> {
+        Failure::new(self, Report::Lower(at))
+    }
+
+    pub fn on_write(self) -> Rc<Failure> {
+        Failure::new(self, Report::Write)
+    }
+
     /// The refusal as a back end reports it.
     pub fn message(&self) -> String {
         match self {
+            Refusal::Message(text) => text.clone(),
+            Refusal::MissingRuntimeHelper(name) => format!("the runtime helper {} is missing", name),
+            Refusal::ValueClassWithoutAccessor => "the underlying value of a value class without an accessor".to_string(),
+            Refusal::InvalidClassConstant => "internal error: a class constant whose type is no `Class[T]`".to_string(),
+            Refusal::InvalidClassLiteralType => "internal error: a class constant of no class type".to_string(),
+            Refusal::UnwritableReference { member, declaring, enclosing } => format!("Unable to emit reference to {} in {}, {} is not accessible in {}", member, declaring, declaring, enclosing),
+            Refusal::UnknownReturnTarget => "internal error: a return out of a closure whose def is not known".to_string(),
+            Refusal::AssignmentOutsideScope => "assignment to a local that is not in scope".to_string(),
+            Refusal::LocalDefaultWithoutBody => "the default of a local def without a body".to_string(),
+            Refusal::DefaultBeforeGetterArguments => "the default of a right-associative extension's receiver, whose getter takes the arguments of a clause the call gives after it".to_string(),
+            Refusal::ThisOutsideInstance => "`this` outside of an instance".to_string(),
+            Refusal::LazyReturnWithoutKey => "a non-local return of a lazy val whose method makes no key".to_string(),
+            Refusal::ReturnWithoutKey => "a non-local return of a def that makes no key".to_string(),
+            Refusal::UnsupportedSuperCall => "not supported on the JVM yet: this super call".to_string(),
+            Refusal::StringConstantTooLong => "String constant is too long for the JVM".to_string(),
+            Refusal::TypeNameTooLong => "Type name is too long for the JVM".to_string(),
             Refusal::JavaScriptInterop => "JavaScript interop".to_string(),
             Refusal::JavaScriptMember => "a member of a JavaScript type".to_string(),
             Refusal::JavaScriptClass => "a JavaScript class".to_string(),
@@ -565,6 +627,9 @@ impl Refusal {
             Refusal::LocalNotInScope(name) => format!("the local {} is not in scope of the generated method", name),
             Refusal::DefaultCaptureOfThisKind => "a default argument of a local class that captures this kind of value".to_string(),
             Refusal::InstanceNotInScope(name) => format!("the instance of {} where the generated method has none", name),
+            Refusal::LocalDefWithoutBody => "a local def without a body".to_string(),
+            Refusal::LazyMemberWithoutInitializer => "a lazy member without an initialiser".to_string(),
+            Refusal::RepeatedEntryWithoutArraySeq => "a repeated parameter of the entry point without ArraySeq".to_string(),
             Refusal::VarargsWithoutArraySeq => "varargs without ArraySeq".to_string(),
             Refusal::AssignmentTarget => "assignment to this kind of target".to_string(),
             Refusal::JavaFieldWithoutReceiver(name) => format!("internal error: the Java field {} assigned with no receiver", name),
@@ -705,7 +770,7 @@ impl Body {
             Kind::Val { init: value, .. } | Kind::Assign { value, .. } | Kind::StaticFieldStore { value, .. } | Kind::Let { init: value, .. } | Kind::SetTemp { value, .. } => out.push(*value),
             Kind::StaticFieldSet { value, .. } => out.push(*value),
             Kind::Field { receiver: value, .. } | Kind::Neg(value) | Kind::Not(value) | Kind::Throw(value) | Kind::Return(value) => out.push(*value),
-            Kind::Typed(value) | Kind::ArrayLength(value) | Kind::ArrayClone(value) | Kind::NewArray { length: value } => out.push(*value),
+            Kind::Typed(value) | Kind::ArrayLength(value) | Kind::ArrayClone(value) | Kind::NewArray { length: value, .. } => out.push(*value),
             Kind::Cast { value, .. } | Kind::StringOf { value } | Kind::Adapt { value, .. } | Kind::Is { value, .. } => out.push(*value),
             Kind::LazyCas { object, expected, new, .. } => out.extend([*object, *expected, *new]),
             Kind::TailLoop { body, .. } | Kind::Labeled { body, .. } => out.push(*body),
@@ -723,7 +788,7 @@ impl Body {
                 out.extend(*otherwise);
             }
             Kind::Helper { args, .. } | Kind::New { args, .. } | Kind::InitCall { args, .. } | Kind::StaticCall { args, .. } => out.extend(self.items(*args)),
-            Kind::ArrayOf { items } | Kind::Concat { parts: items, .. } => out.extend(self.items(*items)),
+            Kind::ArrayOf { items, .. } | Kind::Concat { parts: items, .. } => out.extend(self.items(*items)),
             Kind::Call { receiver, args, .. } | Kind::SuperCall { receiver, args, .. } => {
                 out.push(*receiver);
                 out.extend(self.items(*args));

@@ -2,12 +2,13 @@
 //! stack, brought to the static type the typer recorded for it (a cast or an unboxing where a
 //! generic result is used at a concrete type), and then to the type its consumer wants.
 
-use crate::lir::{Adaptation, Capture, Comparing, ErasedType, FieldRole, Invoke, Kind, LiftedShape, LirId, MethodParam, MethodRef, ParamRole, Place, Relation};
+use crate::lir::{Adaptation, Capture, Comparing, ErasedType, Failure, FieldRole, Invoke, Kind, LiftedShape, LirId, MethodParam, MethodRef, ParamRole, Place, Refusal, Relation, Report};
 use super::classfile::*;
 use super::free::{Analysis, Free};
 use super::lifted::{LiftedBody, Placed};
 use super::names::*;
 use super::{Cx, Unit};
+use super::write::{Binding, Written};
 use crate::ast::{mods, ListRef};
 use crate::classfile::ACC_STATIC;
 use crate::intern::{FxMap, Name};
@@ -26,6 +27,10 @@ pub struct Site {
     pub owner: Rc<str>,
     pub interface: bool,
 }
+
+pub(super) type ResolvedSite = Result<Option<Site>, Rc<Failure>>;
+/// The owner of a lowered invocation, or the typed node that refuses it.
+pub(super) type CallSite = Result<Option<(Rc<str>, bool)>, LirId>;
 
 /// The instance a method runs on (`Gen::this_value`): an object's own, by its class's name, or
 /// the one the method holds in its slot, with the type it is held at.
@@ -265,7 +270,7 @@ pub(super) enum DefaultRoute {
     /// arguments before the default: the receiver at the type it is read as, the getter, the
     /// class the call names where that is the receiver's (`Gen::qualifier_site`), with whether it
     /// is an interface, and the type the default is left as.
-    Method { receiver: TExprId, receiver_type: ErasedType, getter: MethodRef, at: Option<(Rc<str>, bool)>, args: Vec<GetterArgument>, want: ErasedType },
+    Method { receiver: TExprId, receiver_type: ErasedType, getter: MethodRef, at: CallSite, args: Vec<GetterArgument>, want: ErasedType },
     /// The getter of a default of a value class's method, called as `Gen::lower_extension_call`
     /// calls the method (dotty's `ExtensionMethods.extensionMethod`, `VCInlineMethods`): the
     /// companion's `m$default$N$extension` over the receiver's underlying value, at the type it
@@ -280,7 +285,7 @@ pub(super) enum DefaultRoute {
     /// The default `i` of a local def, its getter lifted with the def's captures (`Gen::lower_local_default`).
     LocalDef(SymId, usize),
     /// A default refused where it stands (`Kind::Refused`).
-    Refused(crate::lir::Refusal),
+    Refused(Rc<Failure>),
 }
 
 /// The way a call `r.s(args)` is generated: one decision (`Gen::call_route`), read by the
@@ -509,7 +514,7 @@ pub struct MethodCx {
     pub finalizers: Vec<FinallyFrame>,
     /// The exits of those frames a `return` has jumped to, as dotty's `shouldEmitCleanup` records
     /// that a cleanup block is wanted (BCodeBodyBuilder `genReturn`).
-    pub exits_taken: Vec<Label>,
+    pub exits_taken: Vec<(Label, Written)>,
     /// The slot a `return` through those frames keeps the method's value in until the outermost
     /// cleanup returns it (dotty's `earlyReturnVar`), made by the outermost frame whose code returns
     /// (`Gen::early_return_for`).
@@ -608,10 +613,7 @@ pub type SuperPlace = (u8, u32, u32, u32);
 
 pub struct Gen<'a> {
     pub cx: &'a Cx<'a>,
-    pub errors: Vec<String>,
-    /// The program's references this target cannot write, refused at their place as dotty's
-    /// erasure refuses them (`refuse`).
-    pub refused: Vec<super::Refusal>,
+    delivered: Vec<(Rc<Failure>, String)>,
     erased: Vec<Option<ErasedType>>,
     /// Whether the erasures are kept in `erased_overlay` alone: for a Gen that emits a few units
     /// (a session's retype), whose types are the store's last ids, the table by id would be made
@@ -706,6 +708,9 @@ pub struct Gen<'a> {
     pub(super) body_key: Option<crate::lir::TempId>,
     /// A method's code is being written, from `Gen::open_method` to `Gen::end_method`: no lowering runs then.
     pub(super) method_open: bool,
+    /// The locals and temporaries of the method being written whose value was never stored, the code that
+    /// makes it refused: a read of one is refused with it.
+    pub(super) unavailable: Vec<Binding>,
     /// The local defs the lowering running met, queued when it ends (`Gen::queue_local_defs`).
     pub(super) local_defs: Vec<SymId>,
     /// The templates read, by their text (`Gen::template`).
@@ -779,8 +784,7 @@ impl<'a> Gen<'a> {
     pub fn new(cx: &'a Cx<'a>) -> Gen<'a> {
         Gen {
             cx,
-            errors: Vec::new(),
-            refused: Vec::new(),
+            delivered: Vec::new(),
             erased: Vec::new(),
             sparse: false,
             erased_overlay: FxMap::default(),
@@ -825,6 +829,7 @@ impl<'a> Gen<'a> {
             planned_attributes: None,
             body_key: None,
             method_open: false,
+            unavailable: Vec::new(),
             local_defs: Vec::new(),
             templates: FxMap::default(),
             module_tree: None,
@@ -853,16 +858,17 @@ impl<'a> Gen<'a> {
         }
     }
 
-    pub fn unsupported(&mut self, what: &str) {
-        self.errors.push(format!("{}: {}", self.context, what));
+    pub(super) fn deliver(&mut self, failure: Rc<Failure>) {
+        self.delivered.push((failure, self.context.clone()));
     }
 
-    /// Refuses the program at `e` with the error `message`, a compile error at the expression's
-    /// place; one of no place is the class's (`unsupported`).
-    pub fn refuse(&mut self, e: TExprId, message: String) {
-        match self.cx.input.prog.span_of(e) {
-            Some((file, span)) => self.refused.push((file, span, message)),
-            None => self.unsupported(&message),
+    pub(super) fn drain_failures(&mut self, errors: &mut Vec<String>, refused: &mut Vec<super::Refusal>) {
+        for (failure, context) in self.delivered.drain(..) {
+            let message = failure.reason.message();
+            match failure.report {
+                Report::Lower(Some((file, span))) => refused.push((file, span, message)),
+                Report::Lower(None) | Report::Write => errors.push(format!("{}: {}", context, message)),
+            }
         }
     }
 
@@ -872,14 +878,13 @@ impl<'a> Gen<'a> {
         self.relax = false;
         self.pool_too_large = false;
         self.too_large_methods.clear();
-        let (errors, refused) = (self.errors.len(), self.refused.len());
+        let checkpoint = self.delivered.len();
         let out = self.emit_unit_once(unit);
         if !self.overflow || self.pool_too_large {
             self.overflow = false;
             return out;
         }
-        self.errors.truncate(errors);
-        self.refused.truncate(refused);
+        self.delivered.truncate(checkpoint);
         self.relax = true;
         self.overflow = false;
         self.too_large_methods.clear();
@@ -888,10 +893,7 @@ impl<'a> Gen<'a> {
         // (dotty's PostProcessor.sendToDisk reporting ASM's MethodTooLargeException), at the method.
         for (class, place, name, desc, at) in std::mem::take(&mut self.too_large_methods) {
             let message = format!("Error while emitting {}\nMethod too large: {}.{} {}", class, class, name, desc);
-            match at.or(place) {
-                Some((file, span)) => self.refused.push((file, span, message)),
-                None => self.unsupported(&message),
-            }
+            self.deliver(Refusal::Message(message).on_lower(at.or(place)));
         }
         self.relax = false;
         self.overflow = false;
@@ -2078,10 +2080,14 @@ impl<'a> Gen<'a> {
     pub fn array_store(&mut self, array: &ErasedType) {
         let Some(elem) = Self::array_element(array) else {
             let message = format!("internal error: an element stored into an array of the type {}, which is no array class", self.desc_of(array));
-            self.refuse_written(&message, None);
+            self.refuse_written(Refusal::Message(message), None);
             self.code.popn(3);
             return;
         };
+        self.store_array_element(&elem);
+    }
+
+    pub(super) fn store_array_element(&mut self, elem: &ErasedType) {
         let opcode = match elem {
             ErasedType::I => op::IASTORE,
             ErasedType::J => op::LASTORE,
@@ -2118,11 +2124,7 @@ impl<'a> Gen<'a> {
     }
 
     /// A new array of type `array` whose length is on the stack.
-    pub fn new_array(&mut self, array: &ErasedType) {
-        let Some(elem) = Self::array_element(array) else {
-            self.unsupported("a new array of an element type only a ClassTag knows");
-            return;
-        };
+    pub fn new_array(&mut self, array: &ErasedType, elem: &ErasedType) {
         let atype = match elem {
             ErasedType::Z => Some(4),
             ErasedType::C => Some(5),
@@ -2134,7 +2136,7 @@ impl<'a> Gen<'a> {
             ErasedType::J => Some(11),
             _ => None,
         };
-        match (atype, &elem) {
+        match (atype, elem) {
             (Some(code), _) => self.code.op_u8(op::NEWARRAY, code),
             (None, ErasedType::L(n)) => {
                 let index = self.cw.cp.class(n);
@@ -2321,12 +2323,10 @@ impl<'a> Gen<'a> {
 
     /// The underlying value, of the type `u`, of `value`, a box of the value class `c`, through the
     /// accessor of its field (`self()`, or the expanded `scala$collection$StringOps$$s()` of a
-    /// private one); its zero, reported, where the class has no accessor.
+    /// private one).
     pub(super) fn lower_vc_unbox(&mut self, c: ClassId, value: LirId, u: &ErasedType) -> LirId {
         let Some(accessor) = self.vc_accessor(c, u) else {
-            self.unsupported("the underlying value of a value class without an accessor");
-            let none = self.lir.unit();
-            return self.lower_adapt(none, &ErasedType::V, u);
+            return self.lower_failure(Refusal::ValueClassWithoutAccessor, u.clone(), None);
         };
         let read = self.lir.call(&accessor, value, &[]);
         self.lower_adapt(read, &accessor.ret, u)
@@ -3624,12 +3624,12 @@ impl<'a> Gen<'a> {
     /// cleanup that returns (or goes on to the enclosing frame's), then onto the normal exit, over the
     /// value. Where a handler takes an exception, whose entry holds no operands, the operands under the
     /// `try` are stashed in locals and loaded again after it.
-    pub(super) fn write_try(&mut self, want: &ErasedType, body: LirId, catch: Option<crate::lir::Catch>, finalizer: Option<LirId>, returns: bool) {
+    pub(super) fn write_try(&mut self, want: &ErasedType, body: LirId, catch: Option<crate::lir::Catch>, finalizer: Option<LirId>, returns: bool) -> Written {
         // The body's recursion stands on this frame alone: what comes before it and after it is written by
         // functions of their own, which hold their locals only while they run.
         let open = self.open_try(want, catch.is_some(), finalizer, returns);
-        self.write(body);
-        self.close_try(want, open, catch, finalizer);
+        let written = self.write(body);
+        self.close_try(want, open, catch, finalizer, written)
     }
 
     /// What `write_try` writes before the body: the stash, the kept value's slot, the early-return slot, the
@@ -3666,7 +3666,7 @@ impl<'a> Gen<'a> {
     /// What `write_try` writes after the body: the jump to the normal exit, the handlers, the finalizer's copies
     /// and the stash loaded again.
     #[inline(never)]
-    fn close_try(&mut self, want: &ErasedType, open: TryOpen, catch: Option<crate::lir::Catch>, finalizer: Option<LirId>) {
+    fn close_try(&mut self, want: &ErasedType, open: TryOpen, catch: Option<crate::lir::Catch>, finalizer: Option<LirId>, mut written: Written) -> Written {
         let TryOpen { outer, stash, kept, made_early, throwable_vt, start, end, normal_exit, cleanup, protected, from } = open;
         let ret = self.m.ret.clone();
         let throwable = ErasedType::L(Rc::from(THROWABLE));
@@ -3675,7 +3675,9 @@ impl<'a> Gen<'a> {
             self.code.op(op::NOP);
         }
         self.code.bind(end);
-        self.leave_to_join(want, normal_exit);
+        if written.is_ok() {
+            self.leave_to_join(want, normal_exit);
+        }
         // Each handler entered with the exception of its class, each protecting the body, in the cases' order
         // (`genLoadTry` 2.a-2.c, BCodeSyncAndTry.scala 295-328).
         if let Some(catch) = catch {
@@ -3701,7 +3703,7 @@ impl<'a> Gen<'a> {
                         self.m.temps.insert(temp, slot);
                     }
                 }
-                self.write(h.body);
+                written = written.and(self.write(h.body));
                 self.code.locals_release(mark);
                 let catch_type = self.cw.cp.class(&h.class);
                 self.code.add_handler(Handler { start, end, handler, catch_type });
@@ -3711,7 +3713,7 @@ impl<'a> Gen<'a> {
             // A `return` inside the finalizer itself belongs to the enclosing frame; one in the body
             // or a case asked for the cleanup copy (`currentFinallyBlockNeedsCleanup`, 329-332).
             self.m.finalizers.pop();
-            let needs_cleanup = self.m.exits_taken.contains(&cleanup);
+            let cleanup_result = self.cleanup_result(cleanup);
             // The handler's range is the whole `try` up to it, the body's and the cases' jumps to
             // the normal exit inside (`protect(startTryBody, finalHandler, ...)`, 342-351).
             let any = self.code.new_label();
@@ -3722,46 +3724,66 @@ impl<'a> Gen<'a> {
             // after it take the slots after it, and a finalizer's own vals the same slots in every
             // copy, as dotty's (`getOrMakeLocal`, BCodeBodyBuilder.scala 331-335).
             let thrown = self.store_new(&throwable);
-            self.write(f);
-            self.load(thrown, &throwable);
-            self.code.op(op::ATHROW);
-            self.code.pop();
+            let exceptional = self.write(f);
+            written = written.and(exceptional);
+            if exceptional.is_ok() {
+                self.load(thrown, &throwable);
+                self.code.op(op::ATHROW);
+                self.code.pop();
+            }
             self.code.end_path();
-            if needs_cleanup {
+            if let Some(taken) = cleanup_result {
                 self.code.bind(cleanup);
                 self.code.hold_local(thrown);
-                self.write(f);
-                self.pending_cleanups(&ret);
+                let cleanup = self.write(f);
+                written = written.and(cleanup);
+                self.pending_cleanups(&ret, taken.and(cleanup));
             }
+            let has_result = self.code.has_target(normal_exit);
             self.code.bind(normal_exit);
             self.code.hold_local(thrown);
+            let kept = kept.filter(|_| has_result);
             if let Some(reserved) = kept {
                 let vt = self.vt(want);
                 self.code.type_local(reserved, vt);
                 self.store(reserved.slot, want);
             }
-            self.write(f);
-            if let Some(reserved) = kept {
+            let normal = self.write(f);
+            written = written.and(normal);
+            if let Some(reserved) = kept.filter(|_| normal.is_ok()) {
                 self.load(reserved.slot, want);
             }
         } else {
             self.code.bind(normal_exit);
         }
-        self.unstash_stack(stash, kept.map(|r| r.slot), want);
+        if written.is_err() {
+            self.code.restore_stack_at(start);
+            self.unstash_stack(stash, None, &ErasedType::V);
+        } else {
+            self.unstash_stack(stash, kept.map(|r| r.slot), want);
+        }
         self.code.locals_release(outer);
         if made_early {
             self.m.early_return = None;
         }
+        written
+    }
+
+    fn cleanup_result(&self, cleanup: Label) -> Option<Written> {
+        self.m.exits_taken.iter().filter(|(exit, _)| *exit == cleanup).map(|(_, value)| *value).reduce(Result::or)
     }
 
     /// After a cleanup copy (`pendingCleanups`, BCodeSyncAndTry.scala 426-440): on to the enclosing
     /// frame's cleanup, or the early-return slot returned.
-    fn pending_cleanups(&mut self, ret: &ErasedType) {
+    fn pending_cleanups(&mut self, ret: &ErasedType, value: Written) {
         match self.m.finalizers.last().copied() {
             Some(outer) => {
-                self.m.exits_taken.push(outer.cleanup);
-                self.goto(outer.cleanup);
+                self.m.exits_taken.push((outer.cleanup, value));
+                if value.is_ok() {
+                    self.goto(outer.cleanup);
+                }
             }
+            None if value.is_err() => {}
             None => {
                 if let Some(slot) = self.m.early_return {
                     self.load(slot, ret);
@@ -3801,16 +3823,20 @@ impl<'a> Gen<'a> {
     /// (`pendingCleanups`). The value's type is the body's; the operands under the block stay where they are, a
     /// `return` inside dropping them as it leaves (`drop_stack`). `returns`: whether the body holds a `return` of the
     /// method, for which the early-return slot is made before the block.
-    pub fn monitor_block(&mut self, recv: impl FnOnce(&mut Self), t: ErasedType, returns: bool, body: impl FnOnce(&mut Self)) {
+    pub(super) fn monitor_block(&mut self, lock: LirId, t: ErasedType, returns: bool, body: LirId) -> Written {
         let object = ErasedType::object();
-        recv(self);
-        self.dup();
-        let monitor = self.store_new(&object);
-        self.code.op(op::MONITORENTER);
-        self.code.pop();
+        let locked = self.write(lock);
+        let monitor = locked.ok().map(|_| {
+            self.dup();
+            let monitor = self.store_new(&object);
+            self.code.op(op::MONITORENTER);
+            self.code.pop();
+            monitor
+        });
         // `monitorResult`, and the frame's slots, made before the protected range, whose handler's frame
         // holds the locals made before it alone.
         let result = match &t {
+            _ if locked.is_err() => None,
             ErasedType::V => None,
             ErasedType::L(_) => {
                 self.code.op(op::ACONST_NULL);
@@ -3830,9 +3856,13 @@ impl<'a> Gen<'a> {
         let protected = self.code.locals_mark();
         self.code.bind(start);
         let from = self.code.pc();
-        body(self);
-        if let Some(slot) = result {
-            self.store(slot, &t);
+        let body = self.write(body);
+        if body.is_ok() {
+            if let Some(slot) = result {
+                self.store(slot, &t);
+            } else if locked.is_err() {
+                self.pop_value(&t);
+            }
         }
         // `nopIfNeeded`: a protected range has to hold an instruction.
         if self.code.pc() == from {
@@ -3840,35 +3870,44 @@ impl<'a> Gen<'a> {
         }
         self.code.bind(end);
         self.m.finalizers.pop();
-        self.load(monitor, &object);
-        self.code.op(op::MONITOREXIT);
-        self.code.pop();
+        if let Some(monitor) = monitor {
+            self.load(monitor, &object);
+            self.code.op(op::MONITOREXIT);
+            self.code.pop();
+        }
         self.goto(post);
         self.code.add_handler(Handler { start, end, handler, catch_type: 0 });
         self.code.locals_release(protected);
         let throwable = ErasedType::L(Rc::from(THROWABLE));
         let throwable_vt = self.vt(&throwable);
         self.code.bind_handler(handler, throwable_vt);
-        self.load(monitor, &object);
-        self.code.op(op::MONITOREXIT);
-        self.code.pop();
-        self.code.op(op::ATHROW);
-        self.code.pop();
-        self.code.end_path();
-        if self.m.exits_taken.contains(&cleanup) {
-            self.code.bind(cleanup);
+        if let Some(monitor) = monitor {
             self.load(monitor, &object);
             self.code.op(op::MONITOREXIT);
             self.code.pop();
-            self.pending_cleanups(&ret);
+        }
+        self.code.op(op::ATHROW);
+        self.code.pop();
+        self.code.end_path();
+        if let Some(taken) = self.cleanup_result(cleanup) {
+            self.code.bind(cleanup);
+            if let Some(monitor) = monitor {
+                self.load(monitor, &object);
+                self.code.op(op::MONITOREXIT);
+                self.code.pop();
+            }
+            self.pending_cleanups(&ret, taken.and(locked));
         }
         self.code.bind(post);
-        if let Some(slot) = result {
+        if locked.and(body).is_err() {
+            self.code.restore_stack_at(start);
+        } else if let Some(slot) = result {
             self.load(slot, &t);
         }
         if made_early {
             self.m.early_return = None;
         }
+        locked.and(body)
     }
 
     /// Drops every operand on the stack (an uninitialised object's too): what a `return` leaving
@@ -3918,7 +3957,7 @@ impl<'a> Gen<'a> {
                 // (`acquireFullStack`): the verifier takes an uninitialised reference in a local.
                 VT::Object(_) | VT::Null | VT::Uninit(_) => ErasedType::object(),
                 _ => {
-                    self.unsupported("not supported on the JVM yet: try as an argument of a constructor");
+                    self.deliver(Refusal::Message("not supported on the JVM yet: try as an argument of a constructor".to_owned()).on_write());
                     return Vec::new();
                 }
             };
@@ -4112,36 +4151,30 @@ impl<'a> Gen<'a> {
 
     /// The class the constant `classOf[t]` of the constant type `class_type`, `Class[t]` (`LitVal::Class`), is the
     /// value of, as `lower_class_of` names a class literal's (`class_kind`).
-    pub(super) fn class_constant(&mut self, class_type: TypeId) -> ErasedType {
+    pub(super) fn class_constant(&mut self, class_type: TypeId) -> Result<ErasedType, Rc<Failure>> {
         let types = self.cx.input.types;
         match types.get(class_type) {
             Type::Class(_, args) if !types.items(args).is_empty() => self.class_literal_kind(types.items(args)[0]),
-            _ => {
-                self.unsupported("internal error: a class constant whose type is no `Class[T]`");
-                ErasedType::object()
-            }
+            _ => Err(Refusal::InvalidClassConstant.on_lower(None)),
         }
     }
 
     /// `CoreBTypes.toTypeKind` of a class constant's type `t` (`typeToTypeKind` 159-198): a class's by `class_kind`
     /// (`getClassBType`), `Nothing`'s `srNothingRef`, `Any`'s `Object`, an alias's its expansion's.
-    fn class_literal_kind(&mut self, t: TypeId) -> ErasedType {
+    fn class_literal_kind(&mut self, t: TypeId) -> Result<ErasedType, Rc<Failure>> {
         let types = self.cx.input.types;
         match types.get(t) {
             Type::Class(c, args) => {
                 let element = types.items(args).first().copied();
-                self.class_kind(c, element)
+                Ok(self.class_kind(c, element))
             }
-            Type::Nothing => self.array_marker(0),
-            Type::Any => ErasedType::object(),
+            Type::Nothing => Ok(self.array_marker(0)),
+            Type::Any => Ok(ErasedType::object()),
             Type::Alias(a, args) => match self.alias_expansion(a, args) {
                 Some(x) => self.class_literal_kind(x),
-                None => ErasedType::object(),
+                None => Ok(ErasedType::object()),
             },
-            _ => {
-                self.unsupported("internal error: a class constant of no class type");
-                ErasedType::object()
-            }
+            _ => Err(Refusal::InvalidClassLiteralType.on_lower(None)),
         }
     }
 
@@ -4257,7 +4290,7 @@ impl<'a> Gen<'a> {
     }
 
     /// The class a reference to `s` evaluates its receiver at: the site's, or the declaring one.
-    pub(super) fn receiver_type(&mut self, s: SymId, site: &Option<Site>) -> ErasedType {
+    pub(super) fn receiver_type(&mut self, s: SymId, site: Option<&Site>) -> ErasedType {
         match (site, self.cx.input.syms.sym(s).owner) {
             (Some(site), _) => site.qualifier.clone(),
             (None, Owner::Class(c)) => self.class_type(c),
@@ -4281,7 +4314,7 @@ impl<'a> Gen<'a> {
     /// erased type itself, the reference cannot be written: refused as dotty refuses it
     /// (Erasure.scala 746-758), `member` naming what is referenced. An array, a primitive or a
     /// bottom (`defn.isBottomClass`) is `None` too, its member `Object`'s.
-    pub(super) fn qualifier_site(&mut self, r: TExprId, owner: &str, member: Referenced) -> Option<Site> {
+    pub(super) fn qualifier_site(&mut self, r: TExprId, owner: &str, member: Referenced) -> ResolvedSite {
         let cx = self.cx;
         // An ascription's value is of the ascribed type, the outermost one deciding: erasure
         // retains it (`Erasure.typedTyped`, `Program::ascribed_bits`), a generic result's `Object`
@@ -4298,41 +4331,40 @@ impl<'a> Gen<'a> {
                 Some((c, _)) => self.class_type(c),
                 None => match cx.input.prog.expr(result) {
                     TExpr::Local(_) | TExpr::Static(_) | TExpr::Field(..) | TExpr::CallStatic(..) | TExpr::CallMethod(..) | TExpr::CallClosure(..) | TExpr::This | TExpr::Module(_) | TExpr::New(..) | TExpr::NewVia(..) => self.natural_type(result),
-                    TExpr::Null | TExpr::Super(_) => return None,
+                    TExpr::Null | TExpr::Super(_) => return Ok(None),
                     _ => self.static_type(result),
                 },
             },
         };
-        let ErasedType::L(name) = erased else { return None };
+        let ErasedType::L(name) = erased else { return Ok(None) };
         if name.starts_with('[') || super::runtime::ARRAY_MARKERS.contains(&&*name) {
-            return None;
+            return Ok(None);
         }
         let accessible = self.jvm_accessible(&name);
         if accessible && &*name == owner {
-            return None;
+            return Ok(None);
         }
         let target = if accessible && self.erased_derives(&name, owner) {
             name
         } else if self.jvm_accessible(owner) {
-            return None;
+            return Ok(None);
         } else {
             match self.recorded(r) {
                 Some(ErasedType::L(n)) if n != name && !n.starts_with('[') && self.erased_derives(&n, owner) && self.jvm_accessible(&n) => n,
                 _ => {
-                    let message = self.unwritable_reference(member, owner);
-                    self.refuse(r, message);
-                    return None;
+                    let reason = self.unwritable_reference(member, owner);
+                    return Err(reason.on_lower(cx.input.prog.span_of(r)));
                 }
             }
         };
         let interface = cx.classes_named(&target).any(|c| cx.is_interface(c));
-        Some(Site { qualifier: ErasedType::L(target.clone()), owner: target, interface })
+        Ok(Some(Site { qualifier: ErasedType::L(target.clone()), owner: target, interface }))
     }
 
     /// dotty's message of a reference `typedSelect` cannot adapt: "Unable to emit reference to
     /// method m in class Base, class Base is not accessible in object Main" (the member's
     /// `showLocated`, its owner, the enclosing class).
-    fn unwritable_reference(&self, member: Referenced, owner: &str) -> String {
+    fn unwritable_reference(&self, member: Referenced, owner: &str) -> Refusal {
         let cx = self.cx;
         let syms = cx.input.syms;
         let what = match member {
@@ -4362,7 +4394,7 @@ impl<'a> Gen<'a> {
         let simple = |n: &str| n.rsplit('/').next().unwrap_or(n).to_string();
         let declaring = cx.classes_named(owner).next().map_or_else(|| format!("class {}", simple(owner)), shown);
         let enclosing = self.this_class.map_or_else(|| format!("object {}", simple(&self.this_name).trim_end_matches('$')), shown);
-        format!("Unable to emit reference to {} in {}, {} is not accessible in {}", what, declaring, declaring, enclosing)
+        Refusal::UnwritableReference { member: what.into_boxed_str(), declaring: declaring.into_boxed_str(), enclosing: enclosing.into_boxed_str() }
     }
 
     /// Whether the erased class `from` derives from `to`, as `Erasure.typedSelect` tests an
@@ -4415,16 +4447,16 @@ impl<'a> Gen<'a> {
     /// workaround of JDK-8154587 (`isTraitMethodOverridingObjectMember`). dotty's `isScalaStatic`
     /// leaves out no member here: teq writes an `@static` member as its object's instance member,
     /// reached through the object, whose class is the declaring one (`qualifier_site`'s `None`).
-    pub(super) fn invoke_site(&mut self, r: TExprId, s: SymId, m: &MethodRef) -> Option<Site> {
+    pub(super) fn invoke_site(&mut self, r: TExprId, s: SymId, m: &MethodRef) -> ResolvedSite {
         if !self.virtual_member(s, m) {
-            return None;
+            return Ok(None);
         }
         self.method_site(r, &m.owner, m.owner_is_interface, &m.name, &m.desc, Referenced::Sym(s))
     }
 
     /// The invocation site for a virtual call from a template or a member selection.
-    pub(super) fn method_site(&mut self, r: TExprId, owner: &Rc<str>, owner_is_interface: bool, name: &str, desc: &str, member: Referenced) -> Option<Site> {
-        let mut site = self.qualifier_site(r, owner, member)?;
+    pub(super) fn method_site(&mut self, r: TExprId, owner: &Rc<str>, owner_is_interface: bool, name: &str, desc: &str, member: Referenced) -> ResolvedSite {
+        let Some(mut site) = self.qualifier_site(r, owner, member)? else { return Ok(None) };
         let overrides_object = &**owner != OBJECT
             && matches!(
                 (name, desc),
@@ -4434,7 +4466,7 @@ impl<'a> Gen<'a> {
             site.owner = owner.clone();
             site.interface = owner_is_interface;
         }
-        Some(site)
+        Ok(Some(site))
     }
 
     /// Whether `s`, called through `m`, is called in `genApply`'s virtual style: a class's or a
@@ -4446,9 +4478,9 @@ impl<'a> Gen<'a> {
 
     /// Where a call of `Object`'s member `name` on the qualifier `r` points (`qualifier_site`,
     /// its `None` `Object` itself) and the class the qualifier is evaluated at.
-    pub(super) fn object_member_site(&mut self, r: TExprId, name: &str) -> (Option<Site>, ErasedType) {
+    pub(super) fn object_member_site(&mut self, r: TExprId, name: &str) -> (ResolvedSite, ErasedType) {
         let site = self.qualifier_site(r, OBJECT, Referenced::Method(name));
-        let qualifier = site.as_ref().map_or_else(ErasedType::object, |s| s.qualifier.clone());
+        let qualifier = site.as_ref().ok().and_then(Option::as_ref).map_or_else(ErasedType::object, |s| s.qualifier.clone());
         (site, qualifier)
     }
 
@@ -4692,27 +4724,27 @@ impl<'a> Gen<'a> {
     /// method being written does not hold: a local companion or a capture out of scope, a capture
     /// of a kind no local holds, an inner class's enclosing instance; None where the lowering has a
     /// node for all of it.
-    pub(super) fn ctor_default_refusal(&mut self, c: ClassId, route: &CtorDefault, recv: Option<TExprId>) -> Option<crate::lir::Refusal> {
+    pub(super) fn ctor_default_refusal(&mut self, c: ClassId, route: &CtorDefault, recv: Option<TExprId>) -> Option<Rc<Failure>> {
         let name = |g: &Self, s: SymId| -> Rc<str> { Rc::from(g.cx.input.interner.get(g.cx.input.syms.sym(s).name)) };
         match *route {
             CtorDefault::InPlace(_) | CtorDefault::Companion(_) | CtorDefault::Jar(_) | CtorDefault::Static(_) => None,
-            CtorDefault::LocalCompanion(v, _) => (recv.is_none() && self.held_in(v).is_none()).then(|| crate::lir::Refusal::LocalNotInScope(name(self, v))),
+            CtorDefault::LocalCompanion(v, _) => (recv.is_none() && self.held_in(v).is_none()).then(|| Refusal::LocalNotInScope(name(self, v)).on_write()),
             CtorDefault::InnerCompanion(..) if recv.is_some() => None,
             CtorDefault::InnerCompanion(..) => match self.class_captured(c).first().copied() {
-                Some(s) => self.held_in(s).is_none().then(|| crate::lir::Refusal::LocalNotInScope(name(self, s))),
+                Some(s) => self.held_in(s).is_none().then(|| Refusal::LocalNotInScope(name(self, s)).on_write()),
                 None => {
                     let outer = match self.cx.input.syms.class(c).owner {
                         Owner::Class(o) => o,
                         _ => c,
                     };
-                    Some(crate::lir::Refusal::InstanceNotInScope(Rc::from(self.cx.input.interner.get(self.cx.input.syms.class(outer).name))))
+                    Some(Refusal::InstanceNotInScope(Rc::from(self.cx.input.interner.get(self.cx.input.syms.class(outer).name))).on_write())
                 }
             },
             CtorDefault::Captured(..) => self.class_captures_after(c, recv.is_some() as usize).into_iter().find_map(|s| {
                 if !self.is_capturable(s) {
-                    Some(crate::lir::Refusal::DefaultCaptureOfThisKind)
+                    Some(Refusal::DefaultCaptureOfThisKind.on_write())
                 } else {
-                    self.held_in(s).is_none().then(|| crate::lir::Refusal::LocalNotInScope(name(self, s)))
+                    self.held_in(s).is_none().then(|| Refusal::LocalNotInScope(name(self, s)).on_write())
                 }
             }),
         }
@@ -4756,7 +4788,7 @@ impl<'a> Gen<'a> {
             DefaultOf::Ctor(c) => (c, None, self.ctor_param_types(c)),
             DefaultOf::Method(s) if cx.input.syms.sym(s).name == crate::names::INIT => {
                 // A constructor of no class is refused.
-                let Some(c) = self.ctor_class(s) else { return DefaultRoute::Refused(crate::lir::Refusal::DefaultOfConstructorOfNoClass) };
+                let Some(c) = self.ctor_class(s) else { return DefaultRoute::Refused(Refusal::DefaultOfConstructorOfNoClass.on_write()) };
                 (c, Some(s), self.param_types(s))
             }
             DefaultOf::Method(_) => unreachable!("a method's default: `method_default_route` above"),
@@ -4823,7 +4855,7 @@ impl<'a> Gen<'a> {
         // A by-name parameter's getter passed as a function made where it is called.
         let thunk = self.function_type(0);
         if want == thunk && ret != thunk {
-            return DefaultRoute::Refused(crate::lir::Refusal::ByNameDefaultWithoutSignature);
+            return DefaultRoute::Refused(Refusal::ByNameDefaultWithoutSignature.on_write());
         }
         let args: Vec<GetterArgument> = taken
             .iter()
@@ -4842,15 +4874,15 @@ impl<'a> Gen<'a> {
                 let getter = self.super_getter_accessor_ref(t, s, i);
                 let want = if shape.by_name { shape.ret.clone() } else { m.params[i].clone() };
                 if want == thunk && getter.ret != thunk {
-                    return DefaultRoute::Refused(crate::lir::Refusal::ByNameDefaultWithoutSignature);
+                    return DefaultRoute::Refused(Refusal::ByNameDefaultWithoutSignature.on_write());
                 }
                 let args: Vec<GetterArgument> = taken
                     .iter()
                     .zip(&getter.params)
                     .map(|(p, param)| GetterArgument { expr: p.expr, ty: p.ty.clone(), param: param.clone() })
                     .collect();
-                let receiver_type = self.receiver_type(s, &None);
-                return DefaultRoute::Method { receiver: r, receiver_type, getter, at: None, args, want }.held_unless_paths(paths, &written);
+                let receiver_type = self.receiver_type(s, None);
+                return DefaultRoute::Method { receiver: r, receiver_type, getter, at: Ok(None), args, want }.held_unless_paths(paths, &written);
             }
             // A getter selected on `super` is the superclass's or the class's, as
             // `Applications.findDefaultGetter` selects it on the receiver: `invokespecial`.
@@ -4859,21 +4891,19 @@ impl<'a> Gen<'a> {
                     SuperTarget::Chain => self.this_class.and_then(|c| cx.input.syms.class(c).superclass),
                     SuperTarget::Class(c) | SuperTarget::Mixin(c) => Some(c),
                 };
-                let receiver_type = self.receiver_type(s, &None);
+                let receiver_type = self.receiver_type(s, None);
                 let getter = match owner {
                     Some(c) => MethodRef { owner: self.class_name(c), owner_is_interface: cx.input.syms.class(c).kind == ClassKind::Trait, name, params, ret, desc, kind: Invoke::Special },
                     None => MethodRef { owner: m.owner.clone(), owner_is_interface: m.owner_is_interface, name, params, ret, desc, kind: m.kind },
                 };
-                return DefaultRoute::Method { receiver: r, receiver_type, getter, at: None, args, want }.held_unless_paths(paths, &written);
+                return DefaultRoute::Method { receiver: r, receiver_type, getter, at: Ok(None), args, want }.held_unless_paths(paths, &written);
             }
             _ => {}
         }
         // Another receiver's getter is named where the receiver points, as the method is (`invoke_site`).
-        let site = if self.virtual_member(s, &m) { self.qualifier_site(r, &m.owner, Referenced::Sym(s)) } else { None };
-        let (receiver_type, at) = match site {
-            Some(site) => (ErasedType::L(site.owner.clone()), Some((site.owner, site.interface))),
-            None => (self.receiver_type(s, &None), None),
-        };
+        let site = if self.virtual_member(s, &m) { self.qualifier_site(r, &m.owner, Referenced::Sym(s)) } else { Ok(None) };
+        let receiver_type = self.receiver_type(s, site.as_ref().ok().and_then(Option::as_ref));
+        let at = self.lower_call_site(site, &want);
         let getter = MethodRef { owner: m.owner.clone(), owner_is_interface: m.owner_is_interface, name, params, ret, desc, kind: m.kind };
         DefaultRoute::Method { receiver: r, receiver_type, getter, at, args, want }.held_unless_paths(paths, &written)
     }
@@ -4966,7 +4996,7 @@ impl<'a> Gen<'a> {
             let name = format!("{}$default${}$extension", encode(cx.input.interner.get(cx.input.syms.sym(s).name)), i + 1);
             // The getter takes the underlying value first: one that takes nothing is no getter of it.
             let Some((gm, (params, ret))) = companion.methods.iter().filter(|m| m.name == name).map(|m| (m, parse_method_desc(&m.descriptor))).find(|(_, (params, _))| !params.is_empty()) else {
-                return Some(DefaultRoute::Refused(crate::lir::Refusal::ValueClassDefaultWithoutGetter));
+                return Some(DefaultRoute::Refused(Refusal::ValueClassDefaultWithoutGetter.on_write()));
             };
             let types = params[1..].to_vec();
             let getter = MethodRef { owner: Rc::from(companion.name.as_str()), owner_is_interface: false, name, params, ret: ret.clone(), desc: gm.descriptor.clone(), kind: Invoke::Virtual };
@@ -5807,7 +5837,7 @@ impl<'a> Gen<'a> {
     pub(super) fn defer(&mut self, body: Pending) {
         assert!(!self.code.frozen, "a lifted body is queued while a lowering runs");
         if self.walking {
-            self.refuse_written(&format!("internal error: the lifted body of {} queued after the class's writing started", body.lifted.name), None);
+            self.refuse_written(Refusal::Message(format!("internal error: the lifted body of {} queued after the class's writing started", body.lifted.name)), None);
         }
         self.pending.push(body);
     }
@@ -5858,13 +5888,13 @@ impl<'a> Gen<'a> {
             Some(Some(placed @ Placed::Lambda(..))) => placed,
             // Refused where the second method of the name and descriptor was named (`Gen::lifted_entry`).
             Some(None) => return,
-            _ => return self.unsupported(&format!("internal error: the closure's lifted method {} has no entry in the class", target.name)),
+            _ => return self.deliver(Refusal::Message(format!("internal error: the closure's lifted method {} has no entry in the class", target.name)).on_lower(None)),
         };
         if self.lambdas.contains_key(&placed) {
             return;
         }
         let Some((shape, body, (params, code))) = self.lifted_table.made(placed).and_then(|(shape, body)| body.code.clone().map(|code| (shape, body, code))) else {
-            return self.unsupported(&format!("internal error: the closure's lifted method {} has no body in the class", target.name));
+            return self.deliver(Refusal::Message(format!("internal error: the closure's lifted method {} has no body in the class", target.name)).on_lower(None));
         };
         let place = self.lifted_table.place(placed);
         let return_target = if shape.key { self.return_target() } else { ReturnTarget::Unknown };

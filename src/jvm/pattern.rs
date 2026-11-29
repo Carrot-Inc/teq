@@ -2,7 +2,7 @@
 //! per case against a scrutinee held in a local, with jumps to the next case in the place of
 //! nested `if`s.
 
-use crate::lir::{Catch, Caught, Comparing, ErasedType, ExceptionHandler, Invoke, Kind, LabelId, LirId, MethodRef, Relation, TempId};
+use crate::lir::{Catch, Caught, Comparing, ErasedType, ExceptionHandler, Invoke, Kind, LabelId, LirId, MethodRef, Refusal, Relation, TempId};
 use super::gen::{Gen, MAX_TUPLE_ARITY};
 use super::names::*;
 use super::Helper;
@@ -149,15 +149,10 @@ impl<'a> Gen<'a> {
         self.lir.push(Kind::StaticCall { method, args, order: None }, ErasedType::Z)
     }
 
-    /// The runtime's helper applied to the values; where the build's runtime has none,
-    /// reported, and false or zero by the type `ty` its result would have.
+    /// The runtime's helper applied to the values.
     pub(super) fn lower_helper(&mut self, role: Helper, values: &[LirId], ty: ErasedType) -> LirId {
         let Some(helper) = self.cx.input.reach.jvm_helpers.get(role) else {
-            self.unsupported(&format!("the runtime helper {} is missing", role.name()));
-            return match ty {
-                ErasedType::Z => self.lir.push(Kind::Bool(false), ErasedType::Z),
-                _ => self.lir.push(Kind::Int(0), ErasedType::I),
-            };
+            return self.lower_failure(Refusal::MissingRuntimeHelper(role.name()), ty, None);
         };
         let method = self.mref(helper);
         let ret = method.ret.clone();
@@ -1098,8 +1093,7 @@ impl<'a> Gen<'a> {
         let count = self.lir.push(Kind::Int(items as i32), ErasedType::I);
         let has_rest = self.lir.push(Kind::Bool(rest), ErasedType::Z);
         let Some(helper) = cx.input.reach.jvm_helpers.get(Helper::SeqPattern) else {
-            self.unsupported("the runtime helper seqPattern is missing");
-            out.push(self.lir.push(Kind::Break { label: fail, value: None }, ErasedType::V));
+            out.push(self.lower_failure(Refusal::MissingRuntimeHelper(Helper::SeqPattern.name()), ErasedType::V, None));
             return false;
         };
         let method = self.mref(helper);

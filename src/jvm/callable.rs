@@ -2,7 +2,7 @@
 //! bytecode, reflection and the `java` launcher. A case class's companion with `apply`,
 //! `unapply` and `fromProduct`, the case class's `copy`.
 
-use crate::lir::{Catch, Caught, ClassFlags, Comparing, ErasedType, ExceptionHandler, FieldFlags, Invoke, Kind, LirId, MethodDef, MethodFlags, MethodParam, MethodRef, ParamRole, Relation, SwitchCase, TempId, Visibility};
+use crate::lir::{Catch, Caught, ClassFlags, Comparing, ErasedType, ExceptionHandler, FieldFlags, Invoke, Kind, LirId, MethodDef, MethodFlags, MethodParam, MethodRef, ParamRole, Refusal, Relation, SwitchCase, TempId, Visibility};
 use super::classfile::*;
 use super::gen::*;
 use super::names::*;
@@ -1609,8 +1609,7 @@ impl<'a> Gen<'a> {
                     let t = g.lir.ty(value).clone();
                     items.push(g.lower_adapt(value, &t, &enum_type));
                 }
-                let items = g.lir.list(&items);
-                let made = g.lir.push(Kind::ArrayOf { items }, array.clone());
+                let made = g.lower_array_values(&items, array.clone());
                 g.lir.ret(made)
             });
         }
@@ -2257,7 +2256,8 @@ impl<'a> Gen<'a> {
                 if let Some((b, _)) = &target {
                     if matches!(member, "printf" | "format") && !cx.class_files.contains_key(b) && &*self.class_name(*b) == "java/io/PrintStream" {
                         let (file, span) = (syms.class(c).file, syms.class(c).span);
-                        self.refused.push((file, span, format!("not supported on the JVM yet: a trait's super call of PrintStream.{}", member)));
+                        let reason = Refusal::Message(format!("not supported on the JVM yet: a trait's super call of PrintStream.{}", member));
+                        self.deliver(reason.on_lower(Some((file, span))));
                     }
                 }
                 wanted.push((m.name.clone(), m.descriptor.clone(), target));
