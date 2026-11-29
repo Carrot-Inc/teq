@@ -2560,6 +2560,11 @@ partial_sites	pass	-
 partial_unification_fixed_args	pass	-	
 patdef_never_matches	pass	-	
 patdef_two_slot_binders	pass	-	
+patdef_var_ascribed_tuple	pass	-	
+patdef_var_case_class	pass	-	
+patdef_var_extractor	pass	-	
+patdef_var_local_def	pass	-	
+patdef_var_nested	pass	-	
 path_member_override_prefix	pass	-	
 path_operations	fail	-	error: not supported on JavaScript: method getProperties of java.lang.System (a Java definition without an implementation in the std's platf
 path_value_exported_constants	pass	-	

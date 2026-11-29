@@ -1489,15 +1489,17 @@ impl<'a> Parser<'a> {
     /// `holder.apply(idx)`, zero-based (1650-1654).
     fn desugar_pattern_vals_in(&mut self, body: &mut Vec<Stmt>, member: bool) {
         // `makePatDef`'s plan of each pattern definition, decided once on the parsed definition, and
-        // whether the body lowers it: a member each, a block its lazy ones and those
-        // `lowers_simple_tuple` names, the others the typer's. A body that lowers none is left whole.
+        // whether the body lowers it: a member each, a block its lazy and `var` ones (each variable a
+        // definition of its own with the definition's modifiers, Desugar.scala 1505-1513, 1615-1669)
+        // and those `lowers_simple_tuple` names, the others the typer's. A body that lowers none is
+        // left whole.
         let mut plans = Vec::new();
         for s in body.iter() {
             let Stmt::Def(d) = *s else { continue };
             let def = self.ast.def(d);
             let DefKind::Val { pat: Some(pat), ty, rhs: Some(rhs) } = def.kind else { continue };
             let plan = if ty.is_none() { self.ast.patdef_tuple(pat, rhs) } else { None };
-            let lowered = member || def.mods & mods::LAZY != 0 || self.lowers_simple_tuple(rhs, plan.as_ref());
+            let lowered = member || def.mods & (mods::LAZY | mods::MUTABLE) != 0 || self.lowers_simple_tuple(rhs, plan.as_ref());
             plans.push((lowered, plan));
         }
         if !plans.iter().any(|&(lowered, _)| lowered) {

@@ -2548,6 +2548,11 @@ cases/partial_sites	pass	-
 cases/partial_unification_fixed_args	pass	-	
 cases/patdef_never_matches	pass	-	
 cases/patdef_two_slot_binders	pass	-	
+cases/patdef_var_ascribed_tuple	pass	-	
+cases/patdef_var_case_class	pass	-	
+cases/patdef_var_extractor	pass	-	
+cases/patdef_var_local_def	pass	-	
+cases/patdef_var_nested	pass	-	
 cases/path_member_override_prefix	pass	-	
 cases/path_operations	pass	-	
 cases/path_value_exported_constants	pass	-	
