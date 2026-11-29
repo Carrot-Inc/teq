@@ -524,8 +524,6 @@ pub struct MethodCx {
     /// The nodes of the null tests that open a value class's box (`Gen::lower_vc_open_null_safe`),
     /// whose `If` takes a return into its branches (`Gen::returned`).
     pub null_tests: Vec<LirId>,
-    /// The temporaries whose slot a `Kind::Reserve` took and whose `Let` is still to come.
-    pub reserved: FxMap<crate::lir::TempId, Reserved>,
     /// A temporary whose value is on the operand stack for its next read, which writes nothing
     /// (`Gen::kept_on_stack`).
     pub stacked: Option<crate::lir::TempId>,
@@ -583,7 +581,6 @@ impl Default for MethodCx {
             early_return: None,
             temps: FxMap::default(),
             null_tests: Vec::new(),
-            reserved: FxMap::default(),
             stacked: None,
             labels: FxMap::default(),
             try_exits: FxMap::default(),

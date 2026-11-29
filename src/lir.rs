@@ -465,17 +465,6 @@ pub enum Kind {
     /// The temporary declared with the value of `init`; it lives to the end of the block that
     /// holds this node. No value.
     Let { temp: TempId, init: LirId },
-    /// The slots of the temporary taken here, before the `Let` that gives it its value, of the type `ty` (two for a
-    /// long or a double): a definition whose own slot comes before its right side's (dotty's `val $1` of a pattern
-    /// definition, `Gen::lower_tuple_definition`; the one variable of its general match, `Kind::LocalAt`), as dotty
-    /// makes a val's local before it loads the right side (`getOrMakeLocal`, BCodeBodyBuilder.scala 331-339 at
-    /// 3.8.4). No value.
-    Reserve { temp: TempId, ty: ErasedType },
-    /// The local `sym`, of the type `ty`, held from here in the slot of the temporary: the one variable of a
-    /// pattern definition's general match, `val x = rhs match { case pat => x }`, whose slot a `Reserve` took
-    /// before its right side and a `Let` filled (`Gen::lower_variables_definition`); the pattern's own binder of
-    /// the same symbol, inside the match, holds another. No value, no instruction.
-    LocalAt { sym: SymId, temp: TempId, ty: ErasedType },
     /// A new value of the temporary a `Let` made. No value.
     SetTemp { temp: TempId, value: LirId },
     /// A boolean: a lazy member's container, the field `field` of the class `owner` on `object`, set to `new` where
@@ -794,7 +783,7 @@ impl Body {
         match &self.node(id).kind {
             Kind::Int(_) | Kind::Long(_) | Kind::Float(_) | Kind::Double(_) | Kind::Bool(_) | Kind::Char(_) | Kind::Str(_) | Kind::Unit | Kind::Null => {}
             Kind::Local(_) | Kind::Param(_) | Kind::Module(_) | Kind::ClassOf(_) | Kind::This | Kind::StaticField { .. } => {}
-            Kind::Temp(_) | Kind::Reserve { .. } | Kind::LocalAt { .. } | Kind::Refused(_) => {}
+            Kind::Temp(_) | Kind::Refused(_) => {}
             Kind::Block { stmts, result } => {
                 out.extend(self.items(*stmts));
                 out.push(*result);

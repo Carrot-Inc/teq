@@ -115,6 +115,21 @@ impl<'a> Gen<'a> {
         self.unavailable.retain(|&b| b != binding);
     }
 
+    /// Dotty takes a ValDef's local before loading its RHS (BCodeBodyBuilder.scala 331-339 at 3.8.4).
+    fn write_binding(&mut self, binding: Binding, init: LirId) -> Result<(u16, ErasedType), Failed> {
+        let held = self.lir.ty(init).clone();
+        let reserved = self.code.reserve_local(held.wide());
+        self.write(init).map_err(|_| self.failed_binding(binding))?;
+        let vt = self.vt(&held);
+        if held != ErasedType::V {
+            self.code.reach();
+        }
+        self.code.type_local(reserved, vt);
+        self.store(reserved.slot, &held);
+        self.bound(binding);
+        Ok((reserved.slot, held))
+    }
+
     fn write_kind(&mut self, id: LirId, kind: Kind, ty: ErasedType, falls: bool) -> Written {
         match kind {
             Kind::Int(v) => self.iconst(v),
@@ -180,16 +195,11 @@ impl<'a> Gen<'a> {
                 }
             }
             Kind::Val { sym, init, cell } => {
-                if self.write(init).is_err() {
-                    return Err(self.failed_binding(Binding::Local(sym)));
-                }
-                let held = self.lir.ty(init).clone();
-                let slot = self.store_new(&held);
+                let (slot, held) = self.write_binding(Binding::Local(sym), init)?;
                 let local = match cell {
                     Some(declared) => Local { slot, ty: declared, cell: true },
                     None => Local { slot, ty: held, cell: false },
                 };
-                self.bound(Binding::Local(sym));
                 self.m.locals.insert(sym, local);
             }
             Kind::Assign { sym, value } => {
@@ -481,35 +491,8 @@ impl<'a> Gen<'a> {
                 self.invoke_mref(&method);
             }
             Kind::Let { temp, init } => {
-                if self.write(init).is_err() {
-                    self.m.reserved.remove(&temp);
-                    return Err(self.failed_binding(Binding::Temp(temp)));
-                }
-                let held = self.lir.ty(init).clone();
-                let slot = match self.m.reserved.remove(&temp) {
-                    Some(reserved) => {
-                        let vt = self.vt(&held);
-                        self.code.type_local(reserved, vt);
-                        self.store(reserved.slot, &held);
-                        reserved.slot
-                    }
-                    None => self.store_new(&held),
-                };
-                self.bound(Binding::Temp(temp));
+                let (slot, _) = self.write_binding(Binding::Temp(temp), init)?;
                 self.m.temps.insert(temp, slot);
-            }
-            Kind::Reserve { temp, ty: held } => {
-                let reserved = self.code.reserve_local(held.wide());
-                self.bound(Binding::Temp(temp));
-                self.m.temps.insert(temp, reserved.slot);
-                self.m.reserved.insert(temp, reserved);
-            }
-            Kind::LocalAt { sym, temp, ty } => {
-                let Ok(slot) = self.read_slot(Binding::Temp(temp)) else {
-                    return Err(self.failed_binding(Binding::Local(sym)));
-                };
-                self.bound(Binding::Local(sym));
-                self.m.locals.insert(sym, Local { slot, ty, cell: false });
             }
             // The container's `VarHandle` (`Gen::lazy_holder`'s static field, found in the class's `<clinit>`),
             // its signature-polymorphic `compareAndSet` of scalac's descriptor `(Object, Object, Object)Z`.

@@ -386,14 +386,13 @@ impl<'a> Gen<'a> {
         let tuple = ErasedType::L(name.clone());
         let elems = self.tuple_definition_elements(ct);
         let held = self.lir.temp();
-        nodes.push(self.lir.push(Kind::Reserve { temp: held, ty: tuple.clone() }, ErasedType::V));
         // The right side's static type proves the class (a null test alone), or the class is tested and the value
         // cast as a class pattern's is (`Gen::lower_class_instance`).
         let static_type = self.static_type(init);
         let t = if static_type == tuple { tuple.clone() } else { static_type };
         let value = self.lower_expr(init, &t);
         let x1 = self.lir.temp();
-        nodes.push(self.lir.push(Kind::Let { temp: x1, init: value }, ErasedType::V));
+        let scrutinee = self.lir.keep(x1, value);
         let fail = self.lir.label();
         let done = self.lir.label();
         let mut tests = Vec::new();
@@ -465,7 +464,8 @@ impl<'a> Gen<'a> {
         let stmts = self.lir.list(&[tested]);
         let body = self.lir.push(Kind::Block { stmts, result: failure }, tuple.clone());
         let matched = self.lir.push(Kind::Labeled { label: done, body }, tuple.clone());
-        nodes.push(self.lir.push(Kind::Let { temp: held, init: matched }, ErasedType::V));
+        let init = self.lir.seq(&[scrutinee], matched);
+        nodes.push(self.lir.keep(held, init));
         for (i, &sub) in subs.iter().enumerate() {
             let Some(sym) = super::gen::tuple_variable(prog, sub) else { continue };
             let read = self.lower_tuple_element(held, &name, &elems, i, Some(sym));
@@ -478,7 +478,7 @@ impl<'a> Gen<'a> {
     /// writes it (dotty's `makePatDef`, `None`, `Desugar.scala` 1590-1671 at 3.8.4): the scrutinee
     /// held, a labelled block left where the pattern does not match (`Gen::lower_steps`, binding
     /// the variables), its value the case's, its `MatchError` after. Without a variable the match
-    /// alone; with one, `val x` is the match, its slot taken first (`Kind::LocalAt`); with more, `val $1` is the tuple
+    /// alone; with one, `val x` is the match, its slot taken first; with more, `val $1` is the tuple
     /// of the variables (`specialised_tuple`'s class, else `TupleN$.apply`, past `MAX_TUPLE_ARITY` a `TupleXXL`), its
     /// slot taken first, and each variable is read from it (past `MAX_TUPLE_ARITY` by `productElement(i)`, dotty's
     /// `$1.apply(i)` selector, `Desugar.scala` 1650-1654 at 3.8.4). A for-comprehension's alias (`alias`) is the
@@ -509,13 +509,10 @@ impl<'a> Gen<'a> {
             _ => Self::made_tuple_type(&tuple_elems),
         };
         let held = self.lir.temp();
-        if n > 0 {
-            nodes.push(self.lir.push(Kind::Reserve { temp: held, ty: ty.clone() }, ErasedType::V));
-        }
         let value = self.lower_expr(init, &right);
         let value = if right == ErasedType::V { self.lower_adapt(value, &right, &t) } else { value };
         let x1 = self.lir.temp();
-        nodes.push(self.lir.push(Kind::Let { temp: x1, init: value }, ErasedType::V));
+        let scrutinee = self.lir.keep(x1, value);
         let fail = self.lir.label();
         let mut tests = Vec::new();
         // A value that can never match leaves the tests for the `MatchError` alone: the variables are unbound.
@@ -555,25 +552,26 @@ impl<'a> Gen<'a> {
             Some(done) => self.lir.push(Kind::Labeled { label: done, body }, ty.clone()),
             None => body,
         };
+        if n == 0 {
+            nodes.extend([scrutinee, matched]);
+            return;
+        }
+        let init = self.lir.seq(&[scrutinee], matched);
+        if let [Some(v)] = parts.as_slice() {
+            if !self.m.cells.contains(v) {
+                self.lower_declare(*v, init, elems[0].clone(), nodes);
+                return;
+            }
+        }
+        nodes.push(self.lir.keep(held, init));
         match n {
-            0 => nodes.push(matched),
             1 => {
-                nodes.push(self.lir.push(Kind::Let { temp: held, init: matched }, ErasedType::V));
-                match parts[0] {
-                    // A variable in a cell is declared as every variable is (`Gen::lower_declare`).
-                    Some(v) if self.m.cells.contains(&v) => {
-                        let value = self.lir.push(Kind::Temp(held), elems[0].clone());
-                        self.lower_declare(v, value, elems[0].clone(), nodes);
-                    }
-                    Some(v) => {
-                        self.lower_declared.insert(v, (elems[0].clone(), false));
-                        nodes.push(self.lir.push(Kind::LocalAt { sym: v, temp: held, ty: elems[0].clone() }, ErasedType::V));
-                    }
-                    None => {}
+                if let Some(v) = parts[0] {
+                    let value = self.lir.kept(held, elems[0].clone());
+                    self.lower_declare(v, value, elems[0].clone(), nodes);
                 }
             }
             _ if n > MAX_TUPLE_ARITY => {
-                nodes.push(self.lir.push(Kind::Let { temp: held, init: matched }, ErasedType::V));
                 let object = ErasedType::object();
                 for (i, p) in parts.iter().enumerate() {
                     match *p {
@@ -588,7 +586,6 @@ impl<'a> Gen<'a> {
                 }
             }
             _ => {
-                nodes.push(self.lir.push(Kind::Let { temp: held, init: matched }, ErasedType::V));
                 let owner: Rc<str> = Rc::from(format!("scala/Tuple{n}"));
                 for (i, p) in parts.iter().enumerate() {
                     let read = self.lower_tuple_element(held, &owner, &tuple_elems, i, *p);
@@ -614,10 +611,9 @@ impl<'a> Gen<'a> {
         let items = self.xxl_definition_items(pat).expect("a tuple pattern past 22 (`Gen::xxl_definition_items`)");
         let t = self.static_type(init);
         let held = self.lir.temp();
-        nodes.push(self.lir.push(Kind::Reserve { temp: held, ty: t.clone() }, ErasedType::V));
         let value = self.lower_expr(init, &t);
         let x1 = self.lir.temp();
-        nodes.push(self.lir.push(Kind::Let { temp: x1, init: value }, ErasedType::V));
+        let scrutinee = self.lir.keep(x1, value);
         let fail = self.lir.label();
         let done = self.lir.label();
         let mut tests = Vec::new();
@@ -635,7 +631,8 @@ impl<'a> Gen<'a> {
         let stmts = self.lir.list(&[tested]);
         let body = self.lir.push(Kind::Block { stmts, result: failure }, t.clone());
         let matched = self.lir.push(Kind::Labeled { label: done, body }, t.clone());
-        nodes.push(self.lir.push(Kind::Let { temp: held, init: matched }, ErasedType::V));
+        let init = self.lir.seq(&[scrutinee], matched);
+        nodes.push(self.lir.keep(held, init));
         for (i, &item) in items.iter().enumerate() {
             let Some(sym) = super::gen::tuple_variable(prog, item) else { continue };
             self.lower_xxl_variable(held, &t, i, sym, nodes);
@@ -705,7 +702,6 @@ impl<'a> Gen<'a> {
         let tuple = ErasedType::L(name.clone());
         let elems = self.tuple_definition_elements(ct);
         let held = self.lir.temp();
-        nodes.push(self.lir.push(Kind::Reserve { temp: held, ty: tuple.clone() }, ErasedType::V));
         let value = self.lower_expr(init, &tuple);
         nodes.push(self.lir.push(Kind::Let { temp: held, init: value }, ErasedType::V));
         for (i, &sub) in subs.iter().enumerate() {
@@ -725,7 +721,6 @@ impl<'a> Gen<'a> {
         let items = self.xxl_definition_items(pat).expect("a tuple pattern past 22 (`Gen::xxl_definition_items`)");
         let xxl = ErasedType::L(Rc::from(TUPLE_XXL));
         let held = self.lir.temp();
-        nodes.push(self.lir.push(Kind::Reserve { temp: held, ty: xxl.clone() }, ErasedType::V));
         let value = self.lower_expr(init, &xxl);
         nodes.push(self.lir.push(Kind::Let { temp: held, init: value }, ErasedType::V));
         for (i, &item) in items.iter().enumerate() {

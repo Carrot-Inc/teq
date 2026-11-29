@@ -133,12 +133,12 @@ def cells():
 # Stored JVM types and first slots in store order (inner then outer, or b, a, d, c).
 # The middle column reserves the outer slot before its RHS, with scope-end reuse.
 SLOT_ROWS = {                 # types   teq           reserve first    scalac
-    'slot_int':       ('ii', (1, 1),       (2, 1),       (2, 1)),
-    'slot_reference': ('aa', (1, 1),       (2, 1),       (2, 1)),
-    'slot_long':      ('ll', (1, 1),       (3, 1),       (3, 1)),
-    'slot_double':    ('dd', (1, 1),       (3, 1),       (3, 1)),
-    'slot_unit':      ('ia', (1, 1),       (2, 1),       (2, 1)),
-    'slot_siblings':  ('iiii', (1, 1, 2, 2), (2, 1, 3, 2), (2, 1, 4, 3)),
+    'slot_int':       ('ii', (2, 1),       (2, 1),       (2, 1)),
+    'slot_reference': ('aa', (2, 1),       (2, 1),       (2, 1)),
+    'slot_long':      ('ll', (3, 1),       (3, 1),       (3, 1)),
+    'slot_double':    ('dd', (3, 1),       (3, 1),       (3, 1)),
+    'slot_unit':      ('ia', (2, 1),       (2, 1),       (2, 1)),
+    'slot_siblings':  ('iiii', (2, 1, 3, 2), (2, 1, 3, 2), (2, 1, 4, 3)),
 }
 
 

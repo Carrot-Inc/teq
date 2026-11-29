@@ -2016,6 +2016,10 @@ cases/local_objects	pass	-
 cases/local_right_assoc_default_operands	pass	-	
 cases/local_right_assoc_lazy_operand	pass	-	
 cases/local_right_assoc_object_operand	pass	-	
+cases/local_slot_captured_components	pass	-	
+cases/local_slot_captured_tuple	pass	-	
+cases/local_slot_initializers	pass	-	
+cases/local_slot_pattern_routes	pass	-	
 cases/local_trait_capture_as_argument	pass	-	
 cases/local_trait_captures	pass	-	
 cases/local_trait_default_clause	pass	-	

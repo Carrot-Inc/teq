@@ -2051,6 +2051,10 @@ local_objects	pass	-
 local_right_assoc_default_operands	pass	-	
 local_right_assoc_lazy_operand	fail	-	< x=1 y=5 c=7 Z,L
 local_right_assoc_object_operand	pass	-	
+local_slot_captured_components	pass	-	
+local_slot_captured_tuple	pass	-	
+local_slot_initializers	pass	-	
+local_slot_pattern_routes	pass	-	
 local_trait_capture_as_argument	pass	-	
 local_trait_captures	pass	-	
 local_trait_default_clause	fail	-	< 21
