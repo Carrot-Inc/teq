@@ -1895,7 +1895,7 @@ lazy_object_init	pass	-
 lazy_pattern_erased_element	pass	-	
 lazy_pattern_local	pass	-	
 lazy_race	fail	-	exception
-lazy_recursion	fail	-	output
+lazy_recursion	fail	-	signal SIGSEGV
 lazy_serialize	fail	-	compile
 lazy_thread_unsafe	pass	-	
 lazy_thread_unsafe_given	fail	-	output

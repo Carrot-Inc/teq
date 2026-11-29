@@ -9,7 +9,8 @@
 # tests/lean-expected/<name>.expected, a departure the lean targets keep, is compared with that.
 #
 # The cases expected to fail are tests/pending/interp.txt (tests/support/pending.py): the run fails when a listed
-# case passes and when an unlisted one fails; `--update` takes the cases that pass now out of the list, `--add`
+# case passes, an unlisted one fails, or a listed failure needs a new signal note. `--update` refreshes those
+# notes and takes the cases that pass now out of the list, `--add`
 # writes the unlisted failures in (for the change that brings the cases), and either writes the suite's row of
 # the board, tests/board/suites/interp.tsv, whose passing cases the other suites over them read. Failures are classified:
 #   unsupported the interpreter reported an IR shape or a builtin it lacks (exit code 3), or the test depends
@@ -18,6 +19,7 @@
 #   exception   the program threw
 #   output      the program ran and printed something else
 #   timeout     the program ran too long
+#   signal      the program died by the named signal
 # A `// jars: <names>` line puts those jars on the class path (tests/support/jars.sh); a test with
 # one of them missing from the coursier cache is not run: no pass, `cannot run` on the board, and a line
 # naming it that the gate fails.
@@ -124,6 +126,8 @@ run_one() {
     echo "pass $name" > "$out/$name.result"
   elif [ $code -eq 124 ]; then
     echo "timeout $name" > "$out/$name.result"
+  elif [ "$code" -gt 128 ] && sig=$(kill -l "$code" 2>/dev/null) && [ -n "$sig" ]; then
+    echo "signal $name SIG$sig" > "$out/$name.result"
   elif [ $code -eq 3 ]; then
     echo "unsupported $name" > "$out/$name.result"
   elif [ $code -eq 1 ] && grep -q 'Exception in thread' "$out/$name.err"; then
@@ -146,8 +150,8 @@ done
 
 cat "$out"/*.result | sort > "$out/results.txt"
 status=0
-for kind in unsupported compile exception output timeout noresult; do
-  names=$(grep "^$kind " "$out/results.txt" | cut -d' ' -f2 | tr '\n' ' ')
+for kind in unsupported compile exception output timeout signal noresult; do
+  names=$(awk -v kind="$kind" '$1 == kind { print $2 ($1 == "signal" ? " (" $3 ")" : "") }' "$out/results.txt" | tr '\n' ' ')
   [ -n "$names" ] && echo "$kind: $names"
 done
 nojar=$(cat "$out"/*.nojar 2> /dev/null | tr '\n' ' ')
@@ -170,8 +174,8 @@ awk 'FILENAME == ARGV[1] { os[$1]; next } FILENAME == ARGV[2] { nojar[$1]; next 
   $2 in nojar { print "skip " $2 "\ta jar of its not in the coursier cache"; next }
   $1 == "skip" { print "skip " $2 "\tits expectation is Scala.js'"'"'s"; next }
   $1 == "pass" { print "pass " $2; next }
-  { print "fail " $2 "\t" $1 }' "$out/otheros.txt" "$out/nojar.txt" "$out/otherstd.txt" "$out/results.txt" > "$out/pending.txt"
-python3 tests/support/pending.py interp "$out/pending.txt" ${CASES_FILTERED:+--partial} $update $add || status=1
+  { print "fail " $2 "\t" $1 ($1 == "signal" ? " " $3 : "") }' "$out/otheros.txt" "$out/nojar.txt" "$out/otherstd.txt" "$out/results.txt" > "$out/pending.txt"
+python3 tests/support/pending.py interp "$out/pending.txt" --refresh-signals ${CASES_FILTERED:+--partial} $update $add || status=1
 cases_judged "$out/pending.txt" || status=1
 if [ -z "$CASES_FILTERED" ]; then
 exit_out=$(timeout 30 "$TEQ" interp tests/cases/sys_exit_status.scala -- exit 2> "$out/sys_exit_status.exit.err")
@@ -270,5 +274,5 @@ else
   cases_skipped "sys_exit_status's exit, the cases run again with input and signals, tests/using"
 fi
 count() { grep -c "^$1 " "$out/results.txt"; }
-cases_line "$(count pass) passed, $(count unsupported) unsupported, $(count compile) compile, $(count exception) exception, $(count output) output, $(count timeout) timeout, $(count skip) skipped"
+cases_line "$(count pass) passed, $(count unsupported) unsupported, $(count compile) compile, $(count exception) exception, $(count output) output, $(count timeout) timeout, $(count signal) signal, $(count skip) skipped"
 exit $status

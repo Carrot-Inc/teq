@@ -171,7 +171,7 @@ lazy_local_class_forward_names	compile
 lazy_local_constructor_names	compile
 lazy_local_forward	unsupported
 lazy_race	exception
-lazy_recursion	output
+lazy_recursion	signal SIGSEGV
 lazy_serialize	compile
 lazy_thread_unsafe_given	timeout
 lazy_thread_unsafe_given_sites	timeout
