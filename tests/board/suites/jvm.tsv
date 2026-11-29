@@ -1686,6 +1686,7 @@ java_identity_hash_map	pass	-
 java_identity_map_entry_set	pass	-	
 java_interface_abstract	pass	-	
 java_io_streams	pass	-	
+java_layer_interface_implemented	cannot run	-	its expectation is Scala.js's
 java_map_compute	pass	-	
 java_math	pass	-	
 java_member_class_depth	pass	-	
@@ -1710,6 +1711,7 @@ jdk_abstract_members	pass	-
 jdk_abstract_members_jvm	pass	-	
 jdk_enum_stable_values	fail	-	compile
 jdk_member_missing_class	fail	-	compile
+jdk_overloads_entered_jvm	pass	-	
 jdk_routes_compiler_subset	pass	-	
 jdk_static_values_stable	fail	-	compile
 jdk_statics_import	pass	-	

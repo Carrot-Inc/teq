@@ -63,7 +63,7 @@ pub struct Reach {
     /// (`(a) => f(a)`, written `f`) or as an export, which checks its file's initialiser itself.
     pub forwarded: Vec<bool>,
     pub imports: Vec<bool>,
-    /// The library methods whose bodies the walk asked the typer for.
+    /// The library members the walk demanded, including Java calls without a reached receiver on JavaScript.
     pub asked: Vec<SymId>,
     /// Members read through a receiver, by symbol, other than through `this` in the body of
     /// their own class; a constructor parameter that is not among them needs no field, unless
@@ -1025,6 +1025,18 @@ fn rounds<'a, T: Typing<'a>>(t: &mut T, mut w: Walker, setup: &mut Setup, lap: &
                         if typer.interner.get(typer.syms.sym(m).name) == "apply" {
                             w.reach.declared[m.idx()] = true;
                         }
+                    }
+                }
+            } else if let Some(loaded) = &typer.loaded {
+                // With no reached receiver, dispatch never asks for the Java method the call selected.
+                for &s in loaded.java.syms.keys() {
+                    if w.called_syms.get(s.idx()) != Some(&true) || w.asked[s.idx()] {
+                        continue;
+                    }
+                    let info = typer.syms.sym(s);
+                    let Owner::Class(k) = info.owner else { continue };
+                    if info.kind == SymKind::Def && !w.reach.classes[k.idx()] && w.descendants.heads[k.idx()] == NONE {
+                        w.reach.asked.push(s);
                     }
                 }
             }
@@ -2615,7 +2627,10 @@ impl Walker {
                 None => {}
                 Some(alts) => {
                     for &a in alts {
-                        if cx.syms.sym(a).owner == Owner::Class(c) && called(a) {
+                        // A Java call selects a method symbol (JSCodeGen.genApplyMethod). The
+                        // walk may have recorded its plain name before the overloads were named.
+                        let selected = !cx.typer.jvm && name == source_name && self.called_syms[a.idx()] && cx.loaded.is_some_and(|l| l.java.syms.contains_key(&a));
+                        if cx.syms.sym(a).owner == Owner::Class(c) && (called(a) || selected) {
                             self.reach_fun_of(cx, a);
                             found |= self.concrete(cx, a) && !unnamed;
                         }

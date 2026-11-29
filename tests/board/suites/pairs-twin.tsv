@@ -1668,6 +1668,7 @@ cases/java_identity_hash_map	pass	-
 cases/java_identity_map_entry_set	pass	-	
 cases/java_interface_abstract	pass	-	
 cases/java_io_streams	pass	-	
+cases/java_layer_interface_implemented	pass	-	
 cases/java_map_compute	pass	-	
 cases/java_math	pass	-	
 cases/java_nested_and_defaults	pass	-	
@@ -1689,6 +1690,7 @@ cases/java_view_remove_named_apart	pass	-
 cases/jdk_abstract_members	pass	-	
 cases/jdk_abstract_members_jvm	pass	-	
 cases/jdk_enum_stable_values	cannot run	-	no leg builds
+cases/jdk_overloads_entered_jvm	pass	-	
 cases/jdk_routes_compiler_subset	pass	-	
 cases/jdk_static_values_stable	cannot run	-	no leg builds
 cases/jdk_statics_import	pass	-	

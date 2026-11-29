@@ -28,7 +28,7 @@ anon_classes	pass	-
 anon_default_args	pass	-	
 anon_generic_parent_using	pass	-	
 anon_givens	pass	-	
-anon_hidden_generic	fail	-	output differs
+anon_hidden_generic	fail	-	error: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform
 anon_instance_refined	pass	-	
 anon_members	pass	-	
 anon_parent_lambda_outer	pass	-	
@@ -121,7 +121,7 @@ bench_strings	fail	-	RangeError: Maximum call stack size exceeded
 bench_toplevel	pass	-	
 big_decimal_float	pass	-	
 big_number_ranges	pass	-	
-bigdecimal_arith	fail	-	error: not supported on JavaScript: method getType of java.lang.reflect.Field (a Java definition without an implementation in the std's plat
+bigdecimal_arith	fail	-	error: not supported on JavaScript: method getDeclaredFields of java.lang.Class (a Java definition without an implementation in the std's pl
 bigdecimal_conv	fail	-	output differs
 bigint_ops	pass	-	
 bigint_random_entry_points	pass	-	
@@ -231,7 +231,7 @@ case_class_join_union	pass	-
 case_class_nested_hidden	pass	-	
 case_class_outer_equals	pass	-	
 case_class_own_unapply	pass	-	
-case_class_parent_selector_interfaces	fail	-	TypeError: $getClass(...).getInterfaces is not a function
+case_class_parent_selector_interfaces	fail	-	error: not supported on JavaScript: method getInterfaces of java.lang.Class (a Java definition without an implementation in the std's platfo
 case_class_parents	pass	-	
 case_class_selectors	pass	-	
 case_class_synthesized_members	pass	-	
@@ -390,7 +390,7 @@ codec_default	fail	-	error: too many arguments: expected 0 (in the body of scala
 collect	pass	-	
 collect_lambda_match	pass	-	
 collection_as_function	pass	-	
-collection_class_name	fail	-	output differs
+collection_class_name	fail	-	error: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform
 collection_function_ancestry	pass	-	
 collection_function_mixed_trait	pass	-	
 collection_function_values	pass	-	
@@ -937,12 +937,12 @@ extractor_through_value_import	fail	-	RangeError: Maximum call stack size exceed
 extractor_vals	fail	-	output differs
 f_interpolator_linked	pass	-	
 field_storage_names	pass	-	
-file_module_constants	fail	-	function $fail(n, m) { const c = $exc[n]; throw c ? new c(m) : new Error(n + ": " + m); }
-file_module_early_constant	fail	-	function $fail(n, m) { const c = $exc[n]; throw c ? new c(m) : new Error(n + ": " + m); }
+file_module_constants	fail	-	error: not supported on JavaScript: method getDeclaredFields of java.lang.Class (a Java definition without an implementation in the std's pl
+file_module_early_constant	fail	-	error: not supported on JavaScript: method getDeclaredField of java.lang.Class (a Java definition without an implementation in the std's pla
 file_module_inline_class_literals	pass	-	
 file_module_inline_reads	pass	-	
 file_module_overrides	fail	-	error: method toString does not take parameters
-file_module_storage	fail	-	function $fail(n, m) { const c = $exc[n]; throw c ? new c(m) : new Error(n + ": " + m); }
+file_module_storage	fail	-	error: not supported on JavaScript: method getDeclaredField of java.lang.Class (a Java definition without an implementation in the std's pla
 file_separator_macro	pass	-	
 files_directories	fail	-	error: not supported on JavaScript: method createDirectories of java.nio.file.Files (a Java definition without an implementation in the std'
 files_generator	fail	-	error: not supported on JavaScript: method createDirectories of java.nio.file.Files (a Java definition without an implementation in the std'
@@ -1683,6 +1683,7 @@ java_identity_hash_map	pass	-
 java_identity_map_entry_set	pass	-	
 java_interface_abstract	pass	-	
 java_io_streams	fail	-	RangeError: Maximum call stack size exceeded
+java_layer_interface_implemented	pass	-	
 java_map_compute	pass	-	
 java_math	pass	-	
 java_member_class_depth	fail	-	error: cannot resolve import: nest not found
@@ -1707,6 +1708,7 @@ jdk_abstract_members	pass	-
 jdk_abstract_members_jvm	fail	-	error: class Empty needs to be abstract, since def read(): Int in class Reader is not defined
 jdk_enum_stable_values	fail	-	error: a singleton type needs a val, a parameter or an object
 jdk_member_missing_class	fail	-	error: Found: Throwable
+jdk_overloads_entered_jvm	fail	-	error: not supported on JavaScript: method getInteger of java.lang.Integer (a Java definition without an implementation in the std's platfor
 jdk_routes_compiler_subset	fail	-	error: not supported on JavaScript: class File java.io.File (a Java definition without an implementation in the std's platform layer)
 jdk_static_values_stable	fail	-	error: a singleton type needs a val, a parameter or an object
 jdk_statics_import	fail	-	error: Not found: getType
@@ -1729,7 +1731,7 @@ js_val_before_init_vc_late	fail	-	TypeError: Cannot read properties of undefined
 js_val_before_init_vc_only_in_type	pass	-	
 js_val_before_init_volatile_unit	fail	-	output differs
 junit_comparison_failure	fail	-	error: not supported on JavaScript: method valueOf of scala.String (a Java definition without an implementation in the std's platform layer)
-jvm_direct_interfaces	fail	-	error: not supported on JavaScript: method andThen of java.util.function.IntConsumer (a Java definition without an implementation in the std
+jvm_direct_interfaces	fail	-	error: not supported on JavaScript: method getInterfaces of java.lang.Class (a Java definition without an implementation in the std's platfo
 jvm_lazy_local_closure	fail	-	error: not supported on JavaScript: class CountDownLatch java.util.concurrent.CountDownLatch (a Java definition without an implementation in
 jvm_lazy_trait	fail	-	error: not supported on JavaScript: class CountDownLatch java.util.concurrent.CountDownLatch (a Java definition without an implementation in
 jvm_lazy_val_race	fail	-	error: not supported on JavaScript: class CountDownLatch java.util.concurrent.CountDownLatch (a Java definition without an implementation in
@@ -1817,15 +1819,15 @@ layout_cases_end_after_continued_block	pass	-
 layout_cases_end_after_selection	pass	-	
 layout_mixed	pass	-	
 lazy_given_nested_object	pass	-	
-lazy_initializer_release	fail	-	TypeError: $getClass(...).getDeclaredField is not a function
+lazy_initializer_release	fail	-	error: not supported on JavaScript: method getDeclaredField of java.lang.Class (a Java definition without an implementation in the std's pla
 lazy_inline_class	pass	-	
 lazy_inline_expansions	pass	-	
 lazy_inline_expansions_jar	fail	-	error: cannot resolve import: lazyinline not found
 lazy_inline_unapply	pass	-	
 lazy_list_seq	pass	-	
-lazy_local_class_forward_names	fail	-	TypeError: $getClass(...).getDeclaredFields is not a function
+lazy_local_class_forward_names	fail	-	error: not supported on JavaScript: method getDeclaredFields of java.lang.Class (a Java definition without an implementation in the std's pl
 lazy_local_constructor_homes	pass	-	
-lazy_local_constructor_names	fail	-	TypeError: $classValue(...).getDeclaredMethods is not a function
+lazy_local_constructor_names	fail	-	error: not supported on JavaScript: method getDeclaredFields of java.lang.Class (a Java definition without an implementation in the std's pl
 lazy_local_constructors	pass	-	
 lazy_local_enclosing_this	pass	-	
 lazy_local_extras_names	fail	-	error: not supported on JavaScript: trait Callable java.util.concurrent.Callable (a Java definition without an implementation in the std's p
@@ -2242,7 +2244,7 @@ memberaliases	pass	-
 method_type_arg_kind	fail	-	error: type argument P#F[Int] does not have the same kind as its bound [_]
 method_type_arg_kinds_accepted	fail	-	error: Not found: type AnyKind
 methods_of_namesake_parameters	pass	-	
-mirror_declared_parent_interfaces	fail	-	TypeError: c.getInterfaces is not a function
+mirror_declared_parent_interfaces	fail	-	error: not supported on JavaScript: method getInterfaces of java.lang.Class (a Java definition without an implementation in the std's platfo
 mirror_declared_type	pass	-	
 mirror_derives	pass	-	
 mirror_from_product_typed	pass	-	
@@ -2484,10 +2486,10 @@ package_object_outlined_derivation	fail	-	error: cannot resolve import: magnolia
 package_object_parents	pass	-	
 package_val_object_accessor	pass	-	
 pair_extractor	pass	-	
-param_bound_refinement_member	fail	-	output differs
+param_bound_refinement_member	fail	-	error: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform
 param_bound_refinement_member_class_member	pass	-	
-param_bound_refinement_member_pattern	fail	-	output differs
-param_bound_refinement_member_two_files	fail	-	output differs
+param_bound_refinement_member_pattern	fail	-	error: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform
+param_bound_refinement_member_two_files	fail	-	error: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform
 param_bounded_by_intersection	pass	-	
 param_clauses	pass	-	
 parameterless_literal_selection	pass	-	
@@ -2687,7 +2689,7 @@ refined_aux_givens	pass	-
 refined_poly_applications	pass	-	
 refined_projection_patterns	pass	-	
 refinement_alias_meets_bounds	pass	-	
-refinement_intersection_part_member	fail	-	output differs
+refinement_intersection_part_member	fail	-	error: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform
 refinement_joint_members	pass	-	
 refinement_match_alias	pass	-	
 refinement_member_completer	pass	-	
@@ -2709,7 +2711,7 @@ reflect_trait_assignable	pass	-
 reflected_type_lists_in_declared_order	pass	-	
 reflected_type_members_as_lookup_finds	pass	-	
 reflected_type_members_of_a_mirror	pass	-	
-reflective_selectable	fail	-	output differs
+reflective_selectable	fail	-	error: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform
 regex_beyond_javascript	fail	-	throw new PatternSyntaxException(error, regex, -1);
 regex_case_properties	pass	-	
 regex_char_sequence	fail	-	error: not supported on JavaScript: method split of java.util.regex.Pattern (a Java definition without an implementation in the std's platfo
@@ -2936,7 +2938,7 @@ scala3_isInstanceOf-eval	pass	-
 scala3_iterator-concat	pass	-	
 scala3_lazyVals	pass	-	
 scala3_lazy_exprs	fail	-	function $matchError(v) { const c = $exc.MatchError; throw c ? new c(v) : new Error("MatchError: " + $str(v)); }
-scala3_lazy_impl	fail	-	error: Not found: type IllegalThreadStateException
+scala3_lazy_impl	fail	-	error: not supported on JavaScript: method getDeclaredField of java.lang.Class (a Java definition without an implementation in the std's pla
 scala3_lazy_implicit_lists	pass	-	
 scala3_lazy_implicit_nums	pass	-	
 scala3_lazy_override_run	pass	-	
@@ -2947,9 +2949,9 @@ scala3_mixin-overrides	pass	-
 scala3_mixins	pass	-	
 scala3_nested-object-implements-val	pass	-	
 scala3_no-init-enclosing-static-objects	pass	-	
-scala3_nothing_lazy_val	fail	-	TypeError: $classValue(...).getDeclaredFields is not a function
+scala3_nothing_lazy_val	fail	-	error: not supported on JavaScript: method getDeclaredFields of java.lang.Class (a Java definition without an implementation in the std's pl
 scala3_nullAsInstanceOf	pass	-	
-scala3_null_lazy_val	fail	-	TypeError: $getClass(...).getDeclaredFields is not a function
+scala3_null_lazy_val	fail	-	error: not supported on JavaScript: method getDeclaredFields of java.lang.Class (a Java definition without an implementation in the std's pl
 scala3_numeric-range	pass	-	
 scala3_overloads	fail	-	RangeError: Maximum call stack size exceeded
 scala3_protectedSuper	pass	-	
@@ -3007,7 +3009,7 @@ scala3_tryPatternMatch	pass	-
 scala3_tuple-deconstruct-wildcard-sideeffect	pass	-	
 scala3_typeclass-derivation3	pass	-	
 scala3_unions	pass	-	
-scala3_unit_lazy_val	fail	-	TypeError: $getClass(...).getDeclaredFields is not a function
+scala3_unit_lazy_val	fail	-	error: not supported on JavaScript: method getDeclaredFields of java.lang.Class (a Java definition without an implementation in the std's pl
 scala3_view-headoption	pass	-	
 scala3_virtpatmat_alts	pass	-	
 scala3_virtpatmat_apply	pass	-	
@@ -3053,7 +3055,7 @@ select_overload_function_member	pass	-
 select_overload_member_result	pass	-	
 select_overload_nested_selection	pass	-	
 select_overload_paren_receiver	pass	-	
-selectable_anon_members	fail	-	function $fail(n, m) { const c = $exc[n]; throw c ? new c(m) : new Error(n + ": " + m); }
+selectable_anon_members	fail	-	error: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform
 selected_operator_brace	pass	-	
 self_alias	pass	-	
 self_alias_anon	pass	-	
@@ -3205,17 +3207,17 @@ string_value_of_overloads	pass	-
 structural_custom_selectable	pass	-	
 structural_dispatch_selected	pass	-	
 structural_encoded_parameter	fail	-	function $fail(n, m) { const c = $exc[n]; throw c ? new c(m) : new Error(n + ": " + m); }
-structural_erased_signatures	fail	-	output differs
+structural_erased_signatures	fail	-	error: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform
 structural_erasure_lists	fail	-	output differs
 structural_members	pass	-	
 structural_overload	pass	-	
-structural_reflective_calls	fail	-	output differs
+structural_reflective_calls	fail	-	error: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform
 structural_signatures	fail	-	function $fail(n, m) { const c = $exc[n]; throw c ? new c(m) : new Error(n + ": " + m); }
 structural_value_class	pass	-	
 summon_from_wildcard_given	pass	-	
 summoner_sugar	pass	-	
 super_call_argument_branches	pass	-	
-super_call_interface_order	fail	-	error: not supported on JavaScript: method andThen of java.util.function.IntUnaryOperator (a Java definition without an implementation in th
+super_call_interface_order	fail	-	error: not supported on JavaScript: method getInterfaces of java.lang.Class (a Java definition without an implementation in the std's platfo
 super_call_java_library_template	pass	-	
 super_call_java_superclass	pass	-	
 super_call_kinds	pass	-	
@@ -3324,8 +3326,8 @@ throws_multiple_over	pass	-
 throws_old_under	pass	-	
 throws_ordinary_under	pass	-	
 time_clock	fail	-	error: not supported on JavaScript: class ProcessBuilder java.lang.ProcessBuilder (a Java definition without an implementation in the std's
-time_formatter_value_widths	fail	-	error: not supported on JavaScript: method from of java.time.LocalDateTime (a Java definition without an implementation in the std's platfor
-time_formatter_widths	fail	-	error: not supported on JavaScript: method from of java.time.LocalDate (a Java definition without an implementation in the std's platform la
+time_formatter_value_widths	fail	-	error: not supported on JavaScript: method format of java.time.format.DateTimeFormatter (a Java definition without an implementation in the
+time_formatter_widths	fail	-	error: not supported on JavaScript: method format of java.time.format.DateTimeFormatter (a Java definition without an implementation in the
 to_string_null	fail	-	TypeError: Cannot read properties of null (reading 'toString')
 toplevel_init_cycle_a	pass	-	
 toplevel_init_cycle_b	pass	-	
@@ -3564,7 +3566,7 @@ value_class_intersection_box	pass	-
 value_class_intersection_upcast	fail	-	output differs
 value_class_library_equality	fail	-	error: cannot resolve import: unieq not found
 value_class_library_equality_called	fail	-	error: cannot resolve import: unieq not found
-value_class_local_class_capture_field_types	fail	-	TypeError: $getClass(...).getDeclaredFields is not a function
+value_class_local_class_capture_field_types	fail	-	error: not supported on JavaScript: method getDeclaredConstructors of java.lang.Class (a Java definition without an implementation in the st
 value_class_local_class_capture_serializable	fail	-	error: not supported on JavaScript: class ObjectOutputStream java.io.ObjectOutputStream (a Java definition without an implementation in the
 value_class_local_default_read_in_super_argument	pass	-	
 value_class_null_string_this_in_local_class	pass	-	

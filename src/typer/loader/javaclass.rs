@@ -1983,6 +1983,17 @@ impl<'a> Worker<'a> {
                 self.syms.sym_mut(m).mods |= mods::ABSTRACT;
             }
         }
+        // The std's own members come first: a name it defines or inherits takes no Java overloads.
+        // Its names are read before the loop, which enters every other overload (dotty's
+        // `ClassfileParser.parseMember` for each method): one entered here is not the std's.
+        let mut std_members = std::collections::HashSet::<(ClassId, Name), crate::intern::FxBuild>::default();
+        for owner in std::iter::once(class).chain(obj.filter(|&o| o != class)) {
+            let info = self.syms.class(owner);
+            std_members.extend(info.members.keys().map(|&name| (owner, name)));
+            for &(base, _) in info.base_types.iter().skip(1) {
+                std_members.extend(self.syms.class(base).members.keys().map(|&name| (owner, name)));
+            }
+        }
         for (i, m) in cf.methods.iter().enumerate() {
             let universal = matches!(m.name.as_str(), "equals" | "hashCode" | "toString" | "getClass" | "clone" | "<init>" | "<clinit>");
             if !visible(m.access) || universal {
@@ -1995,9 +2006,7 @@ impl<'a> Worker<'a> {
                 (false, _) => class,
             };
             let name = self.interner.intern(&m.name);
-            // The std's own members come first: a name it defines or inherits takes no Java
-            // overloads.
-            if self.std_member_named(owner, name) {
+            if std_members.contains(&(owner, name)) {
                 continue;
             }
             let sym = self.syms.new_sym(name, SymKind::Def, 0, Owner::Class(owner), file, None, Span::default());

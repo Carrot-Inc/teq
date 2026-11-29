@@ -201,6 +201,7 @@ java_varargs_spread_unimported	error: type mismatch: found Array[String], requir
 jdk_abstract_members_jvm	error: class Empty needs to be abstract, since def read(): Int in class Reader is not defined
 jdk_enum_stable_values	error: a singleton type needs a val, a parameter or an object
 jdk_member_missing_class	error: type mismatch: found Throwable, required IllegalStateException
+jdk_overloads_entered_jvm	error: not supported on JavaScript: method getInteger of java.lang.Integer (a Java definition without an implementation in the std's platfor
 jdk_routes_compiler_subset	error: not supported on JavaScript: class File java.io.File (a Java definition without an implementation in the std's platform layer)
 jdk_static_values_stable	error: a singleton type needs a val, a parameter or an object
 jdk_statics_import	error: not found: getType
