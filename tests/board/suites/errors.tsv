@@ -243,6 +243,7 @@ cyclic_bound_member	pass	-
 cyclic_bound_through_path	pass	-	
 cyclic_bound_through_path_intersection	pass	-	
 cyclic_bound_wide_intersection	pass	-	
+cyclic_type_param_bound	pass	-	
 declared_signature_override	pass	-	
 default_forwarder_with_wide_priors	pass	-	
 default_forwarder_with_wide_priors.check	pass	-	
@@ -857,7 +858,7 @@ long_object_then_parameter_list.check	pass	-
 long_signature_then_default_getter	pass	-	
 long_signature_then_default_getter.check	pass	-	
 lossy_constant_conversion	pass	-	
-lower_bound_cycle_illegal	fail	-	missing 'lower_bound_cycle_illegal.scala:12:9: error: illegal cyclic type reference: lower bound BS[?, S] of type S refers back to the type itself'
+lower_bound_cycle_illegal	fail	-	missing 'lower_bound_cycle_illegal.scala:13:16: error: illegal cyclic type reference: lower bound Inv[H.this.S] of type S refers back to the type itself'
 macro_abort	pass	-	
 macro_apply_function_value	pass	-	
 macro_apply_poly_unapplied	pass	-	

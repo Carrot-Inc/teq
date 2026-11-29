@@ -235,10 +235,10 @@ extendsTest.scala	check: diagnostic 1 of 2: scalac's is error extendsTest.scala:
 extension-colon.scala	marks: no error where 1 are marked
 extension-method-not-allowed.scala	check: diagnostic 1 of 1: scalac's is error extension-method-not-allowed.scala:3:5 end of extension method expected but identifier found; teq's is error extension-method-not-allowed.scala:3:5 only defs are allowed in an extension
 extension-methods.scala	marks: 4 errors where 5 are marked
-extension-specificity2.scala	check: diagnostic 1 of 1: scalac's is error extension-specificity2.scala:10:3 Found:    (1 : Int); teq's is error extension-specificity2.scala:10:3 ambiguous extension methods: both bla2 and bla1 provide foo on 1
+extension-specificity2.scala	check: diagnostic 1 of 1: scalac's is error extension-specificity2.scala:10:3 Found: (1 : Int); teq's is error extension-specificity2.scala:10:3 ambiguous extension methods: both bla2 and bla1 provide foo on 1
 extensions-can-only-have-defs.scala	check: diagnostic 1 of 1: scalac's is error extensions-can-only-have-defs.scala:3:5 values are not allowed inside extensions; teq's is error extensions-can-only-have-defs.scala:3:5 only defs are allowed in an extension
 extensions-can-only-have-using.scala	marks: 2 errors where 1 are marked: extensions-can-only-have-using.scala:1:19: an extension needs exactly one receiver parameter
-extmethod-overload.scala	check: diagnostic 1 of 1: scalac's is error extmethod-overload.scala:11:11 Found:    (1 : Int); teq's is error extmethod-overload.scala:11:11 ambiguous extension methods: both a and b provide |+| on Int
+extmethod-overload.scala	check: diagnostic 1 of 1: scalac's is error extmethod-overload.scala:11:11 Found: (1 : Int); teq's is error extmethod-overload.scala:11:11 ambiguous extension methods: both a and b provide |+| on Int
 extmethod-override.scala	check: diagnostic 1 of 2: scalac's is error extmethod-override.scala:6:35 error overriding method f in class A of type (x: Int)(y: Int): Int;; teq's is error extmethod-override.scala:6:35 method f overrides nothing
 f-interpolator-tests.scala	marks: no error where 2 are marked
 fEscapes.scala	marks: no error where 1 are marked
@@ -1187,7 +1187,6 @@ i9529b.scala	check: diagnostic 1 of 2: scalac's is error i9529b.scala:1:28 Found
 i9562.scala	check: diagnostic 1 of 2: scalac's is error i9562.scala:9:19 Not found: foo; teq's is error i9562.scala:9:19 not found: foo
 i9568.scala	check: diagnostic 1 of 1: scalac's is error i9568.scala:13:11 No given instance of type => Monad[F] was found for parameter ev of method blaMonad in object Test.; teq's is error i9568.scala:13:16 type mismatch: found Bla[[A] =>> Id[A], Unit
 i9735.scala	marks: no error where 5 are marked
-i974.scala	check: diagnostic 1 of 2: scalac's is error i974.scala:1:11 illegal cyclic type reference: upper bound T of type T refers back to the type itself; teq's is error i974.scala:1:11 cyclic reference involving type T
 i9749.scala	check: diagnostic 1 of 1: scalac's is error i9749.scala:5:7 Sequence argument type annotation `*` cannot be used here:; teq's is error i9749.scala:5:7 a vararg splice is only allowed as the last argument
 i9790.scala	marks: 2 errors where 1 are marked: i9790.scala:5:3: The start of this line does not match any of the previous indentation widths.
 i9803.scala	check: diagnostic 1 of 1: scalac's is error i9803.scala:15:11 Reference to f421 is ambiguous.; teq's is error i9803.scala:15:11 reference to f421 is ambiguous: it is both imported by name by import bugs.shadowing.x.f421 and imported by name

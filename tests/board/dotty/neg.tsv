@@ -142,7 +142,7 @@ creator-applys2.scala	fail	-	check: diagnostic 1 of 2: scalac's is error creator
 ctx-bounds-priority-migration.scala	pass	-	
 ctx-bounds-priority.scala	pass	-	
 curried-dependent-ift.scala	fail	-	marks: 2 errors where 1 are marked: curried-dependent-ift.scala:18:3: Implementation restriction: Expected result type (c1: Ctx1) ?=> (Ctx2) ?=> (c1.T, Ctx2)
-cycles.scala	fail	-	marks: 5 errors where 8 are marked
+cycles.scala	fail	-	marks: 6 errors where 8 are marked
 cyclic.scala	fail	-	marks: 2 errors where 1 are marked: cyclic.scala:3:7: recursive use of f needs an explicit result type
 default-arg-in-refinement.scala	fail	-	marks: 1 errors where 2 are marked
 deferred-givens-2.scala	fail	-	marks: 8 errors where 2 are marked: deferred-givens-2.scala:6:15: expected end of statement, found ':'
@@ -157,7 +157,7 @@ deriving-duplicate.scala	fail	-	marks: 3 errors where 1 are marked: deriving-dup
 deriving-from-product-typed.scala	fail	-	check: diagnostic 1 of 3: error deriving-from-product-typed.scala:6:63, line 3 of the message: scalac's is where:    Elems is a type variable with constraint <: (Int, String & Int); teq's is nothing
 deriving.scala	fail	-	check: diagnostic 1 of 5: scalac's is error deriving.scala:1:16 value Generic is not a member of reflect; teq's is error deriving.scala:1:16 Generic is not a member of the package
 doubleDefinition-late.scala	fail	-	marks: 2 errors where 3 are marked
-doubleDefinition.scala	fail	-	check: diagnostic 1 of 20: error doubleDefinition.scala:14:6, line 4 of the message: scalac's is have the same type (x: List): Function1 after erasure.; teq's is have the same type after erasure.
+doubleDefinition.scala	fail	-	check: diagnostic 1 of 20: error doubleDefinition.scala:14:6, line 4 of the message: scalac's is have the same type (x: List): Function1 after erasure.; teq's is have the same type after erasure. (the JVM build)
 duplicate-parents.scala	fail	-	marks: no error where 2 are marked
 dynamicApplyDynamicTest1.scala	pass	-	
 dynamicApplyDynamicTest2.scala	pass	-	
@@ -272,7 +272,7 @@ experimentalUnapply.scala	fail	-	marks: no error where 5 are marked
 export-extension-in-extension.scala	pass	-	
 export-in-extension.scala	fail	-	marks: 9 errors where 7 are marked: export-in-extension.scala:20:14: expected an identifier, found 'this'
 export-leaks.scala	fail	-	marks: no error where 2 are marked
-exports.scala	fail	-	marks: 17 errors where 10 are marked: exports.scala:35:12: expected an identifier, found 'this'
+exports.scala	fail	-	marks: 17 errors where 10 are marked: exports.scala:35:12: expected an identifier, found 'this' (the JVM build)
 exports1.scala	fail	-	check: diagnostic 1 of 2: scalac's is error exports1.scala:16:12 no eligible member f at D1.b; teq's is error exports1.scala:16:12 no eligible member f at b
 exports2.scala	fail	-	marks: no error where 1 are marked
 exports3.scala	fail	-	marks: 14 errors where 7 are marked: exports3.scala:5:10: expected an identifier, found 'this'
@@ -444,7 +444,7 @@ i12430.scala	fail	-	check: diagnostic 1 of 2: scalac's is error i12430.scala:2:7
 i12432.scala	fail	-	marks: 2 errors where 3 are marked
 i12448.scala	fail	-	marks: 5 errors where 4 are marked: i12448.scala:2:7: Declaration of method mkArray not allowed here: only classes can have declared but undefined members
 i12456.scala	fail	-	marks: no error where 1 are marked
-i12457.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i12457.scala:3:25 Cyclic reference involving type X; teq's is error i12457.scala:3:29 Not found: type R
+i12457.scala	fail	-	marks: 2 errors where 1 are marked: i12457.scala:3:11: illegal cyclic type reference: upper bound Z of type X refers back to the type itself
 i12462.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i12462.scala:3:25 secondary constructor must call a preceding constructor; teq's is error i12462.scala:3:25 missing argument for parameter x
 i12482.scala	pass	-	
 i12486.scala	fail	-	check: diagnostic 1 of 2: scalac's is error i12486.scala:9:35 (hello : String) is not a class type; teq's is error i12486.scala:9:35 only classes can be instantiated with new
@@ -555,7 +555,7 @@ i14834.scala	fail	-	marks: error on an unmarked line i14834.scala:1: illegal cyc
 i14842.scala	fail	-	check: diagnostic 2 of 1: scalac's is nothing; teq's is warning without a place: there was 1 deprecation warning; re-run with --deprecation for details
 i14875.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i14875.scala:5:14 no eligible member B at M; teq's is error i14875.scala:5:14 B is already defined as type B
 i14966.scala	fail	-	marks: 2 errors where 1 are marked: i14966.scala:7:7: trait T inherits f as (x: List[Int]): Int and as (x: List[String]): A, which are both called f$List in the JavaScript output, since no ancestor declares the two together; declare the alt
-i14966a.scala	fail	-	check: diagnostic 1 of 1: error i14966a.scala:3:7, line 4 of the message: scalac's is have the same type (x: scala.collection.immutable.List): String after erasure.; teq's is have the same type after erasure.
+i14966a.scala	fail	-	check: diagnostic 1 of 1: error i14966a.scala:3:7, line 4 of the message: scalac's is have the same type (x: scala.collection.immutable.List): String after erasure.; teq's is have the same type after erasure. (the JVM build)
 i14983.co-contra.scala	fail	-	check: diagnostic 1 of 1: error i14983.co-contra.scala:15:7, line 4 of the message: scalac's is where:    X is a type in method meth with bounds >: Showing[C$1]; teq's is nothing
 i14983.contra.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i14983.contra.scala:10:7 Found:    (res : List[String] => String); teq's is error i14983.contra.scala:10:7 Found:    List[String] => String
 i14983.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i14983.scala:14:7 Found:    List[String]; teq's is error i14983.scala:14:12 Found:    "boom"
@@ -781,7 +781,7 @@ i19619	fail	-	marks: 1 errors where 2 are marked
 i19731.scala	fail	-	check: diagnostic 2 of 3: scalac's is error i19731.scala:7:7 class F2 needs to be abstract, since:; teq's is error i19731.scala:7:7 class F2 needs to be abstract, since def foo(): Unit in class F2 is not defined
 i19746.scala	fail	-	marks: error on an unmarked line i19746.scala:10: Found:    Any
 i19762.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i19762.scala:8:32 Missing return type; teq's is error i19762.scala:8:32 unmatched closing bracket
-i19809.scala	fail	-	marks: no error where 1 are marked
+i19809.scala	fail	-	marks: no error where 1 are marked (the JVM build)
 i19888.scala	fail	-	check: diagnostic 1 of 3: scalac's is error i19888.scala:11:12 type Qux is not a member of object Main.Foo; teq's is error i19888.scala:11:12 type Qux not found
 i1992.scala	pass	-	
 i19949.scala	fail	-	check: diagnostic 1 of 3: scalac's is error i19949.scala:7:14 Found:    ("hello" : String); teq's is error i19949.scala:7:14 Found:    "hello"
@@ -890,10 +890,10 @@ i23179-reverse.scala	fail	-	marks: 1 errors where 2 are marked
 i23261.scala	fail	-	check: diagnostic 1 of 6: scalac's is error i23261.scala:2:23 Cannot prove that (0.0d : Double) =:= (-0.0d : Double).; teq's is error i23261.scala:2:23 Cannot prove that 0.0 =:= -0.0.
 i23350.scala	fail	-	marks: no error where 1 are marked (the JVM build)
 i23400.scala	fail	-	option: -preview (teq has no flag for it)
-i23402.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i23402.scala:6:6 Conflicting definitions:; teq's is error i23402.scala:6:6 apply is already defined as method apply
-i23402b.scala	fail	-	check: diagnostic 1 of 1: error i23402b.scala:4:6, line 4 of the message: scalac's is have the same type (p1: String, p2: Int): A after erasure.; teq's is have the same type after erasure.
-i23402c.scala	fail	-	check: diagnostic 1 of 1: error i23402c.scala:4:6, line 4 of the message: scalac's is have the same type (p1: String, p2: Int): A after erasure.; teq's is have the same type after erasure.
-i23402d.scala	fail	-	check: diagnostic 1 of 1: error i23402d.scala:5:5, line 2 of the message: scalac's is def f[T](x: T): Unit in the top-level definitions in package <empty> at line 4 and; teq's is def f[T](x: T): Unit at line 4 and
+i23402.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i23402.scala:6:6 Conflicting definitions:; teq's is error i23402.scala:6:6 apply is already defined as method apply (the JVM build)
+i23402b.scala	fail	-	check: diagnostic 1 of 1: error i23402b.scala:4:6, line 4 of the message: scalac's is have the same type (p1: String, p2: Int): A after erasure.; teq's is have the same type after erasure. (the JVM build)
+i23402c.scala	fail	-	check: diagnostic 1 of 1: error i23402c.scala:4:6, line 4 of the message: scalac's is have the same type (p1: String, p2: Int): A after erasure.; teq's is have the same type after erasure. (the JVM build)
+i23402d.scala	fail	-	check: diagnostic 1 of 1: error i23402d.scala:5:5, line 2 of the message: scalac's is def f[T](x: T): Unit in the top-level definitions in package <empty> at line 4 and; teq's is def f[T](x: T): Unit at line 4 and (the JVM build)
 i23406.scala	fail	-	marks: error on an unmarked line i23406.scala:3: 'erased' is not part of the supported Scala subset
 i23435-min.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i23435-min.scala:6:41 Found:    (x : Or[Int, String] & Or[String, Int]); teq's is error i23435-min.scala:6:41 Found:    Or[Int, String] & Or[String, Int]
 i23435.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i23435.scala:11:24 Found:    (x : E[Int] & E[String]); teq's is error i23435.scala:11:24 Found:    E[Int] & E[String]
@@ -1045,7 +1045,7 @@ i4247b.scala	fail	-	marks: no error where 1 are marked
 i4272.scala	pass	-	
 i4339.scala	fail	-	marks: 15 errors where 4 are marked: i4339.scala:9:16: expected end of statement, found '{'
 i4368.scala	fail	-	marks: 22 errors where 15 are marked: i4368.scala:10:9: illegal cyclic type reference: alias Z.A of type A refers back to the type itself
-i4369a.scala	fail	-	marks: error on an unmarked line i4369a.scala:2: type argument Z does not conform to lower bound X[Z, Z]
+i4369a.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i4369a.scala:1:22 Cyclic reference involving type R; teq's is error i4369a.scala:1:17 illegal cyclic type reference: lower bound X[R, R] of type Z refers back to the type itself
 i4369b.scala	fail	-	marks: 1 errors where 2 are marked
 i4369c.scala	fail	-	marks: 1 errors where 2 are marked
 i4370.scala	fail	-	marks: error on an unmarked line i4370.scala:2: illegal cyclic type reference: alias R of type R refers back to the type itself
@@ -1206,7 +1206,7 @@ i6891.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i6891.scala:8:24 
 i7028.scala	fail	-	marks: error on an unmarked line i7028.scala:2: value foo is not a member of String
 i7040.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i7040.scala:11:13 Type-checking succeeded unexpectedly.; teq's is error i7040.scala:11:13 not supported yet: scala.compiletime.testing.typeChecks (a type check of a string of code)
 i7045.scala	fail	-	marks: 3 errors where 1 are marked: i7045.scala:7:31: 'with' expected, but '{' found
-i705-inner-value-class.scala	fail	-	marks: 3 errors where 6 are marked
+i705-inner-value-class.scala	fail	-	marks: 5 errors where 6 are marked
 i705-inner-value-class2.scala	pass	-	
 i7060.scala	fail	-	marks: 2 errors where 1 are marked: i7060.scala:5:44: expected ')', found '=>'
 i7068-a.scala	marks	-	the marks hold; the reader cannot decide: teq's diagnostics equal all it reads of scalac's, and scalac's diagnostic 1 is a box it does not read
@@ -1221,7 +1221,7 @@ i7248.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i7248.scala:3:14 
 i7249.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i7249.scala:8:23 No given instance of type F[Int, Unit] was found for parameter x of method summon in object Predef.; teq's is error i7249.scala:8:23 No given instance of type F[Int, Unit] was fou
 i7294.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i7294.scala:7:16 Found:    Any; teq's is error i7294.scala:7:16 value g is not a member of Nothing
 i7325.scala	fail	-	marks: no error where 1 are marked
-i7359-f.scala	fail	-	marks: no error where 1 are marked
+i7359-f.scala	fail	-	marks: no error where 1 are marked (the JVM build)
 i7359-g.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i7359-g.scala:5:20 Found:    () => String; teq's is error i7359-g.scala:5:20 Found:    () => "Hello"
 i7359.scala	fail	-	marks: no error where 1 are marked
 i7387.scala	fail	-	marks: 1 errors where 2 are marked
@@ -1359,7 +1359,7 @@ i9529b.scala	fail	-	check: diagnostic 1 of 2: scalac's is error i9529b.scala:1:2
 i9562.scala	fail	-	check: diagnostic 2 of 2: scalac's is error i9562.scala:11:19 Found:    Foo => Int; teq's is error i9562.scala:11:19 Not found: g
 i9568.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i9568.scala:13:11 No given instance of type => Monad[F] was found for parameter ev of method blaMonad in object Test.; teq's is error i9568.scala:13:16 Found:    Bla[[A] =>> Id[A], Unit]
 i9735.scala	fail	-	marks: no error where 5 are marked
-i974.scala	fail	-	check: diagnostic 1 of 2: scalac's is error i974.scala:1:11 illegal cyclic type reference: upper bound T of type T refers back to the type itself; teq's is error i974.scala:1:11 cyclic reference involving type T
+i974.scala	pass	-	
 i9749.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i9749.scala:5:7 Sequence argument type annotation `*` cannot be used here:; teq's is error i9749.scala:5:7 a vararg splice is only allowed as the last argument
 i9790.scala	fail	-	marks: 2 errors where 1 are marked: i9790.scala:5:3: The start of this line does not match any of the previous indentation widths.
 i9803.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i9803.scala:15:11 Reference to f421 is ambiguous.; teq's is error i9803.scala:15:11 reference to f421 is ambiguous: it is both imported by name by import bugs.shadowing.x.f421 and imported by name
@@ -1409,7 +1409,7 @@ inlinevals-2.scala	fail	-	check: diagnostic 1 of 1: scalac's is error inlinevals
 inlinevals-3.scala	fail	-	check: diagnostic 1 of 1: scalac's is error inlinevals-3.scala:10:3 Cannot reduce `inline if` because its condition is not a constant value: Test.X == 0; teq's is error inlinevals-3.scala:10:3 Cannot reduce `inline if` because its condition
 inlinevals-4.scala	pass	-	
 inlinevals.scala	fail	-	marks: 3 errors where 5 are marked
-inner-classes-of-universal-traits.scala	fail	-	marks: no error where 3 are marked
+inner-classes-of-universal-traits.scala	fail	-	marks: 1 errors where 3 are marked
 insertapply.scala	fail	-	marks: 2 errors where 1 are marked: insertapply.scala:1:7: class C needs to be abstract, since def apply: C in class C is not defined
 instantiateAbstract.scala	fail	-	marks: 4 errors where 8 are marked
 int-extractor.scala	fail	-	check: diagnostic 1 of 4: scalac's is error int-extractor.scala:8:7 Found:    (0 : Int); teq's is error int-extractor.scala:8:7 Found:    0
@@ -1492,7 +1492,7 @@ missing-targetName.scala	fail	-	option: -Yrequire-targetName (teq has no flag fo
 mixed_cc	fail	-	option: -language:experimental.captureChecking (a check teq does not perform)
 mixin-class-member-clash.scala	fail	-	marks: no error where 1 are marked
 mixin-forwarder-clash1.scala	fail	-	check: diagnostic 1 of 1: scalac's is error mixin-forwarder-clash1.scala:15:7 Name clash between inherited members:; teq's is error mixin-forwarder-clash1.scala:15:7 class Bar2 inherits concat as [Dummy](suffix: Int): Y and as (suffix: Int)
-mixin-forwarder-clash2	fail	-	marks: no error where 1 are marked
+mixin-forwarder-clash2	fail	-	marks: no error where 1 are marked (the JVM build)
 modifier-not-allowed.scala	fail	-	marks: 4 errors where 3 are marked: modifier-not-allowed.scala:2:3: modifier opaque is not allowed for this definition
 module-class-name.scala	fail	-	check: diagnostic 1 of 5: scalac's is error module-class-name.scala:7:14 Found:    Test.C.type; teq's is error module-class-name.scala:7:14 Found:    Test.C
 moduleSubtyping.scala	fail	-	check: diagnostic 1 of 4: scalac's is error moduleSubtyping.scala:11:9 Found:    (C.this.o.c : Test.o.type); teq's is error moduleSubtyping.scala:11:9 Found:    (Test.o : o)
@@ -1665,7 +1665,7 @@ source-import.scala	pass	-
 spaces-vs-tabs.scala	fail	-	marks: 8 errors where 5 are marked: spaces-vs-tabs.scala:5:5: Incompatible combinations of tabs and spaces in indentation prefixes.
 specializing-inline.scala	fail	-	check: diagnostic 1 of 2: scalac's is error specializing-inline.scala:5:17 Found:    (Test.z : Int | String); teq's is error specializing-inline.scala:5:17 Found:    Int | String
 spread-patterns.scala	fail	-	marks: 2 errors where 1 are marked: spread-patterns.scala:12:21: a sequence wildcard can only end a sequence pattern
-stackoverflowmacro	fail	-	check: diagnostic 1 of 1: scalac's is error 2_Use.scala:2:14 String constant is too long for the JVM; teq's is error 2_Use.scala:2:14 not supported yet: scala.compiletime.testing.typeChecks (a type check of a string of code)
+stackoverflowmacro	fail	-	check: diagnostic 1 of 1: scalac's is error 2_Use.scala:2:14 String constant is too long for the JVM; teq's is error 2_Use.scala:2:14 not supported yet: scala.compiletime.testing.typeChecks (a type check of a string of code) (the JVM build)
 static-implements.scala	fail	-	marks: no error where 1 are marked
 static-no-companion.scala	fail	-	marks: no error where 1 are marked
 struct-given.scala	pass	-	
@@ -1707,7 +1707,7 @@ t2994.scala	fail	-	marks: 3 errors where 5 are marked
 t3137.scala	fail	-	check: diagnostic 1 of 1: scalac's is error t3137.scala:16:14 error overriding method C in trait AA of type => Int => BB.this.C;; teq's is error t3137.scala:16:14 error overriding method C in trait AA of type Int => AA.this.C: object C has 
 t3272.scala	pass	-	
 t3275.scala	pass	-	
-t3683-modified.scala	fail	-	check: diagnostic 1 of 1: scalac's is error t3683-modified.scala:7:14 illegal cyclic type reference: lower bound T of type T refers back to the type itself; teq's is error t3683-modified.scala:7:14 cyclic reference involving type T
+t3683-modified.scala	fail	-	check: diagnostic 2 of 1: scalac's is nothing; teq's is warning t3683-modified.scala:14:5 match may not be exhaustive.
 t4727.scala	fail	-	check: diagnostic 1 of 3: scalac's is error t4727.scala:10:9 Found:    Null; teq's is error t4727.scala:10:5 Found:    Null
 t4731.scala	fail	-	marks: no error where 1 are marked
 t4815.scala	fail	-	marks: 4 errors where 5 are marked
@@ -1787,7 +1787,7 @@ tupled-function-instances-2.scala	fail	-	marks: 1201 errors where 51 are marked:
 tupled-function-instances.scala	fail	-	marks: 57 errors where 12 are marked: tupled-function-instances.scala:5:10: only classes can have declared but undefined members
 type-lambdas-posttyper.scala	fail	-	marks: 1 errors where 15 are marked
 type-lambdas.scala	fail	-	check: diagnostic 1 of 1: scalac's is error type-lambdas.scala:6:15 illegal cyclic type reference: lower bound Test.Ord[X] of type X refers back to the type itself; teq's is error type-lambdas.scala:6:15 illegal cyclic type reference: lower
-type-params.scala	fail	-	marks: 16 errors where 19 are marked
+type-params.scala	fail	-	marks: 16 errors where 19 are marked (the JVM build)
 type-projections.scala	fail	-	marks: no error where 4 are marked
 type-qmark.scala	fail	-	marks: 4 errors where 15 are marked
 type-test-syntesize.scala	fail	-	check: diagnostic 3 of 13: scalac's is error type-test-syntesize.scala:8:20 No TypeTest available for [Any, Object]; teq's is error type-test-syntesize.scala:8:20 No TypeTest available for [Any, AnyRef]

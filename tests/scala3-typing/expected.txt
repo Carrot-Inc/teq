@@ -458,7 +458,7 @@ neg/i12430.scala	std	collection
 neg/i12432.scala	std	annotation
 neg/i12448.scala	same	
 neg/i12456.scala	accepts	
-neg/i12457.scala	std	R
+neg/i12457.scala	same	
 neg/i12462.scala	same	
 neg/i12482.scala	std	FileZipArchive
 neg/i12486.scala	oos	inheritance
@@ -1092,8 +1092,8 @@ neg/i4368-71.scala	same
 neg/i4368-8.scala	same	
 neg/i4368-9.scala	different	illegal cyclic type reference: alias Foo.B of type B refers back to the type itself
 neg/i4368.scala	same	
-neg/i4369a.scala	different	type argument Z does not conform to lower bound X[Z, Z]
-neg/i4369b.scala	different	type argument Z does not conform to lower bound X[Z, Z]
+neg/i4369a.scala	same	
+neg/i4369b.scala	same	
 neg/i4369c.scala	different	error overriding type Z in trait X with bounds >: X{type R = Foo; type Z = Foo};
 neg/i4370.scala	different	illegal cyclic type reference: alias R of type R refers back to the type itself
 neg/i4371a.scala	same	

@@ -6806,8 +6806,8 @@ impl<'a> Worker<'a> {
     /// variances a constructor of a class nested in a class sees where the resolver proves them, `resolve_clauses`).
     pub(super) fn resolve_tparam_bounds_of(&mut self, tps: &[ast::TypeParam], ids: &[(Name, TParamId)], class: Option<ClassId>, which: impl Fn(&ast::TypeParam) -> bool) {
         let held = class.filter(|&c| self.syms.class(c).mods & mods::PRIVATE_CTOR == 0).and_then(|c| Some((c, self.nested_ctor_visible(c)?)));
-        for (tp, &(_, id)) in tps.iter().zip(ids).filter(|(tp, _)| which(tp)) {
-            let itself = self.types.param(id);
+        let params = tps.iter().zip(ids).filter(|(tp, _)| which(tp));
+        for (tp, &(_, id)) in params.clone() {
             // Each end with whether its written type is proved, the lower end held first (`TypeBounds` are folded so).
             let mut ends: [Option<(TypeId, bool)>; 2] = [None, None];
             for (bound, upper) in [(tp.upper, true), (tp.lower, false)] {
@@ -6822,12 +6822,6 @@ impl<'a> Worker<'a> {
                 };
                 ends[usize::from(upper)] = Some((t, proved));
                 let t = self.declared_chain(t, view);
-                let u = self.canon(t);
-                if u == itself || self.eta_reduce(u) == itself {
-                    let msg = format!("cyclic reference involving type {}", self.name_str(tp.name));
-                    self.error(tp.span, msg);
-                    continue;
-                }
                 let through_alias = upper && matches!(self.cur_ast().ty(b), TyExpr::Apply(..)) && !self.applied_class_last;
                 let info = &mut self.syms.tparams[id.idx()];
                 if upper {
@@ -6860,6 +6854,21 @@ impl<'a> Worker<'a> {
                 if let Some(&(_, clause)) = self.cur_ast().notes.hk_param_clauses.iter().find(|&&(at, _)| at == tp.span.start) {
                     self.resolve_type(clause);
                 }
+            }
+        }
+        // A bound may refer forward to another parameter in the clause (Namer.scala 1137-1141).
+        for (tp, &(_, id)) in params {
+            if tp.upper.is_none() && tp.lower.is_none() {
+                continue;
+            }
+            let info = self.syms.tparam(id);
+            if let Err(msg) = self.check_non_cyclic(id, info.lower, info.upper) {
+                self.error_by(crate::source::Group::Typer, tp.span, msg);
+                let info = &mut self.syms.tparams[id.idx()];
+                info.lower = ERROR;
+                info.upper = ERROR;
+                info.declared_upper = crate::tir::NO_TYPE;
+                info.upper_through_alias = false;
             }
         }
     }

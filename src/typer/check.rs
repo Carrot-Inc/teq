@@ -1933,9 +1933,12 @@ Here are two possible ways to resolve this:
             return Err(cycle);
         }
         self.binder_completing[at].states[i] = Checking;
-        let (lower, upper) = match self.check_non_cyclic(at, i, lower, upper) {
+        let (lower, upper) = match self.check_non_cyclic(p, lower, upper) {
             Ok(()) => (lower, upper),
-            Err(()) => (ERROR, ERROR),
+            Err(msg) => {
+                self.report_binder_error(at, i, msg);
+                (ERROR, ERROR)
+            }
         };
         let info = &mut self.syms.tparams[p.idx()];
         info.lower = lower;
@@ -2866,15 +2869,22 @@ Here are two possible ways to resolve this:
         lists.iter().rev().flat_map(|&l| ast.expr_list(l).iter().copied()).next()
     }
 
-    /// `Checking.checkNonCyclic` (`typer/Checking.scala` 425-437) of the binder `i` of the clause `at`, its bounds `lower`
-    /// and `upper`: `CheckNonCyclicMap.checkInfo` over them; a cycle is `IllegalCyclicTypeReference` (E140) at the
-    /// binder, whose information is then the error type.
-    fn check_non_cyclic(&mut self, at: usize, i: usize, lower: TypeId, upper: TypeId) -> Result<(), ()> {
-        let sym = self.binder_completing[at].ids[i];
+    /// `Checking.checkNonCyclic` (`typer/Checking.scala` 425-437). A cycle gives `IllegalCyclicTypeReference`
+    /// (E140) at the binder, whose information is then the error type.
+    pub(super) fn check_non_cyclic(&mut self, sym: TParamId, lower: TypeId, upper: TypeId) -> Result<(), String> {
         let mut m = NonCyclic { sym, locked: Vec::new(), cycle_ok: false, nested_cycle_ok: false, variance: 1, where_: "", last_checked: NOTHING };
         if self.nc_check_info(&mut m, lower, upper).is_ok() {
             return Ok(());
         }
+        Err(format!(
+            "illegal cyclic type reference: {} {} of type {} refers back to the type itself\n\n Run with -explain-cyclic for more details.",
+            m.where_,
+            self.show(m.last_checked),
+            self.type_name_ref(self.syms.tparam(sym).name)
+        ))
+    }
+
+    fn report_binder_error(&mut self, at: usize, i: usize, msg: String) {
         let (file, keys) = (self.binder_completing[at].file, self.binder_completing[at].keys);
         let named = self.ast(file).notes.binder_names.iter().find(|&&(cl, k, _)| k as usize == i && keys.contains(&Some(cl))).map(|&(_, _, s)| s);
         let bound = self.binder_completing[at].bounds[i];
@@ -2882,16 +2892,9 @@ Here are two possible ways to resolve this:
             let t = if bound.1 != crate::ast::NO_BOUND { bound.1 } else { bound.0 };
             self.ast(file).ty_spans[t.idx()]
         });
-        let msg = format!(
-            "illegal cyclic type reference: {} {} of type {} refers back to the type itself",
-            m.where_,
-            self.show(m.last_checked),
-            self.type_name_ref(self.syms.tparam(sym).name)
-        );
         let file_was = std::mem::replace(&mut self.env.file, file);
-        self.error(span, msg);
+        self.error_by(crate::source::Group::Typer, span, msg);
         self.env.file = file_was;
-        Err(())
     }
 
     /// `checkInfo` (296-310) of bounds `>: lo <: hi`: the lower part at variance -1, the upper one with nested cycles
@@ -3179,7 +3182,7 @@ Here are two possible ways to resolve this:
     /// completing it) and checked.
     fn nc_binder_ref(&mut self, m: &mut NonCyclic, t: TypeId, q: TParamId) -> Result<(), ()> {
         let state = self.binder_state(q);
-        if m.locked.contains(&t) || (state == Some(super::BinderState::Checking) && q == m.sym) {
+        if q == m.sym || m.locked.contains(&t) {
             return Err(());
         }
         if state == Some(super::BinderState::Checking) {
