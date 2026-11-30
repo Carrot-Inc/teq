@@ -1,0 +1,35 @@
+{
+  "schema": "SEMANTICDB4",
+  "uri": "Main.scala",
+  "text": "",
+  "md5": "85BB2DF050C9BA8A9BBB5B5597462353",
+  "language": "SCALA",
+  "symbols": [
+    {"symbol":"_empty_/Ordinary#compare().(x)","language":"SCALA","kind":"PARAMETER","properties":0,"display_name":"x","signature":{"kind":"ValueSignature","tpe":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Int#","type_arguments":[]}},"annotations":[],"access":{"kind":"Empty"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/Ordinary#compare().(y)","language":"SCALA","kind":"PARAMETER","properties":0,"display_name":"y","signature":{"kind":"ValueSignature","tpe":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Int#","type_arguments":[]}},"annotations":[],"access":{"kind":"Empty"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/Ordinary#compare().","language":"SCALA","kind":"METHOD","properties":0,"display_name":"compare","signature":{"kind":"MethodSignature","type_parameters":null,"parameter_lists":[{"symlinks":["_empty_/Ordinary#compare().(x)","_empty_/Ordinary#compare().(y)"],"hardlinks":[]}],"return_type":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Int#","type_arguments":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":["scala/math/Ordering#compare().","java/util/Comparator#compare()."],"documentation":null},
+    {"symbol":"_empty_/Ordinary#`<init>`().","language":"SCALA","kind":"CONSTRUCTOR","properties":8192,"display_name":"<init>","signature":{"kind":"MethodSignature","type_parameters":null,"parameter_lists":[{"symlinks":[],"hardlinks":[]}],"return_type":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/Ordinary#","type_arguments":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/Ordinary#","language":"SCALA","kind":"TRAIT","properties":0,"display_name":"Ordinary","signature":{"kind":"ClassSignature","type_parameters":null,"parents":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"java/lang/Object#","type_arguments":[]},{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/math/Ordering#","type_arguments":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Int#","type_arguments":[]}]}],"self":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/Ordinary#","type_arguments":[]},"declarations":{"symlinks":["_empty_/Ordinary#`<init>`().","_empty_/Ordinary#compare()."],"hardlinks":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/Main$package.run().","language":"SCALA","kind":"METHOD","properties":0,"display_name":"run","signature":{"kind":"MethodSignature","type_parameters":null,"parameter_lists":[{"symlinks":[],"hardlinks":[]}],"return_type":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Unit#","type_arguments":[]}},"annotations":[{"tpe":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/main#","type_arguments":[]}}],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/Main$package.","language":"SCALA","kind":"PACKAGE_OBJECT","properties":8,"display_name":"_empty_","signature":{"kind":"ClassSignature","type_parameters":null,"parents":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"java/lang/Object#","type_arguments":[]}],"self":{"kind":"SingleType","prefix":{"kind":"Empty"},"symbol":"_empty_/Main$package."},"declarations":{"symlinks":["_empty_/Main$package.`<init>`().","_empty_/Main$package.run()."],"hardlinks":[]}},"annotations":[],"access":{"kind":"Empty"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/run#","language":"SCALA","kind":"CLASS","properties":8,"display_name":"run","signature":{"kind":"ClassSignature","type_parameters":null,"parents":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"java/lang/Object#","type_arguments":[]}],"self":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/run#","type_arguments":[]},"declarations":{"symlinks":["_empty_/run#`<init>`().","_empty_/run#main()."],"hardlinks":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null}
+  ],
+  "occurrences": [
+    {"range":{"start_line":0,"start_character":23,"end_line":0,"end_character":31},"symbol":"scala/package.Ordering#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":32,"end_line":0,"end_character":35},"symbol":"scala/Int#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":63,"end_line":0,"end_character":66},"symbol":"scala/Int#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":60,"end_line":0,"end_character":61},"symbol":"_empty_/Ordinary#compare().(x)","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":71,"end_line":0,"end_character":74},"symbol":"scala/Int#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":68,"end_line":0,"end_character":69},"symbol":"_empty_/Ordinary#compare().(y)","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":77,"end_line":0,"end_character":80},"symbol":"scala/Int#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":52,"end_line":0,"end_character":59},"symbol":"_empty_/Ordinary#compare().","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":23,"end_line":0,"end_character":23},"symbol":"_empty_/Ordinary#`<init>`().","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":6,"end_line":0,"end_character":14},"symbol":"_empty_/Ordinary#","role":"DEFINITION"},
+    {"range":{"start_line":1,"start_character":1,"end_line":1,"end_character":5},"symbol":"scala/main#","role":"REFERENCE"},
+    {"range":{"start_line":1,"start_character":17,"end_line":1,"end_character":21},"symbol":"scala/Unit#","role":"REFERENCE"},
+    {"range":{"start_line":1,"start_character":24,"end_line":1,"end_character":31},"symbol":"scala/Predef.println(+1).","role":"REFERENCE"},
+    {"range":{"start_line":1,"start_character":10,"end_line":1,"end_character":13},"symbol":"_empty_/Main$package.run().","role":"DEFINITION"}
+  ],
+  "diagnostics": [],
+  "synthetics": []
+}

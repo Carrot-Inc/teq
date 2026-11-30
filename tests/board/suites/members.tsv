@@ -1,0 +1,720 @@
+# test	verdict	the other ways	the first line of the difference
+applied_self_type_member/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:23 Found: 42
+applied_self_type_member/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:23 Found: 42
+applied_self_type_member/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:23 Found: 42
+applied_self_type_member/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:23 Found: 42
+applied_self_type_member/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:23 Found: 42
+applied_self_unqualified_alias/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:65 Found: 42
+bound_chain_100/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:103:27 value length is not a member of Any
+bound_chain_32/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:35:26 value length is not a member of Any
+bound_chain_33/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:36:26 value length is not a member of Any
+bound_chain_9/check	pass	-	
+context_method_field_bridge/check	pass	-	
+context_method_field_bridge/interp	fail	-	wrong value: expected 'method\n', got 'field\n'
+context_method_field_bridge/js-lean	fail	-	wrong value: runtime exit 1
+context_method_field_bridge/js-library	fail	-	wrong value: runtime exit 1
+context_method_field_bridge/jvm	pass	-	
+distinct_outer_instances_abstract/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:2:106 Found: Container.this.b.T
+distinct_outer_instances_nested/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:2:77 error overriding method left in trait L of type O.this.T: method left of type Container.this.a.T has incompatible type
+enclosing_base_direct/check	pass	-	
+enclosing_base_direct/interp	pass	-	
+enclosing_base_direct/js-lean	pass	-	
+enclosing_base_direct/js-library	pass	-	
+enclosing_base_direct/jvm	pass	-	
+enclosing_base_inherited/check	pass	-	
+enclosing_base_inherited/interp	pass	-	
+enclosing_base_inherited/js-lean	pass	-	
+enclosing_base_inherited/js-library	pass	-	
+enclosing_base_inherited/jvm	pass	-	
+enclosing_base_two/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:10:28 Found: Client.this.b.T
+enclosing_base_two/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:10:28 Found: Client.this.b.T
+enclosing_base_two/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:10:28 Found: Client.this.b.T
+enclosing_base_two/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:10:28 Found: Client.this.b.T
+enclosing_base_two/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:10:28 Found: Client.this.b.T
+enclosing_subclass_2/check	pass	-	
+enclosing_subclass_2/interp	pass	-	
+enclosing_subclass_2/js-lean	pass	-	
+enclosing_subclass_2/js-library	pass	-	
+enclosing_subclass_2/jvm	pass	-	
+enclosing_subclass_33/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:7 illegal cyclic type reference: alias Client.L33 of type L33 refers back to the type itself
+enclosing_subclass_33/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:7 illegal cyclic type reference: alias Client.L33 of type L33 refers back to the type itself
+enclosing_subclass_33/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:7 illegal cyclic type reference: alias Client.L33 of type L33 refers back to the type itself
+enclosing_subclass_33/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:7 illegal cyclic type reference: alias Client.L33 of type L33 refers back to the type itself
+enclosing_subclass_33/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:7 illegal cyclic type reference: alias Client.L33 of type L33 refers back to the type itself
+exported_type_inherited_products/check	pass	-	
+exported_type_inherited_products/interp	pass	-	
+exported_type_inherited_products/js-lean	pass	-	
+exported_type_inherited_products/js-library	pass	-	
+exported_type_inherited_products/jvm	pass	-	
+exported_type_inherited_together/check	pass	-	
+exported_type_inherited_together/interp	pass	-	
+exported_type_inherited_together/js-lean	pass	-	
+exported_type_inherited_together/js-library	pass	-	
+exported_type_inherited_together/jvm	pass	-	
+exported_type_missing_products/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type Missing is not a member of p.Exports; teq's is error Client.scala:2:26 type Missing is not a member of (e : Exports)
+exported_type_missing_products/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type Missing is not a member of p.Exports; teq's is error Client.scala:2:26 type Missing is not a member of (e : Exports)
+exported_type_missing_products/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type Missing is not a member of p.Exports; teq's is error Client.scala:2:26 type Missing is not a member of (e : Exports)
+exported_type_missing_products/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type Missing is not a member of p.Exports; teq's is error Client.scala:2:26 type Missing is not a member of (e : Exports)
+exported_type_missing_products/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type Missing is not a member of p.Exports; teq's is error Client.scala:2:26 type Missing is not a member of (e : Exports)
+exported_type_missing_together/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type Missing is not a member of p.Exports; teq's is error Client.scala:2:26 type Missing is not a member of (e : Exports)
+exported_type_missing_together/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type Missing is not a member of p.Exports; teq's is error Client.scala:2:26 type Missing is not a member of (e : Exports)
+exported_type_missing_together/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type Missing is not a member of p.Exports; teq's is error Client.scala:2:26 type Missing is not a member of (e : Exports)
+exported_type_missing_together/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type Missing is not a member of p.Exports; teq's is error Client.scala:2:26 type Missing is not a member of (e : Exports)
+exported_type_missing_together/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type Missing is not a member of p.Exports; teq's is error Client.scala:2:26 type Missing is not a member of (e : Exports)
+exported_type_original_products/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type T is not a member of p.Exports; teq's is error Client.scala:2:26 type T is not a member of (e : Exports)
+exported_type_original_products/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type T is not a member of p.Exports; teq's is error Client.scala:2:26 type T is not a member of (e : Exports)
+exported_type_original_products/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type T is not a member of p.Exports; teq's is error Client.scala:2:26 type T is not a member of (e : Exports)
+exported_type_original_products/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type T is not a member of p.Exports; teq's is error Client.scala:2:26 type T is not a member of (e : Exports)
+exported_type_original_products/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type T is not a member of p.Exports; teq's is error Client.scala:2:26 type T is not a member of (e : Exports)
+exported_type_original_together/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type T is not a member of p.Exports; teq's is error Client.scala:2:26 type T is not a member of (e : Exports)
+exported_type_original_together/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type T is not a member of p.Exports; teq's is error Client.scala:2:26 type T is not a member of (e : Exports)
+exported_type_original_together/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type T is not a member of p.Exports; teq's is error Client.scala:2:26 type T is not a member of (e : Exports)
+exported_type_original_together/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type T is not a member of p.Exports; teq's is error Client.scala:2:26 type T is not a member of (e : Exports)
+exported_type_original_together/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:26 type T is not a member of p.Exports; teq's is error Client.scala:2:26 type T is not a member of (e : Exports)
+exported_type_present_products/check	pass	-	
+exported_type_present_products/interp	pass	-	
+exported_type_present_products/js-lean	pass	-	
+exported_type_present_products/js-library	pass	-	
+exported_type_present_products/jvm	pass	-	
+exported_type_present_together/check	pass	-	
+exported_type_present_together/interp	pass	-	
+exported_type_present_together/js-lean	pass	-	
+exported_type_present_together/js-library	pass	-	
+exported_type_present_together/jvm	pass	-	
+exported_type_renamed_products/check	pass	-	
+exported_type_renamed_products/interp	pass	-	
+exported_type_renamed_products/js-lean	pass	-	
+exported_type_renamed_products/js-library	pass	-	
+exported_type_renamed_products/jvm	pass	-	
+exported_type_renamed_together/check	pass	-	
+exported_type_renamed_together/interp	pass	-	
+exported_type_renamed_together/js-lean	pass	-	
+exported_type_renamed_together/js-library	pass	-	
+exported_type_renamed_together/jvm	pass	-	
+extra_using/check	fail	-	wrong refusal: check: diagnostic 1 of 2: scalac's is error Main.scala:1:7 class C needs to be abstract, since def compare(x: T, y: T): Int in trait Ordering in package scala.math is not defined; teq's is error Main.scala:1:7 class C needs to be abstract, since def compare(a: Int, b: Int): Int in trait Comparator is not defined
+extra_using/interp	fail	-	wrong refusal: check: diagnostic 1 of 2: scalac's is error Main.scala:1:7 class C needs to be abstract, since def compare(x: T, y: T): Int in trait Ordering in package scala.math is not defined; teq's is error Main.scala:1:7 class C needs to be abstract, since def compare(a: Int, b: Int): Int in trait Comparator is not defined
+extra_using/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 2: scalac's is error Main.scala:1:7 class C needs to be abstract, since def compare(x: T, y: T): Int in trait Ordering in package scala.math is not defined; teq's is error Main.scala:1:7 class C needs to be abstract, since def compare(a: Int, b: Int): Int in trait Comparator is not defined
+extra_using/js-library	fail	-	wrong refusal: check: diagnostic 1 of 2: scalac's is error Main.scala:1:7 class C needs to be abstract, since def compare(x: T, y: T): Int in trait Ordering in package scala.math is not defined; teq's is error Main.scala:1:7 class C needs to be abstract, since def compare(x: Int, y: Int): Int in trait Ordering is not defined
+extra_using/jvm	fail	-	wrong refusal: check: diagnostic 1 of 2: scalac's is error Main.scala:1:7 class C needs to be abstract, since def compare(x: T, y: T): Int in trait Ordering in package scala.math is not defined; teq's is error Main.scala:1:7 class C needs to be abstract, since def compare(x: Int, y: Int): Int in trait Ordering is not defined
+extra_using_abstract/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:1:55 method compare has a different signature than the overridden declaration; teq's is nothing
+extra_using_abstract/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:1:55 method compare has a different signature than the overridden declaration; teq's is nothing
+extra_using_abstract/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:1:55 method compare has a different signature than the overridden declaration; teq's is nothing
+extra_using_abstract/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:1:55 method compare has a different signature than the overridden declaration; teq's is error Main.scala:1:55 method compare overrides nothing
+extra_using_abstract/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:1:55 method compare has a different signature than the overridden declaration; teq's is error Main.scala:1:55 method compare overrides nothing
+f_bound_intersection_result/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:109 Found: Int
+f_bound_intersection_result/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:109 Found: Int
+f_bound_intersection_result/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:109 Found: Int
+f_bound_intersection_result/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:109 Found: Int
+f_bound_intersection_result/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:109 Found: Int
+f_bounded_self_selection/check	pass	-	
+f_bounded_self_selection/interp	pass	-	
+f_bounded_self_selection/js-lean	pass	-	
+f_bounded_self_selection/js-library	pass	-	
+f_bounded_self_selection/jvm	pass	-	
+field_implementation_bridge_context/check	pass	-	
+field_implementation_bridge_context/interp	fail	-	wrong value: expected 'method\n', got 'field\n'
+field_implementation_bridge_context/js-lean	fail	-	wrong value: runtime exit 1
+field_implementation_bridge_context/js-library	fail	-	wrong value: runtime exit 1
+field_implementation_bridge_context/jvm	pass	-	
+field_implementation_bridge_value/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:7 error overriding method f in trait Base of type => String;; teq's is error Main.scala:3:7 class C inherits conflicting members: f in trait Base and f in trait Field; declare an override in class C
+field_implementation_bridge_value/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:7 error overriding method f in trait Base of type => String;; teq's is error Main.scala:3:7 class C inherits conflicting members: f in trait Base and f in trait Field; declare an override in class C
+field_implementation_bridge_value/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:7 error overriding method f in trait Base of type => String;; teq's is error Main.scala:3:7 class C inherits conflicting members: f in trait Base and f in trait Field; declare an override in class C
+field_implementation_bridge_value/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:7 error overriding method f in trait Base of type => String;; teq's is error Main.scala:3:7 class C inherits conflicting members: f in trait Base and f in trait Field; declare an override in class C
+field_implementation_bridge_value/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:7 error overriding method f in trait Base of type => String;; teq's is error Main.scala:3:7 class C inherits conflicting members: f in trait Base and f in trait Field; declare an override in class C
+field_implementation_nullary/check	pass	-	
+field_implementation_nullary/interp	pass	-	
+field_implementation_nullary/js-lean	pass	-	
+field_implementation_nullary/js-library	pass	-	
+field_implementation_nullary/jvm	pass	-	
+field_implementation_using/check	pass	-	
+field_implementation_using/interp	pass	-	
+field_implementation_using/js-lean	pass	-	
+field_implementation_using/js-library	pass	-	
+field_implementation_using/jvm	pass	-	
+hk_lambda/check	pass	-	
+inferred_lambda_receiver/check	pass	-	
+inherited_abstract_bounds/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:26 Found: C.this.T
+inherited_abstract_bounds/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:26 Found: C.this.T
+inherited_abstract_bounds/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:26 Found: C.this.T
+inherited_abstract_bounds/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:26 Found: C.this.T
+inherited_abstract_bounds/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:26 Found: C.this.T
+inherited_alias_private_products/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Client.scala:2:32 Not found: type T; teq's is nothing
+inherited_alias_private_products/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Client.scala:2:32 Not found: type T; teq's is nothing
+inherited_alias_private_products/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Client.scala:2:32 Not found: type T; teq's is nothing
+inherited_alias_private_products/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Client.scala:2:32 Not found: type T; teq's is nothing
+inherited_alias_private_products/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Client.scala:2:32 Not found: type T; teq's is nothing
+inherited_alias_private_source/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:32 Not found: type T; teq's is nothing
+inherited_alias_private_source/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:32 Not found: type T; teq's is nothing
+inherited_alias_private_source/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:32 Not found: type T; teq's is nothing
+inherited_alias_private_source/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:32 Not found: type T; teq's is nothing
+inherited_alias_private_source/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:32 Not found: type T; teq's is nothing
+inherited_alias_private_together/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Client.scala:2:32 Not found: type T; teq's is nothing
+inherited_alias_private_together/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Client.scala:2:32 Not found: type T; teq's is nothing
+inherited_alias_private_together/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Client.scala:2:32 Not found: type T; teq's is nothing
+inherited_alias_private_together/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Client.scala:2:32 Not found: type T; teq's is nothing
+inherited_alias_private_together/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Client.scala:2:32 Not found: type T; teq's is nothing
+inherited_alias_public_products/check	pass	-	
+inherited_alias_public_products/interp	pass	-	
+inherited_alias_public_products/js-lean	pass	-	
+inherited_alias_public_products/js-library	pass	-	
+inherited_alias_public_products/jvm	pass	-	
+inherited_alias_public_source/check	pass	-	
+inherited_alias_public_source/interp	pass	-	
+inherited_alias_public_source/js-lean	pass	-	
+inherited_alias_public_source/js-library	pass	-	
+inherited_alias_public_source/jvm	pass	-	
+inherited_alias_public_together/check	pass	-	
+inherited_alias_public_together/interp	pass	-	
+inherited_alias_public_together/js-lean	pass	-	
+inherited_alias_public_together/js-library	pass	-	
+inherited_alias_public_together/jvm	pass	-	
+inherited_alias_qualified_products/check	pass	-	
+inherited_alias_qualified_products/interp	pass	-	
+inherited_alias_qualified_products/js-lean	pass	-	
+inherited_alias_qualified_products/js-library	pass	-	
+inherited_alias_qualified_products/jvm	pass	-	
+inherited_alias_qualified_source/check	pass	-	
+inherited_alias_qualified_source/interp	pass	-	
+inherited_alias_qualified_source/js-lean	pass	-	
+inherited_alias_qualified_source/js-library	pass	-	
+inherited_alias_qualified_source/jvm	pass	-	
+inherited_alias_qualified_together/check	pass	-	
+inherited_alias_qualified_together/interp	pass	-	
+inherited_alias_qualified_together/js-lean	pass	-	
+inherited_alias_qualified_together/js-library	pass	-	
+inherited_alias_qualified_together/jvm	pass	-	
+inherited_constructor_abstract/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:47 Expected a term, but found a type: X; teq's is error Main.scala:3:47 Not found: X
+inherited_constructor_abstract/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:47 Expected a term, but found a type: X; teq's is error Main.scala:3:47 Not found: X
+inherited_constructor_abstract/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:47 Expected a term, but found a type: X; teq's is error Main.scala:3:47 Not found: X
+inherited_constructor_abstract/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:47 Expected a term, but found a type: X; teq's is error Main.scala:3:47 Not found: X
+inherited_constructor_abstract/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:47 Expected a term, but found a type: X; teq's is error Main.scala:3:47 Not found: X
+inherited_constructor_case/check	pass	-	
+inherited_constructor_case/interp	pass	-	
+inherited_constructor_case/js-lean	pass	-	
+inherited_constructor_case/js-library	pass	-	
+inherited_constructor_case/jvm	pass	-	
+inherited_constructor_case_apply_products/check	pass	-	
+inherited_constructor_case_apply_products/interp	pass	-	
+inherited_constructor_case_apply_products/js-lean	pass	-	
+inherited_constructor_case_apply_products/js-library	pass	-	
+inherited_constructor_case_apply_products/jvm	pass	-	
+inherited_constructor_case_apply_together/check	pass	-	
+inherited_constructor_case_apply_together/interp	pass	-	
+inherited_constructor_case_apply_together/js-lean	pass	-	
+inherited_constructor_case_apply_together/js-library	pass	-	
+inherited_constructor_case_apply_together/jvm	pass	-	
+inherited_constructor_case_equality_products/check	pass	-	
+inherited_constructor_case_equality_products/interp	pass	-	
+inherited_constructor_case_equality_products/js-lean	pass	-	
+inherited_constructor_case_equality_products/js-library	pass	-	
+inherited_constructor_case_equality_products/jvm	pass	-	
+inherited_constructor_case_equality_together/check	pass	-	
+inherited_constructor_case_equality_together/interp	pass	-	
+inherited_constructor_case_equality_together/js-lean	pass	-	
+inherited_constructor_case_equality_together/js-library	pass	-	
+inherited_constructor_case_equality_together/jvm	pass	-	
+inherited_constructor_class/check	pass	-	
+inherited_constructor_class/interp	pass	-	
+inherited_constructor_class/js-lean	pass	-	
+inherited_constructor_class/js-library	pass	-	
+inherited_constructor_class/jvm	pass	-	
+inherited_constructor_companion/check	pass	-	
+inherited_constructor_companion/interp	pass	-	
+inherited_constructor_companion/js-lean	pass	-	
+inherited_constructor_companion/js-library	pass	-	
+inherited_constructor_companion/jvm	pass	-	
+inherited_constructor_eta_products/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:3:31 Found: Child.(Int => Child.X)
+inherited_constructor_eta_products/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:3:31 Found: Child.(Int => Child.X)
+inherited_constructor_eta_products/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:3:31 Found: Child.(Int => Child.X)
+inherited_constructor_eta_products/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:3:31 Found: Child.(Int => Child.X)
+inherited_constructor_eta_products/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:3:31 Found: Child.(Int => Child.X)
+inherited_constructor_eta_together/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:3:31 Found: Child.(Int => Child.X)
+inherited_constructor_eta_together/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:3:31 Found: Child.(Int => Child.X)
+inherited_constructor_eta_together/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:3:31 Found: Child.(Int => Child.X)
+inherited_constructor_eta_together/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:3:31 Found: Child.(Int => Child.X)
+inherited_constructor_eta_together/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:3:31 Found: Child.(Int => Child.X)
+inherited_constructor_extract_products/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:2:33 value unapply is not a member of Child.X$
+inherited_constructor_extract_products/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:2:33 value unapply is not a member of Child.X$
+inherited_constructor_extract_products/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:2:33 value unapply is not a member of Child.X$
+inherited_constructor_extract_products/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:2:33 value unapply is not a member of Child.X$
+inherited_constructor_extract_products/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:2:33 value unapply is not a member of Child.X$
+inherited_constructor_extract_together/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:2:33 value unapply is not a member of Child.X
+inherited_constructor_extract_together/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:2:33 value unapply is not a member of Child.X
+inherited_constructor_extract_together/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:2:33 value unapply is not a member of Child.X
+inherited_constructor_extract_together/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:2:33 value unapply is not a member of Child.X
+inherited_constructor_extract_together/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Client.scala:2:33 value unapply is not a member of Child.X
+inherited_constructor_module_products/check	pass	-	
+inherited_constructor_module_products/interp	pass	-	
+inherited_constructor_module_products/js-lean	pass	-	
+inherited_constructor_module_products/js-library	pass	-	
+inherited_constructor_module_products/jvm	pass	-	
+inherited_constructor_module_together/check	pass	-	
+inherited_constructor_module_together/interp	pass	-	
+inherited_constructor_module_together/js-lean	pass	-	
+inherited_constructor_module_together/js-library	pass	-	
+inherited_constructor_module_together/jvm	pass	-	
+inherited_constructor_secondary/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:33 Found: ("abc" : String); teq's is error Main.scala:3:33 Found: "abc"
+inherited_constructor_secondary/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:33 Found: ("abc" : String); teq's is error Main.scala:3:33 Found: "abc"
+inherited_constructor_secondary/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:33 Found: ("abc" : String); teq's is error Main.scala:3:33 Found: "abc"
+inherited_constructor_secondary/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:33 Found: ("abc" : String); teq's is error Main.scala:3:33 Found: "abc"
+inherited_constructor_secondary/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:33 Found: ("abc" : String); teq's is error Main.scala:3:33 Found: "abc"
+inherited_constructor_secondary_apply_products/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:35 Found: ("abcd" : String); teq's is error Client.scala:2:35 Found: "abcd"
+inherited_constructor_secondary_apply_products/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:35 Found: ("abcd" : String); teq's is error Client.scala:2:35 Found: "abcd"
+inherited_constructor_secondary_apply_products/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:35 Found: ("abcd" : String); teq's is error Client.scala:2:35 Found: "abcd"
+inherited_constructor_secondary_apply_products/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:35 Found: ("abcd" : String); teq's is error Client.scala:2:35 Found: "abcd"
+inherited_constructor_secondary_apply_products/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:35 Found: ("abcd" : String); teq's is error Client.scala:2:35 Found: "abcd"
+inherited_constructor_secondary_apply_together/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:35 Found: ("abcd" : String); teq's is error Client.scala:2:35 Found: "abcd"
+inherited_constructor_secondary_apply_together/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:35 Found: ("abcd" : String); teq's is error Client.scala:2:35 Found: "abcd"
+inherited_constructor_secondary_apply_together/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:35 Found: ("abcd" : String); teq's is error Client.scala:2:35 Found: "abcd"
+inherited_constructor_secondary_apply_together/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:35 Found: ("abcd" : String); teq's is error Client.scala:2:35 Found: "abcd"
+inherited_constructor_secondary_apply_together/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Client.scala:2:35 Found: ("abcd" : String); teq's is error Client.scala:2:35 Found: "abcd"
+inherited_constructor_source_eta/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:31 Found: Child.(Int => Child.X)
+inherited_constructor_source_eta/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:31 Found: Child.(Int => Child.X)
+inherited_constructor_source_eta/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:31 Found: Child.(Int => Child.X)
+inherited_constructor_source_eta/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:31 Found: Child.(Int => Child.X)
+inherited_constructor_source_eta/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:31 Found: Child.(Int => Child.X)
+inherited_constructor_source_extract/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:33 value unapply is not a member of Child.X
+inherited_constructor_source_extract/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:33 value unapply is not a member of Child.X
+inherited_constructor_source_extract/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:33 value unapply is not a member of Child.X
+inherited_constructor_source_extract/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:33 value unapply is not a member of Child.X
+inherited_constructor_source_extract/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:33 value unapply is not a member of Child.X
+inherited_constructor_value/check	pass	-	
+inherited_constructor_value/interp	pass	-	
+inherited_constructor_value/js-lean	pass	-	
+inherited_constructor_value/js-library	pass	-	
+inherited_constructor_value/jvm	pass	-	
+inherited_overload_shadow/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:216 Found: Any
+inherited_overload_shadow/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:216 Found: Any
+inherited_overload_shadow/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:216 Found: Any
+inherited_overload_shadow/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:216 Found: Any
+inherited_overload_shadow/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:216 Found: Any
+inherited_private_alias/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:2:28 Not found: type T; teq's is nothing
+inherited_this_bounds/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:31 Found: C.this.T
+inherited_this_bounds/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:31 Found: C.this.T
+inherited_this_bounds/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:31 Found: C.this.T
+inherited_this_bounds/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:31 Found: C.this.T
+inherited_this_bounds/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:31 Found: C.this.T
+int_bound_chain_32/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:7 illegal cyclic type reference: alias C.T31 of type T31 refers back to the type itself
+int_bound_chain_32/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:7 illegal cyclic type reference: alias C.T31 of type T31 refers back to the type itself
+int_bound_chain_32/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:7 illegal cyclic type reference: alias C.T31 of type T31 refers back to the type itself
+int_bound_chain_32/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:7 illegal cyclic type reference: alias C.T31 of type T31 refers back to the type itself
+int_bound_chain_32/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:7 illegal cyclic type reference: alias C.T31 of type T31 refers back to the type itself
+intersection_class_projection/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:34 Found: (v : x.X); teq's is nothing
+intersection_class_projection/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:34 Found: (v : x.X); teq's is nothing
+intersection_class_projection/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:34 Found: (v : x.X); teq's is nothing
+intersection_class_projection/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:34 Found: (v : x.X); teq's is nothing
+intersection_class_projection/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:34 Found: (v : x.X); teq's is nothing
+intersection_dependent_alias/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:37 Found: Int
+intersection_dependent_alias/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:37 Found: Int
+intersection_dependent_alias/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:37 Found: Int
+intersection_dependent_alias/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:37 Found: Int
+intersection_dependent_alias/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:37 Found: Int
+intersection_inferred_argument/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:6:19 Found: AnyRef
+intersection_inferred_argument/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:6:19 Found: AnyRef
+intersection_inferred_argument/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:6:19 Found: AnyRef
+intersection_inferred_argument/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:6:19 Found: AnyRef
+intersection_inferred_argument/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:6:19 Found: AnyRef
+intersection_nested_class_absent/check	pass	-	
+intersection_nested_class_absent/interp	pass	-	
+intersection_nested_class_absent/js-lean	pass	-	
+intersection_nested_class_absent/js-library	pass	-	
+intersection_nested_class_absent/jvm	pass	-	
+intersection_nested_class_both/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:38 Found: "s"
+intersection_nested_class_both/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:38 Found: "s"
+intersection_nested_class_both/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:38 Found: "s"
+intersection_nested_class_both/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:38 Found: "s"
+intersection_nested_class_both/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:38 Found: "s"
+intersection_nested_class_left/check	pass	-	
+intersection_nested_class_left/interp	pass	-	
+intersection_nested_class_left/js-lean	pass	-	
+intersection_nested_class_left/js-library	pass	-	
+intersection_nested_class_left/jvm	pass	-	
+intersection_nested_class_right/check	pass	-	
+intersection_nested_class_right/interp	pass	-	
+intersection_nested_class_right/js-lean	pass	-	
+intersection_nested_class_right/js-library	pass	-	
+intersection_nested_class_right/jvm	pass	-	
+intersection_prefix/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:49 Found: (A & B)#T; teq's is nothing
+intersection_refinement_agree/check	pass	-	
+intersection_refinement_agree/interp	pass	-	
+intersection_refinement_agree/js-lean	pass	-	
+intersection_refinement_agree/js-library	pass	-	
+intersection_refinement_agree/jvm	pass	-	
+intersection_refinement_conflict/check	pass	-	
+intersection_refinement_conflict/interp	pass	-	
+intersection_refinement_conflict/js-lean	pass	-	
+intersection_refinement_conflict/js-library	pass	-	
+intersection_refinement_conflict/jvm	pass	-	
+intersection_refinement_whole/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:50 Found: A & B
+intersection_refinement_whole/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:50 Found: A & B
+intersection_refinement_whole/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:50 Found: A & B
+intersection_refinement_whole/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:50 Found: A & B
+intersection_refinement_whole/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:4:50 Found: A & B
+mutual_abstract_projections/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:1:29 illegal cyclic type reference: upper bound X.this.A#C of type B refers back to the type itself; teq's is error Main.scala:1:29 illegal cyclic type reference: upper bound Y#C of type B refers back to the type itself
+mutual_members/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:1:26 illegal cyclic type reference: alias A.this.b.T of ... (caught cyclic reference) ... refers back to the type itself; teq's is error Main.scala:1:26 illegal cyclic type reference: alias T of type T refers back to the type itself
+mutual_refined_alias/check	fail	-	wrong refusal: check: diagnostic 1 of 2: scalac's is error Main.scala:3:24 Recursion limit exceeded.; teq's is error Main.scala:3:22 Recursion limit exceeded.
+nested_constructor_bound/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:9 type argument Int does not conform to upper bound O.this.T
+nested_constructor_bound/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:9 type argument Int does not conform to upper bound O.this.T
+nested_constructor_bound/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:9 type argument Int does not conform to upper bound O.this.T
+nested_constructor_bound/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:9 type argument Int does not conform to upper bound O.this.T
+nested_constructor_bound/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:9 type argument Int does not conform to upper bound O.this.T
+nested_intersection/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:60 Found: "s"
+nested_intersection/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:60 Found: "s"
+nested_intersection/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:60 Found: "s"
+nested_intersection/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:60 Found: "s"
+nested_intersection/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:60 Found: "s"
+opaque_across_prefixes/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:18 Found: a.T; teq's is nothing
+opaque_across_prefixes/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:18 Found: a.T; teq's is nothing
+opaque_across_prefixes/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:18 Found: a.T; teq's is nothing
+opaque_across_prefixes/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:18 Found: a.T; teq's is nothing
+opaque_across_prefixes/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:18 Found: a.T; teq's is nothing
+opaque_member/check	pass	-	
+opaque_outside/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:2:28 Found: a.T; teq's is nothing
+ordering_override_extra/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:1:64 method compare has a different signature than the overridden declaration; teq's is nothing
+ordering_override_extra/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:1:64 method compare has a different signature than the overridden declaration; teq's is nothing
+ordering_override_extra/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:1:64 method compare has a different signature than the overridden declaration; teq's is nothing
+ordering_override_extra/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:1:64 method compare has a different signature than the overridden declaration; teq's is error Main.scala:1:64 method compare overrides nothing
+ordering_override_extra/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:1:64 method compare has a different signature than the overridden declaration; teq's is error Main.scala:1:64 method compare overrides nothing
+ordering_override_same/check	pass	-	
+ordering_override_same/interp	pass	-	
+ordering_override_same/js-lean	pass	-	
+ordering_override_same/js-library	pass	-	
+ordering_override_same/jvm	pass	-	
+outer_argument_2/check	pass	-	
+outer_argument_2/interp	pass	-	
+outer_argument_2/js-lean	pass	-	
+outer_argument_2/js-library	pass	-	
+outer_argument_2/jvm	pass	-	
+outer_argument_33/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:470 Found: A
+outer_argument_33/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:470 Found: A
+outer_argument_33/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:470 Found: A
+outer_argument_33/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:470 Found: A
+outer_argument_33/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:470 Found: A
+outer_chain_100/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:204:441 Found: "ok"
+outer_chain_32/check	pass	-	
+outer_chain_33/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:173 Found: "ok"
+outer_chain_9/check	pass	-	
+outer_instances_in_parent_types/check	fail	-	wrong refusal: check: diagnostic 1 of 2: scalac's is error Main.scala:2:40 The type of a class parent cannot refer to constructor parameters, but Both.this.a.L refers to a; teq's is error Main.scala:2:40 The type of a class parent cannot refer to constructor parameters, but a.L refers to a
+outer_mixin/check	pass	-	
+outer_override_1/check	pass	-	
+outer_override_1/interp	pass	-	
+outer_override_1/js-lean	pass	-	
+outer_override_1/js-library	pass	-	
+outer_override_1/jvm	pass	-	
+outer_override_9/check	pass	-	
+outer_override_9/interp	pass	-	
+outer_override_9/js-lean	pass	-	
+outer_override_9/js-library	pass	-	
+outer_override_9/jvm	pass	-	
+outer_override_dependent_1/check	pass	-	
+outer_override_dependent_1/interp	pass	-	
+outer_override_dependent_1/js-lean	pass	-	
+outer_override_dependent_1/js-library	pass	-	
+outer_override_dependent_1/jvm	pass	-	
+outer_override_dependent_9/check	pass	-	
+outer_override_dependent_9/interp	pass	-	
+outer_override_dependent_9/js-lean	pass	-	
+outer_override_dependent_9/js-library	pass	-	
+outer_override_dependent_9/jvm	pass	-	
+outer_override_overloads_1/check	pass	-	
+outer_override_overloads_1/interp	pass	-	
+outer_override_overloads_1/js-lean	pass	-	
+outer_override_overloads_1/js-library	pass	-	
+outer_override_overloads_1/jvm	pass	-	
+outer_override_overloads_9/check	pass	-	
+outer_override_overloads_9/interp	pass	-	
+outer_override_overloads_9/js-lean	pass	-	
+outer_override_overloads_9/js-library	pass	-	
+outer_override_overloads_9/jvm	pass	-	
+outer_override_run_1/check	pass	-	
+outer_override_run_1/interp	pass	-	
+outer_override_run_1/js-lean	pass	-	
+outer_override_run_1/js-library	pass	-	
+outer_override_run_1/jvm	pass	-	
+outer_override_run_9/check	pass	-	
+outer_override_run_9/interp	pass	-	
+outer_override_run_9/js-lean	pass	-	
+outer_override_run_9/js-library	pass	-	
+outer_override_run_9/jvm	pass	-	
+outer_subclass/check	pass	-	
+outer_this_2/check	pass	-	
+outer_this_2/interp	pass	-	
+outer_this_2/js-lean	pass	-	
+outer_this_2/js-library	pass	-	
+outer_this_2/jvm	pass	-	
+outer_this_33/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:459 Found: Root.this.T
+outer_this_33/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:459 Found: Root.this.T
+outer_this_33/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:459 Found: Root.this.T
+outer_this_33/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:459 Found: Root.this.T
+outer_this_33/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:70:459 Found: Root.this.T
+outer_two/check	pass	-	
+param_fbound_meet/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:2:47 Found: Int
+private_alias_through_receiver/check	fail	-	wrong refusal: check: diagnostic 1 of 2: scalac's is error Main.scala:2:38 Not found: type T; teq's is error Main.scala:2:66 type T is not a member of (b : B)
+private_alias_through_this/check	fail	-	wrong refusal: check: diagnostic 1 of 2: scalac's is error Main.scala:2:38 Not found: type T; teq's is error Main.scala:2:60 type T is not a member of B.this
+private_self_fallback/check	pass	-	
+projection_cycle/check	pass	-	
+projection_loop/check	fail	-	wrong refusal: check: diagnostic 1 of 1: error Main.scala:1:49, line 3 of the message: scalac's is Run with -explain-cyclic for more details.; teq's is nothing
+projection_recursive/check	pass	-	
+rec_refinement/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:41 Cyclic reference involving val x; teq's is error Main.scala:2:41 type T not found
+recursive_comparable_inference/check	fail	-	wrong refusal: check: diagnostic 4 of 3: scalac's is nothing; teq's is error Main.scala:11:3 value max is not a member of Collections
+recursive_dependent_member_bound/check	pass	-	
+recursive_nested_upper_bound/check	pass	-	
+recursive_refined_member_bound/check	pass	-	
+recursive_refinement_valid/check	pass	-	
+recursive_this_refinement/check	pass	-	
+recursive_type_constructor_bounds/check	pass	-	
+refined_inherited_overload/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:19 Found: AnyRef{def f(x: String): Product; def f(x: String): Serializable}
+refined_inherited_overload/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:19 Found: AnyRef{def f(x: String): Product; def f(x: String): Serializable}
+refined_inherited_overload/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:19 Found: AnyRef{def f(x: String): Product; def f(x: String): Serializable}
+refined_inherited_overload/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:19 Found: AnyRef{def f(x: String): Product; def f(x: String): Serializable}
+refined_inherited_overload/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:19 Found: AnyRef{def f(x: String): Product; def f(x: String): Serializable}
+refined_parameter_method_absent/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:93 Found: (x : T{def f(x²: Int): Serializable}); teq's is error Main.scala:2:93 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_absent/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:93 Found: (x : T{def f(x²: Int): Serializable}); teq's is error Main.scala:2:93 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_absent/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:93 Found: (x : T{def f(x²: Int): Serializable}); teq's is error Main.scala:2:93 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_absent/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:93 Found: (x : T{def f(x²: Int): Serializable}); teq's is error Main.scala:2:93 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_absent/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:93 Found: (x : T{def f(x²: Int): Serializable}); teq's is error Main.scala:2:93 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_bound/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:2:94 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_bound/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:2:94 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_bound/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:2:94 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_bound/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:2:94 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_bound/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:2:94 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_combined/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:2:109 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_combined/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:2:109 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_combined/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:2:109 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_combined/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:2:109 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_combined/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:2:109 Found: T{def f(x: Int): Serializable}
+refined_parameter_method_written/check	pass	-	
+refined_parameter_method_written/interp	pass	-	
+refined_parameter_method_written/js-lean	pass	-	
+refined_parameter_method_written/js-library	pass	-	
+refined_parameter_method_written/jvm	pass	-	
+refined_receiver_ascribed/check	pass	-	
+refined_receiver_ascribed/interp	pass	-	
+refined_receiver_ascribed/js-lean	pass	-	
+refined_receiver_ascribed/js-library	pass	-	
+refined_receiver_ascribed/jvm	pass	-	
+refined_receiver_intersection/check	pass	-	
+refined_receiver_intersection/interp	pass	-	
+refined_receiver_intersection/js-lean	pass	-	
+refined_receiver_intersection/js-library	pass	-	
+refined_receiver_intersection/jvm	pass	-	
+refined_receiver_refined/check	pass	-	
+refined_receiver_refined/interp	pass	-	
+refined_receiver_refined/js-lean	pass	-	
+refined_receiver_refined/js-library	pass	-	
+refined_receiver_refined/jvm	pass	-	
+refined_receiver_widen/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:52 Found: (A & B)#T; teq's is nothing
+refined_receiver_widen/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:52 Found: (A & B)#T; teq's is nothing
+refined_receiver_widen/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:52 Found: (A & B)#T; teq's is nothing
+refined_receiver_widen/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:52 Found: (A & B)#T; teq's is nothing
+refined_receiver_widen/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:3:52 Found: (A & B)#T; teq's is nothing
+same_erased/check	pass	-	
+self_private/check	pass	-	
+self_type_argument_known/check	pass	-	
+self_type_argument_known/interp	pass	-	
+self_type_argument_known/js-lean	pass	-	
+self_type_argument_known/js-library	pass	-	
+self_type_argument_known/jvm	pass	-	
+self_type_argument_parameter/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:73 Found: ("s" : String); teq's is nothing
+self_type_argument_parameter/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:73 Found: ("s" : String); teq's is nothing
+self_type_argument_parameter/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:73 Found: ("s" : String); teq's is nothing
+self_type_argument_parameter/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:73 Found: ("s" : String); teq's is nothing
+self_type_argument_parameter/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:73 Found: ("s" : String); teq's is nothing
+self_type_argument_path/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:67 Found: ("s" : String); teq's is error Main.scala:4:67 Found: "s"
+self_type_argument_path/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:67 Found: ("s" : String); teq's is error Main.scala:4:67 Found: "s"
+self_type_argument_path/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:67 Found: ("s" : String); teq's is error Main.scala:4:67 Found: "s"
+self_type_argument_path/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:67 Found: ("s" : String); teq's is error Main.scala:4:67 Found: "s"
+self_type_argument_path/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:67 Found: ("s" : String); teq's is error Main.scala:4:67 Found: "s"
+self_type_argument_unstable/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:71 Found: ("s" : String); teq's is nothing
+self_type_argument_unstable/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:71 Found: ("s" : String); teq's is nothing
+self_type_argument_unstable/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:71 Found: ("s" : String); teq's is nothing
+self_type_argument_unstable/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:71 Found: ("s" : String); teq's is nothing
+self_type_argument_unstable/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:71 Found: ("s" : String); teq's is nothing
+self_type_path_different_spelling/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:5:3 a.T is not defined in inferred type Box[a.T]; teq's is error Main.scala:6:37 Found: Box[(a : Use).T (which cannot be resolved: Use has no member T)]
+self_type_path_different_spelling/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:5:3 a.T is not defined in inferred type Box[a.T]; teq's is error Main.scala:6:37 Found: Box[(a : Use).T (which cannot be resolved: Use has no member T)]
+self_type_path_different_spelling/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:5:3 a.T is not defined in inferred type Box[a.T]; teq's is error Main.scala:6:37 Found: Box[(a : Use).T (which cannot be resolved: Use has no member T)]
+self_type_path_different_spelling/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:5:3 a.T is not defined in inferred type Box[a.T]; teq's is error Main.scala:6:37 not supported yet: unresolved member: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_path_different_spelling/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:5:3 a.T is not defined in inferred type Box[a.T]; teq's is error Main.scala:6:37 not supported yet: unresolved member: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_path_known/check	pass	-	
+self_type_path_known/interp	pass	-	
+self_type_path_known/js-lean	pass	-	
+self_type_path_known/js-library	pass	-	
+self_type_path_known/jvm	pass	-	
+self_type_path_parameter/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:73 Found: ("s" : String); teq's is nothing
+self_type_path_parameter/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:73 Found: ("s" : String); teq's is nothing
+self_type_path_parameter/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:73 Found: ("s" : String); teq's is nothing
+self_type_path_parameter/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:73 Found: ("s" : String); teq's is nothing
+self_type_path_parameter/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:73 Found: ("s" : String); teq's is nothing
+self_type_path_path/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:67 Found: ("s" : String); teq's is error Main.scala:4:67 Found: "s"
+self_type_path_path/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:67 Found: ("s" : String); teq's is error Main.scala:4:67 Found: "s"
+self_type_path_path/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:67 Found: ("s" : String); teq's is error Main.scala:4:67 Found: "s"
+self_type_path_path/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:67 Found: ("s" : String); teq's is error Main.scala:4:67 Found: "s"
+self_type_path_path/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:67 Found: ("s" : String); teq's is error Main.scala:4:67 Found: "s"
+self_type_path_same/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:29 Cannot resolve reference to type (a : Use).T.; teq's is error Main.scala:3:34 Found: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_path_same/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:29 Cannot resolve reference to type (a : Use).T.; teq's is error Main.scala:3:34 Found: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_path_same/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:29 Cannot resolve reference to type (a : Use).T.; teq's is error Main.scala:3:34 Found: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_path_same/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:29 Cannot resolve reference to type (a : Use).T.; teq's is error Main.scala:3:34 Found: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_path_same/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:29 Cannot resolve reference to type (a : Use).T.; teq's is error Main.scala:3:34 Found: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_path_same_spelling/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:5:3 a.T is not defined in inferred type Box[a.T]; teq's is nothing
+self_type_path_same_spelling/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:5:3 a.T is not defined in inferred type Box[a.T]; teq's is nothing
+self_type_path_same_spelling/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:5:3 a.T is not defined in inferred type Box[a.T]; teq's is nothing
+self_type_path_same_spelling/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:5:3 a.T is not defined in inferred type Box[a.T]; teq's is error Main.scala:6:37 not supported yet: unresolved member: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_path_same_spelling/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:5:3 a.T is not defined in inferred type Box[a.T]; teq's is error Main.scala:6:37 not supported yet: unresolved member: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_path_unstable/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:71 Found: ("s" : String); teq's is nothing
+self_type_path_unstable/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:71 Found: ("s" : String); teq's is nothing
+self_type_path_unstable/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:71 Found: ("s" : String); teq's is nothing
+self_type_path_unstable/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:71 Found: ("s" : String); teq's is nothing
+self_type_path_unstable/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:71 Found: ("s" : String); teq's is nothing
+self_type_path_widen/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:26 Found: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_path_widen/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:26 Found: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_path_widen/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:26 Found: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_path_widen/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:26 Found: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_path_widen/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:3:26 Found: (a : Use).T (which cannot be resolved: Use has no member T)
+self_type_projection_generic/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:37 Found: u.box.T; teq's is nothing
+self_type_projection_generic/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:37 Found: u.box.T; teq's is nothing
+self_type_projection_generic/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:37 Found: u.box.T; teq's is nothing
+self_type_projection_generic/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:37 Found: u.box.T; teq's is nothing
+self_type_projection_generic/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:37 Found: u.box.T; teq's is nothing
+self_type_projection_known/check	pass	-	
+self_type_projection_known/interp	pass	-	
+self_type_projection_known/js-lean	pass	-	
+self_type_projection_known/js-library	pass	-	
+self_type_projection_known/jvm	pass	-	
+self_type_projection_missing/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:39 Found: u.box.T; teq's is nothing
+self_type_projection_missing/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:39 Found: u.box.T; teq's is nothing
+self_type_projection_missing/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:39 Found: u.box.T; teq's is nothing
+self_type_projection_missing/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:39 Found: u.box.T; teq's is nothing
+self_type_projection_missing/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:39 Found: u.box.T; teq's is nothing
+self_type_projection_singleton/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:29 Found: u.box.type; teq's is error Main.scala:3:29 Found: (u.box : Has.this.T)
+self_type_projection_singleton/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:29 Found: u.box.type; teq's is error Main.scala:3:29 Found: (u.box : Has.this.T)
+self_type_projection_singleton/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:29 Found: u.box.type; teq's is error Main.scala:3:29 Found: (u.box : Has.this.T)
+self_type_projection_singleton/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:29 Found: u.box.type; teq's is error Main.scala:3:29 Found: (u.box : Has.this.T)
+self_type_projection_singleton/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:3:29 Found: u.box.type; teq's is error Main.scala:3:29 Found: (u.box : Has.this.T)
+self_type_projection_term/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:26 value len is not a member of <notype>; teq's is nothing
+self_type_projection_term/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:26 value len is not a member of <notype>; teq's is nothing
+self_type_projection_term/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:26 value len is not a member of <notype>; teq's is nothing
+self_type_projection_term/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:26 value len is not a member of <notype>; teq's is nothing
+self_type_projection_term/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:26 value len is not a member of <notype>; teq's is nothing
+self_type_projection_upper/check	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:29 Found: u.box.T; teq's is nothing
+self_type_projection_upper/interp	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:29 Found: u.box.T; teq's is nothing
+self_type_projection_upper/js-lean	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:29 Found: u.box.T; teq's is nothing
+self_type_projection_upper/js-library	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:29 Found: u.box.T; teq's is nothing
+self_type_projection_upper/jvm	fail	-	wrong acceptance: check: diagnostic 1 of 1: scalac's is error Main.scala:4:29 Found: u.box.T; teq's is nothing
+singleton_chain_2/check	pass	-	
+singleton_chain_2/interp	pass	-	
+singleton_chain_2/js-lean	pass	-	
+singleton_chain_2/js-library	pass	-	
+singleton_chain_2/jvm	pass	-	
+singleton_chain_33/check	pass	-	
+singleton_chain_33/interp	pass	-	
+singleton_chain_33/js-lean	pass	-	
+singleton_chain_33/js-library	pass	-	
+singleton_chain_33/jvm	pass	-	
+singleton_chain_41/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:44:23 Found: (v : a.T)
+singleton_chain_41/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:44:23 Found: (v : a.T)
+singleton_chain_41/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:44:23 Found: (v : a.T)
+singleton_chain_41/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:44:23 Found: (v : a.T)
+singleton_chain_41/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:44:23 Found: (v : a.T)
+singleton_chain_42/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:45:23 Found: (v : a.T)
+singleton_chain_42/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:45:23 Found: (v : a.T)
+singleton_chain_42/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:45:23 Found: (v : a.T)
+singleton_chain_42/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:45:23 Found: (v : a.T)
+singleton_chain_42/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:45:23 Found: (v : a.T)
+singleton_chain_opaque_2/check	pass	-	
+singleton_chain_opaque_2/interp	pass	-	
+singleton_chain_opaque_2/js-lean	pass	-	
+singleton_chain_opaque_2/js-library	pass	-	
+singleton_chain_opaque_2/jvm	pass	-	
+singleton_chain_opaque_36/check	pass	-	
+singleton_chain_opaque_36/interp	pass	-	
+singleton_chain_opaque_36/js-lean	pass	-	
+singleton_chain_opaque_36/js-library	pass	-	
+singleton_chain_opaque_36/jvm	pass	-	
+singleton_chain_outer_2/check	pass	-	
+singleton_chain_outer_2/interp	pass	-	
+singleton_chain_outer_2/js-lean	pass	-	
+singleton_chain_outer_2/js-library	pass	-	
+singleton_chain_outer_2/jvm	pass	-	
+singleton_chain_outer_33/check	pass	-	
+singleton_chain_outer_33/interp	pass	-	
+singleton_chain_outer_33/js-lean	pass	-	
+singleton_chain_outer_33/js-library	pass	-	
+singleton_chain_outer_33/jvm	pass	-	
+string_bound_chain_2/check	pass	-	
+string_bound_chain_2/interp	pass	-	
+string_bound_chain_2/js-lean	pass	-	
+string_bound_chain_2/js-library	pass	-	
+string_bound_chain_2/jvm	pass	-	
+string_bound_chain_33/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:7 illegal cyclic type reference: alias Chain.T33 of type T33 refers back to the type itself
+string_bound_chain_33/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:7 illegal cyclic type reference: alias Chain.T33 of type T33 refers back to the type itself
+string_bound_chain_33/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:7 illegal cyclic type reference: alias Chain.T33 of type T33 refers back to the type itself
+string_bound_chain_33/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:7 illegal cyclic type reference: alias Chain.T33 of type T33 refers back to the type itself
+string_bound_chain_33/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:7 illegal cyclic type reference: alias Chain.T33 of type T33 refers back to the type itself
+string_bound_chain_object_33/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:35:27 value length is not a member of Any
+string_bound_chain_object_33/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:35:27 value length is not a member of Any
+string_bound_chain_object_33/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:35:27 value length is not a member of Any
+string_bound_chain_object_33/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:35:27 value length is not a member of Any
+string_bound_chain_object_33/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:35:27 value length is not a member of Any
+structural_overload_matches/check	pass	-	
+structural_overload_matches/interp	pass	-	
+structural_overload_matches/js-lean	pass	-	
+structural_overload_matches/js-library	pass	-	
+structural_overload_matches/jvm	pass	-	
+structural_overload_none/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:57 Found: (c : C); teq's is error Main.scala:2:57 Found: C
+structural_overload_none/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:57 Found: (c : C); teq's is error Main.scala:2:57 Found: C
+structural_overload_none/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:57 Found: (c : C); teq's is error Main.scala:2:57 Found: C
+structural_overload_none/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:57 Found: (c : C); teq's is error Main.scala:2:57 Found: C
+structural_overload_none/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:57 Found: (c : C); teq's is error Main.scala:2:57 Found: C
+super_joint/check	pass	-	
+super_joint/interp	pass	-	
+super_joint/js-lean	pass	-	
+super_joint/js-library	pass	-	
+super_joint/jvm	pass	-	
+super_overload_dependent_bounds_products/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Library.scala:12:62 Found: Calls.this.h.Q
+super_overload_dependent_bounds_products/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Library.scala:12:62 Found: Calls.this.h.Q
+super_overload_dependent_bounds_products/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Library.scala:12:62 Found: Calls.this.h.Q
+super_overload_dependent_bounds_products/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Library.scala:12:62 Found: Calls.this.h.Q
+super_overload_dependent_bounds_products/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Library.scala:12:62 Found: Calls.this.h.Q
+super_overload_dependent_bounds_together/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Library.scala:12:62 Found: Calls.this.h.Q
+super_overload_dependent_bounds_together/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Library.scala:12:62 Found: Calls.this.h.Q
+super_overload_dependent_bounds_together/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Library.scala:12:62 Found: Calls.this.h.Q
+super_overload_dependent_bounds_together/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Library.scala:12:62 Found: Calls.this.h.Q
+super_overload_dependent_bounds_together/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Library.scala:12:62 Found: Calls.this.h.Q
+union_member_common/check	pass	-	
+union_member_common/interp	pass	-	
+union_member_common/js-lean	pass	-	
+union_member_common/js-library	pass	-	
+union_member_common/jvm	pass	-	
+union_member_missing/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:23 type T is not a member of L | R; teq's is error Main.scala:4:23 type T is not a member of (x : L | R)
+union_member_missing/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:23 type T is not a member of L | R; teq's is error Main.scala:4:23 type T is not a member of (x : L | R)
+union_member_missing/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:23 type T is not a member of L | R; teq's is error Main.scala:4:23 type T is not a member of (x : L | R)
+union_member_missing/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:23 type T is not a member of L | R; teq's is error Main.scala:4:23 type T is not a member of (x : L | R)
+union_member_missing/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:23 type T is not a member of L | R; teq's is error Main.scala:4:23 type T is not a member of (x : L | R)
+union_member_nullable/check	pass	-	
+union_member_nullable/interp	pass	-	
+union_member_nullable/js-lean	pass	-	
+union_member_nullable/js-library	pass	-	
+union_member_nullable/jvm	pass	-	
+unstable_contra/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:4:23 Found: C[?1.T]; teq's is error Main.scala:4:23 Found: C[Box#T]
+unstable_cov/check	pass	-	
+unstable_skolem/check	pass	-	
+wildcard_applied_upper_bound/check	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:109 value get is not a member of _
+wildcard_applied_upper_bound/interp	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:109 value get is not a member of _
+wildcard_applied_upper_bound/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:109 value get is not a member of _
+wildcard_applied_upper_bound/js-library	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:109 value get is not a member of _
+wildcard_applied_upper_bound/jvm	fail	-	wrong refusal: check: diagnostic 1 of 0: scalac's is nothing; teq's is error Main.scala:1:109 value get is not a member of _
+wildcard_bounds_inconsistent/check	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:12 Type argument >: Int does not overlap with upper bound CharSequence; teq's is error Main.scala:2:12 type argument ? >: Int does not overlap with upper bound CharSequence
+wildcard_bounds_inconsistent/interp	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:12 Type argument >: Int does not overlap with upper bound CharSequence; teq's is error Main.scala:2:12 type argument ? >: Int does not overlap with upper bound CharSequence
+wildcard_bounds_inconsistent/js-lean	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:12 Type argument >: Int does not overlap with upper bound CharSequence; teq's is error Main.scala:2:12 type argument ? >: Int does not overlap with upper bound CharSequence
+wildcard_bounds_inconsistent/js-library	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:12 Type argument >: Int does not overlap with upper bound CharSequence; teq's is error Main.scala:2:12 type argument ? >: Int does not overlap with upper bound CharSequence
+wildcard_bounds_inconsistent/jvm	fail	-	wrong refusal: check: diagnostic 1 of 1: scalac's is error Main.scala:2:12 Type argument >: Int does not overlap with upper bound CharSequence; teq's is error Main.scala:2:12 type argument ? >: Int does not overlap with upper bound CharSequence
+wildcard_bounds_narrow/check	pass	-	
+wildcard_bounds_narrow/interp	pass	-	
+wildcard_bounds_narrow/js-lean	pass	-	
+wildcard_bounds_narrow/js-library	pass	-	
+wildcard_bounds_narrow/jvm	pass	-	
+wildcard_bounds_wide/check	pass	-	
+wildcard_bounds_wide/interp	pass	-	
+wildcard_bounds_wide/js-lean	pass	-	
+wildcard_bounds_wide/js-library	pass	-	
+wildcard_bounds_wide/jvm	pass	-	

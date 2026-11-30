@@ -245,6 +245,7 @@ machine=(
   "right-assoc-readers python3 tests/right-assoc/readers.py"
   "qualified-super ./tests/qualified-super/check.sh"
   "numeric-operators ./tests/support/numeric-operators.sh --check"
+  "members ./tests/members/run.sh"
   "box-ancestry ./tests/support/box-ancestry.sh --check"
   "getclass-receiver ./tests/support/getclass-receiver.sh --check"
   "inline-placeholder ./tests/support/inline-placeholder.sh --check"

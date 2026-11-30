@@ -1,0 +1,36 @@
+{
+  "schema": "SEMANTICDB4",
+  "uri": "Client.scala",
+  "text": "",
+  "md5": "15AC4DD754BEA86030A8B4C49D9DA281",
+  "language": "SCALA",
+  "symbols": [
+    {"symbol":"_empty_/Mixed#h.","language":"SCALA","kind":"METHOD","properties":1024,"display_name":"h","signature":{"kind":"ValueSignature","tpe":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"grid_bound_prefix/Holder#","type_arguments":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"grid_bound_prefix/A#","type_arguments":[]},{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"grid_bound_prefix/B#","type_arguments":[]}]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":["grid_bound_prefix/Parent#h."],"documentation":null},
+    {"symbol":"_empty_/Mixed#`<init>`().","language":"SCALA","kind":"CONSTRUCTOR","properties":8192,"display_name":"<init>","signature":{"kind":"MethodSignature","type_parameters":null,"parameter_lists":[{"symlinks":[],"hardlinks":[]}],"return_type":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/Mixed#","type_arguments":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/Mixed#","language":"SCALA","kind":"CLASS","properties":0,"display_name":"Mixed","signature":{"kind":"ClassSignature","type_parameters":null,"parents":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"java/lang/Object#","type_arguments":[]},{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"grid_bound_prefix/Calls#","type_arguments":[]}],"self":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/Mixed#","type_arguments":[]},"declarations":{"symlinks":["_empty_/Mixed#`<init>`().","_empty_/Mixed#h."],"hardlinks":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/Main.main().(args)","language":"SCALA","kind":"PARAMETER","properties":0,"display_name":"args","signature":{"kind":"ValueSignature","tpe":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Array#","type_arguments":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Predef.String#","type_arguments":[]}]}},"annotations":[],"access":{"kind":"Empty"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/Main.main().","language":"SCALA","kind":"METHOD","properties":0,"display_name":"main","signature":{"kind":"MethodSignature","type_parameters":null,"parameter_lists":[{"symlinks":["_empty_/Main.main().(args)"],"hardlinks":[]}],"return_type":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Unit#","type_arguments":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/Main.","language":"SCALA","kind":"OBJECT","properties":8,"display_name":"Main","signature":{"kind":"ClassSignature","type_parameters":null,"parents":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"java/lang/Object#","type_arguments":[]}],"self":{"kind":"SingleType","prefix":{"kind":"Empty"},"symbol":"_empty_/Main."},"declarations":{"symlinks":["_empty_/Main.`<init>`().","_empty_/Main.main()."],"hardlinks":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null}
+  ],
+  "occurrences": [
+    {"range":{"start_line":0,"start_character":7,"end_line":0,"end_character":24},"symbol":"grid_bound_prefix/","role":"REFERENCE"},
+    {"range":{"start_line":1,"start_character":20,"end_line":1,"end_character":25},"symbol":"grid_bound_prefix/Calls#","role":"REFERENCE"},
+    {"range":{"start_line":2,"start_character":9,"end_line":2,"end_character":15},"symbol":"grid_bound_prefix/Holder#","role":"REFERENCE"},
+    {"range":{"start_line":2,"start_character":16,"end_line":2,"end_character":17},"symbol":"grid_bound_prefix/A#","role":"REFERENCE"},
+    {"range":{"start_line":2,"start_character":19,"end_line":2,"end_character":20},"symbol":"grid_bound_prefix/B#","role":"REFERENCE"},
+    {"range":{"start_line":2,"start_character":6,"end_line":2,"end_character":7},"symbol":"_empty_/Mixed#h.","role":"DEFINITION"},
+    {"range":{"start_line":1,"start_character":20,"end_line":1,"end_character":20},"symbol":"_empty_/Mixed#`<init>`().","role":"DEFINITION"},
+    {"range":{"start_line":1,"start_character":6,"end_line":1,"end_character":11},"symbol":"_empty_/Mixed#","role":"DEFINITION"},
+    {"range":{"start_line":5,"start_character":17,"end_line":5,"end_character":22},"symbol":"scala/Array#","role":"REFERENCE"},
+    {"range":{"start_line":5,"start_character":23,"end_line":5,"end_character":29},"symbol":"scala/Predef.String#","role":"REFERENCE"},
+    {"range":{"start_line":5,"start_character":11,"end_line":5,"end_character":15},"symbol":"_empty_/Main.main().(args)","role":"DEFINITION"},
+    {"range":{"start_line":5,"start_character":33,"end_line":5,"end_character":37},"symbol":"scala/Unit#","role":"REFERENCE"},
+    {"range":{"start_line":5,"start_character":40,"end_line":5,"end_character":47},"symbol":"scala/Predef.println(+1).","role":"REFERENCE"},
+    {"range":{"start_line":5,"start_character":52,"end_line":5,"end_character":57},"symbol":"_empty_/Mixed#","role":"REFERENCE"},
+    {"range":{"start_line":5,"start_character":60,"end_line":5,"end_character":64},"symbol":"grid_bound_prefix/Calls#both().","role":"REFERENCE"},
+    {"range":{"start_line":5,"start_character":6,"end_line":5,"end_character":10},"symbol":"_empty_/Main.main().","role":"DEFINITION"},
+    {"range":{"start_line":4,"start_character":7,"end_line":4,"end_character":11},"symbol":"_empty_/Main.","role":"DEFINITION"}
+  ],
+  "diagnostics": [],
+  "synthetics": []
+}

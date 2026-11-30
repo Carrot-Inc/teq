@@ -121,6 +121,7 @@ suite right-assoc-readers python3 tests/right-assoc/readers.py
 suite using-second-try ./tests/using-second-try/run.sh
 suite qualified-super ./tests/qualified-super/check.sh
 suite numeric-operators ./tests/support/numeric-operators.sh --check
+suite members ./tests/members/run.sh
 suite box-ancestry ./tests/support/box-ancestry.sh --check
 suite getclass-receiver ./tests/support/getclass-receiver.sh --check
 suite inline-placeholder ./tests/support/inline-placeholder.sh --check

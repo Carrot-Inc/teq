@@ -117,6 +117,10 @@ jobs:
             suites: java-lang-names
             minutes: 20
             jars: true
+          - group: members
+            suites: members
+            minutes: 15
+            jars: true
           - group: qualified-super
             suites: qualified-super
             minutes: 15

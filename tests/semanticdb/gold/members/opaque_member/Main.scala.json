@@ -1,0 +1,37 @@
+{
+  "schema": "SEMANTICDB4",
+  "uri": "Main.scala",
+  "text": "",
+  "md5": "4CF4C004FA58E38901FB502ACE5B313D",
+  "language": "SCALA",
+  "symbols": [
+    {"symbol":"_empty_/O.T#","language":"SCALA","kind":"TYPE","properties":2097152,"display_name":"T","signature":{"kind":"TypeSignature","type_parameters":null,"lower_bound":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Nothing#","type_arguments":[]},"upper_bound":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Predef.String#","type_arguments":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/O.make().","language":"SCALA","kind":"METHOD","properties":0,"display_name":"make","signature":{"kind":"ValueSignature","tpe":{"kind":"ByNameType","tpe":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/O.T#","type_arguments":[]}}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/O.inside().(x)","language":"SCALA","kind":"PARAMETER","properties":0,"display_name":"x","signature":{"kind":"ValueSignature","tpe":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/O.T#","type_arguments":[]}},"annotations":[],"access":{"kind":"Empty"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/O.inside().","language":"SCALA","kind":"METHOD","properties":0,"display_name":"inside","signature":{"kind":"MethodSignature","type_parameters":null,"parameter_lists":[{"symlinks":["_empty_/O.inside().(x)"],"hardlinks":[]}],"return_type":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Int#","type_arguments":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/O.","language":"SCALA","kind":"OBJECT","properties":8,"display_name":"O","signature":{"kind":"ClassSignature","type_parameters":null,"parents":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"java/lang/Object#","type_arguments":[]}],"self":{"kind":"StructuralType","tpe":{"kind":"IntersectionType","types":[{"kind":"SingleType","prefix":{"kind":"Empty"},"symbol":"_empty_/O."}]},"declarations":{"symlinks":[],"hardlinks":[{"symbol":"_empty_/O.T#","language":"SCALA","kind":"TYPE","properties":2097152,"display_name":"T","signature":{"kind":"TypeSignature","type_parameters":null,"lower_bound":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Nothing#","type_arguments":[]},"upper_bound":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Predef.String#","type_arguments":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null}]}},"declarations":{"symlinks":["_empty_/O.`<init>`().","_empty_/O.T#","_empty_/O.make().","_empty_/O.inside()."],"hardlinks":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/Main$package.test().","language":"SCALA","kind":"METHOD","properties":0,"display_name":"test","signature":{"kind":"ValueSignature","tpe":{"kind":"ByNameType","tpe":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Int#","type_arguments":[]}}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/Main$package.","language":"SCALA","kind":"PACKAGE_OBJECT","properties":8,"display_name":"_empty_","signature":{"kind":"ClassSignature","type_parameters":null,"parents":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"java/lang/Object#","type_arguments":[]}],"self":{"kind":"SingleType","prefix":{"kind":"Empty"},"symbol":"_empty_/Main$package."},"declarations":{"symlinks":["_empty_/Main$package.`<init>`().","_empty_/Main$package.test()."],"hardlinks":[]}},"annotations":[],"access":{"kind":"Empty"},"overridden_symbols":[],"documentation":null}
+  ],
+  "occurrences": [
+    {"range":{"start_line":0,"start_character":28,"end_line":0,"end_character":34},"symbol":"scala/Predef.String#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":37,"end_line":0,"end_character":43},"symbol":"scala/Predef.String#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":23,"end_line":0,"end_character":24},"symbol":"_empty_/O.T#","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":55,"end_line":0,"end_character":56},"symbol":"_empty_/O.T#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":49,"end_line":0,"end_character":53},"symbol":"_empty_/O.make().","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":79,"end_line":0,"end_character":80},"symbol":"_empty_/O.T#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":76,"end_line":0,"end_character":77},"symbol":"_empty_/O.inside().(x)","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":83,"end_line":0,"end_character":86},"symbol":"scala/Int#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":89,"end_line":0,"end_character":90},"symbol":"_empty_/O.inside().(x)","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":91,"end_line":0,"end_character":97},"symbol":"java/lang/String#length().","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":69,"end_line":0,"end_character":75},"symbol":"_empty_/O.inside().","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":7,"end_line":0,"end_character":8},"symbol":"_empty_/O.","role":"DEFINITION"},
+    {"range":{"start_line":1,"start_character":10,"end_line":1,"end_character":13},"symbol":"scala/Int#","role":"REFERENCE"},
+    {"range":{"start_line":1,"start_character":16,"end_line":1,"end_character":17},"symbol":"_empty_/O.","role":"REFERENCE"},
+    {"range":{"start_line":1,"start_character":18,"end_line":1,"end_character":22},"symbol":"_empty_/O.make().","role":"REFERENCE"},
+    {"range":{"start_line":1,"start_character":23,"end_line":1,"end_character":29},"symbol":"java/lang/String#length().","role":"REFERENCE"},
+    {"range":{"start_line":1,"start_character":4,"end_line":1,"end_character":8},"symbol":"_empty_/Main$package.test().","role":"DEFINITION"}
+  ],
+  "diagnostics": [],
+  "synthetics": []
+}

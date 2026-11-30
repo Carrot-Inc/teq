@@ -1,0 +1,39 @@
+{
+  "schema": "SEMANTICDB4",
+  "uri": "Main.scala",
+  "text": "",
+  "md5": "9B43E9220381234D592551D3CD1F7C26",
+  "language": "SCALA",
+  "symbols": [
+    {"symbol":"_empty_/A#T#","language":"SCALA","kind":"TYPE","properties":0,"display_name":"T","signature":{"kind":"TypeSignature","type_parameters":null,"lower_bound":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Nothing#","type_arguments":[]},"upper_bound":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/A#B#","type_arguments":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/A#B#U#","language":"SCALA","kind":"TYPE","properties":0,"display_name":"U","signature":{"kind":"TypeSignature","type_parameters":null,"lower_bound":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Nothing#","type_arguments":[]},"upper_bound":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/A#T#","type_arguments":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/A#B#`<init>`().","language":"SCALA","kind":"CONSTRUCTOR","properties":8192,"display_name":"<init>","signature":{"kind":"MethodSignature","type_parameters":null,"parameter_lists":[{"symlinks":[],"hardlinks":[]}],"return_type":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/A#B#","type_arguments":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/A#B#","language":"SCALA","kind":"TRAIT","properties":0,"display_name":"B","signature":{"kind":"ClassSignature","type_parameters":null,"parents":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"java/lang/Object#","type_arguments":[]}],"self":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/A#B#","type_arguments":[]},"declarations":{"symlinks":["_empty_/A#B#`<init>`().","_empty_/A#B#U#"],"hardlinks":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/A#read().(x)","language":"SCALA","kind":"PARAMETER","properties":0,"display_name":"x","signature":{"kind":"ValueSignature","tpe":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/A#T#","type_arguments":[]}},"annotations":[],"access":{"kind":"Empty"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/A#read().(y)","language":"SCALA","kind":"PARAMETER","properties":0,"display_name":"y","signature":{"kind":"ValueSignature","tpe":{"kind":"TypeRef","prefix":{"kind":"SingleType","prefix":{"kind":"Empty"},"symbol":"_empty_/A#read().(x)"},"symbol":"_empty_/A#B#U#","type_arguments":[]}},"annotations":[],"access":{"kind":"Empty"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/A#read().","language":"SCALA","kind":"METHOD","properties":0,"display_name":"read","signature":{"kind":"MethodSignature","type_parameters":null,"parameter_lists":[{"symlinks":["_empty_/A#read().(x)"],"hardlinks":[]},{"symlinks":["_empty_/A#read().(y)"],"hardlinks":[]}],"return_type":{"kind":"TypeRef","prefix":{"kind":"SingleType","prefix":{"kind":"Empty"},"symbol":"_empty_/A#read().(x)"},"symbol":"_empty_/A#B#U#","type_arguments":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/A#`<init>`().","language":"SCALA","kind":"CONSTRUCTOR","properties":8192,"display_name":"<init>","signature":{"kind":"MethodSignature","type_parameters":null,"parameter_lists":[{"symlinks":[],"hardlinks":[]}],"return_type":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/A#","type_arguments":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/A#","language":"SCALA","kind":"TRAIT","properties":0,"display_name":"A","signature":{"kind":"ClassSignature","type_parameters":null,"parents":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"java/lang/Object#","type_arguments":[]}],"self":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/A#","type_arguments":[]},"declarations":{"symlinks":["_empty_/A#`<init>`().","_empty_/A#T#","_empty_/A#B#","_empty_/A#read()."],"hardlinks":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null}
+  ],
+  "occurrences": [
+    {"range":{"start_line":0,"start_character":20,"end_line":0,"end_character":21},"symbol":"_empty_/A#B#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":15,"end_line":0,"end_character":16},"symbol":"_empty_/A#T#","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":43,"end_line":0,"end_character":44},"symbol":"_empty_/A#T#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":38,"end_line":0,"end_character":39},"symbol":"_empty_/A#B#U#","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":33,"end_line":0,"end_character":33},"symbol":"_empty_/A#B#`<init>`().","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":29,"end_line":0,"end_character":30},"symbol":"_empty_/A#B#","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":60,"end_line":0,"end_character":61},"symbol":"_empty_/A#T#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":57,"end_line":0,"end_character":58},"symbol":"_empty_/A#read().(x)","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":66,"end_line":0,"end_character":67},"symbol":"_empty_/A#read().(x)","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":68,"end_line":0,"end_character":69},"symbol":"_empty_/A#B#U#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":63,"end_line":0,"end_character":64},"symbol":"_empty_/A#read().(y)","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":72,"end_line":0,"end_character":73},"symbol":"_empty_/A#read().(x)","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":74,"end_line":0,"end_character":75},"symbol":"_empty_/A#B#U#","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":78,"end_line":0,"end_character":79},"symbol":"_empty_/A#read().(y)","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":52,"end_line":0,"end_character":56},"symbol":"_empty_/A#read().","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":10,"end_line":0,"end_character":10},"symbol":"_empty_/A#`<init>`().","role":"DEFINITION"},
+    {"range":{"start_line":0,"start_character":6,"end_line":0,"end_character":7},"symbol":"_empty_/A#","role":"DEFINITION"}
+  ],
+  "diagnostics": [],
+  "synthetics": []
+}

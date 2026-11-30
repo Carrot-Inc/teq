@@ -1,0 +1,1 @@
+trait A { def f(x: String): String = x }; trait B extends A { def f(x: Int): Int = x }; trait C { def f(x: String): Any }; class D extends B, C; object Main { def main(args: Array[String]): Unit = { val x: String = new D().f("ok"); println(x) } }

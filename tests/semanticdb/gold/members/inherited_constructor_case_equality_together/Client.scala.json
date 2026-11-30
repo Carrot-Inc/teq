@@ -1,0 +1,28 @@
+{
+  "schema": "SEMANTICDB4",
+  "uri": "Client.scala",
+  "text": "",
+  "md5": "02279668AA8C2753B52FF7466EA4ECED",
+  "language": "SCALA",
+  "symbols": [
+    {"symbol":"_empty_/Client$package.run().","language":"SCALA","kind":"METHOD","properties":0,"display_name":"run","signature":{"kind":"MethodSignature","type_parameters":null,"parameter_lists":[{"symlinks":[],"hardlinks":[]}],"return_type":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/Unit#","type_arguments":[]}},"annotations":[{"tpe":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"scala/main#","type_arguments":[]}}],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/Client$package.","language":"SCALA","kind":"PACKAGE_OBJECT","properties":8,"display_name":"_empty_","signature":{"kind":"ClassSignature","type_parameters":null,"parents":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"java/lang/Object#","type_arguments":[]}],"self":{"kind":"SingleType","prefix":{"kind":"Empty"},"symbol":"_empty_/Client$package."},"declarations":{"symlinks":["_empty_/Client$package.`<init>`().","_empty_/Client$package.run()."],"hardlinks":[]}},"annotations":[],"access":{"kind":"Empty"},"overridden_symbols":[],"documentation":null},
+    {"symbol":"_empty_/run#","language":"SCALA","kind":"CLASS","properties":8,"display_name":"run","signature":{"kind":"ClassSignature","type_parameters":null,"parents":[{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"java/lang/Object#","type_arguments":[]}],"self":{"kind":"TypeRef","prefix":{"kind":"Empty"},"symbol":"_empty_/run#","type_arguments":[]},"declarations":{"symlinks":["_empty_/run#`<init>`().","_empty_/run#main()."],"hardlinks":[]}},"annotations":[],"access":{"kind":"PublicAccess"},"overridden_symbols":[],"documentation":null}
+  ],
+  "occurrences": [
+    {"range":{"start_line":0,"start_character":7,"end_line":0,"end_character":8},"symbol":"p/","role":"REFERENCE"},
+    {"range":{"start_line":0,"start_character":9,"end_line":0,"end_character":14},"symbol":"p/Child.","role":"REFERENCE"},
+    {"range":{"start_line":1,"start_character":7,"end_line":1,"end_character":12},"symbol":"p/Child.","role":"REFERENCE"},
+    {"range":{"start_line":2,"start_character":1,"end_line":2,"end_character":5},"symbol":"scala/main#","role":"REFERENCE"},
+    {"range":{"start_line":2,"start_character":17,"end_line":2,"end_character":21},"symbol":"scala/Unit#","role":"REFERENCE"},
+    {"range":{"start_line":2,"start_character":24,"end_line":2,"end_character":31},"symbol":"scala/Predef.println(+1).","role":"REFERENCE"},
+    {"range":{"start_line":2,"start_character":32,"end_line":2,"end_character":33},"symbol":"p/Parent#X.","role":"REFERENCE"},
+    {"range":{"start_line":2,"start_character":37,"end_line":2,"end_character":39},"symbol":"scala/Any#`==`().","role":"REFERENCE"},
+    {"range":{"start_line":2,"start_character":44,"end_line":2,"end_character":45},"symbol":"p/Parent#X#","role":"REFERENCE"},
+    {"range":{"start_line":2,"start_character":10,"end_line":2,"end_character":13},"symbol":"_empty_/Client$package.run().","role":"DEFINITION"}
+  ],
+  "diagnostics": [],
+  "synthetics": [
+    {"range":{"start_line":2,"start_character":32,"end_line":2,"end_character":36},"tree":{"kind":"ApplyTree","function":{"kind":"IdTree","symbol":"p/Parent#X.apply()."},"arguments":[{"kind":"OriginalTree","range":{"start_line":2,"start_character":32,"end_line":2,"end_character":36}}],"properties":0}}
+  ]
+}

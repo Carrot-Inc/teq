@@ -463,6 +463,32 @@ def read_manifest():
     return rows
 
 
+def member_group(group):
+    directory = ROOT / "tests/members/cases" / group.removeprefix("members/")
+
+    def run_group(work, compiler_cp, compile):
+        inputs = scala_sources(directory)
+        classpath = []
+        if directory.name == "client":
+            library = directory.parent / "library"
+            classes = work / "library"
+            scalac(compiler_cp, library, scala_sources(library), classes)
+            classpath.append(classes)
+        flags = [flag for src in inputs for line in src.read_text().splitlines()
+                 if line.startswith("//> using options ") for flag in line.split()[3:]]
+        target = work / "out"
+        compile(directory, inputs, target, classpath=classpath, extra=flags)
+        return target, directory, inputs
+
+    return run_group
+
+
+for document, _, _ in read_manifest():
+    if document.startswith("members/"):
+        group = document.rsplit("/", 1)[0]
+        GROUPS[group] = member_group(group)
+
+
 def read_rebase():
     """The forms views marked for the rebase, by `<group>/<uri>`, each with its reason."""
     marks = {}

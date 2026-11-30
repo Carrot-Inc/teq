@@ -164,3 +164,154 @@ traversal/r/R01Ann.scala	pending
 traversal/r/R02PkgObj.scala	pending
 traversal/s/S01Eta.scala	pending
 unicode/A‍B.scala	pending	a zero-width joiner in the file name, kept by java.net.URI in the document's uri
+members/applied_self_type_member/Main.scala	finding: teq refuses it at Main.scala:3:23: error: Found:    42
+members/applied_self_unqualified_alias/Main.scala	finding: teq refuses it at Main.scala:1:65: error: Found:    42
+members/bound_chain_100/Main.scala	finding: teq refuses it at Main.scala:103:27: error: value length is not a member of Any
+members/bound_chain_32/Main.scala	finding: teq refuses it at Main.scala:35:26: error: value length is not a member of Any
+members/bound_chain_33/Main.scala	finding: teq refuses it at Main.scala:36:26: error: value length is not a member of Any
+members/bound_chain_9/Main.scala	pending
+members/context_method_field_bridge/Main.scala	pending
+members/distinct_outer_instances_abstract/Main.scala	finding: teq refuses it at Main.scala:2:106: error: Found:    Container.this.b.T
+members/distinct_outer_instances_nested/Main.scala	finding: teq refuses it at Main.scala:2:77: error: error overriding method left in trait L of type O.this.T: method left of type Container.this.a.T has incompatible type
+members/enclosing_base_direct/Main.scala	pending
+members/enclosing_base_inherited/Main.scala	pending
+members/enclosing_base_two/Main.scala	finding: teq refuses it at Main.scala:10:28: error: Found:    Client.this.b.T
+members/enclosing_subclass_2/Main.scala	pending
+members/enclosing_subclass_33/Main.scala	finding: teq refuses it at Main.scala:70:7: error: illegal cyclic type reference: alias Client.L33 of type L33 refers back to the type itself
+members/exported_type_inherited_products/client/Client.scala	pending
+members/exported_type_inherited_products/library/Library.scala	pending
+members/exported_type_inherited_together/Client.scala	pending
+members/exported_type_inherited_together/Library.scala	pending
+members/exported_type_present_products/client/Client.scala	pending
+members/exported_type_present_products/library/Library.scala	pending
+members/exported_type_present_together/Client.scala	pending
+members/exported_type_present_together/Library.scala	pending
+members/exported_type_renamed_products/client/Client.scala	pending
+members/exported_type_renamed_products/library/Library.scala	pending
+members/exported_type_renamed_together/Client.scala	pending
+members/exported_type_renamed_together/Library.scala	pending
+members/f_bound_intersection_result/Main.scala	finding: teq refuses it at Main.scala:1:109: error: Found:    Int
+members/f_bounded_self_selection/Main.scala	pending
+members/field_implementation_bridge_context/Main.scala	pending
+members/field_implementation_nullary/Main.scala	pending
+members/hk_lambda/Main.scala	pending
+members/inferred_lambda_receiver/Main.scala	pending
+members/inherited_abstract_bounds/Main.scala	finding: teq refuses it at Main.scala:4:26: error: Found:    C.this.T
+members/inherited_alias_public_products/client/Client.scala	pending
+members/inherited_alias_public_products/library/Library.scala	pending
+members/inherited_alias_public_source/Main.scala	pending
+members/inherited_alias_public_together/Client.scala	pending
+members/inherited_alias_public_together/Library.scala	pending
+members/inherited_alias_qualified_products/client/Client.scala	pending
+members/inherited_alias_qualified_products/library/Library.scala	pending
+members/inherited_alias_qualified_source/Main.scala	pending
+members/inherited_alias_qualified_together/Client.scala	pending
+members/inherited_alias_qualified_together/Library.scala	pending
+members/inherited_constructor_case/Main.scala	pending
+members/inherited_constructor_case_apply_products/client/Client.scala	pending
+members/inherited_constructor_case_apply_products/library/Library.scala	pending
+members/inherited_constructor_case_apply_together/Client.scala	pending
+members/inherited_constructor_case_apply_together/Library.scala	pending
+members/inherited_constructor_case_equality_products/client/Client.scala	pending
+members/inherited_constructor_case_equality_products/library/Library.scala	pending
+members/inherited_constructor_case_equality_together/Client.scala	pending
+members/inherited_constructor_case_equality_together/Library.scala	pending
+members/inherited_constructor_class/Main.scala	pending
+members/inherited_constructor_companion/Main.scala	pending
+members/inherited_constructor_eta_products/client/Client.scala	finding: teq refuses it at Client.scala:3:31: error: Found:    Child.(Int => Child.X)
+members/inherited_constructor_eta_products/library/Library.scala	pending
+members/inherited_constructor_eta_together/Client.scala	finding: teq refuses it at Client.scala:3:31: error: Found:    Child.(Int => Child.X)
+members/inherited_constructor_eta_together/Library.scala	pending
+members/inherited_constructor_extract_products/client/Client.scala	finding: teq refuses it at Client.scala:2:33: error: value unapply is not a member of Child.X$
+members/inherited_constructor_extract_products/library/Library.scala	pending
+members/inherited_constructor_extract_together/Client.scala	finding: teq refuses it at Client.scala:2:33: error: value unapply is not a member of Child.X
+members/inherited_constructor_extract_together/Library.scala	pending
+members/inherited_constructor_module_products/client/Client.scala	pending
+members/inherited_constructor_module_products/library/Library.scala	pending
+members/inherited_constructor_module_together/Client.scala	pending
+members/inherited_constructor_module_together/Library.scala	pending
+members/inherited_constructor_source_eta/Main.scala	finding: teq refuses it at Main.scala:4:31: error: Found:    Child.(Int => Child.X)
+members/inherited_constructor_source_extract/Main.scala	finding: teq refuses it at Main.scala:4:33: error: value unapply is not a member of Child.X
+members/inherited_constructor_value/Main.scala	pending
+members/inherited_overload_shadow/Main.scala	finding: teq refuses it at Main.scala:1:216: error: Found:    Any
+members/inherited_this_bounds/Main.scala	finding: teq refuses it at Main.scala:4:31: error: Found:    C.this.T
+members/int_bound_chain_32/Main.scala	finding: teq refuses it at Main.scala:1:7: error: illegal cyclic type reference: alias C.T31 of type T31 refers back to the type itself
+members/intersection_dependent_alias/Main.scala	finding: teq refuses it at Main.scala:3:37: error: Found:    Int
+members/intersection_inferred_argument/Main.scala	finding: teq refuses it at Main.scala:6:19: error: Found:    AnyRef
+members/intersection_nested_class_both/Main.scala	finding: teq refuses it at Main.scala:3:38: error: Found:    "s"
+members/intersection_nested_class_left/Main.scala	pending
+members/intersection_nested_class_right/Main.scala	pending
+members/intersection_refinement_agree/Main.scala	pending
+members/intersection_refinement_conflict/Main.scala	pending
+members/intersection_refinement_whole/Main.scala	finding: teq refuses it at Main.scala:4:50: error: Found:    A & B
+members/nested_constructor_bound/Main.scala	finding: teq refuses it at Main.scala:3:9: error: type argument Int does not conform to upper bound O.this.T
+members/nested_intersection/Main.scala	finding: teq refuses it at Main.scala:3:60: error: Found:    "s"
+members/opaque_member/Main.scala	pending
+members/ordering_override_same/Main.scala	pending
+members/outer_argument_2/Main.scala	pending
+members/outer_argument_33/Main.scala	finding: teq refuses it at Main.scala:70:470: error: Found:    A
+members/outer_chain_100/Main.scala	finding: teq refuses it at Main.scala:204:441: error: Found:    "ok"
+members/outer_chain_32/Main.scala	pending
+members/outer_chain_33/Main.scala	finding: teq refuses it at Main.scala:70:173: error: Found:    "ok"
+members/outer_chain_9/Main.scala	pending
+members/outer_mixin/Main.scala	pending
+members/outer_override_1/Main.scala	pending
+members/outer_override_9/Main.scala	pending
+members/outer_override_dependent_1/Main.scala	pending
+members/outer_override_dependent_9/Main.scala	pending
+members/outer_override_overloads_1/Main.scala	pending
+members/outer_override_overloads_9/Main.scala	pending
+members/outer_override_run_1/Main.scala	pending
+members/outer_override_run_9/Main.scala	pending
+members/outer_subclass/Main.scala	pending
+members/outer_this_2/Main.scala	pending
+members/outer_this_33/Main.scala	finding: teq refuses it at Main.scala:70:459: error: Found:    Root.this.T
+members/outer_two/Main.scala	pending
+members/param_fbound_meet/Main.scala	finding: teq refuses it at Main.scala:2:47: error: Found:    Int
+members/private_self_fallback/Main.scala	pending
+members/projection_cycle/Main.scala	pending
+members/projection_recursive/Main.scala	pending
+members/recursive_comparable_inference/Main.scala	pending
+members/recursive_dependent_member_bound/Main.scala	pending
+members/recursive_nested_upper_bound/Main.scala	pending
+members/recursive_refined_member_bound/Main.scala	pending
+members/recursive_refinement_valid/Main.scala	pending
+members/recursive_this_refinement/Main.scala	pending
+members/recursive_type_constructor_bounds/Main.scala	pending
+members/refined_inherited_overload/Main.scala	finding: teq refuses it at Main.scala:3:19: error: Found:    AnyRef{def f(x: String): Product; def f(x: String): Serializable}
+members/refined_parameter_method_bound/Main.scala	finding: teq refuses it at Main.scala:2:94: error: Found:    T{def f(x: Int): Serializable}
+members/refined_parameter_method_combined/Main.scala	finding: teq refuses it at Main.scala:2:109: error: Found:    T{def f(x: Int): Serializable}
+members/refined_parameter_method_written/Main.scala	pending
+members/refined_receiver_ascribed/Main.scala	pending
+members/refined_receiver_intersection/Main.scala	pending
+members/refined_receiver_refined/Main.scala	pending
+members/same_erased/Main.scala	pending
+members/self_private/Main.scala	pending
+members/self_type_argument_known/Main.scala	pending
+members/self_type_path_known/Main.scala	pending
+members/self_type_path_widen/Main.scala	finding: teq refuses it at Main.scala:3:26: error: Found:    (a : Use).T (which cannot be resolved: Use has no member T)
+members/self_type_projection_known/Main.scala	pending
+members/singleton_chain_2/Main.scala	pending
+members/singleton_chain_33/Main.scala	pending
+members/singleton_chain_41/Main.scala	finding: teq refuses it at Main.scala:44:23: error: Found:    (v : a.T)
+members/singleton_chain_42/Main.scala	finding: teq refuses it at Main.scala:45:23: error: Found:    (v : a.T)
+members/singleton_chain_opaque_2/Main.scala	pending
+members/singleton_chain_opaque_36/Main.scala	pending
+members/singleton_chain_outer_2/Main.scala	pending
+members/singleton_chain_outer_33/Main.scala	pending
+members/string_bound_chain_2/Main.scala	pending
+members/string_bound_chain_33/Main.scala	finding: teq refuses it at Main.scala:1:7: error: illegal cyclic type reference: alias Chain.T33 of type T33 refers back to the type itself
+members/string_bound_chain_object_33/Main.scala	finding: teq refuses it at Main.scala:35:27: error: value length is not a member of Any
+members/structural_overload_matches/Main.scala	pending
+members/super_joint/Main.scala	pending
+members/super_overload_dependent_bounds_products/client/Client.scala	pending
+members/super_overload_dependent_bounds_products/library/Library.scala	finding: teq refuses it at Library.scala:12:62: error: Found:    Calls.this.h.Q
+members/super_overload_dependent_bounds_together/Client.scala	finding: teq refuses it at Client.scala:1:8: error: cannot resolve import: grid_bound_prefix not found
+members/super_overload_dependent_bounds_together/Library.scala	finding: teq refuses it at Library.scala:12:62: error: Found:    Calls.this.h.Q
+members/union_member_common/Main.scala	pending
+members/union_member_nullable/Main.scala	pending
+members/unstable_cov/Main.scala	pending
+members/unstable_skolem/Main.scala	pending
+members/wildcard_applied_upper_bound/Main.scala	finding: teq refuses it at Main.scala:1:109: error: value get is not a member of _
+members/wildcard_bounds_narrow/Main.scala	pending
+members/wildcard_bounds_wide/Main.scala	pending
