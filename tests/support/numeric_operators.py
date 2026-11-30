@@ -11,6 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from itertools import groupby
 
+from leg_options import proof_options, write_wrapper
 from recorded_table import check_names, differences, load, save
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "board"))
@@ -224,12 +225,45 @@ def verdict(oracle, actual):
     return "as scalac" if oracle == actual else "wrong value or static type"
 
 
+def check_option(option, target, name, expected, base, wrapped):
+    for leg in LEGS:
+        real, result = base.get(leg, {}), wrapped.get(leg, {})
+        if leg == target:
+            proved = (name in real and real[name][0] != "panic" and name in result
+                      and verdict(expected[name, leg], result[name]) == "panic")
+        else:
+            proved = name in result and result == real
+        if not proved:
+            raise ValueError(f"a leg's option not proved: {option}, {leg}")
+
+
+def prove_options(root, recording, expected):
+    sample = next(cells())
+    binary, library = os.environ["NUMERIC_TEQ"], os.environ["NUMERIC_LIBRARY"]
+    base = {leg: collect(root / "base", leg, [sample], binary, library) for leg in LEGS}
+    if recording:
+        oracle = collect(root / "oracle", "scalac", [sample], binary, library)[sample.name]
+        expected = {(sample.name, leg): ("accepted", "") if leg == "check" and oracle[0] == "accepted" else oracle
+                    for leg in LEGS}
+    for option, (target, condition) in proof_options(LEGS).items():
+        wrapper = write_wrapper(root / option, binary, option, condition)
+        wrapped = {}
+        for leg in LEGS:
+            try:
+                wrapped[leg] = collect(wrapper.parent, leg, [sample], wrapper, library)
+            except (OSError, ValueError) as error:
+                raise ValueError(f"a leg's option not proved: {option}, {leg}: {error}") from error
+        check_option(option, target, sample.name, expected, base, wrapped)
+        print(f"numeric-operators proof: {option}: {target} panic, other legs equal")
+
+
 def recorded(root, recording, expected, skipped):
     counts = defaultdict(Counter)
     totals = Counter()
     wrong = {}
     if not recording:
         check_names(expected.keys(), ((c.name, leg) for c in cells() for leg in LEGS), "expected.tsv")
+    prove_options(root / "proof", recording, expected)
     for batch, by_leg in observations(root, recording):
         for c in batch:
             oracle = by_leg["scalac"][c.name] if recording else expected[c.name, "jvm"]
@@ -286,6 +320,16 @@ def selftest(root):
             print(f"numeric-operators selftest: {label} fails the run")
             return
         raise ValueError(f"selftest missed {label}")
+
+    base = dict.fromkeys(LEGS, {"a": expected[a]})
+    wrapped = base | {"jvm": {"a": ("panic", "")}}
+    def option(results):
+        oracle = {("a", leg): expected[a] for leg in LEGS}
+        check_option("--std=scala-library", "jvm", "a", oracle, base, results)
+    option(wrapped)
+    fails("dropped option", lambda: option(base))
+    fails("leaked option", lambda: option(wrapped | {"js": wrapped["jvm"]}))
+    fails("missing proof result", lambda: option({leg: wrapped[leg] for leg in ("jvm", "js")}))
 
     plant("missing record", {a: expected[a]}, "missing leg")
     save(path, ("status", "output"), expected)

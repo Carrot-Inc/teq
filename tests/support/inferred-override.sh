@@ -46,6 +46,19 @@ record() {
   mv "$step.exit.tmp" "$step.exit"
 }
 
+teq_leg() {
+  local binary=$1 src=$2 leg=$3 r=$4 d=$5
+  if [[ $leg == jvm ]]; then
+    record "$r/build" "$binary" compiler build "$src" --target jvm --std=scala-library --classpath "$sl" -o "$d/x.jar" --diagnostics "$r/build.diag.jsonl"
+    if [[ $(<"$r/build.exit") == 0 ]]; then record "$r/run" java -Xverify:all -cp "$d/x.jar:$sl" TeqMain; fi
+  elif [[ $leg == js ]]; then
+    record "$r/build" "$binary" compiler build "$src" -o "$d/x.js" --diagnostics "$r/build.diag.jsonl"
+    if [[ $(<"$r/build.exit") == 0 ]]; then record "$r/run" node "$d/x.js"; fi
+  else
+    record "$r/run" "$binary" interp "$src" --diagnostics "$r/run.diag.jsonl"
+  fi
+}
+
 run_cell() {
   local cell=$1 src=$out/$1.scala side leg d r
   for side in scalac base ${head:+head}; do
@@ -61,20 +74,23 @@ run_cell() {
           d=$d/classes
         fi
         if [[ $(<"$r/build.exit") == 0 ]]; then record "$r/run" java -Xverify:all -cp "$d:$lib" "$cell.run"; fi
-      elif [[ $leg == jvm ]]; then
-        record "$r/build" "${!side}" compiler build "$src" --target jvm --std=scala-library --classpath "$sl" -o "$d/x.jar" --diagnostics "$r/build.diag.jsonl"
-        if [[ $(<"$r/build.exit") == 0 ]]; then record "$r/run" java -Xverify:all -cp "$d/x.jar:$sl" TeqMain; fi
-      elif [[ $leg == js ]]; then
-        record "$r/build" "${!side}" compiler build "$src" -o "$d/x.js" --diagnostics "$r/build.diag.jsonl"
-        if [[ $(<"$r/build.exit") == 0 ]]; then record "$r/run" node "$d/x.js"; fi
       else
-        record "$r/run" "${!side}" interp "$src" --diagnostics "$r/run.diag.jsonl"
+        teq_leg "${!side}" "$src" "$leg" "$r" "$d"
       fi
     done
   done
 }
 
-export -f record run_cell
+wrappers=$(timeout 30 python3 -I "$helper" wrappers "$out" "$base")
+while IFS= read -r wrapper; do
+  for leg in jvm js interp; do
+    r=${wrapper%/*}/$leg
+    mkdir -p "$r"
+    teq_leg "$wrapper" "$out/${names[0]}.scala" "$leg" "$r" "$r"
+  done
+done <<< "$wrappers"
+
+export -f record teq_leg run_cell
 export base head out sl lib bootcp
 rc=0
 printf '%s\n' "${names[@]:first-1:last-first+1}" | timeout -k 3 310 xargs -P 4 -n 1 bash -eu -c 'run_cell "$1"' _ || rc=$?

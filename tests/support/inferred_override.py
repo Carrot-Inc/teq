@@ -2,6 +2,7 @@
 import itertools
 import json
 import re
+import shutil
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -10,6 +11,9 @@ from tempfile import TemporaryDirectory
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "board"))
 import dotty  # noqa: E402  (the tree's judge of a refusal; it puts tests/scala3-typing on the path)
 from harness import scalac_diagnostics  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from leg_options import proof_options, write_wrapper  # noqa: E402
 
 AXES = ("result", "member", "place", "recursion", "use", "conformance")
 RESULTS = ("equal", "wider", "inferred", "generic", "intersect")
@@ -131,8 +135,7 @@ def refusal(p, step, err, scalac):
     return f"{first.get('line')}:{first.get('column', first.get('col'))}: " + " / ".join(message), diags
 
 
-def observe(root, side, leg, cell):
-    p = root / "runs" / side / leg / cell
+def observe(p, side, leg):
     for step in (("run",) if leg == "interp" else ("build", "run")):
         try:
             status = (p / (step + ".exit")).read_text().splitlines()
@@ -195,6 +198,22 @@ def judge(out, expected, quiet=False):
     for cell in expected.keys() - rows.keys():
         issues[cell].append("missing manifest row")
 
+    sample = next(iter(rows), next(iter(expected)))
+    base = {leg: observe(out / "runs/base" / leg / sample, "base", leg) for leg in LEGS}
+    for option, (target, _) in proof_options(LEGS).items():
+        for leg in LEGS:
+            result = observe(out / "proof" / option / leg, "base", leg)
+            if leg == target:
+                proved = base[leg][0] != "panic" and result[0] == "panic"
+            else:
+                proved = result == base[leg]
+            if base[leg][0] == "not valid" or not proved:
+                if not quiet:
+                    print(f"inferred-override: a leg's option not proved: {option}, {leg}")
+                return 2
+        if not quiet:
+            print(f"inferred-override proof: {option}: {target} panic, other legs equal")
+
     sides = ["base"]
     if (out / "head.sha256").exists():
         sides.append("head")
@@ -211,7 +230,7 @@ def judge(out, expected, quiet=False):
     differences = []
     groups = Counter()
     for cell, axes in expected.items():
-        ref = observe(out, "scalac", "jvm", cell)
+        ref = observe(out / "runs/scalac/jvm" / cell, "scalac", "jvm")
         if ref[0] == "ran":
             nlines = 2 if axes[1] == "var" or axes[3] == "overload" else 1
             if len(ref[1].splitlines()) != nlines:
@@ -226,7 +245,7 @@ def judge(out, expected, quiet=False):
             oracles[group][ref[0]] += 1
         for leg in LEGS:
             for side in sides:
-                state, reason = verdict(ref, observe(out, side, leg, cell), str(out))
+                state, reason = verdict(ref, observe(out / "runs" / side / leg / cell, side, leg), str(out))
                 if cell in issues:
                     state, reason = "not valid", ", ".join(issues[cell])
                 if side == "base":
@@ -301,6 +320,25 @@ def selftest(tmp):
                 if leg != "interp":
                     plant(side, leg, cell, "build", 0)
                 plant(side, leg, cell, "run", 0, "4\n")
+        for option, (target, _) in proof_options(LEGS).items():
+            for leg in LEGS:
+                directory = out / "proof" / option / leg
+                shutil.copytree(out / "runs/base" / leg / names[0], directory)
+                if leg == target:
+                    (directory / ("run.exit" if leg == "interp" else "build.exit")).write_text("101\n")
+        proof = out / "proof/--std=scala-library"
+        for label, leg, status in (("dropped option", "jvm", "0"), ("leaked option", "js", "101"),
+                                   ("missing proof result", "js", None)):
+            path = proof / leg / "build.exit"
+            previous = path.read_text()
+            if status is None:
+                path.unlink()
+            else:
+                path.write_text(status + "\n")
+            if judge(out, expected, quiet=True) != 2:
+                raise ValueError(f"selftest missed {label}")
+            print(f"inferred-override selftest: {label} fails the run (2)")
+            path.write_text(previous)
         if judge(out, expected, quiet=True) != 0:
             raise ValueError("matching records rejected")
         _, _, line, col, msg = scalac_diagnostics(BOX)[0]
@@ -355,10 +393,13 @@ if __name__ == "__main__":
     verb, path = sys.argv[1], Path(sys.argv[2])
     if verb == "gen":
         gen(path)
+    elif verb == "wrappers":
+        for option, (_, condition) in proof_options(LEGS).items():
+            print(write_wrapper(path / "proof" / option, sys.argv[3], option, condition))
     elif verb == "selftest":
         selftest(path)
     elif verb == "judge":
         selftest(path / "tmp")
         sys.exit(judge(path, {cell_name(a): a for a in cells()}))
     else:
-        sys.exit("usage: inferred_override.py gen|judge|selftest <dir>")
+        sys.exit("usage: inferred_override.py gen|judge|selftest <dir> or wrappers <dir> <base teq>")
