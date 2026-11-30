@@ -52,7 +52,24 @@ pub struct Written {
 /// `None`); a file's path in the pickles is taken relative to `sourceroot`, as scalac's
 /// `-sourceroot` does.
 pub fn write_products(w: &mut Worker, owned: Option<&[bool]>, sourceroot: &std::path::Path) -> Written {
-    pickle::with_scala_names(|| write_products_now(w, owned, sourceroot))
+    let written = pickle::with_scala_names(|| write_products_now(w, owned, sourceroot));
+    census(&written);
+    written
+}
+
+/// `TEQ_BODIES_CENSUS=<file>`: each write's bodies by producer and the withheld ones by reason, appended to the file
+/// as `body<TAB><producer or reason><TAB><count>` rows, whichever build wrote them (a one-shot build or a session's).
+/// A census that cannot be written is said in one line on stderr; the build goes on and its exit is its own.
+fn census(written: &Written) {
+    let Some(path) = std::env::var_os("TEQ_BODIES_CENSUS") else { return };
+    let mut rows: Vec<(&String, &u32)> = written.bodies.iter().collect();
+    rows.sort();
+    let text: String = rows.iter().map(|(k, v)| format!("body\t{}\t{}\n", k, v)).collect();
+    use std::io::Write;
+    let wrote = std::fs::OpenOptions::new().create(true).append(true).open(&path).and_then(|mut f| f.write_all(text.as_bytes()));
+    if let Err(e) = wrote {
+        eprintln!("the bodies census could not be written to {}: {e}", std::path::Path::new(&path).display());
+    }
 }
 
 fn write_products_now(w: &mut Worker, owned: Option<&[bool]>, sourceroot: &std::path::Path) -> Written {

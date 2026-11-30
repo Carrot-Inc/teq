@@ -6,7 +6,7 @@
 //! Its switches, test-only, each an environment variable read where it acts:
 //! `TEQ_INIT_VIEW=<root> teq tasty <dir>` prints the view (tasty/cli.rs); `TEQ_INIT_VIEW_CLASSPATH` its class path's jars;
 //! `TEQ_INIT_VIEW_MEMBERS=<file>` the library classes whose trees it prints; `TEQ_INIT_VIEW_INVENTORY=<file>`, set
-//! for a compile (src/main.rs, beside `TEQ_BODIES_CENSUS`), writes the typed program's classes, which the view then
+//! for a compile (src/main.rs, after the products are written), writes the typed program's classes, which the view then
 //! reads to print a class of a withheld body `unavailable`.
 
 pub mod dump;

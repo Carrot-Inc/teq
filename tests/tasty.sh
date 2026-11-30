@@ -408,6 +408,25 @@ else
   said_fail "bodies census of the capture's programs and the probes"
   diff <(printf '%s\n' "$census_actual") tests/tasty/expected/bodies.census | head -10
 fi
+# A census that cannot be written (the variable names a directory) is said in one line on stderr, and the
+# build's exit and its products are those of the build without the variable.
+printf 'object CensusUnwritten {\n  val one: Int = 1\n}\n' > "$extra/census-unwritten.scala"
+mkdir -p "$extra/census-dir"
+timeout 60 "$teq" compiler check --products "$extra/census-plain" "$extra/census-unwritten.scala" > /dev/null 2> "$extra/census-plain.err"
+census_plain=$?
+TEQ_BODIES_CENSUS=$extra/census-dir timeout 60 "$teq" compiler check --products "$extra/census-unwritten" "$extra/census-unwritten.scala" > /dev/null 2> "$extra/census-unwritten.err"
+census_unwritten=$?
+census_line=$(cat "$extra/census-unwritten.err")
+census_said="the bodies census could not be written to $extra/census-dir: "
+if [ "$census_plain" -eq 0 ] && [ "$census_unwritten" -eq 0 ] && [ ! -s "$extra/census-plain.err" ] \
+   && [ "$(wc -l < "$extra/census-unwritten.err")" -eq 1 ] && [ "${census_line#"$census_said"}" != "$census_line" ] \
+   && [ -n "${census_line#"$census_said"}" ] && diff -r "$extra/census-plain" "$extra/census-unwritten" > /dev/null \
+   && [ -z "$(ls -A "$extra/census-dir")" ]; then
+  pass=$((pass + 1))
+else
+  fail=$((fail + 1))
+  said_fail "bodies census unwritten: exit $census_unwritten (without the variable $census_plain), stderr: $(head -2 "$extra/census-unwritten.err")"
+fi
 # The twin: the fixtures' sources compiled by teq's writer (`teq compiler check --products`) and every
 # pickle that has a fixture of its name printed beside scalac's, both by `teq tasty`; the
 # difference of the two printouts has to be what tests/tasty/twin/<name>.diff records, each

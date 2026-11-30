@@ -2946,15 +2946,6 @@ fn pickle_products(opts: &Options, typer: &mut typer::Typer) -> tasty::write::Wr
         eprintln!("{}", e);
         exit_failed(opts, 2);
     }
-    if let Some(path) = std::env::var_os("TEQ_BODIES_CENSUS") {
-        let mut rows: Vec<(&String, &u32)> = written.bodies.iter().collect();
-        rows.sort();
-        let text: String = rows.iter().map(|(k, v)| format!("body\t{}\t{}\n", k, v)).collect();
-        use std::io::Write;
-        if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
-            let _ = f.write_all(text.as_bytes());
-        }
-    }
     // The typed program's classes (`TEQ_INIT_VIEW_INVENTORY=<file>`, the initialization view's inventory, src/init):
     // one row per class the program's own sources write (a source definition, not dropped: no SAM closure's class,
     // no synthesized companion), its source path as given, its name and its name's offset. It reads the typed
