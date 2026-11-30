@@ -246,6 +246,7 @@ machine=(
   "qualified-super ./tests/qualified-super/check.sh"
   "numeric-operators ./tests/support/numeric-operators.sh --check"
   "members ./tests/members/run.sh"
+  "ref-form ./tests/ref-form.sh --workers 8"
   "box-ancestry ./tests/support/box-ancestry.sh --check"
   "getclass-receiver ./tests/support/getclass-receiver.sh --check"
   "inline-placeholder ./tests/support/inline-placeholder.sh --check"

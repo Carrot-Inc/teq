@@ -153,7 +153,7 @@ def write_board_list(suite, ran, failing, skipped, passed=None, partial=False, k
                 fh.write(rows[n] + "\n")
 
 
-def hold(suite, ran, failing, update=False, add=False, out=sys.stdout, marks=0, known=(), skipped=0, refresh_signals=False):
+def hold(suite, ran, failing, update=False, add=False, out=None, marks=0, known=(), skipped=0, refresh_signals=False):
     """Holds a run to the suite's list. `ran`: the names the run judged; `failing`: of them, those that failed,
     each with the first line of its difference. Whether the run is the list's, after what --update and --add
     changed. `marks`: how many of those that did not fail are no pass either (the board's `marks` verdict), for
@@ -205,7 +205,7 @@ def hold(suite, ran, failing, update=False, add=False, out=sys.stdout, marks=0, 
     return not fixed and not new and not signals
 
 
-def drop_stale(suite, speaks, update=False, add=False, partial=False, out=sys.stdout):
+def drop_stale(suite, speaks, update=False, add=False, partial=False, out=None):
     """The names of the suite's pending list and board list that no test in `speaks` is (the tests a whole run judged,
     or a piece's inventory): a deleted test's entry. Under --update or --add they leave both lists, said (the board
     list's rows when it is written); without, they are printed. Whether the lists name none, or were cleared."""
@@ -225,7 +225,7 @@ def drop_stale(suite, speaks, update=False, add=False, partial=False, out=sys.st
     return False
 
 
-def unrecorded(suite, names, out=sys.stdout):
+def unrecorded(suite, names, out=None):
     """The tests of a run with no row in the suite's board list (tests/board/suites/<suite>.tsv), printed with
     their names: a test the tree gained that no --update recorded, whether the pending list names it or not (only
     a run under --update or --add writes the board's rows). Whether every test of the run has its row."""

@@ -1,0 +1,49 @@
+case	class	read	cells	origin
+root-list	p/C	reference	rhs,arg	List
+root-nil	p/C	reference	rhs,arg	Nil
+root-println	p/C	eta-callee	rhs,arg	println
+root-some	p/C	reference	rhs,arg	Some
+package-inside	p/C	reference	rhs,arg	Q
+package-import	client/C	reference	rhs,arg	Q
+package-written	p/C	reference	rhs,arg	p.Q
+package-written-import	client/C	reference	rhs,arg	p.Q
+wildcard	p/C	reference	rhs,arg	x
+rename	p/C	reference	rhs,arg	y
+given	p/C	reference	rhs,arg	g
+inherited	p/C	reference	rhs,arg	x
+this	p/C	reference	rhs,arg	this.x
+qualified-this	p/C	reference	rhs,arg	C.this.x
+super	p/C	reference	rhs,arg	super.x
+local	p/C	reference	rhs,arg	x
+parameter	p/C	reference	rhs,arg	x
+local-call	p/C	reference	rhs,arg	x()
+module	p/C	reference	rhs,arg	O
+qualified-module	p/C	reference	rhs,arg	p.O
+nested-module	p/C	reference	rhs,arg	O.Inner
+select	p/C	reference	rhs,arg	O.x
+package-select	p/C	reference	rhs,arg	p.O.x
+package-object-select	p/C	reference	rhs,arg	p.`package`.x
+root-select	p/C	reference	rhs,arg	_root_.p.O.x
+stable-path	p/C	reference	rhs,arg	a.b.c
+enum-case	p/C	reference	rhs,arg	E.A
+case-object	p/C	reference	rhs,arg	K
+java-static	p/C	reference	rhs,arg	Math.PI
+call-import	p/C	references	rhs,arg	f(1)
+call-package	p/C	references	rhs,arg	pf(1)
+call-inherited	p/C	references	rhs,arg	m(1)
+call-path	p/C	references	rhs,arg	p.O.f(1)
+desugar-for	p/C	references	rhs,arg	for (a <- List(1)) yield a
+desugar-interpolation	p/C	references	rhs,arg	s"a${1}"
+desugar-case-apply	p/C	references	rhs,arg	P(1)
+desugar-case-copy	p/C	references	rhs,arg	P(1).copy()
+desugar-case-unapply	p/C	references	rhs,arg	(P(1): Any) match { case P(i) => i; case _ => 0 }
+desugar-extension	p/C	references	rhs,arg	1.twice
+desugar-context-bound	p/C	references	rhs,arg	O.g(1)
+desugar-given-alias	p/C	references	rhs,arg	summon[O.Tag]
+desugar-eta	p/C	references	rhs,arg	List(1).map(O.inc)
+defaults	p/C	body	a,b	Imported and selected defaulted method (C moved from d to p)
+instance-import	p/C	body	rhs,arg	Imported and selected instance member (C and D placed in p)
+param	p/C	body	a,b	Inline parameter accessor (C placed in p)
+partial	p/C	body	a,b	Imported and fully qualified package paths (C moved from client to p, O remains in p.q)
+paths	p/C	body	bare,selected,a,b	Imported, selected and fully qualified module paths in package p
+match-binders	p/C	body	rhs	Two extractor binders named i in the same value

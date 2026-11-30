@@ -28,6 +28,7 @@ status=0
 summary=()
 # lacking <log>: the first line of the log that says a check did not run for want of something (tests/gate.sh's rule)
 source <(sed -n '/^skips=/,/^lacking()/p' tests/gate.sh)
+skips+='|^client: NOT RUN$'
 logs=out/all
 mkdir -p "$logs"
 rm -f "$logs/times.txt"
@@ -170,6 +171,7 @@ suite kept-body-cut python3 tests/kept-body-cut/run.py
 # A kept body's lists of user-defined callees (tests/kept-body-lists/run.py): the generated programs over lean products
 # on two legs, held to scalac 3.8.4's answers and tests/pending/kept-body-lists.txt (mutants/controls.sh: its controls).
 suite kept-body-lists python3 tests/kept-body-lists/run.py
+suite ref-form      ./tests/ref-form.sh ${REF_FORM_CLIENT:+"$REF_FORM_CLIENT"}
 # The conformance board's rows (tests/board/dotty.py: dotty's own suites at the tag 3.8.4, each held to its list of
 # the tests expected to fail and to its committed list's verdicts), as four lines: the three longest rows one each,
 # every other row in the rest. They need dotty at the tag: SCALA3_TAG, else scala3-3.8.4 beside $SCALA3.

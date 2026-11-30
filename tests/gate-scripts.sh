@@ -152,7 +152,7 @@ cd "$(dirname "$0")/.." || exit 1
 # The units, in the order this script runs them: a group of cells, or one run of the gate's driver that its cells read.
 # A piece of them (--piece <k>/<n>; --pieces <n> lists them) runs its units alone, each building the trees it reads
 # (need_stand, need_driver); the gate deals the pieces as lines of their own (tests/gate.sh's `pieced`).
-suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-pieces board board-cap outcomes tools members-self tail; }
+suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-pieces board board-cap outcomes tools members-self ref-form-self tail; }
 ! pieces_option gate-scripts "$1" "$2" || shift 2
 pieces_refuse gate-scripts "$@"
 [ $# = 0 ] || { echo "tests/gate-scripts.sh: no argument $1" >&2; pieces_usage; }
@@ -3126,6 +3126,14 @@ piece_ran members-self
 check "members: the self-test refuses every planted record, compiler, recorder and table" "$work/members-self.log" \
   eval 'timeout 600 tests/members/run.sh --self-test > "$work/members-self.log" 2>&1 &&
     grep -q "^members self-test: missing rejected, .*, compiler and recorder plants passed; ran [1-9][0-9]* record plants against one collection, [1-9][0-9]* compiler and recorder plants through their wrappers, [1-9][0-9]* table plants$" "$work/members-self.log"'
+fi
+if piece_has ref-form-self; then
+piece_ran ref-form-self
+# tests/ref-form's judge on its planted records, compilers and recorder (tests/ref-form.sh --self-test): every record
+# plant refused with its exit, and the compiler and recorder plants passed.
+check "ref-form: the self-test refuses every planted record, compiler and recorder" "$work/ref-form-self.log" \
+  eval 'timeout 300 tests/ref-form.sh --workers 8 --self-test > "$work/ref-form-self.log" 2>&1 &&
+    grep -q "^self-test: clean control passed, [0-9]*/[0-9]* record plants rejected, compiler and recorder plants passed$" "$work/ref-form-self.log"'
 fi
 if piece_has tail; then
 piece_ran tail

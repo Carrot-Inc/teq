@@ -196,7 +196,7 @@ jobs:
             minutes: 30
             jars: true
           - group: corpus
-            suites: app planted asymptotics conversion-matrix kept-body-cut kept-body-lists workers
+            suites: app planted asymptotics conversion-matrix kept-body-cut kept-body-lists ref-form workers
             minutes: 25
             jars: true
           - group: watch

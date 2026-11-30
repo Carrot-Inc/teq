@@ -1,0 +1,150 @@
+# test	verdict	the other ways	the first line of the difference
+call-import/arg	fail	-	1 identifier with elidable prefix written as selection
+call-import/bytes	pass	-	
+call-import/rhs	fail	-	1 identifier with elidable prefix written as selection
+call-inherited/arg	fail	-	3 class-qualified this written as THIS
+call-inherited/bytes	pass	-	
+call-inherited/rhs	fail	-	3 class-qualified this written as THIS
+call-package/arg	fail	-	1 identifier with elidable prefix written as selection
+call-package/bytes	pass	-	
+call-package/rhs	fail	-	1 identifier with elidable prefix written as selection
+call-path/arg	fail	-	2 written selection hops collapsed
+call-path/bytes	pass	-	
+call-path/rhs	fail	-	2 written selection hops collapsed
+case-object/arg	pass	-	
+case-object/bytes	pass	-	
+case-object/rhs	pass	-	
+client/bytes	pass	-	
+client/control	pass	-	Typed(Ident("x"), TypeIdent("Int"))
+client/macro	fail	-	E007 Found: (2 : Int) Required: (1 : Int)
+client/ordinary	pass	-	
+defaults/a	fail	-	1 identifier with elidable prefix written as selection
+defaults/b	pass	-	
+defaults/bytes	pass	-	
+desugar-case-apply/arg	pass	-	
+desugar-case-apply/bytes	pass	-	
+desugar-case-apply/rhs	pass	-	
+desugar-case-copy/arg	fail	-	4 lifted temporary name
+desugar-case-copy/bytes	pass	-	
+desugar-case-copy/rhs	fail	-	4 lifted temporary name
+desugar-case-unapply/arg	pass	-	
+desugar-case-unapply/bytes	pass	-	
+desugar-case-unapply/rhs	pass	-	
+desugar-context-bound/arg	pass	-	
+desugar-context-bound/bytes	pass	-	
+desugar-context-bound/rhs	pass	-	
+desugar-eta/arg	fail	-	4 eta parameter name and List alias
+desugar-eta/bytes	pass	-	
+desugar-eta/rhs	fail	-	4 eta parameter name and List alias
+desugar-extension/arg	fail	-	1 identifier with elidable prefix written as selection
+desugar-extension/bytes	pass	-	
+desugar-extension/rhs	fail	-	1 identifier with elidable prefix written as selection
+desugar-for/arg	fail	-	4 List alias and missing map and closure references
+desugar-for/bytes	pass	-	
+desugar-for/rhs	fail	-	4 List alias and missing map and closure references
+desugar-given-alias/arg	fail	-	1 identifier with elidable prefix written as selection
+desugar-given-alias/bytes	pass	-	
+desugar-given-alias/rhs	fail	-	1 identifier with elidable prefix written as selection
+desugar-interpolation/arg	fail	-	2 written selection hops collapsed
+desugar-interpolation/bytes	pass	-	
+desugar-interpolation/rhs	fail	-	2 written selection hops collapsed
+enum-case/arg	pass	-	
+enum-case/bytes	pass	-	
+enum-case/rhs	pass	-	
+given/arg	fail	-	1 identifier with elidable prefix written as selection
+given/bytes	pass	-	
+given/rhs	fail	-	1 identifier with elidable prefix written as selection
+inherited/arg	fail	-	3 class-qualified this written as THIS
+inherited/bytes	pass	-	
+inherited/rhs	fail	-	3 class-qualified this written as THIS
+instance-import/arg	pass	-	
+instance-import/bytes	pass	-	
+instance-import/rhs	pass	-	
+java-static/arg	pass	-	
+java-static/bytes	pass	-	
+java-static/rhs	pass	-	
+local-call/arg	pass	-	
+local-call/bytes	pass	-	
+local-call/rhs	pass	-	
+local/arg	pass	-	
+local/bytes	pass	-	
+local/rhs	pass	-	
+match-binders/bytes	pass	-	
+match-binders/rhs	pass	-	
+module/arg	pass	-	
+module/bytes	pass	-	
+module/rhs	pass	-	
+nested-module/arg	fail	-	2 written selection hops collapsed
+nested-module/bytes	pass	-	
+nested-module/rhs	fail	-	2 written selection hops collapsed
+package-import/arg	fail	-	1 identifier with elidable prefix written as selection
+package-import/bytes	pass	-	
+package-import/rhs	fail	-	1 identifier with elidable prefix written as selection
+package-inside/arg	fail	-	1 identifier with elidable prefix written as selection
+package-inside/bytes	pass	-	
+package-inside/rhs	fail	-	1 identifier with elidable prefix written as selection
+package-object-select/arg	fail	-	2 written selection hops collapsed
+package-object-select/bytes	pass	-	
+package-object-select/rhs	fail	-	2 written selection hops collapsed
+package-select/arg	fail	-	2 written selection hops collapsed
+package-select/bytes	pass	-	
+package-select/rhs	fail	-	2 written selection hops collapsed
+package-written-import/arg	fail	-	2 written selection hops collapsed
+package-written-import/bytes	pass	-	
+package-written-import/rhs	fail	-	2 written selection hops collapsed
+package-written/arg	fail	-	2 written selection hops collapsed
+package-written/bytes	pass	-	
+package-written/rhs	fail	-	2 written selection hops collapsed
+param/a	pass	-	
+param/b	pass	-	
+param/bytes	pass	-	
+parameter/arg	pass	-	
+parameter/bytes	pass	-	
+parameter/rhs	pass	-	
+partial/a	fail	-	2 written selection hops collapsed
+partial/b	fail	-	2 written selection hops collapsed
+partial/bytes	pass	-	
+paths/a	fail	-	2 written selection hops collapsed
+paths/b	fail	-	2 written selection hops collapsed
+paths/bare	fail	-	1 identifier with elidable prefix written as selection
+paths/bytes	pass	-	
+paths/selected	pass	-	
+qualified-module/arg	fail	-	2 written selection hops collapsed
+qualified-module/bytes	pass	-	
+qualified-module/rhs	fail	-	2 written selection hops collapsed
+qualified-this/arg	fail	-	3 class-qualified this written as THIS
+qualified-this/bytes	pass	-	
+qualified-this/rhs	fail	-	3 class-qualified this written as THIS
+rename/arg	fail	-	1 identifier with elidable prefix written as selection
+rename/bytes	pass	-	
+rename/rhs	fail	-	1 identifier with elidable prefix written as selection
+root-list/arg	fail	-	4 scala package alias resolved to scala.collection.immutable
+root-list/bytes	pass	-	
+root-list/rhs	fail	-	4 scala package alias resolved to scala.collection.immutable
+root-nil/arg	fail	-	4 scala package alias resolved to scala.collection.immutable
+root-nil/bytes	pass	-	
+root-nil/rhs	fail	-	4 scala package alias resolved to scala.collection.immutable
+root-println/arg	fail	-	1 identifier with elidable prefix written as selection
+root-println/bytes	pass	-	
+root-println/rhs	fail	-	1 identifier with elidable prefix written as selection
+root-select/arg	fail	-	2 written selection hops collapsed
+root-select/bytes	pass	-	
+root-select/rhs	fail	-	2 written selection hops collapsed
+root-some/arg	pass	-	
+root-some/bytes	pass	-	
+root-some/rhs	pass	-	
+select/arg	pass	-	
+select/bytes	pass	-	
+select/rhs	pass	-	
+stable-path/arg	pass	-	
+stable-path/bytes	pass	-	
+stable-path/rhs	pass	-	
+super/arg	pass	-	
+super/bytes	pass	-	
+super/rhs	pass	-	
+this/arg	pass	-	
+this/bytes	pass	-	
+this/rhs	pass	-	
+wildcard/arg	fail	-	1 identifier with elidable prefix written as selection
+wildcard/bytes	pass	-	
+wildcard/rhs	fail	-	1 identifier with elidable prefix written as selection

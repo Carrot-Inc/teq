@@ -102,6 +102,12 @@ qualified-super@16 25
 members 28
 members@16 17
 members@guest -1
+# estimated: ref-form (tests/ref-form.sh --workers 8) on sixteen CPUs as the agent host's sixteen measured it (the
+# larger of two runs, 18 and 18 s, beside an implementer's builds), on eight by the kinds' ratio 1.63; kept off the
+# kind guest (-1) until a gate measures it there, as a line new to a kind is
+ref-form 30
+ref-form@16 18
+ref-form@guest -1
 # measured: box-ancestry, getclass-receiver and inline-placeholder's --check on a remote machine of eight CPUs and on
 # one of sixteen, two runs each, the slower rounded up (eight: 23.3, 15.2 and 8.2 s; sixteen: 21.7, 13.4 and 7.7 s)
 box-ancestry 24
