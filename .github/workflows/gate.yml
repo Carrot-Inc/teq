@@ -124,6 +124,10 @@ jobs:
             jars: true
             # The adaptation tables read dotty's compiler sources at the tag: the board's tagged checkout.
             board: true
+          - group: super-accessors
+            suites: super-accessors
+            minutes: 25
+            jars: true
           - group: qualified-super
             suites: qualified-super
             minutes: 15
@@ -282,6 +286,12 @@ jobs:
           export COURSIER_CACHE="$HOME/.cache/coursier/v1"
           timeout 900 bench/actions/jars.sh fetch
           timeout 300 bench/actions/jars.sh restore out/actions/built-jars.tgz
+      - if: matrix.group == 'super-accessors'
+        run: |
+          export COURSIER_CACHE="$HOME/.cache/coursier/v1"
+          for version in 2.13.18 3.8.4; do
+            timeout 180 scala-cli --power compile --server=false -S "$version" --workspace "$RUNNER_TEMP/warm-$version" tests/super-accessors/programs/generic/Library.scala
+          done
       - if: matrix.scala3
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

@@ -125,6 +125,7 @@ suite qualified-super ./tests/qualified-super/check.sh
 suite numeric-operators ./tests/support/numeric-operators.sh --check
 suite members ./tests/members/run.sh
 suite constant-val-reads ./tests/support/constant-val-reads.sh --check
+suite super-accessors ./tests/super-accessors/run.sh
 suite box-ancestry ./tests/support/box-ancestry.sh --check
 suite getclass-receiver ./tests/support/getclass-receiver.sh --check
 suite inline-placeholder ./tests/support/inline-placeholder.sh --check

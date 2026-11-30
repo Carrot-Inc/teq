@@ -1,0 +1,195 @@
+{"cell": "2.13.18/any_scala2/interp-jar", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["Member method equals of mixin trait T is missing a concrete super implementation in class C."]]}
+{"cell": "2.13.18/any_scala2/jvm", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["Member method equals of mixin trait T is missing a concrete super implementation in class C."]]}
+{"cell": "2.13.18/array_applied/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/array_bound_intersection/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": ["warning", "Client.scala", 2, 20, ["with as a type operator has been deprecated; use & instead", "This construct can be rewritten automatically under -rewrite -source 3.4-migration."]]}
+{"cell": "2.13.18/array_bound_singleton/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/array_bound_universal/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/array_intersection/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/array_value_class/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/bound_prefix/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/bound_singleton/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/bridge_scala2/interp-jar", "stage": "run", "status": 0, "output": "C>Calls>Mid\n", "diagnostic": null}
+{"cell": "2.13.18/bridge_scala2/jvm", "stage": "run", "status": 0, "output": "C>Calls>Mid\n", "diagnostic": null}
+{"cell": "2.13.18/constant/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/higher_kinded/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/java_raw/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/polymorphic_refinement/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/recursive_refinement/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/refined_implicit_method/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/refined_method/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/refinement/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "2.13.18/scala2/interp-jar", "stage": "run", "status": 0, "output": "field>Base\n", "diagnostic": null}
+{"cell": "2.13.18/scala2/jvm", "stage": "run", "status": 0, "output": "field>Base\n", "diagnostic": null}
+{"cell": "3.3.7/forwarded_lts/interp-jar", "stage": "run", "status": 0, "output": "Checks>Transforms\n", "diagnostic": null}
+{"cell": "3.3.7/forwarded_lts/jvm", "stage": "run", "status": 0, "output": "Checks>Transforms\n", "diagnostic": null}
+{"cell": "3.8.4/any/interp-jar", "stage": "run", "status": 0, "output": "true\ntrue\nfalse\ntrue\n", "diagnostic": null}
+{"cell": "3.8.4/any/interp-product", "stage": "run", "status": 0, "output": "true\ntrue\nfalse\ntrue\n", "diagnostic": null}
+{"cell": "3.8.4/any/interp-product-8", "stage": "run", "status": 0, "output": "true\ntrue\nfalse\ntrue\n", "diagnostic": null}
+{"cell": "3.8.4/any/interp-source", "stage": "run", "status": 0, "output": "true\ntrue\nfalse\ntrue\n", "diagnostic": null}
+{"cell": "3.8.4/any/jvm", "stage": "run", "status": 0, "output": "true\ntrue\nfalse\ntrue\n", "diagnostic": null}
+{"cell": "3.8.4/any/product-1", "stage": "run", "status": 0, "output": "true\ntrue\nfalse\ntrue\n", "diagnostic": null}
+{"cell": "3.8.4/any/product-8", "stage": "run", "status": 0, "output": "true\ntrue\nfalse\ntrue\n", "diagnostic": null}
+{"cell": "3.8.4/any/whole", "stage": "run", "status": 0, "output": "true\ntrue\nfalse\ntrue\n", "diagnostic": null}
+{"cell": "3.8.4/array_bound_intersection/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": ["warning", "Client.scala", 2, 20, ["with as a type operator has been deprecated; use & instead", "This construct can be rewritten automatically under -rewrite -source 3.4-migration."]]}
+{"cell": "3.8.4/array_intersection/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "3.8.4/array_value_class/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "3.8.4/bridge/interp-jar", "stage": "run", "status": 0, "output": "C>Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/bridge/interp-product", "stage": "run", "status": 0, "output": "C>Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/bridge/interp-product-8", "stage": "run", "status": 0, "output": "C>Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/bridge/interp-source", "stage": "run", "status": 0, "output": "C>Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/bridge/jvm", "stage": "run", "status": 0, "output": "C>Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/bridge/product-1", "stage": "run", "status": 0, "output": "C>Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/bridge/product-8", "stage": "run", "status": 0, "output": "C>Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/bridge/whole", "stage": "run", "status": 0, "output": "C>Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/deep/interp-jar", "stage": "run", "status": 0, "output": "T>A\n", "diagnostic": null}
+{"cell": "3.8.4/deep/interp-product", "stage": "run", "status": 0, "output": "T>A\n", "diagnostic": null}
+{"cell": "3.8.4/deep/interp-product-8", "stage": "run", "status": 0, "output": "T>A\n", "diagnostic": null}
+{"cell": "3.8.4/deep/interp-source", "stage": "run", "status": 0, "output": "T>A\n", "diagnostic": null}
+{"cell": "3.8.4/deep/jvm", "stage": "run", "status": 0, "output": "T>A\n", "diagnostic": null}
+{"cell": "3.8.4/deep/product-1", "stage": "run", "status": 0, "output": "T>A\n", "diagnostic": null}
+{"cell": "3.8.4/deep/product-8", "stage": "run", "status": 0, "output": "T>A\n", "diagnostic": null}
+{"cell": "3.8.4/deep/whole", "stage": "run", "status": 0, "output": "T>A\n", "diagnostic": null}
+{"cell": "3.8.4/fence/interp-jar", "stage": "run", "status": 0, "output": "loaded\n", "diagnostic": null}
+{"cell": "3.8.4/fence/jvm", "stage": "run", "status": 0, "output": "loaded\n", "diagnostic": null}
+{"cell": "3.8.4/forwarded/interp-jar", "stage": "run", "status": 0, "output": "Checks>Transforms\n", "diagnostic": null}
+{"cell": "3.8.4/forwarded/jvm", "stage": "run", "status": 0, "output": "Checks>Transforms\n", "diagnostic": null}
+{"cell": "3.8.4/generic/interp-jar", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/generic/interp-product", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/generic/interp-product-8", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/generic/interp-source", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/generic/jvm", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/generic/product-1", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/generic/product-8", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/generic/whole", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter/interp-jar", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter/interp-product", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter/interp-product-8", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter/interp-source", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter/jvm", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter/product-1", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter/product-8", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter/whole", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter_abstract/interp-jar", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter_abstract/interp-product", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter_abstract/interp-product-8", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter_abstract/interp-source", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter_abstract/jvm", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter_abstract/product-1", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter_abstract/product-8", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/getter_abstract/whole", "stage": "run", "status": 0, "output": "Calls>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/illegal_super/interp-jar", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["class C cannot be defined due to a conflict between its parents when", "implementing a super-accessor for foo in trait Narrow:", "", "1. One of its parent (Narrow) contains a call super.foo in its body,", "and when a super-call in a trait is written without an explicit parent", "listed in brackets, it is implemented by a generated super-accessor in", "the class that extends this trait based on the linearization order of", "the class.", "2. Because Wide comes before Narrow in the linearization", "order of C, and because Wide overrides foo,", "the super-accessor in C is implemented as a call to", "super[Wide].foo.", "3. However,", "accessors.illegal.X (the type of super[Wide].foo in C)", "is not a subtype of", "accessors.illegal.Y (the type of foo in trait Narrow).", "Hence, the super-accessor that needs to be generated in C", "is illegal.", "", "Here are two possible ways to resolve this:", "", "1. Change the linearization order of C such that", "Narrow comes before Wide.", "2. Alternatively, replace super.foo in the body of trait Narrow by a", "super-call to a specific parent, e.g. super[Base].foo"]]}
+{"cell": "3.8.4/illegal_super/interp-product", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["class C cannot be defined due to a conflict between its parents when", "implementing a super-accessor for foo in trait Narrow:", "", "1. One of its parent (Narrow) contains a call super.foo in its body,", "and when a super-call in a trait is written without an explicit parent", "listed in brackets, it is implemented by a generated super-accessor in", "the class that extends this trait based on the linearization order of", "the class.", "2. Because Wide comes before Narrow in the linearization", "order of C, and because Wide overrides foo,", "the super-accessor in C is implemented as a call to", "super[Wide].foo.", "3. However,", "accessors.illegal.X (the type of super[Wide].foo in C)", "is not a subtype of", "accessors.illegal.Y (the type of foo in trait Narrow).", "Hence, the super-accessor that needs to be generated in C", "is illegal.", "", "Here are two possible ways to resolve this:", "", "1. Change the linearization order of C such that", "Narrow comes before Wide.", "2. Alternatively, replace super.foo in the body of trait Narrow by a", "super-call to a specific parent, e.g. super[Base].foo"]]}
+{"cell": "3.8.4/illegal_super/interp-product-8", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["class C cannot be defined due to a conflict between its parents when", "implementing a super-accessor for foo in trait Narrow:", "", "1. One of its parent (Narrow) contains a call super.foo in its body,", "and when a super-call in a trait is written without an explicit parent", "listed in brackets, it is implemented by a generated super-accessor in", "the class that extends this trait based on the linearization order of", "the class.", "2. Because Wide comes before Narrow in the linearization", "order of C, and because Wide overrides foo,", "the super-accessor in C is implemented as a call to", "super[Wide].foo.", "3. However,", "accessors.illegal.X (the type of super[Wide].foo in C)", "is not a subtype of", "accessors.illegal.Y (the type of foo in trait Narrow).", "Hence, the super-accessor that needs to be generated in C", "is illegal.", "", "Here are two possible ways to resolve this:", "", "1. Change the linearization order of C such that", "Narrow comes before Wide.", "2. Alternatively, replace super.foo in the body of trait Narrow by a", "super-call to a specific parent, e.g. super[Base].foo"]]}
+{"cell": "3.8.4/illegal_super/interp-source", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["class C cannot be defined due to a conflict between its parents when", "implementing a super-accessor for foo in trait Narrow:", "", "1. One of its parent (Narrow) contains a call super.foo in its body,", "and when a super-call in a trait is written without an explicit parent", "listed in brackets, it is implemented by a generated super-accessor in", "the class that extends this trait based on the linearization order of", "the class.", "2. Because Wide comes before Narrow in the linearization", "order of C, and because Wide overrides foo,", "the super-accessor in C is implemented as a call to", "super[Wide].foo.", "3. However,", "accessors.illegal.X (the type of super[Wide].foo in C)", "is not a subtype of", "accessors.illegal.Y (the type of foo in trait Narrow).", "Hence, the super-accessor that needs to be generated in C", "is illegal.", "", "Here are two possible ways to resolve this:", "", "1. Change the linearization order of C such that", "Narrow comes before Wide.", "2. Alternatively, replace super.foo in the body of trait Narrow by a", "super-call to a specific parent, e.g. super[Base].foo"]]}
+{"cell": "3.8.4/illegal_super/jvm", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["class C cannot be defined due to a conflict between its parents when", "implementing a super-accessor for foo in trait Narrow:", "", "1. One of its parent (Narrow) contains a call super.foo in its body,", "and when a super-call in a trait is written without an explicit parent", "listed in brackets, it is implemented by a generated super-accessor in", "the class that extends this trait based on the linearization order of", "the class.", "2. Because Wide comes before Narrow in the linearization", "order of C, and because Wide overrides foo,", "the super-accessor in C is implemented as a call to", "super[Wide].foo.", "3. However,", "accessors.illegal.X (the type of super[Wide].foo in C)", "is not a subtype of", "accessors.illegal.Y (the type of foo in trait Narrow).", "Hence, the super-accessor that needs to be generated in C", "is illegal.", "", "Here are two possible ways to resolve this:", "", "1. Change the linearization order of C such that", "Narrow comes before Wide.", "2. Alternatively, replace super.foo in the body of trait Narrow by a", "super-call to a specific parent, e.g. super[Base].foo"]]}
+{"cell": "3.8.4/illegal_super/product-1", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["class C cannot be defined due to a conflict between its parents when", "implementing a super-accessor for foo in trait Narrow:", "", "1. One of its parent (Narrow) contains a call super.foo in its body,", "and when a super-call in a trait is written without an explicit parent", "listed in brackets, it is implemented by a generated super-accessor in", "the class that extends this trait based on the linearization order of", "the class.", "2. Because Wide comes before Narrow in the linearization", "order of C, and because Wide overrides foo,", "the super-accessor in C is implemented as a call to", "super[Wide].foo.", "3. However,", "accessors.illegal.X (the type of super[Wide].foo in C)", "is not a subtype of", "accessors.illegal.Y (the type of foo in trait Narrow).", "Hence, the super-accessor that needs to be generated in C", "is illegal.", "", "Here are two possible ways to resolve this:", "", "1. Change the linearization order of C such that", "Narrow comes before Wide.", "2. Alternatively, replace super.foo in the body of trait Narrow by a", "super-call to a specific parent, e.g. super[Base].foo"]]}
+{"cell": "3.8.4/illegal_super/product-8", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["class C cannot be defined due to a conflict between its parents when", "implementing a super-accessor for foo in trait Narrow:", "", "1. One of its parent (Narrow) contains a call super.foo in its body,", "and when a super-call in a trait is written without an explicit parent", "listed in brackets, it is implemented by a generated super-accessor in", "the class that extends this trait based on the linearization order of", "the class.", "2. Because Wide comes before Narrow in the linearization", "order of C, and because Wide overrides foo,", "the super-accessor in C is implemented as a call to", "super[Wide].foo.", "3. However,", "accessors.illegal.X (the type of super[Wide].foo in C)", "is not a subtype of", "accessors.illegal.Y (the type of foo in trait Narrow).", "Hence, the super-accessor that needs to be generated in C", "is illegal.", "", "Here are two possible ways to resolve this:", "", "1. Change the linearization order of C such that", "Narrow comes before Wide.", "2. Alternatively, replace super.foo in the body of trait Narrow by a", "super-call to a specific parent, e.g. super[Base].foo"]]}
+{"cell": "3.8.4/illegal_super/whole", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["class C cannot be defined due to a conflict between its parents when", "implementing a super-accessor for foo in trait Narrow:", "", "1. One of its parent (Narrow) contains a call super.foo in its body,", "and when a super-call in a trait is written without an explicit parent", "listed in brackets, it is implemented by a generated super-accessor in", "the class that extends this trait based on the linearization order of", "the class.", "2. Because Wide comes before Narrow in the linearization", "order of C, and because Wide overrides foo,", "the super-accessor in C is implemented as a call to", "super[Wide].foo.", "3. However,", "accessors.illegal.X (the type of super[Wide].foo in C)", "is not a subtype of", "accessors.illegal.Y (the type of foo in trait Narrow).", "Hence, the super-accessor that needs to be generated in C", "is illegal.", "", "Here are two possible ways to resolve this:", "", "1. Change the linearization order of C such that", "Narrow comes before Wide.", "2. Alternatively, replace super.foo in the body of trait Narrow by a", "super-call to a specific parent, e.g. super[Base].foo"]]}
+{"cell": "3.8.4/java_generic_array/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "3.8.4/javadefault/interp-jar", "stage": "run", "status": 0, "output": "T>J\n", "diagnostic": null}
+{"cell": "3.8.4/javadefault/jvm", "stage": "run", "status": 0, "output": "T>J\n", "diagnostic": null}
+{"cell": "3.8.4/lin/interp-source", "stage": "run", "status": 0, "output": "R>L>Base L>R>Base\n", "diagnostic": null}
+{"cell": "3.8.4/missing/interp-jar", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 16, ["Member method f of mixin trait T is missing a concrete super implementation in class C."]]}
+{"cell": "3.8.4/missing/interp-product", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 16, ["Member method f of mixin trait T is missing a concrete super implementation in class C."]]}
+{"cell": "3.8.4/missing/interp-product-8", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 16, ["Member method f of mixin trait T is missing a concrete super implementation in class C."]]}
+{"cell": "3.8.4/missing/interp-source", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 16, ["Member method f of mixin trait T is missing a concrete super implementation in class C."]]}
+{"cell": "3.8.4/missing/jvm", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 16, ["Member method f of mixin trait T is missing a concrete super implementation in class C."]]}
+{"cell": "3.8.4/missing/product-1", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 16, ["Member method f of mixin trait T is missing a concrete super implementation in class C."]]}
+{"cell": "3.8.4/missing/product-8", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 16, ["Member method f of mixin trait T is missing a concrete super implementation in class C."]]}
+{"cell": "3.8.4/missing/whole", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 16, ["Member method f of mixin trait T is missing a concrete super implementation in class C."]]}
+{"cell": "3.8.4/mix_owner/interp-jar", "stage": "run", "status": 0, "output": "M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_owner/interp-product", "stage": "run", "status": 0, "output": "M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_owner/interp-product-8", "stage": "run", "status": 0, "output": "M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_owner/interp-source", "stage": "run", "status": 0, "output": "M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_owner/jvm", "stage": "run", "status": 0, "output": "M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_owner/product-1", "stage": "run", "status": 0, "output": "M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_owner/product-8", "stage": "run", "status": 0, "output": "M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_owner/whole", "stage": "run", "status": 0, "output": "M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_same_name/interp-jar", "stage": "run", "status": 0, "output": "second.M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_same_name/interp-product", "stage": "run", "status": 0, "output": "second.M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_same_name/interp-product-8", "stage": "run", "status": 0, "output": "second.M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_same_name/interp-source", "stage": "run", "status": 0, "output": "second.M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_same_name/jvm", "stage": "run", "status": 0, "output": "second.M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_same_name/product-1", "stage": "run", "status": 0, "output": "second.M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_same_name/product-8", "stage": "run", "status": 0, "output": "second.M\n", "diagnostic": null}
+{"cell": "3.8.4/mix_same_name/whole", "stage": "run", "status": 0, "output": "second.M\n", "diagnostic": null}
+{"cell": "3.8.4/overload/interp-jar", "stage": "run", "status": 0, "output": "T>int\nT>string\n", "diagnostic": null}
+{"cell": "3.8.4/overload/interp-product", "stage": "run", "status": 0, "output": "T>int\nT>string\n", "diagnostic": null}
+{"cell": "3.8.4/overload/interp-product-8", "stage": "run", "status": 0, "output": "T>int\nT>string\n", "diagnostic": null}
+{"cell": "3.8.4/overload/interp-source", "stage": "run", "status": 0, "output": "T>int\nT>string\n", "diagnostic": null}
+{"cell": "3.8.4/overload/jvm", "stage": "run", "status": 0, "output": "T>int\nT>string\n", "diagnostic": null}
+{"cell": "3.8.4/overload/product-1", "stage": "run", "status": 0, "output": "T>int\nT>string\n", "diagnostic": null}
+{"cell": "3.8.4/overload/product-8", "stage": "run", "status": 0, "output": "T>int\nT>string\n", "diagnostic": null}
+{"cell": "3.8.4/overload/whole", "stage": "run", "status": 0, "output": "T>int\nT>string\n", "diagnostic": null}
+{"cell": "3.8.4/polymorphic_refinement/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "3.8.4/qual/interp-source", "stage": "run", "status": 0, "output": "Z>L>Base|R>L>Base\n", "diagnostic": null}
+{"cell": "3.8.4/qualified/interp-jar", "stage": "run", "status": 0, "output": "T>B>A\n", "diagnostic": null}
+{"cell": "3.8.4/qualified/interp-product", "stage": "run", "status": 0, "output": "T>B>A\n", "diagnostic": null}
+{"cell": "3.8.4/qualified/interp-product-8", "stage": "run", "status": 0, "output": "T>B>A\n", "diagnostic": null}
+{"cell": "3.8.4/qualified/interp-source", "stage": "run", "status": 0, "output": "T>B>A\n", "diagnostic": null}
+{"cell": "3.8.4/qualified/jvm", "stage": "run", "status": 0, "output": "T>B>A\n", "diagnostic": null}
+{"cell": "3.8.4/qualified/product-1", "stage": "run", "status": 0, "output": "T>B>A\n", "diagnostic": null}
+{"cell": "3.8.4/qualified/product-8", "stage": "run", "status": 0, "output": "T>B>A\n", "diagnostic": null}
+{"cell": "3.8.4/qualified/whole", "stage": "run", "status": 0, "output": "T>B>A\n", "diagnostic": null}
+{"cell": "3.8.4/recursive_refinement/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "3.8.4/refined_implicit_method/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "3.8.4/refined_method/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "3.8.4/refinement/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "3.8.4/stack/interp-jar", "stage": "run", "status": 0, "output": "Three>Two>One>Base\n", "diagnostic": null}
+{"cell": "3.8.4/stack/interp-product", "stage": "run", "status": 0, "output": "Three>Two>One>Base\n", "diagnostic": null}
+{"cell": "3.8.4/stack/interp-product-8", "stage": "run", "status": 0, "output": "Three>Two>One>Base\n", "diagnostic": null}
+{"cell": "3.8.4/stack/interp-source", "stage": "run", "status": 0, "output": "Three>Two>One>Base\n", "diagnostic": null}
+{"cell": "3.8.4/stack/jvm", "stage": "run", "status": 0, "output": "Three>Two>One>Base\n", "diagnostic": null}
+{"cell": "3.8.4/stack/product-1", "stage": "run", "status": 0, "output": "Three>Two>One>Base\n", "diagnostic": null}
+{"cell": "3.8.4/stack/product-8", "stage": "run", "status": 0, "output": "Three>Two>One>Base\n", "diagnostic": null}
+{"cell": "3.8.4/stack/whole", "stage": "run", "status": 0, "output": "Three>Two>One>Base\n", "diagnostic": null}
+{"cell": "3.8.4/super_value/interp-jar", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["parent trait Calls has a super call which binds to the value accessors.value.Value.f. Super calls can only target methods."]]}
+{"cell": "3.8.4/super_value/interp-product", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["parent trait Calls has a super call which binds to the value accessors.value.Value.f. Super calls can only target methods."]]}
+{"cell": "3.8.4/super_value/interp-product-8", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["parent trait Calls has a super call which binds to the value accessors.value.Value.f. Super calls can only target methods."]]}
+{"cell": "3.8.4/super_value/interp-source", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["parent trait Calls has a super call which binds to the value accessors.value.Value.f. Super calls can only target methods."]]}
+{"cell": "3.8.4/super_value/jvm", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["parent trait Calls has a super call which binds to the value accessors.value.Value.f. Super calls can only target methods."]]}
+{"cell": "3.8.4/super_value/product-1", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["parent trait Calls has a super call which binds to the value accessors.value.Value.f. Super calls can only target methods."]]}
+{"cell": "3.8.4/super_value/product-8", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["parent trait Calls has a super call which binds to the value accessors.value.Value.f. Super calls can only target methods."]]}
+{"cell": "3.8.4/super_value/whole", "stage": "compile", "status": 1, "output": "", "diagnostic": ["error", "Client.scala", 3, 7, ["parent trait Calls has a super call which binds to the value accessors.value.Value.f. Super calls can only target methods."]]}
+{"cell": "3.8.4/targetname/interp-jar", "stage": "run", "status": 0, "output": "T>Base\n", "diagnostic": null}
+{"cell": "3.8.4/targetname/interp-product", "stage": "run", "status": 0, "output": "T>Base\n", "diagnostic": null}
+{"cell": "3.8.4/targetname/interp-product-8", "stage": "run", "status": 0, "output": "T>Base\n", "diagnostic": null}
+{"cell": "3.8.4/targetname/interp-source", "stage": "run", "status": 0, "output": "T>Base\n", "diagnostic": null}
+{"cell": "3.8.4/targetname/jvm", "stage": "run", "status": 0, "output": "T>Base\n", "diagnostic": null}
+{"cell": "3.8.4/targetname/product-1", "stage": "run", "status": 0, "output": "T>Base\n", "diagnostic": null}
+{"cell": "3.8.4/targetname/product-8", "stage": "run", "status": 0, "output": "T>Base\n", "diagnostic": null}
+{"cell": "3.8.4/targetname/whole", "stage": "run", "status": 0, "output": "T>Base\n", "diagnostic": null}
+{"cell": "3.8.4/this_type/interp-jar", "stage": "run", "status": 0, "output": "Parent\n", "diagnostic": null}
+{"cell": "3.8.4/this_type/interp-product", "stage": "run", "status": 0, "output": "Parent\n", "diagnostic": null}
+{"cell": "3.8.4/this_type/interp-product-8", "stage": "run", "status": 0, "output": "Parent\n", "diagnostic": null}
+{"cell": "3.8.4/this_type/interp-source", "stage": "run", "status": 0, "output": "Parent\n", "diagnostic": null}
+{"cell": "3.8.4/this_type/jvm", "stage": "run", "status": 0, "output": "Parent\n", "diagnostic": null}
+{"cell": "3.8.4/this_type/product-1", "stage": "run", "status": 0, "output": "Parent\n", "diagnostic": null}
+{"cell": "3.8.4/this_type/product-8", "stage": "run", "status": 0, "output": "Parent\n", "diagnostic": null}
+{"cell": "3.8.4/this_type/whole", "stage": "run", "status": 0, "output": "Parent\n", "diagnostic": null}
+{"cell": "3.8.4/twice/interp-product", "stage": "run", "status": 0, "output": "Twice>Stack>Mid>Base\n", "diagnostic": null}
+{"cell": "3.8.4/twice/interp-product-8", "stage": "run", "status": 0, "output": "Twice>Stack>Mid>Base\n", "diagnostic": null}
+{"cell": "3.8.4/twice/interp-source", "stage": "run", "status": 0, "output": "Twice>Stack>Mid>Base\n", "diagnostic": null}
+{"cell": "3.8.4/twice/product-1", "stage": "run", "status": 0, "output": "Twice>Stack>Mid>Base\n", "diagnostic": null}
+{"cell": "3.8.4/twice/product-8", "stage": "run", "status": 0, "output": "Twice>Stack>Mid>Base\n", "diagnostic": null}
+{"cell": "3.8.4/twice/whole", "stage": "run", "status": 0, "output": "Twice>Stack>Mid>Base\n", "diagnostic": null}
+{"cell": "3.8.4/twins/interp-jar", "stage": "run", "status": 0, "output": "Mid.int,Base.string\n", "diagnostic": null}
+{"cell": "3.8.4/twins/interp-product", "stage": "run", "status": 0, "output": "Mid.int,Base.string\n", "diagnostic": null}
+{"cell": "3.8.4/twins/interp-product-8", "stage": "run", "status": 0, "output": "Mid.int,Base.string\n", "diagnostic": null}
+{"cell": "3.8.4/twins/interp-source", "stage": "run", "status": 0, "output": "Mid.int,Base.string\n", "diagnostic": null}
+{"cell": "3.8.4/twins/jvm", "stage": "run", "status": 0, "output": "Mid.int,Base.string\n", "diagnostic": null}
+{"cell": "3.8.4/twins/product-1", "stage": "run", "status": 0, "output": "Mid.int,Base.string\n", "diagnostic": null}
+{"cell": "3.8.4/twins/product-8", "stage": "run", "status": 0, "output": "Mid.int,Base.string\n", "diagnostic": null}
+{"cell": "3.8.4/twins/whole", "stage": "run", "status": 0, "output": "Mid.int,Base.string\n", "diagnostic": null}
+{"cell": "3.8.4/two/interp-source", "stage": "run", "status": 0, "output": "C>B>A\n", "diagnostic": null}
+{"cell": "3.8.4/twojars/interp-jar", "stage": "run", "status": 0, "output": "T>Parent\n", "diagnostic": null}
+{"cell": "3.8.4/twojars/jvm", "stage": "run", "status": 0, "output": "T>Parent\n", "diagnostic": null}
+{"cell": "3.8.4/union/jvm", "stage": "run", "status": 0, "output": "left,right\n", "diagnostic": null}
+{"cell": "3.8.4/valueclass/interp-jar", "stage": "run", "status": 0, "output": "T>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/valueclass/interp-product", "stage": "run", "status": 0, "output": "T>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/valueclass/interp-product-8", "stage": "run", "status": 0, "output": "T>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/valueclass/interp-source", "stage": "run", "status": 0, "output": "T>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/valueclass/jvm", "stage": "run", "status": 0, "output": "T>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/valueclass/product-1", "stage": "run", "status": 0, "output": "T>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/valueclass/product-8", "stage": "run", "status": 0, "output": "T>Mid\n", "diagnostic": null}
+{"cell": "3.8.4/valueclass/whole", "stage": "run", "status": 0, "output": "T>Mid\n", "diagnostic": null}

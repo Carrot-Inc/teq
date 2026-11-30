@@ -108,6 +108,11 @@ members@guest -1
 ref-form 30
 ref-form@16 18
 ref-form@guest -1
+# measured: super-accessors/run.sh --sample (55 legs, the twins' product leg among them) by the wall on quiet pool machines at
+# load under 2: eight CPUs 34.0 s, sixteen 25.7 s, rounded up
+super-accessors 34
+super-accessors@16 26
+super-accessors@guest -1
 # measured: box-ancestry, getclass-receiver and inline-placeholder's --check on a remote machine of eight CPUs and on
 # one of sixteen, two runs each, the slower rounded up (eight: 23.3, 15.2 and 8.2 s; sixteen: 21.7, 13.4 and 7.7 s)
 box-ancestry 24
