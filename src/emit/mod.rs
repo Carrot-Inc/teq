@@ -1,3 +1,5 @@
+mod admit;
+pub use admit::{admit, Admitted, Diagnostics, Entry};
 mod defaults;
 mod expr;
 pub(crate) mod layout;
@@ -430,11 +432,12 @@ pub fn emit(
     types: &TypeStore,
     interner: &Interner,
     array_seq: Option<ClassId>,
-    reach: &reach::Reach,
+    admitted: Admitted<'_>,
     split: Option<Split>,
     options: Options<'_>,
     mut cache: Option<&mut Cache>,
 ) -> (Output, Option<String>) {
+    let reach: &reach::Reach = &admitted;
     let mut lap = crate::measure::Lap::begin(crate::measure::Pass::Emit);
     let Options { release, size_report, outline } = options;
     let report_files = size_report;

@@ -2628,6 +2628,7 @@ cases/new_without_parents	pass	-
 cases/newtype_intersection_erasure	pass	-	
 cases/nil_equals_empty_seq	pass	-	
 cases/nio_byte_order	pass	-	
+cases/no_such_method_error	pass	-	
 cases/nonlocal_return_lambda	pass	-	
 cases/nowarn_demanded_body	pass	-	
 cases/null_basics	pass	-	

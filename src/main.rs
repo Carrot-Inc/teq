@@ -2259,56 +2259,66 @@ fn compile() -> i32 {
         leave(0);
     }
 
-    if typer.prog.main.is_none() && typer.prog.js_exports.is_empty() && !(opts.all_mains && opts.command == "build") {
-        save_jar_caches(&mut typer);
-        eprintln!("error: the program has no entry point: an object or a package with `def main(args: Array[String]): Unit`, a `@main` method or an `@jsExport`");
-        answer_failure(&opts);
-        std::process::exit(1);
-    }
-    let array_seq = typer.on_thread(|w| w.array_seq_class());
-    // The accessors of the inline bodies the products pickle, which the class files carry for a
-    // scalac downstream that expands a body: made before the reach.
-    if opts.jvm && opts.products.is_some() {
-        typer.on_thread(|w| {
-            let owned: Vec<bool> = w.prog.capture.as_deref().map(|c| c.owned.clone()).unwrap_or_default();
-            w.add_inline_accessors(&|f| owned.get(f.0 as usize).copied().unwrap_or(false))
-        });
-    }
-    let js_visible = opts.release && !opts.jvm;
-    // The JVM's method names by `@targetName`, resolved before the reach: resolving an annotation
-    // may enter its class, which the reach's tables then cover (`Worker::source_target_names`).
-    let source_target_names = if opts.jvm { typer.on_thread(|w| w.source_target_names()) } else { intern::FxMap::default() };
-    let t_compute = Instant::now();
-    let mut reach = typer.on_thread(|w| emit::reach::compute(w, array_seq, js_visible));
-    // The calls the walk refused (`Reach::unexpanded`) are the program's compile errors.
-    for (file, span, message) in std::mem::take(&mut reach.unexpanded) {
-        typer.diags.error(file, span, message);
-    }
-    let t_reach = Instant::now();
-    let t_computed = t_reach;
-    if opts.profile && !opts.classpath.is_empty() {
-        typer.on_thread(|w| print_profile(w, t_reach - t_parse, opts.profile_json.as_deref()));
-    }
-    typer.report_reached_library(&reach);
-    // The bodies of the standard library and of the libraries on the classpath are typed as
-    // the program reaches them.
-    if typer.diags.has_errors() {
-        save_jar_caches(&mut typer);
-        eprint!("{}", typer.report_new_diags().0);
-        if opts.timings || typer.loaded.as_ref().is_some_and(|loaded| !loaded.bodies.misses.is_empty()) {
-            eprintln!("{}", loaded_report(&typer).render());
+    let entry = if opts.all_mains && opts.command == "build" { emit::Entry::Optional } else { emit::Entry::Required };
+    let mut source_target_names = intern::FxMap::default();
+    let mut walked = None;
+    let mut t_compute = t_type;
+    let mut t_computed = t_type;
+    let result = emit::admit(&mut typer.w, |w| {
+        let array_seq = typer::thread::run(|| w.array_seq_class());
+        // The JVM products' inline accessors and target names precede the walk, whose tables cover them.
+        if opts.jvm && opts.products.is_some() {
+            typer::thread::run(|| {
+                let owned: Vec<bool> = w.prog.capture.as_deref().map(|c| c.owned.clone()).unwrap_or_default();
+                w.add_inline_accessors(&|f| owned.get(f.0 as usize).copied().unwrap_or(false))
+            });
         }
-        answer_failure(&opts);
-        std::process::exit(1);
-    }
+        if opts.jvm {
+            source_target_names = typer::thread::run(|| w.source_target_names());
+        }
+        t_compute = Instant::now();
+        let reach = typer::thread::run(|| emit::reach::compute(w, array_seq, opts.release && !opts.jvm));
+        t_computed = Instant::now();
+        if opts.profile && !opts.classpath.is_empty() {
+            typer::thread::run(|| print_profile(w, t_computed - t_parse, opts.profile_json.as_deref()));
+        }
+        walked.insert(reach)
+    }, entry);
+    let admission = match result {
+        Err(emit::Diagnostics::Entry(message)) => {
+            save_jar_caches(&mut typer);
+            eprintln!("error: {}", message);
+            answer_failure(&opts);
+            std::process::exit(1);
+        }
+        Err(emit::Diagnostics::Reached(_)) => {
+            save_jar_caches(&mut typer);
+            eprint!("{}", typer.report_new_diags().0);
+            if opts.timings || typer.loaded.as_ref().is_some_and(|loaded| !loaded.bodies.misses.is_empty()) {
+                eprintln!("{}", loaded_report(&typer).render());
+            }
+            answer_failure(&opts);
+            std::process::exit(1);
+        }
+        Err(emit::Diagnostics::Collisions(messages)) => Err(messages),
+        Ok(admitted) => Ok(admitted),
+    };
     typer.on_thread(|_| measure::flush(0));
     // The writing counts with the reach, which read the jars; the report says what it took.
     let t_cache = Instant::now();
     save_jar_caches(&mut typer);
     let cache_time = t_cache.elapsed();
-    let t_reach = t_reach + cache_time;
+    let t_reach = t_computed + cache_time;
     let mut report = loaded_report(&typer);
     measure::report_parts(&mut report, measure::Pass::Reach, t_computed - t_compute, &[("before the walk", t_compute - t_type), ("jar caches written", cache_time)]);
+    let mut admitted = admission.unwrap_or_else(|messages| {
+        for msg in &messages {
+            eprintln!("error: {}", msg);
+        }
+        source::errors_found(messages.len());
+        answer_failure(&opts);
+        std::process::exit(1)
+    });
     if opts.jvm {
         let array_seq = typer.on_thread(|w| w.array_seq_class());
         typer.rank_files();
@@ -2317,21 +2327,11 @@ fn compile() -> i32 {
             let written = pickle_products(&opts, &mut typer);
             (written, t.elapsed())
         });
-        reach.cover(typer.w.syms.classes.len(), typer.w.syms.syms.len());
+        admitted.cover(typer.w.syms.classes.len(), typer.w.syms.syms.len());
         let unit_file = unit_files(typer.w.files.len(), &blocks_of);
-        build_jvm(&opts, typer.w, array_seq, &reach, &source_target_names, lines, [t_start, t_read, t_parse, t_type, t_reach], &asts, report, products, &unit_file);
+        build_jvm(&opts, typer.w, array_seq, &admitted, &source_target_names, lines, [t_start, t_read, t_parse, t_type, t_reach], &asts, report, products, &unit_file);
     }
     let array_seq = typer.on_thread(|w| w.array_seq_class());
-    typer.rank_files();
-    let collisions = typer.product_name_collisions(&reach.classes);
-    if !collisions.is_empty() {
-        for c in &collisions {
-            eprintln!("error: {}", c);
-        }
-        source::errors_found(collisions.len());
-        answer_failure(&opts);
-        std::process::exit(1);
-    }
     let all_sources = typer.all_sources();
     // The writers' match plans, made from the patterns once reach and every other typing are done (`tir::matcher::prepare`).
     tir::matcher::prepare(&mut typer.w.prog);
@@ -2342,7 +2342,7 @@ fn compile() -> i32 {
         .map(|_| emit::Split { files: files.as_slice(), file_pkgs: file_pkgs.own(), module_per_file: &opts.module_per_file, hot: opts.hot });
     let options = emit::Options { release: opts.release, size_report: opts.size_report.then(|| all_sources.as_slice()), outline: !opts.no_outline };
     let t_emit_start = Instant::now();
-    let (mut output, size_report) = emit::emit(&prog, &syms, &types, &interner, array_seq, &reach, split, options, None);
+    let (mut output, size_report) = emit::emit(&prog, &syms, &types, &interner, array_seq, admitted, split, options, None);
     let t_emit = Instant::now();
     measure::report_parts(&mut report, measure::Pass::Emit, t_emit - t_emit_start, &[("before the emit", (t_emit_start - t_computed).saturating_sub(cache_time))]);
 
@@ -2672,7 +2672,7 @@ fn with_jvm_input<R>(
     opts: &Options,
     typer: &mut typer::Worker,
     array_seq: Option<types::ClassId>,
-    reach: &emit::reach::Reach,
+    reach: &emit::Admitted<'_>,
     source_target_names: &intern::FxMap<types::SymId, intern::Name>,
     asts: &Asts,
     all_sources: &[SourceFile],
@@ -2730,7 +2730,7 @@ fn build_jvm(
     opts: &Options,
     mut typer: typer::Worker,
     array_seq: Option<types::ClassId>,
-    reach: &emit::reach::Reach,
+    reach: &emit::Admitted<'_>,
     source_target_names: &intern::FxMap<types::SymId, intern::Name>,
     lines: usize,
     t: [Instant; 5],
@@ -3755,7 +3755,7 @@ pub(crate) fn with_jvm_output_planted<R: Send>(
         let array_seq = typer.on_thread(|w| w.array_seq_class());
         let source_target_names = typer.on_thread(|w| w.source_target_names());
         let mut reach = typer.on_thread(|w| emit::reach::compute(w, array_seq, false));
-        assert!(reach.unexpanded.is_empty() && !typer.diags.has_errors(), "the test's program types and reaches");
+        let mut reach = emit::admit(&mut typer.w, |_| &mut reach, emit::Entry::Optional).ok().expect("the test's program types and reaches");
         typer.rank_files();
         reach.cover(typer.w.syms.classes.len(), typer.w.syms.syms.len());
         let all_sources = typer.w.all_sources();

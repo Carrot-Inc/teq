@@ -14,6 +14,13 @@ pub fn for_map_mark() -> bool {
     *PLANT.get_or_init(|| std::env::var_os("TEQ_PLANT_FOR_MAP_MARK").is_some_and(|v| v == "1"))
 }
 
+/// `TEQ_PLANT_ADMIT=entry|java|collision` omits that check before emitting; `full-build` keeps a session's
+/// state after a refused build instead of typing the next build from the start.
+pub fn skip_admission() -> Option<&'static str> {
+    static SKIP: OnceLock<Option<String>> = OnceLock::new();
+    SKIP.get_or_init(|| std::env::var("TEQ_PLANT_ADMIT").ok()).as_deref()
+}
+
 pub fn percent() -> Option<u64> {
     static PERCENT: OnceLock<Option<u64>> = OnceLock::new();
     *PERCENT.get_or_init(|| std::env::var("TEQ_BENCH_SLOW").ok().and_then(|v| v.parse().ok()).filter(|&p| p > 0))

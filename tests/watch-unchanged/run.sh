@@ -10,7 +10,7 @@ if [[ ${1:-} != --record ]]; then
   fi
   printf '%s\n' "$report"
   counts='watch-unchanged self-test: '
-  for kind in diagnostic ended fresh listed-table listing missing-binary observation option panic racy record run shared-js signal silence timeout; do
+  for kind in admission diagnostic ended fresh listed-table listing missing-binary observation option panic racy record run shared-js signal silence timeout; do
     counts+="$kind [1-9][0-9]*, "
   done
   if ! [[ ${report##*$'\n'} =~ ^${counts%, }$ ]]; then

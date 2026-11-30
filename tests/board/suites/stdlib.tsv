@@ -2642,6 +2642,7 @@ new_without_parents	fail	-	RangeError: Maximum call stack size exceeded
 newtype_intersection_erasure	pass	-	
 nil_equals_empty_seq	pass	-	
 nio_byte_order	pass	-	
+no_such_method_error	pass	-	
 nonlocal_return_lambda	pass	-	
 nowarn_demanded_body	pass	-	
 null_basics	pass	-	

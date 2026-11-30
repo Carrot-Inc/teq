@@ -29,7 +29,6 @@ mod write;
 
 use crate::ast::mods;
 use crate::emit::layout::Layout;
-use crate::emit::reach::Reach;
 use crate::intern::{FxMap, Interner};
 use crate::source::{FileId, SourceFile, Span};
 use crate::symbols::*;
@@ -46,7 +45,7 @@ pub struct Input<'a> {
     /// The type variables' instances, every worker's (`TVars`).
     pub insts: &'a crate::typer::TVars,
     pub interner: &'a Interner,
-    pub reach: &'a Reach,
+    pub reach: &'a crate::emit::Admitted<'a>,
     pub array_seq: Option<ClassId>,
     pub sources: &'a [SourceFile],
     pub file_pkgs: &'a [PkgId],

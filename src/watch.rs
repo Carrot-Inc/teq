@@ -289,6 +289,8 @@ struct Report {
     ms: Timings,
     incremental: bool,
     fallback: Option<String>,
+    /// The admission (`emit::admit`) refused the build: the next build is a full one.
+    refused: bool,
     retyped: Vec<String>,
     errors: Vec<String>,
     warnings: Vec<String>,
@@ -794,7 +796,8 @@ pub fn run(opts: &Options) -> ! {
             } else if t.merge_failed {
                 // The merge's check refused the merged program: its
                 // error is the build's answer, nothing reads the program, and the next build is a
-                // full one.
+                // full one. So does a build the admission refused (`emit::admit`): what it typed and
+                // reached is nothing a later answer may read.
                 report.ms.type_check = t_type.elapsed() + opening;
                 check_report(&t, &sources, opts, &mut report);
             } else {
@@ -826,6 +829,8 @@ pub fn run(opts: &Options) -> ! {
             crate::typer::thread::run(crate::interp::dispose);
         }
         let mut modules_written = report.modules;
+        let mut needs_emit = written.is_empty();
+        let mut refused = false;
         // What the session holds with nothing dead in it, and what queries demanded of the std
         // since (`Worker::demand_std_document`), which is no dead record either.
         let mut baseline = account();
@@ -973,6 +978,14 @@ pub fn run(opts: &Options) -> ! {
                 }
                 break Some(format!("the products of {} changed", dir));
             }
+            if refused {
+                for (i, text, mtime) in changed {
+                    sources.set_text(n_std + i, text);
+                    entries[i].mtime = mtime;
+                    entries[i].reparse = true;
+                }
+                break Some("the last build was refused before it emitted".to_string());
+            }
             for &i in &pending {
                 if !changed.iter().any(|(j, _, _)| *j == i) {
                     // From the text as it stands now (a newer or malformed text is what counts).
@@ -1004,9 +1017,10 @@ pub fn run(opts: &Options) -> ! {
                     if opts.jvm {
                         report.diagnostics = Some(render_check(&t.diags, &diag_files(t, &sources)));
                     }
-                } else if matches!(target, Target::Js(_) | Target::JsFile(_)) && written.is_empty() {
-                    // The last build could not be written: this one writes it.
+                } else if matches!(target, Target::Js(_) | Target::JsFile(_)) && needs_emit {
+                    // The last build did not emit these inputs. Older output can still be on disk.
                     if finish(t, &sources, &asts, &target, opts, &mut report, &mut written, &mut emit_cache, &mut jvm_state, None, &unit_file, &mut kept_reach, true, None) {
+                        needs_emit = false;
                         modules_written = report.modules;
                     }
                 } else {
@@ -1257,6 +1271,8 @@ pub fn run(opts: &Options) -> ! {
             scope.sort_unstable();
             scope.dedup();
             let reached = finish(t, &sources, &asts, &target, opts, &mut report, &mut written, &mut emit_cache, &mut jvm_state, Some(&scope), &unit_file, &mut kept_reach, reuse, names);
+            needs_emit = !reached;
+            refused = report.refused && crate::planted::skip_admission() != Some("full-build");
             if reached {
                 modules_written = report.modules;
             }
@@ -1413,32 +1429,16 @@ fn finish_jvm(
     }
     // Resolved before the reach (`jvm_target_names`); the reach's tables cover what it entered.
     let source_target_names = target_names.unwrap_or_else(|| crate::typer::thread::run(|| t.source_target_names()));
-    let t_reach = Instant::now();
-    let array_seq = crate::typer::thread::run(|| t.array_seq_class());
-    // A kept reach finds the jar classes the retype entered and that the JVM erases incomplete,
-    // as the walk completes them at its end.
-    if reuse {
-        crate::typer::thread::run(|| t.complete_erased_jar_classes());
-    }
-    let reach = session_reach(t, array_seq, false, kept, reuse, report);
-    report.ms.reach = t_reach.elapsed();
-    if let Some(refused) = unexpanded_calls(reach) {
-        report.errors = render_all(&refused, &diag_files(t, sources), false);
-        report.diagnostics = Some(render_check(&refused, &diag_files(t, sources)));
+    let Some((admitted, array_seq)) = session_admit(t, sources, false, kept, reuse, report) else {
         *kept = None;
         return false;
-    }
-    if t.diags.has_errors() {
-        report.errors = render_all(&t.diags, &diag_files(t, sources), false);
-        report.diagnostics = Some(render_check(&t.diags, &diag_files(t, sources)));
-        return false;
-    }
+    };
     let t_emit = Instant::now();
     // Ranked as a fresh JVM build ranks them before it writes its classes.
     t.rank_files();
     let all_sources = t.all_sources();
     let owned = crate::owned_files(opts, &all_sources);
-    let stackable = crate::stackable_overrides(t, reach);
+    let stackable = crate::stackable_overrides(t, &admitted);
     let product_inits = t.loaded.as_ref().map(|l| l.get_mut().cp.product_inits.clone()).unwrap_or_default();
     // The writers' match plans, made from the patterns once reach and every other typing are done (`tir::matcher::prepare`).
     crate::tir::matcher::prepare(&mut t.prog);
@@ -1454,7 +1454,7 @@ fn finish_jvm(
             types,
             insts: &*tvars,
             interner: &**interner,
-            reach,
+            reach: &admitted,
             array_seq,
             sources: &all_sources,
             file_pkgs: file_pkgs.own(),
@@ -1901,7 +1901,7 @@ fn jvm_target_names(t: &mut Typer, target: &Target) -> Option<FxMap<crate::types
 /// The build's reach: the kept one when the retypes since left it as it was (`reuse`), checked
 /// in the assertion-enabled build against the walk from the roots; else that walk, kept for the
 /// next build.
-fn session_reach<'k>(t: &mut Worker, array_seq: Option<crate::types::ClassId>, js_visible: bool, kept: &'k mut Option<emit::kept::Kept>, reuse: bool, report: &mut Report) -> &'k emit::reach::Reach {
+fn session_reach<'k>(t: &mut Worker, array_seq: Option<crate::types::ClassId>, js_visible: bool, kept: &'k mut Option<emit::kept::Kept>, reuse: bool, report: &mut Report) -> &'k mut emit::reach::Reach {
     if reuse && kept.is_some() {
         #[cfg(debug_assertions)]
         if std::env::var_os("TEQ_KEPT_REACH_CHECK").map_or(true, |v| v != "off") {
@@ -1918,21 +1918,44 @@ fn session_reach<'k>(t: &mut Worker, array_seq: Option<crate::types::ClassId>, j
         note_parts(report, t_compute.elapsed(), false);
         *kept = Some(emit::kept::Kept::new(t, reach, setup, &before));
     }
-    &kept.as_ref().expect("a reach kept or walked").reach
+    &mut kept.as_mut().expect("a reach kept or walked").reach
 }
 
-/// The calls the reach's walk refused (`Reach::unexpanded`), as the build's errors: they are the
-/// walk's, not the typer's, and a reach that holds any is not kept, so that the next build walks
-/// from the roots and finds them again or finds them gone.
-fn unexpanded_calls(reach: &emit::reach::Reach) -> Option<Diagnostics> {
-    if reach.unexpanded.is_empty() {
-        return None;
+fn session_admit<'k>(t: &mut Worker, sources: &Sources, js_visible: bool, kept: &'k mut Option<emit::kept::Kept>, reuse: bool, report: &mut Report) -> Option<(emit::Admitted<'k>, Option<crate::types::ClassId>)> {
+    let t_reach = Instant::now();
+    let rule = if t.jvm { emit::Entry::Optional } else { emit::Entry::Required };
+    let mut array_seq = None;
+    let result = emit::admit(t, |w| {
+        array_seq = crate::typer::thread::run(|| w.array_seq_class());
+        // A reused JVM reach still completes jar classes entered by the retype for erasure.
+        if reuse && w.jvm {
+            crate::typer::thread::run(|| w.complete_erased_jar_classes());
+        }
+        session_reach(w, array_seq, js_visible, kept, reuse, report)
+    }, rule);
+    report.ms.reach = t_reach.elapsed();
+    report.refused = result.is_err();
+    match result {
+        Ok(admitted) => Some((admitted, array_seq)),
+        Err(emit::Diagnostics::Reached(from)) => {
+            let files = diag_files(t, sources);
+            report.errors = render_all(&t.diags, &files, false);
+            if t.jvm {
+                report.diagnostics = Some(render_check(&t.diags, &files));
+            }
+            // Admission reports belong to this walk. A repaired body gets the next walk's answer.
+            t.diags.items.truncate(from);
+            None
+        }
+        Err(emit::Diagnostics::Entry(msg)) => {
+            report.errors.push(json_object(&[("message", JsonValue::Str(msg))]));
+            None
+        }
+        Err(emit::Diagnostics::Collisions(messages)) => {
+            report.errors = messages.iter().map(|msg| json_object(&[("message", JsonValue::Str(msg))])).collect();
+            None
+        }
     }
-    let mut refused = Diagnostics::default();
-    for (file, span, message) in &reach.unexpanded {
-        refused.error(*file, *span, message.clone());
-    }
-    Some(refused)
 }
 
 /// Reach, emit and write after a successful type check; false when errors stop the build. The
@@ -1954,27 +1977,17 @@ fn finish_build(
         report.warnings = Vec::new();
         return false;
     }
-    let t_reach = Instant::now();
-    let array_seq = crate::typer::thread::run(|| t.array_seq_class());
-    let reach = session_reach(t, array_seq, opts.release, kept, reuse, report);
-    report.ms.reach = t_reach.elapsed();
-    if let Some(refused) = unexpanded_calls(reach) {
-        report.errors = render_all(&refused, &diag_files(t, sources), false);
+    let Some((admitted, _)) = session_admit(t, sources, opts.release, kept, reuse, report) else {
         *kept = None;
         return false;
-    }
-    if t.diags.has_errors() {
-        report.errors = render_all(&t.diags, &diag_files(t, sources), false);
-        return false;
-    }
+    };
     let t_emit = Instant::now();
     let array_seq = crate::typer::thread::run(|| t.array_seq_class());
-    t.rank_files();
     let split = emit::Split { files: sources.as_slice(), file_pkgs: t.file_pkgs.own(), module_per_file: &opts.module_per_file, hot: opts.hot };
     let options = emit::Options { release: opts.release, size_report: None, outline: !opts.no_outline };
     // The writers' match plans, made from the patterns once reach and every other typing are done (`tir::matcher::prepare`).
     crate::tir::matcher::prepare(&mut t.prog);
-    let (output, _) = emit::emit(&t.prog, &t.syms, &t.types, t.interner, array_seq, reach, Some(split), options, Some(cache));
+    let (output, _) = emit::emit(&t.prog, &t.syms, &t.types, t.interner, array_seq, admitted, Some(split), options, Some(cache));
     // The table released: the next build's pass makes it again, so a resident session holds no plan between builds.
     crate::tir::matcher::release(&mut t.prog);
     report.ms.emit = t_emit.elapsed();
@@ -2022,28 +2035,16 @@ fn finish_file(t: &mut Worker, sources: &Sources, file: &str, opts: &Options, re
         report.warnings = Vec::new();
         return false;
     }
-    let t_reach = Instant::now();
-    let array_seq = crate::typer::thread::run(|| t.array_seq_class());
-    let reach = session_reach(t, array_seq, opts.release, kept, reuse, report);
-    report.ms.reach = t_reach.elapsed();
-    if let Some(refused) = unexpanded_calls(reach) {
-        report.errors = render_all(&refused, &diag_files(t, sources), false);
+    let Some((admitted, _)) = session_admit(t, sources, opts.release, kept, reuse, report) else {
         *kept = None;
         return false;
-    }
-    if t.diags.has_errors() {
-        report.errors = render_all(&t.diags, &diag_files(t, sources), false);
-        return false;
-    }
+    };
     let t_emit = Instant::now();
     let array_seq = crate::typer::thread::run(|| t.array_seq_class());
-    // The files ranked as a fresh build ranks them after its reach (the library bodies the reach
-    // demanded among them), so that the one file is written alike.
-    t.rank_files();
     let options = emit::Options { release: opts.release, size_report: None, outline: !opts.no_outline };
     // The writers' match plans, made from the patterns once reach and every other typing are done (`tir::matcher::prepare`).
     crate::tir::matcher::prepare(&mut t.prog);
-    let (output, _) = emit::emit(&t.prog, &t.syms, &t.types, t.interner, array_seq, reach, None, options, None);
+    let (output, _) = emit::emit(&t.prog, &t.syms, &t.types, t.interner, array_seq, admitted, None, options, None);
     // The table released: the next build's pass makes it again, so a resident session holds no plan between builds.
     crate::tir::matcher::release(&mut t.prog);
     report.ms.emit = t_emit.elapsed();

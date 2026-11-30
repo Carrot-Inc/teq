@@ -88,6 +88,7 @@ def selftest(run, teq, records, scratch):
     fresh_plant(run, teq, records, scratch, expect)
     protocol_plants(run, cell, records, known, scratch, expect)
     option_plants(run, teq, records, scratch, expect)
+    admission_plants(run, teq, records, scratch, expect)
     racy_plant(run, teq, records, scratch, expect)
     output_plants(run, teq, records, known, scratch, expect)
     print("watch-unchanged self-test: " + ", ".join(f"{k} {counts[k]}" for k in sorted(counts)), flush=True)
@@ -265,6 +266,19 @@ def output_plants(run, teq, records, known, scratch, expect):
             expect("observation", got.kind == known[cell].kind and issue, cell)
             print(f"observation: {issue} RED")
 
+    class CorruptEach(run.Session):
+        def answer(self, remaining=None):
+            answer = super().answer(remaining)
+            (scratch / "w/out.js").write_text('throw new Error("planted bad output");\n')
+            return answer
+
+    # The admission cells, of several requests, hold each request's outputs too.
+    with patch.object(run, "Session", CorruptEach):
+        for cell in ["product-collision-edit/js"]:
+            issue = run.problem(cell, run.difference(teq, cell, scratch, records), known)
+            expect("observation", issue, f"{cell}: planted output passed")
+            print(f"observation: {issue} RED")
+
     cell = "deleted-plain/js"
     details = {"file": "src/Lib.scala", "line": 2, "col": 3, "message": "another error",
                "source": "  def value = 1", "caret": "  ^^^"}
@@ -302,7 +316,8 @@ def output_plants(run, teq, records, known, scratch, expect):
     def comment(w, target):
         files = outputs(w, target)
         for name in files:
-            if name.endswith((".js", ".mjs")):
+            # One comment line, however often a cell reads its outputs.
+            if name.endswith((".js", ".mjs")) and not files[name].startswith(b"// comment\n"):
                 path = w / name if target == "js" else w / "out" / name
                 path.write_bytes(b"// comment\n" + files[name])
                 commented.add(w.name)
@@ -314,3 +329,43 @@ def output_plants(run, teq, records, known, scratch, expect):
                and run.render_known(results) == (run.HERE / "known.tsv").read_text(),
                f"shared JavaScript comment: {issues}")
         print(f"shared JavaScript comment: {len(results)} verdicts and {len(known)} listed lines unchanged GREEN")
+
+
+def admission_plants(run, teq, records, scratch, expect):
+    wrapper = scratch / "admission-plant"
+    wrapper.write_text('''#!/usr/bin/env python3
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+real = Path(os.environ["WATCH_REAL_TEQ"])
+assert real.is_absolute() and not real.samefile(__file__)
+args = [str(real), *sys.argv[1:]]
+if args[1:3] != ["compiler", "watch"]:
+    os.execv(real, args)
+plant = os.environ["WATCH_ADMISSION_PLANT"]
+if plant != "answer":
+    os.environ["TEQ_PLANT_ADMIT"] = plant
+    os.execv(real, args)
+with subprocess.Popen(args, stdout=subprocess.PIPE) as child:
+    for line in child.stdout:
+        answer = json.loads(line)
+        if answer.get("ok") is False:
+            answer["ok"] = True
+            Path(os.environ["WATCH_HIT"]).touch()
+        print(json.dumps(answer), flush=True)
+    sys.exit(child.wait())
+''')
+    wrapper.chmod(0o755)
+    hit = scratch / "changed-answer"
+    # full-build: the session keeps a refused build's state, so the repair is refused where a fresh build accepts.
+    for plant, cell, want in [("entry", "no-entry/js", "accepted"), ("java", "java-default/split", "accepted"),
+                              ("collision", "product-collision/js", "accepted"), ("answer", "dir-dependent/js", "diagnostic"),
+                              ("full-build", "java-default-edit/js", "refused")]:
+        with patch.dict(os.environ, WATCH_REAL_TEQ=teq, WATCH_ADMISSION_PLANT=plant, WATCH_HIT=str(hit)):
+            got = run.difference(str(wrapper), cell, scratch, records)
+        issue = run.problem(cell, got, {})
+        expect("admission", got.kind == want and issue and (plant != "answer" or hit.exists()), f"{plant}: {issue or got.kind}")
+        print(f"plant {plant}: {issue} RED", flush=True)

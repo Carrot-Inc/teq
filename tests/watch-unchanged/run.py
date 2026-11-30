@@ -12,7 +12,9 @@ products1 and products8 hold --target jvm and --products. --threads 1/8 NOT YET 
 
 outputs covers file membership or bytes, run covers exit status or stdout when the
 files match. accepted and refused are opposite answers from the judge. diagnostic
-means a missing, inconsistent or different first error. A live session can be
+means a missing, inconsistent or different first error. The admission cells compare
+every error with its source and caret. A refused edit preserves the last output,
+and removing the refusal restores a fresh build's bytes and run. A live session can be
 silent (silence) or exceed a process deadline (timeout). EOF or an unexpected exit
 is ended, except for a Rust panic signature with exit 101 (panic) or death by
 signal (signal). A resident executable that cannot be found is missing-binary.
@@ -60,6 +62,8 @@ REFUSALS = {"deleted-named": "missing", "deleted-plain": "missing", "unreadable"
             "export-restored": "class-dir", "export-new": "class-dir", "manifest-dir": "manifest-dir",
             "dir-dependent": "dir-dependent", "named-request": "named-request"}
 
+ADMISSION = ("no-entry", "java-default", "product-collision")
+
 KINDS = {"outputs", "run", "accepted", "refused", "diagnostic", "silence", "ended",
          "timeout", "panic", "signal", "missing-binary"}
 
@@ -72,7 +76,7 @@ def cells():
         if t.startswith("jvm"):
             out += [f"{c}/{t}" for c in JAR_CHANGES]
         if t in ("js", "split"):
-            out.append(f"no-entry/{t}")
+            out += [f"{row}{edit}/{t}" for row in ADMISSION for edit in ("", "-edit")]
         out.append(f"deleted-output/{t}")
         if t != "js":
             out.append(f"empty-output-dir/{t}")
@@ -237,7 +241,7 @@ def run_program(w, target, cp):
     return (p.returncode, p.stdout.decode())
 
 
-def fresh(teq, target, inputs, cp_args, scratch, observation, unreadable_source=False):
+def fresh(teq, target, inputs, cp_args, scratch, observation, unreadable_source=False, whole=False):
     w = scratch / "fresh"
     if w.exists():
         shutil.rmtree(w)
@@ -255,7 +259,7 @@ def fresh(teq, target, inputs, cp_args, scratch, observation, unreadable_source=
     error = first_error(answer, scratch / "w")
     if compare_answer(answer, scratch / "w", error):
         raise Harness(f"fresh exit status disagrees with its first diagnostic: {answer}")
-    return w, error
+    return w, (whole_errors(answer) if whole else error)
 
 
 def build_answer(args, report, base, resident=False, unreadable_source=False):
@@ -278,6 +282,22 @@ def build_answer(args, report, base, resident=False, unreadable_source=False):
 def errors_of(answer):
     return [d for field in ("diagnostics", "errors") for d in answer.get(field, [])
             if d.get("severity", "error") == "error"]
+
+
+def whole_errors(answer):
+    errors = []
+    for d in answer.get("diagnostics", answer.get("errors", [])):
+        if d.get("severity", "error") != "error":
+            continue
+        if "shown" in d:
+            errors.append(d["shown"])
+            continue
+        place = f"{d['file']}:{d.get('line')}:{d.get('col')}: " if "file" in d else ""
+        shown = f"{place}error: {d.get('message')}\n"
+        if "source" in d:
+            shown += f"  {d['source']}\n  {d.get('caret')}\n"
+        errors.append(shown)
+    return errors or None
 
 
 def first_error(answer, base):
@@ -318,8 +338,9 @@ class Observation:
         (self.fresh if fresh else self.resident)["answers"].append(result)
         return answer
 
-    def files(self, w, fw, target):
-        actual, expected = outputs(w, target), outputs(fw, target)
+    def files(self, w, fw, target, expected=None):
+        actual = outputs(w, target)
+        expected = outputs(fw, target) if expected is None else expected
         self.fresh["files"] = sorted(expected)
         files = {name: actual[name] == expected[name] for name in actual.keys() & expected.keys()}
         files.update(dict.fromkeys(actual.keys() - expected.keys(), "resident only"))
@@ -333,6 +354,11 @@ class Observation:
         (self.fresh if fresh else self.resident)["run"] = result
         return result
 
+    def step(self):
+        # A cell of several requests keeps each request's files and run, in order.
+        for side in (self.resident, self.fresh):
+            side.setdefault("steps", []).append({key: side.pop(key) for key in ("files", "run") if key in side})
+
 
 def observe(teq, cell, scratch, records, observation):
     change, target = cell.split("/")
@@ -345,6 +371,8 @@ def observe(teq, cell, scratch, records, observation):
         return project(teq, change, target, w, scratch, records, observation)
     if target.startswith("products"):
         return products(teq, change, target, w, scratch, observation)
+    if change.removesuffix("-edit") in ADMISSION:
+        return admission(teq, change, target, w, scratch, observation)
     jar_user = change.startswith("jar")
     class_control = target.startswith("jvm") and change in ("removed-class", "deleted-output", "empty-output-dir")
     write_program(src, "removed-class" if class_control else change)
@@ -364,16 +392,12 @@ def observe(teq, cell, scratch, records, observation):
     elif change == "named-request":
         inputs = [str(src / "A.scala"), str(src / "B.scala")]
     args = ["--check"] if target == "check" else TARGETS[target](w)
-    initial_kind = None
     # Prepare the replacement before either request so a coarse ctime can stay within one tick.
     replacement = replacement_jar(w) if change == "racy-semantic" else None
     first_stamp = jar_stamp(w / "lib.jar") if replacement is not None else None
     with Session([teq, "compiler", "watch", *inputs, *cp_args, *args], w, BOUND) as s:
         initial = observation.answer(s.answer())
-        if change == "no-entry" and initial["ok"] is False:
-            _, error = fresh(teq, target, inputs, cp_args, scratch, observation)
-            initial_kind = compare_answer(initial, w, error)
-        elif compare_answer(initial, w, None):
+        if compare_answer(initial, w, None):
             raise Harness(f"{cell}: initial watch build failed: {initial}")
         command = "build"
         if change == "mtime-restored":
@@ -381,7 +405,7 @@ def observe(teq, cell, scratch, records, observation):
             st = lib.stat()
             lib.write_text("object Lib:\n  def value: Int = 2\n")
             os.utime(lib, ns=(st.st_atime_ns, st.st_mtime_ns))
-        elif change in ("dir-independent", "no-entry", "removed-class"):
+        elif change in ("dir-independent", "removed-class"):
             if target.startswith("jvm") and not (w / "out/Gone.class").is_file():
                 raise Harness(f"{cell}: initial build did not emit Gone.class")
             (src / "Gone.scala").unlink()
@@ -438,12 +462,12 @@ def observe(teq, cell, scratch, records, observation):
             check_stamp(cell, first_stamp, jar_stamp(w / "lib.jar"))
         got = observation.answer(s.send(command))
     fw, error = fresh(teq, target, inputs, cp_args, scratch, observation, unreadable_source=named)
-    kind = initial_kind
+    kind = None
     if change in REFUSALS:
         if error is None:
             raise Harness(f"{cell}: fresh build accepted a scalac refusal")
         kind = kind or compare_answer(got, w, records[REFUSALS[change]]["comparable"])
-    elif bool(error) != (change == "no-entry"):
+    elif error is not None:
         raise Harness(f"{cell}: unexpected fresh result: {error}")
     if not named:
         kind = kind or compare_answer(got, w, error)
@@ -452,7 +476,7 @@ def observe(teq, cell, scratch, records, observation):
     same_outputs = observation.files(w, fw, target)
     classpath = sl + cp_extra
     if error:
-        if got["ok"] and change != "no-entry":
+        if got["ok"]:
             observation.program(w, target, classpath)
         return kind
     if class_control:
@@ -468,6 +492,96 @@ def observe(teq, cell, scratch, records, observation):
     if observed_run != fresh_run:
         return "run"
     return None
+
+
+def admission_fixture(teq, row, src, scratch):
+    main = src / "Main.scala"
+    flags = ["--std=lean", "--no-cache"]
+    if row == "no-entry":
+        write_program(src, row)
+        main = src / "Keep.scala"
+        refused = main.read_text()
+        clean = refused + 'object Main { def main(args: Array[String]): Unit = println(1) }\n'
+    elif row == "java-default":
+        fixture = HERE / "javadefault"
+        classes = scratch / "java-classes"
+        jar = scratch / "library.jar"
+        if not jar.exists():
+            classes.mkdir()
+            require(["javac", "--release", "8", "-d", classes, fixture / "J.java"])
+            require(["scala-cli", "--power", "compile", "-S", SCALA, "--server=false", "--offline",
+                     "--suppress-experimental-warning", "-nowarn", "--workspace", scratch / "java-ws",
+                     "--classpath", classes, fixture / "Library.scala", "-d", classes])
+            with zipfile.ZipFile(jar, "w") as archive:
+                for path in sorted(classes.rglob("*")):
+                    if path.is_file():
+                        archive.writestr(zipfile.ZipInfo(path.relative_to(classes).as_posix()), path.read_bytes())
+        flags += ["--classpath", str(jar)]
+        refused = (fixture / "Client.scala").read_text()
+        clean = refused.replace("new C().f()", "1")
+    else:
+        fixture = ROOT / "tests/modules/collide"
+        products = []
+        for module in ("a", "b"):
+            root = fixture / module
+            dest = scratch / module
+            if not dest.exists():
+                require([teq, "compiler", "check", *flags, "--products", dest, "--sourceroot", root, root])
+            products.append(str(dest))
+        flags += ["--classpath", os.pathsep.join(products)]
+        refused = (fixture / "c/Main.scala").read_text()
+        clean = refused.replace('s"${cla.A.f}, ${clb.B.f}"', 'cla.A.f')
+
+    src.mkdir(exist_ok=True)
+    return main, clean, refused, flags
+
+
+def admission(teq, change, target, w, scratch, observation):
+    row = change.removesuffix("-edit")
+    edit = row != change
+    src = w / "src"
+    main, clean, refused, flags = admission_fixture(teq, row, src, scratch)
+
+    def compare(answer, ok, previous):
+        observation.answer(answer)
+        fw, errors = fresh(teq, target, [str(src)], flags, scratch, observation, whole=True)
+        if bool(errors) == ok:
+            raise Harness(f"{change}/{target}: unexpected fresh errors: {errors}")
+        kind = compare_answer(answer, w, errors, whole=True)
+        # A refused request keeps the last outputs; an accepted one is held to the fresh build's.
+        same = observation.files(w, fw, target, None if ok else previous)
+        if kind or not ok or not same:
+            observation.step()
+            return kind or (None if same else "outputs")
+        reference = observation.program(fw, target, [], fresh=True)
+        if reference[0] != 0:
+            raise Harness(f"{change}/{target}: fresh program exited {reference[0]}")
+        observed = observation.program(w, target, [])
+        observation.step()
+        return None if observed == reference else "run"
+
+    main.write_text(clean if edit else refused)
+    with Session([teq, "compiler", "watch", src, *flags, *TARGETS[target](w)], w, BOUND) as session:
+        if kind := compare(session.answer(), edit, {}):
+            return kind
+        if edit:
+            previous = outputs(w, target)
+            main.write_text(refused)
+            for _ in range(2):
+                if kind := compare(session.send("build"), False, previous):
+                    return kind
+        elif row == "no-entry":
+            (src / "Gone.scala").unlink()
+            if kind := compare(session.send("build"), False, {}):
+                return kind
+        main.write_text(clean)
+        return compare(session.send("build"), True, {})
+
+
+def require(args):
+    p = call(args)
+    if p.returncode:
+        raise Harness(f"{args[0]} exited {p.returncode}: {p.stderr.decode()}")
 
 
 def products(teq, change, target, w, scratch, observation):
@@ -586,9 +700,9 @@ def edit_a(src):
     (src / "A.scala").write_text('object A { val x: Int = "x" }\n')
 
 
-def compare_answer(answer, base, want):
+def compare_answer(answer, base, want, whole=False):
     ok = answer["ok"]
-    got = first_error(answer, base)
+    got = whole_errors(answer) if whole else first_error(answer, base)
     if type(ok) is not bool or (ok and errors_of(answer)) or (not ok and got is None):
         return "diagnostic"
     if ok is True and want is not None:

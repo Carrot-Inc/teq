@@ -222,6 +222,12 @@ package java.lang:
   @jvmClass("java/lang/InstantiationError")
   class InstantiationError(message: String = null) extends IncompatibleClassChangeError(message)
 
+  // Scala.js's javalib declares it with both constructors (Throwables.scala 290-292 at v1.22.0); scalacheck's Scala.js
+  // platform reaches it.
+  @jvmClass("java/lang/NoSuchMethodError")
+  class NoSuchMethodError(message: String) extends IncompatibleClassChangeError(message):
+    def this() = this(null)
+
   @jvmClass("java/lang/VirtualMachineError")
   class VirtualMachineError(message: String = null, cause: Throwable = null) extends Error(message, cause)
 
