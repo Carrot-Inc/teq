@@ -361,11 +361,25 @@ def self_test():
         except ValueError:
             continue
         raise ValueError(f"accepted planted judge {wrong} for {cell_id}")
-    print(f"universal equality: {len(bad) + 1} planted bad records rejected, planted hash regressions detected, 2 wrong judges rejected", flush=True)
+    # A process that fails, is killed or reaches its bound fails the run, whichever side it is.
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        record = Path(tmp) / "plant"
+        for label, cmd, bound in (("failed", ["false"], 60), ("killed", ["sh", "-c", "kill -9 $$"], 60),
+                                  ("timed out", ["sleep", "30"], 1)):
+            try:
+                run(cmd, record, bound)
+            except (RuntimeError, subprocess.TimeoutExpired):
+                continue
+            raise ValueError(f"accepted a {label} process")
+    print(f"universal equality: {len(bad) + 1} planted bad records rejected, planted hash regressions detected, 2 wrong judges rejected, "
+          "a failed, a killed and a timed-out process rejected", flush=True)
 
 
-def run(cmd, record):
-    result = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+def run(cmd, record, bound=120):
+    """A command's output; any other end than exit 0 FAILS THE RUN: a nonzero exit, a signal, or the bound reached
+    (`subprocess.TimeoutExpired`)."""
+    result = subprocess.run(cmd, capture_output=True, text=True, timeout=bound)
     record.with_suffix(".out").write_text(result.stdout)
     record.with_suffix(".err").write_text(result.stderr)
     if result.returncode:
