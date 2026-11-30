@@ -191,6 +191,10 @@ jobs:
             suites: array-classes
             minutes: 30
             jars: true
+          - group: erasure
+            suites: erasure
+            minutes: 30
+            jars: true
           - group: scalac-rows
             suites: scalac-rows
             minutes: 30

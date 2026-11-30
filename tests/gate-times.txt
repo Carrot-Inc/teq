@@ -161,14 +161,21 @@ jvm-21@16 88
 # estimated: jvm-assertions, before a gate measured it: its two passes on sixteen CPUs at eight jobs (223 s by the
 # assertions binary, 40 s by the release, 25 Nov), and on eight CPUs the more for its build's minute beside them
 jvm-assertions 421
-# estimated: array-classes (tests/array-classes/run.sh --tenth), 60 s before any gate has run it; kept off the kind
-# guest (-1) until a gate measures it there, as a line new to a kind is
-array-classes 60
+# array-classes and erasure: measured, the gate's own commands by the wall on a quiet machine of each kind, the
+# release of f00da8dbee (29 Nov): array-classes 41.3 s on eight CPUs and 40.0 s on sixteen, startup and self-test
+# included (the suite's own clock, which starts after startup and the self-test, read 28.8 and 28.5 s there);
+# erasure 13.3 s and 11.7 s, its self-test's class-file plants (one scalac run) included. A line new to the guest
+# kind is kept off it until measured there.
+array-classes 42
+array-classes@16 40
 array-classes@guest -1
 # estimated: worker-count (tests/worker-count/run.sh --sample), 4.8 s on the agent host at a load of 111 before any
 # gate has run it; kept off the kind guest (-1) until a gate measures it there, as a line new to a kind is
 worker-count 5
 worker-count@guest -1
+erasure 14
+erasure@16 12
+erasure@guest -1
 jvm-assertions@16 270
 java-sources 14
 # measured: java-sources on sixteen CPUs, in the gates of 25 Nov that preceded these rows

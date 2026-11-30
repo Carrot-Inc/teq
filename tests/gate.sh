@@ -269,6 +269,7 @@ machine=(
   "scala3-typing python3 tests/scala3-typing/harness.py \${JOBS:+--jobs \$JOBS}"
   "conversion-matrix python3 tests/conversion-matrix/run.py --tenth"
   "array-classes tests/array-classes/run.sh --tenth"
+  "erasure tests/erasure/run.sh --tenth"
   "scalac-rows tests/scalac-rows/run.sh --sample"
   "worker-count tests/worker-count/run.sh --sample"
   "kept-body-cut python3 tests/kept-body-cut/run.py"

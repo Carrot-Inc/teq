@@ -1,49 +1,27 @@
 """The scalac record and the exact departures admitted by known.tsv."""
 from collections import Counter
 import hashlib
-import json
 from pathlib import Path
 import re
 
 from observe import BUILT, SCALA
+from compiler_failure import valid_failure
+from refusals import same_build, validate_error
+from matrix_records import exact_ids, parse, read_table, record_digest
 
 
 HERE = Path(__file__).resolve().parent
 FIELDS = ("build", "class", "descriptor", "operation", "output", "status")
 KINDS = ("producer", "consumer", "both", "other")
-VERSION = {"format": 2, "scalac": SCALA, "generator": hashlib.sha256((HERE / "generate.py").read_bytes()).hexdigest()}
+VERSION = {"format": 3, "scalac": SCALA, "generator": hashlib.sha256((HERE / "generate.py").read_bytes()).hexdigest()}
 
 
-def unique(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError(f"duplicate key {key}")
-        result[key] = value
-    return result
-
-
-def parse(line):
-    value = json.loads(line, object_pairs_hook=unique)
-    if not isinstance(value, dict):
-        raise ValueError("expected a JSON object")
-    return value
-
-
-def exact_ids(where, want, got):
-    missing = set(want) - set(got)
-    extra = set(got) - set(want)
-    if missing or extra:
-        raise ValueError(f"{where}: missing {sorted(missing)}, unexpected {sorted(extra)}")
-
-
-def validate(row):
+def validate(row, oracle=False):
     if not isinstance(row, dict):
         raise ValueError("expected a record object")
     exact_ids("record fields", FIELDS, row)
-    for k in ("build", "output"):
-        if not isinstance(row[k], str):
-            raise ValueError(f"invalid {k}")
+    if not isinstance(row["output"], str):
+        raise ValueError("invalid output")
     if not row["build"] or type(row["status"]) != int or row["status"] < 0:
         raise ValueError("invalid build or exit status")
     for k in ("class", "descriptor", "operation"):
@@ -52,40 +30,36 @@ def validate(row):
     if row["build"] == BUILT:
         if not row["descriptor"] or row["operation"] is None:
             raise ValueError("missing descriptor or operation")
-    elif (not re.fullmatch(r"refused [MCP][\d_]+\.scala:\d+", row["build"]) or
-          row["status"] != 1 or row["output"] or
-          any(row[k] is not None for k in ("class", "descriptor", "operation"))):
-        raise ValueError("invalid refusal")
+    else:
+        error = row["build"]
+        if not oracle and valid_failure(error):
+            if row["status"] != 1 or row["output"] or any(row[k] is not None for k in ("class", "descriptor", "operation")):
+                raise ValueError("invalid compiler failure")
+            return
+        validate_error(error, oracle)
+        if (not re.fullmatch(r"[MCP][\d_]+\.scala", error["file"])
+                or row["status"] != 1 or row["output"]
+                or any(row[k] is not None for k in ("class", "descriptor", "operation"))):
+            raise ValueError("invalid refusal")
 
 
 def read_oracle(path, ids):
-    rows = {}
-    with path.open() as f:
-        if parse(f.readline()) != VERSION:
-            raise ValueError(f"{path}: record version differs from generator")
-        for num, line in enumerate(f, 2):
-            try:
-                row = parse(line)
-                key = row.pop("id")
-                if not isinstance(key, str):
-                    raise ValueError("expected a cell id")
-                validate(row)
-            except (KeyError, ValueError) as e:
-                raise ValueError(f"{path}:{num}: {e}") from e
-            if key in rows:
-                raise ValueError(f"{path}: duplicate {key}")
-            rows[key] = row
-    exact_ids(str(path), ids, rows)
-    return rows
+    return read_table(path, VERSION, ids, lambda key, row: validate(row, oracle=True))
 
 
 def delta(a, b):
-    return {k: b[k] for k in FIELDS if a[k] != b[k]}
+    return {k: b[k] for k in FIELDS if not (same_build(a[k], b[k]) if k == "build" else a[k] == b[k])}
+
+
+def oracle_code(row):
+    return row["build"].get("id") if isinstance(row["build"], dict) else None
 
 
 def kind(cell, a, b):
-    if a == b:
+    if not delta(a, b):
         return "equal"
+    if valid_failure(b["build"]):
+        return b["build"]
     if not a["class"] or not b["class"]:
         return "other"
     producer = a["class"] != b["class"]
@@ -111,17 +85,21 @@ def read_known(path, cells, oracle):
         if line.startswith("#"):
             continue
         parts = line.split("\t")
-        if len(parts) != 4:
-            raise ValueError(f"{path}:{num}: expected id, kind, title and observed fields")
-        key, label, title, observed = parts
+        if len(parts) != 6:
+            raise ValueError(f"{path}:{num}: expected id, kind, title, scalac code, record digest and observed fields")
+        key, label, title, code, listed_against, observed = parts
         if key not in cells or key in known:
             raise ValueError(f"{path}:{num}: unknown or duplicate {key}")
+        if listed_against != record_digest(oracle[key]):
+            raise ValueError(f"{path}:{num}: scalac's record of {key} changed since the cell was listed")
+        if code != (oracle_code(oracle[key]) or "-"):
+            raise ValueError(f"{path}:{num}: corrupt scalac code for {key}")
         patch = parse(observed)
         base = oracle[key] | patch
         validate(base)
         if not patch or delta(oracle[key], base) != patch or kind(cells[key], oracle[key], base) != label:
             raise ValueError(f"{path}:{num}: inconsistent known fields or classification for {key}")
-        if label not in KINDS or (label == "other") != bool(title):
+        if (label not in KINDS and not valid_failure(label)) or (label == "other") != bool(title):
             raise ValueError(f"{path}:{num}: invalid kind or row title")
         known[key] = (label, base)
     return known
@@ -202,7 +180,7 @@ def read_shard(path, keys, header):
     exact_ids(str(path), keys, rows)
     for key, row in rows.items():
         try:
-            validate(row)
+            validate(row, oracle=header["oracle"])
         except ValueError as e:
             raise ValueError(f"{path}:{key}: {e}") from e
     return rows

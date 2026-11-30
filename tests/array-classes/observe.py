@@ -1,9 +1,16 @@
 """Build one shape in batches, then measure each accepted entry in a fresh JVM."""
 from functools import lru_cache
+from pathlib import Path
+import sys
 import os
 import re
 import subprocess
 from time import monotonic
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "support"))
+from compiler_failure import LIMITS, CompilerFailure, command, compiler
+from refusals import diagnose
 
 
 SCALA = "3.8.4"
@@ -45,8 +52,8 @@ def marked_use(block, consumer):
     return focus[1], " + ".join(selected)
 
 
-def refusal(location):
-    return {"build": f"refused {location}", "status": 1, "class": None, "descriptor": None, "operation": None, "output": ""}
+def refusal(error):
+    return {"build": error, "status": 1, "class": None, "descriptor": None, "operation": None, "output": ""}
 
 
 def observation(code, output, cell, listing, stderr=""):
@@ -67,15 +74,7 @@ def observation(code, output, cell, listing, stderr=""):
             "descriptor": desc, "operation": op, "output": "".join(lines) + stderr}
 
 
-# The one statement of the run's bounds, in seconds: a build of one shape's sources, and one cell's JVM.
-# A process that passes its bound fails the run.
-LIMITS = {"build": 240, "cell": 30}
 SLOWEST = {"build": 0.0, "cell": 0.0}
-
-
-def command(args, limit):
-    p = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=limit)
-    return p.returncode, re.sub(r"\x1b\[[0-9;]*m", "", p.stdout)
 
 
 def timed(kind, start):
@@ -89,22 +88,28 @@ def checked(args):
     return output
 
 
-def diagnose(text, src, names):
-    bad = {}
-    for line in text.splitlines():
-        # scala-cli reports absolute source paths. teq prints its source argument.
-        line = line.replace(str(src) + os.sep, "").rstrip()
-        location = r"([MCP][\d_]+)\.scala:(\d+):\d+"
-        pattern = r"-- .*Error: " + location if line.startswith("-- ") else location + r": error: .*"
-        hit = re.fullmatch(pattern, line)
-        if hit and hit[1] in names:
-            bad.setdefault(hit[1], f"{hit[1]}.scala:{hit[2]}")
-    if not bad or "panicked" in text or not re.search(r"^\d+ errors? found$", text, re.M):
-        raise ValueError("build failed without a located compiler refusal:\n" + text)
-    return bad
+def measure(root, sources, cells, scalac, binary, library, cell_times):
+    try:
+        return measure_batch(root, sources, cells, scalac, binary, library, cell_times)
+    except CompilerFailure as failure:
+        if len(cells) == 1:
+            key, = cells
+            return {key: refusal(failure.kind)}
+        # Each program needs Common, its maker and its consumer. Attribute a
+        # batch failure only if an individual program reproduces that failure.
+        entries = list(cells.items())
+        middle = len(entries) // 2
+        rows = {}
+        for i, part in enumerate((entries[:middle], entries[middle:])):
+            directory = root / str(i)
+            directory.mkdir()
+            rows.update(measure(directory, sources, dict(part), scalac, binary, library, cell_times))
+        if not any(row["build"] == failure.kind for row in rows.values()):
+            raise ValueError(f"compiler failure in batch only: {failure}") from failure
+        return rows
 
 
-def measure(root, sources, cells, scalac, binary, library):
+def measure_batch(root, sources, cells, scalac, binary, library, cell_times):
     src = root / "src"
     src.mkdir()
     for name, content in sources.items():
@@ -126,19 +131,20 @@ def measure(root, sources, cells, scalac, binary, library):
             step += 1
             dest = root / f"classes{step}"
             dest.mkdir()
+            diagnostics = None if scalac else root / f"diagnostics{step}.jsonl"
             if scalac:
                 args = ["scala-cli", "--power", "compile", "-S", SCALA, "--server=false", "--jvm", "system",
                         "--workspace", root / "ws", "--classpath", library, "-d", dest]
             else:
-                args = [binary, "compiler", "build", "--target", "jvm", "--classpath", library, "--products", dest]
+                args = [binary, "compiler", "build", "--target", "jvm", "--classpath", library, "--products", dest,
+                        "--diagnostics", diagnostics]
             start = monotonic()
-            rc, out = command([*args, src / "Common.scala", *(src / (n + ".scala") for n in names)], LIMITS["build"])
+            rc, out = compiler([*args, src / "Common.scala", *(src / (n + ".scala") for n in names)],
+                               scalac, LIMITS["build"], diagnostics)
             timed("build", start)
             if rc == 0:
                 return dest
-            if rc != 1:
-                raise ValueError(f"compiler exit {rc}: {out}")
-            rejected.update(diagnose(out, src, names))
+            rejected.update(diagnose(out, src, names, diagnostics))
 
     compile_until_clean(False)
     dest = compile_until_clean(True)
@@ -164,6 +170,7 @@ def measure(root, sources, cells, scalac, binary, library):
         start = monotonic()
         vm = subprocess.run(["java", "-XX:TieredStopAtLevel=1", "-cp", cp, "Launch", n],
                             capture_output=True, text=True, timeout=LIMITS["cell"])
+        cell_times[n] = monotonic() - start
         timed("cell", start)
         return n, observation(vm.returncode, vm.stdout, cell, listings[cell.use_id], vm.stderr)
 

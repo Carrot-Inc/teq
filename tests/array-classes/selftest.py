@@ -1,13 +1,15 @@
 """Exercise the same file readers, comparisons, verdict and exit status as --check."""
 from argparse import Namespace
 from contextlib import redirect_stdout
+import hashlib
 from io import StringIO
 import json
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from check import VERSION
+from check import VERSION, delta, record_digest
+from refusals import same_build
 from generate import Cell
 from observe import LIMITS, diagnose, observation, refusal
 
@@ -26,18 +28,26 @@ def selftest(run):
         raise ValueError("self-test: missing arraylength in the descriptor plant")
 
     def case(root, expected, first=passed, second=size, known=False, missing_shard=False,
-             missing_cell=False, version=VERSION, claim=None, reference=passed, extra=None, shard=None,
-             twice=False, compiler=None):
+             missing_cell=False, version=VERSION, claim=None, reference=passed, oracle=False, corrupt_code=False,
+             extra=None, shard=None, twice=False, compiler=None, listed_timeout=False):
         root.mkdir()
-        records = [version, {"id": "s00/P00_00", **reference}, {"id": "s00/P00_02", **size}]
+        records = [{"id": "s00/P00_00", **reference}, {"id": "s00/P00_02", **size}]
         if twice:
-            records.append(records[1])
-        (root / "scalac.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records))
-        listed = 's00/P00_00\tproducer\t\t{"class":"[Ljava.lang.Object;"}\n'
-        (root / "known.tsv").write_text(listed if known else "")
-        header = {"record": VERSION, "sample": "whole", "oracle": False, "binary": "test"}
-        (root / "run.json").write_text(json.dumps(header))
-        if not missing_shard:
+            records.append(records[0])
+        body = "".join(json.dumps(r) + "\n" for r in records)
+        head = version | {"sha256": hashlib.sha256(body.encode()).hexdigest()}
+        if corrupt_code:
+            body = body.replace('"E007"', '"E008"')
+        (root / "scalac.jsonl").write_text(json.dumps(head) + "\n" + body)
+        listed = f's00/P00_00\tproducer\t\t-\t{record_digest(passed)}\t{{"class":"[Ljava.lang.Object;"}}\n'
+        if listed_timeout:
+            patch = json.dumps(delta(passed, refusal("timed out")))
+            listed = f"s00/P00_00\ttimed out\t\t-\t{record_digest(passed)}\t{patch}\n"
+        (root / "known.tsv").write_text(listed if known or listed_timeout else "")
+        header = {"record": VERSION, "sample": "whole", "oracle": oracle, "binary": "test"}
+        if compiler is None:
+            (root / "run.json").write_text(json.dumps(header))
+        if not missing_shard and compiler is None:
             rows = {"P00_00": first}
             if not missing_cell:
                 rows["P00_02"] = second
@@ -47,23 +57,26 @@ def selftest(run):
             (root / "s00.json").write_text(json.dumps(header) + "\n" + text)
         if claim is not None:
             (root / "claim.json").write_text(json.dumps(claim))
-        args = Namespace(tenth=False, oracle=False, check=compiler is None, measure=None,
-                         claim=root / "claim.json" if claim else None)
+        args = Namespace(tenth=False, oracle=oracle, check=compiler is None, measure=None, claim=root / "claim.json" if claim else None)
         output = StringIO()
         results = root
         if compiler is not None:
             # A measuring run with a compiler that answers --version and then does as the plant says.
-            (root / "run.json").unlink()
-            (root / "s00.json").unlink()
-            fake = root / "compiler"
-            fake.write_text('#!/bin/sh\n[ "$1" = --version ] && { echo planted; exit 0; }\n' + compiler + "\n")
-            fake.chmod(0o755)
+            library = root / "library.jar"
+            library.write_text("")
+            (root / "bin").mkdir()
+            fake = root / "bin" / ("scala-cli" if oracle else "teq")
+            if compiler != "missing":
+                fake.write_text('#!/bin/sh\n[ "$1" = --version ] && { echo planted; exit 0; }\n'
+                                'for opt do if [ "$prev" = --diagnostics ]; then : > "$opt"; fi; prev=$opt; done\n'
+                                + compiler + "\n")
+                fake.chmod(0o755)
             results = root / "results"
-        kept = {k: os.environ.get(k) for k in ("TEQ", "SL")}
+        kept = {k: os.environ.get(k) for k in ("TEQ", "SL", "PATH")}
         bound = LIMITS["build"]
         try:
             if compiler is not None:
-                os.environ.update(TEQ=str(fake), SL=str(fake))
+                os.environ.update(TEQ=str(fake), SL=str(library), PATH=f"{root / 'bin'}{os.pathsep}{kept['PATH']}")
                 LIMITS["build"] = 1
             with redirect_stdout(output):
                 status = run(args, results, root, matrix)
@@ -81,20 +94,23 @@ def selftest(run):
             raise ValueError(f"self-test: expected exit 1 and '{expected}'; got {status}: {output.getvalue()}")
 
     src = Path("src")
-    scalac = "-- [E007] Type Mismatch Error: src/M00.scala:5:9\n1 error found"
-    teq = "src/M00.scala:5:5: error: Found:    Array[Int]\n1 error found"
+    scalac = ("-- [E007] Type Mismatch Error: src/M00.scala:5:4 ---\n"
+              "5 |    bad\n  |    ^^^\n  |    Found:    Array[Int]\n1 error found")
+    refused = refusal(diagnose(scalac, src, ["M00"])["M00"])
+    teq = dict(file="src/M00.scala", line=5, col=5, severity="error", message="Found:    Array[Int]")
+    with TemporaryDirectory() as tmp:
+        diag = Path(tmp) / "records.jsonl"
+        diag.write_text(json.dumps(teq) + "\n")
+        same = refusal(diagnose("1 error found", src, ["M00"], diag)["M00"])
+    if refused["build"]["id"] != "E007" or not same_build(refused["build"], same["build"]):
+        raise ValueError("self-test: refusal readers disagree")
 
-    def first_refusal(text):
-        return refusal(diagnose(text, src, ["M00"])["M00"])
-
-    refused = first_refusal(scalac)
-    same_line = first_refusal(teq)
-    if refused["build"] != "refused M00.scala:5" or refused != same_line:
-        raise ValueError("self-test: same-line refusals differ from the expected record")
+    def altered(**fields):
+        return refusal(same["build"] | fields)
 
     plants = [
-        ("P00_00 build: expected", dict(reference=refused, first=refusal("M00.scala:6"))),
-        ("P00_00 build: expected", dict(first=same_line)),
+        ("P00_00 build: expected", dict(reference=refused, first=altered(line=6))),
+        ("P00_00 build: expected", dict(first=same)),
         ("P00_00 build: expected", dict(reference=refused)),
         ("P00_00 class: expected", dict(first=different_class)),
         ("P00_02 descriptor: expected", dict(second=different_desc)),
@@ -112,9 +128,16 @@ def selftest(run):
             "wrong allocation classes": 0, "consumer-only at marked use": 0, "class-value controls": 0,
             "equal at marked use": 2, "jointly successful": 1, "newly unequal at marked use": 0, "newly failing": 0,
         })),
+        ("P00_00 build: expected", dict(reference=refused, first=altered(message=["different"]))),
+        ("P00_00 build: expected", dict(reference=refused, first=altered(column=6))),
+        ("corrupt record", dict(reference=refused, first=same, corrupt_code=True)),
+        ("oracle build: expected", dict(reference=refused, first=passed, oracle=True)),
     ]
     # A table fails closed: each of these, on either side, fails the run whatever the cells hold.
     row = json.dumps(passed)
+    panic = "echo \"thread 'main' panicked at src/main.rs:1:1:\"; "
+    located = "echo 'M00.scala:5:5: error: planted'; echo '1 error found'; "
+    unlocated = "build failed without a located compiler refusal"
     closed = [
         ("a missing record", "missing ['P00_02']", dict(missing_cell=True)),
         ("a malformed record", "record fields: missing ['output']",
@@ -124,19 +147,62 @@ def selftest(run):
          dict(shard='{"P00_00": %s, "P00_00": %s, "P00_02": %s}' % (row, row, json.dumps(size)))),
         ("a duplicated record", "duplicate s00/P00_00", dict(twice=True)),
         ("a record of an unknown cell", "unexpected ['P00_99']", dict(extra="P00_99")),
-        ("a timed-out process", "timed out after 1 seconds", dict(compiler="exec sleep 20")),
+        ("a timed-out process", "expected 'built', observed 'timed out'", dict(compiler="exec sleep 20")),
         ("a failed process", "compiler exit 3", dict(compiler="exit 3")),
+        # The compiler ending abnormally where the cell is listed: the list admits fields, never an ending.
+        ("a panic on a listed cell", "unexpected classification panic, listed producer", dict(known=True, compiler=panic + "exit 101")),
+        ("a panic on a listed cell", "unexpected classification panic, listed producer", dict(known=True, compiler=located + panic + "exit 1")),
+        ("a signal on a listed cell", "unexpected classification signal 11, listed producer", dict(known=True, compiler="kill -SEGV $$")),
+        ("a timeout on a listed cell", "unexpected classification timed out, listed producer", dict(known=True, compiler="exec sleep 20")),
+        ("a missing binary on a listed cell", "No such file or directory", dict(known=True, compiler="missing")),
+        # A refusal is the exit status and the located diagnostic both, from either compiler.
+        ("a refusal without its diagnostic", unlocated, dict(compiler="echo '1 error found'; exit 1")),
+        ("a diagnostic without its exit status", "compiler exit 0 with an error diagnostic", dict(compiler=located + "exit 0")),
+        ("scalac refusing without its diagnostic", unlocated, dict(oracle=True, compiler="echo '1 error found'; exit 1")),
+        ("scalac's diagnostic without its exit status", "compiler exit 0 with an error diagnostic",
+         dict(oracle=True, compiler="echo '-- [E007] Type Mismatch Error: M00.scala:5:9'; exit 0")),
+        ("a changed scalac record under a listed cell", "scalac's record of s00/P00_00 changed since the cell was listed",
+         dict(known=True, first=different_class, reference=passed | {"class": "[J"})),
+        ("a compiler failing only under --target jvm", "compiler exit 7",
+         dict(compiler='case " $* " in *" --target jvm "*) exit 7;; esac; exit 0')),
     ]
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
+        from matrix_records import write_table
+        write_table(root / "scalac.jsonl", VERSION, {})
+        (root / "known.tsv").write_text("")
+        for tenth in (False, True):
+            args = Namespace(check=True, oracle=False, tenth=tenth, claim=None, measure=None)
+            header = {"record": VERSION, "sample": "tenth" if tenth else "whole", "oracle": False, "binary": "test"}
+            (root / "run.json").write_text(json.dumps(header))
+            output = StringIO()
+            with redirect_stdout(output):
+                status = run(args, root, root, {})
+            if status != 1 or "empty generated set" not in output.getvalue():
+                raise ValueError(f"self-test: empty {header['sample']}, expected refusal, got {status}: {output.getvalue()}")
+            print(f"plant empty {header['sample']}: refused")
         case(root / "equal", None)
         case(root / "known", None, first=different_class, known=True)
-        case(root / "same-line", None, reference=refused, first=same_line)
+        case(root / "refusal", None, reference=refused, first=same)
+        case(root / "listed-timeout", None, listed_timeout=True, first=refusal("timed out"))
+        case(root / "answered", "became equal, take it out", listed_timeout=True)
         for i, (expected, options) in enumerate(plants):
             case(root / str(i), expected, **options)
+            reason = ("same place, different message", "same message, one column off",
+                      "corrupt scalac code", "oracle refusal changed to built")[i - 15] if i >= 15 else expected
+            print(f"plant {i + 1}: refused ({reason})")
         for i, (_, expected, options) in enumerate(closed):
             case(root / f"closed{i}", expected, **options)
     print(f"{len(plants)} of {len(plants)} planted bad records failed", flush=True)
     kinds = list(dict.fromkeys(name for name, _, _ in closed))
     print(f"fails closed: {len(closed)} of {len(closed)} plants failed the run: " + ", ".join(kinds), flush=True)
-    print("same-line refusal control passed", flush=True)
+    print("listed timeout control passed; a listed timeout that answered failed the run", flush=True)
+    print("matching refusal control passed", flush=True)
+
+
+if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from run import run
+
+    selftest(run)

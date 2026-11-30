@@ -919,16 +919,22 @@ def teq(ctx, args, scratch, tag, target_env=None):
     env = dict(ctx.teq_env)
     env.update({"TEQ_THREADS": "1", "TEQ_CACHE_DIR": ctx.cache, "LC_ALL": "C.UTF-8"})
     status, text, secs = run([ctx.teq] + args + ["--diagnostics", diag], os.path.join(scratch, tag + ".out"), CPU_LIMIT, WALL_LIMIT, env, cap=MEMORY_CAP)
+    return status, text, read_teq_diagnostics(diag), secs
+
+
+def read_teq_diagnostics(diag, *, reader=None):
     diags = []
-    if os.path.exists(diag):
-        with open(diag, encoding="utf-8", errors="replace") as fh:
+    if reader is not None or os.path.exists(diag):
+        with open(diag, encoding="utf-8", errors="strict" if reader else "replace") as fh:
             for line in fh:
-                if line.startswith("{"):
+                if reader is not None:
+                    diags.append(reader(line))
+                elif line.startswith("{"):
                     try:
                         diags.append(json.loads(line))
                     except ValueError:
                         pass
-    return status, text, diags, secs
+    return diags
 
 
 def warm(ctx):
