@@ -1,0 +1,753 @@
+# test	verdict	the other ways	the first line of the difference
+concurrent/interp	pass	-	
+concurrent/js-lean	pass	-	
+concurrent/js-library	fail	-	wrong refusal: String cannot be instantiated [scalac 215db197bb21dd3fbfde1ac4a81722781befd8f62e19c2545402f035c8aeaa2e teq 05ccf88219e2b8f6f4e56505b65ee927f0481d73da1901a2467e1c8031c6d79c]
+concurrent/jvm	pass	-	
+constant-library/interp	fail	-	effect lost: expected ['constant-rhs', '42', '42'], got ['42', '42'] [scalac 7130f7c43693e24f2221e2f29cd9339670896e06f49ca981820f2515f3e8b075 teq 80027a1fb90824423e69a4f7f24c65d30b5eb74574ee4b9160b931cd18d38448]
+constant-library/js-lean	fail	-	effect lost: expected ['constant-rhs', '42', '42'], got ['42', '42'] [scalac a2ce1f8005350b36ef236f5a8fa0d2c59a1ad0c1b47db1b26beb198bd9f1195f teq 80027a1fb90824423e69a4f7f24c65d30b5eb74574ee4b9160b931cd18d38448]
+constant-library/js-library	fail	-	effect lost: expected ['constant-rhs', '42', '42'], got ['42', '42'] [scalac cd28a2b2726bc10ccd41ac15cd2f39cec918dabc7569e7d7698f94fd8ed25060 teq 80027a1fb90824423e69a4f7f24c65d30b5eb74574ee4b9160b931cd18d38448]
+constant-library/jvm	pass	-	
+constant-product/interp	pass	-	
+constant-product/js-lean	pass	-	
+constant-product/js-library	pass	-	
+constant-product/jvm	pass	-	
+constant-source/interp	pass	-	
+constant-source/js-lean	pass	-	
+constant-source/js-library	pass	-	
+constant-source/jvm	pass	-	
+cycle-library/interp	fail	-	wrong value: runtime exit 1: Exception in thread "main" java.lang.StackOverflowError [scalac 25c298b6d3ef9db79a78a7d245883896972b565e1f8fb3ed45cd647ebe56ab35 teq 9d94ff4337d4abb85373ef34558798474578d54c88a01fed2de6c7bb989d9db0]
+cycle-library/js-lean	fail	-	wrong value: runtime exit 1: RangeError: Maximum call stack size exceeded [scalac 3d79a33ab4706719bd48f34b61e3724c61a1f23e50da4ea6210afd39799de818 teq 13454cc193a80ac5c1931c16b3117c0e68911374cf6f5e78dccdf55f9442d74b]
+cycle-library/js-library	fail	-	wrong value: runtime exit 1: RangeError: Maximum call stack size exceeded [scalac cadb1aa22bdd55e1eaa049bcdb4abd1b06b7b42d9d98a0d3824829efbe5cc243 teq 13454cc193a80ac5c1931c16b3117c0e68911374cf6f5e78dccdf55f9442d74b]
+cycle-library/jvm	pass	-	
+cycle-product/interp	fail	-	wrong value: runtime exit 1: Exception in thread "main" java.lang.StackOverflowError [scalac f31bef21eb6f7fb6c1cea6c834c2de539ca773bf3414e5f6b5929f4066fcb41a teq 32c9087d9d26c10dd66715f952214582c0c6b150ffbf2951e60fa94425fe6f74]
+cycle-product/js-lean	fail	-	wrong value: expected ['2', '1'], got ['1', '0'] [scalac bd2eca8fab75d3d3a52f0073e73c3893dd9297c85e574b58aaeae2ae1a0acd33 teq ec33e9ad4484a430d61046989e7612ba2146d1dc478a2f1f59099118631b9abd]
+cycle-product/js-library	fail	-	wrong value: expected ['2', '1'], got ['1', '0'] [scalac 2689be60e238d58fae4673876cc6675c5630d7f888a40839b95cd4dd8188aa83 teq ec33e9ad4484a430d61046989e7612ba2146d1dc478a2f1f59099118631b9abd]
+cycle-product/jvm	pass	-	
+cycle-source/interp	pass	-	
+cycle-source/js-lean	fail	-	wrong value: expected ['2', '1'], got ['1', '0'] [scalac a287454da055d666b601210190f2d1252cd3f5c54bbc14dd54630195907c540d teq 38df84228bc5965c8aac5636af82112d6963908bec84c6e29b6358ca480500f6]
+cycle-source/js-library	fail	-	wrong value: expected ['2', '1'], got ['1', '0'] [scalac 35d7bdeedd5633630240b2b3ebdc748262d2ea9463e799b1e7413881135e829e teq 38df84228bc5965c8aac5636af82112d6963908bec84c6e29b6358ca480500f6]
+cycle-source/jvm	pass	-	
+diamond-library/interp	fail	-	effect lost: expected ['root', 'r', 'left', 'l', 'right', 'q', 'diamond'], got ['root', 'left', 'right', 'diamond'] [scalac a4da755c07f1308ddd469815418b23a586e80684eb148c9208827bc47bc0f73e teq aa041dd6e6182d61d888bbe96e77aa25cbf951cb6a0c6f0ec146abca24633f0d]
+diamond-library/js-lean	fail	-	effect lost: expected ['root', 'r', 'left', 'l', 'right', 'q', 'diamond'], got ['root', 'left', 'right', 'diamond'] [scalac eeef75d6c2c9cf8b790a1826c71bb7bd449216460a4b6a90f04d9bd8cd2c86e4 teq aa041dd6e6182d61d888bbe96e77aa25cbf951cb6a0c6f0ec146abca24633f0d]
+diamond-library/js-library	fail	-	effect lost: expected ['root', 'r', 'left', 'l', 'right', 'q', 'diamond'], got ['root', 'left', 'right', 'diamond'] [scalac a2ef1e2ba09b8c84d953174eef220553ea544f951a6b563ee2f0373968c114ab teq aa041dd6e6182d61d888bbe96e77aa25cbf951cb6a0c6f0ec146abca24633f0d]
+diamond-library/jvm	pass	-	
+diamond-product/interp	pass	-	
+diamond-product/js-lean	pass	-	
+diamond-product/js-library	pass	-	
+diamond-product/jvm	pass	-	
+diamond-source/interp	pass	-	
+diamond-source/js-lean	pass	-	
+diamond-source/js-library	pass	-	
+diamond-source/jvm	pass	-	
+dropped-private/interp	pass	-	
+dropped-private/js-lean	pass	-	
+dropped-private/js-library	pass	-	
+dropped-private/jvm	pass	-	
+example-top-def-product/interp	fail	-	wrong refusal: a singleton type needs a val, a parameter or an object [scalac b86e4556f6b192adc2d17b3f94cee25194ea009ffa48db9886d4bd7fe82fa9ff teq bce2ce631f4b9947ef7f118f9feb8c649ccd01396379e14888a561ffd0aa7e48]
+example-top-def-product/js-lean	fail	-	wrong refusal: a singleton type needs a val, a parameter or an object [scalac 33dbe48e0edc676175a6ab20d5f7b258670382941dbd7fc03136ee1a73db5c58 teq bce2ce631f4b9947ef7f118f9feb8c649ccd01396379e14888a561ffd0aa7e48]
+example-top-def-product/js-library	fail	-	wrong refusal: a singleton type needs a val, a parameter or an object [scalac 2d1e2abcd23898c8c09efdad18acfcd523eea791a29da799e0247e5e3526e2cf teq bce2ce631f4b9947ef7f118f9feb8c649ccd01396379e14888a561ffd0aa7e48]
+example-top-def-product/jvm	fail	-	wrong refusal: a singleton type needs a val, a parameter or an object [scalac 69905d085d8ea8e8ddf24422b0506c26cab7de6d314ddddbf02c49054e1c2d73 teq bce2ce631f4b9947ef7f118f9feb8c649ccd01396379e14888a561ffd0aa7e48]
+example-top-def/interp	fail	-	effect lost: expected ['stock-init', 'shelf-init', '33'], got ['shelf-init', '33'] [scalac c31a4a514793a07ade387f938a1b5218075f1c82710eba00e1509ff53707e8bb teq dfd7212f40ae2fa8c25fd44689c63498e35d0f2e7d448137b084af9ad5fba947]
+example-top-def/js-lean	fail	-	effect lost: expected ['stock-init', 'shelf-init', '33'], got ['shelf-init', '33'] [scalac ee46a51bd067df5937a9cb19e576f01b39595a433199647fc4ef3aee3e9f2903 teq dfd7212f40ae2fa8c25fd44689c63498e35d0f2e7d448137b084af9ad5fba947]
+example-top-def/js-library	fail	-	effect lost: expected ['stock-init', 'shelf-init', '33'], got ['shelf-init', '33'] [scalac fdf205fc631d49869ab0245f9162b7fa55d790a104fad7c867428e226d49a5b7 teq dfd7212f40ae2fa8c25fd44689c63498e35d0f2e7d448137b084af9ad5fba947]
+example-top-def/jvm	pass	-	
+example-top-val-product/interp	fail	-	effect lost: expected ['stock-init', 'shelf-init', '33'], got ['shelf-init', '33'] [scalac b2be324eb4e8bbc129db23cec0ec3e03a475be7b90d9d73b8a661c5e4ce8e66f teq a003c7c43e142ee3fae7d76b9cb32b458c2e071f77b8dcda3dbed7d2ed9d5d0f]
+example-top-val-product/js-lean	fail	-	effect lost: expected ['stock-init', 'shelf-init', '33'], got ['shelf-init', '33'] [scalac eb372af9bb2052b367307bc324c8fb173503b326a4f854477f2386ad06374c56 teq a003c7c43e142ee3fae7d76b9cb32b458c2e071f77b8dcda3dbed7d2ed9d5d0f]
+example-top-val-product/js-library	fail	-	effect lost: expected ['stock-init', 'shelf-init', '33'], got ['shelf-init', '33'] [scalac ecdd7e07625523ccbedcb35faf3258ff64326149866e21799151ca7ac432056e teq a003c7c43e142ee3fae7d76b9cb32b458c2e071f77b8dcda3dbed7d2ed9d5d0f]
+example-top-val-product/jvm	pass	-	
+example-top-val/interp	fail	-	effect lost: expected ['stock-init', 'shelf-init', '33'], got ['shelf-init', '33'] [scalac 4ba2c0ea7d7776762a61d6b99d4d83e495016204e8fb857cb9a0f75f91220baa teq dfd7212f40ae2fa8c25fd44689c63498e35d0f2e7d448137b084af9ad5fba947]
+example-top-val/js-lean	fail	-	effect lost: expected ['stock-init', 'shelf-init', '33'], got ['shelf-init', '33'] [scalac 9e488b11fd31bd4d2efed56a5ac683991a98b1ba8a3ea820fcf255d31a8634cb teq dfd7212f40ae2fa8c25fd44689c63498e35d0f2e7d448137b084af9ad5fba947]
+example-top-val/js-library	fail	-	effect lost: expected ['stock-init', 'shelf-init', '33'], got ['shelf-init', '33'] [scalac 7199ee8499d1383b887cdb2854e9c7c43ce9ab1a0c703f5e8873c06731a21357 teq dfd7212f40ae2fa8c25fd44689c63498e35d0f2e7d448137b084af9ad5fba947]
+example-top-val/jvm	pass	-	
+exported-object/interp	cannot run	-	JavaScript field observation
+exported-object/js-lean	fail	-	wrong value: runtime exit 1: ReferenceError: VisibleStock is not defined [scalac 8fbd61b69f1a6074312b1b667f4adeaa3b6f24158c3904820bdfba6747795314 teq c318c507425f95246f6c6f5d9f3919facf5ea0b351dded0cc7f7a12dab34c72c]
+exported-object/js-library	fail	-	wrong value: runtime exit 1: ReferenceError: VisibleStock is not defined [scalac 810abec1f3d4d94a0c826b74f221afd8c8a7e2c73ad5255719f2ec811817979a teq 939d7d0d0f311f589c9f1506153b43a4fb1b10fefd2201aea1e6789e614f145b]
+exported-object/jvm	cannot run	-	JavaScript field observation
+exported-val/interp	cannot run	-	JavaScript field observation
+exported-val/js-lean	fail	-	wrong value: runtime exit 1: TypeError: Cannot set property x of #<V> which has only a getter [scalac a14886c04e1ec4e8e038846edbe18b0972c9208f56988639edd7c6dccc7fa24d teq 6e70caeed7a026908a8075f42fb11903da0e3e51b04ab98b0fd09cc98747830b]
+exported-val/js-library	fail	-	wrong value: runtime exit 1: TypeError: Cannot set property x of #<V> which has only a getter [scalac 2135a811087a4ba4b0483e43f5f3a45c0879e241eaf657a7f3b4e43b0e2fa6ce teq 812c8b86a9ba081a13b018953e2552b8caf4bc36ab7e74d9f4a6088d7428a3f8]
+exported-val/jvm	cannot run	-	JavaScript field observation
+exported/interp	cannot run	-	JavaScript field observation
+exported/js-lean	fail	-	wrong value: runtime exit 1: TypeError: Cannot set property unused of #<Visible> which has only a getter [scalac 2d2a4b5e820150356f9157ff6f36f59b0e7dc47cb40d9ab7038060171b42262f teq e45f94caff399f83743be150380fbdc826b43a74840d40d80d60ada09d0802be]
+exported/js-library	fail	-	wrong value: runtime exit 1: TypeError: Cannot set property unused of #<Visible> which has only a getter [scalac 8873d712c3e2a1dbe8bc8403c9aee55b4877d7efa9188baf4504c147a8a2bc4a teq a84f4d058e44bbde1431de76fa20650208dd49f2a360e156185a23d0e6878d1b]
+exported/jvm	cannot run	-	JavaScript field observation
+late-library/interp	fail	-	wrong value: expected ['0', 'null', '7'], got ['7', 'ready', '7'] [scalac bf51765a594fd67e3864686cbc1c314c9d873ba475fb93b19db0d8233437e4f2 teq 270d6f01b3b9164342aebb1fa085f5a896870fc4d27ef95b2d1f2f1f06cf458d]
+late-library/js-lean	fail	-	wrong value: expected ['0', 'null', '7'], got ['7', 'ready', '7'] [scalac c02ef70e243ee955ec3022b4065ef65075460aca74c39dd904b862e886d8ea88 teq 270d6f01b3b9164342aebb1fa085f5a896870fc4d27ef95b2d1f2f1f06cf458d]
+late-library/js-library	fail	-	wrong value: expected ['0', 'null', '7'], got ['7', 'ready', '7'] [scalac 691cec36da659de22603a84648245399ff910e97607bc6869af530f3e45c3738 teq 270d6f01b3b9164342aebb1fa085f5a896870fc4d27ef95b2d1f2f1f06cf458d]
+late-library/jvm	pass	-	
+late-product/interp	fail	-	wrong value: expected ['0', 'null', '7'], got ['7', 'ready', '7'] [scalac 53cce8bdda8888b19fe128926c175b5b79b010cc50c5b71035d8edb66c5f1da9 teq da4136c5a224d79a8afb6115dfb88c0661ad9a81379ca5a1b0dfcc561fe92813]
+late-product/js-lean	fail	-	wrong value: expected ['0', 'null', '7'], got ['undefined', 'undefined', '7'] [scalac 1eaa458d2d247bb05dc8b427abc2a1f6b408fc42a0fdc674403adaa58afc2324 teq fbd99e4d42c98cdab7e9e3c59c513c06b320b03f9b63a4d884e81d01c76e1520]
+late-product/js-library	fail	-	wrong value: expected ['0', 'null', '7'], got ['undefined', 'undefined', '7'] [scalac ad6d602c0315e02460d03f42c29bc4ebc995ce0aaa758c5dc6745d5bc27eff4b teq fbd99e4d42c98cdab7e9e3c59c513c06b320b03f9b63a4d884e81d01c76e1520]
+late-product/jvm	pass	-	
+late-source/interp	pass	-	
+late-source/js-lean	fail	-	wrong value: expected ['0', 'null', '7'], got ['undefined', 'undefined', '7'] [scalac 7d0f394574cbb5ed9df0ac6892d4c85eefbf8c6d1e2dfc1accf3b6648c48fb6e teq 5fa6f10ae892dd9794ec99fc583f9a5d6e2ac356419a7133bf2dac4c10ae274a]
+late-source/js-library	fail	-	wrong value: expected ['0', 'null', '7'], got ['undefined', 'undefined', '7'] [scalac 6d9571c213b8cc4179b30cdd4057185ca8f5c9cf04ed73be6ca84f70fca75a4a teq 5fa6f10ae892dd9794ec99fc583f9a5d6e2ac356419a7133bf2dac4c10ae274a]
+late-source/jvm	pass	-	
+lazy-retry-library/interp	pass	-	
+lazy-retry-library/js-lean	pass	-	
+lazy-retry-library/js-library	pass	-	
+lazy-retry-library/jvm	pass	-	
+lazy-retry-product/interp	pass	-	
+lazy-retry-product/js-lean	pass	-	
+lazy-retry-product/js-library	pass	-	
+lazy-retry-product/jvm	pass	-	
+lazy-retry-source/interp	pass	-	
+lazy-retry-source/js-lean	pass	-	
+lazy-retry-source/js-library	pass	-	
+lazy-retry-source/jvm	pass	-	
+literal-control-product/interp	pass	-	
+literal-control-product/js-lean	pass	-	
+literal-control-product/js-library	pass	-	
+literal-control-product/jvm	pass	-	
+literal-control/interp	pass	-	
+literal-control/js-lean	pass	-	
+literal-control/js-library	pass	-	
+literal-control/jvm	pass	-	
+neutral-name/interp	pass	-	
+neutral-name/js-lean	pass	-	
+neutral-name/js-library	pass	-	
+neutral-name/jvm	pass	-	
+never-object-print-product/interp	pass	-	
+never-object-print-product/js-lean	pass	-	
+never-object-print-product/js-library	pass	-	
+never-object-print-product/jvm	pass	-	
+never-object-print/interp	fail	-	effect lost: expected ['unread', '3'], got ['3'] [scalac 010fd728d52d96bc600b065572c1027756ce387c743590eeaeef5fae4f109261 teq a316f97367796247eada122c4e92eebc593c1be4d4231fbe89a6ab34e024f0ff]
+never-object-print/js-lean	fail	-	effect lost: expected ['unread', '3'], got ['3'] [scalac 9ff6df6f704affb2dbd00ce7407044a84fabe5641b7e3f5073b3dbcede75fd2f teq a316f97367796247eada122c4e92eebc593c1be4d4231fbe89a6ab34e024f0ff]
+never-object-print/js-library	fail	-	effect lost: expected ['unread', '3'], got ['3'] [scalac 03693968004bfec3f4efe1a633789fcf8926b79fc9348a46e163b9d3f1bfb903 teq a316f97367796247eada122c4e92eebc593c1be4d4231fbe89a6ab34e024f0ff]
+never-object-print/jvm	pass	-	
+never-object-register-product/interp	pass	-	
+never-object-register-product/js-lean	pass	-	
+never-object-register-product/js-library	pass	-	
+never-object-register-product/jvm	pass	-	
+never-object-register/interp	fail	-	effect lost: expected ['3', '17', 'registrations=1'], got ['3', '', 'registrations=0'] [scalac 8fa669343d46fdf6191b74bdac3e5f808fe9889c878ef0ba0d1b49f774ab6ded teq 4b4ed18168e3e4b9541ae0333fc763a57bb4755e42e2da1c22995a2cddee1975]
+never-object-register/js-lean	fail	-	effect lost: expected ['3', '17', 'registrations=1'], got ['3', '', 'registrations=0'] [scalac f058cf687380f7b83c104b219b449ab437a217da4250a4b981ee3082ba2e664a teq 4b4ed18168e3e4b9541ae0333fc763a57bb4755e42e2da1c22995a2cddee1975]
+never-object-register/js-library	fail	-	effect lost: expected ['3', '17', 'registrations=1'], got ['3', '', 'registrations=0'] [scalac 951c889f7ff5e46f90d8449380ab14669a61d6de0fbaf56920acef513b0127a0 teq 4b4ed18168e3e4b9541ae0333fc763a57bb4755e42e2da1c22995a2cddee1975]
+never-object-register/jvm	pass	-	
+never-object-write-product/interp	pass	-	
+never-object-write-product/js-lean	pass	-	
+never-object-write-product/js-library	pass	-	
+never-object-write-product/jvm	pass	-	
+never-object-write/interp	fail	-	effect lost: expected ['3', '17', 'writes=1'], got ['3', '0', 'writes=0'] [scalac 88b6ed3c62ba11c9f7e83af0863549b7e59f25800126af0027f30b2b3cd3c220 teq f809f9754f938049a5decdcb16bc55e3fe9831bac34aa708058577cd70ee022f]
+never-object-write/js-lean	fail	-	effect lost: expected ['3', '17', 'writes=1'], got ['3', '0', 'writes=0'] [scalac 4423aaf41ae24effe8f688fcfcc1524b3437e6af9aa7e2868458dad2e78ecc89 teq f809f9754f938049a5decdcb16bc55e3fe9831bac34aa708058577cd70ee022f]
+never-object-write/js-library	fail	-	effect lost: expected ['3', '17', 'writes=1'], got ['3', '0', 'writes=0'] [scalac dc6d16159269eb2a9f182d1e45f5b2fea8a2a473e21b3888592126d1d3e6f3af teq f809f9754f938049a5decdcb16bc55e3fe9831bac34aa708058577cd70ee022f]
+never-object-write/jvm	pass	-	
+never-trait-print-product/interp	pass	-	
+never-trait-print-product/js-lean	pass	-	
+never-trait-print-product/js-library	pass	-	
+never-trait-print-product/jvm	pass	-	
+never-trait-print/interp	fail	-	effect lost: expected ['unread', '3'], got ['3'] [scalac 457e382d3c2bd742ae315f87888f20e869e68802e0a64bb5b47a62b70cc413dc teq a316f97367796247eada122c4e92eebc593c1be4d4231fbe89a6ab34e024f0ff]
+never-trait-print/js-lean	fail	-	effect lost: expected ['unread', '3'], got ['3'] [scalac 85d9b46a40c030543508cc8c43e54994fd41e7d5f53438327ee02f249645ed39 teq a316f97367796247eada122c4e92eebc593c1be4d4231fbe89a6ab34e024f0ff]
+never-trait-print/js-library	fail	-	effect lost: expected ['unread', '3'], got ['3'] [scalac 9b968bcfa7a33a284ea91bf819e18c6db6d3f5a214ac85a786efe18bd05ba1a2 teq a316f97367796247eada122c4e92eebc593c1be4d4231fbe89a6ab34e024f0ff]
+never-trait-print/jvm	pass	-	
+never-trait-register-product/interp	pass	-	
+never-trait-register-product/js-lean	pass	-	
+never-trait-register-product/js-library	pass	-	
+never-trait-register-product/jvm	pass	-	
+never-trait-register/interp	fail	-	effect lost: expected ['3', '17', 'registrations=1'], got ['3', '', 'registrations=0'] [scalac 5d627cf87b43427a10d17864518c57610fec1ce1af98eff210ad390f408f0ed8 teq 4b4ed18168e3e4b9541ae0333fc763a57bb4755e42e2da1c22995a2cddee1975]
+never-trait-register/js-lean	fail	-	effect lost: expected ['3', '17', 'registrations=1'], got ['3', '', 'registrations=0'] [scalac c2e0f47380c4c8e1e75130decfd83dc695e8c746484c4196b8df056b22ccb85a teq 4b4ed18168e3e4b9541ae0333fc763a57bb4755e42e2da1c22995a2cddee1975]
+never-trait-register/js-library	fail	-	effect lost: expected ['3', '17', 'registrations=1'], got ['3', '', 'registrations=0'] [scalac 59eae52202a932fd757f642665fd88437b603d536fa64b585760166c623f0213 teq 4b4ed18168e3e4b9541ae0333fc763a57bb4755e42e2da1c22995a2cddee1975]
+never-trait-register/jvm	pass	-	
+never-trait-write-product/interp	pass	-	
+never-trait-write-product/js-lean	pass	-	
+never-trait-write-product/js-library	pass	-	
+never-trait-write-product/jvm	pass	-	
+never-trait-write/interp	fail	-	effect lost: expected ['3', '17', 'writes=1'], got ['3', '0', 'writes=0'] [scalac 51cc4fea5fe5db1733e45186dccd1c092d9d23634dc262aaed132a785d01361d teq f809f9754f938049a5decdcb16bc55e3fe9831bac34aa708058577cd70ee022f]
+never-trait-write/js-lean	fail	-	effect lost: expected ['3', '17', 'writes=1'], got ['3', '0', 'writes=0'] [scalac 57bd267f4261ef979aa896c8e229fb5fbbb20a45e06a9b18c39c1437f89ccd03 teq f809f9754f938049a5decdcb16bc55e3fe9831bac34aa708058577cd70ee022f]
+never-trait-write/js-library	fail	-	effect lost: expected ['3', '17', 'writes=1'], got ['3', '0', 'writes=0'] [scalac 579d8b9df89fe253fa18ff5067824560dd9a088af384688df338119c3e412f19 teq f809f9754f938049a5decdcb16bc55e3fe9831bac34aa708058577cd70ee022f]
+never-trait-write/jvm	pass	-	
+ordinary-keys/interp	cannot run	-	JavaScript field observation
+ordinary-keys/js-lean	fail	-	wrong value: expected [''], got ['unused'] [scalac d0f624823a772dabdf4d2cd97018aa0c03c216b4995103654490cf6595faa24a teq d7e3638d9c15a91c2bd5e9bb68f57fdb74cbc718386b1d70f4b183bbca1a784b]
+ordinary-keys/js-library	fail	-	wrong refusal: value over is not a member of Iterator [scalac 0f3d231364107ca3568a996019ad1e2b904c9580dc79f87c463c26cd15e5a261 teq 26cdcaf519474076f0d71e181c2144778ec4f6417bb8dacf5c483c827a9e3771]
+ordinary-keys/jvm	cannot run	-	JavaScript field observation
+private-field-library/interp	fail	-	wrong value: expected ['dead', '7', '0', '9'], got ['dead', '7', '7', '9'] [scalac a04207928c8bb0882fb1f33bdce93a842c540681006428d55e381657a0bcddec teq baa1d5af9fa4d62e8554ae5a150fe92865c1117def0fb2cd9c84e420c6543f91]
+private-field-library/js-lean	fail	-	wrong value: expected ['dead', '7', '0', '9'], got ['dead', '7', '7', '9'] [scalac 401940dfcdc0ddfc1313d7faddf43e2c444fdaa36b4393c8eff0069477f7e02b teq baa1d5af9fa4d62e8554ae5a150fe92865c1117def0fb2cd9c84e420c6543f91]
+private-field-library/js-library	fail	-	wrong value: expected ['dead', '7', '0', '9'], got ['dead', '7', '7', '9'] [scalac 884e09c3bfa607c6294e6055e9afc129d2587a12aa578460012d1d3f86363f5b teq baa1d5af9fa4d62e8554ae5a150fe92865c1117def0fb2cd9c84e420c6543f91]
+private-field-library/jvm	pass	-	
+private-field-product/interp	fail	-	wrong value: expected ['dead', '7', '0', '9'], got ['dead', '7', '7', '9'] [scalac 1247722fbdc133a0c70d9319173fa2812329cdbb808edbdcf407979281313f4f teq 7683bd77fe61bda7080a3a56db5186d5b789de7a590a68694f18d0000f43a245]
+private-field-product/js-lean	fail	-	wrong value: expected ['dead', '7', '0', '9'], got ['dead', '7', '7', '9'] [scalac bdb9ebad1944022fbe053fba2922087d5b473b2b17831fc49a8266c2f656c3fd teq 7683bd77fe61bda7080a3a56db5186d5b789de7a590a68694f18d0000f43a245]
+private-field-product/js-library	fail	-	wrong value: expected ['dead', '7', '0', '9'], got ['dead', '7', '7', '9'] [scalac 878f366ba38b887d6953af789effc57ad2ca600bf4138dcd524e6f5eb2643def teq 7683bd77fe61bda7080a3a56db5186d5b789de7a590a68694f18d0000f43a245]
+private-field-product/jvm	pass	-	
+private-field-source/interp	fail	-	wrong value: expected ['dead', '7', '0', '9'], got ['dead', '7', '7', '9'] [scalac ac47821f050eef7c7bfe7b2d9c994d7b56023f1bfb3d7f3db5ffa572d1b538da teq baa1d5af9fa4d62e8554ae5a150fe92865c1117def0fb2cd9c84e420c6543f91]
+private-field-source/js-lean	fail	-	wrong value: expected ['dead', '7', '0', '9'], got ['dead', '7', '7', '9'] [scalac 81185dc6e37b4d7f76f3e7c2562064868ebd8dfb43ce8e22061c95bd1444cbec teq baa1d5af9fa4d62e8554ae5a150fe92865c1117def0fb2cd9c84e420c6543f91]
+private-field-source/js-library	fail	-	wrong value: expected ['dead', '7', '0', '9'], got ['dead', '7', '7', '9'] [scalac 00025b8510b06602d140cc82862c0a309b2b37a28ad66dc084e65e79eb92c424 teq baa1d5af9fa4d62e8554ae5a150fe92865c1117def0fb2cd9c84e420c6543f91]
+private-field-source/jvm	pass	-	
+publication/interp	pass	-	
+publication/js-lean	pass	-	
+publication/js-library	pass	-	
+publication/jvm	pass	-	
+purity/interp	fail	-	effect lost: expected ['loud', 'hello'], got ['hello'] [scalac 04b8e4ae284adce021fb4c46a4caf60440c2cea5a47922a9e55b1c6e0da52724 teq 46689f09fdcb17dc478da67ebbb86863fe13f52f9e96a286ab5fa1f440f93abb]
+purity/js-lean	fail	-	effect lost: expected ['loud', 'hello'], got ['hello'] [scalac 803590532f986195b87b70a53b0ceac4a8884fa42e1e9f54a664d3ce34813509 teq 46689f09fdcb17dc478da67ebbb86863fe13f52f9e96a286ab5fa1f440f93abb]
+purity/js-library	fail	-	effect lost: expected ['loud', 'hello'], got ['hello'] [scalac d1551cc8d92eb1819f8fc23e831a2867acec44f3ec2086f026f04d2306c35954 teq 46689f09fdcb17dc478da67ebbb86863fe13f52f9e96a286ab5fa1f440f93abb]
+purity/jvm	pass	-	
+read-scala-collection-immutable-lazylist-empty-int/interp	pass	-	
+read-scala-collection-immutable-lazylist-empty-int/js-lean	pass	-	
+read-scala-collection-immutable-lazylist-empty-int/js-library	pass	-	
+read-scala-collection-immutable-lazylist-empty-int/jvm	pass	-	
+read-scala-collection-immutable-list-empty-int/interp	pass	-	
+read-scala-collection-immutable-list-empty-int/js-lean	pass	-	
+read-scala-collection-immutable-list-empty-int/js-library	pass	-	
+read-scala-collection-immutable-list-empty-int/jvm	pass	-	
+read-scala-collection-immutable-map-empty-int-int/interp	pass	-	
+read-scala-collection-immutable-map-empty-int-int/js-lean	pass	-	
+read-scala-collection-immutable-map-empty-int-int/js-library	pass	-	
+read-scala-collection-immutable-map-empty-int-int/jvm	pass	-	
+read-scala-collection-immutable-set-empty-int/interp	pass	-	
+read-scala-collection-immutable-set-empty-int/js-lean	pass	-	
+read-scala-collection-immutable-set-empty-int/js-library	pass	-	
+read-scala-collection-immutable-set-empty-int/jvm	pass	-	
+read-scala-collection-immutable-vector-empty-int-iterator/interp	pass	-	
+read-scala-collection-immutable-vector-empty-int-iterator/js-lean	pass	-	
+read-scala-collection-immutable-vector-empty-int-iterator/js-library	pass	-	
+read-scala-collection-immutable-vector-empty-int-iterator/jvm	pass	-	
+read-scala-collection-iterator-empty/interp	pass	-	
+read-scala-collection-iterator-empty/js-lean	pass	-	
+read-scala-collection-iterator-empty/js-library	pass	-	
+read-scala-collection-iterator-empty/jvm	pass	-	
+read-scala-collection-mutable-arraybuffer-empty-int/interp	pass	-	
+read-scala-collection-mutable-arraybuffer-empty-int/js-lean	pass	-	
+read-scala-collection-mutable-arraybuffer-empty-int/js-library	pass	-	
+read-scala-collection-mutable-arraybuffer-empty-int/jvm	pass	-	
+read-scala-collection-mutable-map-empty-int-int/interp	pass	-	
+read-scala-collection-mutable-map-empty-int-int/js-lean	pass	-	
+read-scala-collection-mutable-map-empty-int-int/js-library	pass	-	
+read-scala-collection-mutable-map-empty-int-int/jvm	pass	-	
+read-scala-collection-mutable-set-empty-int/interp	pass	-	
+read-scala-collection-mutable-set-empty-int/js-lean	pass	-	
+read-scala-collection-mutable-set-empty-int/js-library	pass	-	
+read-scala-collection-mutable-set-empty-int/jvm	pass	-	
+read-scala-concurrent-duration-duration-inf/interp	pass	-	
+read-scala-concurrent-duration-duration-inf/js-lean	pass	-	
+read-scala-concurrent-duration-duration-inf/js-library	pass	-	
+read-scala-concurrent-duration-duration-inf/jvm	pass	-	
+read-scala-concurrent-duration-duration-minusinf/interp	pass	-	
+read-scala-concurrent-duration-duration-minusinf/js-lean	pass	-	
+read-scala-concurrent-duration-duration-minusinf/js-library	pass	-	
+read-scala-concurrent-duration-duration-minusinf/jvm	pass	-	
+read-scala-concurrent-duration-duration-undefined/interp	pass	-	
+read-scala-concurrent-duration-duration-undefined/js-lean	pass	-	
+read-scala-concurrent-duration-duration-undefined/js-library	pass	-	
+read-scala-concurrent-duration-duration-undefined/jvm	pass	-	
+read-scala-concurrent-duration-duration-zero/interp	pass	-	
+read-scala-concurrent-duration-duration-zero/js-lean	pass	-	
+read-scala-concurrent-duration-duration-zero/js-library	pass	-	
+read-scala-concurrent-duration-duration-zero/jvm	pass	-	
+read-scala-concurrent-executioncontext-defaultreporter/interp	pass	-	
+read-scala-concurrent-executioncontext-defaultreporter/js-lean	pass	-	
+read-scala-concurrent-executioncontext-defaultreporter/js-library	pass	-	
+read-scala-concurrent-executioncontext-defaultreporter/jvm	pass	-	
+read-scala-concurrent-executioncontext-global/interp	pass	-	
+read-scala-concurrent-executioncontext-global/js-lean	pass	-	
+read-scala-concurrent-executioncontext-global/js-library	fail	-	wrong refusal: not supported on JavaScript: class AbstractExecutorService java.util.concurrent.AbstractExecutorService (a Java definition without an implementation in the std's platform layer) [scalac af81c9665cc148b9f493ab75e3fbdf7a2c514a6229cf9846ced6de08619cad8e teq f81e8e96f5442a7e6575425d611758b4b071e71cfd1a24cbdfa88922812fcd2c]
+read-scala-concurrent-executioncontext-global/jvm	pass	-	
+read-scala-concurrent-future-never/interp	pass	-	
+read-scala-concurrent-future-never/js-lean	pass	-	
+read-scala-concurrent-future-never/js-library	pass	-	
+read-scala-concurrent-future-never/jvm	pass	-	
+read-scala-concurrent-future-unit/interp	pass	-	
+read-scala-concurrent-future-unit/js-lean	pass	-	
+read-scala-concurrent-future-unit/js-library	fail	-	wrong refusal: String cannot be instantiated [scalac bade6199a338eb58c522303d4a49c5d14f716f360ab60a35b2873b0aed33ed25 teq 05ccf88219e2b8f6f4e56505b65ee927f0481d73da1901a2467e1c8031c6d79c]
+read-scala-concurrent-future-unit/jvm	pass	-	
+read-scala-console-err/interp	pass	-	
+read-scala-console-err/js-lean	pass	-	
+read-scala-console-err/js-library	pass	-	
+read-scala-console-err/jvm	pass	-	
+read-scala-console-in/interp	fail	-	wrong refusal: value in is not a member of Console [scalac c8709a12f11a9a5e46c4ceb1faddf03207e0f75c194e7d470250db94d51cd1df teq 95b9c6d7b2eb6a05a03c7cdfa2ae3de59501f7d9244e2e1b8d949cfd1a75d147]
+read-scala-console-in/js-lean	fail	-	wrong refusal: value in is not a member of Console [scalac b7578236e96188b337dc3852e2f7d4cdb968aeff671112f102920c7e92681085 teq 95b9c6d7b2eb6a05a03c7cdfa2ae3de59501f7d9244e2e1b8d949cfd1a75d147]
+read-scala-console-in/js-library	fail	-	wrong refusal: not supported on JavaScript: class BufferedReader java.io.BufferedReader (a Java definition without an implementation in the std's platform layer) [scalac 5d3bc74085529ebc1051fea9aa372ee38b6fa2be767ba5cb92da4dc585c1584f teq 007f587e039a49570c4405d48ee4fb81a82964d46ac73fdd28ce5a1687a08530]
+read-scala-console-in/jvm	pass	-	
+read-scala-console-out/interp	pass	-	
+read-scala-console-out/js-lean	pass	-	
+read-scala-console-out/js-library	pass	-	
+read-scala-console-out/jvm	pass	-	
+read-scala-package-anyref/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 84079f09669b425bf01ac40ca0cfd0ee28c8e997ac2b999eadf71d14056a3d64 teq de33b66204bc9d49ed0ceec846b94555590eb29052bfcb663b1a69f5d5d8cfd0]
+read-scala-package-anyref/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 3d69a0289d5157a605dd12d326a8c25b3574b570e4a27e40e157dcef6e4a58f7 teq de33b66204bc9d49ed0ceec846b94555590eb29052bfcb663b1a69f5d5d8cfd0]
+read-scala-package-anyref/js-library	pass	-	
+read-scala-package-anyref/jvm	pass	-	
+read-scala-package-bigdecimal/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 291232fe3a5573ac6013e0af842ffd7dd174669178b3e8695a0baeba8fc060c6 teq da0e6e833d38ed2804ea4259ecd892c13b9246e70a948a45de7e323be6174a83]
+read-scala-package-bigdecimal/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 4632269402233b0cfc6cb365aed3003c12ba842972f5faee0281638edc124125 teq da0e6e833d38ed2804ea4259ecd892c13b9246e70a948a45de7e323be6174a83]
+read-scala-package-bigdecimal/js-library	pass	-	
+read-scala-package-bigdecimal/jvm	pass	-	
+read-scala-package-bigint/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 6befdc1a730ee994219becdc6551c6af646c76c15d12f98ee4e3d75ed82a0b56 teq 188db8597f6243f9d6e640ebe03c893b21b41732c9f4f9f7727b106a23d2c6c7]
+read-scala-package-bigint/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 4ad922067db4af76c07695c3a3c9dae622020e98f9b6b2e2565c809cf524308a teq 188db8597f6243f9d6e640ebe03c893b21b41732c9f4f9f7727b106a23d2c6c7]
+read-scala-package-bigint/js-library	pass	-	
+read-scala-package-bigint/jvm	pass	-	
+read-scala-package-either/interp	fail	-	wrong refusal: value package is not a member of scala [scalac ece61d646663e28a2e97c022feec7dc8942a287c145f2b00bd7441169280c677 teq 8bc0846d70500af2ab555fbb6c2895ea967571996a6623278d6be152e7db28a5]
+read-scala-package-either/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 1e4e7903abc66035509754bc37b7118396bf5df4552a449b3e5adf9e925aad6a teq 8bc0846d70500af2ab555fbb6c2895ea967571996a6623278d6be152e7db28a5]
+read-scala-package-either/js-library	pass	-	
+read-scala-package-either/jvm	pass	-	
+read-scala-package-equiv/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 6c7b76158a0e530de6812b4bb246d468baf089c9aa6b49a73e4a622983c31a51 teq 1154c9d4eda19b9c704ea3a0e0927a0adbe4ab1af75768d2d51cae59096b3377]
+read-scala-package-equiv/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 90842f590709c662f14159c4576cc86e99747b96f6b331a8d11e2f2447436793 teq 1154c9d4eda19b9c704ea3a0e0927a0adbe4ab1af75768d2d51cae59096b3377]
+read-scala-package-equiv/js-library	pass	-	
+read-scala-package-equiv/jvm	pass	-	
+read-scala-package-fractional/interp	fail	-	wrong refusal: value package is not a member of scala [scalac b0f013e9621ba0d7b0a3f5a1dd6ed1673f1bae0c7b93b4af8b891b3ed35ae592 teq 579d0e7602d2aa6847ebfb4db1f9ebe9a2ff6148b695290835bbb4fa55f19c3f]
+read-scala-package-fractional/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 10b0e478121325805c54b343e106e864ce3478d419e12933db20b47b658ccf47 teq 579d0e7602d2aa6847ebfb4db1f9ebe9a2ff6148b695290835bbb4fa55f19c3f]
+read-scala-package-fractional/js-library	pass	-	
+read-scala-package-fractional/jvm	pass	-	
+read-scala-package-indexedseq/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 66bc307e429f072145f74338341f204ea428a9254798aabe557c58a2a20ab9c8 teq ccba7854d454ce37d6aa8baf24913a393f1b5f1b7c0ddee639c957b48991bca0]
+read-scala-package-indexedseq/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 3442baaf8366bf1ecf4bb268fd309ddb033b9285d966195d51bce04db83baec2 teq ccba7854d454ce37d6aa8baf24913a393f1b5f1b7c0ddee639c957b48991bca0]
+read-scala-package-indexedseq/js-library	pass	-	
+read-scala-package-indexedseq/jvm	pass	-	
+read-scala-package-integral/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 3368dc0c394da483c4099e86e98fd480e2be5c13c37a0efc6eb5903480b6e51c teq fd32156e82cc64b1794859993f43327657051f1a7d66048fabe39847983ec1bf]
+read-scala-package-integral/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac c16669fb1627dabafaea90c171a008febf1e8251c0946fa37981c53b9b020dad teq fd32156e82cc64b1794859993f43327657051f1a7d66048fabe39847983ec1bf]
+read-scala-package-integral/js-library	pass	-	
+read-scala-package-integral/jvm	pass	-	
+read-scala-package-iterable/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 223826702ecbc842285f4aeca9fd1313d3aa4e64a7a42eba16830fde21bacff7 teq 53f607613573e671c958198bcf5b34aa271b04bab0ab41524bba254ab53b604a]
+read-scala-package-iterable/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 2b8db73822425ab1a89850826cced02a1149cd46ac33880bd9b980d558df9944 teq 53f607613573e671c958198bcf5b34aa271b04bab0ab41524bba254ab53b604a]
+read-scala-package-iterable/js-library	pass	-	
+read-scala-package-iterable/jvm	pass	-	
+read-scala-package-iterator/interp	fail	-	wrong refusal: value package is not a member of scala [scalac fc3afdf5613810b3de1326fba1da85f8b0549c93ac0d551702ec5918c27f2a63 teq 582e24034be6ac8434164d4471242ea3eb03914fcd3eae1775573c71e8ddff17]
+read-scala-package-iterator/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 74d129ee3208fd542fc450440b9ca97ee14a99e9bb8b0409a3babadb9d5a8127 teq 582e24034be6ac8434164d4471242ea3eb03914fcd3eae1775573c71e8ddff17]
+read-scala-package-iterator/js-library	pass	-	
+read-scala-package-iterator/jvm	pass	-	
+read-scala-package-lazylist/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 8f36333e1cf94eb0c4fa3f52616f9acf76accfb6b145c317a436bd45d6ab4cd6 teq 0ff2d7cf3a07403e3e5808c480840a46f448b845f63159979cec0f2e2282f8b1]
+read-scala-package-lazylist/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac a11da6e7493128f8c5c941b94e3571dcf0ba1682011f269e1d4e24d7f8e75645 teq 0ff2d7cf3a07403e3e5808c480840a46f448b845f63159979cec0f2e2282f8b1]
+read-scala-package-lazylist/js-library	pass	-	
+read-scala-package-lazylist/jvm	pass	-	
+read-scala-package-left/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 722d7d048cebbe4778268500b0017cc7d52cd497b2026d9b2c823e72bdcac4d3 teq f245698860db6bc79e9e8c3bf7c9344e44b2ffd31525224a785ffef227504ca4]
+read-scala-package-left/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 50a38110cac67e435124213996f763a71fc967a9f792e635523c96d193e38481 teq f245698860db6bc79e9e8c3bf7c9344e44b2ffd31525224a785ffef227504ca4]
+read-scala-package-left/js-library	pass	-	
+read-scala-package-left/jvm	pass	-	
+read-scala-package-list/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 71a26005ac26c43ff0201356a9bd65d8a190b70c9345457226df447e925faef6 teq ee4d62c80daca3e87b14e6af9b4e4707c69ac843c54918f2926eb872788cb6e3]
+read-scala-package-list/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 1edf782beb3b15665b98a35bf36bc9a180622a3601e1a7bc6d6ab5ce850e7bc2 teq ee4d62c80daca3e87b14e6af9b4e4707c69ac843c54918f2926eb872788cb6e3]
+read-scala-package-list/js-library	pass	-	
+read-scala-package-list/jvm	pass	-	
+read-scala-package-nil/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 10594658ca6bf7238f68dc28b3bfe32cc70149c0bc649f4682d4a68c176669c5 teq 671e912a1c3b5c2e01f9b0d94a82c15a1a54ceac5669a0f72a8a43b74f7dfde7]
+read-scala-package-nil/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac b5de1e9cd8c78c4d050051dbd614813c4f23d823297ed65caee5b66f204834ae teq 671e912a1c3b5c2e01f9b0d94a82c15a1a54ceac5669a0f72a8a43b74f7dfde7]
+read-scala-package-nil/js-library	pass	-	
+read-scala-package-nil/jvm	pass	-	
+read-scala-package-numeric/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 7c420cb6ad739738ebf9722085acfe89bae45825d3a7c7f3d6a31e78f94250f5 teq 66496d44725cffa94dd15152047ff4f0a0fe4683462dbeaa37da4bfb3c9aaeba]
+read-scala-package-numeric/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 538c7723e78e4083af6db432e031751bd56ba66ea13b94c2d4796a8428e48695 teq 66496d44725cffa94dd15152047ff4f0a0fe4683462dbeaa37da4bfb3c9aaeba]
+read-scala-package-numeric/js-library	pass	-	
+read-scala-package-numeric/jvm	pass	-	
+read-scala-package-ordered/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 5f6ae41e333a9c453d757c6b8baea3182f714c9c6e60600a0a50362a2d57a01e teq aad49c3002236b5e76281cafb34cafd0815e1ce746f743789bc2a2427ca4f097]
+read-scala-package-ordered/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 6a030192e64f81b5dce353bea1809cb43bf7d4de05f08c0d559663322d0fd5e7 teq aad49c3002236b5e76281cafb34cafd0815e1ce746f743789bc2a2427ca4f097]
+read-scala-package-ordered/js-library	pass	-	
+read-scala-package-ordered/jvm	pass	-	
+read-scala-package-ordering/interp	fail	-	wrong refusal: value package is not a member of scala [scalac ba8eaa10cca689c5cb69909d04bf40ca4d95144e80a9f67c3c9de9943d797736 teq 3cf5691bfc576e41c806b3493cbdb4d33da0a2399fd038e76e64db3dc94b7fc3]
+read-scala-package-ordering/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 1e86dce22e4118fd0925a6a4755854d7984822fbb7f4abbf599b1c0b42157cc5 teq 3cf5691bfc576e41c806b3493cbdb4d33da0a2399fd038e76e64db3dc94b7fc3]
+read-scala-package-ordering/js-library	pass	-	
+read-scala-package-ordering/jvm	pass	-	
+read-scala-package-r012/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 0b1d8f547957586b23b7deac5b61cac0df88317455827afb93411d073f97e6d0 teq 4824b04219919cafc134b13d6c9b1fd1e036820e1a85a9f96888118dd1051092]
+read-scala-package-r012/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac d2b3f294056547ffb0cc77bcc19531d620ec6cffa9f33f0fd90273fdc2d32518 teq 4824b04219919cafc134b13d6c9b1fd1e036820e1a85a9f96888118dd1051092]
+read-scala-package-r012/js-library	pass	-	
+read-scala-package-r012/jvm	pass	-	
+read-scala-package-r013/interp	fail	-	wrong refusal: value package is not a member of scala [scalac a0e544043e3bb9b48ac9b79dac4875979b75697c373c7dabe95c5394ba34cd76 teq d01ef419e6c294bdcaf57c7aad0ab4e52c685c4948c3ac90d723391a4252d44b]
+read-scala-package-r013/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 76204e75aeec1fd84a6999312e0f438a026e8c0f2875e36285ce110bd8d324ec teq d01ef419e6c294bdcaf57c7aad0ab4e52c685c4948c3ac90d723391a4252d44b]
+read-scala-package-r013/js-library	pass	-	
+read-scala-package-r013/jvm	pass	-	
+read-scala-package-range/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 993fc59b21312e44fbbe4e8879345cd05c55115deac0fb9e93f114092a4e8057 teq 0de3fc4e7b5993f85814f6d88735d4d80e8f1a42737a569c35753e11377758e8]
+read-scala-package-range/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 30ecc3434a5759025ad41555b0362a4e25ed81760425e49c925d7c5fc6171aa5 teq 0de3fc4e7b5993f85814f6d88735d4d80e8f1a42737a569c35753e11377758e8]
+read-scala-package-range/js-library	pass	-	
+read-scala-package-range/jvm	pass	-	
+read-scala-package-right/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 9fc0c800891603749c2f4bb0e9eba23e838ac76d694d2d888870b7ccc1d535bb teq e0906212d8fbf604de02ca88c7218d178f6876e94844a708cfad27c0b097f20a]
+read-scala-package-right/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac cb3690169bddfd7c54dcc0f33a5a74a37d1d23ba7028a0d499f45ca8029bd45e teq e0906212d8fbf604de02ca88c7218d178f6876e94844a708cfad27c0b097f20a]
+read-scala-package-right/js-library	pass	-	
+read-scala-package-right/jvm	pass	-	
+read-scala-package-seq/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 87c2105015a57cf98ee2e70421a93c5cee7e79655b83785f1022c62ce4ab3ccc teq b588ef0be9508cc21a5cd530fc8fff826cf6cc632525f2dd61072241f7e77808]
+read-scala-package-seq/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac e935e202a8154a1938fbadcfd17598994e7ddb3c483737835c9bc3f25ac012b6 teq b588ef0be9508cc21a5cd530fc8fff826cf6cc632525f2dd61072241f7e77808]
+read-scala-package-seq/js-library	pass	-	
+read-scala-package-seq/jvm	pass	-	
+read-scala-package-stream/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 38825a3a49b4915a0178f226ec0ae5f1d27c24d8085d2b5962ba6c6ef0da0f2d teq 7414ba707aeaedd9b9f782082961e5ae5322c624a1544a701f2c7a49eeaf8ecd]
+read-scala-package-stream/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac eb9ba78664821d06263087cb5d81c9e361887cfa8481cb91edafa1a007dc18d8 teq 7414ba707aeaedd9b9f782082961e5ae5322c624a1544a701f2c7a49eeaf8ecd]
+read-scala-package-stream/js-library	pass	-	
+read-scala-package-stream/jvm	pass	-	
+read-scala-package-stringbuilder/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 63be91a1fca6d19831fbfdade39253d805c2ae80f51f0d13de7461f89ddb8071 teq b1d981e366cf2b253e4c2a2ad28b85cc29c19f0404692b6338f3bb4ea904e6fa]
+read-scala-package-stringbuilder/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 10b7bff67f0e15bd582bbe745d2ef00049a796e7dfe7c7b8161eb0ecad90b45e teq b1d981e366cf2b253e4c2a2ad28b85cc29c19f0404692b6338f3bb4ea904e6fa]
+read-scala-package-stringbuilder/js-library	pass	-	
+read-scala-package-stringbuilder/jvm	pass	-	
+read-scala-package-traversable/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 5d92b56d56c99d2de6826167ddd00048be4022fd657bdbfe5987629e3f31363f teq c13ec8368b13b48727df3ac694e1deb3dfedd42560624ead35a151e47a9d3f73]
+read-scala-package-traversable/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac abc93f8fc498cff1c04109d12d2e0e1974455488af7ea0318c74b49bdb7cb985 teq c13ec8368b13b48727df3ac694e1deb3dfedd42560624ead35a151e47a9d3f73]
+read-scala-package-traversable/js-library	pass	-	
+read-scala-package-traversable/jvm	pass	-	
+read-scala-package-vector/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 15e6a237e4bc4b8c8f1d5fdb3512d11765bd5e8ea15c905dc65a2d6adaf09335 teq 50812ea611659a8ce36a8148db2c0badf298f59c0ef78b38b7fab74e074f9a04]
+read-scala-package-vector/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 3f10332aad5c94adc03363cc5f78f121040e18806799678596ce58e4e132c024 teq 50812ea611659a8ce36a8148db2c0badf298f59c0ef78b38b7fab74e074f9a04]
+read-scala-package-vector/js-library	pass	-	
+read-scala-package-vector/jvm	pass	-	
+read-scala-package/interp	fail	-	wrong refusal: value package is not a member of scala [scalac 844fd22f1b91e5de3fa4b784423699204809ed48b429b814bc8f9abec4a367ff teq 29d576047714804bdf60ae21c9944d3df86b0ad981d31ebe5c7768956b22f7aa]
+read-scala-package/js-lean	fail	-	wrong refusal: value package is not a member of scala [scalac 20d3c7e40d2f71d460ba3df15669a2fb700276424d8df766b4860fac80498214 teq 29d576047714804bdf60ae21c9944d3df86b0ad981d31ebe5c7768956b22f7aa]
+read-scala-package/js-library	pass	-	
+read-scala-package/jvm	pass	-	
+read-scala-predef-manifest/interp	fail	-	wrong refusal: value Predef is not a member of scala [scalac 0dc59121243baf0e69cff75168cfa1fb80aeb68fab592e57870b5fc6441d5c6a teq fde8a092f15455bdb703091f138e296b4180d290a5d38daf9af6690ca21ffa73]
+read-scala-predef-manifest/js-lean	fail	-	wrong refusal: value Predef is not a member of scala [scalac 7bc0c302168c7c4f98c22e4b0dc52fcc16c5ca2cac81441cc012c52b5befe608 teq fde8a092f15455bdb703091f138e296b4180d290a5d38daf9af6690ca21ffa73]
+read-scala-predef-manifest/js-library	pass	-	
+read-scala-predef-manifest/jvm	pass	-	
+read-scala-predef-map/interp	fail	-	wrong refusal: value Predef is not a member of scala [scalac 77220561858fe0a6277aaf25ccd856b7f326410eb4ea98a9598f47ddd25ffcba teq 66feceb223e08a449f7c8451500bbfdbe2f74cf416e444ab6377e14460ea5137]
+read-scala-predef-map/js-lean	fail	-	wrong refusal: value Predef is not a member of scala [scalac 9cfaec287b6f55d018314e1bb9e08152f24f62682c199386c1ba86c2a8773e08 teq 66feceb223e08a449f7c8451500bbfdbe2f74cf416e444ab6377e14460ea5137]
+read-scala-predef-map/js-library	pass	-	
+read-scala-predef-map/jvm	pass	-	
+read-scala-predef-nomanifest/interp	fail	-	wrong refusal: value Predef is not a member of scala [scalac 73d10969db095277ab919773663e171990c0cc27f2b32329304290615237ea6f teq da034e9317c9ec18cb7b2d2a51b86d24050701d7c9501017f24b17376478ccd6]
+read-scala-predef-nomanifest/js-lean	fail	-	wrong refusal: value Predef is not a member of scala [scalac 65387151a0895fb72f00c8d3b15ececb96824c24769136e3dd21af6439c66f82 teq da034e9317c9ec18cb7b2d2a51b86d24050701d7c9501017f24b17376478ccd6]
+read-scala-predef-nomanifest/js-library	pass	-	
+read-scala-predef-nomanifest/jvm	pass	-	
+read-scala-predef-set/interp	fail	-	wrong refusal: value Predef is not a member of scala [scalac 1ff55f295d67c5701ed70e043c34c6cffefa8db6ec64ff99ff6b6b4126e6ebae teq ca0e070da63941973eeb6c86113e0f8df3cfdb90907dba30138e86a30dccd1ce]
+read-scala-predef-set/js-lean	fail	-	wrong refusal: value Predef is not a member of scala [scalac ef0526b23bd15eb51e4a3792c147df1a8e29d1352f2727c8973878c91d2e6728 teq ca0e070da63941973eeb6c86113e0f8df3cfdb90907dba30138e86a30dccd1ce]
+read-scala-predef-set/js-library	pass	-	
+read-scala-predef-set/jvm	pass	-	
+read-scala-predef/interp	fail	-	wrong refusal: value Predef is not a member of scala [scalac 3020da6d07feb003d40c91ae5ce6bc4726c1347887b71265ba217a0ba8f89f3e teq 874f195c3113284c6e093e647ca42ad6fe9fb09638405fc345dca7065a2385f5]
+read-scala-predef/js-lean	fail	-	wrong refusal: value Predef is not a member of scala [scalac 4b0d55dbc871d3dff688e923a0bb6bf55d1eafc9333654b9c47cf2cacbe642f4 teq 874f195c3113284c6e093e647ca42ad6fe9fb09638405fc345dca7065a2385f5]
+read-scala-predef/js-library	pass	-	
+read-scala-predef/jvm	fail	-	wrong value: runtime exit 1: Exception in thread "main" java.lang.ClassCastException: class scala.Tuple2$ cannot be cast to class scala.Tuple2 (scala.Tuple2$ and scala.Tuple2 are in unnamed module of loader 'app') [scalac 63df0d70815944c627169d87d0c1ce274254a4064fd94ba3f1f37cd8e5c2e2fb teq 29944f5bab49f0dbe070562208dff02c2a5235e71046ad1b7a2ebcfa188aa353]
+read-scala-reflect-classmanifest-any/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac e43aa1eb1e26dcb0e0ee5f5ceec93aabb73aa664f1006bf055f2baf2166a25bb teq 8718ce85fdb702d9502d189250cab7d9fa93a6ce3d5c8d0f3ce614b833a0a21c]
+read-scala-reflect-classmanifest-any/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac 37479dfab915a11f57ce7f6032239c19fba25097d81eda9f85f5cc551bf99c53 teq 8718ce85fdb702d9502d189250cab7d9fa93a6ce3d5c8d0f3ce614b833a0a21c]
+read-scala-reflect-classmanifest-any/js-library	fail	-	wrong refusal: not supported yet: value <:< of Manifest[T] (needed by scala.reflect.Manifest.equals) [scalac 1ef62d70cf09c68115b62bd1d312b3e3842e5213ef79749612982eb48c7d2b3a teq e5bcd51010f5559545b668790804204355cbe5ddb49386b3e1fc4a4968abafd5]
+read-scala-reflect-classmanifest-any/jvm	pass	-	
+read-scala-reflect-classmanifest-anyval/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac 35ef0ee79787d6ed969eeb1ffc4348208a467e13bc8a874a8896285f0aa2dd51 teq 42936c2d7804c8b85e791d83409ca75c3c3d9534c589c4da80ec5b1c746af3ed]
+read-scala-reflect-classmanifest-anyval/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac 0e6524bfddf493be6c9bb64b3b030f035ea6c8faf2082215cc1e02e4d6126c99 teq 42936c2d7804c8b85e791d83409ca75c3c3d9534c589c4da80ec5b1c746af3ed]
+read-scala-reflect-classmanifest-anyval/js-library	fail	-	wrong refusal: not supported yet: value <:< of Manifest[T] (needed by scala.reflect.Manifest.equals) [scalac 7f7d2a4fa7373cdb1d63209fe6fc1c2a9da99ab314952ce66223bd7d49c10746 teq e5bcd51010f5559545b668790804204355cbe5ddb49386b3e1fc4a4968abafd5]
+read-scala-reflect-classmanifest-anyval/jvm	pass	-	
+read-scala-reflect-classmanifest-boolean/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac a5f44a9c2c376c98f526a25708e797aa9841d6156409fb8e2dc002ee390c399a teq 32657fbe1244c1004c29191cd4cf1ae22ff54b078b839c16b3a92bc03ca07d8b]
+read-scala-reflect-classmanifest-boolean/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac a13af57bc91599e33f5de81514aafc3ec4d2dc813318f977e4333796a5e1593b teq 32657fbe1244c1004c29191cd4cf1ae22ff54b078b839c16b3a92bc03ca07d8b]
+read-scala-reflect-classmanifest-boolean/js-library	pass	-	
+read-scala-reflect-classmanifest-boolean/jvm	pass	-	
+read-scala-reflect-classmanifest-byte/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac f10f546c93f315a36abb1a6180d10fd7db9d0a19c2cb08a9207c5a539ad3564a teq dc50641468792469f71d91be3ca88ee153c9738d016d6613be1e0c0ca7a05d24]
+read-scala-reflect-classmanifest-byte/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac be754628d2e4e1913674f645106faf0f965e3e2f659ba7beb51cf7f3ace57c5f teq dc50641468792469f71d91be3ca88ee153c9738d016d6613be1e0c0ca7a05d24]
+read-scala-reflect-classmanifest-byte/js-library	pass	-	
+read-scala-reflect-classmanifest-byte/jvm	pass	-	
+read-scala-reflect-classmanifest-char/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac c636cab726a2dc352bc5b1f14306b3ce34ef98e7daf299599b1913dd7002e748 teq 2be39d5b1f320e56342bd045f46db522a5fef5c250327b55f4e9ef6e39edaf61]
+read-scala-reflect-classmanifest-char/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac d015b1e4cbf6e78501724dd3be79f5b20baeca528214da091649fc0962d184bc teq 2be39d5b1f320e56342bd045f46db522a5fef5c250327b55f4e9ef6e39edaf61]
+read-scala-reflect-classmanifest-char/js-library	pass	-	
+read-scala-reflect-classmanifest-char/jvm	pass	-	
+read-scala-reflect-classmanifest-double/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac 8fabf177d12e1803407013757720e129177788289510431441aa82826d48b0b9 teq 0bd662804eeb8b95fea6fac4cc568b49292ad6768cb381107c915f220673c7fd]
+read-scala-reflect-classmanifest-double/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac 06d20ea710418f942b7c011481ed4031b07d9a698f3355bf45697272805343c7 teq 0bd662804eeb8b95fea6fac4cc568b49292ad6768cb381107c915f220673c7fd]
+read-scala-reflect-classmanifest-double/js-library	pass	-	
+read-scala-reflect-classmanifest-double/jvm	pass	-	
+read-scala-reflect-classmanifest-float/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac 64bd4f1f22002ce112c210a092aef156691162fc61e11be149ca0c0b454861c6 teq c67f2eadcde09ae0962c8e0879da4cb8365fce7c65f34547283940bcf3cb68a9]
+read-scala-reflect-classmanifest-float/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac 58a8a8c0a4b48a8b325c6e9265e9939014a430c064d252453ebc0ce463d150de teq c67f2eadcde09ae0962c8e0879da4cb8365fce7c65f34547283940bcf3cb68a9]
+read-scala-reflect-classmanifest-float/js-library	pass	-	
+read-scala-reflect-classmanifest-float/jvm	pass	-	
+read-scala-reflect-classmanifest-int/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac a22281634c76907db72819aab9955698b3ae9daebdd3768e8c0835c2cce6fa2f teq f98700f727883bdc27a68f808d8fe8db433ed055e082a017f17d327b05514b05]
+read-scala-reflect-classmanifest-int/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac 7edd52298e00344e9575386dc6edfd551f6b89d87e8205cfc30aa911beac98c0 teq f98700f727883bdc27a68f808d8fe8db433ed055e082a017f17d327b05514b05]
+read-scala-reflect-classmanifest-int/js-library	pass	-	
+read-scala-reflect-classmanifest-int/jvm	pass	-	
+read-scala-reflect-classmanifest-long/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac b44ebc0043e870e77cf1a4eb8644a3edf7590d590abcb2783e84d27ba8913520 teq 49b73a089c2e5bdc3984af607c1b3cd60f448d8a5f1aea76b02afb56aca526d6]
+read-scala-reflect-classmanifest-long/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac fb834e200ca4b615c4a1a9d96c321eb3b9ed7a9fd893646fd9d32378e06d232e teq 49b73a089c2e5bdc3984af607c1b3cd60f448d8a5f1aea76b02afb56aca526d6]
+read-scala-reflect-classmanifest-long/js-library	pass	-	
+read-scala-reflect-classmanifest-long/jvm	pass	-	
+read-scala-reflect-classmanifest-nothing/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac 0d01e91627edec262326c9ffbbdaf10ad22a30732f1efafef94463e68e61d501 teq 56ff856d0d74bebf750417c1cb8b435e5c9e0e1620f8a14fea7a4efad8407bdb]
+read-scala-reflect-classmanifest-nothing/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac 9e24290bc9cb3df5d5fe2b885236ba56c4864ede804108407103ba6c50fc181e teq 56ff856d0d74bebf750417c1cb8b435e5c9e0e1620f8a14fea7a4efad8407bdb]
+read-scala-reflect-classmanifest-nothing/js-library	fail	-	wrong refusal: not supported yet: value <:< of Manifest[T] (needed by scala.reflect.Manifest.equals) [scalac d46a35d34277eed1d3cf47fd4cea30dacb4d54ad7bc0972a1b657eba73d5211c teq e5bcd51010f5559545b668790804204355cbe5ddb49386b3e1fc4a4968abafd5]
+read-scala-reflect-classmanifest-nothing/jvm	pass	-	
+read-scala-reflect-classmanifest-null/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac 15c2c7bc68fe0112fa9c336d7ceab306ca3e5a7362770a32c6b9fbe7610d217e teq f862b3f687e604f6b253c8aba3d3effd50a39d18c143ba3c16987adddf84be95]
+read-scala-reflect-classmanifest-null/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac dd7c49298d48dd5ecbd17f7eace71b23ad459ac245f051350cb9aae22820b485 teq f862b3f687e604f6b253c8aba3d3effd50a39d18c143ba3c16987adddf84be95]
+read-scala-reflect-classmanifest-null/js-library	fail	-	wrong refusal: not supported yet: value <:< of Manifest[T] (needed by scala.reflect.Manifest.equals) [scalac 3d3eb1701aeb39902442f90b8a99c1a67be84cb6106e5191f6632e9f5106c39b teq e5bcd51010f5559545b668790804204355cbe5ddb49386b3e1fc4a4968abafd5]
+read-scala-reflect-classmanifest-null/jvm	pass	-	
+read-scala-reflect-classmanifest-object/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac 36b08c27d9efcd90ecb5c4ff28d16b5961e59d126b45d11530ec9782b81bd194 teq 404ec272f7b7e3fadd5d3b52cbe0fe259de3fa698df497d5eb24148be4284668]
+read-scala-reflect-classmanifest-object/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac e0b040037368b3d9603d24920e38474d74851a42fb5241f518a3644bd5a94028 teq 404ec272f7b7e3fadd5d3b52cbe0fe259de3fa698df497d5eb24148be4284668]
+read-scala-reflect-classmanifest-object/js-library	fail	-	wrong refusal: not supported yet: value <:< of Manifest[T] (needed by scala.reflect.Manifest.equals) [scalac 09bac9d6ccc799d1fd3ba1ff10d6d0e38024be4dd1f7f7cb73f8d324d3be13fd teq e5bcd51010f5559545b668790804204355cbe5ddb49386b3e1fc4a4968abafd5]
+read-scala-reflect-classmanifest-object/jvm	pass	-	
+read-scala-reflect-classmanifest-short/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac fc266734648c551d18d1dbcd89aa319b9607e75b3551a98d9e0a703a612b41cd teq 7b50c7b58a991cad0f0ae417cc370b534aff02153750317f9983318b9d223166]
+read-scala-reflect-classmanifest-short/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac fae08e12226ec147beeb7309aebb7c0575e585de83a52605c384dc2c916ffd5a teq 7b50c7b58a991cad0f0ae417cc370b534aff02153750317f9983318b9d223166]
+read-scala-reflect-classmanifest-short/js-library	pass	-	
+read-scala-reflect-classmanifest-short/jvm	pass	-	
+read-scala-reflect-classmanifest-unit/interp	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac fc65f4583a9e7467fb0e5ba197e77fb34fea0725cd95f090c90eb6c0307293cd teq 6e4f3fdbbce45c56643e03df14ce3e93644ef0323d50b6dd3a40a70dd96578ab]
+read-scala-reflect-classmanifest-unit/js-lean	fail	-	wrong refusal: value ClassManifest is not a member of reflect [scalac 729579d0014c66bd9b80c77c6aab73e5d5d448e6b7397f554e6a8b6eb68d86f0 teq 6e4f3fdbbce45c56643e03df14ce3e93644ef0323d50b6dd3a40a70dd96578ab]
+read-scala-reflect-classmanifest-unit/js-library	pass	-	
+read-scala-reflect-classmanifest-unit/jvm	pass	-	
+read-scala-reflect-classtag-any/interp	pass	-	
+read-scala-reflect-classtag-any/js-lean	pass	-	
+read-scala-reflect-classtag-any/js-library	pass	-	
+read-scala-reflect-classtag-any/jvm	pass	-	
+read-scala-reflect-classtag-anyref/interp	pass	-	
+read-scala-reflect-classtag-anyref/js-lean	pass	-	
+read-scala-reflect-classtag-anyref/js-library	pass	-	
+read-scala-reflect-classtag-anyref/jvm	pass	-	
+read-scala-reflect-classtag-anyval/interp	pass	-	
+read-scala-reflect-classtag-anyval/js-lean	pass	-	
+read-scala-reflect-classtag-anyval/js-library	pass	-	
+read-scala-reflect-classtag-anyval/jvm	pass	-	
+read-scala-reflect-classtag-boolean/interp	pass	-	
+read-scala-reflect-classtag-boolean/js-lean	pass	-	
+read-scala-reflect-classtag-boolean/js-library	pass	-	
+read-scala-reflect-classtag-boolean/jvm	pass	-	
+read-scala-reflect-classtag-byte/interp	pass	-	
+read-scala-reflect-classtag-byte/js-lean	pass	-	
+read-scala-reflect-classtag-byte/js-library	pass	-	
+read-scala-reflect-classtag-byte/jvm	pass	-	
+read-scala-reflect-classtag-char/interp	pass	-	
+read-scala-reflect-classtag-char/js-lean	pass	-	
+read-scala-reflect-classtag-char/js-library	pass	-	
+read-scala-reflect-classtag-char/jvm	pass	-	
+read-scala-reflect-classtag-double/interp	pass	-	
+read-scala-reflect-classtag-double/js-lean	pass	-	
+read-scala-reflect-classtag-double/js-library	pass	-	
+read-scala-reflect-classtag-double/jvm	pass	-	
+read-scala-reflect-classtag-float/interp	pass	-	
+read-scala-reflect-classtag-float/js-lean	pass	-	
+read-scala-reflect-classtag-float/js-library	pass	-	
+read-scala-reflect-classtag-float/jvm	pass	-	
+read-scala-reflect-classtag-int/interp	pass	-	
+read-scala-reflect-classtag-int/js-lean	pass	-	
+read-scala-reflect-classtag-int/js-library	pass	-	
+read-scala-reflect-classtag-int/jvm	pass	-	
+read-scala-reflect-classtag-long/interp	pass	-	
+read-scala-reflect-classtag-long/js-lean	pass	-	
+read-scala-reflect-classtag-long/js-library	pass	-	
+read-scala-reflect-classtag-long/jvm	pass	-	
+read-scala-reflect-classtag-nothing/interp	pass	-	
+read-scala-reflect-classtag-nothing/js-lean	pass	-	
+read-scala-reflect-classtag-nothing/js-library	pass	-	
+read-scala-reflect-classtag-nothing/jvm	pass	-	
+read-scala-reflect-classtag-null/interp	pass	-	
+read-scala-reflect-classtag-null/js-lean	pass	-	
+read-scala-reflect-classtag-null/js-library	pass	-	
+read-scala-reflect-classtag-null/jvm	pass	-	
+read-scala-reflect-classtag-object/interp	pass	-	
+read-scala-reflect-classtag-object/js-lean	pass	-	
+read-scala-reflect-classtag-object/js-library	pass	-	
+read-scala-reflect-classtag-object/jvm	pass	-	
+read-scala-reflect-classtag-short/interp	pass	-	
+read-scala-reflect-classtag-short/js-lean	pass	-	
+read-scala-reflect-classtag-short/js-library	pass	-	
+read-scala-reflect-classtag-short/jvm	pass	-	
+read-scala-reflect-classtag-unit/interp	pass	-	
+read-scala-reflect-classtag-unit/js-lean	pass	-	
+read-scala-reflect-classtag-unit/js-library	pass	-	
+read-scala-reflect-classtag-unit/jvm	pass	-	
+read-scala-reflect-manifest-any/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac feed064f286f9d00988333474f78cb55dabfb1da3b510d43f2f7fd6f69d5d33d teq b4ed6c05b3112f33cc6dc6ec5bb083e3559aabf72c49abbb96edd0c1636b833d]
+read-scala-reflect-manifest-any/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac d5a9ec2d6a60347ae78a5c907250f35885ad0ced49844ee6825913caf0bffa65 teq b4ed6c05b3112f33cc6dc6ec5bb083e3559aabf72c49abbb96edd0c1636b833d]
+read-scala-reflect-manifest-any/js-library	fail	-	wrong refusal: not supported yet: value <:< of Manifest[T] (needed by scala.reflect.Manifest.equals) [scalac ac06b053b6c6e290ddb5eecd862af97fddeaae89d72204c93c64d23e28ecdfa8 teq e5bcd51010f5559545b668790804204355cbe5ddb49386b3e1fc4a4968abafd5]
+read-scala-reflect-manifest-any/jvm	pass	-	
+read-scala-reflect-manifest-anyref/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 9f607759b77f08ec76055dc9e879c5790ba9de6e23fec1aee64c60768ec9e212 teq 5f763619a295f38496e4355451ce2829289f24708f5200225ed6936c78b1560e]
+read-scala-reflect-manifest-anyref/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 0f887b3f44da861ed865f41a266eb010e9ac47b0613ae819a3677652997156e7 teq 5f763619a295f38496e4355451ce2829289f24708f5200225ed6936c78b1560e]
+read-scala-reflect-manifest-anyref/js-library	fail	-	wrong refusal: not supported yet: value <:< of Manifest[T] (needed by scala.reflect.Manifest.equals) [scalac 33f1fc8c4c2f3237299fe64f3f1424a448ec491f596cec5af78e4fc8a37b3b01 teq e5bcd51010f5559545b668790804204355cbe5ddb49386b3e1fc4a4968abafd5]
+read-scala-reflect-manifest-anyref/jvm	pass	-	
+read-scala-reflect-manifest-anyval/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac a29ab98adaa9cd7e27d6e0d1eae9a45f6d91fe7a3d1607a803df4dfd32ef1978 teq 27c641f07d8e729f0be1e1cf0f15f121ce5f3f83380d35b0d85a3775398b61cd]
+read-scala-reflect-manifest-anyval/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac d8996250c1b31c67523c0e85a9e94a91b713f9fbab9cfe675c13b73ca0cad6d5 teq 27c641f07d8e729f0be1e1cf0f15f121ce5f3f83380d35b0d85a3775398b61cd]
+read-scala-reflect-manifest-anyval/js-library	fail	-	wrong refusal: not supported yet: value <:< of Manifest[T] (needed by scala.reflect.Manifest.equals) [scalac c32112aee52b5460fb1bd0d41466445ae6077dff8b0f0eb8594bf8c6d98aae1a teq e5bcd51010f5559545b668790804204355cbe5ddb49386b3e1fc4a4968abafd5]
+read-scala-reflect-manifest-anyval/jvm	pass	-	
+read-scala-reflect-manifest-boolean/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 5b35bf4db6e3dcd586dc5df9f330cb624f48ff1184734c51efc862886e1467e3 teq f792f5e82c3f1e881e9f42276148919c945e1b69fb2a3aff9acd5ca787b750ee]
+read-scala-reflect-manifest-boolean/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 70bfab3c0680d2420cd1c77ee4ea9a2e55f9a9a1d7bd3abd3c27e2cf69dcf337 teq f792f5e82c3f1e881e9f42276148919c945e1b69fb2a3aff9acd5ca787b750ee]
+read-scala-reflect-manifest-boolean/js-library	pass	-	
+read-scala-reflect-manifest-boolean/jvm	pass	-	
+read-scala-reflect-manifest-byte/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac f8b681ea70cdc782430d245d614909581bb871a45e5421eb436cb6881cb67fb7 teq 25671dfd9ebf7061c1bbe95749af9217e076dc94b4a456f61f7c842865f1d218]
+read-scala-reflect-manifest-byte/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac cf040b8dd53439845cdd58ef4816ac3fbd6f7f42271655fac7ae54ca7ffeb279 teq 25671dfd9ebf7061c1bbe95749af9217e076dc94b4a456f61f7c842865f1d218]
+read-scala-reflect-manifest-byte/js-library	pass	-	
+read-scala-reflect-manifest-byte/jvm	pass	-	
+read-scala-reflect-manifest-char/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 612d29c4679b06ab5d963a51357331630a041e7c4cedeb2faff03f5b039b0dff teq f157e1534e556345b2ba03704d378e4f5e6fd420c74b44e097445afcdf8fad50]
+read-scala-reflect-manifest-char/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 14cb67d4ebcd673182c612ef0b3592874a91554cee50cc45df305971f413ae1e teq f157e1534e556345b2ba03704d378e4f5e6fd420c74b44e097445afcdf8fad50]
+read-scala-reflect-manifest-char/js-library	pass	-	
+read-scala-reflect-manifest-char/jvm	pass	-	
+read-scala-reflect-manifest-double/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac d6108e9237fcfae5f47971448d1b9677a8e55762a594131f8927e44b1dcb43e8 teq 61d690fc82d2be0cc2697ca05d18389157c059b8d866f2d05dca744fbfcb86a8]
+read-scala-reflect-manifest-double/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 626357072a6a82d6c9bcc91efaa2b96811a6c2343bae7d595c06b0c5f2b8bea6 teq 61d690fc82d2be0cc2697ca05d18389157c059b8d866f2d05dca744fbfcb86a8]
+read-scala-reflect-manifest-double/js-library	pass	-	
+read-scala-reflect-manifest-double/jvm	pass	-	
+read-scala-reflect-manifest-float/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 19f38c2b603229871b3a5563533a593a09223c2f7f8a2c7162f5cbdddd980b39 teq c4eb96e8fcefd0a586f9a7e12af796776d5ff02fae44b148d0ccdb06a763faa3]
+read-scala-reflect-manifest-float/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 7520f229701f4fed3883290e2cda74477ae05aa4420a01c410e04907e7a408f5 teq c4eb96e8fcefd0a586f9a7e12af796776d5ff02fae44b148d0ccdb06a763faa3]
+read-scala-reflect-manifest-float/js-library	pass	-	
+read-scala-reflect-manifest-float/jvm	pass	-	
+read-scala-reflect-manifest-int/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 9429cda6217fdaa61f5a62559d8a8efa80b3d0360ee45c0bcb7bff53a24bfbe7 teq caabdc0961082d21af796292a33e0bfcc779adfc0742576d894d05c3fa8fec0a]
+read-scala-reflect-manifest-int/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 505ec0c2106239959fa929fc3a0b7057e8d199b0eeca7065de5de5fd69960480 teq caabdc0961082d21af796292a33e0bfcc779adfc0742576d894d05c3fa8fec0a]
+read-scala-reflect-manifest-int/js-library	pass	-	
+read-scala-reflect-manifest-int/jvm	pass	-	
+read-scala-reflect-manifest-long/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac cac4ea17583e8c846848ecef91e08ceb4cf671319966bb7b853e23e17fa0924f teq c3ecb2f4fd1704f5ad12a3c88284b8af2b76e937962f5ebf6b12fc789a39a6f6]
+read-scala-reflect-manifest-long/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac afb137452d08dabf1b5ac59e2288fecd5d014a28ad586c63c1dd036b720102b5 teq c3ecb2f4fd1704f5ad12a3c88284b8af2b76e937962f5ebf6b12fc789a39a6f6]
+read-scala-reflect-manifest-long/js-library	pass	-	
+read-scala-reflect-manifest-long/jvm	pass	-	
+read-scala-reflect-manifest-nothing/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 68f4842a39941dbd857bddfacd31dfc68277f3b5c07dd345dac516149be51ce0 teq e7a616df86086639913d79e624c38007699c340b94e54dd6de53f803d4386e34]
+read-scala-reflect-manifest-nothing/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 5ae391277ad8d6991c38f577af7bf62e2bdd853f584409f84f70a35cbb6f0fe0 teq e7a616df86086639913d79e624c38007699c340b94e54dd6de53f803d4386e34]
+read-scala-reflect-manifest-nothing/js-library	fail	-	wrong refusal: not supported yet: value <:< of Manifest[T] (needed by scala.reflect.Manifest.equals) [scalac fe63d5f46da50d1e93d0588b22d1e1a51a3b7d34474a10a1623843a5c05588bd teq e5bcd51010f5559545b668790804204355cbe5ddb49386b3e1fc4a4968abafd5]
+read-scala-reflect-manifest-nothing/jvm	pass	-	
+read-scala-reflect-manifest-null/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac bd1bb0ec639489ec911613d9efa291659ef406d7d86274c61090967c294a66f9 teq 1e7f537f956d6e5d67c78f7588929f39d0d0e9da3ab753883aca2073f20bba34]
+read-scala-reflect-manifest-null/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 15e665ad40e8acfb9456a490f967a1e642d03ae3b6e9a137e92fe3541799cd37 teq 1e7f537f956d6e5d67c78f7588929f39d0d0e9da3ab753883aca2073f20bba34]
+read-scala-reflect-manifest-null/js-library	fail	-	wrong refusal: not supported yet: value <:< of Manifest[T] (needed by scala.reflect.Manifest.equals) [scalac d69bd47c02997cc655e33a62187acd07979485b5edd316bd11910ce0f4fdee29 teq e5bcd51010f5559545b668790804204355cbe5ddb49386b3e1fc4a4968abafd5]
+read-scala-reflect-manifest-null/jvm	pass	-	
+read-scala-reflect-manifest-object/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 533b8e3a04b487fbe9e3627dc28614f81f310c192d829f95df30b6ae6d4d940b teq e5506a00cfa1e190631b406737ecda55da0b19589cc362524b97a41f9b8ac478]
+read-scala-reflect-manifest-object/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 327cac9684276b95cc9ce0ca1a73a69bbd93239c91c88bad21f9911503d888d2 teq e5506a00cfa1e190631b406737ecda55da0b19589cc362524b97a41f9b8ac478]
+read-scala-reflect-manifest-object/js-library	fail	-	wrong refusal: not supported yet: value <:< of Manifest[T] (needed by scala.reflect.Manifest.equals) [scalac 68c4f6e2a127c6522635cf58ce41cb8b166bd03170805a2ae42f61745ff98318 teq e5bcd51010f5559545b668790804204355cbe5ddb49386b3e1fc4a4968abafd5]
+read-scala-reflect-manifest-object/jvm	pass	-	
+read-scala-reflect-manifest-short/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac cf91846cca103444b5e64d508c33ddb8ebabb139292c6c342b91c16417ade672 teq 29af42036d7e1a3a2b71c6f92588bb96d77a7c1c3a948546da0ee1363b0d3162]
+read-scala-reflect-manifest-short/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac a9ce5e79b5ef906739c3652ac151d6f1cd11442c5992862a0583d152dc6aa6bb teq 29af42036d7e1a3a2b71c6f92588bb96d77a7c1c3a948546da0ee1363b0d3162]
+read-scala-reflect-manifest-short/js-library	pass	-	
+read-scala-reflect-manifest-short/jvm	pass	-	
+read-scala-reflect-manifest-unit/interp	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 6bc9a6b7a19ce098aabed9707540a6464fe156147c61bdf466d33d09b5401886 teq 379223f1883c70433a36d2109aa7280304d312c8b542dbffa53ce1d5acbaa903]
+read-scala-reflect-manifest-unit/js-lean	fail	-	wrong refusal: value Manifest is not a member of reflect [scalac 434b6f9e86bca182955f979b8c6b16234b2c5c6f3232de4e10dd33e98dc600ed teq 379223f1883c70433a36d2109aa7280304d312c8b542dbffa53ce1d5acbaa903]
+read-scala-reflect-manifest-unit/js-library	pass	-	
+read-scala-reflect-manifest-unit/jvm	pass	-	
+read-scala-reflect-package-classmanifest/interp	fail	-	wrong refusal: value package is not a member of reflect [scalac d1e891a7d109938f1a8e1626a7c3792ecf6c9fc4e43b0101001e1793030c917e teq af00cf55195e696496e797c42020df5c5fc43a4773d4635f83717d64ad3d3d4f]
+read-scala-reflect-package-classmanifest/js-lean	fail	-	wrong refusal: value package is not a member of reflect [scalac 5533b848d7ae75025453aab9d092e7e8100a72fc22b47b37045f38d2c73df2fa teq af00cf55195e696496e797c42020df5c5fc43a4773d4635f83717d64ad3d3d4f]
+read-scala-reflect-package-classmanifest/js-library	pass	-	
+read-scala-reflect-package-classmanifest/jvm	pass	-	
+self-library/interp	fail	-	wrong value: expected ['true', '0'], got ['true', '9'] [scalac 7461125961068d870bf60de662106b1f6f7408f21f86752fcb74d4580221b693 teq 1d60d116a4657937f0654c9576776566e787cc0ac949b9ce10edfe373a12e6ad]
+self-library/js-lean	fail	-	wrong value: expected ['true', '0'], got ['true', '9'] [scalac d1e8b3495e4df6ad26d9abb68925f10a86c08a117ecbaf4fa664f4033c9aa93f teq 1d60d116a4657937f0654c9576776566e787cc0ac949b9ce10edfe373a12e6ad]
+self-library/js-library	fail	-	wrong value: expected ['true', '0'], got ['true', '9'] [scalac 2e6611a17d68cf078ca4c605236379c07bc18e1171e8f022cfcf4ae968ea0666 teq 1d60d116a4657937f0654c9576776566e787cc0ac949b9ce10edfe373a12e6ad]
+self-library/jvm	pass	-	
+self-product/interp	fail	-	wrong value: expected ['true', '0'], got ['true', '9'] [scalac e9bae9f83592feaec9452aa1631240fa78abf197a783bd7e5b795fe37d9cd0ad teq 46dd1ec0b05feb941a12f232e605d9f80f1385b90e9c7cd923efb006442fc600]
+self-product/js-lean	fail	-	wrong value: expected ['true', '0'], got ['true', 'undefined'] [scalac 8540c995176c2fa7bc7b594236a4cd0e4c6efa94aa3c41aa0e453895dc48406e teq fe1ade6355bf8986287339a50a96744a8734bbb44366f61e5b0bece1e96ab25b]
+self-product/js-library	fail	-	wrong value: expected ['true', '0'], got ['true', 'undefined'] [scalac 0feb44757fb5651210af5ecb8328c96df4bc377730fa7ad19d0073d2e6290908 teq fe1ade6355bf8986287339a50a96744a8734bbb44366f61e5b0bece1e96ab25b]
+self-product/jvm	pass	-	
+self-source/interp	pass	-	
+self-source/js-lean	fail	-	wrong value: expected ['true', '0'], got ['true', 'undefined'] [scalac 002f86d65df5c3a43323d783ba6221b7366f8209a1e42dc592e8f4d6217bd573 teq 75172cc051eaf110edb6a0786702606d5632fcf424e374274ee4609dafecf0f5]
+self-source/js-library	fail	-	wrong value: expected ['true', '0'], got ['true', 'undefined'] [scalac 0e9a87df005efcdc93822327fbc1d021761599833e35f8e6e2b9e78971e021e7 teq 75172cc051eaf110edb6a0786702606d5632fcf424e374274ee4609dafecf0f5]
+self-source/jvm	pass	-	
+setter-library/interp	fail	-	effect lost: expected ['trait-rhs', '9'], got ['9'] [scalac a8612c901d09aad2d59070619316c3300b6d6a72e840e9c4f2671b57f2a76dfe teq 823123bf9e8413182aec193112c60aeaa64941a335078179934aa82a6eba816b]
+setter-library/js-lean	fail	-	effect lost: expected ['trait-rhs', '9'], got ['9'] [scalac 94bb310e6501ba5ecf47dced13016bdd0b62b448148c98ac0b2f033aac7e071d teq 823123bf9e8413182aec193112c60aeaa64941a335078179934aa82a6eba816b]
+setter-library/js-library	fail	-	effect lost: expected ['trait-rhs', '9'], got ['9'] [scalac d24d6a3cf7b3233f98949c43d7ae1d738b67f6bd5678f0bcde0a6dadd4c0b9ff teq 823123bf9e8413182aec193112c60aeaa64941a335078179934aa82a6eba816b]
+setter-library/jvm	pass	-	
+setter-product/interp	pass	-	
+setter-product/js-lean	pass	-	
+setter-product/js-library	pass	-	
+setter-product/jvm	pass	-	
+setter-source/interp	pass	-	
+setter-source/js-lean	pass	-	
+setter-source/js-library	pass	-	
+setter-source/jvm	pass	-	
+trait-later-library/interp	fail	-	wrong value: expected ['0', '7'], got ['7', '7'] [scalac d758495d9d29a5d302849a9067e49d6b392f48eb3644d3cb672ab30bfffb20e6 teq f76fc56b3b655cbaca53540fead804b60bd982a494135d56c3fc6646a0614160]
+trait-later-library/js-lean	fail	-	wrong value: expected ['0', '7'], got ['7', '7'] [scalac ed2b3f2445bdce6aa19bbd01f9194292598c6ff19006548983153d4ea1a8f26a teq f76fc56b3b655cbaca53540fead804b60bd982a494135d56c3fc6646a0614160]
+trait-later-library/js-library	fail	-	wrong value: expected ['0', '7'], got ['7', '7'] [scalac 307773a0e4308e58e98e961a8099109c18e61394765bc9791633f7fcc545fa78 teq f76fc56b3b655cbaca53540fead804b60bd982a494135d56c3fc6646a0614160]
+trait-later-library/jvm	pass	-	
+trait-later-product/interp	fail	-	wrong value: expected ['0', '7'], got ['7', '7'] [scalac 4b1a47cffc55d041804f4a4f40c9f43be839d86082b9dcf5943f6c042e9e714c teq 3a01f2973aa30a11ee91f88612802ec0c27fd6689ab92cbe78e0393a054063d5]
+trait-later-product/js-lean	fail	-	wrong value: expected ['0', '7'], got ['undefined', '7'] [scalac 49e3b0bcae1175eb7d15e3d36c4dcd551fc70b04b37a86a2837f42770669358f teq 5e067d73d7f635bdfcce8986e7d7530bd9436f38b8bef7718483dbd0752f8460]
+trait-later-product/js-library	fail	-	wrong value: expected ['0', '7'], got ['undefined', '7'] [scalac 282bd20d2e5928cab44e59649918541ed9a62e7cbdae9ce8ac32ee3cb1c727e7 teq 5e067d73d7f635bdfcce8986e7d7530bd9436f38b8bef7718483dbd0752f8460]
+trait-later-product/jvm	pass	-	
+trait-later-source/interp	pass	-	
+trait-later-source/js-lean	fail	-	wrong value: expected ['0', '7'], got ['undefined', '7'] [scalac a2d1b6137e35fb2fc18951d42d45e82c0757bf5595f47a5ddcc807b865d283e5 teq 75ed2879dade3c7d5a5ad55957eed4450478c148bbce028ab1f536cc240f80c2]
+trait-later-source/js-library	fail	-	wrong value: expected ['0', '7'], got ['undefined', '7'] [scalac e34c82f08842f9fa828816b90674e92793bc96cd53d0b3e5bf926cb1654d8c3a teq 75ed2879dade3c7d5a5ad55957eed4450478c148bbce028ab1f536cc240f80c2]
+trait-later-source/jvm	pass	-	
+trait-nested-argument-product/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac d143183af22134259818c2fe33eaf2aff4e278087826d788c8fb0b607ad689f4 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-argument-product/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac cd854c7483e01333c69f4c90387233e409d4ed199b3c77b5c5a763712c3c290d teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-argument-product/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac f90deb62a4de2c3f5e46e760ffee8e6716318ad263423b86199bd9fc86fe9c14 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-argument-product/jvm	pass	-	
+trait-nested-argument/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 374e545b3d8ddd8dff87ebad481c40add9b5c87cc9788e4618e03af67ab73a11 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-argument/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 9439e1303cd04184cced4b241a84fd01838494f6ec06068d8fd4b6a6a15088e9 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-argument/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 05cade4de6ccc17cca84185b3134f8b8372f92b7d36107bde8e80c7fe38fa913 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-argument/jvm	pass	-	
+trait-nested-def-product/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 49e4bcceadccf987fb3a88f0dbdb300dc3391b9b5f0b74efda5de9bb3a10a53e teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-def-product/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac ba572f43d92e19ca35aa283a67dc6b39774e775888913a7b5daf14396231dfdf teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-def-product/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 44b7cace1d09556f2938dd83ed649c1e8b1196e5c7becc93d78da78871945986 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-def-product/jvm	pass	-	
+trait-nested-def/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 4fb579ff5f5d69d855396e29e26653e68831448e2900470ebea315a008f7bcd9 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-def/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac d52da12d51073dc7c0d38a8ffcfc6c44dc568de2e30d8b37e3320fc29d805ff7 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-def/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 5f9ceac9ebedae57ec2a8398d4aa01eada218419638da9568f08164999968d92 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-def/jvm	pass	-	
+trait-nested-default-product/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 8c96bffde619d0e7ef7e37ca40ab4a314090c847eccf62f058e1852d656b0dde teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-default-product/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 982f06b9a35a20715771cc2466c6db846371a19a3fc14e1370bbd0bc0a116cc9 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-default-product/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 2786433999cfecef4120fe03986155382d93613a3a3f6d81502ece02e0ca777f teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-default-product/jvm	pass	-	
+trait-nested-default/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 3db3eaaa286578b2e58c2bda273eb68bd39bfd94427fd7c592a1cd2d2e66eb1d teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-default/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac cc21c11ae8c1d0407b338cf179806f88aa4400c50a33ad59465e23c2658987d0 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-default/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 7f57892009fd9223bbff131700973695f841fe5835b1a9845db5e868ce187a86 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-default/jvm	pass	-	
+trait-nested-inline-product/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac f6e179ddea3743c8737d27e5a853da36d05d6e4aa47841afe08bab8909fe42d4 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-inline-product/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 546d406582f620ef5c890364e76ffe1df27ec98d1211aedff8b6839b04fd69da teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-inline-product/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 5fbaf112c40b7a501db3989234d6c4e563375f9352f85eaf90a5f9b506916234 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-inline-product/jvm	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 65e9b0ec7cdbe8077cd7c67c7c714d649dc0a8b7ae1686975ac74404e31915cd teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-inline/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 6dbe5fa429511c66dfa5ca4a31769f1537542f13452d1619b9212a99733664f6 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-inline/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac a1e28175a6a1678ae0665cc9d56370b72e7792f8741e77d2d6deb5034095a52f teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-inline/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac c102a1eb66c41e8faf23e04e5d5e47eedaae5a3ba0f38aae99488c6b3a6f1362 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-inline/jvm	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 2edd5c2202390f08e5827415f25d89955ad92350b5fb3fd3091580677c02be55 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-val-product/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac da008d4512b7da40e5565b1c7c1c5fa1e6437c09c73af6c4c88cf2019052e8c1 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-val-product/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac a44e2d55fbe6bc0ac8e5336f5031324db19d8334f9eb4765b61a3792cfa5feff teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-val-product/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac b84b9fa6e7302671c8559b07ca4612a038c153449844b3c14a65f3fd3593ae32 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-val-product/jvm	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 85a521df74ed611e76aa44ba5739ff69b92189f26dd7848c5769bd036ada2d3f teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-nested-val/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 899e3e21107345ed6a607fe9cc980d797666802b088f9cb98c12d1f5531487cf teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-val/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac ca4ab9a61b46ca732598c7dbf4456ff0e5b90e77dc74563d93792d069729bb8b teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-val/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 1f3f7f5721bcb81768cae457b4f242ffbbc976f78e91123263066d8dac8f9cde teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-nested-val/jvm	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac bd7ae9f997d446286d77d93386d66f0c4b8bae32766cf15cae164aaf57829609 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-argument-product/interp	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac b0a2c0433ca8301a6dce623151582bab8a1a11398910cf24f2af0713c77a59ee teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-argument-product/js-lean	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 9feea401e86b0d677c888f16eeeea06958201b208203612f20b5d20dec9aac5b teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-argument-product/js-library	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 4f0c1e3b7a574dbe2d4ebccde3bcfa2a88587e19d3a479e779b3c764df851a2b teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-argument-product/jvm	pass	-	
+trait-path-argument/interp	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 5706ca286dcbca7a8c3ca147be36389efe7e18c5f812a6f8cec4709f88c34386 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-argument/js-lean	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac b741f654e724d01a3ca1a0f75c04a24f1bc9fa002492ed1ab26d878388d0efb1 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-argument/js-library	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 9caa56b85436d5d52a8d55e98ed238a5d9624ab9b750ab8e3956b1c7a95c3268 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-argument/jvm	pass	-	
+trait-path-def-product/interp	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac acdfacb9f1d752bf5b979cb67c3596e59870898b916ca70be3c84d09e2fb8b86 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-def-product/js-lean	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 2ad366b5bd767796b1b8b5c83f7aa09f952a77edc6b993ca36bdbd5bb3144f4e teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-def-product/js-library	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 51f1ba73372822c7f7d42e8371fba330408a240e5e032c7858eb5d6185c32ff4 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-def-product/jvm	pass	-	
+trait-path-def/interp	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 5688ac593c0cb5b34869f8d6533854c4049d10218b61cec041869f30669e4740 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-def/js-lean	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac e64ce1e8f053d5fcc86826e44795bbec5d1b751c00c7ac3f45394198ee93599e teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-def/js-library	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac c56b640757a22bf442cbe38b4b79f595e07d8355f3e72d961e856317e1b7dc2c teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-def/jvm	pass	-	
+trait-path-default-product/interp	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac ef96f1e3825deb9f36547e74d6f618fc568f2b240ddc0ef452c090a81f79c9d7 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-default-product/js-lean	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac cb049bc298985831496a22271465b1617a4b08a5ab83eec59a58ebb2b850c5c1 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-default-product/js-library	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac ae179fddd7d49801c73cf422820fb517ab6783ffd791599e85221e5efd14a6a2 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-default-product/jvm	pass	-	
+trait-path-default/interp	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 1b27d5e542895407dcd798d5e7e3d204ddd0a2c0e97d6d977573dd33dd016a91 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-default/js-lean	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 9054b441254caa00402e4e1f7f0ede8bd92505e4e28ad2bd664de20f5c3cd772 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-default/js-library	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac edf85c9f48ae60962613d7dc233a205d530d6d14a30e5fa162b372cf7b5639dd teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-default/jvm	pass	-	
+trait-path-inline-product/interp	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 4ff8e4d559b5f8961b48c8b387fc128c5d0c1a6b83a17438bc45e7c69537f0e5 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-inline-product/js-lean	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 4af1ecd16a217e494593057b5e1e47aff6d8c73ea2af888dd4d40ff3a35e9c21 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-inline-product/js-library	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac cfba3190204ee3a22e2089326d0df4960216797c35fc0d9495df345ca801d68f teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-inline-product/jvm	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 7657d736d03d4c1ed8c9090ca8363fb2507853ade108a890538e1ce797cd5649 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-inline/interp	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 302cc31b1515555dd5a4aa93e6c9576724ace247b8509e7bbf7c929dbf57b0d4 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-inline/js-lean	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 9d5475558ff318b92c89e2c459d1413a4772bc5d254270e9975014be82b7fb90 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-inline/js-library	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac c2de06cc52b87960f84bb366c57e9e10fe38e0036b79092edfa584b508d285d6 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-inline/jvm	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 1b12c2e0d1ebcabac8dc259951671a0143296a098a25e92d7fab53d33280112c teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-val-product/interp	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 58fe319d18b51456583c493998bd6b59544a4769a151d216bc603010853918b8 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-val-product/js-lean	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac c0c9cbde0fcbbc88f1f6cf8dbf4b4d0aa898b81312ae7db74ad3ea97e6348416 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-val-product/js-library	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 793ec1905eb730d4a96a4ec247338769162c2dd1c867c3d952c1f4bc060e27cb teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-val-product/jvm	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac ce3a2666e3b43443610e2aa94c59ddcececd573f0c004a421c5851be44ab11e8 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-path-val/interp	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac c06f413465669a77914e2d20d706874d8d16dc507339b82bddce47a0e2302e63 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-val/js-lean	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 94e1d66360efe17570e742dc915c92f1ea76aeff53865cc5dc32f8f95f0b4d93 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-val/js-library	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac fe6b777c1b11cad613bf4282caf45080cf1eb952e8cc259969c0ed3edd547c63 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-path-val/jvm	fail	-	effect lost: expected ['holder-init', 'trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac b9b8a2887660f810cc9c278cdbbe132bbac6a1e03606271fece9cb828f0dd3de teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-argument-product/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac b7ec48d0806f69c3beb71533d1e328d2ec1a11adddff427dda63a0dbe261df8f teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-argument-product/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac e67cc3282fda91dee4c6fd0a4522ea9dc9896a2cef708c5e3c21c352e6eeb9ad teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-argument-product/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac e986b81454e0ba6b33aad26e5b43e7326f12c2176081d1f6dcf5fb27a40b7caa teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-argument-product/jvm	pass	-	
+trait-top-argument/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 93ea9a1be715924424217620e2e2e5b8a82fd3820c4d1d5b81651e6aac952937 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-argument/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac d1d1e2f7cc10d01c4c11bad728040c8733e27d41b4235c42a49124a6bb59d10a teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-argument/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac f4e03b5dcf24d29edca56594e9ee98011bcee98925968130275c2984ef6e027a teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-argument/jvm	pass	-	
+trait-top-def-product/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 8dbc91c2f3d5736211df6b4141a5910e01e4ae12e5a24fc65b6afb6a4bc4592e teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-def-product/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 29e8fa622c328517cf399395ed04f7744feed948b4ddb5211a16ab2160634b30 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-def-product/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 783c26a490fee21867db5ce638639d1cf9670da6c2a06e172afa5f6d66ec6eaf teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-def-product/jvm	pass	-	
+trait-top-def/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 3f524e6df6bc151e21fddab528bb952374e530f328d211bed988492520968c5a teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-def/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 94194a3918b15c2080e4bac18553383150ea800c42b49fa4495319b724161c62 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-def/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac fb22a2bf545492fcfa8591db53a764241e9f9f7edd3873938b8892d3ba4dedda teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-def/jvm	pass	-	
+trait-top-default-product/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 20bc4c495a9b1a9b8b123d11d3d370672b04d8eb4aeb3da4501c73deed593248 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-default-product/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 52387635de409209eac66c337999c2354ad5b4dddbb301c7a7ae4027947ffaff teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-default-product/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac e6ac8970ac72460422293d6ce126aba174af0070d72a774abf05a57d0115daef teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-default-product/jvm	pass	-	
+trait-top-default/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 3290d1a1acd36231cbeae3d085b96e2ac53d01a48783e89ab264bbcf3ad7e770 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-default/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 40ff331b3acb3880b3dd5974ea25ae166695ec565e9f2f11a3b95bf601d83236 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-default/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 72989d904ac9f0e8293ce9e9d6531344a14636efe7fede9f57195fc9d09db5c6 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-default/jvm	pass	-	
+trait-top-inline-product/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac f5e3f0cfd7bf4b9b172f79fd3eb817bfe6ea5cbed43d3fffd0b5e4656a6b92cf teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-inline-product/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 4cba8303ea3f20472be480053aee462054b0e55da52c01765e2348431a8c0d17 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-inline-product/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac bbc3bd0c70bc650cf2263166d994b4ad80d668387cd7c5d6b1027e4fbf066c97 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-inline-product/jvm	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 0eb806dce989a6869fd31565a10ccf3f9bec21884b0968e6163b14027f25d382 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-inline/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac dd6808cce9c71ccccb70b9fbbc1c3264a76f5950dc076ebaeefba564d596d4f9 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-inline/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac f4c10aa670b3fedef6e63030167055b9acf0b996628e8bd843b746a10a2191cc teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-inline/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 1027df536f30b0cfdad43039030fd59c6524ddc0bcced554582f691b43b5f05d teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-inline/jvm	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 33d0a46d694bfe43734445dacac086bab19d336e3e3dc565badcffa4a1e96c21 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-val-product/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac a41ada1f3ebf5d077962370d1d568b6091926ed00e0bce4ea9bc09a6e975ccd8 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-val-product/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac f09d3adac0fb2f4f94a42cdfd0505a98c054fdde0637f76437541b123a4a5c47 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-val-product/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 4544994862729462eb868410b5afa9f5417141627cb460bafcec28044311d9eb teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-val-product/jvm	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac b31941516e88f6da793b590e0fa3e2632f9666b73e9dae9d72882cd7523926a6 teq e44c3f44bbc703773b3f880f8940b38d89fef17d704192050315147d97566990]
+trait-top-val/interp	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac ff79e14a93b582abe77fa6ae571d5d673f36961e09a6bff2ce5fbc1dfcccc90b teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-val/js-lean	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 6334c0fe4b3e0ed16d8d394479d94a0f0e728ab349a243c33411eafd1d0ac32e teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-val/js-library	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 99b354015ce3fb521f709c7d0f444b09f53d726629b530b9f74a0fc3546dc915 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+trait-top-val/jvm	fail	-	effect lost: expected ['trait-init', 'shelf-init', 'stock-init', '3'], got ['shelf-init', '3'] [scalac 08b69715c6fc020a732e5d1083f7d0fdfa2ff20d481e95de99ac76792656f575 teq 926b9bcb6fedcb96c46dcfc3dd3bcca6f640c2be4b883e4f0b681581cde98215]
+twice-library/interp	fail	-	wrong value: expected ['n', '0'], got ['n', '7'] [scalac 6f359a16e909d0e5272dd74cc895d899fd4ca70bc98cef62e9590f00cad00816 teq a367a0a16b75d2bf0287d4a533f679ca3326f53f2cd8796c6abc9207520e1f1c]
+twice-library/js-lean	fail	-	wrong value: expected ['n', '0'], got ['n', '7'] [scalac dd13a0daf27e42b40801a36f037aeee5fe7d9743ef184a34115418138fb44ad1 teq a367a0a16b75d2bf0287d4a533f679ca3326f53f2cd8796c6abc9207520e1f1c]
+twice-library/js-library	fail	-	wrong value: expected ['n', '0'], got ['n', '7'] [scalac 38f9b26d4dd8f95cbe765a5c64b51a88740d05d893fa2fa57479387ee5cee2fc teq a367a0a16b75d2bf0287d4a533f679ca3326f53f2cd8796c6abc9207520e1f1c]
+twice-library/jvm	pass	-	
+twice-product/interp	fail	-	wrong value: expected ['n', '0'], got ['n', 'n', '7'] [scalac b82428ffc266079f214a415a520af8e48081cb632ee21d4d3053b82be0f3e931 teq 62ecda39f5824ee4390de905f5d0dd4dc1856164eae2b36e8ae2ce1f2b67c29c]
+twice-product/js-lean	fail	-	wrong value: expected ['n', '0'], got ['n', 'undefined'] [scalac b4368995056e2262bf823984b90802dc0eff76ab64e59567820d7bb3cc5e79ed teq 1b4fd97416f96a63df0e9e4c93896f2e9faa904d9052907f86231c40f0b0505e]
+twice-product/js-library	fail	-	wrong value: expected ['n', '0'], got ['n', 'undefined'] [scalac b1971690940d2d9698083592e3dd11b2e90f8ffee7bf3288920d09cbcece7ad1 teq 1b4fd97416f96a63df0e9e4c93896f2e9faa904d9052907f86231c40f0b0505e]
+twice-product/jvm	pass	-	
+twice-source/interp	pass	-	
+twice-source/js-lean	fail	-	wrong value: expected ['n', '0'], got ['n', 'undefined'] [scalac e8e63e8be54373e2f50875329af306c395a99b3bfdd4c98937c85010949e8945 teq 0e50f0299a7870fb4e74efb69191e2c18ac2362f389088dd44067ea6e3224f95]
+twice-source/js-library	fail	-	wrong value: expected ['n', '0'], got ['n', 'undefined'] [scalac 53fd4495ba2e7bd25d3cfed386dd139ef16063d45d5f11c2f84b82492c064373 teq 0e50f0299a7870fb4e74efb69191e2c18ac2362f389088dd44067ea6e3224f95]
+twice-source/jvm	pass	-	
+value-tags/interp	cannot run	-	JavaScript field observation
+value-tags/js-lean	pass	-	
+value-tags/js-library	pass	-	
+value-tags/jvm	cannot run	-	JavaScript field observation
+virtual-read/interp	pass	-	
+virtual-read/js-lean	fail	-	wrong value: expected ['0', '7'], got ['undefined', '7'] [scalac 0221d63691720e62500f44ba0763270414fef3a1ab48997ee827be28f463db1f teq 75ed2879dade3c7d5a5ad55957eed4450478c148bbce028ab1f536cc240f80c2]
+virtual-read/js-library	fail	-	wrong value: expected ['0', '7'], got ['undefined', '7'] [scalac 9849aa62069c8518346ec51d4673dc93cd5af7c955f162dbd166212e3f7a79cb teq 75ed2879dade3c7d5a5ad55957eed4450478c148bbce028ab1f536cc240f80c2]
+virtual-read/jvm	pass	-	
+visible-keys/interp	cannot run	-	JavaScript field observation
+visible-keys/js-lean	pass	-	
+visible-keys/js-library	fail	-	wrong refusal: value over is not a member of Iterator [scalac e860938595790842826af18bd7d5d026d099c8a813739508c0d7f76aff1b422e teq 26cdcaf519474076f0d71e181c2144778ec4f6417bb8dacf5c483c827a9e3771]
+visible-keys/jvm	cannot run	-	JavaScript field observation
+visible/interp	cannot run	-	JavaScript field observation
+visible/js-lean	pass	-	
+visible/js-library	fail	-	wrong refusal: type IndexedSeqOps not found [scalac c5f276d314cac02365e93562a10cf23bdd2c959cef3b564a0b2d1d151343e990 teq e43353f02353fd432a9844eceead87d9f799dcf4157f601ef6d9a29dd8bc7a1e]
+visible/jvm	cannot run	-	JavaScript field observation

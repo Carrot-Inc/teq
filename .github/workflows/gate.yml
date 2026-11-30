@@ -118,6 +118,10 @@ jobs:
             suites: java-lang-names
             minutes: 20
             jars: true
+          - group: library-vals
+            suites: library-vals
+            minutes: 15
+            jars: true
           - group: members
             suites: members
             minutes: 15
@@ -182,18 +186,18 @@ jobs:
           # whole they outgrew the job's forty minutes; each piece is a third of their cells, planned under twenty.
           - group: gate-scripts-1
             suites: gate-scripts.1/3
-            minutes: 30
+            minutes: 40
             jars: true
             # The members suite's self-test, dealt to one of the three pieces, reads dotty's sources at the tag.
             board: true
           - group: gate-scripts-2
             suites: gate-scripts.2/3
-            minutes: 30
+            minutes: 40
             jars: true
             board: true
           - group: gate-scripts-3
             suites: gate-scripts.3/3
-            minutes: 30
+            minutes: 40
             jars: true
             board: true
           - group: array-classes

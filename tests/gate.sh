@@ -250,6 +250,7 @@ machine=(
   "ref-form ./tests/ref-form.sh --workers 8"
   "constant-val-reads ./tests/support/constant-val-reads.sh --check"
   "super-accessors ./tests/super-accessors/run.sh --sample"
+  "library-vals ./tests/library-vals/run.sh"
   "box-ancestry ./tests/support/box-ancestry.sh --check"
   "getclass-receiver ./tests/support/getclass-receiver.sh --check"
   "inline-placeholder ./tests/support/inline-placeholder.sh --check"

@@ -1591,13 +1591,18 @@ deps_jars_of() {
 # 1.2.1, scalatest 3.2.20's modules, utest, the zio runtime's), which it reads from the coursier cache; and sbt
 # 2.0.8's forked test worker with the gson it shades, which tests/task.sh holds teq's test runner to; and the JVM jar
 # of scala-java-locales 1.5.4, which tests/run_interp.sh gives the Scala.js cases that name it (deps_jars_of), and
-# zio 2.1.25's, over which tests/interp-script.sh's queue-version is refused.
+# zio 2.1.25's, over which tests/interp-script.sh's queue-version is refused; and the Scala.js class path of
+# tests/library-vals' scalac compile (scala3-library_sjs1, scalajs-javalib, scalajs-scalalib: scala-cli's own compiler
+# for -S 3.8.4 stays the tool's, which fetches it).
 maven_extras() {
   printf '%s\n' \
     "$M2/com/lihaoyi/sourcecode_3/0.4.2/sourcecode_3-0.4.2-sources.jar" \
     "$M2/com/lihaoyi/sourcecode_3/0.4.4/sourcecode_3-0.4.4-sources.jar" \
     "$M2/org/scala-lang/scala-library/3.8.4/scala-library-3.8.4-sources.jar" \
     "$M2/org/scala-lang/scala3-library_3/3.8.4/scala3-library_3-3.8.4.jar" \
+    "$M2/org/scala-lang/scala3-library_sjs1_3/3.8.4/scala3-library_sjs1_3-3.8.4.jar" \
+    "$M2/org/scala-js/scalajs-javalib/1.22.0/scalajs-javalib-1.22.0.jar" \
+    "$M2/org/scala-js/scalajs-scalalib_2.13/3.8.4/scalajs-scalalib_2.13-3.8.4.jar" \
     "$M2/io/github/cquiroz/scala-java-locales_3/1.5.4/scala-java-locales_3-1.5.4.jar" \
     "$M2/dev/zio/zio_3/2.1.25/zio_3-2.1.25.jar" \
     "$M2/dev/zio/zio-internal-macros_3/2.1.25/zio-internal-macros_3-2.1.25.jar" \

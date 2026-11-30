@@ -152,7 +152,7 @@ cd "$(dirname "$0")/.." || exit 1
 # The units, in the order this script runs them: a group of cells, or one run of the gate's driver that its cells read.
 # A piece of them (--piece <k>/<n>; --pieces <n> lists them) runs its units alone, each building the trees it reads
 # (need_stand, need_driver); the gate deals the pieces as lines of their own (tests/gate.sh's `pieced`).
-suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-pieces board board-cap outcomes tools members-self ref-form-self tail; }
+suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-pieces board board-cap outcomes tools members-self ref-form-self library-vals-self tail; }
 ! pieces_option gate-scripts "$1" "$2" || shift 2
 pieces_refuse gate-scripts "$@"
 [ $# = 0 ] || { echo "tests/gate-scripts.sh: no argument $1" >&2; pieces_usage; }
@@ -3134,6 +3134,14 @@ piece_ran ref-form-self
 check "ref-form: the self-test refuses every planted record, compiler and recorder" "$work/ref-form-self.log" \
   eval 'timeout 300 tests/ref-form.sh --workers 8 --self-test > "$work/ref-form-self.log" 2>&1 &&
     grep -q "^self-test: clean control passed, [0-9]*/[0-9]* record plants rejected, compiler and recorder plants passed$" "$work/ref-form-self.log"'
+fi
+if piece_has library-vals-self; then
+piece_ran library-vals-self
+# tests/library-vals' judge on its planted records, judged against one collection of the corpus, and on its compilers,
+# recorder and empty cell set (tests/library-vals/run.sh --self-test): every plant refused for its own reason.
+check "library-vals: the self-test refuses every planted record, compiler and recorder" "$work/library-vals-self.log" \
+  eval 'timeout 600 tests/library-vals/run.sh --self-test > "$work/library-vals-self.log" 2>&1 &&
+    grep -q "^library-vals self-test: rejected missing, .*, compiler; ran [1-9][0-9]* record plants against one collection, [1-9][0-9]* compiler and recorder plants through their wrappers, [1-9][0-9]* green plants$" "$work/library-vals-self.log"'
 fi
 if piece_has tail; then
 piece_ran tail

@@ -123,6 +123,7 @@ suite right-assoc-readers python3 tests/right-assoc/readers.py
 suite using-second-try ./tests/using-second-try/run.sh
 suite qualified-super ./tests/qualified-super/check.sh
 suite numeric-operators ./tests/support/numeric-operators.sh --check
+suite library-vals ./tests/library-vals/run.sh
 suite members ./tests/members/run.sh
 suite constant-val-reads ./tests/support/constant-val-reads.sh --check
 suite super-accessors ./tests/super-accessors/run.sh
