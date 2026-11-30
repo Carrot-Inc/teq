@@ -1,0 +1,50 @@
+{
+  "cell": "functionnamed",
+  "leg": "scalac-jvm",
+  "version": "3.8.4",
+  "source_sha256": "2637b3236b59a1ea478915188c00adb7a089cc078f5c196e52804e0b66016d68",
+  "compile": {
+    "command": [
+      "java",
+      "-Xss4m",
+      "-cp",
+      "out/eval-order/scalac-jvm/classes:out/eval-order/scalac-jvm/jars/*",
+      "Capture",
+      "out/eval-order/scalac-jvm/arguments.tsv",
+      "out/eval-order/scalac-jvm/raw",
+      "60"
+    ],
+    "options": [
+      "-classpath",
+      "out/eval-order/scala-library-3.8.4.jar",
+      "-color:never",
+      "-deprecation",
+      "-d",
+      "out/eval-order/scalac-jvm/functionnamed",
+      "tests/eval-order/cells/functionnamed/Main.scala"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "java",
+      "-cp",
+      "out/eval-order/scalac-jvm/functionnamed:out/eval-order/scala-library-3.8.4.jar",
+      "functionnamed.Main"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:K init",
+      "2:n",
+      "1",
+      "counts: K init=1,n=1; state: -"
+    ],
+    "stderr": []
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "cell": "etausing",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "7c3c175098b25c15798e6750182defc07f0c92e539aae546ece6aa6f8e89620e",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "etausing"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:ready",
+      "2:given",
+      "3:body",
+      "7",
+      "4:body",
+      "8",
+      "counts: ready=1,given=1,body=2; state: -"
+    ],
+    "stderr": []
+  }
+}

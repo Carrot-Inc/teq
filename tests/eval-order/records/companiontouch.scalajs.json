@@ -1,0 +1,51 @@
+{
+  "cell": "companiontouch",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "1ce7d64a40a04f9ae310a163dd2ba4d8f8b66018e15443715f191ec4f7b03c23",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "companiontouch"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:y",
+      "2:x",
+      "3:companion",
+      "C(1,2)",
+      "counts: y=1,x=1,companion=1; state: -"
+    ],
+    "stderr": []
+  }
+}

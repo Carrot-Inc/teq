@@ -1,0 +1,53 @@
+{
+  "cell": "defaultarity",
+  "leg": "scalac-jvm",
+  "version": "3.8.4",
+  "source_sha256": "7ee3d272d7a64904528e89266d71fa1223075866a9e4ae9a6451a0a9f3fcc7a4",
+  "compile": {
+    "command": [
+      "java",
+      "-Xss4m",
+      "-cp",
+      "out/eval-order/scalac-jvm/classes:out/eval-order/scalac-jvm/jars/*",
+      "Capture",
+      "out/eval-order/scalac-jvm/arguments.tsv",
+      "out/eval-order/scalac-jvm/raw",
+      "60"
+    ],
+    "options": [
+      "-classpath",
+      "out/eval-order/scala-library-3.8.4.jar",
+      "-color:never",
+      "-deprecation",
+      "-d",
+      "out/eval-order/scalac-jvm/defaultarity",
+      "tests/eval-order/cells/defaultarity/Main.scala"
+    ],
+    "exit": 1,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "file": "Main.scala",
+        "line": 42,
+        "column": 25,
+        "id": "E007",
+        "message": [
+          "Found:    (Int, Int) => Int",
+          "Required: Int => Int"
+        ],
+        "rendered": [
+          "-- [E007] Type Mismatch Error: tests/eval-order/cells/defaultarity/Main.scala:42:24 ",
+          "42 |    val g: Int => Int = f",
+          "   |                        ^",
+          "   |                        Found:    (Int, Int) => Int",
+          "   |                        Required: Int => Int",
+          "   |",
+          "   | longer explanation available when compiling with `-explain`"
+        ]
+      }
+    ]
+  }
+}

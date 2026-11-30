@@ -1,0 +1,49 @@
+{
+  "cell": "pattern",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "9d8ea60d03c617de918cec026213e060e5c2ca3cff77b7004d43fbb63f864d79",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "pattern"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:rhs",
+      "3",
+      "counts: rhs=1; state: -"
+    ],
+    "stderr": []
+  }
+}

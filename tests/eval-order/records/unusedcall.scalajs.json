@@ -1,0 +1,49 @@
+{
+  "cell": "unusedcall",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "95f4b8c83bb58102933b32a28de86823119a2153bf0ac0b16b0ed9e4594587fe",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "unusedcall"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:argument",
+      "absent",
+      "counts: argument=1; state: -"
+    ],
+    "stderr": []
+  }
+}

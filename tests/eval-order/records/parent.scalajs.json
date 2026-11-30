@@ -1,0 +1,52 @@
+{
+  "cell": "parent",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "a9cf32a4d9993aa29e750db3765ebb3a000d0e03abd4b31718798dfafabac378",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "parent"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:b",
+      "2:a",
+      "3:parent",
+      "3",
+      "4:child",
+      "counts: b=1,a=1,parent=1,child=1; state: -"
+    ],
+    "stderr": []
+  }
+}

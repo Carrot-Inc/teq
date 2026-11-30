@@ -1,0 +1,54 @@
+{
+  "cell": "pureval",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "5ad26d326f0cc232d0383d00440549d86b1a5925fcf3847496b8104688882bc1",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "pureval"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:constructor",
+      "2:a",
+      "3:body",
+      "4:lazy",
+      "5:constructor",
+      "6:b",
+      "7:body",
+      "counts: constructor=2,a=1,body=2,lazy=1,b=1; state: -"
+    ],
+    "stderr": []
+  }
+}

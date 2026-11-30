@@ -1,0 +1,50 @@
+{
+  "cell": "orderthrow",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "1415d6da4bb2abdb3089e0e3f23b5df538b0eaf80a42f6e68718453954fd876b",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "orderthrow"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:receiver",
+      "2:value",
+      "threw java.lang.IllegalArgumentException: value after 2",
+      "counts: receiver=1,value=1; state: first=0,second=0"
+    ],
+    "stderr": []
+  }
+}

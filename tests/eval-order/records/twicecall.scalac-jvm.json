@@ -1,0 +1,49 @@
+{
+  "cell": "twicecall",
+  "leg": "scalac-jvm",
+  "version": "3.8.4",
+  "source_sha256": "71fe726152a206dfc6c1bc3acf0870f2c40a59674a13231d4bc236c739e5c543",
+  "compile": {
+    "command": [
+      "java",
+      "-Xss4m",
+      "-cp",
+      "out/eval-order/scalac-jvm/classes:out/eval-order/scalac-jvm/jars/*",
+      "Capture",
+      "out/eval-order/scalac-jvm/arguments.tsv",
+      "out/eval-order/scalac-jvm/raw",
+      "60"
+    ],
+    "options": [
+      "-classpath",
+      "out/eval-order/scala-library-3.8.4.jar",
+      "-color:never",
+      "-deprecation",
+      "-d",
+      "out/eval-order/scalac-jvm/twicecall",
+      "tests/eval-order/cells/twicecall/Main.scala"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "java",
+      "-cp",
+      "out/eval-order/scalac-jvm/twicecall:out/eval-order/scala-library-3.8.4.jar",
+      "twicecall.Main"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:argument",
+      "4",
+      "counts: argument=1; state: -"
+    ],
+    "stderr": []
+  }
+}

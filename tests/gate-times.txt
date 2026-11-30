@@ -31,6 +31,11 @@ cases-threads@guest -1
 for-map-inline 17
 for-map-inline@16 17
 for-map-inline@guest -1
+# measured: eval-order (tests/eval-order.sh) on quiet machines, 24 s on eight CPUs and 27 s on sixteen (29 Nov); kept
+# off the guest kind until measured there
+eval-order 24
+eval-order@16 27
+eval-order@guest -1
 errors 99
 # estimated: errors on sixteen CPUs, from its 115 s on eight by every measured line's ratio 0.89 (17 lines)
 errors@16 102

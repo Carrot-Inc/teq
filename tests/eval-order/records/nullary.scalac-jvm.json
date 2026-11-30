@@ -1,0 +1,51 @@
+{
+  "cell": "nullary",
+  "leg": "scalac-jvm",
+  "version": "3.8.4",
+  "source_sha256": "90373198be79524aad4fd7420a48a65ea53c5bf085b2a6028963f0da5f910db9",
+  "compile": {
+    "command": [
+      "java",
+      "-Xss4m",
+      "-cp",
+      "out/eval-order/scalac-jvm/classes:out/eval-order/scalac-jvm/jars/*",
+      "Capture",
+      "out/eval-order/scalac-jvm/arguments.tsv",
+      "out/eval-order/scalac-jvm/raw",
+      "60"
+    ],
+    "options": [
+      "-classpath",
+      "out/eval-order/scala-library-3.8.4.jar",
+      "-color:never",
+      "-deprecation",
+      "-d",
+      "out/eval-order/scalac-jvm/nullary",
+      "tests/eval-order/cells/nullary/Main.scala"
+    ],
+    "exit": 1,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "file": "Main.scala",
+        "line": 41,
+        "column": 32,
+        "id": "E100",
+        "message": [
+          "method f in object Subject must be called with () argument"
+        ],
+        "rendered": [
+          "-- [E100] Syntax Error: tests/eval-order/cells/nullary/Main.scala:41:31 --------",
+          "41 |  def exercise(): Unit=println(f)",
+          "   |                               ^",
+          "   |              method f in object Subject must be called with () argument",
+          "   |",
+          "   | longer explanation available when compiling with `-explain`"
+        ]
+      }
+    ]
+  }
+}

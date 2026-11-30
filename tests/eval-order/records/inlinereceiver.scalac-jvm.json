@@ -1,0 +1,51 @@
+{
+  "cell": "inlinereceiver",
+  "leg": "scalac-jvm",
+  "version": "3.8.4",
+  "source_sha256": "0701da6a3d19c48c7e3a804c1265de4bbe4053c54e501385580893cd1b1ef48f",
+  "compile": {
+    "command": [
+      "java",
+      "-Xss4m",
+      "-cp",
+      "out/eval-order/scalac-jvm/classes:out/eval-order/scalac-jvm/jars/*",
+      "Capture",
+      "out/eval-order/scalac-jvm/arguments.tsv",
+      "out/eval-order/scalac-jvm/raw",
+      "60"
+    ],
+    "options": [
+      "-classpath",
+      "out/eval-order/scala-library-3.8.4.jar",
+      "-color:never",
+      "-deprecation",
+      "-d",
+      "out/eval-order/scalac-jvm/inlinereceiver",
+      "tests/eval-order/cells/inlinereceiver/Main.scala"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "java",
+      "-cp",
+      "out/eval-order/scalac-jvm/inlinereceiver:out/eval-order/scala-library-3.8.4.jar",
+      "inlinereceiver.Main"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:mkI",
+      "2:ready",
+      "4",
+      "6",
+      "counts: mkI=1,ready=1; state: -"
+    ],
+    "stderr": []
+  }
+}

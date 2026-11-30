@@ -1,0 +1,51 @@
+{
+  "cell": "inlinereceiver",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "0701da6a3d19c48c7e3a804c1265de4bbe4053c54e501385580893cd1b1ef48f",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "inlinereceiver"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:mkI",
+      "2:ready",
+      "4",
+      "6",
+      "counts: mkI=1,ready=1; state: -"
+    ],
+    "stderr": []
+  }
+}

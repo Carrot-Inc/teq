@@ -1,0 +1,65 @@
+{
+  "cell": "etaunderscore",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "b6805b76b8333abe386e7394b2d12277c72b047a567e3a3dc0d657a567ad9c70",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": [
+      {
+        "severity": "warning",
+        "file": "Main.scala",
+        "line": 41,
+        "column": 34,
+        "message": [
+          "The trailing ` _` for eta-expansion is unnecessary;",
+          "the compiler performs eta-expansion automatically, so you can write the function value directly instead.",
+          "This construct can be rewritten automatically under -rewrite -source 3.4-migration."
+        ]
+      }
+    ]
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "etaunderscore"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:early",
+      "2:ready",
+      "3:body",
+      "3",
+      "4:body",
+      "4",
+      "counts: early=1,ready=1,body=2; state: -"
+    ],
+    "stderr": []
+  }
+}

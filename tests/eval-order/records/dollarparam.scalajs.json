@@ -1,0 +1,50 @@
+{
+  "cell": "dollarparam",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "500603fa8b07bdde2df9bf2d71a38a6f1e60678160165ae1e0889f4e8c852c39",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "dollarparam"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:c",
+      "2:a",
+      "3",
+      "counts: c=1,a=1; state: -"
+    ],
+    "stderr": []
+  }
+}

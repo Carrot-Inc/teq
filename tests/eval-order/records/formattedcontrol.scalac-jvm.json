@@ -1,0 +1,51 @@
+{
+  "cell": "formattedcontrol",
+  "leg": "scalac-jvm",
+  "version": "3.8.4",
+  "source_sha256": "b57719940c23c74623224f24631e7be3993a3b33f6ac7bde8b50922c83bf2be9",
+  "compile": {
+    "command": [
+      "java",
+      "-Xss4m",
+      "-cp",
+      "out/eval-order/scalac-jvm/classes:out/eval-order/scalac-jvm/jars/*",
+      "Capture",
+      "out/eval-order/scalac-jvm/arguments.tsv",
+      "out/eval-order/scalac-jvm/raw",
+      "60"
+    ],
+    "options": [
+      "-classpath",
+      "out/eval-order/scala-library-3.8.4.jar",
+      "-color:never",
+      "-deprecation",
+      "-d",
+      "out/eval-order/scalac-jvm/formattedcontrol",
+      "tests/eval-order/cells/formattedcontrol/Main.scala"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "java",
+      "-cp",
+      "out/eval-order/scalac-jvm/formattedcontrol:out/eval-order/scala-library-3.8.4.jar",
+      "formattedcontrol.Main"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:a",
+      "2:b",
+      "3:render",
+      "1b",
+      "counts: a=1,b=1,render=1; state: 1"
+    ],
+    "stderr": []
+  }
+}

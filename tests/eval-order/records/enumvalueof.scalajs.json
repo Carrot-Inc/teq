@@ -1,0 +1,49 @@
+{
+  "cell": "enumvalueof",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "02ed7f38bd844330f39929719aa9cff815ab6b0f31235a1b2c19ab51e6cc2296",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "enumvalueof"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:make",
+      "A",
+      "counts: make=1; state: -"
+    ],
+    "stderr": []
+  }
+}

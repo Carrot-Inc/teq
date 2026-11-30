@@ -1,0 +1,50 @@
+{
+  "cell": "reorderedobject",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "ef0cf6f842de28527fec827078fd5069a2b3f61a06984f7e89f34045e3bb53d8",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "reorderedobject"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:character",
+      "2:init",
+      "0",
+      "counts: character=1,init=1; state: -"
+    ],
+    "stderr": []
+  }
+}

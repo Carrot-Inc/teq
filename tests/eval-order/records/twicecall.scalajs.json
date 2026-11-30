@@ -1,0 +1,49 @@
+{
+  "cell": "twicecall",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "71fe726152a206dfc6c1bc3acf0870f2c40a59674a13231d4bc236c739e5c543",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "twicecall"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:argument",
+      "4",
+      "counts: argument=1; state: -"
+    ],
+    "stderr": []
+  }
+}

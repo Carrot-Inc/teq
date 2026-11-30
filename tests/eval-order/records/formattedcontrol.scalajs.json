@@ -1,0 +1,51 @@
+{
+  "cell": "formattedcontrol",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "b57719940c23c74623224f24631e7be3993a3b33f6ac7bde8b50922c83bf2be9",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "formattedcontrol"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:a",
+      "2:render",
+      "3:b",
+      "0b",
+      "counts: a=1,render=1,b=1; state: 1"
+    ],
+    "stderr": []
+  }
+}

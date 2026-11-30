@@ -1,0 +1,59 @@
+{
+  "cell": "dependentkeys",
+  "leg": "scalac-jvm",
+  "version": "3.8.4",
+  "source_sha256": "8fac03c387d410927e3c41682db9e7794fb2f961e57e6686c6bed264182f24d4",
+  "compile": {
+    "command": [
+      "java",
+      "-Xss4m",
+      "-cp",
+      "out/eval-order/scalac-jvm/classes:out/eval-order/scalac-jvm/jars/*",
+      "Capture",
+      "out/eval-order/scalac-jvm/arguments.tsv",
+      "out/eval-order/scalac-jvm/raw",
+      "60"
+    ],
+    "options": [
+      "-classpath",
+      "out/eval-order/scala-library-3.8.4.jar",
+      "-color:never",
+      "-deprecation",
+      "-d",
+      "out/eval-order/scalac-jvm/dependentkeys",
+      "tests/eval-order/cells/dependentkeys/Main.scala"
+    ],
+    "exit": 1,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "file": "Main.scala",
+        "line": 44,
+        "column": 35,
+        "id": "E007",
+        "message": [
+          "Found:    ?1.V",
+          "Required: ?2.V",
+          "",
+          "where:    ?1 is an unknown value of type dependentkeys.Subject.Key",
+          "?2 is an unknown value of type dependentkeys.Subject.Key"
+        ],
+        "rendered": [
+          "-- [E007] Type Mismatch Error: tests/eval-order/cells/dependentkeys/Main.scala:44:37 ",
+          "44 |  def exercise(): Unit=use(key())(get(key()))",
+          "   |                                  ^^^^^^^^^^",
+          "   |      Found:    ?1.V",
+          "   |      Required: ?2.V",
+          "   |",
+          "   |      where:    ?1 is an unknown value of type dependentkeys.Subject.Key",
+          "   |                ?2 is an unknown value of type dependentkeys.Subject.Key",
+          "   |",
+          "   | longer explanation available when compiling with `-explain`"
+        ]
+      }
+    ]
+  }
+}

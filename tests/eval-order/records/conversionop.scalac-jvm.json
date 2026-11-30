@@ -1,0 +1,53 @@
+{
+  "cell": "conversionop",
+  "leg": "scalac-jvm",
+  "version": "3.8.4",
+  "source_sha256": "939085040d71ee5b173da552129bab3e004170b318304e6c283bc2b5c3418b35",
+  "compile": {
+    "command": [
+      "java",
+      "-Xss4m",
+      "-cp",
+      "out/eval-order/scalac-jvm/classes:out/eval-order/scalac-jvm/jars/*",
+      "Capture",
+      "out/eval-order/scalac-jvm/arguments.tsv",
+      "out/eval-order/scalac-jvm/raw",
+      "60"
+    ],
+    "options": [
+      "-classpath",
+      "out/eval-order/scala-library-3.8.4.jar",
+      "-color:never",
+      "-deprecation",
+      "-d",
+      "out/eval-order/scalac-jvm/conversionop",
+      "tests/eval-order/cells/conversionop/Main.scala"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "java",
+      "-cp",
+      "out/eval-order/scalac-jvm/conversionop:out/eval-order/scala-library-3.8.4.jar",
+      "conversionop.Main"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:receiver",
+      "2:convert",
+      "3:get",
+      "4:value",
+      "5:set",
+      "3",
+      "counts: receiver=1,convert=1,get=1,value=1,set=1; state: 3"
+    ],
+    "stderr": []
+  }
+}

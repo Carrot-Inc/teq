@@ -1,0 +1,52 @@
+{
+  "cell": "forclauses",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "26a9afc7094bb63a12a5c1f16e0228558863c1d75e8a1276d0414a4c7495b653",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "forclauses"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:source",
+      "2:inner",
+      "3:guard",
+      "4:yield",
+      "3",
+      "counts: source=1,inner=1,guard=1,yield=1; state: -"
+    ],
+    "stderr": []
+  }
+}

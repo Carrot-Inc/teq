@@ -1,0 +1,77 @@
+{
+  "cell": "javavarargs",
+  "leg": "scalac-jvm",
+  "version": "3.8.4",
+  "source_sha256": "867f03c48ef65649818d8d9237f73cf11dc2faed62bba46333c81dfefee8efc2",
+  "compile": {
+    "command": [
+      "java",
+      "-Xss4m",
+      "-cp",
+      "out/eval-order/scalac-jvm/classes:out/eval-order/scalac-jvm/jars/*",
+      "Capture",
+      "out/eval-order/scalac-jvm/arguments.tsv",
+      "out/eval-order/scalac-jvm/raw",
+      "60"
+    ],
+    "options": [
+      "-classpath",
+      "out/eval-order/scala-library-3.8.4.jar",
+      "-color:never",
+      "-deprecation",
+      "-d",
+      "out/eval-order/scalac-jvm/javavarargs",
+      "tests/eval-order/cells/javavarargs/Main.scala"
+    ],
+    "exit": 1,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "file": "Main.scala",
+        "line": 40,
+        "column": 32,
+        "id": "E178",
+        "message": [
+          "missing argument list for method asList in object Arrays",
+          "",
+          "<static> def asList[T](x$0: T*): java.util.List[T]",
+          "",
+          "where:    T is a type variable"
+        ],
+        "rendered": [
+          "-- [E178] Type Error: tests/eval-order/cells/javavarargs/Main.scala:40:54 ------",
+          "40 |  def exercise(): Unit={ val g=java.util.Arrays.asList[String]; e(\"ready\", 0); println(g({ e(\"a\", 0); \"a\" },{ e(\"b\", 0); \"b\" }).size()) }",
+          "   |                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "   |                missing argument list for method asList in object Arrays",
+          "   |",
+          "   |                  <static> def asList[T](x$0: T*): java.util.List[T]",
+          "   |",
+          "   |                where:    T is a type variable",
+          "   |",
+          "   | longer explanation available when compiling with `-explain`"
+        ]
+      },
+      {
+        "severity": "error",
+        "file": "Main.scala",
+        "line": 40,
+        "column": 88,
+        "id": "E050",
+        "message": [
+          "value g does not take parameters"
+        ],
+        "rendered": [
+          "-- [E050] Type Error: tests/eval-order/cells/javavarargs/Main.scala:40:87 ------",
+          "40 |  def exercise(): Unit={ val g=java.util.Arrays.asList[String]; e(\"ready\", 0); println(g({ e(\"a\", 0); \"a\" },{ e(\"b\", 0); \"b\" }).size()) }",
+          "   |                                                                                       ^",
+          "   |                                        value g does not take parameters",
+          "   |",
+          "   | longer explanation available when compiling with `-explain`"
+        ]
+      }
+    ]
+  }
+}

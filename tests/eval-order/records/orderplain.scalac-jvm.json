@@ -1,0 +1,49 @@
+{
+  "cell": "orderplain",
+  "leg": "scalac-jvm",
+  "version": "3.8.4",
+  "source_sha256": "19f10dff4d342881ef01c7fb02e28d9c614db094b21c49e2a630e117f41505c4",
+  "compile": {
+    "command": [
+      "java",
+      "-Xss4m",
+      "-cp",
+      "out/eval-order/scalac-jvm/classes:out/eval-order/scalac-jvm/jars/*",
+      "Capture",
+      "out/eval-order/scalac-jvm/arguments.tsv",
+      "out/eval-order/scalac-jvm/raw",
+      "60"
+    ],
+    "options": [
+      "-classpath",
+      "out/eval-order/scala-library-3.8.4.jar",
+      "-color:never",
+      "-deprecation",
+      "-d",
+      "out/eval-order/scalac-jvm/orderplain",
+      "tests/eval-order/cells/orderplain/Main.scala"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "java",
+      "-cp",
+      "out/eval-order/scalac-jvm/orderplain:out/eval-order/scala-library-3.8.4.jar",
+      "orderplain.Main"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:receiver",
+      "2:value",
+      "counts: receiver=1,value=1; state: first=7,second=0"
+    ],
+    "stderr": []
+  }
+}

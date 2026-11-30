@@ -1,0 +1,49 @@
+{
+  "cell": "ordernested",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "f3b35e5595ac11b521787f98937ca6ac4fd04b06167f9d41464ecc3d62ec972c",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "ordernested"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:receiver",
+      "2:value",
+      "counts: receiver=1,value=1; state: 3"
+    ],
+    "stderr": []
+  }
+}

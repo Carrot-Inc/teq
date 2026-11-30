@@ -1,0 +1,345 @@
+# test	verdict	the other ways	the first line of the difference
+afterthrowcall@interp	pass	-	
+afterthrowcall@js	pass	-	
+afterthrowcall@js-std	pass	-	
+afterthrowcall@jvm	pass	-	
+afterthrowobject@interp	pass	-	
+afterthrowobject@js	pass	-	
+afterthrowobject@js-std	pass	-	
+afterthrowobject@jvm	pass	-	
+blockchain@interp	pass	-	
+blockchain@js	fail	-	stdout line 3: expected '1bc', got '0bc' [oracle ad4e355f46c6] [teq d9e47495167d]
+blockchain@js-std	fail	-	stdout line 3: expected '1bc', got '0bc' [oracle ad4e355f46c6] [teq 9cdfad3c71ee]
+blockchain@jvm	pass	-	
+byname@interp	pass	-	
+byname@js	pass	-	
+byname@js-std	pass	-	
+byname@jvm	pass	-	
+captured@interp	pass	-	
+captured@js	pass	-	
+captured@js-std	pass	-	
+captured@jvm	pass	-	
+companiontouch@interp	pass	-	
+companiontouch@js	fail	-	stdout line 2: expected '2:x', got '2:companion' [oracle 21509fe2b705] [teq 5675a26aeb4f]
+companiontouch@js-std	fail	-	stdout line 2: expected '2:x', got '2:companion' [oracle 21509fe2b705] [teq 1c005cf40118]
+companiontouch@jvm	pass	-	
+companionval@interp	fail	-	stdout line 1: expected '1:stock-init', got '3' [oracle 728abecbe29b] [teq 0f01e3a2bbe3]
+companionval@js	fail	-	stdout line 1: expected '1:stock-init', got '3' [oracle 77b57334b63a] [teq 2d6a838762b8]
+companionval@js-std	fail	-	stdout line 1: expected '1:stock-init', got '3' [oracle 77b57334b63a] [teq c026b3df4f89]
+companionval@jvm	fail	-	stdout line 1: expected '1:stock-init', got '3' [oracle 728abecbe29b] [teq 0f01e3a2bbe3]
+constructor@interp	pass	-	
+constructor@js	pass	-	
+constructor@js-std	pass	-	
+constructor@jvm	pass	-	
+conversionop@interp	fail	-	refused: value += is not a member of Int [oracle 5b172f918a68] [teq 54b897ff5680]
+conversionop@js	fail	-	refused: value += is not a member of Int [oracle 6c87c513ea10] [teq 54b897ff5680]
+conversionop@js-std	fail	-	refused: value += is not a member of Int [oracle 6c87c513ea10] [teq 54b897ff5680]
+conversionop@jvm	fail	-	refused: value += is not a member of Int [oracle 5b172f918a68] [teq 54b897ff5680]
+custom@interp	pass	-	
+custom@js	pass	-	
+custom@js-std	fail	-	stdout line 4: expected '4:render', got 'threw scala.NotImplementedError: an implementation is missing after 3' [oracle 2f522233a6b0] [teq 294659b9d671]
+custom@jvm	pass	-	
+customcontrol@interp	pass	-	
+customcontrol@js	pass	-	
+customcontrol@js-std	pass	-	
+customcontrol@jvm	pass	-	
+defaultarity@interp	fail	-	accepted [oracle 2ce88944a0a9] [teq 0f01e3a2bbe3]
+defaultarity@js	fail	-	accepted [oracle 575d8e0272e5] [teq 2d6a838762b8]
+defaultarity@js-std	fail	-	accepted [oracle 575d8e0272e5] [teq c026b3df4f89]
+defaultarity@jvm	fail	-	accepted [oracle 2ce88944a0a9] [teq 0f01e3a2bbe3]
+defaults@interp	pass	-	
+defaults@js	pass	-	
+defaults@js-std	pass	-	
+defaults@jvm	pass	-	
+dependentkeys@interp	fail	-	accepted [oracle 945f9a97787e] [teq 3b756a158479]
+dependentkeys@js	fail	-	accepted [oracle f1337ba00801] [teq 12b4ce40b18a]
+dependentkeys@js-std	fail	-	accepted [oracle f1337ba00801] [teq b2b89b8e2e2f]
+dependentkeys@jvm	fail	-	accepted [oracle 945f9a97787e] [teq 3b756a158479]
+dollarparam@interp	pass	-	
+dollarparam@js	pass	-	
+dollarparam@js-std	pass	-	
+dollarparam@jvm	pass	-	
+enumvalueof@interp	fail	-	refused: value valueOf is not a member of E [oracle a0de9009ebdc] [teq 66970a360027]
+enumvalueof@js	fail	-	refused: value valueOf is not a member of E [oracle 606b82889111] [teq 66970a360027]
+enumvalueof@js-std	fail	-	refused: value valueOf is not a member of E [oracle 606b82889111] [teq 66970a360027]
+enumvalueof@jvm	fail	-	refused: value valueOf is not a member of E [oracle a0de9009ebdc] [teq 66970a360027]
+equalityvalue@interp	fail	-	refused: value == is not a member of String [oracle 2ffbfb776c61] [teq d7a45419ba89]
+equalityvalue@js	fail	-	refused: value == is not a member of String [oracle 8e537b7ec003] [teq d7a45419ba89]
+equalityvalue@js-std	fail	-	refused: value == is not a member of String [oracle 8e537b7ec003] [teq d7a45419ba89]
+equalityvalue@jvm	fail	-	refused: value == is not a member of String [oracle 2ffbfb776c61] [teq d7a45419ba89]
+etabyname@interp	pass	-	
+etabyname@js	pass	-	
+etabyname@js-std	pass	-	
+etabyname@jvm	pass	-	
+etaclauses@interp	pass	-	
+etaclauses@js	pass	-	
+etaclauses@js-std	pass	-	
+etaclauses@jvm	pass	-	
+etadefaults@interp	pass	-	
+etadefaults@js	pass	-	
+etadefaults@js-std	pass	-	
+etadefaults@jvm	pass	-	
+etaextension@interp	pass	-	
+etaextension@js	pass	-	
+etaextension@js-std	pass	-	
+etaextension@jvm	pass	-	
+etaoverload@interp	pass	-	
+etaoverload@js	pass	-	
+etaoverload@js-std	pass	-	
+etaoverload@jvm	pass	-	
+etareceiver@interp	pass	-	
+etareceiver@js	pass	-	
+etareceiver@js-std	pass	-	
+etareceiver@jvm	pass	-	
+etaunderscore@interp	pass	-	
+etaunderscore@js	pass	-	
+etaunderscore@js-std	pass	-	
+etaunderscore@jvm	pass	-	
+etausing@interp	pass	-	
+etausing@js	pass	-	
+etausing@js-std	pass	-	
+etausing@jvm	pass	-	
+explicit@interp	pass	-	
+explicit@js	fail	-	stdout line 2: expected '2:render', got '2:b' [oracle 772eb3e401a6] [teq a41646c482e8]
+explicit@js-std	fail	-	stdout line 2: expected '2:render', got '2:b' [oracle 772eb3e401a6] [teq 2f34858b751e]
+explicit@jvm	pass	-	
+explicitcontrol@interp	pass	-	
+explicitcontrol@js	pass	-	
+explicitcontrol@js-std	pass	-	
+explicitcontrol@jvm	pass	-	
+explicitraw@interp	pass	-	
+explicitraw@js	fail	-	stdout line 2: expected '2:render', got '2:b' [oracle 0ab82b163767] [teq a41646c482e8]
+explicitraw@js-std	fail	-	stdout line 2: expected '2:render', got '2:b' [oracle 0ab82b163767] [teq 2f34858b751e]
+explicitraw@jvm	pass	-	
+explicitrawcontrol@interp	pass	-	
+explicitrawcontrol@js	pass	-	
+explicitrawcontrol@js-std	pass	-	
+explicitrawcontrol@jvm	pass	-	
+explicitreceiver@interp	pass	-	
+explicitreceiver@js	pass	-	
+explicitreceiver@js-std	fail	-	stdout line 4: expected '4:render', got 'threw scala.NotImplementedError: an implementation is missing after 3' [oracle 27eb03ed15c1] [teq ba26bc53b97d]
+explicitreceiver@jvm	pass	-	
+explicitreceivercontrol@interp	pass	-	
+explicitreceivercontrol@js	pass	-	
+explicitreceivercontrol@js-std	pass	-	
+explicitreceivercontrol@jvm	pass	-	
+extensionop@interp	fail	-	refused: value += is not a member of Int [oracle ada8cfd4acdf] [teq b04496bbe3ba]
+extensionop@js	fail	-	refused: value += is not a member of Int [oracle 223be37a7b74] [teq b04496bbe3ba]
+extensionop@js-std	fail	-	refused: value += is not a member of Int [oracle 223be37a7b74] [teq b04496bbe3ba]
+extensionop@jvm	fail	-	refused: value += is not a member of Int [oracle ada8cfd4acdf] [teq b04496bbe3ba]
+fieldop@interp	pass	-	
+fieldop@js	pass	-	
+fieldop@js-std	pass	-	
+fieldop@jvm	pass	-	
+forclauses@interp	pass	-	
+forclauses@js	pass	-	
+forclauses@js-std	pass	-	
+forclauses@jvm	pass	-	
+formatted@interp	pass	-	
+formatted@js	pass	-	
+formatted@js-std	pass	-	
+formatted@jvm	pass	-	
+formattedcontrol@interp	pass	-	
+formattedcontrol@js	pass	-	
+formattedcontrol@js-std	pass	-	
+formattedcontrol@jvm	pass	-	
+functionnamed@interp	fail	-	stdout line 1: expected '1:K init', got '1:n' [oracle 9166ba9d81c3] [teq e0298debf381]
+functionnamed@js	fail	-	stdout line 1: expected '1:K init', got '1:n' [oracle 363c6ab57d9b] [teq 90b580bb1e0d]
+functionnamed@js-std	fail	-	stdout line 1: expected '1:K init', got '1:n' [oracle 363c6ab57d9b] [teq 3eba4a7fbee4]
+functionnamed@jvm	fail	-	stdout line 1: expected '1:K init', got '1:n' [oracle 9166ba9d81c3] [teq e0298debf381]
+includedextension@interp	fail	-	stdout line 1: expected '1:make', got '1:ready' [oracle e9f0f7725aa3] [teq 8708094ceafa]
+includedextension@js	fail	-	stdout line 1: expected '1:make', got '1:ready' [oracle 1618a049c136] [teq ff4002b07954]
+includedextension@js-std	fail	-	stdout line 1: expected '1:make', got '1:ready' [oracle 1618a049c136] [teq 94ed84daa110]
+includedextension@jvm	fail	-	stdout line 1: expected '1:make', got '1:ready' [oracle e9f0f7725aa3] [teq 8708094ceafa]
+indexed@interp	pass	-	
+indexed@js	pass	-	
+indexed@js-std	pass	-	
+indexed@jvm	pass	-	
+initreceiver@interp	pass	-	
+initreceiver@js	pass	-	
+initreceiver@js-std	pass	-	
+initreceiver@jvm	pass	-	
+inlinenamed@interp	pass	-	
+inlinenamed@js	pass	-	
+inlinenamed@js-std	pass	-	
+inlinenamed@jvm	pass	-	
+inlineparam@interp	pass	-	
+inlineparam@js	pass	-	
+inlineparam@js-std	pass	-	
+inlineparam@jvm	pass	-	
+inlinereceiver@interp	pass	-	
+inlinereceiver@js	pass	-	
+inlinereceiver@js-std	pass	-	
+inlinereceiver@jvm	pass	-	
+inorder@interp	pass	-	
+inorder@js	pass	-	
+inorder@js-std	pass	-	
+inorder@jvm	pass	-	
+intoperator@interp	pass	-	
+intoperator@js	pass	-	
+intoperator@js-std	pass	-	
+intoperator@jvm	pass	-	
+javaeta@interp	pass	-	
+javaeta@js	pass	-	
+javaeta@js-std	pass	-	
+javaeta@jvm	pass	-	
+javavarargs@interp	fail	-	diagnostics: check: diagnostic 1 of 2: error Main.scala:40:32, line 3 of the message: scalac's is <static> def asList[T](x$0: T*): java.util.List[T]; teq's is nothing [oracle 70d2fb52cc10] [teq 168b70ff4ab1]
+javavarargs@js	fail	-	diagnostics: check: diagnostic 1 of 2: error Main.scala:40:32, line 3 of the message: scalac's is <static> def asList[T](x$0: T*): java.util.List[T]; teq's is nothing [oracle a7af91ac9687] [teq 168b70ff4ab1]
+javavarargs@js-std	fail	-	diagnostics: check: diagnostic 1 of 2: error Main.scala:40:32, line 3 of the message: scalac's is <static> def asList[T](x$0: T*): java.util.List[T]; teq's is nothing [oracle a7af91ac9687] [teq 168b70ff4ab1]
+javavarargs@jvm	fail	-	diagnostics: check: diagnostic 1 of 2: error Main.scala:40:32, line 3 of the message: scalac's is <static> def asList[T](x$0: T*): java.util.List[T]; teq's is nothing [oracle 70d2fb52cc10] [teq 168b70ff4ab1]
+literal@interp	pass	-	
+literal@js	fail	-	stdout line 2: expected '2:render', got '2:b' [oracle 0f281f87d1d2] [teq a41646c482e8]
+literal@js-std	fail	-	stdout line 2: expected '2:render', got '2:b' [oracle 0f281f87d1d2] [teq ee8af4324192]
+literal@jvm	pass	-	
+literalcontrol@interp	pass	-	
+literalcontrol@js	pass	-	
+literalcontrol@js-std	pass	-	
+literalcontrol@jvm	pass	-	
+localarity@interp	fail	-	accepted [oracle 85e3a35f727b] [teq 6307baea69e6]
+localarity@js	fail	-	accepted [oracle 70748286eab3] [teq cfb4e6139d36]
+localarity@js-std	fail	-	accepted [oracle 70748286eab3] [teq a3da1775144d]
+localarity@jvm	fail	-	accepted [oracle 85e3a35f727b] [teq 6307baea69e6]
+localtostring@interp	fail	-	accepted [oracle 1ecd6875754d] [teq bca6ab7ee6d1]
+localtostring@js	fail	-	accepted [oracle 320bb1c6c590] [teq e09114a31139]
+localtostring@js-std	fail	-	accepted [oracle 320bb1c6c590] [teq df52954c2ba3]
+localtostring@jvm	fail	-	accepted [oracle 1ecd6875754d] [teq bca6ab7ee6d1]
+longchain@interp	fail	-	stdout line 2: expected '2:render', got '2:b' [oracle 434d44d668b5] [teq c7a17b949b51]
+longchain@js	pass	-	
+longchain@js-std	pass	-	
+longchain@jvm	pass	-	
+named@interp	pass	-	
+named@js	pass	-	
+named@js-std	pass	-	
+named@jvm	pass	-	
+newreceiver@interp	fail	-	stdout line 2: expected 'false', got 'true' [oracle 9121ac9f2250] [teq 36f7f304dbf4]
+newreceiver@js	fail	-	stdout line 2: expected 'false', got 'true' [oracle e3554e95acfa] [teq 79f1b5f8b371]
+newreceiver@js-std	fail	-	stdout line 2: expected 'false', got 'true' [oracle e3554e95acfa] [teq 232766a4a00e]
+newreceiver@jvm	fail	-	stdout line 2: expected 'false', got 'true' [oracle 9121ac9f2250] [teq 36f7f304dbf4]
+nullary@interp	pass	-	
+nullary@js	pass	-	
+nullary@js-std	pass	-	
+nullary@jvm	pass	-	
+objectreceiver@interp	pass	-	
+objectreceiver@js	pass	-	
+objectreceiver@js-std	pass	-	
+objectreceiver@jvm	pass	-	
+objecttext@interp	pass	-	
+objecttext@js	pass	-	
+objecttext@js-std	pass	-	
+objecttext@jvm	pass	-	
+objecttextcontrol@interp	pass	-	
+objecttextcontrol@js	pass	-	
+objecttextcontrol@js-std	pass	-	
+objecttextcontrol@jvm	pass	-	
+ordernested@interp	fail	-	stdout line 1: expected '1:receiver', got '1:value' [oracle 3eafc6432a7e] [teq f3fa81c94819]
+ordernested@js	pass	-	
+ordernested@js-std	pass	-	
+ordernested@jvm	pass	-	
+orderplain@interp	fail	-	stdout line 1: expected '1:receiver', got '1:value' [oracle b68052a53cca] [teq 40aca8a8ee18]
+orderplain@js	pass	-	
+orderplain@js-std	pass	-	
+orderplain@jvm	pass	-	
+ordersetter@interp	pass	-	
+ordersetter@js	pass	-	
+ordersetter@js-std	pass	-	
+ordersetter@jvm	pass	-	
+orderstate@interp	fail	-	stdout line 1: expected '1:receiver', got '1:value' [oracle c36fdeb3a2c1] [teq 8abc3514d0cf]
+orderstate@js	pass	-	
+orderstate@js-std	pass	-	
+orderstate@jvm	pass	-	
+orderthrow@interp	fail	-	stdout line 1: expected '1:receiver', got '1:value' [oracle c42c5a703fba] [teq 00c082aa85f0]
+orderthrow@js	pass	-	
+orderthrow@js-std	pass	-	
+orderthrow@jvm	pass	-	
+ordervaluefield@interp	fail	-	stdout line 1: expected '1:receiver', got '1:value' [oracle 602eedc1f767] [teq 339b18a0fac9]
+ordervaluefield@js	pass	-	
+ordervaluefield@js-std	pass	-	
+ordervaluefield@jvm	pass	-	
+parent@interp	pass	-	
+parent@js	pass	-	
+parent@js-std	pass	-	
+parent@jvm	pass	-	
+pattern@interp	pass	-	
+pattern@js	pass	-	
+pattern@js-std	pass	-	
+pattern@jvm	pass	-	
+posargs@interp	pass	-	
+posargs@js	pass	-	
+posargs@js-std	pass	-	
+posargs@jvm	pass	-	
+property@interp	pass	-	
+property@js	pass	-	
+property@js-std	pass	-	
+property@jvm	pass	-	
+purecase@interp	fail	-	stdout line 1: expected '1:companion', got '1:a' [oracle b7ba4b39a625] [teq feff1a9ed911]
+purecase@js	fail	-	stdout line 1: expected '1:companion', got '1:a' [oracle 6322f31c7087] [teq 96d04ba3b5d7]
+purecase@js-std	fail	-	stdout line 1: expected '1:companion', got '1:a' [oracle 6322f31c7087] [teq 868dc8d952ea]
+purecase@jvm	fail	-	stdout line 1: expected '1:companion', got '1:a' [oracle b7ba4b39a625] [teq feff1a9ed911]
+pureval@interp	pass	-	
+pureval@js	pass	-	
+pureval@js-std	pass	-	
+pureval@jvm	pass	-	
+rawtext@interp	pass	-	
+rawtext@js	fail	-	stdout line 2: expected '2:render', got '2:b' [oracle 376c560cae14] [teq a41646c482e8]
+rawtext@js-std	fail	-	stdout line 2: expected '2:render', got '2:b' [oracle 376c560cae14] [teq ee8af4324192]
+rawtext@jvm	pass	-	
+rawtextcontrol@interp	pass	-	
+rawtextcontrol@js	pass	-	
+rawtextcontrol@js-std	pass	-	
+rawtextcontrol@jvm	pass	-	
+receivernamed@interp	pass	-	
+receivernamed@js	pass	-	
+receivernamed@js-std	pass	-	
+receivernamed@jvm	pass	-	
+reorderedcall@interp	pass	-	
+reorderedcall@js	pass	-	
+reorderedcall@js-std	pass	-	
+reorderedcall@jvm	pass	-	
+reorderedobject@interp	pass	-	
+reorderedobject@js	pass	-	
+reorderedobject@js-std	pass	-	
+reorderedobject@jvm	pass	-	
+repeatednamed@interp	pass	-	
+repeatednamed@js	pass	-	
+repeatednamed@js-std	pass	-	
+repeatednamed@jvm	pass	-	
+rightassoc@interp	pass	-	
+rightassoc@js	pass	-	
+rightassoc@js-std	pass	-	
+rightassoc@jvm	pass	-	
+splice@interp	pass	-	
+splice@js	pass	-	
+splice@js-std	pass	-	
+splice@jvm	pass	-	
+structural@interp	pass	-	
+structural@js	pass	-	
+structural@js-std	pass	-	
+structural@jvm	pass	-	
+twicecall@interp	pass	-	
+twicecall@js	pass	-	
+twicecall@js-std	pass	-	
+twicecall@jvm	pass	-	
+twiceobject@interp	pass	-	
+twiceobject@js	pass	-	
+twiceobject@js-std	pass	-	
+twiceobject@jvm	pass	-	
+unusedcall@interp	pass	-	
+unusedcall@js	pass	-	
+unusedcall@js-std	pass	-	
+unusedcall@jvm	pass	-	
+unusedobject@interp	pass	-	
+unusedobject@js	pass	-	
+unusedobject@js-std	pass	-	
+unusedobject@jvm	pass	-	
+update@interp	pass	-	
+update@js	pass	-	
+update@js-std	pass	-	
+update@jvm	pass	-	
+valapply@interp	pass	-	
+valapply@js	pass	-	
+valapply@js-std	pass	-	
+valapply@jvm	pass	-	
+valuereceiver@interp	pass	-	
+valuereceiver@js	pass	-	
+valuereceiver@js-std	pass	-	
+valuereceiver@jvm	pass	-	

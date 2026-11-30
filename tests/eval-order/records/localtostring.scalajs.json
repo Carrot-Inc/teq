@@ -1,0 +1,52 @@
+{
+  "cell": "localtostring",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "ae596a58ac5abe6ca185e723c64c6b8d17a193165fff2d87a64eeee3d6100845",
+  "compile": {
+    "command": [
+      "java",
+      "-Xss4m",
+      "-cp",
+      "out/eval-order/scalac-jvm/classes:out/eval-order/scalac-jvm/jars/*",
+      "Capture",
+      "out/eval-order/scalac-jvm/arguments.tsv",
+      "out/eval-order/scalac-jvm/raw",
+      "60"
+    ],
+    "options": [
+      "-classpath",
+      "out/eval-order/scala-library-3.8.4.jar",
+      "-color:never",
+      "-deprecation",
+      "-d",
+      "out/eval-order/scalac-jvm/localtostring",
+      "tests/eval-order/cells/localtostring/Main.scala"
+    ],
+    "exit": 1,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": [
+      {
+        "severity": "error",
+        "file": "Main.scala",
+        "line": 42,
+        "column": 21,
+        "id": "E100",
+        "message": [
+          "method toString must be called with () argument"
+        ],
+        "rendered": [
+          "-- [E100] Syntax Error: tests/eval-order/cells/localtostring/Main.scala:42:20 --",
+          "42 |    val x: String = toString",
+          "   |                    ^^^^^^^^",
+          "   |                    method toString must be called with () argument",
+          "   |",
+          "   | longer explanation available when compiling with `-explain`"
+        ]
+      }
+    ],
+    "diagnostics_from": "scalac-jvm"
+  }
+}

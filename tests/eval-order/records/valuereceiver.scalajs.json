@@ -1,0 +1,51 @@
+{
+  "cell": "valuereceiver",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "6123b41025b29ffc31343830d8db32d8df80b23c044fe81257a087680224267c",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "valuereceiver"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:mkV",
+      "2:b",
+      "3:a",
+      "231",
+      "counts: mkV=1,b=1,a=1; state: -"
+    ],
+    "stderr": []
+  }
+}

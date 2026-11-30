@@ -96,7 +96,7 @@ jobs:
       matrix:
         include:
           - group: core
-            suites: cases cases-threads for-map-inline errors parser interop interop-jvm dce size split fold
+            suites: cases cases-threads for-map-inline eval-order errors parser interop interop-jvm dce size split fold
             minutes: 35
             jars: true
             scala3: true

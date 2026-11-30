@@ -1,0 +1,50 @@
+{
+  "cell": "fieldop",
+  "leg": "scalajs",
+  "version": "1.22.0",
+  "source_sha256": "6ee94b48ea42ec9fc90dccaa4cb6fb2a183a65bcc20dd94c9d0dea51809fa3aa",
+  "compile": {
+    "command": [
+      "env",
+      "JDK_JAVA_OPTIONS=-Xss4m",
+      "scala-cli",
+      "--power",
+      "package",
+      "--js",
+      "--js-version",
+      "1.22.0",
+      "-S",
+      "3.8.4",
+      "--server=false",
+      "-color:never",
+      "-deprecation",
+      "--main-class",
+      "Dispatch",
+      "out/eval-order/scalajs/sources",
+      "-o",
+      "out/eval-order/scalajs/cells.js"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "node",
+      "out/eval-order/scalajs/cells.js",
+      "fieldop"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:receiver",
+      "2:value",
+      "3",
+      "counts: receiver=1,value=1; state: 3"
+    ],
+    "stderr": []
+  }
+}

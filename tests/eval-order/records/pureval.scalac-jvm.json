@@ -1,0 +1,54 @@
+{
+  "cell": "pureval",
+  "leg": "scalac-jvm",
+  "version": "3.8.4",
+  "source_sha256": "5ad26d326f0cc232d0383d00440549d86b1a5925fcf3847496b8104688882bc1",
+  "compile": {
+    "command": [
+      "java",
+      "-Xss4m",
+      "-cp",
+      "out/eval-order/scalac-jvm/classes:out/eval-order/scalac-jvm/jars/*",
+      "Capture",
+      "out/eval-order/scalac-jvm/arguments.tsv",
+      "out/eval-order/scalac-jvm/raw",
+      "60"
+    ],
+    "options": [
+      "-classpath",
+      "out/eval-order/scala-library-3.8.4.jar",
+      "-color:never",
+      "-deprecation",
+      "-d",
+      "out/eval-order/scalac-jvm/pureval",
+      "tests/eval-order/cells/pureval/Main.scala"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "missing_artifact": false,
+    "diagnostics": []
+  },
+  "run": {
+    "command": [
+      "java",
+      "-cp",
+      "out/eval-order/scalac-jvm/pureval:out/eval-order/scala-library-3.8.4.jar",
+      "pureval.Main"
+    ],
+    "exit": 0,
+    "signal": null,
+    "timed_out": false,
+    "stdout": [
+      "1:constructor",
+      "2:a",
+      "3:body",
+      "4:lazy",
+      "5:constructor",
+      "6:b",
+      "7:body",
+      "counts: constructor=2,a=1,body=2,lazy=1,b=1; state: -"
+    ],
+    "stderr": []
+  }
+}
