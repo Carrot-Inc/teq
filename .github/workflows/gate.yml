@@ -121,6 +121,8 @@ jobs:
             suites: members
             minutes: 15
             jars: true
+            # The adaptation tables read dotty's compiler sources at the tag: the board's tagged checkout.
+            board: true
           - group: qualified-super
             suites: qualified-super
             minutes: 15

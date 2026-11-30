@@ -1,4 +1,5 @@
 """Record check and execution under Scala 3.8.4. Publish only a complete capture."""
+import argparse
 import concurrent.futures
 import json
 import os
@@ -9,10 +10,11 @@ import tempfile
 import time
 from pathlib import Path
 
-from corpus import EXPECTED, HEADER, ROOT, cases, legs, main_class, sources
+from corpus import ADAPTATION, EXPECTED, HEADER, ROOT, cases, legs, main_class, sources
 
 sys.path.insert(0, str(ROOT / "tests/scala3-typing"))
 from harness import SUMMARY_COUNT, scalac_diagnostics
+from run import read_records
 
 
 def compile_group(files, work, name, library):
@@ -71,15 +73,17 @@ def record(case, scratch):
              "" if leg == "check" else output) for leg in legs(case)]
 
 
-def main():
+def main(adaptation_only=False):
     start = time.monotonic()
+    inventory = cases()
+    selected = [c for c in inventory if c.parent == ADAPTATION] if adaptation_only else inventory
     scratch = ROOT / "out/members"
     scratch.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=scratch) as tmp:
         rows = []
         failed = False
         with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("MEMBERS_JOBS", 4))) as pool:
-            futures = {pool.submit(record, case, Path(tmp)): case for case in cases()}
+            futures = {pool.submit(record, case, Path(tmp)): case for case in selected}
             for future in concurrent.futures.as_completed(futures):
                 case = futures[future]
                 try:
@@ -90,14 +94,20 @@ def main():
         if failed:
             return 1
         output = Path(tmp) / "expected.tsv"
-        with output.open("w") as f:
-            f.write(HEADER + "\n")
-            for case, leg, verdict, diagnostics, stdout in sorted(rows):
-                print(case, leg, verdict, json.dumps(diagnostics), json.dumps(stdout), sep="\t", file=f)
+        lines = ["\t".join((case, leg, verdict, json.dumps(diagnostics), json.dumps(stdout)))
+                 for case, leg, verdict, diagnostics, stdout in rows]
+        if adaptation_only:
+            selected_names = {case.name for case in selected}
+            lines.extend(line for line in EXPECTED.read_text().splitlines()
+                         if not line.startswith("#") and line.partition("\t")[0] not in selected_names)
+        output.write_text(HEADER + "\n" + "\n".join(sorted(lines)) + "\n")
+        read_records(output, {f"{case.name}/{leg}" for case in inventory for leg in legs(case)})
         output.replace(EXPECTED)
-    print(f"scalac 3.8.4: recorded {len(rows)} cells for {len(cases())} cases in {time.monotonic()-start:.1f}s")
+    print(f"scalac 3.8.4: recorded {len(rows)} cells for {len(selected)} cases in {time.monotonic()-start:.1f}s")
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("section", nargs="?", choices=("adaptation",))
+    sys.exit(main(parser.parse_args().section == "adaptation"))

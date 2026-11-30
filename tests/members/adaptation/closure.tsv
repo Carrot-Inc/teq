@@ -1,0 +1,818 @@
+# file:line	entry	disposition	contract or landing change
+ast/tpd.scala:34	This	owner typed-trees	Builds or transforms the typed tree and its references.
+ast/tpd.scala:265	recur	owner typed-trees	Builds or transforms the typed tree and its references.
+ast/tpd.scala:475	ref	owner typed-trees	Builds or transforms the typed tree and its references.
+ast/tpd.scala:499	ref	owner typed-trees	Builds or transforms the typed tree and its references.
+ast/tpd.scala:525	singleton	owner typed-trees	Reconstructs the singleton import expression and remaps its symbols.
+ast/tpd.scala:638	apply	not-reached other-class FindLocalDummyAccumulator	–
+ast/tpd.scala:872	isValueType	owner typed-trees	Builds or transforms the typed tree and its references.
+ast/tpd.scala:889	subst	not-reached other-class TreeOps	–
+ast/tpd.scala:896	loop	not-reached other-class TreeOps	–
+ast/tpd.scala:911	apply	not-reached other-class TreeOps	–
+ast/tpd.scala:930	traverse	not-reached other-class TreeOps	–
+ast/tpd.scala:950	select	not-reached other-class TreeOps	–
+ast/tpd.scala:956	select	not-reached other-class TreeOps	–
+ast/tpd.scala:960	select	not-reached other-class TreeOps	–
+ast/tpd.scala:967	select	not-reached other-class TreeOps	–
+ast/tpd.scala:1048	isInstance	not-reached other-class TreeOps	–
+ast/tpd.scala:1162	underlying	not-reached other-class TreeOps	–
+ast/tpd.scala:1173	traverse	not-reached other-class TreeOps	–
+ast/tpd.scala:1181	apply	not-reached other-class TreeOps	–
+ast/tpd.scala:1246	loop	not-reached other-class tpd	–
+ast/tpd.scala:1279	loop	not-reached other-class tpd	–
+ast/tpd.scala:1358	apply	not-reached other-class TreeTraverserWithPreciseImportContexts	–
+ast/tpd.scala:1359	recur	owner typed-trees	Builds or transforms the typed tree and its references.
+cc/CaptureOps.scala:122	isTrackableRef	owner capture-checking	Maps and checks the capabilities carried by a type.
+cc/CaptureOps.scala:205	derivedCapturingType	owner capture-checking	Maps capabilities and capture sets at the enclosing variance.
+cc/CaptureOps.scala:241	recur	owner capture-checking	Maps and checks the capabilities carried by a type.
+cc/CaptureOps.scala:425	apply	owner capture-checking	Maps and checks the capabilities carried by a type.
+cc/CaptureOps.scala:439	apply	owner capture-checking	Maps and checks the capabilities carried by a type.
+cc/CaptureOps.scala:469	apply	owner capture-checking	Maps and checks the capabilities carried by a type.
+cc/CaptureOps.scala:662	isRetains	owner capture-checking	Maps and checks the capabilities carried by a type.
+cc/CaptureOps.scala:669	isRetainsLike	owner capture-checking	Maps and checks the capabilities carried by a type.
+cc/CaptureOps.scala:907	apply	owner capture-checking	Maps and checks the capabilities carried by a type.
+cc/CaptureOps.scala:919	apply	owner capture-checking	Maps and checks the capabilities carried by a type.
+cc/CaptureOps.scala:943	apply	owner capture-checking	Maps and checks the capabilities carried by a type.
+cc/CaptureOps.scala:1005	apply	owner capture-checking	Maps and checks the capabilities carried by a type.
+cc/CaptureSet.scala:408	map	owner capture-checking	Maps capabilities and capture sets at the enclosing variance.
+cc/CaptureSet.scala:1762	ofType	owner capture-checking	Maps capabilities and capture sets at the enclosing variance.
+cc/CaptureSet.scala:1801	ofTypeDeeply	owner capture-checking	Maps capabilities and capture sets at the enclosing variance.
+core/Annotations.scala:25	symbol	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:29	matches	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:63	mapWith	owner annotations	Maps annotation tree types, dropping the annotation when a mapped argument becomes a range.
+core/Annotations.scala:73	apply	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:85	refersToParamOf	owner annotations	Maps annotation tree types, dropping the annotation when a mapped argument becomes a range.
+core/Annotations.scala:87	apply	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:148	symbol	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:184	mapWith	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:188	refersToParamOf	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:197	apply	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:200	apply	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:214	symbol	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:256	symbol	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:286	apply	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:293	apply	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:300	apply	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:303	apply	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:306	apply	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:309	apply	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:312	apply	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:342	apply	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Annotations.scala:391	apply	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/CheckRealizable.scala:16	andAlso	port	–
+core/CheckRealizable.scala:18	mapError	port	–
+core/CheckRealizable.scala:46	realizability	port	–
+core/CheckRealizable.scala:49	boundsRealizability	port	–
+core/CheckRealizable.scala:73	isLateInitialized	not-reached flag-test	–
+core/CheckRealizable.scala:76	realizability	port	–
+core/CheckRealizable.scala:121	refinedNames	port	–
+core/CheckRealizable.scala:140	boundsRealizability	port	–
+core/CheckRealizable.scala:161	baseTypeProblems	port	–
+core/CheckRealizable.scala:182	memberRealizability	port	–
+core/CheckRealizable.scala:183	checkField	port	–
+core/Denotations.scala:84	exists	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:94	containsSym	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:97	matches	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:134	asSeenFrom	port	Adapt the declaration while preserving an opaque prefix and original-info guards. The signature service supplies the declaration.
+core/Denotations.scala:145	computeAsSeenFrom	port	–
+core/Denotations.scala:188	info	owner completion	Supplies the completed declaration or the outstanding completer.
+core/Denotations.scala:198	infoOrCompleter	owner completion	Supplies the completed declaration or the outstanding completer.
+core/Denotations.scala:201	isTerm	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Denotations.scala:204	isOverloaded	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:212	name	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Denotations.scala:215	signature	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Denotations.scala:221	atSignature	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:232	validFor	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:239	exists	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:245	orElse	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:248	alternatives	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:257	suchThat	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:280	findMember	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:289	disambiguate	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:524	containsSym	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:587	newLikeThis	port	–
+core/Denotations.scala:589	name	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Denotations.scala:598	prefix	not-reached accessor	–
+core/Denotations.scala:601	isRefinedMethod	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:616	signature	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Denotations.scala:623	signature	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Denotations.scala:633	derivedSingleDenotation	port	–
+core/Denotations.scala:640	orElse	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:645	suchThat	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:654	atSignature	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1001	toString	not-reached diagnostic-text	–
+core/Denotations.scala:1025	matches	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1082	symd	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1092	computeAsSeenFrom	port	Adapt the declaration while preserving an opaque prefix and original-info guards. The signature service supplies the declaration.
+core/Denotations.scala:1105	derived	port	Adapt the declaration while preserving an opaque prefix and original-info guards. The signature service supplies the declaration.
+core/Denotations.scala:1107	needsPrefix	port	Adapt the declaration while preserving an opaque prefix and original-info guards. The signature service supplies the declaration.
+core/Denotations.scala:1123	hasOriginalInfo	port	Adapt the declaration while preserving an opaque prefix and original-info guards. The signature service supplies the declaration.
+core/Denotations.scala:1127	ownerIsPrefix	port	Adapt the declaration while preserving an opaque prefix and original-info guards. The signature service supplies the declaration.
+core/Denotations.scala:1146	normalizedArgBounds	port	Intersect independent completed parameter bounds only if the comparer proves the intersection nonempty under frozen constraints.
+core/Denotations.scala:1147	normalizedArgBounds: completed parameter	owner completion	Reports whether the parameter is already completed before its bounds can narrow the argument.
+core/Denotations.scala:1153	hasBoundsDependingOnParamsOf	port	–
+core/Denotations.scala:1155	apply	port	–
+core/Denotations.scala:1165	infoOrCompleter	owner completion	Supplies the completed declaration or the outstanding completer.
+core/Denotations.scala:1175	newLikeThis	port	–
+core/Denotations.scala:1190	newLikeThis	port	–
+core/Denotations.scala:1195	exists	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1198	newLikeThis	port	–
+core/Denotations.scala:1225	denot1	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1226	denot2	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1231	matches	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1243	derivedUnion	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1249	exists	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1252	containsSym	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1255	computeAsSeenFrom	port	–
+core/Denotations.scala:1264	infoOrCompleter	owner completion	Supplies the completed declaration or the outstanding completer.
+core/Denotations.scala:1266	name	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Denotations.scala:1267	signature	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Denotations.scala:1268	atSignature	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1277	suchThat	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1302	derivedUnionDenotation	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1308	computeAsSeenFrom	port	–
+core/Denotations.scala:1310	toString	not-reached diagnostic-text	–
+core/Denotations.scala:1322	select	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Denotations.scala:1341	recur	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Substituters.scala:12	subst	port	–
+core/Substituters.scala:28	subst1	port	–
+core/Substituters.scala:42	subst2	port	–
+core/Substituters.scala:57	subst	port	–
+core/Substituters.scala:77	substSym	port	–
+core/Substituters.scala:108	substThis	port	–
+core/Substituters.scala:122	substRecThis	port	–
+core/Substituters.scala:136	substParam	port	–
+core/Substituters.scala:150	substParams	port	–
+core/Substituters.scala:167	apply	port	–
+core/Substituters.scala:168	mapCapability	owner capture-checking	Maps capabilities and capture sets at the enclosing variance.
+core/Substituters.scala:174	fuse	port	Compose binder replacements with compatible endpoints. This could be supplied by general binder substitution.
+core/Substituters.scala:180	summarize	owner reporting	Describes the binding substitution.
+core/Substituters.scala:182	inverse	port	Reverse the binder correspondence. This could be supplied by general binder substitution.
+core/Substituters.scala:187	apply	port	–
+core/Substituters.scala:195	mapCapability	owner capture-checking	Maps and checks the capabilities carried by a type.
+core/Substituters.scala:203	fuse	port	–
+core/Substituters.scala:211	inverse	port	–
+core/Substituters.scala:215	apply	port	–
+core/Substituters.scala:219	apply	port	–
+core/Substituters.scala:223	apply	port	–
+core/Substituters.scala:227	apply	port	–
+core/Substituters.scala:228	inverse	port	–
+core/Substituters.scala:232	apply	port	–
+core/Substituters.scala:236	apply	port	–
+core/Substituters.scala:240	apply	port	–
+core/Substituters.scala:244	apply	port	–
+core/Substituters.scala:249	apply	port	–
+core/SymDenotations.scala:63	owner	owner signature-service	Supplies symbol identity, owner, flags, base relationships, opaque visibility and full completed info.
+core/SymDenotations.scala:66	flags	owner signature-service	Supplies symbol identity, owner, flags, base relationships, opaque visibility and full completed info.
+core/SymDenotations.scala:71	flagsUNSAFE	not-reached accessor	–
+core/SymDenotations.scala:83	setFlag	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:111	is	not-reached flag-test	–
+core/SymDenotations.scala:115	isOneOf	not-reached flag-test	–
+core/SymDenotations.scala:121	is	not-reached flag-test	–
+core/SymDenotations.scala:127	isOneOf	not-reached flag-test	–
+core/SymDenotations.scala:131	isAllOf	not-reached flag-test	–
+core/SymDenotations.scala:137	isAllOf	not-reached flag-test	–
+core/SymDenotations.scala:141	infoOrCompleter	owner completion	Supplies the completed declaration or the outstanding completer.
+core/SymDenotations.scala:381	isCompleted	owner completion	Supplies the completed declaration or the outstanding completer.
+core/SymDenotations.scala:448	recur	not-reached other-class SymDenotation	–
+core/SymDenotations.scala:460	bounds	owner typed-trees	Builds or transforms the typed tree and its references.
+core/SymDenotations.scala:577	targetName	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:594	isClass	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:600	asClass	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:695	isAliasType	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:702	isAbstractOrParamType	not-reached flag-test	–
+core/SymDenotations.scala:710	seesOpaques	owner signature-service	Supplies symbol identity, owner, flags, base relationships, opaque visibility and full completed info.
+core/SymDenotations.scala:714	isProvisional	owner completion	Supplies the completed declaration or the outstanding completer.
+core/SymDenotations.scala:742	recur	not-reached other-class SymDenotation	–
+core/SymDenotations.scala:754	isStatic	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:759	isStaticOwner	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:803	isStableMember	port	–
+core/SymDenotations.scala:804	isUnstableValue	port	–
+core/SymDenotations.scala:842	isImport	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:848	isConstructor	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:870	derivesFrom	owner signature-service	Supplies symbol identity, owner, flags, base relationships, opaque visibility and full completed info.
+core/SymDenotations.scala:882	derivesFrom	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/SymDenotations.scala:985	membersNeedAsSeenFrom	port	Guard adaptation using the owner, prefix, phase and opaque visibility.
+core/SymDenotations.scala:986	preIsThis	port	Guard adaptation using the owner, prefix, phase and opaque visibility.
+core/SymDenotations.scala:1236	isEffectivelyFinal	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:1399	recur	not-reached other-class SymDenotation	–
+core/SymDenotations.scala:1488	loop	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/SymDenotations.scala:1533	currentSymbol	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:1549	typeParams	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/SymDenotations.scala:1552	thisType	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:1554	typeRef	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:1557	termRef	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:1561	appliedRef	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/SymDenotations.scala:1636	variance	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:1655	toString	not-reached diagnostic-text	–
+core/SymDenotations.scala:1682	newLikeThis	port	–
+core/SymDenotations.scala:1954	typeParams	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/SymDenotations.scala:1996	givenSelfType	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:2009	thisType	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:2022	typeRef	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:2027	appliedRef	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/SymDenotations.scala:2037	baseClasses	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/SymDenotations.scala:2056	traverse	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/SymDenotations.scala:2069	derivesFrom	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/SymDenotations.scala:2194	nonPrivateMembersNamed	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/SymDenotations.scala:2219	collect	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/SymDenotations.scala:2232	findMember	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/SymDenotations.scala:2244	baseTypeOf	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/SymDenotations.scala:2249	record	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/SymDenotations.scala:2265	recur	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/SymDenotations.scala:2560	recur	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/SymDenotations.scala:2638	recur	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/SymDenotations.scala:2674	isTerm	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:2675	exists	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/SymDenotations.scala:2676	owner	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:2677	computeAsSeenFrom	port	–
+core/SymDenotations.scala:2679	asSeenFrom	port	–
+core/SymDenotations.scala:2681	matches	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/SymDenotations.scala:2682	targetName	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:2706	SymDenotation	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/SymDenotations.scala:2751	show	not-reached diagnostic-text	–
+core/SymDenotations.scala:2808	apply	owner completion	Supplies the completed declaration or the outstanding completer.
+core/SymDenotations.scala:2809	apply	owner completion	Supplies the completed declaration or the outstanding completer.
+core/SymDenotations.scala:2822	decls	not-reached accessor	–
+core/SymDenotations.scala:2834	toString	not-reached diagnostic-text	–
+core/SymDenotations.scala:2921	apply	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/SymDenotations.scala:2927	apply	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/SymDenotations.scala:2936	apply	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/SymDenotations.scala:2943	apply	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/SymDenotations.scala:3002	apply	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/SymDenotations.scala:3043	apply	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/SymDenotations.scala:3064	contains	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/SymDenotations.scala:3077	contains	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/SymDenotations.scala:3081	apply	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/SymDenotations.scala:3122	baseClasses	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/Symbols.scala:838	newImportSymbol	owner typed-trees	Reconstructs the singleton import expression and remaps its symbols.
+core/Symbols.scala:842	newImportSymbol	owner typed-trees	Reconstructs the singleton import expression and remaps its symbols.
+core/Symbols.scala:916	mapSymbols	owner typed-trees	Reconstructs the singleton import expression and remaps its symbols.
+core/TypeApplications.scala:116	hasWildcardArg	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/TypeApplications.scala:137	apply	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/TypeApplications.scala:170	typeParams	owner type-application	Supplies kind, parameters, eta expansion and beta reduction for mapped constructor and arguments.
+core/TypeApplications.scala:243	isLambdaSub	owner type-application	Supplies kind, parameters, eta expansion and beta reduction for mapped constructor and arguments.
+core/TypeApplications.scala:257	topType	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/TypeApplications.scala:319	etaExpand	owner type-application	Supplies kind, parameters, eta expansion and beta reduction for mapped constructor and arguments.
+core/TypeApplications.scala:374	appliedTo	owner type-application	Reapplies the mapped constructor and arguments with beta reduction. Supplies kind, parameters, eta expansion and beta reduction for mapped constructor and arguments.
+core/TypeApplications.scala:443	appliedTo	owner type-application	Supplies kind, parameters, eta expansion and beta reduction for mapped constructor and arguments.
+core/TypeApplications.scala:444	appliedTo	owner type-application	Supplies kind, parameters, eta expansion and beta reduction for mapped constructor and arguments.
+core/TypeApplications.scala:446	applyIfParameterized	owner type-application	Supplies kind, parameters, eta expansion and beta reduction for mapped constructor and arguments.
+core/TypeApplications.scala:481	elemType	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/TypeApplications.scala:552	argInfos	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/TypeApplications.scala:589	elemType	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/TypeComparer.scala:44	constraint	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:255	recur	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:273	apply	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:932	apply	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:1337	loop	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:1959	recur	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:2410	loop	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:2440	loop	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:2525	glb	owner comparer	Supplies intersection, union, joins, meets, instance types and frozen subtype comparisons.
+core/TypeComparer.scala:2572	lub	owner comparer	Supplies intersection, union, joins, meets, instance types and frozen subtype comparisons.
+core/TypeComparer.scala:2605	widen	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:2754	andType	owner comparer	Supplies intersection, union, joins, meets, instance types and frozen subtype comparisons.
+core/TypeComparer.scala:2771	orType	owner comparer	Supplies intersection, union, joins, meets, instance types and frozen subtype comparisons.
+core/TypeComparer.scala:3417	show	not-reached diagnostic-text	–
+core/TypeComparer.scala:3450	show	not-reached diagnostic-text	–
+core/TypeComparer.scala:3520	andType	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:3537	instanceType	owner comparer	Supplies intersection, union, joins, meets, instance types and frozen subtype comparisons.
+core/TypeComparer.scala:3543	bounds	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:3640	apply	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:3660	range	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:3667	apply	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:3677	apply	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:3786	apply	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:3911	matches	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:3954	recur	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeComparer.scala:4054	recur	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/TypeErrors.scala:53	apply	owner reporting	Supplies diagnostics, tracing or compiler statistics.
+core/TypeErrors.scala:95	loop	owner reporting	Supplies diagnostics, tracing or compiler statistics.
+core/TypeErrors.scala:139	apply	owner reporting	Handles recursion and type errors, renders traces and records statistics. Phase, mode and owner reach the map as context.
+core/TypeErrors.scala:207	apply	owner reporting	Supplies diagnostics, tracing or compiler statistics.
+core/TypeErrors.scala:231	trace	owner reporting	Supplies diagnostics, tracing or compiler statistics.
+core/TypeErrors.scala:239	trace	owner reporting	Supplies diagnostics, tracing or compiler statistics.
+core/TypeOps.scala:35	asSeenFrom	port	–
+core/TypeOps.scala:49	asSeenFrom: widened qualifier retry	port	Keep the widened-prefix result only if its map has no surviving approximations.
+core/TypeOps.scala:70	apply	port	–
+core/TypeOps.scala:78	toPrefix	port	–
+core/TypeOps.scala:117	reapply	port	Identity on info already adapted to this prefix.
+core/TypeOps.scala:121	useAlternate	port	Decrement approxCount when an alternate eliminates a prefix range.
+core/TypeOps.scala:127	isLegalPrefix	port	Use stability or the post-typer phase and implicit-search mode condition.
+core/TypeOps.scala:134	mapOver	not-reached other-class TypeOps	–
+core/TypeOps.scala:188	apply	not-reached other-class TypeOps	–
+core/TypeOps.scala:206	apply	not-reached other-class SimplifyMap	–
+core/TypeOps.scala:422	classBound	port	Build the bound from the parent intersection and qualifying refinements, recursively avoiding inaccessible declarations.
+core/TypeOps.scala:425	isRefinable	port	–
+core/TypeOps.scala:429	addRefinement	port	–
+core/TypeOps.scala:450	close	port	–
+core/TypeOps.scala:465	toAvoid	port	–
+core/TypeOps.scala:468	isStaticPrefix	port	–
+core/TypeOps.scala:474	apply	port	–
+core/TypeOps.scala:520	derivedSelect	port	–
+core/TypeOps.scala:566	avoid	port	–
+core/TypeOps.scala:569	toAvoid	port	–
+core/TypeOps.scala:571	apply	port	–
+core/TypeOps.scala:704	loop	not-reached other-class TypeOps	–
+core/TypeOps.scala:794	traverse	owner inference	Supplies the type variable instance and its current constraints.
+core/TypeOps.scala:825	apply	owner inference	Supplies the type variable instance and its current constraints.
+core/TypeOps.scala:867	apply	owner inference	Supplies the type variable instance and its current constraints.
+core/TypeOps.scala:976	apply	owner inference	Supplies the type variable instance and its current constraints.
+core/TypeOps.scala:980	apply	not-reached other-class TypeOps	–
+core/TypeOps.scala:990	apply	not-reached other-class TypeOps	–
+core/Types.scala:118	isProvisional	owner inference	Supplies the type variable instance and its current constraints.
+core/Types.scala:122	apply	owner inference	Supplies the type variable instance and its current constraints.
+core/Types.scala:156	exists	primitive	Compare the TypeId with NO_TYPE.
+core/Types.scala:159	orElse	primitive	Compare the TypeId with NO_TYPE before choosing the fallback.
+core/Types.scala:162	isValueType	port	–
+core/Types.scala:168	isValueTypeOrWildcard	port	–
+core/Types.scala:175	isStable	port	Test the full adapted info of a term reference, preserving ExprType, MethodType, PolyType and contextual application shape.
+core/Types.scala:176	TermRef: completed prefix-adapted info	owner completion	Force the full info for the selected symbol at its prefix. Wait for another worker unless the dependency closes a cycle.
+core/Types.scala:179	ExprType: stability of the result	pin expr_info/check	The result of a parameterless method can itself be a stable singleton.
+core/Types.scala:200	isRef	port	–
+core/Types.scala:246	isExactlyNothing	port	–
+core/Types.scala:257	isExactlyAny	port	Test exact Any through intersections and unions.
+core/Types.scala:283	derivesFrom	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/Types.scala:288	loop	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/Types.scala:321	containsFromJavaObject	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/Types.scala:331	isArgPrefixOf	port	–
+core/Types.scala:342	isSingleton	port	–
+core/Types.scala:372	loop	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/Types.scala:530	isTypeAlias	port	–
+core/Types.scala:542	isMatch	port	–
+core/Types.scala:548	isMatchAlias	port	–
+core/Types.scala:591	foreachPart	port	–
+core/Types.scala:617	typeSymbol	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:717	termSymbol	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:728	baseClasses	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/Types.scala:748	decls	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:786	member	owner member-lookup	Resolves a name on the receiver under the required and excluded flags.
+core/Types.scala:798	memberBasedOnFlags	owner member-lookup	Resolves a name on the receiver under the required and excluded flags.
+core/Types.scala:821	findMember	owner member-lookup	Resolves a name on the receiver under the required and excluded flags.
+core/Types.scala:1128	nonClassTypeMembers	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:1163	fields	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:1183	memberInfo	port	The signature service supplies full completed info. Applying the prefix to it belongs to the map.
+core/Types.scala:1189	asSeenFrom	port	–
+core/Types.scala:1204	frozen_<:<	owner comparer	Supplies intersection, union, joins, meets, instance types and frozen subtype comparisons.
+core/Types.scala:1272	matches	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/Types.scala:1289	baseType	owner base-types	Supplies the base instance of the requested class, including missing bases and intersection or union receivers.
+core/Types.scala:1341	stripTypeVar	owner inference	Supplies the current instance of a type variable, preserving an uninstantiated variable.
+core/Types.scala:1345	stripAnnots	port	–
+core/Types.scala:1346	stripAnnots	port	–
+core/Types.scala:1349	stripped	port	–
+core/Types.scala:1355	rewrapAnnots	port	–
+core/Types.scala:1367	stripLazyRef	port	–
+core/Types.scala:1380	widen	port	–
+core/Types.scala:1397	widenSingleton	port	–
+core/Types.scala:1408	widenTermRefExpr	port	–
+core/Types.scala:1418	widenExpr	port	–
+core/Types.scala:1424	widenIfUnstable	port	Use the selected member’s stability and the qualifier widening rule.
+core/Types.scala:1508	normalize	not-reached other-class Type	–
+core/Types.scala:1546	dealias	port	Follow aliases with the requested annotation and opaque-type policy.
+core/Types.scala:1578	dealias	port	Follow aliases with KeepNothing.
+core/Types.scala:1584	dealiasKeepAnnots	port	Keep annotations while exposing the selected member info for tryWiden.
+core/Types.scala:1587	dealiasKeepRefiningAnnots	port	Preserve refining annotations during alias expansion.
+core/Types.scala:1616	apply	not-reached other-class Type	–
+core/Types.scala:1638	underlyingNormalizable	port	–
+core/Types.scala:1712	narrow	port	–
+core/Types.scala:1748	lookupRefined	port	Selection reduces a refined alias only if its recursive binder cannot escape. General member lookup supplies other denotations.
+core/Types.scala:1749	loop	port	Selection reduces a refined alias only if its recursive binder cannot escape. General member lookup supplies other denotations.
+core/Types.scala:1781	select	port	Own the reduction when a prefix changes. Delegate name lookup on that prefix.
+core/Types.scala:1785	select	port	Own the reduction when a prefix changes. Delegate name lookup on that prefix.
+core/Types.scala:1789	select	port	Own the reduction when a prefix changes. Delegate name lookup on that prefix.
+core/Types.scala:1792	select	port	Own the reduction when a prefix changes. Delegate name lookup on that prefix.
+core/Types.scala:1795	select	port	Own the reduction when a prefix changes. Delegate name lookup on that prefix.
+core/Types.scala:1806	normalizedPrefix	port	–
+core/Types.scala:1818	parents	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/Types.scala:1869	isNullType	port	–
+core/Types.scala:1875	resultType	port	–
+core/Types.scala:1913	bounds	port	–
+core/Types.scala:1925	loBound	port	–
+core/Types.scala:1931	hiBound	port	–
+core/Types.scala:1969	subst	port	–
+core/Types.scala:1984	subst	port	–
+core/Types.scala:1988	substThis	port	–
+core/Types.scala:1996	substRecThis	port	–
+core/Types.scala:2000	substParam	port	–
+core/Types.scala:2004	substParams	port	–
+core/Types.scala:2009	substSym	port	–
+core/Types.scala:2058	signature	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:2186	underlying	port	–
+core/Types.scala:2193	superType	port	–
+core/Types.scala:2227	hashCode	not-reached other-class CachedGroundType	–
+core/Types.scala:2241	hashCode	not-reached other-class CachedProxyType	–
+core/Types.scala:2283	isOverloaded	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:2295	recur	not-reached other-class BindingType	–
+core/Types.scala:2311	fold	owner expected-types	Maps or folds embedded types of an expected-type prototype with the supplied traversal.
+core/Types.scala:2312	map	owner expected-types	Maps or folds embedded types of an expected-type prototype with the supplied traversal.
+core/Types.scala:2325	narrow	port	–
+core/Types.scala:2339	designator	not-reached accessor	–
+core/Types.scala:2359	isType	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:2360	isTerm	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:2365	name	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:2375	signature	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:2416	symbol	owner signature-service	Supplies symbol identity, owner, flags, base relationships, opaque visibility and full completed info.
+core/Types.scala:2446	currentSymbol	owner signature-service	Supplies symbol identity, owner, flags, base relationships, opaque visibility and full completed info.
+core/Types.scala:2455	currentValidSymbol	owner signature-service	Supplies symbol identity, owner, flags, base relationships, opaque visibility and full completed info.
+core/Types.scala:2463	stableInRunSymbol	owner signature-service	Supplies symbol identity, owner, flags, base relationships, opaque visibility and full completed info.
+core/Types.scala:2467	info	owner signature-service	Supplies symbol identity, owner, flags, base relationships, opaque visibility and full completed info.
+core/Types.scala:2472	denot	owner completion	Supplies the completed declaration or the outstanding completer.
+core/Types.scala:2543	disambiguate	owner member-lookup	Resolves the denotation at the new prefix using privacy, signature and target name.
+core/Types.scala:2549	disambiguate	owner member-lookup	Resolves the denotation at the new prefix using privacy, signature and target name.
+core/Types.scala:2561	memberDenot	owner member-lookup	Resolves the denotation at the new prefix using privacy, signature and target name.
+core/Types.scala:2574	memberDenot	owner member-lookup	Resolves the denotation at the new prefix using privacy, signature and target name.
+core/Types.scala:2622	setDenot	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:2685	infoDependsOnPrefix	port	–
+core/Types.scala:2687	refines	port	–
+core/Types.scala:2705	givenSelfTypeOrCompleter	owner completion	Supplies the completed declaration or the outstanding completer.
+core/Types.scala:2741	reduceProjection	port	Own the reduction when a prefix changes. Delegate name lookup on that prefix.
+core/Types.scala:2782	argForParam	port	Project the actual argument from the whole base, including And/Or receivers and wildcard bounds.
+core/Types.scala:2831	derivedSelect	port	Rebuild the selection using refined lookup, argument projection, bottom and wildcard rules, then withPrefix.
+core/Types.scala:2842	isMissing	port	–
+core/Types.scala:2860	withSym	port	–
+core/Types.scala:2864	withName	port	–
+core/Types.scala:2875	withDenot	port	–
+core/Types.scala:2904	withPrefix	port	Preserve selection identity or reload through member lookup with signature disambiguation.
+core/Types.scala:2905	reload	port	Preserve selection identity or reload through member lookup with signature disambiguation.
+core/Types.scala:2973	designator	not-reached accessor	–
+core/Types.scala:2977	underlying	port	–
+core/Types.scala:2982	isOverloaded	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:2984	alternatives	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:3029	designator	not-reached accessor	–
+core/Types.scala:3032	underlying	owner completion	Supplies the completed declaration or the outstanding completer.
+core/Types.scala:3060	assertUnerased	port	–
+core/Types.scala:3072	designatorFor	port	–
+core/Types.scala:3073	ownerIsPrefix	port	–
+core/Types.scala:3084	isType	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:3088	apply	port	–
+core/Types.scala:3091	apply	port	–
+core/Types.scala:3096	validPrefix	port	–
+core/Types.scala:3102	apply	port	–
+core/Types.scala:3108	apply	port	–
+core/Types.scala:3115	apply	port	–
+core/Types.scala:3121	apply	port	–
+core/Types.scala:3136	cls	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:3141	underlying	port	–
+core/Types.scala:3159	sameThis	port	–
+core/Types.scala:3177	underlying	not-reached accessor	–
+core/Types.scala:3178	superType	port	–
+core/Types.scala:3181	derivedSuperType	port	–
+core/Types.scala:3196	apply	port	–
+core/Types.scala:3204	underlying	port	–
+core/Types.scala:3212	apply	port	–
+core/Types.scala:3223	ref	owner completion	Supplies the completed declaration or the outstanding completer.
+core/Types.scala:3251	underlying	port	–
+core/Types.scala:3252	toString	not-reached diagnostic-text	–
+core/Types.scala:3254	hashCode	not-reached other-class LazyRef	–
+core/Types.scala:3262	parent	not-reached accessor	–
+core/Types.scala:3282	underlying	not-reached accessor	–
+core/Types.scala:3287	checkInst	port	–
+core/Types.scala:3289	newLikeThis	port	–
+core/Types.scala:3292	derivedRefinedType	port	–
+core/Types.scala:3331	newLikeThis	port	–
+core/Types.scala:3335	make	port	–
+core/Types.scala:3339	apply	port	–
+core/Types.scala:3383	recThis	port	–
+core/Types.scala:3388	underlying	not-reached accessor	–
+core/Types.scala:3390	derivedRecType	port	–
+core/Types.scala:3394	rebind	port	–
+core/Types.scala:3398	isReferredToBy	port	–
+core/Types.scala:3400	apply	port	–
+core/Types.scala:3429	toString	not-reached diagnostic-text	–
+core/Types.scala:3431	checkInst	port	–
+core/Types.scala:3446	apply	port	–
+core/Types.scala:3448	normalize	port	–
+core/Types.scala:3464	closeOver	port	–
+core/Types.scala:3481	underlying	not-reached accessor	–
+core/Types.scala:3483	derivedFlexibleType	port	–
+core/Types.scala:3488	baseClasses	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/Types.scala:3492	apply	port	–
+core/Types.scala:3513	make	port	–
+core/Types.scala:3526	isAnd	primitive	Match Type::Inter or Type::Union in the type store.
+core/Types.scala:3527	tp1	not-reached accessor	–
+core/Types.scala:3528	tp2	not-reached accessor	–
+core/Types.scala:3530	derivedAndOrType	port	–
+core/Types.scala:3540	isAnd	primitive	Match Type::Inter or Type::Union in the type store.
+core/Types.scala:3544	baseClasses	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/Types.scala:3548	recur	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/Types.scala:3562	derivedAndType	port	Rebuild the mapped operands. The comparer owns simplification of their meet.
+core/Types.scala:3566	derived_&	port	Rebuild the mapped operands. The comparer owns simplification of their meet.
+core/Types.scala:3585	apply	port	–
+core/Types.scala:3586	where	not-reached diagnostic-text	–
+core/Types.scala:3612	unchecked	port	–
+core/Types.scala:3620	make	port	–
+core/Types.scala:3634	isAnd	primitive	Match Type::Inter or Type::Union in the type store.
+core/Types.scala:3635	isSoft	primitive	Read the UnionKind carried by Type::Union.
+core/Types.scala:3639	baseClasses	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/Types.scala:3643	recur	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/Types.scala:3715	derivedOrType	port	Preserve the mapped operands and the soft or hard union kind. The comparer owns their join.
+core/Types.scala:3736	apply	port	–
+core/Types.scala:3737	where	not-reached diagnostic-text	–
+core/Types.scala:3766	make	port	–
+core/Types.scala:3775	expectValueTypeOrWildcard	port	–
+core/Types.scala:3789	apply	port	–
+core/Types.scala:3810	resType	not-reached accessor	–
+core/Types.scala:3815	resultType	port	–
+core/Types.scala:3816	underlying	not-reached accessor	–
+core/Types.scala:3818	signature	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:3820	derivedExprType	port	–
+core/Types.scala:3842	apply	port	–
+core/Types.scala:3861	paramNames	not-reached accessor	–
+core/Types.scala:3862	paramInfos	not-reached accessor	–
+core/Types.scala:3863	resType	not-reached accessor	–
+core/Types.scala:3864	newParamRef	port	–
+core/Types.scala:3866	resultType	port	–
+core/Types.scala:3868	isResultDependent	owner dependent-functions	Supplies dependency information for the parameter and result types.
+core/Types.scala:3877	paramRefs	port	–
+core/Types.scala:3879	recur	port	–
+core/Types.scala:3897	companion	not-reached accessor	–
+core/Types.scala:3927	apply	port	–
+core/Types.scala:3945	derivedSelect	port	–
+core/Types.scala:3954	derivedLambdaType	port	–
+core/Types.scala:3960	newLikeThis	port	–
+core/Types.scala:3961	substParams	port	–
+core/Types.scala:3971	toString	not-reached diagnostic-text	–
+core/Types.scala:3975	underlying	not-reached accessor	–
+core/Types.scala:4008	signature	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:4049	signature	owner signature-service	Supplies declaration identity, names, flags and signature information.
+core/Types.scala:4052	hashCode	not-reached other-class MethodOrPoly	–
+core/Types.scala:4078	resultType	port	–
+core/Types.scala:4081	apply	owner dependent-functions	Supplies dependency information for the parameter and result types.
+core/Types.scala:4098	depStatus	owner dependent-functions	Supplies dependency information for the parameter and result types.
+core/Types.scala:4100	apply	owner dependent-functions	Supplies dependency information for the parameter and result types.
+core/Types.scala:4154	dependencyStatus	owner dependent-functions	Supplies dependency information for the parameter and result types.
+core/Types.scala:4178	isResultDependent	owner dependent-functions	Supplies dependency information for the parameter and result types.
+core/Types.scala:4195	newParamRef	port	–
+core/Types.scala:4198	nonDependentResultApprox	port	–
+core/Types.scala:4201	apply	port	–
+core/Types.scala:4216	mapCapability	owner capture-checking	Maps capabilities and capture sets at the enclosing variance.
+core/Types.scala:4227	allParamNamesSynthetic	owner signature-service	Reports whether all parameter names in a method type are synthetic.
+core/Types.scala:4242	companion	not-reached accessor	–
+core/Types.scala:4266	syntheticParamName	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/Types.scala:4273	apply	port	–
+core/Types.scala:4274	apply	not-reached other-overload apply(paramNames: List[N])(paramInfosExp: LT => List[PInfo], resultTypeExp: LT => Type)(using Context): LT	–
+core/Types.scala:4276	apply	not-reached other-overload apply(paramNames: List[N])(paramInfosExp: LT => List[PInfo], resultTypeExp: LT => Type)(using Context): LT	–
+core/Types.scala:4278	apply	not-reached other-overload apply(paramNames: List[N])(paramInfosExp: LT => List[PInfo], resultTypeExp: LT => Type)(using Context): LT	–
+core/Types.scala:4283	fromParams	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/Types.scala:4293	syntheticParamName	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/Types.scala:4302	syntheticParamName	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/Types.scala:4342	apply	port	–
+core/Types.scala:4345	checkValid	port	–
+core/Types.scala:4361	traverse	port	–
+core/Types.scala:4364	checkRefs	owner capture-checking	Maps and checks the capabilities carried by a type.
+core/Types.scala:4386	companion	port	–
+core/Types.scala:4407	isResultDependent	owner dependent-functions	Supplies dependency information for the parameter and result types.
+core/Types.scala:4410	newParamRef	port	–
+core/Types.scala:4446	companion	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/Types.scala:4459	declaredVariances	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/Types.scala:4486	newLikeThis	port	–
+core/Types.scala:4489	newLikeThis	port	–
+core/Types.scala:4498	toString	not-reached diagnostic-text	–
+core/Types.scala:4515	companion	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/Types.scala:4532	apply	port	–
+core/Types.scala:4548	apply	port	–
+core/Types.scala:4553	apply	port	–
+core/Types.scala:4565	fromParams	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/Types.scala:4624	apply	port	–
+core/Types.scala:4651	paramInfo	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/Types.scala:4719	cachedIsStable	port	Test the compiletime constructor and stability of every argument.
+core/Types.scala:4725	cachedIsStable: run stamp	not-applicable Dotty run-stamped stability cache	Compute stability from the current type.
+core/Types.scala:4736	computeIsStable	port	Test the compiletime constructor and stability of every argument.
+core/Types.scala:4740	underlying	not-reached accessor	–
+core/Types.scala:4742	superType	port	–
+core/Types.scala:4765	map	port	–
+core/Types.scala:4766	mapArgs	port	–
+core/Types.scala:4771	fold	port	–
+core/Types.scala:4772	foldArgs	port	–
+core/Types.scala:4782	underlyingNormalizable	port	–
+core/Types.scala:4804	isUnreducibleWild	port	–
+core/Types.scala:4831	tyconTypeParams	owner type-application	Supplies parameters and variances of the constructor, including kind-correct parameters for any-lambda.
+core/Types.scala:4836	hasWildcardArg	port	Supplies parameters and variances of the constructor, including kind-correct parameters for any-lambda.
+core/Types.scala:4838	derivedAppliedType	owner type-application	Reapplies the mapped constructor and arguments with beta reduction.
+core/Types.scala:4864	apply	port	–
+core/Types.scala:4875	copyBoundType	port	–
+core/Types.scala:4881	paramNum	not-reached accessor	–
+core/Types.scala:4883	paramInfo	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/Types.scala:4885	underlying	port	–
+core/Types.scala:4903	toString	not-reached diagnostic-text	–
+core/Types.scala:4917	copyBoundType	port	–
+core/Types.scala:4929	copyBoundType	port	–
+core/Types.scala:4955	underlying	not-reached accessor	–
+core/Types.scala:4956	copyBoundType	port	–
+core/Types.scala:4969	toString	not-reached diagnostic-text	–
+core/Types.scala:4989	underlying	not-reached accessor	–
+core/Types.scala:4990	derivedSkolemType	port	–
+core/Types.scala:4996	withName	not-reached other-class SkolemType	–
+core/Types.scala:5008	toString	not-reached diagnostic-text	–
+core/Types.scala:5019	derivedSkolemType	port	–
+core/Types.scala:5023	apply	port	–
+core/Types.scala:5055	origin	not-reached accessor	–
+core/Types.scala:5112	instanceOpt	owner inference	Supplies the type variable instance and its current constraints.
+core/Types.scala:5172	widenPolicy	owner inference	Supplies the type variable instance and its current constraints.
+core/Types.scala:5183	hasLowerBound	owner inference	Supplies the type variable instance and its current constraints.
+core/Types.scala:5191	stripTypeVar	owner inference	Supplies the current instance of a type variable, preserving an uninstantiated variable.
+core/Types.scala:5196	stripped	port	–
+core/Types.scala:5199	underlying	owner inference	Supplies the type variable instance and its current constraints.
+core/Types.scala:5210	toString	not-reached diagnostic-text	–
+core/Types.scala:5216	apply	owner inference	Supplies the type variable instance and its current constraints.
+core/Types.scala:5242	derivedMatchType	port	Rebuild the bound, scrutinee and cases. Match reduction can be requested of the match-type mechanism.
+core/Types.scala:5251	alternatives	not-reached other-class MatchType	–
+core/Types.scala:5252	underlying	not-reached accessor	–
+core/Types.scala:5278	traverse	port	–
+core/Types.scala:5356	apply	port	–
+core/Types.scala:5448	apply	not-reached other-class CheckCapturesPresent	–
+core/Types.scala:5597	selfType	port	–
+core/Types.scala:5614	appliedRef	owner type-application	Supplies type arguments, parameter kinds and constructor application.
+core/Types.scala:5624	parents	owner base-types	Supplies class ancestry, instantiated parents and base classes.
+core/Types.scala:5630	newLikeThis	port	–
+core/Types.scala:5633	derivedClassInfo	port	–
+core/Types.scala:5637	derivedClassInfo	port	–
+core/Types.scala:5699	toString	not-reached diagnostic-text	–
+core/Types.scala:5713	newLikeThis	port	–
+core/Types.scala:5716	toString	not-reached diagnostic-text	–
+core/Types.scala:5720	apply	port	–
+core/Types.scala:5730	underlying	not-reached accessor	–
+core/Types.scala:5733	derivedTypeBounds	port	Reconstruct bounds in the map. The comparer supplies the intersection and union of endpoints.
+core/Types.scala:5737	contains	owner comparer	Supplies type comparisons, meets, joins and constraint operations.
+core/Types.scala:5750	&	port	Reconstruct bounds in the map. The comparer supplies the intersection and union of endpoints.
+core/Types.scala:5771	|	port	Reconstruct bounds in the map. The comparer supplies the intersection and union of endpoints.
+core/Types.scala:5776	&	port	Reconstruct bounds in the map. The comparer supplies the intersection and union of endpoints.
+core/Types.scala:5781	|	port	Reconstruct bounds in the map. The comparer supplies the intersection and union of endpoints.
+core/Types.scala:5809	derivedAlias	port	–
+core/Types.scala:5827	toString	not-reached diagnostic-text	–
+core/Types.scala:5844	apply	port	Reconstruct bounds in the map. The comparer supplies the intersection and union of endpoints.
+core/Types.scala:5846	empty	port	Reconstruct bounds in the map. The comparer supplies the intersection and union of endpoints.
+core/Types.scala:5855	emptySameKindAs	port	–
+core/Types.scala:5858	upper	not-reached other-class TypeBounds	–
+core/Types.scala:5859	lower	not-reached other-class TypeBounds	–
+core/Types.scala:5866	apply	port	–
+core/Types.scala:5871	apply	port	–
+core/Types.scala:5876	apply	port	–
+core/Types.scala:5885	underlying	not-reached accessor	–
+core/Types.scala:5887	derivedAnnotatedType	port	The annotation owner maps the payload. Reconstruction must drop the wrapper for EmptyAnnotation.
+core/Types.scala:5892	stripTypeVar	port	The annotation owner maps the payload. Reconstruction must drop the wrapper for EmptyAnnotation.
+core/Types.scala:5895	stripAnnots	port	The annotation owner maps the payload. Reconstruction must drop the wrapper for EmptyAnnotation.
+core/Types.scala:5900	stripped	port	–
+core/Types.scala:5905	isRefining	owner annotations	Supplies annotation payloads and maps their embedded types.
+core/Types.scala:5932	make	port	–
+core/Types.scala:5934	apply	port	–
+core/Types.scala:5942	derivedJavaArrayType	port	–
+core/Types.scala:5955	apply	port	–
+core/Types.scala:5989	apply	owner reporting	Supplies diagnostics, tracing or compiler statistics.
+core/Types.scala:6011	effectiveBounds	port	–
+core/Types.scala:6015	derivedWildcardType	port	–
+core/Types.scala:6039	apply	port	–
+core/Types.scala:6049	sameKindAs	port	–
+core/Types.scala:6114	apply	not-reached other-class SAMType	–
+core/Types.scala:6205	atVariance	port	–
+core/Types.scala:6213	stopAt	port	–
+core/Types.scala:6218	isStaticPrefix	port	–
+core/Types.scala:6220	stopBecauseStaticOrLocal	port	–
+core/Types.scala:6233	tyconTypeParams	port	–
+core/Types.scala:6250	inverse	port	–
+core/Types.scala:6253	mapCapability	owner capture-checking	Maps and checks the capabilities carried by a type.
+core/Types.scala:6259	fuse	port	–
+core/Types.scala:6264	summarize	not-reached diagnostic-text	–
+core/Types.scala:6283	apply	port	–
+core/Types.scala:6285	derivedSelect	port	–
+core/Types.scala:6287	derivedRefinedType	port	–
+core/Types.scala:6289	derivedRecType	port	–
+core/Types.scala:6291	derivedAlias	port	–
+core/Types.scala:6293	derivedTypeBounds	port	–
+core/Types.scala:6295	derivedSuperType	port	–
+core/Types.scala:6297	derivedAppliedType	port	–
+core/Types.scala:6299	derivedAndType	port	–
+core/Types.scala:6301	derivedOrType	port	–
+core/Types.scala:6303	derivedAndOrType	port	–
+core/Types.scala:6305	derivedMatchType	port	–
+core/Types.scala:6307	derivedAnnotatedType	port	–
+core/Types.scala:6309	derivedCapturingType	owner capture-checking	Maps capabilities and capture sets at the enclosing variance.
+core/Types.scala:6311	derivedWildcardType	port	–
+core/Types.scala:6313	derivedSkolemType	port	–
+core/Types.scala:6315	derivedClassInfo	port	–
+core/Types.scala:6317	derivedJavaArrayType	port	–
+core/Types.scala:6319	derivedExprType	port	–
+core/Types.scala:6321	derivedFlexibleType	port	–
+core/Types.scala:6324	derivedLambdaType	port	–
+core/Types.scala:6327	mapArg	port	–
+core/Types.scala:6331	mapArgs	port	–
+core/Types.scala:6340	mapOverLambda	port	–
+core/Types.scala:6348	mapOverTypeVar	port	–
+core/Types.scala:6352	isRange	port	–
+core/Types.scala:6354	mapCapturingType	owner capture-checking	Maps capabilities and capture sets at the enclosing variance.
+core/Types.scala:6360	toTrackableRef	owner capture-checking	Maps capabilities and capture sets at the enclosing variance.
+core/Types.scala:6371	mapCapability	owner capture-checking	Maps capabilities and capture sets at the enclosing variance.
+core/Types.scala:6378	ensurePath	owner capture-checking	Maps capabilities and capture sets at the enclosing variance.
+core/Types.scala:6423	mapConserveSuper	port	–
+core/Types.scala:6429	mapOver	port	–
+core/Types.scala:6542	treeTypeMap	owner typed-trees	Applies the supplied type map to trees and remaps bound symbols and scopes.
+core/Types.scala:6544	mapOver	owner typed-trees	Applies the supplied type map to trees and remaps bound symbols and scopes.
+core/Types.scala:6546	mapOver	owner typed-trees	Applies the supplied type map to trees and remaps bound symbols and scopes.
+core/Types.scala:6553	mapOver	owner typed-trees	Applies the supplied type map to trees and remaps bound symbols and scopes.
+core/Types.scala:6556	mapClassInfo	port	–
+core/Types.scala:6559	andThen	port	Compose maps in application order. A shared traversal service could supply composition.
+core/Types.scala:6560	stopAt	port	–
+core/Types.scala:6561	apply	port	–
+core/Types.scala:6564	toString	owner reporting	Renders the map identity for diagnostic output.
+core/Types.scala:6569	mapClassInfo	port	–
+core/Types.scala:6580	apply	port	–
+core/Types.scala:6592	range	port	Select an endpoint at nonzero variance and propagate a non-nested range at invariant variance.
+core/Types.scala:6610	range: higher-kinded negative exact bottom	port	Eta-expand hi and rebuild the lambda with Nothing & expandedHi.resType.
+core/Types.scala:6613	range: negative exact bottom	port	Preserve the unsimplified intersection Nothing & hi.
+core/Types.scala:6619	emptyRange	port	range(Nothing, Any) at the current variance.
+core/Types.scala:6621	lower	port	–
+core/Types.scala:6626	upper	port	–
+core/Types.scala:6631	rangeToBounds	port	–
+core/Types.scala:6643	useAlternate	port	–
+core/Types.scala:6649	isExpandingBounds	port	–
+core/Types.scala:6651	expandBounds	port	–
+core/Types.scala:6661	tryWiden	port	–
+core/Types.scala:6687	expandParam	port	–
+core/Types.scala:6701	derivedSelect	port	–
+core/Types.scala:6717	derivedRefinedType	port	Propagate parent and info ranges. Alias-bound fallback ranges from Nothing to the parent.
+core/Types.scala:6723	propagate	port	–
+core/Types.scala:6730	derivedRefinedType: alias-bound fallback	port	Range from Nothing to the mapped parent when ranged refinement bounds include an alias.
+core/Types.scala:6738	derivedRecType	port	–
+core/Types.scala:6745	derivedAlias	port	–
+core/Types.scala:6754	derivedTypeBounds	port	–
+core/Types.scala:6761	derivedSuperType	port	–
+core/Types.scala:6765	derivedAppliedType	port	Distribute endpoints by variance. On failure use Nothing to Any for lambda-sub or non-term arguments, else Nothing to the bounded wildcard application.
+core/Types.scala:6787	distributeArgs	port	–
+core/Types.scala:6806	derivedAppliedType: lambda or non-term argument fallback	port	An undistributable range in a lambda application or among non-term arguments spans Nothing to Any.
+core/Types.scala:6809	derivedAppliedType: wildcard application fallback	port	Otherwise bound the undistributable application above by the constructor applied to wildcard bounds.
+core/Types.scala:6813	isRangeOfNonTermTypes	port	–
+core/Types.scala:6817	derivedAndType	port	–
+core/Types.scala:6821	derivedOrType	port	–
+core/Types.scala:6825	derivedAnnotatedType	port	–
+core/Types.scala:6834	derivedFlexibleType	port	–
+core/Types.scala:6844	derivedCapturingType	owner capture-checking	Maps capabilities and capture sets at the enclosing variance.
+core/Types.scala:6851	derivedWildcardType	port	–
+core/Types.scala:6854	derivedMatchType	port	Map a bound range at both ends, use bound endpoints for a ranged scrutinee, and preserve ranged cases separately.
+core/Types.scala:6860	derivedMatchType: ranged scrutinee	port	Use the lower and upper bounds of the mapped match bound.
+core/Types.scala:6869	derivedSkolemType	port	Keep the original if info is unchanged, else range from Nothing to mapped info.
+core/Types.scala:6875	derivedSkolemType: changed info	port	Range from Nothing to the changed info. Distinct fresh skolems are incomparable.
+core/Types.scala:6877	derivedClassInfo	port	–
+core/Types.scala:6884	derivedLambdaType	port	–
+core/Types.scala:6897	mapOverTypeVar	port	–
+core/Types.scala:6907	reapply	port	–
+core/Types.scala:6913	Range constructor	port	Both endpoints must be ordinary types.
+core/Types.scala:6919	mapWild	port	–
+core/Types.scala:6922	apply	port	–
+core/Types.scala:6931	apply	port	–
+core/Types.scala:6933	applyToAnnot	port	–
+core/Types.scala:6944	applyToPrefix	port	–
+core/Types.scala:6947	foldOver	port	–
+core/Types.scala:6958	foldArgs	port	–
+core/Types.scala:7046	foldOver	port	–
+core/Types.scala:7053	traverse	port	–
+core/Types.scala:7054	apply	port	–
+core/Types.scala:7055	traverseChildren	port	–
+core/Types.scala:7062	apply	port	–
+core/Types.scala:7066	apply	port	–
+core/Types.scala:7073	apply	not-reached other-class NamedPartsAccumulator	–
+core/Types.scala:7099	apply	not-reached other-class isGroundAccumulator	–
+core/Types.scala:7111	apply	not-reached other-class TypeSizeAccumulator	–
+core/Types.scala:7143	apply	not-reached other-class CoveringSetAccumulator	–
+core/Types.scala:7172	empty	not-reached other-class VarianceMap	–
+core/Types.scala:7175	underlying	not-reached other-class VarianceMap	–
+core/Types.scala:7210	apply	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:7215	isStable	not-reached other-class NameFilter	–
+core/Types.scala:7220	apply	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:7225	isStable	not-reached other-class abstractTypeNameFilter	–
+core/Types.scala:7230	apply	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:7235	isStable	not-reached other-class nonClassTypeNameFilter	–
+core/Types.scala:7240	apply	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:7242	isStable	not-reached other-class abstractTermNameFilter	–
+core/Types.scala:7247	apply	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:7252	isStable	not-reached other-class typeAliasNameFilter	–
+core/Types.scala:7256	apply	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:7257	isStable	not-reached other-class typeNameFilter	–
+core/Types.scala:7261	apply	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:7263	isStable	not-reached other-class fieldFilter	–
+core/Types.scala:7267	apply	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:7268	isStable	not-reached other-class takeAllFilter	–
+core/Types.scala:7276	apply	owner member-lookup	Supplies declaration lookup and denotation filtering.
+core/Types.scala:7277	isStable	not-reached other-class implicitFilter	–
+inlines/Inliner.scala:52	apply	not-reached other-class isElideableExpr	–
+inlines/Inliner.scala:129	loop	not-reached other-class InlinerMap	–
+inlines/Inliner.scala:162	apply	owner inlining	Supplies the typed tree transformation for inlining.
+inlines/Inliner.scala:177	unapply	owner inlining	Identifies the refinements introduced as opaque proxies for AvoidMap.
+inlines/Inliner.scala:415	apply	owner inlining	Supplies the typed tree transformation for inlining.
+inlines/Inliner.scala:442	stopAt	owner inlining	Supplies the typed tree transformation for inlining.
+inlines/Inliner.scala:443	apply	owner inlining	Supplies the typed tree transformation for inlining.
+inlines/Inliner.scala:458	stopAt	owner inlining	Supplies the typed tree transformation for inlining.
+inlines/Inliner.scala:459	apply	owner inlining	Supplies the typed tree transformation for inlining.
+inlines/Inliner.scala:533	stopAt	owner inlining	Supplies the typed tree transformation for inlining.
+inlines/Inliner.scala:534	apply	owner inlining	Supplies the typed tree transformation for inlining.
+inlines/Inliner.scala:597	stopAt	owner inlining	Supplies the typed tree transformation for inlining.
+inlines/Inliner.scala:598	traverse	owner inlining	Supplies the typed tree transformation for inlining.
+inlines/Inliner.scala:680	stopAt	owner inlining	Supplies the typed tree transformation for inlining.
+inlines/Inliner.scala:682	apply	owner inlining	Supplies the typed tree transformation for inlining.
+inlines/Inliner.scala:1061	newLikeThis	not-reached other-class InlineTyper	–
+inlines/Inliner.scala:1109	apply	not-reached other-class Inliner	–
+inlines/Inliner.scala:1240	apply	not-reached other-class Inliner	–
+printing/Showable.scala:23	show	owner reporting	Handles recursion and type errors, renders traces and records statistics. Phase, mode and owner reach the map as context.
+reporting/trace.scala:54	conditionally	owner reporting	Handles recursion and type errors, renders traces and records statistics. Phase, mode and owner reach the map as context.
+reporting/trace.scala:64	apply	owner reporting	Handles recursion and type errors, renders traces and records statistics. Phase, mode and owner reach the map as context.
+util/Stats.scala:24	record	owner reporting	Handles recursion and type errors, renders traces and records statistics. Phase, mode and owner reach the map as context.

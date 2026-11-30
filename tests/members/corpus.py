@@ -40,5 +40,13 @@ def legs(case):
     return ("check", *RUN_LEGS) if main_class(sources(case)[1]) else ("check",)
 
 
+ADAPTATION = CASES / "adaptation"
+
+
 def cases():
-    return sorted(p for p in CASES.iterdir() if p.is_dir())
+    top = [p for p in CASES.iterdir() if p.is_dir() and p != ADAPTATION]
+    nested = [p for p in ADAPTATION.iterdir() if p.is_dir()]
+    inventory = sorted(top + nested, key=lambda p: p.name)
+    if len({p.name for p in inventory}) != len(inventory):
+        raise ValueError("duplicate member case name")
+    return inventory

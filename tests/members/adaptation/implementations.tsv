@@ -1,0 +1,187 @@
+# file	entry	disposition	contract or landing change
+src/interp/quoted.rs	member_type_of	caller	Replace the reflection term arm’s result-only owner substitution. Preserve constructor and default-symbol dispatch.
+src/typer/anon.rs	class_bound	caller	Use classBound and its recursive AvoidMap on the class and parents.
+src/typer/anon.rs	class_bound_avoiding	delete	Drops the refinements and returns the parents on recursion or after eight nested open classes.
+src/typer/anon.rs	avoid_refinement	delete	–
+src/typer/anon.rs	avoid_missing	caller	Keep the forbidden declarations. Remove the depth-24 unchanged answer, the missing-variance default of 0 and local range propagation.
+src/typer/anon.rs	avoid_missing_form	delete	–
+src/typer/apply.rs	external_opaque_result	caller	Replace post-hoc marking of declared opaque results, including its unchanged answer for a missing signature.
+src/typer/apply.rs	seen_from_outer_steps	delete	–
+src/typer/apply.rs	member_seen_from	delete	–
+src/typer/apply.rs	seen_from_prefix	delete	–
+src/typer/apply.rs	seen_from_parts	delete	–
+src/typer/apply.rs	seen_from_enclosing_this	delete	–
+src/typer/apply.rs	seen_from_enclosing_this_of	delete	–
+src/typer/apply.rs	sig_seen_from_outer	delete	–
+src/typer/apply.rs	sig_seen_from	caller	Pass prefix and full signature to the map. Remove the sig_seen_as stand-in path.
+src/typer/apply.rs	sig_seen_as	delete	A prefix with no class leaves the signature unchanged.
+src/typer/apply.rs	prefix_stand_in	delete	–
+src/typer/apply.rs	captured_lower_bound	caller	Remove separate recognition of captured receiver arguments and selection of their lower bound.
+src/typer/apply.rs	companion_apply_sig	caller	Keep the synthetic constructor signature. Remove local prefix adaptation of its parameter types.
+src/typer/apply.rs	lexical_extension_prefix	caller	Keep the lexical extension site. Replace receiver path-by-kind selection.
+src/typer/conversions.rs	shape_seen_from	caller	Apply the map to the conversion shape selected at the candidate’s prefix.
+src/typer/conversions.rs	wild_approx_vars	owner wild-approximation	Approximates open inference variables from current constraints, including retained forms.
+src/typer/conversions.rs	wild_approx_vars_form	owner wild-approximation	Approximates open inference variables from current constraints, including retained forms.
+src/typer/depfun.rs	lo	delete	–
+src/typer/depfun.rs	hi	delete	–
+src/typer/depfun.rs	resolve_named_fun	owner dependent-functions	Resolves named function binders and diagnoses forbidden dependencies in parameter types.
+src/typer/depfun.rs	fun_param_span	owner dependent-functions	Supplies the source span for a named function parameter.
+src/typer/depfun.rs	selection_through	owner dependent-functions	Finds a type member selected through the parameter path for a dependent-function diagnostic.
+src/typer/depfun.rs	selection_through_form	owner dependent-functions	Searches the retained form for a selection through the parameter.
+src/typer/depfun.rs	show_method_type	owner dependent-functions	Renders the named parameter and result types of a method.
+src/typer/depfun.rs	named_fun_type	owner dependent-functions	Supplies the definition file for the synthetic apply refinement.
+src/typer/depfun.rs	named_fun_type_in	caller	Build the refined apply signature. Obtain the parent result via the shared dependent-result approximation.
+src/typer/depfun.rs	closure_type	owner dependent-functions	Selects a plain or dependent function type from the references in its result.
+src/typer/depfun.rs	closure_type_named	owner dependent-functions	Builds a closure type with named binders and the dependent apply refinement.
+src/typer/depfun.rs	poly_function_apply	owner dependent-functions	Builds a named polymorphic function apply signature.
+src/typer/depfun.rs	literal_apply	owner dependent-functions	Names the apply parameters from the polymorphic function literal.
+src/typer/depfun.rs	named_apply_sig	owner dependent-functions	Reads the signature from the apply refinement.
+src/typer/depfun.rs	named_fun_parent	owner dependent-functions	Extracts the underlying function class from an apply refinement.
+src/typer/depfun.rs	named_function_within	owner dependent-functions	Finds the refined function type through bounds, intersections and paths.
+src/typer/depfun.rs	named_function	owner dependent-functions	Reads the binders and result of a refined apply signature, returning no function on a shape mismatch.
+src/typer/depfun.rs	instantiate_named	caller	Supply the function’s term binders and argument paths to shared substitution.
+src/typer/depfun.rs	context_result	owner dependent-functions	Instantiates the dependent result under the literal’s binders, retaining the supplied result on a shape mismatch.
+src/typer/depfun.rs	closure_clause	owner dependent-functions	Supplies the function call’s parameter names, using empty names if its binder shape is absent.
+src/typer/depfun.rs	applied_named_result	caller	Keep argument order and temporary bindings. Use the typed paths and mapped result.
+src/typer/depfun.rs	hoisted_value	owner dependent-functions	Retrieves the argument expression bound by a call temporary.
+src/typer/depfun.rs	non_dependent_approx	caller	Select dependent term parameters. Remove the private endpoint calculation.
+src/typer/depfun.rs	approx_ranges	caller	Provide the parameter-to-range bindings. Remove the private traversal and endpoint extraction.
+src/typer/depfun.rs	approx_range	delete	–
+src/typer/depfun.rs	approx_form	delete	–
+src/typer/depfun.rs	names_leaves	primitive	Test whether a type names one of the supplied term or type parameters.
+src/typer/depfun.rs	approx	delete	A missing constructor variance defaults to zero.
+src/typer/depfun.rs	applied_end	delete	Missing variances are treated as invariant and unknown constructor shapes give universal bounds.
+src/typer/depfun.rs	apply_end	owner type-application	Applies a substituted constructor to exact arguments, distributing over unions and intersections.
+src/typer/depfun.rs	takes_wildcards	delete	–
+src/typer/depfun.rs	approx_expanded	delete	An expansion already under way uses universal bounds.
+src/typer/depfun.rs	approx_applied_member	delete	Absent member shape gives a universal range.
+src/typer/depfun.rs	member_val_type	caller	Look up the selected value. Remove private prefix adaptation and widening of its result.
+src/typer/depfun.rs	approx_class	delete	–
+src/typer/depfun.rs	approx_applied	delete	An absent variance is treated as invariant.
+src/typer/depfun.rs	apply_tycon	owner type-application	Applies class, parameter and member constructors to the supplied arguments.
+src/typer/depfun.rs	approx_refined	delete	–
+src/typer/depfun.rs	refined_by	delete	–
+src/typer/depfun.rs	approx_refinement	delete	–
+src/typer/depfun.rs	check_curried_dependent	owner dependent-functions	Checks the restriction on curried dependent context-function results.
+src/typer/deps.rs	info_seen_from	caller	Collect dependencies from mapped full info. Remove the local owner-only substitution and empty-substitution shortcut.
+src/typer/deps.rs	subst_from	delete	Returns an empty substitution for a missing base, a non-class base or a parameter/argument arity mismatch.
+src/typer/derive.rs	case_type	caller	Keep sum-case inference. Replace reconstruction of the nested case type at the child prefix.
+src/typer/exports.rs	trait_member_subst	delete	An absent base or unmatched site can yield empty bindings.
+src/typer/exports.rs	trait_member_receiver	owner exports	Builds the term receiver of the forwarder, using Unit if a path has no prefix value.
+src/typer/expr.rs	local_object_sub	delete	–
+src/typer/expr.rs	val_of_object	delete	–
+src/typer/expr.rs	result_leaks	owner escaping-references	Finds escaping local references in block results and their branches for avoidance.
+src/typer/expr.rs	result_parts	owner escaping-references	Supplies branch types and local singleton references for the escape check. Missing branch records give an empty list.
+src/typer/expr.rs	escapes_block	owner escaping-references	Finds local references in type components. A term with unfinished or absent info contributes no underlying type.
+src/typer/import_check.rs	path_stable	delete	Tests the applied result or recursively tests the path and declaration info. The applied branch rereads the result with an error-type fallback.
+src/typer/import_check.rs	info_stable	delete	Evaluates sig.ret after testing for clauses and type parameters. Replace this separate info-shape predicate.
+src/typer/import_check.rs	is_stable_member	delete	–
+src/typer/import_check.rs	is_stable_type	delete	–
+src/typer/import_check.rs	compiletime_applied	owner definitions	Identifies the compiletime type constructors whose applications can be stable.
+src/typer/import_check.rs	path_realizability	delete	Replace step-wise realizability with the typed prefix. Its applied branch rereads the result with an error-type fallback.
+src/typer/import_check.rs	prefix_realizability	delete	–
+src/typer/import_check.rs	term_realizability	delete	Uses the raw signature result of the term without prefix adaptation.
+src/typer/import_check.rs	realizability_of	delete	–
+src/typer/inline.rs	avoid_bindings	caller	Choose inline bindings to avoid. Replace the avoid_params walk.
+src/typer/inline.rs	subst_inline_tparams	caller	Keep the expansion bindings and redirects to parameter locals. Remove the separate alias specialization and receiver rebase passes.
+src/typer/inline.rs	seen_from_receiver_paths	caller	Provide the receiver paths of nested expansions to the shared map in expansion order.
+src/typer/loader/declared.rs	pickled_signature_seen	caller	Keep decoded signature inputs. Remove loader-local adaptation of those types.
+src/typer/loader/mod.rs	loaded_ctor_types_seen_from	caller	Keep the constructor parameter list. Obtain all its adapted types from the map.
+src/typer/loader/occurrences.rs	member_result_type	caller	Keep the loaded member selection. Remove the private receiver walk and error-type fallback.
+src/typer/loader/occurrences.rs	seen_from_receiver	delete	Returns the input result after the depth limit.
+src/typer/loader/types.rs	map_type_ref	caller	Keep decoding of type references. Remove local member reselection, inner-object prefix repair and class-reference fallback.
+src/typer/loader/types.rs	seen_from_inner_object_path	delete	–
+src/typer/loader/types.rs	path_singleton	caller	Keep decoding singleton paths. Replace the kind and result-only stability test with the full adapted info.
+src/typer/members.rs	member_sig_seen_from	caller	Obtain the full signature at the subclass prefix. Remove separate sig_in_subclass adaptation.
+src/typer/members.rs	sig_in_subclass	delete	Returns the unadapted signature if the base is absent.
+src/typer/members.rs	object_member_path	delete	–
+src/typer/members.rs	encloses	delete	A bounded owner walk can report false before reaching the owner.
+src/typer/members.rs	outer_seen_from	delete	–
+src/typer/members.rs	outer_subst	delete	Returns partial bindings when its bounded walk ends.
+src/typer/members.rs	enclosing_this	delete	–
+src/typer/members.rs	to_prefix	delete	The bounded enclosing walk can report no prefix.
+src/typer/members.rs	stable_root	delete	Stops following singleton aliases at the depth bound.
+src/typer/members.rs	class_param_projection	delete	Use argForParam and normalizedArgBounds over the actual class prefix.
+src/typer/members.rs	opened_member	caller	Keep opening recursive lookup results. Replace its local prefix fixup with the shared map.
+src/typer/members.rs	opened_rec	delete	–
+src/typer/members.rs	fix_members_through	delete	A missing selected member leaves the original type.
+src/typer/members.rs	fix_members_through_form	delete	–
+src/typer/members.rs	seen_from_outer_path	delete	–
+src/typer/members.rs	derived_match_alias	delete	–
+src/typer/members.rs	opaque_seen_from	delete	–
+src/typer/members.rs	derived_opaque	delete	–
+src/typer/members.rs	specialise_aliases	delete	–
+src/typer/members.rs	specialised_alias	delete	–
+src/typer/members.rs	member_bounds	delete	Missing member or declaration bounds give Nothing and Any.
+src/typer/members.rs	member_upper	delete	A cycle or exhausted depth can give Any.
+src/typer/members.rs	path_underlying	delete	–
+src/typer/members.rs	widen_type	delete	–
+src/typer/members.rs	widen_path	delete	–
+src/typer/members.rs	as_seen_from	delete	–
+src/typer/members.rs	own_seen_from	delete	–
+src/typer/members.rs	subst_paths_keeping	delete	Replace rebase with shared term-parameter substitution, preserving selected paths for reflection.
+src/typer/members.rs	subst_paths	delete	Replace rebase with term-parameter substitution through the shared map.
+src/typer/members.rs	approx_paths	caller	Keep the argument parameters to approximate. Remove rebase and its parallel member-variable policy.
+src/typer/members.rs	approx_member	delete	–
+src/typer/members.rs	refinement_sig	caller	Keep refinement signature access. Replace local binder reconstruction and fallback to old types for missing slots.
+src/typer/members.rs	rebind_tparams	delete	Absent bound entries supply Nothing and Any.
+src/typer/members.rs	rebase	delete	–
+src/typer/members.rs	rebase_retaining	delete	–
+src/typer/members.rs	rebase_form	delete	–
+src/typer/members.rs	rebase_in	delete	Missing enclosing-this or nested selection can keep t. A missing reselected type member falls back to a spelling-based identity or t.
+src/typer/members.rs	unresolved_member	delete	Replace identity built from rendered prefix and member names.
+src/typer/members.rs	self_type_derives	owner base-types	Computes class membership or a base instance through the whole receiver.
+src/typer/members.rs	projection_prefix	delete	–
+src/typer/members.rs	prefix_of	caller	Use the typed receiver. Remove path-versus-projection selection by refinement and class shape.
+src/typer/members.rs	path_of	caller	Read the typed expression. Remove cast-bit, pending-call, folded-path and outer-accessor tests.
+src/typer/members.rs	member_path	delete	–
+src/typer/members.rs	path_of_ref	caller	Resolve the reference. Remove the kind test and reading an absent signature as a non-contextual method.
+src/typer/members.rs	refinement_matches	caller	Keep signature matching. Replace local owner substitution.
+src/typer/overload.rs	seen_from_enclosing_outer	delete	–
+src/typer/overload.rs	owner_seen_from_enclosing	delete	–
+src/typer/pat.rs	widen_if_unstable	delete	–
+src/typer/pat.rs	widened_path	delete	–
+src/typer/resolve.rs	is_stable_path_member	delete	–
+src/typer/resolve.rs	singleton_type	caller	Type the singleton syntax. Replace local kind-based acceptance with the stability predicate.
+src/typer/resolve.rs	given_singleton	caller	Type the contextual application. Remove the special one-clause, one-parameter singleton test.
+src/typer/resolve.rs	type_path	caller	Resolve the named path. Remove kind-based decisions and tests of an optional signature.
+src/typer/resolve.rs	check_self_types	caller	Keep the parent conformance check. Replace the local owner substitution.
+src/typer/substitution.rs	seen_from_walked_receiver	caller	Pass the walked receiver to signature adaptation. Remove the separate owner-argument pass.
+src/typer/subtype.rs	declared_singleton	delete	–
+src/typer/subtype.rs	subst_approx	delete	Missing parameter variance defaults to 0. Replace the partial wildcard traversal with SubstApproxMap.
+src/typer/subtype.rs	subst_approx_form	delete	–
+src/typer/subtype.rs	merged_lub	owner comparer	Combines types using the receiver meet or result join.
+src/typer/subtype.rs	check_hygienic	caller	Keep the closure-result constraint. Obtain the parameter-free result from AvoidMap.
+src/typer/subtype.rs	avoid_params	delete	–
+src/typer/subtype.rs	avoid_params_form	delete	–
+src/typer/subtype.rs	derived_annotated	delete	–
+src/typer/subtype.rs	avoid_params_of	delete	A missing class-parameter variance defaults to zero.
+src/typer/subtype.rs	avoid_range	delete	–
+src/typer/subtype.rs	range_at	delete	–
+src/typer/subtype.rs	range_end	delete	–
+src/typer/subtype.rs	written_range	delete	–
+src/typer/subtype.rs	derived_applied_alias	delete	A missing variance defaults to zero when distributing argument ranges.
+src/typer/subtype.rs	nothing_and	delete	–
+src/typer/subtype.rs	eta_expand	owner type-application	Supplies the parameters and result of eta expansion. A missing higher-kinded parameter variance defaults to zero.
+src/typer/subtype.rs	seen_from_whole	caller	Keep selection of joint info from the whole receiver. Remove local per-instance adaptation.
+src/typer/subtype.rs	prefix_base_type	owner base-types	Computes class membership or a base instance through the whole receiver.
+src/typer/subtype.rs	met_instances	owner comparer	Supplies the meet of two instances. A missing parameter variance is read as zero.
+src/typer/subtype.rs	seen_from_instance	delete	A non-class base or arguments without a wildcard yield no adapted signature. Parameter/argument zip truncates to the shorter list.
+src/typer/subtype.rs	denot_info	caller	Keep joint or declared signature selection. Use the shared map for prefix dependence.
+src/typer/subtype.rs	member_info_on	caller	Keep the receiver and declaration. Remove private base-instance adaptation and the unadapted-signature fallback when the base is absent.
+src/typer/subtype.rs	renamed_info	caller	Supply the compared binders. Remove local renaming conditional on matching parameter and clause counts.
+src/typer/subtype.rs	renamed_bounds	caller	Compare bounds under shared binder substitution.
+src/typer/subtype.rs	owner_subst	delete	–
+src/typer/value_exports.rs	forwarded_type	caller	Resolve the export target. Remove local adaptation of its selected type.
+src/typer/value_exports.rs	forwarded_lambda_bounds	caller	Keep the exported type constructor. Remove the local freshening and adaptation of its parameter bounds.
+src/types.rs	map_retention	primitive	Map every type carried by a retention record, conserving its identity when unchanged.
+src/types.rs	subst_list	primitive	Substitute the supplied parameter bindings in a type list using its store’s retention mode.
+src/types.rs	subst_list_in	primitive	Substitute each list element and reuse the list if every element is unchanged.
+src/types.rs	subst	primitive	Substitute free type parameters by identity, respecting nested binders and retained forms.
+src/types.rs	subst_retaining	primitive	Apply structural parameter substitution including the retained form and its payload.
+src/types.rs	subst_in	primitive	Reconstruct types with supplied free-parameter replacements, masking parameters bound inside the type.
+src/types.rs	map_parts	primitive	Map direct type children, including refinement, match and retained children, conserving unchanged nodes.
+src/types.rs	subst_form	primitive	Substitute in the underlying type and retention record with the same bindings.
+src/types.rs	subst_rec_this	primitive	Open the recursive binder at the supplied depth, shifting references past the opened binder.
+src/types.rs	subst_rec_this_form	primitive	Open the same recursive binder in the underlying type and retained payload.
+src/types.rs	subst_refinement	primitive	Substitute refinement types, retaining their member names, kinds and term symbols.

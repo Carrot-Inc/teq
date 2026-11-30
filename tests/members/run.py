@@ -1,5 +1,6 @@
 """Run every member cell and hold the result to scalac and the pending list."""
 import argparse
+from collections import Counter
 import concurrent.futures
 import hashlib
 import json
@@ -13,7 +14,7 @@ import tempfile
 import time
 from pathlib import Path
 
-from corpus import CELL_SECONDS, EXPECTED, HEADER, ROOT, cases, legs, sources
+from corpus import ADAPTATION, CELL_SECONDS, EXPECTED, HEADER, ROOT, cases, legs, sources
 
 sys.path.insert(0, str(ROOT / "tests/board"))
 from dotty import comparable, difference as diagnostic_difference, scala_library
@@ -89,10 +90,10 @@ def difference(want, got):
         return f"wrong value: expected {want[2]!r}, got {output!r}"
 
 
-def execute(cmd, work, until, diagnostic_file=None):
+def execute(cmd, work, until, diagnostic_file=None, env=None):
     try:
         proc = subprocess.run(cmd, cwd=work, capture_output=True, text=True, errors="replace",
-                              timeout=max(0, until - time.monotonic()))
+                              timeout=max(0, until - time.monotonic()), env=env)
     except FileNotFoundError:
         if diagnostic_file:
             return "missing executable", [], ""
@@ -123,6 +124,57 @@ def execute(cmd, work, until, diagnostic_file=None):
     if proc.returncode:
         return f"wrong value: runtime exit {proc.returncode}", diags, ""
     return "accept", diags, proc.stdout
+
+
+WORKER_CASES = ("completion_min", "completion_warm")
+
+
+def compile_cell(cmd, work, deadline, diag, threads=None):
+    env = None
+    if threads is not None:
+        cmd += ["--threads", str(threads)]
+        env = {**os.environ, "TEQ_TYPER_THRESHOLD": "0"}
+    return execute(cmd, work, deadline, diag, env)
+
+
+def measure_workers(binary, work):
+    """Twelve eight-thread trials of each completion control: their answers, judged with the cells."""
+    trials = {}
+    for name in WORKER_CASES:
+        trials[name] = []
+        for i in range(12):
+            trial = work / f"{name}-8-{i}"
+            trial.mkdir()
+            diag = trial / "check.jsonl"
+            cmd = [binary, "compiler", "check", *sources(ADAPTATION / name)[1],
+                   "--no-cache", "--diagnostics", diag]
+            trials[name].append(compile_cell(cmd, trial, time.monotonic() + CELL_SECONDS, diag, 8))
+    return trials
+
+
+def note_of(want, why):
+    """A difference as a list line keeps it: its first line and scalac's record, by digest."""
+    digest = hashlib.sha256(json.dumps(want, separators=(",", ":")).encode()).hexdigest()[:8]
+    return f"{pending.clean(why.splitlines()[0])} [scalac {digest}]"
+
+
+def judge_workers(trials, records, listed):
+    """Every trial of the cold and the warm control held to its oracle as its cell is: scalac's answer, or the
+    difference its one-worker cell is listed with. How often each comes is printed, a diagnostic only."""
+    right = True
+    for name in WORKER_CASES:
+        key, answers = f"{name}/check", trials[name]
+        counts = Counter(answer[0] for answer in answers)
+        notes = [note_of(records[key], why) if (why := difference(records[key], answer)) else None
+                 for answer in answers]
+        as_listed = sum(note is not None and note == listed.get(key) for note in notes)
+        print(f"members: {name} --threads 8: {counts['accept']} accepted, {counts['refuse']} refused "
+              f"({notes.count(None)} as scalac, {as_listed} as listed)")
+        if wrong := [note for note in notes if note is not None and note != listed.get(key)]:
+            print(f"members: {name} --threads 8: {wrong[0]} ({len(wrong)} of {len(answers)} trials neither "
+                  f"scalac's answer nor the listed one)")
+            right = False
+    return right
 
 
 def observe(case, work, binary, jar):
@@ -159,7 +211,9 @@ def observe(case, work, binary, jar):
                 command = ["compiler", "build", "--target", target, "-o", dest]
                 if target == "js":
                     options += ["--std=scala-library" if leg == "js-library" else "--std=lean"]
-            status, diags, output = execute([binary, *command, *client, *options], work, deadline, diag)
+            threads = 1 if case.name in WORKER_CASES and leg == "check" else None
+            status, diags, output = compile_cell([binary, *command, *client, *options],
+                                                 work, deadline, diag, threads)
             if status == "accept" and leg not in ("check", "interp"):
                 if not dest.exists():
                     raise ValueError(f"build did not produce {dest.name}")
@@ -188,13 +242,17 @@ def collect(inventory, keys, tmp):
                 raise ValueError(f"{case.name}: harness failed: {e}") from e
     if results.keys() != keys:
         raise ValueError("incomplete harness run")
-    return results
+    return results, measure_workers(binary, Path(tmp))
 
 
 def suite(path, flags, relist, keep=None, observation=None):
     """Judge a run against the oracle at `path`. `keep` writes what the run observed; `observation` judges such a
     file instead of running a compiler (the self-test's planted oracles, judged against one collection)."""
     start = time.monotonic()
+    if not observation:
+        tables = subprocess.run([sys.executable, ROOT / "tests/members/adaptation/check_tables.py"], timeout=60)
+        if tables.returncode:
+            return tables.returncode
     inventory = cases()
     keys = {f"{c.name}/{leg}" for c in inventory for leg in legs(c)}
     records = read_records(path, keys)
@@ -202,26 +260,28 @@ def suite(path, flags, relist, keep=None, observation=None):
     scratch.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=scratch) as tmp:
         if observation:
-            results = {key: (tuple(answer), seconds)
-                       for key, (answer, seconds) in json.loads(observation.read_text()).items()}
-            if results.keys() != keys:
+            if not observation.is_file():
+                raise ValueError(f"no kept observation at {observation}: the run that keeps one did not end")
+            kept = json.loads(observation.read_text())
+            results = {key: (tuple(answer), seconds) for key, (answer, seconds) in kept["cells"].items()}
+            trials = {name: [tuple(answer) for answer in answers] for name, answers in kept["workers"].items()}
+            if results.keys() != keys or trials.keys() != set(WORKER_CASES):
                 raise ValueError(f"observation {observation} is not of this corpus")
         else:
-            results = collect(inventory, keys, tmp)
+            results, trials = collect(inventory, keys, tmp)
             if keep:
-                keep.write_text(json.dumps(results))
+                keep.write_text(json.dumps({"cells": results, "workers": trials}))
         refused = sum(records[f"{c.name}/check"][0] == "refuse" for c in inventory)
         passed = []
         listed = pending.read("members")
+        measured = judge_workers(trials, records, listed)
         changed = {}
         failing = set()
         with (Path(tmp) / "results").open("w") as f:
             for key, (answer, seconds) in sorted(results.items()):
                 want = records[key]
                 if why := difference(want, answer):
-                    record = json.dumps(want, separators=(",", ":")).encode()
-                    digest = hashlib.sha256(record).hexdigest()[:8]
-                    note = f"{pending.clean(why.splitlines()[0])} [scalac {digest}]"
+                    note = note_of(want, why)
                     print(f"fail {key}\t{note}", file=f)
                     failing.add(key)
                     if key in listed and listed[key] != note:
@@ -237,7 +297,7 @@ def suite(path, flags, relist, keep=None, observation=None):
         print(f"members: whole run {time.monotonic()-start:.1f}s")
         if missing := relist - (listed.keys() & failing):
             raise ValueError(f"cannot re-list a cell without a listed difference: {min(missing)}")
-        if replacements := relist & changed.keys():
+        if measured and (replacements := relist & changed.keys()):
             for key in sorted(replacements):
                 listed[key] = changed[key]
             pending.write("members", listed)
@@ -246,6 +306,8 @@ def suite(path, flags, relist, keep=None, observation=None):
         if stale := changed.keys() - relist:
             for key in sorted(stale):
                 print(f"listed: {key}\t{listed[key]}\nactual: {key}\t{changed[key]}")
+            return 1
+        if not measured:
             return 1
         return pending.main(["members", str(Path(tmp) / "results"), *flags])
 

@@ -3125,7 +3125,7 @@ piece_ran members-self
 # plant refused for its own reason, as the suite's last line names them.
 check "members: the self-test refuses every planted record, compiler, recorder and table" "$work/members-self.log" \
   eval 'timeout 600 tests/members/run.sh --self-test > "$work/members-self.log" 2>&1 &&
-    grep -q "^members self-test: missing rejected, .*, compiler and recorder plants passed$" "$work/members-self.log"'
+    grep -q "^members self-test: missing rejected, .*, compiler and recorder plants passed; ran [1-9][0-9]* record plants against one collection, [1-9][0-9]* compiler and recorder plants through their wrappers, [1-9][0-9]* table plants$" "$work/members-self.log"'
 fi
 if piece_has tail; then
 piece_ran tail

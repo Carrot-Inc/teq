@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import time
 
 from corpus import EXPECTED, HERE, ROOT
 
@@ -12,8 +13,11 @@ def compiler_plants(work):
     passing, listed = "outer_override_run_1", "extra_using_abstract"
     tests = work / "tests"
     suite = tests / "members"
-    for case in (passing, listed):
-        shutil.copytree(HERE / "cases" / case, suite / "cases" / case)
+    selected = (passing, listed, "method_info", "completion_min", "completion_warm")
+    for case in selected:
+        path = Path("cases" if case in (passing, listed) else "cases/adaptation") / case
+        shutil.copytree(HERE / path, suite / path)
+    (suite / "adaptation").symlink_to(HERE / "adaptation")
     for file in ("run.py", "run.sh", "capture.py", "corpus.py"):
         shutil.copy2(HERE / file, suite)
     for directory in ("support", "scala3-typing"):
@@ -24,23 +28,24 @@ def compiler_plants(work):
     (tests / "pending").mkdir()
     for path in (EXPECTED, ROOT / "tests/pending/members.txt", ROOT / "tests/board/suites/members.tsv"):
         lines = [s for s in path.read_text().splitlines() if s.startswith("#") or
-                 s.split("\t", 1)[0].split("/")[0] in (passing, listed)]
+                 s.split("\t", 1)[0].split("/")[0] in selected]
         (work / path.relative_to(ROOT)).write_text("\n".join(lines) + "\n")
 
     real = Path(os.environ.get("TEQ", ROOT / "target/release/teq")).resolve()
     outcomes = []
 
     def run(name, reason, *args, code=1, **env):
+        start = time.monotonic()
         proc = subprocess.run([suite / "run.sh", *args], cwd=work, text=True, stdout=subprocess.PIPE,
                               stderr=subprocess.STDOUT, timeout=100,
                               env={**os.environ, "TEQ": str(real), "REAL_TEQ": str(real), **env})
         ok = proc.returncode == code and reason in proc.stdout
         outcomes.append(ok)
-        print(f"{name}: {'ok' if ok else 'FAILED'} (exit {proc.returncode}, expected {reason!r})", flush=True)
+        print(f"{name}: {'ok' if ok else 'FAILED'} (exit {proc.returncode}, expected {reason!r}, {time.monotonic()-start:.1f}s)", flush=True)
         if not ok:
             print(proc.stdout.rstrip())
 
-    run("control", "5 pass, 5 fail as", code=0)
+    run("control", "6 pass, 7 fail as", code=0)
 
     def plant(case, leg, option, mode, reason, **env):
         run(f"{case}/{leg} {mode} {option}", reason, TEQ=str(HERE / "plant-teq.sh"), PLANT_CASE=case,
@@ -49,7 +54,7 @@ def compiler_plants(work):
     for mode, reason in (("panic", "panic"), ("signal", "signal SIGSEGV"), ("timeout", "timed out")):
         plant(listed, "check", "compiler check", mode, f"{listed}/check\t{reason}",
               **({"MEMBERS_CELL_SECONDS": "2"} if mode == "timeout" else {}))
-    run("missing binary", "missing executable", TEQ=str(work / "missing-teq"))
+    run("missing binary", f"{listed}/check\tmissing executable", TEQ=str(work / "missing-teq"))
     for case in (passing, listed):
         for mode, reason in (("error-zero", "inconsistent diagnostic exit 0"),
                              ("silent-one", "compiler exited 1 without a diagnostic")):
@@ -71,21 +76,48 @@ def compiler_plants(work):
             **({"TEQ": str(HERE / "plant-teq.sh"), "PLANT_CASE": passing, "PLANT_MODE": "panic",
                 "PLANT_OPTION": "interp"} if mode == "no-oracle" else {}))
 
-    lines = records.read_text().splitlines()
-    for i, line in enumerate(lines):
-        f = line.split("\t")
-        if f[:2] == [listed, "check"]:
-            diagnostics = json.loads(f[3])
-            diagnostics[0][4].append("changed oracle message")
-            f[3] = json.dumps(diagnostics)
-            lines[i] = "\t".join(f)
-    changed = work / "changed.tsv"
-    changed.write_text("\n".join(lines) + "\n")
-    run("changed listed oracle", f"{listed}/check\twrong acceptance", "--records", changed)
+    # A planted oracle judged against a collection that no run kept fails by name.
+    oracle = work / "observation-oracle.tsv"
+    oracle.write_bytes(records.read_bytes())
+    run("observation never kept", "no kept observation at", "--records", oracle, "--observation",
+        work / "never-kept.json")
+
+    for bound_case, kind in ((listed, "wrong acceptance"), ("method_info", "wrong refusal")):
+        lines = records.read_text().splitlines()
+        for i, line in enumerate(lines):
+            f = line.split("\t")
+            if f[:2] == [bound_case, "check"]:
+                diagnostics = json.loads(f[3])
+                diagnostics[0][4].append("changed oracle message")
+                f[3] = json.dumps(diagnostics)
+                lines[i] = "\t".join(f)
+        changed = work / "changed.tsv"
+        changed.write_text("\n".join(lines) + "\n")
+        run("changed listed oracle", f"{bound_case}/check\t{kind}", "--records", changed)
 
     for leg, option in (("check", "compiler check"), ("interp", "interp"), ("js-lean", "--std=lean"),
                         ("js-library", "--std=scala-library"), ("jvm", "--target jvm")):
         plant(passing, leg, option, "panic", f"{passing}/{leg}\tpanic")
+
+    # The adaptation review's wrapper (owner-shared/reviews/code-rules-adaptation-tests.md): every warm trial at eight
+    # threads refused with a diagnostic, an ordinary status the controls once counted without its oracle.
+    refusing = work / "refusing-teq"
+    refusing.write_text("""#!/usr/bin/env python3
+import json, os, sys
+from pathlib import Path
+a = sys.argv[1:]
+if any('/completion_warm/' in s for s in a) and '--threads' in a and a[a.index('--threads')+1] == '8':
+    Path(a[a.index('--diagnostics')+1]).write_text(json.dumps({'severity':'error','file':'Main.scala','line':2,'col':1,'message':'planted warm-control refusal'})+'\\n')
+    sys.exit(1)
+os.execv(os.environ['REAL_TEQ'], [os.environ['REAL_TEQ'], *a])
+""")
+    refusing.chmod(0o755)
+    run("warm control refused at eight threads", "completion_warm --threads 8: wrong refusal", TEQ=str(refusing))
+
+    plant("completion_min", "check", "--threads 1", "panic", "completion_min/check\tpanic")
+    plant("completion_warm", "check", "--threads 1", "panic", "completion_warm/check\tpanic")
+    for case in ("completion_min", "completion_warm"):
+        plant(case, "worker", "--threads 8", "panic", f"{case} --threads 8: panic")
 
     fake = work / "scala-cli"
     original = records.read_bytes()
@@ -109,4 +141,4 @@ BOX
         if records.read_bytes() != original:
             print("FAILED: recorder published a changed oracle")
             outcomes.append(False)
-    return all(outcomes)
+    return outcomes
