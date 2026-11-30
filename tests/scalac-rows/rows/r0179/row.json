@@ -1,0 +1,9 @@
+{
+  "options": [
+    "-Wunused:locals",
+    "-Werror"
+  ],
+  "library": null,
+  "main": "Main",
+  "args": []
+}

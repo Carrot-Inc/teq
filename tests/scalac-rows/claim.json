@@ -1,0 +1,47 @@
+{
+  "rows imported": 223,
+  "rows left out": 12,
+  "no oracle": 18,
+  "cells": 856,
+  "equal": 89,
+  "listed": 767,
+  "by kind": {
+    "refusal": {
+      "cells": 200,
+      "equal": 0,
+      "listed": 200
+    },
+    "value": {
+      "cells": 532,
+      "equal": 89,
+      "listed": 443
+    },
+    "warning": {
+      "cells": 124,
+      "equal": 0,
+      "listed": 124
+    }
+  },
+  "by target": {
+    "interp": {
+      "cells": 214,
+      "equal": 20,
+      "listed": 194
+    },
+    "js-lean": {
+      "cells": 214,
+      "equal": 21,
+      "listed": 193
+    },
+    "js-sl": {
+      "cells": 214,
+      "equal": 23,
+      "listed": 191
+    },
+    "jvm": {
+      "cells": 214,
+      "equal": 25,
+      "listed": 189
+    }
+  }
+}

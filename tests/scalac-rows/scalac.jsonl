@@ -1,0 +1,447 @@
+{"format":1,"scalac":"3.8.4","generator":"7478186ada6eaf5307fa16516cb1a772c76a6ba5eb0d6b7c82d971809949fe99"}
+{"id":"r0001","platform":"jvm","kind":"value","exit":0,"stdout":"nested\n","error":null,"warnings":[],"exception":null}
+{"id":"r0001","platform":"js","kind":"value","exit":0,"stdout":"nested\n","error":null,"warnings":[],"exception":null}
+{"id":"r0002","platform":"jvm","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0002","platform":"js","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0003","platform":"jvm","kind":"value","exit":0,"stdout":"public int[][] H.id(int[][])\n","error":null,"warnings":[],"exception":null}
+{"id":"r0003","platform":"js","unavailable":"a row of jvm alone, as its row.json declares"}
+{"id":"r0004","platform":"jvm","kind":"value","exit":0,"stdout":"9\n","error":null,"warnings":[],"exception":null}
+{"id":"r0004","platform":"js","kind":"value","exit":0,"stdout":"9\n","error":null,"warnings":[],"exception":null}
+{"id":"r0005","platform":"jvm","kind":"value","exit":0,"stdout":"probe.P: [private copy$default$1[], private copy[int]]\nprobe.P$: [private apply[int]]\n","error":null,"warnings":[],"exception":null}
+{"id":"r0005","platform":"js","unavailable":"a row of jvm alone, as its row.json declares"}
+{"id":"r0006","platform":"jvm","kind":"value","exit":0,"stdout":"probe.P: [private copy$default$1[], private copy[int]]\nprobe.P$: [private apply[int]]\n","error":null,"warnings":[],"exception":null}
+{"id":"r0006","platform":"js","unavailable":"a row of jvm alone, as its row.json declares"}
+{"id":"r0007","platform":"jvm","kind":"value","exit":0,"stdout":"probe.A: []\nprobe.A$: []\n","error":null,"warnings":[],"exception":null}
+{"id":"r0007","platform":"js","unavailable":"a row of jvm alone, as its row.json declares"}
+{"id":"r0008","platform":"jvm","kind":"value","exit":0,"stdout":"probe.R: [apply, fromProduct]\nprobe.R$: [apply, fromProduct]\n","error":null,"warnings":[],"exception":null}
+{"id":"r0008","platform":"js","unavailable":"a row of jvm alone, as its row.json declares"}
+{"id":"r0009","platform":"jvm","kind":"value","exit":0,"stdout":"probe.A: []\nprobe.A$: []\n","error":null,"warnings":[],"exception":null}
+{"id":"r0009","platform":"js","unavailable":"a row of jvm alone, as its row.json declares"}
+{"id":"r0010","platform":"jvm","kind":"value","exit":0,"stdout":"probe.A: []\nprobe.A$: []\n","error":null,"warnings":[],"exception":null}
+{"id":"r0010","platform":"js","unavailable":"a row of jvm alone, as its row.json declares"}
+{"id":"r0011","platform":"jvm","kind":"value","exit":0,"stdout":"trait\nown\n","error":null,"warnings":[],"exception":null}
+{"id":"r0011","platform":"js","kind":"value","exit":0,"stdout":"trait\nown\n","error":null,"warnings":[],"exception":null}
+{"id":"r0012","platform":"jvm","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0012","platform":"js","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0013","platform":"jvm","kind":"value","exit":0,"stdout":"true\n","error":null,"warnings":[],"exception":null}
+{"id":"r0013","platform":"js","kind":"value","exit":0,"stdout":"true\n","error":null,"warnings":[],"exception":null}
+{"id":"r0014","platform":"jvm","kind":"value","exit":0,"stdout":"true\nfalse\n","error":null,"warnings":[],"exception":null}
+{"id":"r0014","platform":"js","kind":"value","exit":0,"stdout":"true\nfalse\n","error":null,"warnings":[],"exception":null}
+{"id":"r0015","platform":"jvm","kind":"value","exit":0,"stdout":"scala.collection.immutable.ArraySeq$ofInt\n","error":null,"warnings":[],"exception":null}
+{"id":"r0015","platform":"js","kind":"value","exit":0,"stdout":"scala.scalajs.runtime.WrappedVarArgs\n","error":null,"warnings":[],"exception":null}
+{"id":"r0016","platform":"jvm","kind":"value","exit":0,"stdout":"A$$B\n","error":null,"warnings":[],"exception":null}
+{"id":"r0016","platform":"js","kind":"value","exit":0,"stdout":"A$$B\n","error":null,"warnings":[],"exception":null}
+{"id":"r0017","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"FoldValue.scala","line":2,"col":7,"text":"Platform restriction: a parameter list's length cannot exceed 254.","lines":["Platform restriction: a parameter list's length cannot exceed 254."]},"warnings":[],"exception":null}
+{"id":"r0017","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"FoldValue.scala","line":2,"col":7,"text":"Platform restriction: a parameter list's length cannot exceed 254.","lines":["Platform restriction: a parameter list's length cannot exceed 254."]},"warnings":[],"exception":null}
+{"id":"r0018","platform":"jvm","kind":"value","exit":0,"stdout":"1\nvalue\n","error":null,"warnings":[],"exception":null}
+{"id":"r0018","platform":"js","unavailable":"a row of jvm alone, as its row.json declares"}
+{"id":"r0019","platform":"jvm","kind":"value","exit":0,"stdout":"Ᲊ\n","error":null,"warnings":[],"exception":null}
+{"id":"r0019","platform":"js","kind":"value","exit":0,"stdout":"Ᲊ\n","error":null,"warnings":[],"exception":null}
+{"id":"r0020","platform":"jvm","kind":"value","exit":0,"stdout":"true\n","error":null,"warnings":[],"exception":null}
+{"id":"r0020","platform":"js","unavailable":"a row of jvm alone, as its row.json declares"}
+{"id":"r0021","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[{"code":null,"file":"vc-qualified.scala","line":5,"col":18,"text":"pattern's type (Keys.key : V) is more specialized than the right hand side expression's type V","lines":["pattern's type (Keys.key : V) is more specialized than the right hand side expression's type V","","If the narrowing is intentional, this can be communicated by adding `.runtimeChecked` after the expression,","which may result in a MatchError at runtime.","This patch can be rewritten automatically under -rewrite -source 3.8-migration."]}],"exception":null}
+{"id":"r0021","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[{"code":null,"file":"vc-qualified.scala","line":5,"col":18,"text":"pattern's type (Keys.key : V) is more specialized than the right hand side expression's type V","lines":["pattern's type (Keys.key : V) is more specialized than the right hand side expression's type V","","If the narrowing is intentional, this can be communicated by adding `.runtimeChecked` after the expression,","which may result in a MatchError at runtime.","This patch can be rewritten automatically under -rewrite -source 3.8-migration."]}],"exception":null}
+{"id":"r0022","platform":"jvm","kind":"value","exit":0,"stdout":"false\nfalse\n","error":null,"warnings":[],"exception":null}
+{"id":"r0022","platform":"js","kind":"value","exit":0,"stdout":"true\ntrue\n","error":null,"warnings":[],"exception":null}
+{"id":"r0023","platform":"jvm","kind":"value","exit":0,"stdout":"false\nfalse\n","error":null,"warnings":[],"exception":null}
+{"id":"r0023","platform":"js","kind":"value","exit":0,"stdout":"true\ntrue\n","error":null,"warnings":[],"exception":null}
+{"id":"r0024","platform":"jvm","kind":"value","exit":0,"stdout":"done\n","error":null,"warnings":[],"exception":null}
+{"id":"r0024","platform":"js","kind":"value","exit":0,"stdout":"done\n","error":null,"warnings":[],"exception":null}
+{"id":"r0025","platform":"jvm","kind":"value","exit":0,"stdout":"iterator\nget0\nget1\n0\n","error":null,"warnings":[],"exception":null}
+{"id":"r0025","platform":"js","kind":"value","exit":0,"stdout":"iterator\nget0\nget1\n0\n","error":null,"warnings":[],"exception":null}
+{"id":"r0026","platform":"jvm","kind":"value","exit":0,"stdout":"false\n","error":null,"warnings":[],"exception":null}
+{"id":"r0026","platform":"js","kind":"value","exit":0,"stdout":"false\n","error":null,"warnings":[],"exception":null}
+{"id":"r0027","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E058","file":"self-path2.scala","line":1,"col":64,"text":"illegal inheritance: self type O.this.C {...} of anonymous class O.this.C {...} does not conform to self type O.this.T","lines":["illegal inheritance: self type O.this.C {...} of anonymous class O.this.C {...} does not conform to self type O.this.T","of parent class C"]},"warnings":[{"code":"E129","file":"self-path2.scala","line":1,"col":64,"text":"A pure expression does nothing in statement position","lines":["A pure expression does nothing in statement position"]}],"exception":null}
+{"id":"r0027","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E058","file":"self-path2.scala","line":1,"col":64,"text":"illegal inheritance: self type O.this.C {...} of anonymous class O.this.C {...} does not conform to self type O.this.T","lines":["illegal inheritance: self type O.this.C {...} of anonymous class O.this.C {...} does not conform to self type O.this.T","of parent class C"]},"warnings":[{"code":"E129","file":"self-path2.scala","line":1,"col":64,"text":"A pure expression does nothing in statement position","lines":["A pure expression does nothing in statement position"]}],"exception":null}
+{"id":"r0028","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E081","file":"sam-sealed.scala","line":2,"col":38,"text":"Missing parameter type","lines":["Missing parameter type","","I could not infer the type of the parameter x","Expected type for the whole anonymous function:","A"]},"warnings":[],"exception":null}
+{"id":"r0028","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E081","file":"sam-sealed.scala","line":2,"col":38,"text":"Missing parameter type","lines":["Missing parameter type","","I could not infer the type of the parameter x","Expected type for the whole anonymous function:","A"]},"warnings":[],"exception":null}
+{"id":"r0029","platform":"jvm","kind":"value","exit":0,"stdout":"3\n","error":null,"warnings":[],"exception":null}
+{"id":"r0029","platform":"js","kind":"value","exit":0,"stdout":"3\n","error":null,"warnings":[],"exception":null}
+{"id":"r0030","platform":"jvm","kind":"value","exit":0,"stdout":"3\n","error":null,"warnings":[],"exception":null}
+{"id":"r0030","platform":"js","kind":"value","exit":0,"stdout":"3\n","error":null,"warnings":[],"exception":null}
+{"id":"r0031","platform":"jvm","kind":"value","exit":0,"stdout":"accepted\n","error":null,"warnings":[],"exception":null}
+{"id":"r0031","platform":"js","kind":"value","exit":0,"stdout":"accepted\n","error":null,"warnings":[],"exception":null}
+{"id":"r0032","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0032","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0033","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E040","file":"kw-macro.scala","line":1,"col":31,"text":"an identifier expected, but 'macro' found","lines":["an identifier expected, but 'macro' found"]},"warnings":[],"exception":null}
+{"id":"r0033","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E040","file":"kw-macro.scala","line":1,"col":31,"text":"an identifier expected, but 'macro' found","lines":["an identifier expected, but 'macro' found"]},"warnings":[],"exception":null}
+{"id":"r0034","platform":"jvm","kind":"value","exit":0,"stdout":"class java.lang.String cannot be cast to class [I (java.lang.String and [I are in module java.base of loader 'bootstrap')\n","error":null,"warnings":[],"exception":null}
+{"id":"r0034","platform":"js","kind":"value","exit":1,"stdout":"","error":null,"warnings":[],"exception":"org.scalajs.linker.runtime.UndefinedBehaviorError"}
+{"id":"r0035","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0035","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0036","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E057","file":"poly.scala","line":3,"col":12,"text":"Type argument Int does not conform to upper bound String","lines":["Type argument Int does not conform to upper bound String"]},"warnings":[],"exception":null}
+{"id":"r0036","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E057","file":"poly.scala","line":3,"col":12,"text":"Type argument Int does not conform to upper bound String","lines":["Type argument Int does not conform to upper bound String"]},"warnings":[],"exception":null}
+{"id":"r0037","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"super.scala","line":1,"col":26,"text":"method hashCode in class Any does not take type parameters","lines":["method hashCode in class Any does not take type parameters"]},"warnings":[],"exception":null}
+{"id":"r0037","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"super.scala","line":1,"col":26,"text":"method hashCode in class Any does not take type parameters","lines":["method hashCode in class Any does not take type parameters"]},"warnings":[],"exception":null}
+{"id":"r0038","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E178","file":"summoner2.scala","line":4,"col":15,"text":"missing argument list for constructor Box in class Box","lines":["missing argument list for constructor Box in class Box","","def <init>[A](x: A): Box[A]","","where:    A is a type variable"]},"warnings":[],"exception":null}
+{"id":"r0038","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E178","file":"summoner2.scala","line":4,"col":15,"text":"missing argument list for constructor Box in class Box","lines":["missing argument list for constructor Box in class Box","","def <init>[A](x: A): Box[A]","","where:    A is a type variable"]},"warnings":[],"exception":null}
+{"id":"r0039","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"eta.scala","line":3,"col":23,"text":"Found:    (Int, Int) => Int","lines":["Found:    (Int, Int) => Int","Required: Int => Int"]},"warnings":[],"exception":null}
+{"id":"r0039","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"eta.scala","line":3,"col":23,"text":"Found:    (Int, Int) => Int","lines":["Found:    (Int, Int) => Int","Required: Int => Int"]},"warnings":[],"exception":null}
+{"id":"r0040","platform":"jvm","kind":"value","exit":0,"stdout":"make\nready\n4\n6\n","error":null,"warnings":[],"exception":null}
+{"id":"r0040","platform":"js","kind":"value","exit":0,"stdout":"make\nready\n4\n6\n","error":null,"warnings":[],"exception":null}
+{"id":"r0041","platform":"jvm","kind":"value","exit":0,"stdout":"int\n","error":null,"warnings":[],"exception":null}
+{"id":"r0041","platform":"js","kind":"value","exit":0,"stdout":"int\n","error":null,"warnings":[],"exception":null}
+{"id":"r0042","platform":"jvm","kind":"value","exit":0,"stdout":"int\n","error":null,"warnings":[],"exception":null}
+{"id":"r0042","platform":"js","kind":"value","exit":0,"stdout":"int\n","error":null,"warnings":[],"exception":null}
+{"id":"r0043","platform":"jvm","kind":"value","exit":0,"stdout":"true\n","error":null,"warnings":[],"exception":null}
+{"id":"r0043","platform":"js","kind":"value","exit":0,"stdout":"true\n","error":null,"warnings":[],"exception":null}
+{"id":"r0044","platform":"jvm","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0044","platform":"js","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0045","platform":"jvm","kind":"value","exit":0,"stdout":"make\nA\n","error":null,"warnings":[],"exception":null}
+{"id":"r0045","platform":"js","kind":"value","exit":0,"stdout":"make\nA\n","error":null,"warnings":[],"exception":null}
+{"id":"r0046","platform":"jvm","kind":"value","exit":0,"stdout":"true\n","error":null,"warnings":[],"exception":null}
+{"id":"r0046","platform":"js","kind":"value","exit":0,"stdout":"true\n","error":null,"warnings":[],"exception":null}
+{"id":"r0047","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E008","file":"ambiguous.scala","line":4,"col":34,"text":"value pick is not a member of Int.","lines":["value pick is not a member of Int.","An extension method was tried, but could not be fully constructed:","","pick(1)","","failed with:","","Ambiguous overload. The overloaded alternatives of method pick with types","(x: Int)(y: List[Int]): String","(x: Int)(y: String): String","both match arguments ((1 : Int))(Null)"]},"warnings":[],"exception":null}
+{"id":"r0047","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E008","file":"ambiguous.scala","line":4,"col":34,"text":"value pick is not a member of Int.","lines":["value pick is not a member of Int.","An extension method was tried, but could not be fully constructed:","","pick(1)","","failed with:","","Ambiguous overload. The overloaded alternatives of method pick with types","(x: Int)(y: List[Int]): String","(x: Int)(y: String): String","both match arguments ((1 : Int))(Null)"]},"warnings":[],"exception":null}
+{"id":"r0048","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E008","file":"givenambiguous.scala","line":6,"col":34,"text":"value pick is not a member of Int.","lines":["value pick is not a member of Int.","Extension methods were tried, but the search failed with:","","Ambiguous overload. The overloaded alternatives of method pick in trait Ops with types","(x: Int)(y: List[Int]): String","(x: Int)(y: String): String","both match arguments ((1 : Int))(Null)"]},"warnings":[],"exception":null}
+{"id":"r0048","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E008","file":"givenambiguous.scala","line":6,"col":34,"text":"value pick is not a member of Int.","lines":["value pick is not a member of Int.","Extension methods were tried, but the search failed with:","","Ambiguous overload. The overloaded alternatives of method pick in trait Ops with types","(x: Int)(y: List[Int]): String","(x: Int)(y: String): String","both match arguments ((1 : Int))(Null)"]},"warnings":[],"exception":null}
+{"id":"r0049","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E100","file":"nullary.scala","line":3,"col":19,"text":"method toString must be called with () argument","lines":["method toString must be called with () argument"]},"warnings":[],"exception":null}
+{"id":"r0049","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E100","file":"nullary.scala","line":3,"col":19,"text":"method toString must be called with () argument","lines":["method toString must be called with () argument"]},"warnings":[],"exception":null}
+{"id":"r0050","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E057","file":"head.scala","line":1,"col":48,"text":"Type argument Tuple1[String] does not conform to lower bound (Int, String)","lines":["Type argument Tuple1[String] does not conform to lower bound (Int, String)"]},"warnings":[],"exception":null}
+{"id":"r0050","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E057","file":"head.scala","line":1,"col":48,"text":"Type argument Tuple1[String] does not conform to lower bound (Int, String)","lines":["Type argument Tuple1[String] does not conform to lower bound (Int, String)"]},"warnings":[],"exception":null}
+{"id":"r0051","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"notupling.scala","line":3,"col":36,"text":"Found:    (1 : Int)","lines":["Found:    (1 : Int)","Required: (Int, Int)"]},"warnings":[],"exception":null}
+{"id":"r0051","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"notupling.scala","line":3,"col":36,"text":"Found:    (1 : Int)","lines":["Found:    (1 : Int)","Required: (Int, Int)"]},"warnings":[],"exception":null}
+{"id":"r0052","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E006","file":"arity23.scala","line":1,"col":10,"text":"Not found: type Tuple23 - did you mean Tuple13? or perhaps Tuple13.type or Tuple2.type or Tuple2?","lines":["Not found: type Tuple23 - did you mean Tuple13? or perhaps Tuple13.type or Tuple2.type or Tuple2?"]},"warnings":[],"exception":null}
+{"id":"r0052","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E006","file":"arity23.scala","line":1,"col":10,"text":"Not found: type Tuple23 - did you mean Tuple13.type? or perhaps Tuple13 or Tuple2.type or Tuple2?","lines":["Not found: type Tuple23 - did you mean Tuple13.type? or perhaps Tuple13 or Tuple2.type or Tuple2?"]},"warnings":[],"exception":null}
+{"id":"r0053","platform":"jvm","kind":"value","exit":0,"stdout":"0\n","error":null,"warnings":[],"exception":null}
+{"id":"r0053","platform":"js","kind":"value","exit":0,"stdout":"0\n","error":null,"warnings":[],"exception":null}
+{"id":"r0054","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E039","file":"unnamed.scala","line":2,"col":21,"text":"forward reference to f (defined on line 3) extends over the definition of unnamed$x (on line 2)","lines":["forward reference to f (defined on line 3) extends over the definition of unnamed$x (on line 2)"]},"warnings":[],"exception":null}
+{"id":"r0054","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E039","file":"unnamed.scala","line":2,"col":21,"text":"forward reference to f (defined on line 3) extends over the definition of unnamed$x (on line 2)","lines":["forward reference to f (defined on line 3) extends over the definition of unnamed$x (on line 2)"]},"warnings":[],"exception":null}
+{"id":"r0055","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E039","file":"forward_if.scala","line":3,"col":22,"text":"forward reference to f (defined on line 4) extends over the definition of x (on line 3)","lines":["forward reference to f (defined on line 4) extends over the definition of x (on line 3)"]},"warnings":[],"exception":null}
+{"id":"r0055","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E039","file":"forward_if.scala","line":3,"col":22,"text":"forward reference to f (defined on line 4) extends over the definition of x (on line 3)","lines":["forward reference to f (defined on line 4) extends over the definition of x (on line 3)"]},"warnings":[],"exception":null}
+{"id":"r0056","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"array_length.scala","line":1,"col":52,"text":"Found:    (\"3\" : String)","lines":["Found:    (\"3\" : String)","Required: Int"]},"warnings":[],"exception":null}
+{"id":"r0056","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"array_length.scala","line":1,"col":52,"text":"Found:    (\"3\" : String)","lines":["Found:    (\"3\" : String)","Required: Int"]},"warnings":[],"exception":null}
+{"id":"r0057","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0057","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0058","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0058","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0059","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"hk_bound_unused.scala","line":1,"col":36,"text":"Found:    Option[Int]","lines":["Found:    Option[Int]","Required: <? <: List[Int]>"]},"warnings":[],"exception":null}
+{"id":"r0059","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"hk_bound_unused.scala","line":1,"col":36,"text":"Found:    Option[Int]","lines":["Found:    Option[Int]","Required: <? <: List[Int]>"]},"warnings":[],"exception":null}
+{"id":"r0060","platform":"jvm","kind":"value","exit":0,"stdout":"effect\n7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0060","platform":"js","kind":"value","exit":0,"stdout":"effect\n7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0061","platform":"jvm","kind":"value","exit":0,"stdout":"effect\n7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0061","platform":"js","kind":"value","exit":0,"stdout":"effect\n7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0062","platform":"jvm","kind":"value","exit":0,"stdout":"97\n","error":null,"warnings":[],"exception":null}
+{"id":"r0062","platform":"js","kind":"value","exit":0,"stdout":"97\n","error":null,"warnings":[],"exception":null}
+{"id":"r0063","platform":"jvm","kind":"value","exit":0,"stdout":"10\n","error":null,"warnings":[],"exception":null}
+{"id":"r0063","platform":"js","kind":"value","exit":0,"stdout":"10\n","error":null,"warnings":[],"exception":null}
+{"id":"r0064","platform":"jvm","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0064","platform":"js","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0065","platform":"jvm","kind":"value","exit":0,"stdout":"true\ntrue\n","error":null,"warnings":[],"exception":null}
+{"id":"r0065","platform":"js","kind":"value","exit":0,"stdout":"true\ntrue\n","error":null,"warnings":[],"exception":null}
+{"id":"r0066","platform":"jvm","kind":"value","exit":0,"stdout":"true\n","error":null,"warnings":[],"exception":null}
+{"id":"r0066","platform":"js","kind":"value","exit":0,"stdout":"true\n","error":null,"warnings":[],"exception":null}
+{"id":"r0067","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0067","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0068","platform":"jvm","kind":"value","exit":0,"stdout":"0\n0\n0.0\n","error":null,"warnings":[],"exception":null}
+{"id":"r0068","platform":"js","kind":"value","exit":0,"stdout":"0\n0\n0\n","error":null,"warnings":[],"exception":null}
+{"id":"r0069","platform":"jvm","kind":"value","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0069","platform":"js","kind":"value","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0070","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E172","file":"Main.scala","line":9,"col":11,"text":"Ambiguous given instances: both given instance b and given instance a match type ValueOf[t]","lines":["Ambiguous given instances: both given instance b and given instance a match type ValueOf[t]","-----------------------------------------------------------------------------","Inline stack trace","- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -","This location contains code that was inlined from Main.scala:3","^^^^^^^^^^"]},"warnings":[],"exception":null}
+{"id":"r0070","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E172","file":"Main.scala","line":9,"col":11,"text":"Ambiguous given instances: both given instance b and given instance a match type ValueOf[t]","lines":["Ambiguous given instances: both given instance b and given instance a match type ValueOf[t]","-----------------------------------------------------------------------------","Inline stack trace","- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -","This location contains code that was inlined from Main.scala:3","^^^^^^^^^^"]},"warnings":[],"exception":null}
+{"id":"r0071","platform":"jvm","kind":"value","exit":0,"stdout":"other\n","error":null,"warnings":[{"code":"E129","file":"Main.scala","line":11,"col":33,"text":"A pure expression does nothing in statement position","lines":["A pure expression does nothing in statement position","----------------------------------------------------------------------------","Inline stack trace","- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -","This location contains code that was inlined from Main.scala:4"]}],"exception":null}
+{"id":"r0071","platform":"js","kind":"value","exit":0,"stdout":"other\n","error":null,"warnings":[{"code":"E129","file":"Main.scala","line":11,"col":33,"text":"A pure expression does nothing in statement position","lines":["A pure expression does nothing in statement position","----------------------------------------------------------------------------","Inline stack trace","- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -","This location contains code that was inlined from Main.scala:4"]}],"exception":null}
+{"id":"r0072","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"Main.scala","line":12,"col":33,"text":"cannot reduce inline match with","lines":["cannot reduce inline match with","scrutinee:  Box.apply(3) : Box","patterns :  case Box(x @ _)","----------------------------------------------------------------------------","Inline stack trace","- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -","This location contains code that was inlined from Main.scala:10","^"]},"warnings":[{"code":"E129","file":"Main.scala","line":12,"col":33,"text":"A pure expression does nothing in statement position","lines":["A pure expression does nothing in statement position","----------------------------------------------------------------------------","Inline stack trace","- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -","This location contains code that was inlined from Main.scala:6"]}],"exception":null}
+{"id":"r0072","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"Main.scala","line":12,"col":33,"text":"cannot reduce inline match with","lines":["cannot reduce inline match with","scrutinee:  Box.apply(3) : Box","patterns :  case Box(x @ _)","----------------------------------------------------------------------------","Inline stack trace","- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -","This location contains code that was inlined from Main.scala:10","^"]},"warnings":[{"code":"E129","file":"Main.scala","line":12,"col":33,"text":"A pure expression does nothing in statement position","lines":["A pure expression does nothing in statement position","----------------------------------------------------------------------------","Inline stack trace","- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -","This location contains code that was inlined from Main.scala:6"]}],"exception":null}
+{"id":"r0073","platform":"jvm","kind":"value","exit":0,"stdout":"Some(1)\n","error":null,"warnings":[],"exception":null}
+{"id":"r0073","platform":"js","kind":"value","exit":0,"stdout":"Some(1)\n","error":null,"warnings":[],"exception":null}
+{"id":"r0074","platform":"jvm","kind":"value","exit":0,"stdout":"-2147483648\n","error":null,"warnings":[],"exception":null}
+{"id":"r0074","platform":"js","kind":"value","exit":0,"stdout":"-2147483648\n","error":null,"warnings":[],"exception":null}
+{"id":"r0075","platform":"jvm","kind":"value","exit":0,"stdout":"31\n","error":null,"warnings":[],"exception":null}
+{"id":"r0075","platform":"js","kind":"value","exit":0,"stdout":"31\n","error":null,"warnings":[],"exception":null}
+{"id":"r0076","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"Main.scala","line":2,"col":33,"text":"`uninitialized` can only be used as the right hand side of a mutable field definition","lines":["`uninitialized` can only be used as the right hand side of a mutable field definition"]},"warnings":[],"exception":null}
+{"id":"r0076","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"Main.scala","line":2,"col":33,"text":"`uninitialized` can only be used as the right hand side of a mutable field definition","lines":["`uninitialized` can only be used as the right hand side of a mutable field definition"]},"warnings":[],"exception":null}
+{"id":"r0077","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E008","file":"Main.scala","line":1,"col":35,"text":"value *: is not a member of Unit","lines":["value *: is not a member of Unit"]},"warnings":[],"exception":null}
+{"id":"r0077","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E008","file":"Main.scala","line":1,"col":35,"text":"value *: is not a member of Unit","lines":["value *: is not a member of Unit"]},"warnings":[],"exception":null}
+{"id":"r0078","platform":"jvm","kind":"value","exit":0,"stdout":"multi(x)(3)\n","error":null,"warnings":[],"exception":null}
+{"id":"r0078","platform":"js","kind":"value","exit":0,"stdout":"multi(x)(3)\n","error":null,"warnings":[],"exception":null}
+{"id":"r0079","platform":"jvm","kind":"value","exit":0,"stdout":"1.0E20d\n","error":null,"warnings":[],"exception":null}
+{"id":"r0079","platform":"js","kind":"value","exit":0,"stdout":"1.0E20d\n","error":null,"warnings":[],"exception":null}
+{"id":"r0080","platform":"jvm","kind":"value","exit":0,"stdout":"'\\n'\n\"é\"\n","error":null,"warnings":[],"exception":null}
+{"id":"r0080","platform":"js","kind":"value","exit":0,"stdout":"'\\n'\n\"é\"\n","error":null,"warnings":[],"exception":null}
+{"id":"r0081","platform":"jvm","kind":"value","exit":0,"stdout":"receiver\n7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0081","platform":"js","kind":"value","exit":0,"stdout":"receiver\n7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0082","platform":"jvm","kind":"value","exit":0,"stdout":"custom\n","error":null,"warnings":[],"exception":null}
+{"id":"r0082","platform":"js","kind":"value","exit":0,"stdout":"custom\n","error":null,"warnings":[],"exception":null}
+{"id":"r0083","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"ErasedParent.scala","line":3,"col":19,"text":"method erasedValue is declared as `erased`, but is in fact used","lines":["method erasedValue is declared as `erased`, but is in fact used"]},"warnings":[],"exception":null}
+{"id":"r0083","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"ErasedParent.scala","line":3,"col":19,"text":"method erasedValue is declared as `erased`, but is in fact used","lines":["method erasedValue is declared as `erased`, but is in fact used"]},"warnings":[],"exception":null}
+{"id":"r0084","platform":"jvm","kind":"value","exit":0,"stdout":"5\n","error":null,"warnings":[],"exception":null}
+{"id":"r0084","platform":"js","kind":"value","exit":0,"stdout":"5\n","error":null,"warnings":[],"exception":null}
+{"id":"r0085","platform":"jvm","unavailable":"a row of js alone, as its row.json declares"}
+{"id":"r0085","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"NativeSentinel.scala","line":4,"col":62,"text":"Concrete members of JS native types may only call js.native.","lines":["Concrete members of JS native types may only call js.native."]},"warnings":[],"exception":null}
+{"id":"r0086","platform":"jvm","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0086","platform":"js","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0087","platform":"jvm","unavailable":"a row of js alone, as its row.json declares"}
+{"id":"r0087","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"ImportFake.scala","line":4,"col":32,"text":"The second argument to @JSImport must be literal string or the JSImport.Namespace object.","lines":["The second argument to @JSImport must be literal string or the JSImport.Namespace object."]},"warnings":[],"exception":null}
+{"id":"r0088","platform":"jvm","unavailable":"a row of js alone, as its row.json declares"}
+{"id":"r0088","platform":"js","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0089","platform":"jvm","unavailable":"a row of js alone, as its row.json declares"}
+{"id":"r0089","platform":"js","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0090","platform":"jvm","unavailable":"a row of js alone, as its row.json declares"}
+{"id":"r0090","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"DuplicateName.scala","line":3,"col":58,"text":"Duplicate @JSName annotation.","lines":["Duplicate @JSName annotation."]},"warnings":[],"exception":null}
+{"id":"r0091","platform":"jvm","unavailable":"a row of js alone, as its row.json declares"}
+{"id":"r0091","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"NoNative.scala","line":3,"col":17,"text":"@JSGlobal can only be used on native JS definitions (with @js.native).","lines":["@JSGlobal can only be used on native JS definitions (with @js.native)."]},"warnings":[],"exception":null}
+{"id":"r0092","platform":"jvm","unavailable":"a row of js alone, as its row.json declares"}
+{"id":"r0092","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"CtorChain.scala","line":3,"col":121,"text":"A secondary constructor of a native JS class may only call the primary constructor","lines":["A secondary constructor of a native JS class may only call the primary constructor"]},"warnings":[],"exception":null}
+{"id":"r0093","platform":"jvm","unavailable":"a row of js alone, as its row.json declares"}
+{"id":"r0093","platform":"js","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0094","platform":"jvm","unavailable":"a row of js alone, as its row.json declares"}
+{"id":"r0094","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"BracketArity.scala","line":3,"col":45,"text":"@JSBracketAccess methods must have one or two parameters","lines":["@JSBracketAccess methods must have one or two parameters"]},"warnings":[],"exception":null}
+{"id":"r0095","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"Probe.scala","line":4,"col":18,"text":"Found:    a.T","lines":["Found:    a.T","Required: b.T"]},"warnings":[],"exception":null}
+{"id":"r0095","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"Probe.scala","line":4,"col":18,"text":"Found:    a.T","lines":["Found:    a.T","Required: b.T"]},"warnings":[],"exception":null}
+{"id":"r0096","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E083","file":"Probe.scala","line":4,"col":8,"text":"Box is not a valid type prefix, since it is not an immutable path","lines":["Box is not a valid type prefix, since it is not an immutable path"]},"warnings":[],"exception":null}
+{"id":"r0096","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E083","file":"Probe.scala","line":4,"col":8,"text":"Box is not a valid type prefix, since it is not an immutable path","lines":["Box is not a valid type prefix, since it is not an immutable path"]},"warnings":[],"exception":null}
+{"id":"r0097","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"Probe.scala","line":3,"col":41,"text":"Found:    C","lines":["Found:    C","Required: AnyRef{def f(x: String): R}"]},"warnings":[],"exception":null}
+{"id":"r0097","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"Probe.scala","line":3,"col":41,"text":"Found:    C","lines":["Found:    C","Required: AnyRef{def f(x: String): R}"]},"warnings":[],"exception":null}
+{"id":"r0098","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"Probe.scala","line":3,"col":34,"text":"Found:    (v : x.X)","lines":["Found:    (v : x.X)","Required: A#X²","","where:    X  is a class in trait B","X² is a class in trait A"]},"warnings":[],"exception":null}
+{"id":"r0098","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"Probe.scala","line":3,"col":34,"text":"Found:    (v : x.X)","lines":["Found:    (v : x.X)","Required: A#X²","","where:    X  is a class in trait B","X² is a class in trait A"]},"warnings":[],"exception":null}
+{"id":"r0099","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0099","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0100","platform":"jvm","kind":"value","exit":0,"stdout":"42\n","error":null,"warnings":[],"exception":null}
+{"id":"r0100","platform":"js","kind":"value","exit":0,"stdout":"42\n","error":null,"warnings":[],"exception":null}
+{"id":"r0101","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0101","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0102","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0102","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0103","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0103","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0104","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0104","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0105","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0105","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0106","platform":"jvm","kind":"value","exit":0,"stdout":"List(1)\n","error":null,"warnings":[],"exception":null}
+{"id":"r0106","platform":"js","kind":"value","exit":0,"stdout":"List(1)\n","error":null,"warnings":[],"exception":null}
+{"id":"r0107","platform":"jvm","kind":"value","exit":0,"stdout":"(1,2)\n","error":null,"warnings":[],"exception":null}
+{"id":"r0107","platform":"js","kind":"value","exit":0,"stdout":"(1,2)\n","error":null,"warnings":[],"exception":null}
+{"id":"r0108","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0108","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0109","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0109","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0110","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0110","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0111","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0111","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0112","platform":"jvm","kind":"value","exit":0,"stdout":"trait\n","error":null,"warnings":[],"exception":null}
+{"id":"r0112","platform":"js","kind":"value","exit":0,"stdout":"trait\n","error":null,"warnings":[],"exception":null}
+{"id":"r0113","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E120","file":"valueclass.scala","line":3,"col":5,"text":"Conflicting definitions:","lines":["Conflicting definitions:","def f(x: V): String in the top-level definitions in package <empty> at line 2 and","def f(x: Int): String in the top-level definitions in package <empty> at line 3","have the same type (x: Int): String after erasure.","","Consider adding a @targetName annotation to one of the conflicting definitions","for disambiguation."]},"warnings":[],"exception":null}
+{"id":"r0113","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E120","file":"valueclass.scala","line":3,"col":5,"text":"Conflicting definitions:","lines":["Conflicting definitions:","def f(x: V): String in the top-level definitions in package <empty> at line 2 and","def f(x: Int): String in the top-level definitions in package <empty> at line 3","have the same type (x: Int): String after erasure.","","Consider adding a @targetName annotation to one of the conflicting definitions","for disambiguation."]},"warnings":[],"exception":null}
+{"id":"r0114","platform":"jvm","kind":"value","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0114","platform":"js","kind":"value","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0115","platform":"jvm","kind":"value","exit":0,"stdout":"int\n","error":null,"warnings":[],"exception":null}
+{"id":"r0115","platform":"js","kind":"value","exit":0,"stdout":"int\n","error":null,"warnings":[],"exception":null}
+{"id":"r0116","platform":"jvm","kind":"value","exit":0,"stdout":"str\n","error":null,"warnings":[],"exception":null}
+{"id":"r0116","platform":"js","kind":"value","exit":0,"stdout":"str\n","error":null,"warnings":[],"exception":null}
+{"id":"r0117","platform":"jvm","kind":"value","exit":0,"stdout":"int\n","error":null,"warnings":[],"exception":null}
+{"id":"r0117","platform":"js","kind":"value","exit":0,"stdout":"int\n","error":null,"warnings":[],"exception":null}
+{"id":"r0118","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E120","file":"givennames.scala","line":2,"col":7,"text":"Conflicting definitions:","lines":["Conflicting definitions:","final given def given_List_T[T]: List[T] in the top-level definitions in package <empty> at line 1 and","final given def given_List_T[T <: AnyRef]: List[T] in the top-level definitions in package <empty> at line 2","have the same type (): List after erasure.","","Consider adding a @targetName annotation to one of the conflicting definitions","for disambiguation."]},"warnings":[],"exception":null}
+{"id":"r0118","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E120","file":"givennames.scala","line":2,"col":7,"text":"Conflicting definitions:","lines":["Conflicting definitions:","final given def given_List_T[T]: List[T] in the top-level definitions in package <empty> at line 1 and","final given def given_List_T[T <: AnyRef]: List[T] in the top-level definitions in package <empty> at line 2","have the same type (): List after erasure.","","Consider adding a @targetName annotation to one of the conflicting definitions","for disambiguation."]},"warnings":[],"exception":null}
+{"id":"r0119","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E164","file":"targetalias.scala","line":5,"col":29,"text":"error overriding method f in class A of type (x: Int): Int;","lines":["error overriding method f in class A of type (x: Int): Int;","method f of type (x: Int): Int has a different target name annotation; it should be @targetName(base)"]},"warnings":[],"exception":null}
+{"id":"r0119","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E164","file":"targetalias.scala","line":5,"col":29,"text":"error overriding method f in class A of type (x: Int): Int;","lines":["error overriding method f in class A of type (x: Int): Int;","method f of type (x: Int): Int has a different target name annotation; it should be @targetName(base)"]},"warnings":[],"exception":null}
+{"id":"r0120","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E135","file":"stabledef.scala","line":2,"col":50,"text":"Stable identifier required, but K found","lines":["Stable identifier required, but K found"]},"warnings":[],"exception":null}
+{"id":"r0120","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E135","file":"stabledef.scala","line":2,"col":50,"text":"Stable identifier required, but K found","lines":["Stable identifier required, but K found"]},"warnings":[],"exception":null}
+{"id":"r0121","platform":"jvm","kind":"value","exit":0,"stdout":"box\n","error":null,"warnings":[{"code":"E092","file":"wildwarning.scala","line":4,"col":26,"text":"the type test for Box[List[_]] @_ cannot be checked at runtime because its type arguments can't be determined from Any","lines":["the type test for Box[List[_]] @_ cannot be checked at runtime because its type arguments can't be determined from Any"]}],"exception":null}
+{"id":"r0121","platform":"js","kind":"value","exit":0,"stdout":"box\n","error":null,"warnings":[{"code":"E092","file":"wildwarning.scala","line":4,"col":26,"text":"the type test for Box[List[_]] @_ cannot be checked at runtime because its type arguments can't be determined from Any","lines":["the type test for Box[List[_]] @_ cannot be checked at runtime because its type arguments can't be determined from Any"]}],"exception":null}
+{"id":"r0122","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0122","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0123","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[{"code":null,"file":"expectedsam.scala","line":6,"col":14,"text":"method f is eta-expanded even though S does not have the @FunctionalInterface annotation.","lines":["method f is eta-expanded even though S does not have the @FunctionalInterface annotation."]}],"exception":null}
+{"id":"r0123","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[{"code":null,"file":"expectedsam.scala","line":6,"col":14,"text":"method f is eta-expanded even though S does not have the @FunctionalInterface annotation.","lines":["method f is eta-expanded even though S does not have the @FunctionalInterface annotation."]}],"exception":null}
+{"id":"r0124","platform":"jvm","kind":"value","exit":0,"stdout":"0\n","error":null,"warnings":[],"exception":null}
+{"id":"r0124","platform":"js","kind":"value","exit":0,"stdout":"0\n","error":null,"warnings":[],"exception":null}
+{"id":"r0125","platform":"jvm","kind":"value","exit":0,"stdout":"65\n","error":null,"warnings":[],"exception":null}
+{"id":"r0125","platform":"js","kind":"value","exit":0,"stdout":"65\n","error":null,"warnings":[],"exception":null}
+{"id":"r0126","platform":"jvm","kind":"value","exit":0,"stdout":"cast failed\n","error":null,"warnings":[],"exception":null}
+{"id":"r0126","platform":"js","kind":"value","exit":1,"stdout":"","error":null,"warnings":[],"exception":"org.scalajs.linker.runtime.UndefinedBehaviorError"}
+{"id":"r0127","platform":"jvm","kind":"value","exit":0,"stdout":"cast failed\n","error":null,"warnings":[],"exception":null}
+{"id":"r0127","platform":"js","kind":"value","exit":1,"stdout":"","error":null,"warnings":[],"exception":"org.scalajs.linker.runtime.UndefinedBehaviorError"}
+{"id":"r0128","platform":"jvm","kind":"value","exit":0,"stdout":"3\n","error":null,"warnings":[],"exception":null}
+{"id":"r0128","platform":"js","kind":"value","exit":0,"stdout":"3\n","error":null,"warnings":[],"exception":null}
+{"id":"r0129","platform":"jvm","kind":"value","exit":0,"stdout":"custom\n","error":null,"warnings":[],"exception":null}
+{"id":"r0129","platform":"js","kind":"value","exit":0,"stdout":"custom\n","error":null,"warnings":[],"exception":null}
+{"id":"r0130","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E051","file":"Main.scala","line":5,"col":61,"text":"Ambiguous overload. The overloaded alternatives of method + in class Int with types","lines":["Ambiguous overload. The overloaded alternatives of method + in class Int with types","(x: Char): Int","(x: Byte): Int","both match arguments (N)"]},"warnings":[],"exception":null}
+{"id":"r0130","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E051","file":"Main.scala","line":5,"col":61,"text":"Ambiguous overload. The overloaded alternatives of method + in class Int with types","lines":["Ambiguous overload. The overloaded alternatives of method + in class Int with types","(x: Char): Int","(x: Byte): Int","both match arguments (N)"]},"warnings":[],"exception":null}
+{"id":"r0131","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E172","file":"Main.scala","line":2,"col":53,"text":"Values of types A and List[T] cannot be compared with == or !=","lines":["Values of types A and List[T] cannot be compared with == or !="]},"warnings":[],"exception":null}
+{"id":"r0131","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E172","file":"Main.scala","line":2,"col":53,"text":"Values of types A and List[T] cannot be compared with == or !=","lines":["Values of types A and List[T] cannot be compared with == or !="]},"warnings":[],"exception":null}
+{"id":"r0132","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E172","file":"Main.scala","line":4,"col":61,"text":"Values of types Box[String] and Box[String] cannot be compared with == or !=","lines":["Values of types Box[String] and Box[String] cannot be compared with == or !="]},"warnings":[],"exception":null}
+{"id":"r0132","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E172","file":"Main.scala","line":4,"col":61,"text":"Values of types Box[String] and Box[String] cannot be compared with == or !=","lines":["Values of types Box[String] and Box[String] cannot be compared with == or !="]},"warnings":[],"exception":null}
+{"id":"r0133","platform":"jvm","kind":"value","exit":0,"stdout":"false\n","error":null,"warnings":[],"exception":null}
+{"id":"r0133","platform":"js","kind":"value","exit":0,"stdout":"false\n","error":null,"warnings":[],"exception":null}
+{"id":"r0134","platform":"jvm","kind":"value","exit":0,"stdout":"false\n","error":null,"warnings":[],"exception":null}
+{"id":"r0134","platform":"js","kind":"value","exit":0,"stdout":"false\n","error":null,"warnings":[],"exception":null}
+{"id":"r0135","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E172","file":"Main.scala","line":3,"col":64,"text":"Values of types B and A cannot be compared with == or !=","lines":["Values of types B and A cannot be compared with == or !="]},"warnings":[],"exception":null}
+{"id":"r0135","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E172","file":"Main.scala","line":3,"col":64,"text":"Values of types B and A cannot be compared with == or !=","lines":["Values of types B and A cannot be compared with == or !="]},"warnings":[],"exception":null}
+{"id":"r0136","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E092","file":"Main.scala","line":2,"col":40,"text":"the type test for Box[Any] cannot be checked at runtime because its type arguments can't be determined from Any","lines":["the type test for Box[Any] cannot be checked at runtime because its type arguments can't be determined from Any"]}],"exception":null}
+{"id":"r0136","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E092","file":"Main.scala","line":2,"col":40,"text":"the type test for Box[Any] cannot be checked at runtime because its type arguments can't be determined from Any","lines":["the type test for Box[Any] cannot be checked at runtime because its type arguments can't be determined from Any"]}],"exception":null}
+{"id":"r0137","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E092","file":"Main.scala","line":1,"col":40,"text":"the type test for AnyRef{def foo: Int} cannot be checked at runtime because it refers to an abstract type member or type parameter","lines":["the type test for AnyRef{def foo: Int} cannot be checked at runtime because it refers to an abstract type member or type parameter"]}],"exception":null}
+{"id":"r0137","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E092","file":"Main.scala","line":1,"col":40,"text":"the type test for AnyRef{def foo: Int} cannot be checked at runtime because it refers to an abstract type member or type parameter","lines":["the type test for AnyRef{def foo: Int} cannot be checked at runtime because it refers to an abstract type member or type parameter"]}],"exception":null}
+{"id":"r0138","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E092","file":"Main.scala","line":2,"col":40,"text":"the type test for G[Int @unchecked, String] cannot be checked at runtime because its type arguments can't be determined from Any","lines":["the type test for G[Int @unchecked, String] cannot be checked at runtime because its type arguments can't be determined from Any"]}],"exception":null}
+{"id":"r0138","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E092","file":"Main.scala","line":2,"col":40,"text":"the type test for G[Int @unchecked, String] cannot be checked at runtime because its type arguments can't be determined from Any","lines":["the type test for G[Int @unchecked, String] cannot be checked at runtime because its type arguments can't be determined from Any"]}],"exception":null}
+{"id":"r0139","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"Main.scala","line":2,"col":75,"text":"Found:    (\"bad\" : String)","lines":["Found:    (\"bad\" : String)","Required: Int"]},"warnings":[],"exception":null}
+{"id":"r0139","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"Main.scala","line":2,"col":75,"text":"Found:    (\"bad\" : String)","lines":["Found:    (\"bad\" : String)","Required: Int"]},"warnings":[],"exception":null}
+{"id":"r0140","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"Main.scala","line":1,"col":61,"text":"method toString in class Any does not take type parameters","lines":["method toString in class Any does not take type parameters"]},"warnings":[],"exception":null}
+{"id":"r0140","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":"Main.scala","line":1,"col":61,"text":"method toString in class Any does not take type parameters","lines":["method toString in class Any does not take type parameters"]},"warnings":[],"exception":null}
+{"id":"r0141","platform":"jvm","kind":"value","exit":0,"stdout":"null failed\n","error":null,"warnings":[],"exception":null}
+{"id":"r0141","platform":"js","kind":"value","exit":1,"stdout":"","error":null,"warnings":[],"exception":"org.scalajs.linker.runtime.UndefinedBehaviorError"}
+{"id":"r0142","platform":"jvm","kind":"value","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0142","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0143","platform":"jvm","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0143","platform":"js","kind":"warning","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0144","platform":"jvm","kind":"value","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0144","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0145","platform":"jvm","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0145","platform":"js","kind":"warning","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0146","platform":"jvm","kind":"value","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0146","platform":"js","kind":"value","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0147","platform":"jvm","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0147","platform":"js","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0148","platform":"jvm","kind":"value","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0148","platform":"js","kind":"value","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0149","platform":"jvm","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0149","platform":"js","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0150","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[{"code":"E029","file":"Main.scala","line":4,"col":30,"text":"match may not be exhaustive.","lines":["match may not be exhaustive.","","It would fail on pattern case: B"]}],"exception":null}
+{"id":"r0150","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[{"code":"E029","file":"Main.scala","line":4,"col":30,"text":"match may not be exhaustive.","lines":["match may not be exhaustive.","","It would fail on pattern case: B"]}],"exception":null}
+{"id":"r0151","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E029","file":"Main.scala","line":4,"col":30,"text":"match may not be exhaustive.","lines":["match may not be exhaustive.","","It would fail on pattern case: B"]}],"exception":null}
+{"id":"r0151","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E029","file":"Main.scala","line":4,"col":30,"text":"match may not be exhaustive.","lines":["match may not be exhaustive.","","It would fail on pattern case: B"]}],"exception":null}
+{"id":"r0152","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[{"code":"E030","file":"Main.scala","line":4,"col":8,"text":"Unreachable case","lines":["Unreachable case"]}],"exception":null}
+{"id":"r0152","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[{"code":"E030","file":"Main.scala","line":4,"col":8,"text":"Unreachable case","lines":["Unreachable case"]}],"exception":null}
+{"id":"r0153","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E030","file":"Main.scala","line":4,"col":8,"text":"Unreachable case","lines":["Unreachable case"]}],"exception":null}
+{"id":"r0153","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E030","file":"Main.scala","line":4,"col":8,"text":"Unreachable case","lines":["Unreachable case"]}],"exception":null}
+{"id":"r0154","platform":"jvm","kind":"value","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0154","platform":"js","kind":"value","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0155","platform":"jvm","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0155","platform":"js","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0156","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[{"code":"E030","file":"Main.scala","line":4,"col":8,"text":"Unreachable case","lines":["Unreachable case"]}],"exception":null}
+{"id":"r0156","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[{"code":"E030","file":"Main.scala","line":4,"col":8,"text":"Unreachable case","lines":["Unreachable case"]}],"exception":null}
+{"id":"r0157","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E030","file":"Main.scala","line":4,"col":8,"text":"Unreachable case","lines":["Unreachable case"]}],"exception":null}
+{"id":"r0157","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E030","file":"Main.scala","line":4,"col":8,"text":"Unreachable case","lines":["Unreachable case"]}],"exception":null}
+{"id":"r0158","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0158","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0159","platform":"jvm","kind":"warning","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0159","platform":"js","kind":"warning","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0160","platform":"jvm","kind":"value","exit":0,"stdout":"init\n1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0160","platform":"js","kind":"value","exit":0,"stdout":"init\n1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0161","platform":"jvm","kind":"value","exit":0,"stdout":"other\n","error":null,"warnings":[],"exception":null}
+{"id":"r0161","platform":"js","kind":"value","exit":0,"stdout":"other\n","error":null,"warnings":[],"exception":null}
+{"id":"r0162","platform":"jvm","kind":"value","exit":0,"stdout":"same\n","error":null,"warnings":[],"exception":null}
+{"id":"r0162","platform":"js","kind":"value","exit":0,"stdout":"same\n","error":null,"warnings":[],"exception":null}
+{"id":"r0163","platform":"jvm","kind":"value","exit":0,"stdout":"null\n","error":null,"warnings":[],"exception":null}
+{"id":"r0163","platform":"js","kind":"value","exit":0,"stdout":"null\n","error":null,"warnings":[],"exception":null}
+{"id":"r0164","platform":"jvm","kind":"value","exit":0,"stdout":"other\n","error":null,"warnings":[],"exception":null}
+{"id":"r0164","platform":"js","kind":"value","exit":0,"stdout":"other\n","error":null,"warnings":[],"exception":null}
+{"id":"r0165","platform":"jvm","kind":"value","exit":0,"stdout":"other\n","error":null,"warnings":[],"exception":null}
+{"id":"r0165","platform":"js","kind":"value","exit":0,"stdout":"other\n","error":null,"warnings":[],"exception":null}
+{"id":"r0166","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E057","file":"main.scala","line":4,"col":40,"text":"Type argument Wrong does not conform to upper bound [X] =>> Base[List[X]]","lines":["Type argument Wrong does not conform to upper bound [X] =>> Base[List[X]]"]},"warnings":[],"exception":null}
+{"id":"r0166","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E057","file":"main.scala","line":4,"col":40,"text":"Type argument Wrong does not conform to upper bound [X] =>> Base[List[X]]","lines":["Type argument Wrong does not conform to upper bound [X] =>> Base[List[X]]"]},"warnings":[],"exception":null}
+{"id":"r0167","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E057","file":"main.scala","line":4,"col":40,"text":"Type argument Small does not conform to upper bound [X] =>> Box[List[X]]","lines":["Type argument Small does not conform to upper bound [X] =>> Box[List[X]]"]},"warnings":[],"exception":null}
+{"id":"r0167","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E057","file":"main.scala","line":4,"col":40,"text":"Type argument Small does not conform to upper bound [X] =>> Box[List[X]]","lines":["Type argument Small does not conform to upper bound [X] =>> Box[List[X]]"]},"warnings":[],"exception":null}
+{"id":"r0168","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"main.scala","line":3,"col":25,"text":"Found:    (p : [A] => (x$1: A) => A)","lines":["Found:    (p : [A] => (x$1: A) => A)","Required: PolyFunction"]},"warnings":[],"exception":null}
+{"id":"r0168","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"main.scala","line":3,"col":25,"text":"Found:    (p : [A] => (x$1: A) => A)","lines":["Found:    (p : [A] => (x$1: A) => A)","Required: PolyFunction"]},"warnings":[],"exception":null}
+{"id":"r0169","platform":"jvm","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0169","platform":"js","kind":"value","exit":0,"stdout":"7\n","error":null,"warnings":[],"exception":null}
+{"id":"r0170","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0170","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0171","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0171","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0172","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0172","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0173","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E057","file":"main.scala","line":4,"col":40,"text":"Type argument Small does not conform to upper bound Box","lines":["Type argument Small does not conform to upper bound Box"]},"warnings":[],"exception":null}
+{"id":"r0173","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E057","file":"main.scala","line":4,"col":40,"text":"Type argument Small does not conform to upper bound Box","lines":["Type argument Small does not conform to upper bound Box"]},"warnings":[],"exception":null}
+{"id":"r0174","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0174","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0175","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0175","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0176","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0176","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0177","platform":"jvm","kind":"warning","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0177","platform":"js","kind":"warning","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0178","platform":"jvm","kind":"warning","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0178","platform":"js","kind":"warning","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0179","platform":"jvm","kind":"warning","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0179","platform":"js","kind":"warning","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0180","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":86,"text":"unused implicit parameter","lines":["unused implicit parameter"]}],"exception":null}
+{"id":"r0180","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":86,"text":"unused implicit parameter","lines":["unused implicit parameter"]}],"exception":null}
+{"id":"r0181","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":91,"text":"unused private member","lines":["unused private member"]}],"exception":null}
+{"id":"r0181","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":91,"text":"unused private member","lines":["unused private member"]}],"exception":null}
+{"id":"r0182","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":91,"text":"unused private member","lines":["unused private member"]}],"exception":null}
+{"id":"r0182","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":91,"text":"unused private member","lines":["unused private member"]}],"exception":null}
+{"id":"r0183","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":27,"text":"unused private member","lines":["unused private member"]}],"exception":null}
+{"id":"r0183","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":27,"text":"unused private member","lines":["unused private member"]}],"exception":null}
+{"id":"r0184","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":36,"text":"unused explicit parameter","lines":["unused explicit parameter"]}],"exception":null}
+{"id":"r0184","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":36,"text":"unused explicit parameter","lines":["unused explicit parameter"]}],"exception":null}
+{"id":"r0185","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":64,"text":"unused private member","lines":["unused private member"]}],"exception":null}
+{"id":"r0185","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":64,"text":"unused private member","lines":["unused private member"]}],"exception":null}
+{"id":"r0186","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":27,"text":"unused explicit parameter","lines":["unused explicit parameter"]}],"exception":null}
+{"id":"r0186","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":27,"text":"unused explicit parameter","lines":["unused explicit parameter"]}],"exception":null}
+{"id":"r0187","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":67,"text":"unused implicit parameter","lines":["unused implicit parameter"]}],"exception":null}
+{"id":"r0187","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":67,"text":"unused implicit parameter","lines":["unused implicit parameter"]}],"exception":null}
+{"id":"r0188","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":60,"text":"unused implicit parameter","lines":["unused implicit parameter"]}],"exception":null}
+{"id":"r0188","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":60,"text":"unused implicit parameter","lines":["unused implicit parameter"]}],"exception":null}
+{"id":"r0189","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":73,"text":"unused explicit parameter","lines":["unused explicit parameter"]}],"exception":null}
+{"id":"r0189","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":73,"text":"unused explicit parameter","lines":["unused explicit parameter"]}],"exception":null}
+{"id":"r0190","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":41,"text":"unused explicit parameter","lines":["unused explicit parameter"]}],"exception":null}
+{"id":"r0190","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":41,"text":"unused explicit parameter","lines":["unused explicit parameter"]}],"exception":null}
+{"id":"r0191","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":104,"text":"unused import","lines":["unused import"]}],"exception":null}
+{"id":"r0191","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":104,"text":"unused import","lines":["unused import"]}],"exception":null}
+{"id":"r0192","platform":"jvm","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":64,"text":"unused private member","lines":["unused private member"]},{"code":"E198","file":"Main.scala","line":1,"col":100,"text":"unused private member","lines":["unused private member"]}],"exception":null}
+{"id":"r0192","platform":"js","kind":"warning","exit":1,"stdout":"","error":null,"warnings":[{"code":"E198","file":"Main.scala","line":1,"col":64,"text":"unused private member","lines":["unused private member"]},{"code":"E198","file":"Main.scala","line":1,"col":100,"text":"unused private member","lines":["unused private member"]}],"exception":null}
+{"id":"r0193","platform":"jvm","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0193","platform":"js","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0194","platform":"jvm","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0194","platform":"js","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0195","platform":"jvm","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0195","platform":"js","kind":"warning","exit":0,"stdout":"2\n","error":null,"warnings":[],"exception":null}
+{"id":"r0196","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":null,"line":null,"col":null,"text":"invalid choice(s) for -Wunused: strict-no-implicit-warn","lines":["invalid choice(s) for -Wunused: strict-no-implicit-warn"]},"warnings":[],"exception":null}
+{"id":"r0196","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":null,"line":null,"col":null,"text":"invalid choice(s) for -Wunused: strict-no-implicit-warn","lines":["invalid choice(s) for -Wunused: strict-no-implicit-warn"]},"warnings":[],"exception":null}
+{"id":"r0197","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":null,"line":null,"col":null,"text":"invalid choice(s) for -Wunused: unsafe-warn-patvars","lines":["invalid choice(s) for -Wunused: unsafe-warn-patvars"]},"warnings":[],"exception":null}
+{"id":"r0197","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":null,"file":null,"line":null,"col":null,"text":"invalid choice(s) for -Wunused: unsafe-warn-patvars","lines":["invalid choice(s) for -Wunused: unsafe-warn-patvars"]},"warnings":[],"exception":null}
+{"id":"r0198","platform":"jvm","kind":"value","exit":0,"stdout":"miss\n","error":null,"warnings":[],"exception":null}
+{"id":"r0198","platform":"js","kind":"value","exit":0,"stdout":"miss\n","error":null,"warnings":[],"exception":null}
+{"id":"r0199","platform":"jvm","kind":"value","exit":0,"stdout":"effect\nhit\n","error":null,"warnings":[],"exception":null}
+{"id":"r0199","platform":"js","kind":"value","exit":0,"stdout":"effect\nhit\n","error":null,"warnings":[],"exception":null}
+{"id":"r0200","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0200","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0201","platform":"jvm","kind":"value","exit":0,"stdout":"show\n","error":null,"warnings":[],"exception":null}
+{"id":"r0201","platform":"js","kind":"value","exit":0,"stdout":"show\n","error":null,"warnings":[],"exception":null}
+{"id":"r0202","platform":"jvm","kind":"value","exit":0,"stdout":"show\n","error":null,"warnings":[],"exception":null}
+{"id":"r0202","platform":"js","kind":"value","exit":0,"stdout":"show\n","error":null,"warnings":[],"exception":null}
+{"id":"r0203","platform":"jvm","kind":"value","exit":0,"stdout":"user body\n","error":null,"warnings":[],"exception":null}
+{"id":"r0203","platform":"js","kind":"value","exit":0,"stdout":"user body\n","error":null,"warnings":[],"exception":null}
+{"id":"r0204","platform":"jvm","kind":"value","exit":0,"stdout":"char-int=miss\nint-char=miss\nbyte=miss\nshort=miss\nsigned-zero=miss\nnan=hit\nfloat-double=miss\ndouble-float=miss\ninline-char=miss\ninline-int=miss\ninline-long=miss\ninline-float=miss\ninline-double=miss\nunion=hit\n","error":null,"warnings":[],"exception":null}
+{"id":"r0204","platform":"js","kind":"value","exit":0,"stdout":"char-int=miss\nint-char=miss\nbyte=miss\nshort=miss\nsigned-zero=miss\nnan=hit\nfloat-double=miss\ndouble-float=miss\ninline-char=miss\ninline-int=miss\ninline-long=miss\ninline-float=miss\ninline-double=miss\nunion=hit\n","error":null,"warnings":[],"exception":null}
+{"id":"r0205","platform":"jvm","kind":"value","exit":0,"stdout":"equal\nequal\nunequal\n","error":null,"warnings":[],"exception":null}
+{"id":"r0205","platform":"js","kind":"value","exit":0,"stdout":"equal\nequal\nunequal\n","error":null,"warnings":[],"exception":null}
+{"id":"r0206","platform":"jvm","kind":"value","exit":0,"stdout":"init\nok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0206","platform":"js","kind":"value","exit":0,"stdout":"init\nok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0207","platform":"jvm","kind":"value","exit":0,"stdout":"miss\n","error":null,"warnings":[],"exception":null}
+{"id":"r0207","platform":"js","kind":"value","exit":0,"stdout":"miss\n","error":null,"warnings":[],"exception":null}
+{"id":"r0208","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E038","file":"Main.scala","line":1,"col":55,"text":"method compare has a different signature than the overridden declaration","lines":["method compare has a different signature than the overridden declaration"]},"warnings":[],"exception":null}
+{"id":"r0208","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E038","file":"Main.scala","line":1,"col":55,"text":"method compare has a different signature than the overridden declaration","lines":["method compare has a different signature than the overridden declaration"]},"warnings":[],"exception":null}
+{"id":"r0209","platform":"jvm","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0209","platform":"js","kind":"value","exit":0,"stdout":"1\n","error":null,"warnings":[],"exception":null}
+{"id":"r0210","platform":"jvm","kind":"value","exit":0,"stdout":"method\n","error":null,"warnings":[],"exception":null}
+{"id":"r0210","platform":"js","kind":"value","exit":0,"stdout":"method\n","error":null,"warnings":[],"exception":null}
+{"id":"r0211","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0211","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0212","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0212","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0213","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0213","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0214","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[{"code":null,"file":"Main.scala","line":5,"col":21,"text":"`_` is deprecated for wildcard arguments of types: use `?` instead","lines":["`_` is deprecated for wildcard arguments of types: use `?` instead","This construct can be rewritten automatically under -rewrite -source 3.4-migration."]},{"code":null,"file":"Main.scala","line":5,"col":38,"text":"`_` is deprecated for wildcard arguments of types: use `?` instead","lines":["`_` is deprecated for wildcard arguments of types: use `?` instead","This construct can be rewritten automatically under -rewrite -source 3.4-migration."]},{"code":null,"file":"Main.scala","line":6,"col":22,"text":"`_` is deprecated for wildcard arguments of types: use `?` instead","lines":["`_` is deprecated for wildcard arguments of types: use `?` instead","This construct can be rewritten automatically under -rewrite -source 3.4-migration."]}],"exception":null}
+{"id":"r0214","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[{"code":null,"file":"Main.scala","line":5,"col":21,"text":"`_` is deprecated for wildcard arguments of types: use `?` instead","lines":["`_` is deprecated for wildcard arguments of types: use `?` instead","This construct can be rewritten automatically under -rewrite -source 3.4-migration."]},{"code":null,"file":"Main.scala","line":5,"col":38,"text":"`_` is deprecated for wildcard arguments of types: use `?` instead","lines":["`_` is deprecated for wildcard arguments of types: use `?` instead","This construct can be rewritten automatically under -rewrite -source 3.4-migration."]},{"code":null,"file":"Main.scala","line":6,"col":22,"text":"`_` is deprecated for wildcard arguments of types: use `?` instead","lines":["`_` is deprecated for wildcard arguments of types: use `?` instead","This construct can be rewritten automatically under -rewrite -source 3.4-migration."]}],"exception":null}
+{"id":"r0215","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"Main.scala","line":3,"col":49,"text":"Found:    (A & B)#T","lines":["Found:    (A & B)#T","Required: String"]},"warnings":[],"exception":null}
+{"id":"r0215","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"Main.scala","line":3,"col":49,"text":"Found:    (A & B)#T","lines":["Found:    (A & B)#T","Required: String"]},"warnings":[],"exception":null}
+{"id":"r0216","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"Main.scala","line":2,"col":28,"text":"Found:    a.T","lines":["Found:    a.T","Required: b.T"]},"warnings":[],"exception":null}
+{"id":"r0216","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E007","file":"Main.scala","line":2,"col":28,"text":"Found:    a.T","lines":["Found:    a.T","Required: b.T"]},"warnings":[],"exception":null}
+{"id":"r0217","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0217","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0218","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0218","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0219","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0219","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0220","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0220","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0221","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0221","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0222","platform":"jvm","kind":"refusal","exit":1,"stdout":"","error":{"code":"E006","file":"Main.scala","line":2,"col":28,"text":"Not found: type T","lines":["Not found: type T"]},"warnings":[],"exception":null}
+{"id":"r0222","platform":"js","kind":"refusal","exit":1,"stdout":"","error":{"code":"E006","file":"Main.scala","line":2,"col":28,"text":"Not found: type T","lines":["Not found: type T"]},"warnings":[],"exception":null}
+{"id":"r0223","platform":"jvm","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}
+{"id":"r0223","platform":"js","kind":"value","exit":0,"stdout":"ok\n","error":null,"warnings":[],"exception":null}

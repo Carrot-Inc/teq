@@ -1,0 +1,9 @@
+{
+  "options": [
+    "-Wunused:imports",
+    "-Werror"
+  ],
+  "library": null,
+  "main": "Main",
+  "args": []
+}

@@ -1,0 +1,9 @@
+{
+  "options": [
+    "-Wtostring-interpolated",
+    "-Werror"
+  ],
+  "library": null,
+  "main": "Main",
+  "args": []
+}

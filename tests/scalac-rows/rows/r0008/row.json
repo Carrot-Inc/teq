@@ -1,0 +1,18 @@
+{
+  "options": [],
+  "library": {
+    "files": [
+      "lib/Inspect.java",
+      "lib/Details.java"
+    ],
+    "options": []
+  },
+  "main": "Inspect",
+  "args": [
+    "probe.R",
+    "probe.R$"
+  ],
+  "platforms": [
+    "jvm"
+  ]
+}

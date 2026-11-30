@@ -1,0 +1,9 @@
+{
+  "options": [
+    "-Wconf:msg=(.+)+Z|A pure:s",
+    "-Werror"
+  ],
+  "library": null,
+  "main": "main",
+  "args": []
+}

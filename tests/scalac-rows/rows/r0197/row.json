@@ -1,0 +1,8 @@
+{
+  "options": [
+    "-Wunused:unsafe-warn-patvars"
+  ],
+  "library": null,
+  "main": "main",
+  "args": []
+}

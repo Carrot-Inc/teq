@@ -154,6 +154,7 @@ suite scala3-typing python3 tests/scala3-typing/harness.py
 # scalac 3.8.4's answers its oracle and known.tsv the departures; a whole run on the four legs writes its board rows.
 suite conversion-matrix python3 tests/conversion-matrix/run.py --tenth
 suite array-classes tests/array-classes/run.sh --whole --claim tests/array-classes/claim.json
+suite scalac-rows tests/scalac-rows/run.sh --whole
 # The cut of the kept body's clause question (tests/kept-body-cut/run.py): the programs generated from the std's
 # definitions, over lean products on two legs, held to their recorded observables.
 suite kept-body-cut python3 tests/kept-body-cut/run.py

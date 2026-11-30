@@ -1,0 +1,11 @@
+{
+  "options": [],
+  "library": {
+    "files": [
+      "lib/Lib.scala"
+    ],
+    "options": []
+  },
+  "main": "Main",
+  "args": []
+}

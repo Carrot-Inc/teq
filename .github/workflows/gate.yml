@@ -169,6 +169,10 @@ jobs:
             suites: array-classes
             minutes: 30
             jars: true
+          - group: scalac-rows
+            suites: scalac-rows
+            minutes: 30
+            jars: true
           - group: corpus
             suites: app planted asymptotics conversion-matrix kept-body-cut kept-body-lists workers
             minutes: 25

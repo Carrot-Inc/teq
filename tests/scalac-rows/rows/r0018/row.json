@@ -1,0 +1,9 @@
+{
+  "options": [],
+  "library": null,
+  "main": "probe",
+  "args": [],
+  "platforms": [
+    "jvm"
+  ]
+}

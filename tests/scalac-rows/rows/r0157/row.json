@@ -1,0 +1,8 @@
+{
+  "options": [
+    "-Werror"
+  ],
+  "library": null,
+  "main": "run",
+  "args": []
+}

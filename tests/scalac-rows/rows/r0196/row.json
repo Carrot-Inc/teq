@@ -1,0 +1,8 @@
+{
+  "options": [
+    "-Wunused:strict-no-implicit-warn"
+  ],
+  "library": null,
+  "main": "main",
+  "args": []
+}

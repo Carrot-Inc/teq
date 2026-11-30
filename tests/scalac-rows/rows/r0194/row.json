@@ -1,0 +1,9 @@
+{
+  "options": [
+    "-Wconf:any&:s",
+    "-Werror"
+  ],
+  "library": null,
+  "main": "main",
+  "args": []
+}

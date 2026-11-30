@@ -244,6 +244,11 @@ board-rest@16 44
 board-run-scalajs 65
 board-run-scalajs@16 58
 conversion-matrix 3
+# estimated: scalac-rows (tests/scalac-rows/run.sh --sample), 4 s on a machine of sixteen CPUs at a load of 31
+# before any gate has run it; kept off the kind guest (-1) until a gate measures it there, as a line new to a
+# kind is
+scalac-rows 4
+scalac-rows@guest -1
 # estimated: conversion-matrix on sixteen CPUs, from its 5 s on eight by every measured line's ratio 0.89 (17 lines)
 conversion-matrix@16 4
 kept-body-cut 7

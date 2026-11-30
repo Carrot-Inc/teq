@@ -1,0 +1,1 @@
+class ann(x: Int) extends scala.annotation.StaticAnnotation; object Lib { val x: Int = 1 }; import Lib.x; object Main { def f(x: Int): Int = (x: Int @ann(x)); def main(args: Array[String]): Unit = println("ok") }

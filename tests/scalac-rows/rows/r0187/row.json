@@ -1,0 +1,9 @@
+{
+  "options": [
+    "-Wunused:implicits",
+    "-Werror"
+  ],
+  "library": null,
+  "main": "Main",
+  "args": []
+}
