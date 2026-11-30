@@ -1354,7 +1354,7 @@ t3487	pass	-
 t3488	pass	-	
 t3493	fail	-	compile-error: value stringOf is not a member of ScalaRunTime
 t3496	pass	-	
-t3502	fail	-	compile-error: recursive use of apply needs an explicit result type
+t3502	pass	-	
 t3508	pass	-	
 t3509	pass	-	
 t3516	pass	-	
@@ -1576,7 +1576,7 @@ t7120b	fail	-	wrong-output
 t7126	pass	-	
 t7171	pass	-	
 t7181	pass	-	
-t7200	fail	-	compile-error: recursive use of coflatMap needs an explicit result type
+t7200	pass	-	
 t7214	fail	-	compile-error: value getDeclaredFields is not a member of Class[_]
 t7215	pass	-	
 t7223	pass	-	

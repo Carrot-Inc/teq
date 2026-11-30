@@ -1233,7 +1233,7 @@ t3487.scala	pass	interp:pass
 t3488.scala	pass	interp:fail	
 t3493.scala	pass	interp:fail	
 t3496.scala	pass	interp:pass	
-t3502.scala	fail	interp:fail	t3502.scala:5:18: recursive use of apply needs an explicit result type
+t3502.scala	pass	interp:pass	
 t3508.scala	pass	interp:pass	
 t3509.scala	pass	interp:pass	
 t3516.scala	pass	interp:pass	
@@ -1455,7 +1455,7 @@ t7120b.scala	fail	interp:fail	teq: jvm backend: Test$: no @jvm intrinsic or body
 t7126.scala	pass	interp:pass	
 t7171.scala	pass	interp:pass	
 t7181.scala	pass	interp:pass	
-t7200.scala	fail	interp:fail	t7200.scala:19:9: recursive use of coflatMap needs an explicit result type
+t7200.scala	pass	interp:pass	
 t7214.scala	fail	interp:fail	run: exit 1: Exception in thread "main" java.lang.ExceptionInInitializerError
 t7215.scala	pass	interp:pass	
 t7223.scala	pass	interp:pass	

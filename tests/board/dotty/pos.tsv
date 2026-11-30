@@ -616,7 +616,7 @@ i12073.scala	pass	check:pass
 i12077.scala	pass	check:pass	
 i12112.scala	pass	check:pass	
 i1212.scala	pass	check:pass	
-i12126.scala	fail	check:fail	i12126.scala:47:11: recursive use of flatMap needs an explicit result type
+i12126.scala	fail	check:fail	i12126.scala:48:9: missing parameter type
 i12127.scala	fail	check:fail	i12127.scala:3:46: missing parameter type
 i12133.scala	pass	check:pass	
 i12140	pass	check:pass	
@@ -3322,7 +3322,7 @@ t7091.scala	pass	check:pass
 t7180.scala	pass	check:pass	
 t7183.scala	pass	check:pass	
 t720.scala	pass	check:pass	
-t7200b.scala	fail	check:fail	t7200b.scala:11:7: recursive use of coflatMap needs an explicit result type
+t7200b.scala	pass	check:pass	
 t7226.scala	pass	check:pass	
 t7232	pass	check:pass	
 t7232c	pass	check:pass	
@@ -3442,10 +3442,10 @@ t9795.scala	pass	check:pass
 t9844.scala	pass	check:pass	
 tagging.scala	pass	check:pass	
 tailcall	pass	check:pass	
-tailrec-super.scala	fail	check:fail	tailrec-super.scala:13:20: recursive use of transform needs an explicit result type
+tailrec-super.scala	pass	check:pass	
 tailrec.scala	fail	check:fail	tailrec.scala:9:11: Cannot rewrite recursive call: it is not in tail position
 tangledCompanion.scala	pass	check:pass	
-targetName-infer-result.scala	fail	check:fail	targetName-infer-result.scala:13:9: recursive use of app needs an explicit result type
+targetName-infer-result.scala	pass	check:pass	
 targetName-override	pass	check:fail	
 targetName-override.scala	pass	check:pass	
 targetName.scala	pass	check:pass	

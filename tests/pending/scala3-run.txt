@@ -590,7 +590,6 @@ t3452e	compile-error: test contains Java sources
 t3452g	compile-error: test contains Java sources
 t3452h	compile-error: error overriding method f in class Foo of type I: method f in trait Bar of type Bar.this.I has incompatible type
 t3493	compile-error: value stringOf is not a member of ScalaRunTime
-t3502	compile-error: recursive use of apply needs an explicit result type
 t3540	compile-error: value isEmpty is not a member of (LazyList[Int], Int)
 t3613	compile-error: type AbstractListModel not found
 t3616	compile-error: type Enumeration not found
@@ -657,7 +656,6 @@ t6706	compile-error: value gc is not a member of System
 t6793	compile-error: value getDeclaredFields is not a member of Class[C2]
 t6827	wrong-output
 t7120b	run-error: Error: UnsupportedOperationException: reflection is not available on JavaScript
-t7200	compile-error: recursive use of coflatMap needs an explicit result type
 t7214	compile-error: value getDeclaredFields is not a member of Class[_]
 t7269	compile-error: type mismatch: found Iterable[Int], required HashSet[Int]
 t7336	run-error: Node.js v25.9.0

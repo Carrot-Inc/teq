@@ -4621,9 +4621,12 @@ Here are two possible ways to resolve this:
                     if f.body.is_none() {
                         t.error_by(crate::source::Group::Parser, def.span, "an abstract def needs a result type");
                     } else {
-                        let partial = Arc::new(sig.clone());
-                        t.set_partial_sig(sym, partial.clone());
+                        let mut partial = Arc::new(sig.clone());
                         let inherited = t.inherited_result_type(sym, &partial);
+                        if let Some(ret) = inherited {
+                            Arc::make_mut(&mut partial).ret = ret;
+                        }
+                        t.set_partial_sig(sym, partial);
                         if inherited.is_none() {
                             t.missing_implicit_type(sym, def, "result ");
                         }

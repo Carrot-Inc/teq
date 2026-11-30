@@ -354,7 +354,6 @@ t3452d	java source: teq reads none
 t3452e	java source: teq reads none
 t3452g	java source: teq reads none
 t3452h.scala	t3452h.scala:1:7: error overriding method f in class Foo of type I: method f in trait Bar of type Bar.this.I has incompatible type
-t3502.scala	t3502.scala:5:18: recursive use of apply needs an explicit result type
 t3616.scala	t3616.scala:2:13: not found: Value
 t3687.scala	t3687.scala:1:43: not found: Value
 t3887.scala	t3887.scala:9:18: expected a pattern, found 'this'
@@ -379,7 +378,6 @@ t6260.scala	output: line 1: the .check has 'Box(abcabc)', the program printed 'a
 t6380.scala	t6380.scala:4:59: value getExceptionTypes is not a member of Method
 t6443b.scala	t6443b.scala:11:8: object creation impossible, since def foo(d: A.this.D)(d2: (d : A.this.D)): Unit in trait A is not defined
 t7120b.scala	teq: jvm backend: Test$: no @jvm intrinsic or body for getMethods of java/lang/Class
-t7200.scala	t7200.scala:19:9: recursive use of coflatMap needs an explicit result type
 t7214.scala	run: exit 1: Exception in thread "main" java.lang.ExceptionInInitializerError
 t7912.scala	run: exit 1: Exception in thread "main" java.lang.AssertionError: assertion failed: A$@41 (of class A$)
 t7932.scala	t7932.scala:16:16: method category overrides nothing

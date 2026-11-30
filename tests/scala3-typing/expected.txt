@@ -2643,7 +2643,7 @@ pos/i12073.scala	accepts
 pos/i12077.scala	accepts	
 pos/i12112.scala	accepts	
 pos/i1212.scala	accepts	
-pos/i12126.scala	rejects	recursive use of {} needs an explicit result type
+pos/i12126.scala	rejects	missing parameter type
 pos/i12127.scala	rejects	missing parameter type
 pos/i12133.scala	accepts	
 pos/i12140	accepts	
@@ -5563,7 +5563,7 @@ pos/t7091.scala	accepts
 pos/t7180.scala	accepts	
 pos/t7183.scala	accepts	
 pos/t720.scala	accepts	
-pos/t7200b.scala	rejects	recursive use of {} needs an explicit result type
+pos/t7200b.scala	accepts	
 pos/t7226.scala	accepts	
 pos/t7232	oos	java
 pos/t7232c	oos	java
@@ -5683,11 +5683,11 @@ pos/t9795.scala	accepts
 pos/t9844.scala	accepts	
 pos/tagging.scala	accepts	
 pos/tailcall	accepts	
-pos/tailrec-super.scala	rejects	recursive use of {} needs an explicit result type
+pos/tailrec-super.scala	accepts	
 pos/tailrec-synchronized.scala	accepts	
 pos/tailrec.scala	std	Erased	--language experimental.erasedDefinitions
 pos/tangledCompanion.scala	accepts	
-pos/targetName-infer-result.scala	rejects	recursive use of {} needs an explicit result type
+pos/targetName-infer-result.scala	accepts	
 pos/targetName-override	oos	java
 pos/targetName-override.scala	accepts	
 pos/targetName.scala	accepts	
@@ -6107,7 +6107,7 @@ warn/i23164.scala	same
 warn/i23200.scala	silent	
 warn/i23250.scala	silent	
 warn/i23250b.scala	silent	
-warn/i23277.scala	rejects	recursive use of {} needs an explicit result type
+warn/i23277.scala	silent	
 warn/i23323.scala	silent	
 warn/i2333.scala	different	there were 4 deprecation warnings; re-run with -deprecation for details
 warn/i23347.scala	silent	

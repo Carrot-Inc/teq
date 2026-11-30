@@ -97,8 +97,8 @@ i4044b.scala	fail	-	marks: no error where 3 are marked
 i4350.scala	pass	-	
 i4396b.scala	fail	-	marks: no error where 1 are marked
 i4433.scala	fail	-	marks: 2 errors where 1 are marked: i4433.scala:4:16: Not found: true
-i4493-b.scala	fail	-	marks: error on an unmarked line i4493-b.scala:6: Found:    Expr[Index[K]]
-i4493.scala	fail	-	marks: error on an unmarked line i4493.scala:6: Found:    Expr[Index[K]]
+i4493-b.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i4493-b.scala:5:5 Macro should not have statements; teq's is error i4493-b.scala:5:41 forward reference to t extends over the definition of t (on line 5)
+i4493.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i4493.scala:5:5 Macro should not have statements; teq's is error i4493.scala:5:41 forward reference to t extends over the definition of t (on line 5)
 i4803e.scala	fail	-	marks: no error where 1 are marked
 i4803f.scala	fail	-	marks: no error where 1 are marked
 i4846.scala	fail	-	marks: no error where 3 are marked
@@ -136,7 +136,7 @@ i7121.scala	fail	-	marks: no error where 2 are marked
 i7142	fail	-	marks: no error where 1 are marked
 i7142b	fail	-	marks: 2 errors where 1 are marked: Macro_1.scala:6:30: a splice takes an Expr, but this has type Nothing
 i7142c	fail	-	marks: no error where 1 are marked
-i7142d	fail	-	marks: 2 errors where 1 are marked: Macro_1.scala:6:43: Found:    Expr[Nothing]
+i7142d	fail	-	marks: no error where 1 are marked
 i7142e	fail	-	marks: no error where 1 are marked
 i7142f	fail	-	marks: no error where 1 are marked
 i7142g	fail	-	marks: no error where 1 are marked

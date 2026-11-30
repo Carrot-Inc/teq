@@ -1,8 +1,7 @@
 # The accepted errors of a reference project's line (bench/reference/records.scala; docs/DEVELOPING.md, "The project records").
-kind migrate
-reason a module's inferred singleton type is printed as scalac prints it: two accepted errors' Found and Required lines reworded at their places, one accepted error gone
-revision 1615f05d18
-binary teq 0.1.11 1615f05d18
+kind record
+revision 386068368d
+binary teq 0.1.11 386068368d
 pin c91f1d09d0f72e913a56cb5d2d8225f6c0f8e0a2
 inputs f935ad6b2d522d5ebe0beb18c5735136593a6a27fe229a5677afe8be07900c84
 key lila/test
@@ -51,7 +50,6 @@ error lila/test modules/challenge/src/main/ChallengeGranter.scala:86:34: error: 
 error lila/test modules/fishnet/src/main/Cleaner.scala:16:45: error: operator * cannot be applied to Int and FiniteDuration\n  private def analysisTimeout(plies: Int) = plies * Cleaner.timeoutPerPly + 3.seconds\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 error lila/test modules/fishnet/src/main/JsonApi.scala:104:27: error: type Analysis not found\n  def analysisFromWork(m: Work.Analysis): Analysis =\n                          ^^^^^^^^^^^^^
 error lila/test modules/game/src/main/GameRepo.scala:329:40: error: Found:    BSONDocument => Option[ByColor[HoldAlert]]\nRequired: BSONDocument => ByColor[Option[HoldAlert]]\n          _.fold(HoldAlert.emptyMap) { doc =>\n                                       ^^^^^^
-error lila/test modules/gathering/src/main/Condition.scala:37:9: error: recursive use of name needs an explicit result type\n    def name(pt: PerfType)(using Translate) = name\n        ^^^^
 error lila/test modules/i18n/src/main/LangPicker.scala:20:16: error: Not found: toLang\n      .flatMap(toLang)\n               ^^^^^^
 error lila/test modules/markdown/src/main/MarkdownRender.scala:90:13: error: None of the overloaded alternatives of method set in class MutableDataSet with types\n [T](x$1: DataKey[T], x$2: T): MutableDataSet\n [T](x$1: NullableDataKey[T], x$2: T): MutableDataSet\nmatch arguments (DataKey[Boolean], true)\n    val o = MutableDataSet()\n            ^^^^^^^^^^^^^^^^
 error lila/test modules/mon/src/main/mon.scala:810:54: error: None of the overloaded alternatives of method from in object TagSet with types\n (map: Map[String, Any]): TagSet\n (map: Map[String, Any]): TagSet\nmatch expected type Conversion[Map[String, Any], TagSet]\nprivate given Conversion[Map[String, Any], TagSet] = TagSet.from\n                                                     ^^^^^^^^^^^

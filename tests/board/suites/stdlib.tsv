@@ -2103,7 +2103,7 @@ local_right_assoc_object_operand	pass	-
 local_slot_captured_components	pass	-	
 local_slot_captured_tuple	pass	-	
 local_slot_initializers	pass	-	
-local_slot_pattern_routes	fail	-	a 23-element tuple's pattern definition reads 0 for its elements on JavaScript with scala-library
+local_slot_pattern_routes	fail	-	output differs
 local_trait_capture_as_argument	pass	-	
 local_trait_captures	pass	-	
 local_trait_default_clause	fail	-	ReferenceError: a$1 is not defined
@@ -2591,6 +2591,7 @@ overloads_by_using_clause	pass	-
 override_access_local_owner	pass	-	
 override_enclosing_type_member	pass	-	
 override_inferred	pass	-	
+override_inferred_result_recursive	pass	-	
 override_marked_unchecked	pass	-	
 override_nullary_any	pass	-	
 override_param_chains	pass	-	

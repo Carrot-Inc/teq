@@ -256,8 +256,8 @@ i11008.scala	pass	lean:pass
 i11008b.scala	fail	lean:fail	i11008b.scala:7:17: a sequence wildcard can only end a sequence pattern
 i11045.scala	pass	lean:pass	
 i11050.scala	pass	lean:pass	
-i11052a.scala	fail	lean:fail	lang.scala:1:1: not supported on JavaScript: method getType of java.lang.reflect.Field (a Java definition without an implementation in the std's platform layer)
-i11052b.scala	fail	lean:fail	lang.scala:1:1: not supported on JavaScript: method getType of java.lang.reflect.Field (a Java definition without an implementation in the std's platform layer)
+i11052a.scala	fail	lean:fail	reflect.scala:1:1: not supported on JavaScript: method getDeclaredFields of java.lang.Class (a Java definition without an implementation in the std's platform layer)
+i11052b.scala	fail	lean:fail	reflect.scala:1:1: not supported on JavaScript: method getDeclaredFields of java.lang.Class (a Java definition without an implementation in the std's platform layer)
 i11174.scala	fail	lean:fail	run: exit 1: TypeError: Cannot read properties of undefined (reading 'Square')
 i11174local.scala	fail	lean:fail	run: exit 1: TypeError: Cannot read properties of undefined (reading 'apply')
 i1140	pass	lean:pass	
@@ -351,7 +351,7 @@ i14164.scala	pass	lean:pass
 i14215.scala	pass	lean:pass	
 i1423.scala	pass	lean:pass	
 i1432.scala	fail	lean:fail	i1432.scala:5:11: expected '=', found '@'
-i14340.scala	fail	lean:fail	run: exit 1: java.lang.UnsupportedOperationException: reflection is not available on JavaScript
+i14340.scala	fail	lean:fail	lang.scala:1:1: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform layer)
 i1441.scala	pass	lean:pass	
 i14432.scala	pass	lean:pass	
 i14432a.scala	pass	lean:pass	
@@ -440,10 +440,10 @@ i1820.scala	pass	lean:pass
 i1820b.scala	pass	lean:pass	
 i18315.scala	fail	lean:fail	i18315.scala:17:40: missing parameter type
 i1856.scala	pass	lean:pass	
-i18612-a.scala	fail	lean:pass	run: exit 1: java.lang.UnsupportedOperationException: reflection is not available on JavaScript
-i18612-b.scala	fail	lean:pass	run: exit 1: java.lang.UnsupportedOperationException: reflection is not available on JavaScript
-i18612-c.scala	fail	lean:pass	run: exit 1: java.lang.UnsupportedOperationException: reflection is not available on JavaScript
-i18612-d.scala	fail	lean:pass	run: exit 1: java.lang.UnsupportedOperationException: reflection is not available on JavaScript
+i18612-a.scala	fail	lean:pass	lang.scala:1:1: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform layer)
+i18612-b.scala	fail	lean:pass	lang.scala:1:1: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform layer)
+i18612-c.scala	fail	lean:pass	lang.scala:1:1: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform layer)
+i18612-d.scala	fail	lean:pass	lang.scala:1:1: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform layer)
 i18638.scala	pass	lean:pass	
 i1915.scala	pass	lean:pass	
 i19178.scala	pass	lean:pass	
@@ -562,8 +562,8 @@ i4364b.scala	pass	lean:pass
 i4410.scala	pass	lean:pass	
 i4430.scala	pass	lean:pass	
 i4451.scala	pass	lean:pass	
-i4496a.scala	fail	lean:pass	run: exit 1: java.lang.UnsupportedOperationException: reflection is not available on JavaScript
-i4496b.scala	fail	lean:pass	run: exit 1: java.lang.UnsupportedOperationException: reflection is not available on JavaScript
+i4496a.scala	fail	lean:pass	lang.scala:1:1: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform layer)
+i4496b.scala	fail	lean:pass	lang.scala:1:1: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform layer)
 i4528.scala	fail	lean:fail	i4528.scala:8:3: this expression cannot be assigned to
 i4557.scala	fail	lean:fail	i4557.scala:50:22: a parent has to be a class or a trait
 i4557a.scala	pass	lean:pass	
@@ -687,7 +687,7 @@ i9161.scala	pass	lean:pass
 i9175.scala	pass	lean:fail	
 i9225.scala	fail	lean:fail	i9225.scala:8:31: not supported yet: B.super from a class nested in B
 i9341.scala	fail	lean:fail	i9341.scala:3:13: not supported yet: B.super from a class nested in B
-i9404.scala	fail	lean:pass	run: exit 1: java.lang.UnsupportedOperationException: reflection is not available on JavaScript
+i9404.scala	fail	lean:pass	lang.scala:1:1: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform layer)
 i9439.scala	pass	lean:pass	
 i9473.scala	pass	lean:pass	
 i9482.scala	fail	lean:fail	i9482.scala:47:32: No given instance of type OptManifest[A] was found for a context parameter of method makeWithArr in object Ref
@@ -887,7 +887,7 @@ scala2-library-test	fail	lean:fail	Main.scala:26:26: value unapply is not a memb
 scala_enum_testing.scala	pass	lean:pass	
 scan.scala	pass	lean:pass	
 search.scala	pass	lean:fail	
-selectable-new.scala	fail	lean:pass	run: exit 1: java.lang.UnsupportedOperationException: reflection is not available on JavaScript
+selectable-new.scala	fail	lean:pass	lang.scala:1:1: not supported on JavaScript: method get of java.lang.reflect.Field (a Java definition without an implementation in the std's platform layer)
 seqlike-kmp.scala	pass	lean:fail	
 simpleClass.scala	pass	lean:pass	
 single-case-expr.scala	fail	lean:fail	single-case-expr.scala:5:29: expected an expression, found 'case'
@@ -1044,7 +1044,7 @@ t3452h.scala	fail	lean:fail	t3452h.scala:1:7: error overriding method f in class
 t3487.scala	pass	lean:pass	
 t3488.scala	pass	lean:pass	
 t3496.scala	pass	lean:pass	
-t3502.scala	fail	lean:fail	t3502.scala:5:18: recursive use of apply needs an explicit result type
+t3502.scala	pass	lean:pass	
 t3508.scala	pass	lean:pass	
 t3509.scala	pass	lean:pass	
 t3516.scala	pass	lean:pass	
@@ -1240,7 +1240,7 @@ t7120	pass	lean:pass
 t7126.scala	pass	lean:pass	
 t7171.scala	pass	lean:pass	
 t7181.scala	pass	lean:pass	
-t7200.scala	fail	lean:fail	t7200.scala:19:9: recursive use of coflatMap needs an explicit result type
+t7200.scala	pass	lean:pass	
 t7215.scala	pass	lean:pass	
 t7223.scala	pass	lean:pass	
 t7231.scala	pass	lean:pass	
@@ -1292,7 +1292,7 @@ t8601d.scala	fail	lean:fail	run: exit 1: java.lang.RuntimeException: failed to t
 t8607.scala	pass	lean:pass	
 t8610.scala	pass	lean:pass	
 t8611a.scala	pass	lean:pass	
-t8611b.scala	fail	lean:fail	lang.scala:1:1: not supported on JavaScript: method getType of java.lang.reflect.Field (a Java definition without an implementation in the std's platform layer)
+t8611b.scala	fail	lean:fail	reflect.scala:1:1: not supported on JavaScript: method getDeclaredFields of java.lang.Class (a Java definition without an implementation in the std's platform layer)
 t8611c.scala	pass	lean:pass	
 t8738.scala	pass	lean:pass	
 t8803.scala	fail	lean:fail	t8803.scala:20:66: not supported yet: C.super from a class nested in C

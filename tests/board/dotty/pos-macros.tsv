@@ -350,7 +350,7 @@ i9891.scala	pass	check:pass
 i9894	fail	check:fail	Macro_1.scala:48:67: type argument CB does not have the same kind as its bound
 macro-annot-with-companion	pass	check:fail	
 macro-classloaders	fail	check:fail	Caller.scala:2:3: not supported yet in a macro: java.lang.Thread$ is a JDK class, which has no body for currentThread to run; put a library implementing it on the class path (called by f in object Macro)
-macro-docs.scala	fail	check:fail	macro-docs.scala:11:9: recursive use of apply needs an explicit result type
+macro-docs.scala	pass	check:pass	
 macro-inline-by-name-cast	pass	check:pass	
 macro-with-array	pass	check:pass	
 macro-with-type	pass	check:pass	
@@ -377,7 +377,7 @@ quote-lift.scala	pass	check:pass
 quote-liftable-list-2.scala	pass	check:pass	
 quote-liftable-list-3.scala	pass	check:pass	
 quote-liftable-list.scala	pass	check:pass	
-quote-liftable.scala	fail	check:fail	quote-liftable.scala:8:9: recursive use of apply needs an explicit result type
+quote-liftable.scala	pass	check:pass	
 quote-matching-implicit-types.scala	pass	check:pass	
 quote-nested-object	pass	check:pass	
 quote-nested.scala	pass	check:pass	

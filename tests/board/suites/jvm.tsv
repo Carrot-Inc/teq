@@ -2636,6 +2636,7 @@ overloads_by_using_clause	pass	-
 override_access_local_owner	pass	-	
 override_enclosing_type_member	pass	-	
 override_inferred	pass	-	
+override_inferred_result_recursive	pass	-	
 override_marked_unchecked	pass	-	
 override_nullary_any	pass	-	
 override_param_chains	pass	-	

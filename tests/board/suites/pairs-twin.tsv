@@ -2583,6 +2583,7 @@ cases/overloads_by_using_clause	pass	-
 cases/override_access_local_owner	pass	-	
 cases/override_enclosing_type_member	pass	-	
 cases/override_inferred	pass	-	
+cases/override_inferred_result_recursive	pass	-	
 cases/override_marked_unchecked	pass	-	
 cases/override_nullary_any	pass	-	
 cases/override_param_chains	pass	-	

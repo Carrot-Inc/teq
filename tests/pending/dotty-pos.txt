@@ -677,7 +677,6 @@ t661.scala	t661.scala:12:22: expected an identifier, found 'super'
 t6780.scala	t6780.scala:15:16: recursive value v1 needs type
 t6963c.scala	option: -Xmigration:2.9 (teq has no flag for it)
 t7033.scala	t7033.scala:3:18: only classes can be instantiated with new
-t7200b.scala	t7200b.scala:11:7: recursive use of coflatMap needs an explicit result type
 t7233b.scala	t7233b.scala:3:49: not found: toS
 t7532	java source: teq reads none
 t762.scala	t762.scala:2:66: type mismatch: found Bar1.this, required Foo{type T <: Bar1.this.T}
@@ -688,9 +687,7 @@ t8046c.scala	t8046c.scala:10:35: value apply is not a member of Any
 t805.scala	t805.scala:8:27: expected an identifier, found 'super'
 t8207.scala	t8207.scala:2:10: cannot resolve import: me is not an object or a package
 t9004.scala	t9004.scala:23:32: type mismatch: found _, required ?
-tailrec-super.scala	tailrec-super.scala:13:20: recursive use of transform needs an explicit result type
 tailrec.scala	tailrec.scala:9:11: Cannot rewrite recursive call: it is not in tail position
-targetName-infer-result.scala	targetName-infer-result.scala:13:9: recursive use of app needs an explicit result type
 tasty-named-arguments.scala	tasty-named-arguments.scala:3:52: missing parameter type
 tasty-parent-unapply.scala	option: -Wsafe-init with -Werror (teq has no flag for it)
 tasty-tags-obscure.scala	tasty-tags-obscure.scala:13:36: expected ']', found '.'

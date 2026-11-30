@@ -60,7 +60,7 @@ i15479.scala	fail	-	marks: 0 warnings where 1 are marked
 i15503a.scala	pass	-	
 i15503b.scala	pass	-	
 i15503c.scala	pass	-	
-i15503d.scala	fail	-	marks: 23 warnings where 20 are marked
+i15503d.scala	fail	-	marks: 25 warnings where 20 are marked
 i15503e.scala	pass	-	
 i15503f.scala	fail	-	marks: 7 warnings where 9 are marked
 i15503g.scala	fail	-	marks: 6 warnings where 7 are marked
@@ -218,7 +218,7 @@ i23164.scala	pass	-
 i23200.scala	fail	-	marks: 1 warnings where 2 are marked
 i23250.scala	fail	-	marks: 0 warnings where 1 are marked
 i23250b.scala	pass	-	
-i23277.scala	fail	-	marks: an error where warnings are marked: i23277.scala:16:16: recursive use of run needs an explicit result type
+i23277.scala	fail	-	marks: 0 warnings where 2 are marked
 i23323.scala	pass	-	
 i2333.scala	pass	-	
 i23347.scala	pass	-	

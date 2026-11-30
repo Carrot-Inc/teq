@@ -104,14 +104,12 @@ i9518	Macro_1.scala:13:12: type argument [X] =>> CB[X] does not have the same ki
 i9687	Test_2.scala:8:12: the inline call x.FastPath.sum in x.Main.main was not expanded: a call of an inline method in a tree a macro builds by reflection is left a call, where dotty's Inlining phase expands it (scalac's run prints 2)
 i9894	Macro_1.scala:48:67: type argument CB does not have the same kind as its bound
 macro-classloaders	Caller.scala:2:3: not supported yet in a macro: java.lang.Thread$ is a JDK class, which has no body for currentThread to run; put a library implementing it on the class path (called by f in object Macro)
-macro-docs.scala	macro-docs.scala:11:9: recursive use of apply needs an explicit result type
 mirrorQuotePattern2.scala	mirrorQuotePattern2.scala:6:18: only classes can have declared but undefined members
 multiline-quote-patterns.scala	multiline-quote-patterns.scala:4:5: expected an identifier, found 'type'
 newClassExtendsWithSymbolInParent	Macro_1.scala:16:13: there is no parameter named conParams
 path-dependent-type-capture	Macro_1.scala:28:12: only classes can have declared but undefined members
 power-macro-3	Test_2.scala:1:20: the body of Macro_1$package.withGiven is withheld from the products of $OUT/pos-macros/power-macro-3/jvm.products (elided: unstated the std's ContextFunction1.apply, which scala-library has under another shape): the TASTy
 quote-aliases.scala	quote-aliases.scala:11:27: (r : => (q.reflect : Reflect)) is not a valid type prefix, since it is not an immutable path
-quote-liftable.scala	quote-liftable.scala:8:9: recursive use of apply needs an explicit result type
 quote-sym-newboundedtype	option: -Yno-experimental (teq has no flag for it)
 quote-sym-newtype	option: -Yno-experimental (teq has no flag for it)
 quote-sym-newtype-in-trait	option: -Yno-experimental (teq has no flag for it)

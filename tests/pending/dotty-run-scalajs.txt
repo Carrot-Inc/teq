@@ -279,7 +279,6 @@ t3220-3.scala	t3220-3.scala:42:18: value in backtick quoted identifier is not a 
 t3346g.scala	t3346g.scala:8:11: value copy is not a member of String
 t3346h.scala	t3346h.scala:8:11: value y is not a member of String
 t3452h.scala	t3452h.scala:1:7: error overriding method f in class Foo of type I: method f in trait Bar of type Bar.this.I has incompatible type
-t3502.scala	t3502.scala:5:18: recursive use of apply needs an explicit result type
 t3616.scala	t3616.scala:2:13: not found: Value
 t3687.scala	t3687.scala:1:43: not found: Value
 t3887.scala	t3887.scala:9:18: expected a pattern, found 'this'
@@ -303,7 +302,6 @@ t6443b.scala	t6443b.scala:11:8: object creation impossible, since def foo(d: A.t
 t6534.scala	run: exit 1: AssertionError [java.lang.AssertionError]: assertion failed
 t6706.scala	lang.scala:1:1: not supported on JavaScript: method gc of java.lang.System (a Java definition without an implementation in the std's platform layer)
 t6827.scala	output: line 1: the .check has 'start at -5: OOB', the program printed 'start at -5: ok'
-t7200.scala	t7200.scala:19:9: recursive use of coflatMap needs an explicit result type
 t7396.scala	run: exit 1: AssertionError [java.lang.AssertionError]: assertion failed
 t8199.scala	run: exit 1: AssertionError [java.lang.AssertionError]: assertion failed: reallylongnamereallylongnamereallylongnamereallylongnamereallylongnamereallylongnamereallylongnamereallylongnamereallylongnamereallylongnamereallylongnamereallylongna
 t8346.scala	t8346.scala:5:33: not found: Value
