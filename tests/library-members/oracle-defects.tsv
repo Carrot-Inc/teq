@@ -1,0 +1,2 @@
+fixture	class	pool index	tag	owner	member	descriptor	dotty declaration	dotty call	observed failure
+j2-27	traitinitializer/Empty	20	imethod	traitinitializer/Plain	$init$	(Ltraitinitializer/Plain;I)I	BCodeSkelBuilder.scala:829-836	BCodeBodyBuilder.scala:1463-1468	java.lang.NoSuchMethodError: 'int traitinitializer.Plain.$init$(traitinitializer.Plain, int)'

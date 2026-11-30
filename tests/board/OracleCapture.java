@@ -4,13 +4,14 @@
 // diagnostic's level, its position or none, its message id or none, and its text as vulpix's console renders that one
 // diagnostic (MessageRendering.messageAndPos: compiler/test/dotty/tools/dotc/reporting/TestReporter.scala).
 //
-// Usage: java -cp <scalac's class path>:<this class> OracleCapture <manifest> <out dir> <threads> <limit seconds> <javac>
+// Usage: java -cp <scalac's class path>:<this class> OracleCapture <manifest> <out dir> <threads> <limit seconds> <javac> [--compiler-exit]
 //   manifest: one test a line: id \t group \x1e group ... ; a group: scalac's arguments \x1f-separated, then optionally
 //   \x1d and javac's arguments (vulpix's compileWithJavac after the group's compilation).
 //   out: <id>.jsonl (one JSON object a diagnostic: group, level, kind (the Diagnostic's class), id, file, line, column,
 //   startColumn (0-based, as SourcePosition gives them; -1 where the diagnostic has no position), console (vulpix's
 //   console prints it), phase (the reporting phase's name), rendered) and <id>.status (one line a
 //   step: group, step (scalac|javac), outcome (ok|exception|timeout|launch|exit N), detail).
+// With --compiler-exit, a normal scalac refusal records exit 1 (Driver.main uses process(...).hasErrors).
 // The working directory is the corpus root: the paths are relative to it, as vulpix's.
 import dotty.tools.dotc.core.Contexts;
 import dotty.tools.dotc.reporting.AbstractReporter;
@@ -80,6 +81,7 @@ public class OracleCapture {
     int threads = Integer.parseInt(argv[2]);
     long limit = Long.parseLong(argv[3]);
     String javacCmd = argv[4];
+    boolean compilerExit = argv.length == 6 && argv[5].equals("--compiler-exit");
     ThreadFactory tf = r -> { Thread t = new Thread(null, r, "capture", 2L << 20); t.setDaemon(true); return t; };
     ExecutorService pool = Executors.newFixedThreadPool(threads, tf);
     ExecutorService watch = Executors.newCachedThreadPool(tf);
@@ -98,8 +100,10 @@ public class OracleCapture {
           String[] javac = both.length > 1 && !both[1].isEmpty() ? both[1].split("\u001f") : null;
           Recorder rep = new Recorder(i, diags);
           String outcome = "ok", detail = "";
-          Future<?> f = watch.submit(() -> { dotty.tools.dotc.Main.process(args, rep, null); return null; });
-          try { f.get(limit, TimeUnit.SECONDS); }
+          Future<Boolean> f = watch.submit(() -> dotty.tools.dotc.Main.process(args, rep, null).hasErrors());
+          try {
+            if (f.get(limit, TimeUnit.SECONDS) && compilerExit) outcome = "exit 1";
+          }
           catch (TimeoutException e) { outcome = "timeout"; detail = "over " + limit + " s"; f.cancel(true); }
           catch (ExecutionException e) { outcome = "exception"; detail = String.valueOf(e.getCause()); }
           catch (InterruptedException e) { outcome = "exception"; detail = "interrupted"; }

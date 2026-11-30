@@ -16,6 +16,10 @@ import sys
 def members(paths):
     """The members of each class file, javap's blocks taken in the order of its arguments."""
     out = subprocess.run(['javap', '-s', '-p'] + paths, capture_output=True, text=True, timeout=120).stdout
+    return read_members(out, len(paths))
+
+
+def read_members(out, count):
     blocks, found, pending = [], [], None
     for line in out.splitlines():
         s = line.strip()
@@ -26,13 +30,13 @@ def members(paths):
             if pending is not None:
                 found.append((pending, s.split(':', 1)[1].strip()))
             pending = None
-        elif s == 'static {};':
+        elif s.split()[-2:] == ['static', '{};']:
             pending = '<clinit>'
         elif s.endswith(';'):
             m = re.search(r'([\w$]+)\s*\(', s) or re.search(r'([\w$]+);$', s)
             pending = m.group(1) if m else None
-    if len(blocks) != len(paths):
-        sys.exit(f'javap described {len(blocks)} of {len(paths)} class files')
+    if len(blocks) != count:
+        sys.exit(f'javap described {len(blocks)} of {count} class files')
     return blocks
 
 
@@ -59,4 +63,5 @@ def main():
         print(line)
 
 
-main()
+if __name__ == "__main__":
+    main()

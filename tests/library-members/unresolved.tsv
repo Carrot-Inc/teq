@@ -1,0 +1,41 @@
+fixture	compiler	product	class	pool index	tag	owner	member	descriptor	reason	operand comparison	family
+approxnarrow	teq	scalac	anb/UseApproxNarrow$	100	method	ana/ApproxNarrow$	widen	(Lscala/Function1;)Lscala/Function1;	member missing	no indexed difference	unplaced
+cal-36	teq	scalac	erasedpriors/Use$	48	method	erasedpriors/C	f	(Lerasedpriors/Proof;ILscala/Function0;)I	member missing	indexed difference	plain method
+cal-39-nested	scalac	teq	overloadedlayout/Use$	38	method	overloadedlayout/Outer$Inner	<init>	(Loverloadedlayout/Outer;Loverloadedlayout/Outer;[[I)V	member missing	indexed difference	constructor
+cal-39-nested	teq	scalac	overloadedlayout/Use$	30	method	overloadedlayout/Outer$Inner	<init>	(Loverloadedlayout/Outer;Loverloadedlayout/Outer;[Ljava/lang/Object;)V	member missing	indexed difference	constructor
+cal-49	scalac	teq	rankeddefaults/Use$	39	method	rankeddefaults/Ops$	f$default$2	(Lscala/collection/immutable/List;)I	member missing	indexed difference	default getter
+cal-49	scalac	teq	rankeddefaults/Use$	43	method	rankeddefaults/Ops$	f	(Lscala/collection/immutable/List;I)I	member missing	indexed difference	plain method
+cal-50-results	scalac	teq	resultoverloads/Use$	43	method	resultoverloads/Ops$	first	(Lscala/collection/immutable/List;)I	member missing	indexed difference	plain method
+cal-70	teq	scalac	fieldaccess/Use$	46	method	fieldaccess/Fields$	fixed	()Lfieldaccess/Fields;	member missing	indexed difference	unplaced
+cal-70	teq	scalac	fieldaccess/Use$	52	method	fieldaccess/Fields$	factory	()Lfieldaccess/Fields;	member missing	indexed difference	unplaced
+calibration	scalac	teq	calibration/Use$	34	method	calibration/H	pick	([[I)Ljava/lang/String;	member missing	indexed difference	plain method
+companionprivateequality	teq	scalac	app/Use$package$	42	method	lib/Priv	$eq$eq	(Llib/Priv;)Z	member missing	indexed difference	inline accessor
+companionprivatenamed	teq	scalac	app/Use$package$	33	method	lib/Priv	eqv	(Llib/Priv;)Z	member missing	indexed difference	unplaced
+erasurearity23	scalac	teq	erasurearity23/Use$	67	method	erasurearity23/Lib	read	(Lscala/runtime/FunctionXXL;)I	member missing	indexed difference	plain method
+erasurearity23	scalac	teq	erasurearity23/Use$	83	method	erasurearity23/Lib	poly	(Lscala/runtime/FunctionXXL;)I	member missing	indexed difference	plain method
+erasureerasedformal	teq	scalac	erasureerasedformal/Use$	36	method	erasureerasedformal/Lib	add	(ILerasureerasedformal/Proof;I)I	member missing	indexed difference	plain method
+erasureprefixbound	scalac	teq	erasureprefixbound/Use$	47	method	erasureprefixbound/Lib	read	(Lerasureprefixbound/Box;Ljava/lang/String;)I	member missing	indexed difference	plain method
+functionxxl	teq	scalac	fxb/Use$package$	113	imethod	scala/Function64	apply	(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;	class missing: scala/Function64	indexed difference	unplaced
+iarray_ops	scalac	teq	iarrayops/Use$	44	method	iarrayops/Values$	numbers	()[I	member missing	indexed difference	plain method
+inlineoverloadsnamed	scalac	teq	app/Use$package$	40	method	lib/Over	lib$Over$$inline$eqv	(Llib/Over;)Z	member missing	indexed difference	inline accessor
+j1-73	teq	scalac	superfallback/Mixed	19	method	java/lang/Object	absent	(Ljava/lang/String;)I	member missing	no indexed difference	unplaced
+j1-74	teq	scalac	privatesuper/Both	21	imethod	privatesuper/Decoy	f	(Ljava/lang/String;)Ljava/lang/String;	inaccessible member	indexed difference	super accessor
+j2-27	teq	scalac	traitinitializer/Empty	16	imethod	traitinitializer/Plain	$init$	(Ltraitinitializer/Plain;)V	member missing	indexed difference	unplaced
+literalaccessor	scalac	teq	literalaccessor/Use$package$	54	method	literalaccessor/C	inline$h	(Ljava/lang/String;)I	member missing	indexed difference	plain method
+nestedaccessordollars	teq	scalac	nestedaccessordollars/Use$package$	31	method	nestedaccessordollars/Outer$Q$D	nestedaccessordollars$Outer$Q$Mid$$inline$Inner$$a$$b	()I	member missing	indexed difference	inline accessor
+nestedcontext	teq	scalac	B$package$	33	method	ctx/A$	f	()Lscala/Function1;	member missing	indexed difference	unplaced
+nestedcontext	teq	scalac	B$package$	56	method	ctx/A$	g	()Lscala/Function1;	member missing	indexed difference	plain method
+nestedcontext	teq	scalac	B$package$	61	method	ctx/A$	h	()Lscala/Function1;	member missing	indexed difference	unplaced
+polycontext	teq	scalac	pcb/Use$package$	53	method	pca/P$	instantiate	(Lscala/Function1;)Lscala/Function1;	member missing	indexed difference	plain method
+refined_context_function_call	teq	scalac	cfb/Use$package$	114	method	cfa/Lib$	widen	(Lscala/Function1;)Lscala/Function1;	member missing	no indexed difference	unplaced
+s43-40-companion	scalac	teq	companionarguments/Use$	41	method	companionarguments/Cell	companionarguments$Cell$$inline$secret	(Ljava/lang/Object;)I	member missing	indexed difference	inline accessor
+s43-40-companion	teq	teq	companionarguments/Use$	33	method	companionarguments/Cell	secret	(Ljava/lang/Object;)I	member missing	indexed difference	inline accessor
+s43-53	scalac	teq	signedaccessors/Use$	35	method	signedaccessors/Lib	signedaccessors$Lib$$inline$choose	([[I)I	member missing	indexed difference	inline accessor
+s43-54	scalac	teq	receiverowners/Use$	40	method	receiverowners/Cell	receiverowners$Cell$$inline$secret	()I	member missing	no indexed difference	inline accessor
+superaccessorarray	teq	scalac	superaccessorarray/Mixed	21	method	java/lang/Object	toArray	([Ljava/lang/Object;)[Ljava/lang/Object;	member missing	indexed difference	super accessor
+superaccessorgeneric	teq	scalac	sgb/GenChild	34	method	java/lang/Object	id	(Ljava/lang/String;)Ljava/lang/String;	member missing	indexed difference	super accessor
+superaccessorgeneric	teq	scalac	sgb/GenChild	37	method	java/lang/Object	pair	(Ljava/lang/String;Ljava/lang/Object;)Lscala/Tuple2;	member missing	indexed difference	super accessor
+superaccessorgeneric	teq	scalac	sgb/GenChild	40	method	java/lang/Object	narrow	(Ljava/lang/String;)Ljava/lang/String;	member missing	indexed difference	super accessor
+traitsuperinlinedefault	teq	scalac	tsidu/D3	21	imethod	tsid/T	tm$default$1	()I	member missing	no indexed difference	unplaced
+traitsuperinlinedefault	teq	scalac	tsidu/D3	26	imethod	tsid/T	tm	(I)I	member missing	no indexed difference	unplaced
+traitsuperinlinedefault	teq	scalac	tsidu/T3	15	imethod	tsidu/T3	tsidu$T3$$super$tk	()I	member missing	indexed difference	plain method

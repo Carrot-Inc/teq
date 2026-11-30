@@ -228,6 +228,7 @@ machine=(
   "classpath ./tests/classpath.sh"
   "java-sources ./tests/java-sources.sh"
   "java-reader ./tests/java-reader.sh"
+  "library-members ./tests/library-members/run.sh"
   "stdlib ./tests/run_stdlib.sh"
   "app ./tests/app.sh"
   "lila-test-verb ./tests/lila-test-verb.sh"

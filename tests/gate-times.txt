@@ -176,6 +176,13 @@ worker-count@guest -1
 erasure 14
 erasure@16 12
 erasure@guest -1
+# library-members: the COLD run's seconds, measured: the gate's own command by the wall on a quiet machine with no
+# cache of the suite's products (the line builds scalac's products first), the first plant of each group in the
+# line, the release of f00da8dbee (29 Nov): 38.3 s. A machine may lose its cache, so the row is the cold one. Warm,
+# measured the same way: 5.7 s on eight CPUs and 5.4 s on sixteen. Kept off guest until measured there.
+library-members 39
+library-members@16 39
+library-members@guest -1
 jvm-assertions@16 270
 java-sources 14
 # measured: java-sources on sixteen CPUs, in the gates of 25 Nov that preceded these rows

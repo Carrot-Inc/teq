@@ -333,19 +333,6 @@ for path in sys.argv[1:]:
 PYEOF
 }
 
-# The files a module's products own: the manifest's class files and .tasty files.
-owned() {
-  python3 - "$1/teq-products.json" <<'EOF'
-import json, sys
-m = json.load(open(sys.argv[1]))
-for p in m["products"]:
-    if p.get("tasty"):
-        print(p["tasty"])
-    for c in p["classes"]:
-        print(c)
-EOF
-}
-
 # The manifest's contract, apart from how the class files were emitted: every product has the
 # owning source, one of the module's; a product's .tasty is there and one of its class files
 # carries its UUID in a TASTY attribute; every class file of the products has the Scala marker.
@@ -513,28 +500,7 @@ sys.exit(1 if bad else 0)
 EOF
 }
 
-# The products scalac is given: a directory's own classes and pickles, without the std
-# classes the manifest marks, which teq's reader leaves out too (they are teq's own std until
-# the one-artifact std, and would stand for scala-library's classes of the same names).
-view() {
-  local dir=$1 dest=$2
-  mkdir -p "$dest"
-  (cd "$dir" && owned "$dir") | while IFS= read -r f; do
-    mkdir -p "$dest/$(dirname "$f")"
-    cp "$dir/$f" "$dest/$f"
-  done
-}
-
-# scalac over a module's sources against the upstream products; prints its output.
-scalac() {
-  local cp=$1 dest=$2
-  shift 2
-  local ws werror=(--scalac-option -Werror)
-  [ -n "$whole_file" ] && werror=()
-  ws=$(mktemp -d "$out/ws.XXXXXX") && mkdir -p "$dest" || return 1
-  (cd "$ws" && COURSIER_MODE=offline timeout 300 scala-cli --power compile -S 3.8.4 --jvm system --server=false --offline -q \
-    --workspace "$ws" "${werror[@]}" --classpath "$cp" -d "$dest" "$@" 2>&1)
-}
+. tests/support/module-scalac.sh
 # refused <status> <output>: whether scalac ran and refused the sources, scala-cli's exit 1 after scalac's count of
 # errors ("2 errors found"); not a timeout (124), a signal (128 and over), a launch failure (126, 127) or an exit
 # before scalac reported (a dependency not resolved offline, the JVM not started), which a negative check fails on.

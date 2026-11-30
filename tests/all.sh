@@ -111,6 +111,7 @@ suite watch-memory  ./tests/watch-memory.sh
 suite split-determinism ./tests/split-determinism.sh
 suite workers       ./tests/workers.sh
 suite constants     ./tests/constants/run.sh
+suite library-members ./tests/library-members/run.sh --whole
 suite budget        ./bench/budget.sh
 suite runtime       ./tests/runtime.sh
 suite asymptotics   ./tests/asymptotics.sh
