@@ -1624,6 +1624,111 @@ impl<'a> Worker<'a> {
             && info.companion.map_or(false, |e| self.syms.class(e).kind == ClassKind::Enum)
     }
 
+    /// dotty's second try of a using parameter's failed search (`implicitArgs`, Typer.scala 4544-4568 at 3.8.4): the
+    /// call's deeper prototype constrains the method (`constrainResult` with `pt.deepenProtoTrans`, ProtoTypes.scala
+    /// 86-111), and the search is made again. The prototype's levels are the lists not yet taken, from the failed clause
+    /// `ci` on: clause `ci + j` takes list `j`, the list after the next constraining the next clause (an extension's
+    /// receiver or a direct call's first list), where a selection's receiver still to come (`recv_ahead`, its clause
+    /// after `ci`) is list 0 and the written lists follow it; at every level down to a type clause (an extension method's
+    /// own type parameters, where `ci` is the extension's), a level of one kind (using or not) zipping its list with the
+    /// clause up to the shorter of the two, the deepest level first. The deepest is the bottom (`necessarilyCompatible`
+    /// over `normalize`, 51-53, 103-104, 928-956): where the lists end, at or before that type clause, the clauses left
+    /// (a using one skipped) curried to the result, or a result-dependent first one as it is, against the call's
+    /// `expected` type, the constraint kept; no test
+    /// where it is absent, a wildcard or `Unit` (`disregardProto`), and no view (`viewExists`). None where no level zips
+    /// an argument and no bottom is tested, an argument or the bottom does not fit, the zip reaches a repeated or a
+    /// by-name parameter (whose formal dotty compares the argument with, refused), or the second search fails too; the
+    /// first failure then stands, its constraints and its record restored.
+    #[allow(clippy::too_many_arguments)]
+    fn second_try_given(&mut self, callee: SymId, sig: &MethodSig, subst: &Subst, ci: usize, lists: &std::iter::Peekable<std::vec::IntoIter<ArgList>>, recv_ahead: bool, expected: Option<TypeId>, p: &ParamSig, site: Span) -> Option<(TExprId, TypeId)> {
+        // A constructor's call names no symbol (`SymId(u32::MAX)`), and no extension's clauses.
+        let (ext_tparams, ext_clauses) = match callee.0 != u32::MAX && self.syms.sym(callee).is_extension {
+            true => (self.syms.sym(callee).ext_tparams as usize, self.syms.sym(callee).ext_clauses as usize),
+            false => (sig.tparams.len(), 0),
+        };
+        let stop = sig.tparams.len() > ext_tparams && ci < ext_clauses;
+        let levels = if stop { ext_clauses } else { sig.clauses.len() }.min(sig.clauses.len());
+        let mut pairs: Vec<(ArgSrc, TypeId)> = Vec::new();
+        for (k, list) in lists.clone().skip(usize::from(!recv_ahead)).enumerate().take_while(|&(k, _)| ci + k + 1 < levels) {
+            let clause = &sig.clauses[ci + k + 1];
+            if clause.is_using != list.using {
+                continue;
+            }
+            let mut level: Vec<(ArgSrc, TypeId)> = Vec::new();
+            for (&a, q) in list.args.iter().zip(&clause.params) {
+                // A value's type is below a repeated or a by-name formal by no rule (TypeComparer.scala 844-854,
+                // 1009-1010): the level fails.
+                if q.repeated || q.by_name {
+                    return None;
+                }
+                level.push((a, q.ty));
+            }
+            pairs.splice(0..0, level);
+        }
+        let avail = lists.clone().skip(usize::from(!recv_ahead)).count();
+        let bottom = expected.filter(|&e| ci + 1 + avail <= levels && e != WILD && self.dealias_canonical(e) != self.b.t_unit);
+        if pairs.is_empty() && (bottom.is_none() || !recv_ahead && lists.clone().next().is_none()) {
+            return None;
+        }
+        // The first failure's record, kept from what typing the arguments ahead searches (a nested `summon`).
+        let first = (self.given_ambiguity.take(), std::mem::take(&mut self.failed_givens));
+        // What typing the arguments ahead made is forgotten with it (`drop_made`), so that the application types an
+        // argument's anonymous class again and tells its body.
+        let outer_watch = std::mem::replace(&mut self.made_watch, true);
+        let (made, counts) = (self.made_local.len(), self.made_counts.len());
+        let typed_ahead = self.attempt();
+        let mut tys = Vec::with_capacity(pairs.len());
+        for &(a, _) in &pairs {
+            tys.push(match a {
+                ArgSrc::Typed(_, t) => t,
+                ArgSrc::Ast(e) | ArgSrc::Hoisted(e) => self.type_expr(e, None).1,
+                _ => ERROR,
+            });
+        }
+        let to = self.made_local.len();
+        let typed_span = lists.clone().last().map_or(site, |l| l.span);
+        self.drop_made(made, to, counts, typed_span);
+        self.retract(typed_ahead);
+        self.made_end(outer_watch);
+        (self.given_ambiguity, self.failed_givens) = (None, Vec::new());
+        if tys.iter().any(|&t| self.types.contains_error(t)) {
+            (self.given_ambiguity, self.failed_givens) = first;
+            return None;
+        }
+        let mark = self.snapshot();
+        let fits = bottom.is_none_or(|e| {
+            // A first clause whose result names its parameters stays a method type (`isResultDependent`), below Any alone
+            // (TypeComparer.scala 614).
+            let left = sig.clauses[ci + 1 + avail..].iter().position(|c| !c.is_using && !c.is_implicit).map(|k| ci + 1 + avail + k);
+            if let Some(k) = left {
+                let own: Vec<SymId> = sig.clauses[k].params.iter().map(|q| q.sym).collect();
+                if std::iter::once(sig.ret).chain(sig.clauses[k + 1..].iter().flat_map(|c| c.params.iter().map(|q| q.ty))).any(|t| self.types.names_term_mapped(t, &own)) {
+                    return self.canon(e) == ANY;
+                }
+            }
+            let mut rest = self.param_type(sig.ret, subst);
+            for c in sig.clauses[ci + 1 + avail..].iter().rev().filter(|c| !c.is_using && !c.is_implicit) {
+                let ps: Vec<TypeId> = c.params.iter().map(|q| self.param_type(q.ty, subst)).collect();
+                let f = self.fun_type(&ps, rest);
+                rest = if ps.is_empty() && !self.frozen_sub(f, e) { rest } else { f };
+            }
+            self.is_sub(rest, e)
+        }) && tys.iter().zip(&pairs).all(|(&t, &(_, q))| {
+            let pty = self.param_type(q, subst);
+            self.is_sub(t, pty)
+        });
+        if fits {
+            let target = self.param_type(p.ty, subst);
+            let target = self.solve_bounded_in(target);
+            if let Some(found) = self.find_param_given(Some(callee), p, target, site) {
+                return Some(found);
+            }
+        }
+        self.rollback(&mark);
+        (self.given_ambiguity, self.failed_givens) = first;
+        None
+    }
+
     /// The given for the parameter `p` of a using or implicit clause of `callee`, its type `target`, at `site`: the
     /// search a clause left out takes and a short `using` list's omitted parameter alike (the reference's
     /// `implicitArgTree`, from `adaptNoArgsImplicitMethod` and from `matchArgs`): the hit the probe of an extension's
@@ -6127,7 +6232,14 @@ impl<'a> Worker<'a> {
                         let open_tag = self.open_tag(target);
                         // A given the probe of the extension's using clauses resolved is taken,
                         // not resolved again (`prefix_holds`).
-                        let found = self.find_param_given(Some(call.sym), p, target, given_site);
+                        let mut found = self.find_param_given(Some(call.sym), p, target, given_site);
+                        // A failure the call's later lists may decide is searched again (`second_try_given`): an
+                        // ambiguity, or a formal still open without a default (`canProfitFromMoreConstraints`).
+                        let defaulted_here = p.has_default || (ctor.is_none() && self.default_declarer(call.sym, clause_first + k).is_some());
+                        let open = found.is_none() && { let t = self.deref(target); self.types.has_vars(t) };
+                        if found.is_none() && (self.given_ambiguity.is_some() || (!defaulted_here && open)) {
+                            found = self.second_try_given(call.sym, &sig, &subst, ci, &lists, recv_clause.is_some_and(|r| r > ci), expected, p, given_site);
+                        }
                         match found {
                             Some((te, given_ty)) => {
                                 if ctor.is_none() && self.is_std_summon(call.sym) {

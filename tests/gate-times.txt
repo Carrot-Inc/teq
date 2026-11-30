@@ -117,6 +117,9 @@ inline-match 4
 inline-match@16 4
 # estimated: default-getters on eight CPUs and on sixteen, from its 49 s at --jobs 6 and 27 s at --jobs 16 on the agent host
 default-getters 56
+using-second-try 12
+# kept off the kind guest (-1) until a gate measures it there, as a line new to a kind is
+using-second-try@guest -1
 tasty-exec 74
 # estimated: tasty-exec on sixteen CPUs, from its 57 s on eight by every measured line's ratio 0.89 (17 lines)
 tasty-exec@16 51

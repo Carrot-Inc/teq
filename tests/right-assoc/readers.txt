@@ -66,6 +66,7 @@ src/typer/apply.rs	right_assoc_declared_order	DELETE	the declared order of a sym
 src/typer/apply.rs	right_assoc_selection	DELETE	a selection's swapped retyping; an ordinary selection
 src/typer/apply.rs	right_assoc_targs_excess	PORT	E023 over the interleaved type clauses
 src/typer/apply.rs	right_assoc_written_lists	DELETE	a written call's lists put in declared order
+src/typer/apply.rs	second_try_given	PORT	the second try's levels stop at an extension method's own type clause (constrainResult's recursion stops at its PolyType): ext_clauses, its place in the declared order; with the swap, own_tparams_at, its compiled place. No order is read and none compensated
 src/typer/apply.rs	selection_swaps	DELETE	the swapped selection's candidates
 src/typer/apply.rs	signature_param_index	DELETE	compiled index to declared
 src/typer/apply.rs	swapped_prefix_fits	DELETE	the swapped selection's test

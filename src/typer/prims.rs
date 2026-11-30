@@ -690,7 +690,7 @@ impl<'a> Worker<'a> {
     /// takes the name it has where nothing was typed and dropped before it (the bytes do not tell a dropped
     /// typing; the inliner's own log of the counts, `Inlining::anon_log`, is kept in step). The drop's number,
     /// for `restore_made`.
-    fn drop_made(&mut self, from: usize, to: usize, counts: usize, span: Span) -> u32 {
+    pub(super) fn drop_made(&mut self, from: usize, to: usize, counts: usize, span: Span) -> u32 {
         self.made_drops += 1;
         let drop = self.made_drops;
         let here = self.env.file;
@@ -763,7 +763,7 @@ impl<'a> Worker<'a> {
     }
 
     /// The transaction ends: the classes made are the enclosing transaction's to drop, or nobody's.
-    fn made_end(&mut self, outer_watch: bool) {
+    pub(super) fn made_end(&mut self, outer_watch: bool) {
         self.made_watch = outer_watch;
         if !outer_watch {
             self.made_local.clear();

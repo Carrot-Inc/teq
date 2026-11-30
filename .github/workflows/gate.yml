@@ -109,7 +109,7 @@ jobs:
             minutes: 40
             jars: true
           - group: libraries
-            suites: init-view classfile nir native-link classpath stdlib std-kinds right-assoc right-assoc-readers
+            suites: init-view classfile nir native-link classpath stdlib std-kinds right-assoc right-assoc-readers using-second-try
             minutes: 35
             jars: true
           # A java.lang class written in full, 863 programs on four legs: some eight minutes on four cores.

@@ -118,6 +118,7 @@ suite init-view     ./tests/init-view.sh
 suite modules       ./tests/modules.sh
 suite right-assoc   ./tests/right-assoc/run.sh
 suite right-assoc-readers python3 tests/right-assoc/readers.py
+suite using-second-try ./tests/using-second-try/run.sh
 suite qualified-super ./tests/qualified-super/check.sh
 suite numeric-operators ./tests/support/numeric-operators.sh --check
 suite box-ancestry ./tests/support/box-ancestry.sh --check

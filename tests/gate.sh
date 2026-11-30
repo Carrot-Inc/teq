@@ -251,6 +251,7 @@ machine=(
   "java-enum-table ./tests/support/java-enum-table.sh --check"
   "inline-match ./tests/support/inline-match.sh --check"
   "default-getters ./tests/default-getters/run.sh"
+  "using-second-try ./tests/using-second-try/run.sh"
   "interp ./tests/run_interp.sh"
   "interp-script ./tests/interp-script.sh"
   "fix ./teq interp tests/fix.scala"

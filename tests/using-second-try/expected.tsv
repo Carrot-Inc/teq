@@ -1,0 +1,653 @@
+# tests/using-second-try/capture.py writes this file: scalac 3.8.4's line of each cell of gen.py.
+u-amb-none-sel	refused	6:35: value m0 is not a member of Int.
+e-string-amb-none-sel	refused	6:46: value m0 is not a member of Int.
+e-any-amb-none-sel	refused	6:43: value m0 is not a member of Int.
+e-unit-amb-none-sel	refused	6:44: value m0 is not a member of Int.
+e-param-amb-none-sel	refused	7:43: value m0 is not a member of Int.
+e-tvar-amb-none-sel	refused	7:50: value m0 is not a member of Int.
+e-tvar-later-amb-none-sel	refused	7:42: value m0 is not a member of Int.
+u-amb-none-direct	refused	6:35: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+e-string-amb-none-direct	refused	6:46: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+e-any-amb-none-direct	refused	6:43: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+e-unit-amb-none-direct	refused	6:44: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+e-param-amb-none-direct	refused	7:43: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+e-tvar-amb-none-direct	refused	7:50: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+e-tvar-later-amb-none-direct	refused	7:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+u-amb-none-ordinary	refused	6:35: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+e-string-amb-none-ordinary	refused	6:46: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+e-any-amb-none-ordinary	refused	6:43: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+e-unit-amb-none-ordinary	refused	6:44: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+e-param-amb-none-ordinary	refused	7:43: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+e-tvar-amb-none-ordinary	refused	7:50: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+e-tvar-later-amb-none-ordinary	refused	7:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+u-amb-none-between	run	int1
+e-string-amb-none-between	run	int1
+e-any-amb-none-between	run	int1
+e-unit-amb-none-between	run	unit
+e-param-amb-none-between	run	int1
+e-tvar-amb-none-between	run	int1
+e-tvar-later-amb-none-between	run	int1
+u-amb-right-sel	run	int1|int2
+e-string-amb-right-sel	refused	6:46: value m is not a member of Int.
+e-any-amb-right-sel	run	int1|int2
+e-unit-amb-right-sel	run	unit
+e-param-amb-right-sel	refused	7:43: value m is not a member of Int.
+e-tvar-amb-right-sel	refused	7:50: value m is not a member of Int.
+e-tvar-later-amb-right-sel	refused	7:66: Found:    (e0 : (Int => String) | String)
+u-amb-right-direct	run	int1|int2
+e-string-amb-right-direct	refused	6:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-any-amb-right-direct	run	int1|int2
+e-unit-amb-right-direct	run	unit
+e-param-amb-right-direct	refused	7:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-tvar-amb-right-direct	refused	7:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-tvar-later-amb-right-direct	refused	7:67: Found:    (e0 : (Int => String) | String)
+u-amb-right-ordinary	run	int1|int2
+e-string-amb-right-ordinary	refused	6:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-any-amb-right-ordinary	run	int1|int2
+e-unit-amb-right-ordinary	run	unit
+e-param-amb-right-ordinary	refused	7:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-tvar-amb-right-ordinary	refused	7:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-tvar-later-amb-right-ordinary	refused	7:67: Found:    (e0 : (Int => String) | String)
+u-amb-right-between	run	int1|int2
+e-string-amb-right-between	run	int1|int2
+e-any-amb-right-between	run	int1|int2
+e-unit-amb-right-between	run	unit
+e-param-amb-right-between	run	int1|int2
+e-tvar-amb-right-between	run	int1|int2
+e-tvar-later-amb-right-between	run	int1|int2
+u-amb-other-sel	refused	6:35: value m is not a member of Int.
+e-string-amb-other-sel	refused	6:46: value m is not a member of Int.
+e-any-amb-other-sel	refused	6:43: value m is not a member of Int.
+e-unit-amb-other-sel	refused	6:44: value m is not a member of Int.
+e-param-amb-other-sel	refused	7:43: value m is not a member of Int.
+e-tvar-amb-other-sel	refused	7:50: value m is not a member of Int.
+e-tvar-later-amb-other-sel	refused	7:42: value m is not a member of Int.
+u-amb-other-direct	refused	6:35: Found:    (1 : Int)
+e-string-amb-other-direct	refused	6:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-any-amb-other-direct	refused	6:43: Found:    (1 : Int)
+e-unit-amb-other-direct	refused	6:44: Found:    (1 : Int)
+e-param-amb-other-direct	refused	7:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-tvar-amb-other-direct	refused	7:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-tvar-later-amb-other-direct	refused	7:42: Found:    (1 : Int)
+u-amb-other-ordinary	refused	6:35: Found:    (1 : Int)
+e-string-amb-other-ordinary	refused	6:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-any-amb-other-ordinary	refused	6:43: Found:    (1 : Int)
+e-unit-amb-other-ordinary	refused	6:44: Found:    (1 : Int)
+e-param-amb-other-ordinary	refused	7:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-tvar-amb-other-ordinary	refused	7:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-tvar-later-amb-other-ordinary	refused	7:42: Found:    (1 : Int)
+u-amb-other-between	refused	6:38: Found:    ("-" : String)
+e-string-amb-other-between	refused	6:49: Found:    ("-" : String)
+e-any-amb-other-between	refused	6:46: Found:    ("-" : String)
+e-unit-amb-other-between	refused	6:47: Found:    ("-" : String)
+e-param-amb-other-between	refused	7:46: Found:    ("-" : String)
+e-tvar-amb-other-between	refused	7:53: Found:    ("-" : String)
+e-tvar-later-amb-other-between	refused	7:45: Found:    ("-" : String)
+u-amb-wider-sel	run	long1|long2
+e-string-amb-wider-sel	refused	6:46: value m is not a member of Int.
+e-any-amb-wider-sel	run	long1|long2
+e-unit-amb-wider-sel	run	unit
+e-param-amb-wider-sel	refused	7:43: value m is not a member of Int.
+e-tvar-amb-wider-sel	refused	7:50: value m is not a member of Int.
+e-tvar-later-amb-wider-sel	refused	7:67: Found:    (e0 : (Long => String) | String)
+u-amb-wider-direct	run	long1|long2
+e-string-amb-wider-direct	refused	6:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-any-amb-wider-direct	run	long1|long2
+e-unit-amb-wider-direct	run	unit
+e-param-amb-wider-direct	refused	7:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-tvar-amb-wider-direct	refused	7:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-tvar-later-amb-wider-direct	refused	7:68: Found:    (e0 : (Long => String) | String)
+u-amb-wider-ordinary	run	long1|long2
+e-string-amb-wider-ordinary	refused	6:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-any-amb-wider-ordinary	run	long1|long2
+e-unit-amb-wider-ordinary	run	unit
+e-param-amb-wider-ordinary	refused	7:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-tvar-amb-wider-ordinary	refused	7:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-tvar-later-amb-wider-ordinary	refused	7:68: Found:    (e0 : (Long => String) | String)
+u-amb-wider-between	refused	6:38: Found:    (2L : Long)
+e-string-amb-wider-between	refused	6:49: Found:    (2L : Long)
+e-any-amb-wider-between	refused	6:46: Found:    (2L : Long)
+e-unit-amb-wider-between	refused	6:47: Found:    (2L : Long)
+e-param-amb-wider-between	refused	7:46: Found:    (2L : Long)
+e-tvar-amb-wider-between	refused	7:53: Found:    (2L : Long)
+e-tvar-later-amb-wider-between	refused	7:45: Found:    (2L : Long)
+u-undef-none-sel	refused	5:38: value m0 is not a member of B.
+e-string-undef-none-sel	refused	5:49: value m0 is not a member of B.
+e-any-undef-none-sel	refused	5:46: value m0 is not a member of B.
+e-unit-undef-none-sel	refused	5:47: value m0 is not a member of B.
+e-param-undef-none-sel	refused	6:46: value m0 is not a member of B.
+e-tvar-undef-none-sel	refused	6:53: value m0 is not a member of B.
+e-tvar-later-undef-none-sel	refused	6:45: value m0 is not a member of B.
+u-undef-none-direct	refused	5:35: No given instance of type Sh[T] was found for parameter s of method m0
+e-string-undef-none-direct	refused	5:46: No given instance of type Sh[T] was found for parameter s of method m0
+e-any-undef-none-direct	refused	5:43: No given instance of type Sh[T] was found for parameter s of method m0
+e-unit-undef-none-direct	refused	5:44: No given instance of type Sh[T] was found for parameter s of method m0
+e-param-undef-none-direct	refused	6:43: No given instance of type Sh[T] was found for parameter s of method m0
+e-tvar-undef-none-direct	refused	6:50: No given instance of type Sh[T] was found for parameter s of method m0
+e-tvar-later-undef-none-direct	refused	6:42: No given instance of type Sh[T] was found for parameter s of method m0
+u-undef-none-ordinary	refused	5:35: No given instance of type Sh[T] was found for parameter s of method f0
+e-string-undef-none-ordinary	refused	5:46: No given instance of type Sh[T] was found for parameter s of method f0
+e-any-undef-none-ordinary	refused	5:43: No given instance of type Sh[T] was found for parameter s of method f0
+e-unit-undef-none-ordinary	refused	5:44: No given instance of type Sh[T] was found for parameter s of method f0
+e-param-undef-none-ordinary	refused	6:43: No given instance of type Sh[T] was found for parameter s of method f0
+e-tvar-undef-none-ordinary	refused	6:50: No given instance of type Sh[T] was found for parameter s of method f0
+e-tvar-later-undef-none-ordinary	refused	6:42: No given instance of type Sh[T] was found for parameter s of method f0
+u-undef-none-between	run	b1
+e-string-undef-none-between	run	b1
+e-any-undef-none-between	run	b1
+e-unit-undef-none-between	run	unit
+e-param-undef-none-between	run	b1
+e-tvar-undef-none-between	run	b1
+e-tvar-later-undef-none-between	run	b1
+u-undef-right-sel	refused	5:38: value m is not a member of B.
+e-string-undef-right-sel	refused	5:49: value m is not a member of B.
+e-any-undef-right-sel	refused	5:46: value m is not a member of B.
+e-unit-undef-right-sel	refused	5:47: value m is not a member of B.
+e-param-undef-right-sel	refused	6:46: value m is not a member of B.
+e-tvar-undef-right-sel	refused	6:53: value m is not a member of B.
+e-tvar-later-undef-right-sel	refused	6:45: value m is not a member of B.
+u-undef-right-direct	run	b1|b2
+e-string-undef-right-direct	refused	5:45: No given instance of type Sh[T] was found for parameter s of method m
+e-any-undef-right-direct	run	b1|b2
+e-unit-undef-right-direct	run	unit
+e-param-undef-right-direct	refused	6:42: No given instance of type Sh[T] was found for parameter s of method m
+e-tvar-undef-right-direct	refused	6:49: No given instance of type Sh[T] was found for parameter s of method m
+e-tvar-later-undef-right-direct	refused	6:73: Found:    (e0 : (B => String) | String)
+u-undef-right-ordinary	run	b1|b2
+e-string-undef-right-ordinary	refused	5:45: No given instance of type Sh[T] was found for parameter s of method f
+e-any-undef-right-ordinary	run	b1|b2
+e-unit-undef-right-ordinary	run	unit
+e-param-undef-right-ordinary	refused	6:42: No given instance of type Sh[T] was found for parameter s of method f
+e-tvar-undef-right-ordinary	refused	6:49: No given instance of type Sh[T] was found for parameter s of method f
+e-tvar-later-undef-right-ordinary	refused	6:73: Found:    (e0 : (B => String) | String)
+u-undef-right-between	run	b1|b2
+e-string-undef-right-between	run	b1|b2
+e-any-undef-right-between	run	b1|b2
+e-unit-undef-right-between	run	unit
+e-param-undef-right-between	run	b1|b2
+e-tvar-undef-right-between	run	b1|b2
+e-tvar-later-undef-right-between	run	b1|b2
+u-undef-other-sel	refused	5:38: value m is not a member of B.
+e-string-undef-other-sel	refused	5:49: value m is not a member of B.
+e-any-undef-other-sel	refused	5:46: value m is not a member of B.
+e-unit-undef-other-sel	refused	5:47: value m is not a member of B.
+e-param-undef-other-sel	refused	6:46: value m is not a member of B.
+e-tvar-undef-other-sel	refused	6:53: value m is not a member of B.
+e-tvar-later-undef-other-sel	refused	6:45: value m is not a member of B.
+u-undef-other-direct	refused	5:34: No given instance of type Sh[T] was found for parameter s of method m
+e-string-undef-other-direct	refused	5:45: No given instance of type Sh[T] was found for parameter s of method m
+e-any-undef-other-direct	refused	5:42: No given instance of type Sh[T] was found for parameter s of method m
+e-unit-undef-other-direct	refused	5:43: No given instance of type Sh[T] was found for parameter s of method m
+e-param-undef-other-direct	refused	6:42: No given instance of type Sh[T] was found for parameter s of method m
+e-tvar-undef-other-direct	refused	6:49: No given instance of type Sh[T] was found for parameter s of method m
+e-tvar-later-undef-other-direct	refused	6:41: No given instance of type Sh[T] was found for parameter s of method m
+u-undef-other-ordinary	refused	5:34: No given instance of type Sh[T] was found for parameter s of method f
+e-string-undef-other-ordinary	refused	5:45: No given instance of type Sh[T] was found for parameter s of method f
+e-any-undef-other-ordinary	refused	5:42: No given instance of type Sh[T] was found for parameter s of method f
+e-unit-undef-other-ordinary	refused	5:43: No given instance of type Sh[T] was found for parameter s of method f
+e-param-undef-other-ordinary	refused	6:42: No given instance of type Sh[T] was found for parameter s of method f
+e-tvar-undef-other-ordinary	refused	6:49: No given instance of type Sh[T] was found for parameter s of method f
+e-tvar-later-undef-other-ordinary	refused	6:41: No given instance of type Sh[T] was found for parameter s of method f
+u-undef-other-between	refused	5:41: Found:    (3 : Int)
+e-string-undef-other-between	refused	5:52: Found:    (3 : Int)
+e-any-undef-other-between	refused	5:49: Found:    (3 : Int)
+e-unit-undef-other-between	refused	5:50: Found:    (3 : Int)
+e-param-undef-other-between	refused	6:49: Found:    (3 : Int)
+e-tvar-undef-other-between	refused	6:56: Found:    (3 : Int)
+e-tvar-later-undef-other-between	refused	6:48: Found:    (3 : Int)
+u-dflt-none-sel	refused	7:35: value m0 is not a member of Int.
+e-string-dflt-none-sel	refused	7:46: value m0 is not a member of Int.
+e-any-dflt-none-sel	refused	7:43: value m0 is not a member of Int.
+e-unit-dflt-none-sel	refused	7:44: value m0 is not a member of Int.
+e-param-dflt-none-sel	refused	8:43: value m0 is not a member of Int.
+e-tvar-dflt-none-sel	refused	8:50: value m0 is not a member of Int.
+e-tvar-later-dflt-none-sel	refused	8:42: value m0 is not a member of Int.
+u-dflt-none-direct	refused	7:35: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+e-string-dflt-none-direct	refused	7:46: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+e-any-dflt-none-direct	refused	7:43: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+e-unit-dflt-none-direct	refused	7:44: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+e-param-dflt-none-direct	refused	8:43: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+e-tvar-dflt-none-direct	refused	8:50: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+e-tvar-later-dflt-none-direct	refused	8:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m0
+u-dflt-none-ordinary	refused	7:35: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+e-string-dflt-none-ordinary	refused	7:46: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+e-any-dflt-none-ordinary	refused	7:43: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+e-unit-dflt-none-ordinary	refused	7:44: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+e-param-dflt-none-ordinary	refused	8:43: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+e-tvar-dflt-none-ordinary	refused	8:50: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+e-tvar-later-dflt-none-ordinary	refused	8:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f0
+u-dflt-none-between	run	int1
+e-string-dflt-none-between	run	int1
+e-any-dflt-none-between	run	int1
+e-unit-dflt-none-between	run	unit
+e-param-dflt-none-between	run	int1
+e-tvar-dflt-none-between	run	int1
+e-tvar-later-dflt-none-between	run	int1
+u-dflt-right-sel	run	int1|int2
+e-string-dflt-right-sel	refused	7:46: value m is not a member of Int.
+e-any-dflt-right-sel	run	int1|int2
+e-unit-dflt-right-sel	run	unit
+e-param-dflt-right-sel	refused	8:43: value m is not a member of Int.
+e-tvar-dflt-right-sel	refused	8:50: value m is not a member of Int.
+e-tvar-later-dflt-right-sel	refused	8:66: Found:    (e0 : (Int => String) | String)
+u-dflt-right-direct	run	int1|int2
+e-string-dflt-right-direct	refused	7:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-any-dflt-right-direct	run	int1|int2
+e-unit-dflt-right-direct	run	unit
+e-param-dflt-right-direct	refused	8:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-tvar-dflt-right-direct	refused	8:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-tvar-later-dflt-right-direct	refused	8:67: Found:    (e0 : (Int => String) | String)
+u-dflt-right-ordinary	run	int1|int2
+e-string-dflt-right-ordinary	refused	7:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-any-dflt-right-ordinary	run	int1|int2
+e-unit-dflt-right-ordinary	run	unit
+e-param-dflt-right-ordinary	refused	8:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-tvar-dflt-right-ordinary	refused	8:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-tvar-later-dflt-right-ordinary	refused	8:67: Found:    (e0 : (Int => String) | String)
+u-dflt-right-between	run	int1|int2
+e-string-dflt-right-between	run	int1|int2
+e-any-dflt-right-between	run	int1|int2
+e-unit-dflt-right-between	run	unit
+e-param-dflt-right-between	run	int1|int2
+e-tvar-dflt-right-between	run	int1|int2
+e-tvar-later-dflt-right-between	run	int1|int2
+u-dflt-other-sel	refused	7:35: value m is not a member of Int.
+e-string-dflt-other-sel	refused	7:46: value m is not a member of Int.
+e-any-dflt-other-sel	refused	7:43: value m is not a member of Int.
+e-unit-dflt-other-sel	refused	7:44: value m is not a member of Int.
+e-param-dflt-other-sel	refused	8:43: value m is not a member of Int.
+e-tvar-dflt-other-sel	refused	8:50: value m is not a member of Int.
+e-tvar-later-dflt-other-sel	refused	8:42: value m is not a member of Int.
+u-dflt-other-direct	refused	7:35: Found:    (1 : Int)
+e-string-dflt-other-direct	refused	7:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-any-dflt-other-direct	refused	7:43: Found:    (1 : Int)
+e-unit-dflt-other-direct	refused	7:44: Found:    (1 : Int)
+e-param-dflt-other-direct	refused	8:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-tvar-dflt-other-direct	refused	8:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-tvar-later-dflt-other-direct	refused	8:42: Found:    (1 : Int)
+u-dflt-other-ordinary	refused	7:35: Found:    (1 : Int)
+e-string-dflt-other-ordinary	refused	7:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-any-dflt-other-ordinary	refused	7:43: Found:    (1 : Int)
+e-unit-dflt-other-ordinary	refused	7:44: Found:    (1 : Int)
+e-param-dflt-other-ordinary	refused	8:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-tvar-dflt-other-ordinary	refused	8:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-tvar-later-dflt-other-ordinary	refused	8:42: Found:    (1 : Int)
+u-dflt-other-between	refused	7:38: Found:    ("-" : String)
+e-string-dflt-other-between	refused	7:49: Found:    ("-" : String)
+e-any-dflt-other-between	refused	7:46: Found:    ("-" : String)
+e-unit-dflt-other-between	refused	7:47: Found:    ("-" : String)
+e-param-dflt-other-between	refused	8:46: Found:    ("-" : String)
+e-tvar-dflt-other-between	refused	8:53: Found:    ("-" : String)
+e-tvar-later-dflt-other-between	refused	8:45: Found:    ("-" : String)
+u-dflt-wider-sel	run	long1|long2
+e-string-dflt-wider-sel	refused	7:46: value m is not a member of Int.
+e-any-dflt-wider-sel	run	long1|long2
+e-unit-dflt-wider-sel	run	unit
+e-param-dflt-wider-sel	refused	8:43: value m is not a member of Int.
+e-tvar-dflt-wider-sel	refused	8:50: value m is not a member of Int.
+e-tvar-later-dflt-wider-sel	refused	8:67: Found:    (e0 : (Long => String) | String)
+u-dflt-wider-direct	run	long1|long2
+e-string-dflt-wider-direct	refused	7:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-any-dflt-wider-direct	run	long1|long2
+e-unit-dflt-wider-direct	run	unit
+e-param-dflt-wider-direct	refused	8:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-tvar-dflt-wider-direct	refused	8:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+e-tvar-later-dflt-wider-direct	refused	8:68: Found:    (e0 : (Long => String) | String)
+u-dflt-wider-ordinary	run	long1|long2
+e-string-dflt-wider-ordinary	refused	7:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-any-dflt-wider-ordinary	run	long1|long2
+e-unit-dflt-wider-ordinary	run	unit
+e-param-dflt-wider-ordinary	refused	8:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-tvar-dflt-wider-ordinary	refused	8:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+e-tvar-later-dflt-wider-ordinary	refused	8:68: Found:    (e0 : (Long => String) | String)
+u-dflt-wider-between	refused	7:38: Found:    (2L : Long)
+e-string-dflt-wider-between	refused	7:49: Found:    (2L : Long)
+e-any-dflt-wider-between	refused	7:46: Found:    (2L : Long)
+e-unit-dflt-wider-between	refused	7:47: Found:    (2L : Long)
+e-param-dflt-wider-between	refused	8:46: Found:    (2L : Long)
+e-tvar-dflt-wider-between	refused	8:53: Found:    (2L : Long)
+e-tvar-later-dflt-wider-between	refused	8:45: Found:    (2L : Long)
+u-found-none-sel	run	int1
+e-string-found-none-sel	run	int1
+e-any-found-none-sel	run	int1
+e-unit-found-none-sel	run	unit
+e-param-found-none-sel	run	int1
+e-tvar-found-none-sel	run	int1
+e-tvar-later-found-none-sel	run	int1
+u-found-none-direct	run	int1
+e-string-found-none-direct	run	int1
+e-any-found-none-direct	run	int1
+e-unit-found-none-direct	run	unit
+e-param-found-none-direct	run	int1
+e-tvar-found-none-direct	run	int1
+e-tvar-later-found-none-direct	run	int1
+u-found-none-ordinary	run	int1
+e-string-found-none-ordinary	run	int1
+e-any-found-none-ordinary	run	int1
+e-unit-found-none-ordinary	run	unit
+e-param-found-none-ordinary	run	int1
+e-tvar-found-none-ordinary	run	int1
+e-tvar-later-found-none-ordinary	run	int1
+u-found-none-between	run	int1
+e-string-found-none-between	run	int1
+e-any-found-none-between	run	int1
+e-unit-found-none-between	run	unit
+e-param-found-none-between	run	int1
+e-tvar-found-none-between	run	int1
+e-tvar-later-found-none-between	run	int1
+u-found-right-sel	run	int1|int2
+e-string-found-right-sel	run	int1|int2
+e-any-found-right-sel	run	int1|int2
+e-unit-found-right-sel	run	unit
+e-param-found-right-sel	run	int1|int2
+e-tvar-found-right-sel	run	int1|int2
+e-tvar-later-found-right-sel	run	int1|int2
+u-found-right-direct	run	int1|int2
+e-string-found-right-direct	run	int1|int2
+e-any-found-right-direct	run	int1|int2
+e-unit-found-right-direct	run	unit
+e-param-found-right-direct	run	int1|int2
+e-tvar-found-right-direct	run	int1|int2
+e-tvar-later-found-right-direct	run	int1|int2
+u-found-right-ordinary	run	int1|int2
+e-string-found-right-ordinary	run	int1|int2
+e-any-found-right-ordinary	run	int1|int2
+e-unit-found-right-ordinary	run	unit
+e-param-found-right-ordinary	run	int1|int2
+e-tvar-found-right-ordinary	run	int1|int2
+e-tvar-later-found-right-ordinary	run	int1|int2
+u-found-right-between	run	int1|int2
+e-string-found-right-between	run	int1|int2
+e-any-found-right-between	run	int1|int2
+e-unit-found-right-between	run	unit
+e-param-found-right-between	run	int1|int2
+e-tvar-found-right-between	run	int1|int2
+e-tvar-later-found-right-between	run	int1|int2
+u-found-other-sel	refused	4:37: Found:    ("-" : String)
+e-string-found-other-sel	refused	4:48: Found:    ("-" : String)
+e-any-found-other-sel	refused	4:45: Found:    ("-" : String)
+e-unit-found-other-sel	refused	4:46: Found:    ("-" : String)
+e-param-found-other-sel	refused	5:45: Found:    ("-" : String)
+e-tvar-found-other-sel	refused	5:52: Found:    ("-" : String)
+e-tvar-later-found-other-sel	refused	5:44: Found:    ("-" : String)
+u-found-other-direct	refused	4:38: Found:    ("-" : String)
+e-string-found-other-direct	refused	4:49: Found:    ("-" : String)
+e-any-found-other-direct	refused	4:46: Found:    ("-" : String)
+e-unit-found-other-direct	refused	4:47: Found:    ("-" : String)
+e-param-found-other-direct	refused	5:46: Found:    ("-" : String)
+e-tvar-found-other-direct	refused	5:53: Found:    ("-" : String)
+e-tvar-later-found-other-direct	refused	5:45: Found:    ("-" : String)
+u-found-other-ordinary	refused	4:38: Found:    ("-" : String)
+e-string-found-other-ordinary	refused	4:49: Found:    ("-" : String)
+e-any-found-other-ordinary	refused	4:46: Found:    ("-" : String)
+e-unit-found-other-ordinary	refused	4:47: Found:    ("-" : String)
+e-param-found-other-ordinary	refused	5:46: Found:    ("-" : String)
+e-tvar-found-other-ordinary	refused	5:53: Found:    ("-" : String)
+e-tvar-later-found-other-ordinary	refused	5:45: Found:    ("-" : String)
+u-found-other-between	refused	4:38: Found:    ("-" : String)
+e-string-found-other-between	refused	4:49: Found:    ("-" : String)
+e-any-found-other-between	refused	4:46: Found:    ("-" : String)
+e-unit-found-other-between	refused	4:47: Found:    ("-" : String)
+e-param-found-other-between	refused	5:46: Found:    ("-" : String)
+e-tvar-found-other-between	refused	5:53: Found:    ("-" : String)
+e-tvar-later-found-other-between	refused	5:45: Found:    ("-" : String)
+u-found-wider-sel	refused	4:37: Found:    (2L : Long)
+e-string-found-wider-sel	refused	4:48: Found:    (2L : Long)
+e-any-found-wider-sel	refused	4:45: Found:    (2L : Long)
+e-unit-found-wider-sel	refused	4:46: Found:    (2L : Long)
+e-param-found-wider-sel	refused	5:45: Found:    (2L : Long)
+e-tvar-found-wider-sel	refused	5:52: Found:    (2L : Long)
+e-tvar-later-found-wider-sel	refused	5:44: Found:    (2L : Long)
+u-found-wider-direct	refused	4:38: Found:    (2L : Long)
+e-string-found-wider-direct	refused	4:49: Found:    (2L : Long)
+e-any-found-wider-direct	refused	4:46: Found:    (2L : Long)
+e-unit-found-wider-direct	refused	4:47: Found:    (2L : Long)
+e-param-found-wider-direct	refused	5:46: Found:    (2L : Long)
+e-tvar-found-wider-direct	refused	5:53: Found:    (2L : Long)
+e-tvar-later-found-wider-direct	refused	5:45: Found:    (2L : Long)
+u-found-wider-ordinary	refused	4:38: Found:    (2L : Long)
+e-string-found-wider-ordinary	refused	4:49: Found:    (2L : Long)
+e-any-found-wider-ordinary	refused	4:46: Found:    (2L : Long)
+e-unit-found-wider-ordinary	refused	4:47: Found:    (2L : Long)
+e-param-found-wider-ordinary	refused	5:46: Found:    (2L : Long)
+e-tvar-found-wider-ordinary	refused	5:53: Found:    (2L : Long)
+e-tvar-later-found-wider-ordinary	refused	5:45: Found:    (2L : Long)
+u-found-wider-between	refused	4:38: Found:    (2L : Long)
+e-string-found-wider-between	refused	4:49: Found:    (2L : Long)
+e-any-found-wider-between	refused	4:46: Found:    (2L : Long)
+e-unit-found-wider-between	refused	4:47: Found:    (2L : Long)
+e-param-found-wider-between	refused	5:46: Found:    (2L : Long)
+e-tvar-found-wider-between	refused	5:53: Found:    (2L : Long)
+e-tvar-later-found-wider-between	refused	5:45: Found:    (2L : Long)
+probe-level-after-tparams-deep	run	12int34
+probe-level-after-tparams-direct	run	1int2int3
+probe-level-after-tparams-sel	run	1int2int3
+probe-level-case-between	run	int1|int2
+probe-level-ctor-apply	run	int1|int2
+probe-level-ctor-new	run	int1|int2
+probe-level-ctor-none	refused	6:39: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of constructor K0 in class K0
+probe-level-deep-direct	run	1int23
+probe-level-deep-fun	run	12int34
+probe-level-deep-sel	run	1int23
+probe-level-deep-wider	refused	6:38: Found:    (2L : Long)
+probe-level-default	run	int10int2
+probe-level-default-full	run	int15int2
+probe-level-infix-deep	run	1int23
+probe-level-open-direct	refused	6:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method h
+probe-level-open-long	refused	6:41: Found:    (3L : Long)
+probe-level-open-sel	refused	6:35: value h is not a member of Int.
+probe-level-overloaded-sel	run	i1int23
+probe-level-own-tparams	refused	6:35: value h is not a member of Int.
+probe-level-repeated-later	refused	6:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method r
+probe-level-repeated-reached	refused	6:38: Found:    (2 : Int)
+probe-level-repeated-short	run	int10int2
+probe-level-right-assoc	refused	6:37: value +%: is not a member of Int.
+probe-level-right-assoc-deep	refused	6:36: value +%: is not a member of Int.
+probe-level-using-list	refused	6:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-level-using-twice	refused	6:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter a of method f
+probe-level-using-twice-deep	run	int1|int23
+probe-p07-ordering	run	2 | b
+probe-q01-mirror	refused	4:38: value arity is not a member of P.
+probe-q03-no-later	refused	6:35: value sh is not a member of Int.
+probe-q13-direct	run	2
+probe-r01-notdefined	refused	5:38: value shSep is not a member of B.
+probe-r02-two-lists	run	int1int2 | strastrb
+probe-r04-wider	run	2
+probe-shsep	refused	6:35: value shSep is not a member of Int.
+probe-level-deep-direct-e-string	refused	6:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method k
+probe-level-deep-direct-e-any	run	1int23
+probe-level-deep-direct-e-unit	run	unit
+probe-level-deep-direct-e-param	refused	7:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method k
+probe-level-deep-direct-e-tvar	refused	7:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method k
+probe-level-deep-direct-e-tvar-later	refused	7:70: Found:    (e0 : (Int => String) | String)
+probe-level-deep-sel-e-string	refused	6:46: value h is not a member of Int.
+probe-level-deep-sel-e-any	run	1int23
+probe-level-deep-sel-e-unit	run	unit
+probe-level-deep-sel-e-param	refused	7:43: value h is not a member of Int.
+probe-level-deep-sel-e-tvar	refused	7:50: value h is not a member of Int.
+probe-level-deep-sel-e-tvar-later	refused	7:69: Found:    (e0 : (Int => String) | String)
+probe-level-deep-fun-e-string	refused	6:46: value h is not a member of Int.
+probe-level-deep-fun-e-any	run	12int34
+probe-level-deep-fun-e-unit	run	unit
+probe-level-deep-fun-e-param	refused	7:43: value h is not a member of Int.
+probe-level-deep-fun-e-tvar	refused	7:50: value h is not a member of Int.
+probe-level-deep-fun-e-tvar-later	refused	7:72: Found:    (e0 : (Int => String) | String)
+probe-level-default-e-string	refused	6:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-level-default-e-any	run	int10int2
+probe-level-default-e-unit	run	unit
+probe-level-default-e-param	refused	7:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-level-default-e-tvar	refused	7:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-level-default-e-tvar-later	refused	7:67: Found:    (e0 : (Int => String) | String)
+probe-level-default-full-e-string	refused	6:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-level-default-full-e-any	run	int15int2
+probe-level-default-full-e-unit	run	unit
+probe-level-default-full-e-param	refused	7:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-level-default-full-e-tvar	refused	7:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-level-default-full-e-tvar-later	refused	7:70: Found:    (e0 : (Int => String) | String)
+probe-level-repeated-short-e-string	refused	6:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method r
+probe-level-repeated-short-e-any	run	int10int2
+probe-level-repeated-short-e-unit	run	unit
+probe-level-repeated-short-e-param	refused	7:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method r
+probe-level-repeated-short-e-tvar	refused	7:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method r
+probe-level-repeated-short-e-tvar-later	refused	7:67: Found:    (e0 : (Int => String) | String)
+probe-level-after-tparams-sel-e-string	refused	6:46: value h is not a member of Int.
+probe-level-after-tparams-sel-e-any	run	1int2int3
+probe-level-after-tparams-sel-e-unit	run	unit
+probe-level-after-tparams-sel-e-param	refused	7:43: value h is not a member of Int.
+probe-level-after-tparams-sel-e-tvar	refused	7:50: value h is not a member of Int.
+probe-level-after-tparams-sel-e-tvar-later	refused	7:69: Found:    (e0 : (Int => String) | String)
+probe-level-after-tparams-direct-e-string	refused	6:48: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[U] of parameter s of method h
+probe-level-after-tparams-direct-e-any	run	1int2int3
+probe-level-after-tparams-direct-e-unit	run	unit
+probe-level-after-tparams-direct-e-param	refused	7:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[U] of parameter s of method h
+probe-level-after-tparams-direct-e-tvar	refused	7:52: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[U] of parameter s of method h
+probe-level-after-tparams-direct-e-tvar-later	refused	7:70: Found:    (e0 : (Int => String) | String)
+probe-level-after-tparams-deep-e-string	refused	6:46: value h is not a member of Int.
+probe-level-after-tparams-deep-e-any	run	12int34
+probe-level-after-tparams-deep-e-unit	run	unit
+probe-level-after-tparams-deep-e-param	refused	7:43: value h is not a member of Int.
+probe-level-after-tparams-deep-e-tvar	refused	7:50: value h is not a member of Int.
+probe-level-after-tparams-deep-e-tvar-later	refused	7:72: Found:    (e0 : (Int => String) | String)
+probe-level-overloaded-sel-e-string	refused	7:46: value h is not a member of Int.
+probe-level-overloaded-sel-e-any	run	i1int23
+probe-level-overloaded-sel-e-unit	run	unit
+probe-level-overloaded-sel-e-param	refused	8:43: value h is not a member of Int.
+probe-level-overloaded-sel-e-tvar	refused	8:50: value h is not a member of Int.
+probe-level-overloaded-sel-e-tvar-later	refused	8:69: Found:    (e0 : (Int => String) | String)
+probe-level-infix-deep-e-string	refused	6:47: value hh is not a member of Int.
+probe-level-infix-deep-e-any	run	1int23
+probe-level-infix-deep-e-unit	run	unit
+probe-level-infix-deep-e-param	refused	7:44: value hh is not a member of Int.
+probe-level-infix-deep-e-tvar	refused	7:51: value hh is not a member of Int.
+probe-level-infix-deep-e-tvar-later	refused	7:71: Found:    (e0 : (Int => String) | String)
+probe-level-using-twice-deep-e-string	refused	6:45: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter a of method f
+probe-level-using-twice-deep-e-any	run	int1|int23
+probe-level-using-twice-deep-e-unit	run	unit
+probe-level-using-twice-deep-e-param	refused	7:42: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter a of method f
+probe-level-using-twice-deep-e-tvar	refused	7:49: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter a of method f
+probe-level-using-twice-deep-e-tvar-later	refused	7:70: Found:    (e0 : (Int => Int => String) | String)
+probe-expected-t1	refused	11:21: value m is not a member of Int.
+probe-expected-t13	refused	11:18: value same is not a member of Int.
+probe-expected-t14	refused	12:19: Found:    (q : (Int => String) | String)
+probe-expected-t15	refused	11:23: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-expected-t16	run	int1|int2
+probe-expected-t2	run	int1|int2
+probe-expected-t3	refused	11:9: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-expected-t4	run	int1|int2
+probe-expected-t5	run	int1|int2
+probe-expected-t6	refused	11:10: value m is not a member of Int.
+probe-expected-t7	refused	11:21: value mi is not a member of Int.
+probe-expected-t8	run	()
+probe-dep-any	run	2
+probe-dep-control-tvar	run	2
+probe-dep-fun	refused	7:48: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-dep-int	refused	7:41: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-dep-none	run	2
+probe-dep-param-any	run	2
+probe-dep-tvar	refused	7:39: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-dep-tvar-int	refused	7:44: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+n-amb-summon-open-sel	refused	7:35: value m is not a member of Int.
+n-amb-summon-open-direct	refused	7:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+n-amb-summon-open-ordinary	refused	7:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+n-amb-summon-open-between	refused	7:37: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method g
+n-amb-summon-fixes-sel	run	int12
+n-amb-summon-fixes-direct	run	int12
+n-amb-summon-fixes-ordinary	run	int12
+n-amb-summon-fixes-between	run	int12
+n-amb-using-open-sel	refused	8:35: value m is not a member of Int.
+n-amb-using-open-direct	refused	8:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+n-amb-using-open-ordinary	refused	8:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+n-amb-using-open-between	refused	8:37: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method g
+n-amb-using-fixes-sel	run	int12
+n-amb-using-fixes-direct	run	int12
+n-amb-using-fixes-ordinary	run	int12
+n-amb-using-fixes-between	run	int12
+n-amb-bound-open-sel	refused	7:35: value m is not a member of Int.
+n-amb-bound-open-direct	refused	7:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+n-amb-bound-open-ordinary	refused	7:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+n-amb-bound-open-between	refused	7:37: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method g
+n-amb-bound-fixes-sel	run	int12
+n-amb-bound-fixes-direct	run	int12
+n-amb-bound-fixes-ordinary	run	int12
+n-amb-bound-fixes-between	run	int12
+n-undef-summon-open-sel	refused	6:38: value m is not a member of B.
+n-undef-summon-open-direct	refused	6:41: Found:    (given_Int : Int)
+n-undef-summon-open-ordinary	refused	6:41: Found:    (given_Int : Int)
+n-undef-summon-open-between	refused	6:44: Found:    (given_Int : Int)
+n-undef-summon-fixes-sel	refused	6:38: value m is not a member of B.
+n-undef-summon-fixes-direct	refused	6:34: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-summon-fixes-ordinary	refused	6:34: No given instance of type Sh[T] was found for parameter s of method f
+n-undef-summon-fixes-between	refused	6:37: No given instance of type Sh[T] was found for parameter s of method g
+n-undef-using-open-sel	refused	7:38: value m is not a member of B.
+n-undef-using-open-direct	refused	7:41: Found:    Int
+n-undef-using-open-ordinary	refused	7:41: Found:    Int
+n-undef-using-open-between	refused	7:44: Found:    Int
+n-undef-using-fixes-sel	refused	7:38: value m is not a member of B.
+n-undef-using-fixes-direct	refused	7:34: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-using-fixes-ordinary	refused	7:34: No given instance of type Sh[T] was found for parameter s of method f
+n-undef-using-fixes-between	refused	7:37: No given instance of type Sh[T] was found for parameter s of method g
+n-undef-bound-open-sel	refused	6:38: value m is not a member of B.
+n-undef-bound-open-direct	refused	6:41: Found:    Int
+n-undef-bound-open-ordinary	refused	6:41: Found:    Int
+n-undef-bound-open-between	refused	6:44: Found:    Int
+n-undef-bound-fixes-sel	refused	6:38: value m is not a member of B.
+n-undef-bound-fixes-direct	refused	6:34: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-bound-fixes-ordinary	refused	6:34: No given instance of type Sh[T] was found for parameter s of method f
+n-undef-bound-fixes-between	refused	6:37: No given instance of type Sh[T] was found for parameter s of method g
+n-dflt-summon-open-sel	refused	8:35: value m is not a member of Int.
+n-dflt-summon-open-direct	refused	8:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+n-dflt-summon-open-ordinary	refused	8:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+n-dflt-summon-open-between	refused	8:37: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method g
+n-dflt-summon-fixes-sel	run	int12
+n-dflt-summon-fixes-direct	run	int12
+n-dflt-summon-fixes-ordinary	run	int12
+n-dflt-summon-fixes-between	run	int12
+n-dflt-using-open-sel	refused	9:35: value m is not a member of Int.
+n-dflt-using-open-direct	refused	9:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+n-dflt-using-open-ordinary	refused	9:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+n-dflt-using-open-between	refused	9:37: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method g
+n-dflt-using-fixes-sel	run	int12
+n-dflt-using-fixes-direct	run	int12
+n-dflt-using-fixes-ordinary	run	int12
+n-dflt-using-fixes-between	run	int12
+n-dflt-bound-open-sel	refused	8:35: value m is not a member of Int.
+n-dflt-bound-open-direct	refused	8:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+n-dflt-bound-open-ordinary	refused	8:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+n-dflt-bound-open-between	refused	8:37: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method g
+n-dflt-bound-fixes-sel	run	int12
+n-dflt-bound-fixes-direct	run	int12
+n-dflt-bound-fixes-ordinary	run	int12
+n-dflt-bound-fixes-between	run	int12
+b-zip-sel	refused	6:35: value m is not a member of Int.
+b-zip-direct	refused	6:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+b-zip-ordinary	refused	6:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+b-zip-between	refused	6:37: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method g
+b-deep-sel	refused	6:35: value m is not a member of Int.
+b-deep-direct	refused	6:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method m
+b-deep-ordinary	refused	6:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+b-deep-between	refused	6:37: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method g
+b-unreached-sel	run	int1|int20
+b-unreached-direct	run	int1|int20
+b-unreached-ordinary	run	int10|int2
+b-unreached-between	run	int10|int2
+b-own-sel	run	int1|int2
+b-own-direct	run	int1|int2
+b-own-ordinary	run	int1|int2
+b-own-between	run	int1|int2
+probe-review-byname-formal	refused	5:34: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-review-default-nested-given	refused	8:36: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-anon-bottom-anon	refused	6:44: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-anon-bottom-lambda	refused	6:44: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-anon-bottom-local	refused	6:44: Ambiguous given instances: both object given_Sh_Int and object given_Sh_String match type Sh[T] of parameter s of method f
+probe-anon-deep-anon	refused	6:64: Found:    ("s" : String)
+probe-anon-deep-lambda	refused	6:68: Found:    ("s" : String)
+probe-anon-deep-local	refused	6:65: Found:    ("s" : String)
+probe-anon-direct-anon	refused	6:64: Found:    ("s" : String)
+probe-anon-direct-lambda	refused	6:68: Found:    ("s" : String)
+probe-anon-direct-local	refused	6:65: Found:    ("s" : String)
+probe-anon-sel-anon	refused	6:37: value m is not a member of Int.
+probe-anon-sel-lambda	refused	6:37: value m is not a member of Int.
+probe-anon-sel-local	refused	6:37: value m is not a member of Int.
+probe-anon-using-anon	refused	6:73: Found:    ("s" : String)
+probe-anon-using-lambda	refused	6:77: Found:    ("s" : String)
+probe-anon-using-local	refused	6:74: Found:    ("s" : String)
