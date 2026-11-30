@@ -1,0 +1,7 @@
+class C[T](a: Int = 5, b: Int = 3):
+  def value: Int = 100 * a + b
+object Types:
+  type Q[T] = C[T]
+@main def capacity(): Unit =
+  val q = new Types.Q[String]()
+  println(q.value)

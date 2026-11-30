@@ -1,5 +1,45 @@
 abstract_function_tupled	error: not supported yet: value apply of Function2[T1, T2, R] (needed by scala.Function2.curried)
 alias_method_refinement_variance	function $fail(n, m) { const c = $exc[n]; throw c ? new c(m) : new Error(n + ": " + m); }
+alias_parent_queue_chain_1_empty	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_chain_1_member	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_chain_1_plain	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_chain_2_empty	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_chain_2_member	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_chain_2_plain	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_direct_1_empty	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_direct_1_member	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_direct_1_plain	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_direct_2_empty	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_direct_2_member	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_direct_2_plain	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_fixed_1_empty	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_fixed_1_member	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_fixed_1_plain	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_fixed_2_empty	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_fixed_2_member	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_fixed_2_plain	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_generic_1_empty	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_generic_1_member	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_generic_1_plain	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_generic_2_empty	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_generic_2_member	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_generic_2_plain	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_prefix_1_empty	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_prefix_1_member	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_prefix_1_plain	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_prefix_2_empty	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_prefix_2_member	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_queue_prefix_2_plain	error: not supported on JavaScript: class ArrayBlockingQueue java.util.concurrent.ArrayBlockingQueue (a Java definition without an implement
+alias_parent_visitor_chain_0_empty	error: not supported on JavaScript: class SimpleFileVisitor java.nio.file.SimpleFileVisitor (a Java definition without an implementation in
+alias_parent_visitor_chain_0_member	error: not supported on JavaScript: class SimpleFileVisitor java.nio.file.SimpleFileVisitor (a Java definition without an implementation in
+alias_parent_visitor_direct_0_empty	error: not supported on JavaScript: class SimpleFileVisitor java.nio.file.SimpleFileVisitor (a Java definition without an implementation in
+alias_parent_visitor_direct_0_member	error: not supported on JavaScript: class SimpleFileVisitor java.nio.file.SimpleFileVisitor (a Java definition without an implementation in
+alias_parent_visitor_fixed_0_empty	error: not supported on JavaScript: class SimpleFileVisitor java.nio.file.SimpleFileVisitor (a Java definition without an implementation in
+alias_parent_visitor_fixed_0_member	error: not supported on JavaScript: class SimpleFileVisitor java.nio.file.SimpleFileVisitor (a Java definition without an implementation in
+alias_parent_visitor_generic_0_empty	error: not supported on JavaScript: class SimpleFileVisitor java.nio.file.SimpleFileVisitor (a Java definition without an implementation in
+alias_parent_visitor_generic_0_member	error: not supported on JavaScript: class SimpleFileVisitor java.nio.file.SimpleFileVisitor (a Java definition without an implementation in
+alias_parent_visitor_prefix_0_empty	error: not supported on JavaScript: class SimpleFileVisitor java.nio.file.SimpleFileVisitor (a Java definition without an implementation in
+alias_parent_visitor_prefix_0_member	error: not supported on JavaScript: class SimpleFileVisitor java.nio.file.SimpleFileVisitor (a Java definition without an implementation in
 and_base_override_through_instances	error: error overriding method unapply in trait Ex of type (x: Any): Option[A]: method unapply of type (x: Any): Option[Int & String] has in
 and_base_three_instances	error: type mismatch: found ? >: (Int | String) <: Int & String, required Double
 anon_hidden_generic	output differs

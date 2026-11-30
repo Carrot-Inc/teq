@@ -56,6 +56,9 @@ suite=$(basename "$dir")
 # TEQ_CASES names the programs of the run alone (tests/support/cases.sh): its line says so, no list is written
 . tests/support/cases.sh
 cases_filter_begin "$suite" "$dir" TEQ_CASES "$@"
+if [ "$dir" = tests/cases ] && [ -z "$CASES_FILTERED" ]; then
+  python3 tests/support/alias_parent.py check || exit 1
+fi
 [ "$dir" = tests/cases ] || out=$out-$suite
 mkdir -p "$out"
 : > "$out/results.txt"

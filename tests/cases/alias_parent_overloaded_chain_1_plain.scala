@@ -1,0 +1,8 @@
+class C[T](a: Int, b: Int):
+  def this(a: Int) = this(a, 3)
+  def value: Int = 100 * a + b
+type R[T] = C[T]
+type Q[T] = R[T]
+@main def capacity(): Unit =
+  val q = new Q[String](7)
+  println(q.value)

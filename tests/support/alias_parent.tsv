@@ -1,0 +1,465 @@
+alias_parent_queue_direct_0_member	whole	run	err:alias_parent_queue_direct_0_member.scala:4:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_direct_0_empty	whole	run	err:alias_parent_queue_direct_0_empty.scala:4:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_direct_0_plain	whole	run	err:alias_parent_queue_direct_0_plain.scala:4:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_direct_1_member	whole	run	ok:7
+alias_parent_queue_direct_1_empty	whole	run	ok:7
+alias_parent_queue_direct_1_plain	whole	run	ok:7
+alias_parent_queue_direct_2_member	whole	run	ok:7|true
+alias_parent_queue_direct_2_empty	whole	run	ok:7|true
+alias_parent_queue_direct_2_plain	whole	run	ok:7|true
+alias_parent_queue_generic_0_member	whole	run	err:alias_parent_queue_generic_0_member.scala:5:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_generic_0_empty	whole	run	err:alias_parent_queue_generic_0_empty.scala:5:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_generic_0_plain	whole	run	err:alias_parent_queue_generic_0_plain.scala:5:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_generic_1_member	whole	run	ok:7
+alias_parent_queue_generic_1_empty	whole	run	ok:7
+alias_parent_queue_generic_1_plain	whole	run	ok:7
+alias_parent_queue_generic_2_member	whole	run	ok:7|true
+alias_parent_queue_generic_2_empty	whole	run	ok:7|true
+alias_parent_queue_generic_2_plain	whole	run	ok:7|true
+alias_parent_queue_fixed_0_member	whole	run	err:alias_parent_queue_fixed_0_member.scala:5:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_fixed_0_empty	whole	run	err:alias_parent_queue_fixed_0_empty.scala:5:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_fixed_0_plain	whole	run	err:alias_parent_queue_fixed_0_plain.scala:5:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_fixed_1_member	whole	run	ok:7
+alias_parent_queue_fixed_1_empty	whole	run	ok:7
+alias_parent_queue_fixed_1_plain	whole	run	ok:7
+alias_parent_queue_fixed_2_member	whole	run	ok:7|true
+alias_parent_queue_fixed_2_empty	whole	run	ok:7|true
+alias_parent_queue_fixed_2_plain	whole	run	ok:7|true
+alias_parent_queue_chain_0_member	whole	run	err:alias_parent_queue_chain_0_member.scala:6:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_chain_0_empty	whole	run	err:alias_parent_queue_chain_0_empty.scala:6:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_chain_0_plain	whole	run	err:alias_parent_queue_chain_0_plain.scala:6:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_chain_1_member	whole	run	ok:7
+alias_parent_queue_chain_1_empty	whole	run	ok:7
+alias_parent_queue_chain_1_plain	whole	run	ok:7
+alias_parent_queue_chain_2_member	whole	run	ok:7|true
+alias_parent_queue_chain_2_empty	whole	run	ok:7|true
+alias_parent_queue_chain_2_plain	whole	run	ok:7|true
+alias_parent_queue_prefix_0_member	whole	run	err:alias_parent_queue_prefix_0_member.scala:6:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_prefix_0_empty	whole	run	err:alias_parent_queue_prefix_0_empty.scala:6:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_prefix_0_plain	whole	run	err:alias_parent_queue_prefix_0_plain.scala:6:15: None of the overloaded alternatives of constructor ArrayBlockingQueue in class ArrayBlockingQueue with types
+alias_parent_queue_prefix_1_member	whole	run	ok:7
+alias_parent_queue_prefix_1_empty	whole	run	ok:7
+alias_parent_queue_prefix_1_plain	whole	run	ok:7
+alias_parent_queue_prefix_2_member	whole	run	ok:7|true
+alias_parent_queue_prefix_2_empty	whole	run	ok:7|true
+alias_parent_queue_prefix_2_plain	whole	run	ok:7|true
+alias_parent_visitor_direct_0_member	whole	run	ok:true
+alias_parent_visitor_direct_0_empty	whole	run	ok:true
+alias_parent_visitor_direct_0_plain	whole	run	err:alias_parent_visitor_direct_0_plain.scala:2:15: constructor SimpleFileVisitor cannot be accessed as a member of java.nio.file.SimpleFileVisitor[String] from the top-level definitions in package <empty>.
+alias_parent_visitor_direct_1_member	whole	run	err:alias_parent_visitor_direct_1_member.scala:2:55: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_direct_1_empty	whole	run	err:alias_parent_visitor_direct_1_empty.scala:2:55: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_direct_1_plain	whole	run	err:alias_parent_visitor_direct_1_plain.scala:2:15: constructor SimpleFileVisitor cannot be accessed as a member of java.nio.file.SimpleFileVisitor[String] from the top-level definitions in package <empty>.
+alias_parent_visitor_direct_2_member	whole	run	err:alias_parent_visitor_direct_2_member.scala:2:55: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_direct_2_empty	whole	run	err:alias_parent_visitor_direct_2_empty.scala:2:55: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_direct_2_plain	whole	run	err:alias_parent_visitor_direct_2_plain.scala:2:15: constructor SimpleFileVisitor cannot be accessed as a member of java.nio.file.SimpleFileVisitor[String] from the top-level definitions in package <empty>.
+alias_parent_visitor_generic_0_member	whole	run	ok:true
+alias_parent_visitor_generic_0_empty	whole	run	ok:true
+alias_parent_visitor_generic_0_plain	whole	run	err:alias_parent_visitor_generic_0_plain.scala:3:15: constructor SimpleFileVisitor cannot be accessed as a member of java.nio.file.SimpleFileVisitor[String] from the top-level definitions in package <empty>.
+alias_parent_visitor_generic_1_member	whole	run	err:alias_parent_visitor_generic_1_member.scala:3:25: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_generic_1_empty	whole	run	err:alias_parent_visitor_generic_1_empty.scala:3:25: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_generic_1_plain	whole	run	err:alias_parent_visitor_generic_1_plain.scala:3:15: constructor SimpleFileVisitor cannot be accessed as a member of java.nio.file.SimpleFileVisitor[String] from the top-level definitions in package <empty>.
+alias_parent_visitor_generic_2_member	whole	run	err:alias_parent_visitor_generic_2_member.scala:3:25: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_generic_2_empty	whole	run	err:alias_parent_visitor_generic_2_empty.scala:3:25: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_generic_2_plain	whole	run	err:alias_parent_visitor_generic_2_plain.scala:3:15: constructor SimpleFileVisitor cannot be accessed as a member of java.nio.file.SimpleFileVisitor[String] from the top-level definitions in package <empty>.
+alias_parent_visitor_fixed_0_member	whole	run	ok:true
+alias_parent_visitor_fixed_0_empty	whole	run	ok:true
+alias_parent_visitor_fixed_0_plain	whole	run	err:alias_parent_visitor_fixed_0_plain.scala:3:15: constructor SimpleFileVisitor in class SimpleFileVisitor cannot be accessed as a member of Q from the top-level definitions in package <empty>.
+alias_parent_visitor_fixed_1_member	whole	run	err:alias_parent_visitor_fixed_1_member.scala:3:17: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_fixed_1_empty	whole	run	err:alias_parent_visitor_fixed_1_empty.scala:3:17: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_fixed_1_plain	whole	run	err:alias_parent_visitor_fixed_1_plain.scala:3:15: constructor SimpleFileVisitor in class SimpleFileVisitor cannot be accessed as a member of Q from the top-level definitions in package <empty>.
+alias_parent_visitor_fixed_2_member	whole	run	err:alias_parent_visitor_fixed_2_member.scala:3:17: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_fixed_2_empty	whole	run	err:alias_parent_visitor_fixed_2_empty.scala:3:17: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_fixed_2_plain	whole	run	err:alias_parent_visitor_fixed_2_plain.scala:3:15: constructor SimpleFileVisitor in class SimpleFileVisitor cannot be accessed as a member of Q from the top-level definitions in package <empty>.
+alias_parent_visitor_chain_0_member	whole	run	ok:true
+alias_parent_visitor_chain_0_empty	whole	run	ok:true
+alias_parent_visitor_chain_0_plain	whole	run	err:alias_parent_visitor_chain_0_plain.scala:4:15: constructor SimpleFileVisitor cannot be accessed as a member of java.nio.file.SimpleFileVisitor[String] from the top-level definitions in package <empty>.
+alias_parent_visitor_chain_1_member	whole	run	err:alias_parent_visitor_chain_1_member.scala:4:25: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_chain_1_empty	whole	run	err:alias_parent_visitor_chain_1_empty.scala:4:25: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_chain_1_plain	whole	run	err:alias_parent_visitor_chain_1_plain.scala:4:15: constructor SimpleFileVisitor cannot be accessed as a member of java.nio.file.SimpleFileVisitor[String] from the top-level definitions in package <empty>.
+alias_parent_visitor_chain_2_member	whole	run	err:alias_parent_visitor_chain_2_member.scala:4:25: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_chain_2_empty	whole	run	err:alias_parent_visitor_chain_2_empty.scala:4:25: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_chain_2_plain	whole	run	err:alias_parent_visitor_chain_2_plain.scala:4:15: constructor SimpleFileVisitor cannot be accessed as a member of java.nio.file.SimpleFileVisitor[String] from the top-level definitions in package <empty>.
+alias_parent_visitor_prefix_0_member	whole	run	ok:true
+alias_parent_visitor_prefix_0_empty	whole	run	ok:true
+alias_parent_visitor_prefix_0_plain	whole	run	err:alias_parent_visitor_prefix_0_plain.scala:4:15: constructor SimpleFileVisitor cannot be accessed as a member of java.nio.file.SimpleFileVisitor[String] from the top-level definitions in package <empty>.
+alias_parent_visitor_prefix_1_member	whole	run	err:alias_parent_visitor_prefix_1_member.scala:4:31: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_prefix_1_empty	whole	run	err:alias_parent_visitor_prefix_1_empty.scala:4:31: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_prefix_1_plain	whole	run	err:alias_parent_visitor_prefix_1_plain.scala:4:15: constructor SimpleFileVisitor cannot be accessed as a member of java.nio.file.SimpleFileVisitor[String] from the top-level definitions in package <empty>.
+alias_parent_visitor_prefix_2_member	whole	run	err:alias_parent_visitor_prefix_2_member.scala:4:31: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_prefix_2_empty	whole	run	err:alias_parent_visitor_prefix_2_empty.scala:4:31: too many arguments for constructor SimpleFileVisitor in class SimpleFileVisitor: (): java.nio.file.SimpleFileVisitor[String]
+alias_parent_visitor_prefix_2_plain	whole	run	err:alias_parent_visitor_prefix_2_plain.scala:4:15: constructor SimpleFileVisitor cannot be accessed as a member of java.nio.file.SimpleFileVisitor[String] from the top-level definitions in package <empty>.
+alias_parent_overloaded_direct_0_member	whole	run	err:alias_parent_overloaded_direct_0_member.scala:5:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_direct_0_empty	whole	run	err:alias_parent_overloaded_direct_0_empty.scala:5:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_direct_0_plain	whole	run	err:alias_parent_overloaded_direct_0_plain.scala:5:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_direct_1_member	whole	run	ok:703
+alias_parent_overloaded_direct_1_empty	whole	run	ok:703
+alias_parent_overloaded_direct_1_plain	whole	run	ok:703
+alias_parent_overloaded_direct_2_member	whole	run	ok:711
+alias_parent_overloaded_direct_2_empty	whole	run	ok:711
+alias_parent_overloaded_direct_2_plain	whole	run	ok:711
+alias_parent_overloaded_generic_0_member	whole	run	err:alias_parent_overloaded_generic_0_member.scala:6:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_generic_0_empty	whole	run	err:alias_parent_overloaded_generic_0_empty.scala:6:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_generic_0_plain	whole	run	err:alias_parent_overloaded_generic_0_plain.scala:6:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_generic_1_member	whole	run	ok:703
+alias_parent_overloaded_generic_1_empty	whole	run	ok:703
+alias_parent_overloaded_generic_1_plain	whole	run	ok:703
+alias_parent_overloaded_generic_2_member	whole	run	ok:711
+alias_parent_overloaded_generic_2_empty	whole	run	ok:711
+alias_parent_overloaded_generic_2_plain	whole	run	ok:711
+alias_parent_overloaded_fixed_0_member	whole	run	err:alias_parent_overloaded_fixed_0_member.scala:6:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_fixed_0_empty	whole	run	err:alias_parent_overloaded_fixed_0_empty.scala:6:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_fixed_0_plain	whole	run	err:alias_parent_overloaded_fixed_0_plain.scala:6:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_fixed_1_member	whole	run	ok:703
+alias_parent_overloaded_fixed_1_empty	whole	run	ok:703
+alias_parent_overloaded_fixed_1_plain	whole	run	ok:703
+alias_parent_overloaded_fixed_2_member	whole	run	ok:711
+alias_parent_overloaded_fixed_2_empty	whole	run	ok:711
+alias_parent_overloaded_fixed_2_plain	whole	run	ok:711
+alias_parent_overloaded_chain_0_member	whole	run	err:alias_parent_overloaded_chain_0_member.scala:7:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_chain_0_empty	whole	run	err:alias_parent_overloaded_chain_0_empty.scala:7:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_chain_0_plain	whole	run	err:alias_parent_overloaded_chain_0_plain.scala:7:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_chain_1_member	whole	run	ok:703
+alias_parent_overloaded_chain_1_empty	whole	run	ok:703
+alias_parent_overloaded_chain_1_plain	whole	run	ok:703
+alias_parent_overloaded_chain_2_member	whole	run	ok:711
+alias_parent_overloaded_chain_2_empty	whole	run	ok:711
+alias_parent_overloaded_chain_2_plain	whole	run	ok:711
+alias_parent_overloaded_prefix_0_member	whole	run	err:alias_parent_overloaded_prefix_0_member.scala:7:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_prefix_0_empty	whole	run	err:alias_parent_overloaded_prefix_0_empty.scala:7:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_prefix_0_plain	whole	run	err:alias_parent_overloaded_prefix_0_plain.scala:7:15: None of the overloaded alternatives of constructor C in class C with types
+alias_parent_overloaded_prefix_1_member	whole	run	ok:703
+alias_parent_overloaded_prefix_1_empty	whole	run	ok:703
+alias_parent_overloaded_prefix_1_plain	whole	run	ok:703
+alias_parent_overloaded_prefix_2_member	whole	run	ok:711
+alias_parent_overloaded_prefix_2_empty	whole	run	ok:711
+alias_parent_overloaded_prefix_2_plain	whole	run	ok:711
+alias_parent_default_direct_0_member	whole	run	ok:503
+alias_parent_default_direct_0_empty	whole	run	ok:503
+alias_parent_default_direct_0_plain	whole	run	ok:503
+alias_parent_default_direct_1_member	whole	run	ok:703
+alias_parent_default_direct_1_empty	whole	run	ok:703
+alias_parent_default_direct_1_plain	whole	run	ok:703
+alias_parent_default_direct_2_member	whole	run	ok:711
+alias_parent_default_direct_2_empty	whole	run	ok:711
+alias_parent_default_direct_2_plain	whole	run	ok:711
+alias_parent_default_generic_0_member	whole	run	ok:503
+alias_parent_default_generic_0_empty	whole	run	ok:503
+alias_parent_default_generic_0_plain	whole	run	ok:503
+alias_parent_default_generic_1_member	whole	run	ok:703
+alias_parent_default_generic_1_empty	whole	run	ok:703
+alias_parent_default_generic_1_plain	whole	run	ok:703
+alias_parent_default_generic_2_member	whole	run	ok:711
+alias_parent_default_generic_2_empty	whole	run	ok:711
+alias_parent_default_generic_2_plain	whole	run	ok:711
+alias_parent_default_fixed_0_member	whole	run	ok:503
+alias_parent_default_fixed_0_empty	whole	run	ok:503
+alias_parent_default_fixed_0_plain	whole	run	ok:503
+alias_parent_default_fixed_1_member	whole	run	ok:703
+alias_parent_default_fixed_1_empty	whole	run	ok:703
+alias_parent_default_fixed_1_plain	whole	run	ok:703
+alias_parent_default_fixed_2_member	whole	run	ok:711
+alias_parent_default_fixed_2_empty	whole	run	ok:711
+alias_parent_default_fixed_2_plain	whole	run	ok:711
+alias_parent_default_chain_0_member	whole	run	ok:503
+alias_parent_default_chain_0_empty	whole	run	ok:503
+alias_parent_default_chain_0_plain	whole	run	ok:503
+alias_parent_default_chain_1_member	whole	run	ok:703
+alias_parent_default_chain_1_empty	whole	run	ok:703
+alias_parent_default_chain_1_plain	whole	run	ok:703
+alias_parent_default_chain_2_member	whole	run	ok:711
+alias_parent_default_chain_2_empty	whole	run	ok:711
+alias_parent_default_chain_2_plain	whole	run	ok:711
+alias_parent_default_prefix_0_member	whole	run	ok:503
+alias_parent_default_prefix_0_empty	whole	run	ok:503
+alias_parent_default_prefix_0_plain	whole	run	ok:503
+alias_parent_default_prefix_1_member	whole	run	ok:703
+alias_parent_default_prefix_1_empty	whole	run	ok:703
+alias_parent_default_prefix_1_plain	whole	run	ok:703
+alias_parent_default_prefix_2_member	whole	run	ok:711
+alias_parent_default_prefix_2_empty	whole	run	ok:711
+alias_parent_default_prefix_2_plain	whole	run	ok:711
+alias_parent_trait_direct_0_member	whole	run	ok:19
+alias_parent_trait_direct_0_empty	whole	run	ok:19
+alias_parent_trait_direct_0_plain	whole	run	err:alias_parent_trait_direct_0_plain.scala:4:15: Parent is a trait; it cannot be instantiated
+alias_parent_trait_direct_1_member	whole	run	err:alias_parent_trait_direct_1_member.scala:4:30: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_direct_1_empty	whole	run	err:alias_parent_trait_direct_1_empty.scala:4:30: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_direct_1_plain	whole	run	err:alias_parent_trait_direct_1_plain.scala:4:30: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_direct_2_member	whole	run	err:alias_parent_trait_direct_2_member.scala:4:30: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_direct_2_empty	whole	run	err:alias_parent_trait_direct_2_empty.scala:4:30: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_direct_2_plain	whole	run	err:alias_parent_trait_direct_2_plain.scala:4:30: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_generic_0_member	whole	run	ok:19
+alias_parent_trait_generic_0_empty	whole	run	ok:19
+alias_parent_trait_generic_0_plain	whole	run	err:alias_parent_trait_generic_0_plain.scala:5:15: Parent is a trait; it cannot be instantiated
+alias_parent_trait_generic_1_member	whole	run	err:alias_parent_trait_generic_1_member.scala:5:25: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_generic_1_empty	whole	run	err:alias_parent_trait_generic_1_empty.scala:5:25: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_generic_1_plain	whole	run	err:alias_parent_trait_generic_1_plain.scala:5:25: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_generic_2_member	whole	run	err:alias_parent_trait_generic_2_member.scala:5:25: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_generic_2_empty	whole	run	err:alias_parent_trait_generic_2_empty.scala:5:25: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_generic_2_plain	whole	run	err:alias_parent_trait_generic_2_plain.scala:5:25: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_fixed_0_member	whole	run	ok:19
+alias_parent_trait_fixed_0_empty	whole	run	ok:19
+alias_parent_trait_fixed_0_plain	whole	run	err:alias_parent_trait_fixed_0_plain.scala:5:15: Parent is a trait; it cannot be instantiated
+alias_parent_trait_fixed_1_member	whole	run	err:alias_parent_trait_fixed_1_member.scala:5:17: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_fixed_1_empty	whole	run	err:alias_parent_trait_fixed_1_empty.scala:5:17: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_fixed_1_plain	whole	run	err:alias_parent_trait_fixed_1_plain.scala:5:17: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_fixed_2_member	whole	run	err:alias_parent_trait_fixed_2_member.scala:5:17: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_fixed_2_empty	whole	run	err:alias_parent_trait_fixed_2_empty.scala:5:17: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_fixed_2_plain	whole	run	err:alias_parent_trait_fixed_2_plain.scala:5:17: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_chain_0_member	whole	run	ok:19
+alias_parent_trait_chain_0_empty	whole	run	ok:19
+alias_parent_trait_chain_0_plain	whole	run	err:alias_parent_trait_chain_0_plain.scala:6:15: Parent is a trait; it cannot be instantiated
+alias_parent_trait_chain_1_member	whole	run	err:alias_parent_trait_chain_1_member.scala:6:25: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_chain_1_empty	whole	run	err:alias_parent_trait_chain_1_empty.scala:6:25: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_chain_1_plain	whole	run	err:alias_parent_trait_chain_1_plain.scala:6:25: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_chain_2_member	whole	run	err:alias_parent_trait_chain_2_member.scala:6:25: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_chain_2_empty	whole	run	err:alias_parent_trait_chain_2_empty.scala:6:25: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_chain_2_plain	whole	run	err:alias_parent_trait_chain_2_plain.scala:6:25: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_prefix_0_member	whole	run	ok:19
+alias_parent_trait_prefix_0_empty	whole	run	ok:19
+alias_parent_trait_prefix_0_plain	whole	run	err:alias_parent_trait_prefix_0_plain.scala:6:15: Parent is a trait; it cannot be instantiated
+alias_parent_trait_prefix_1_member	whole	run	err:alias_parent_trait_prefix_1_member.scala:6:31: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_prefix_1_empty	whole	run	err:alias_parent_trait_prefix_1_empty.scala:6:31: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_prefix_1_plain	whole	run	err:alias_parent_trait_prefix_1_plain.scala:6:31: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_prefix_2_member	whole	run	err:alias_parent_trait_prefix_2_member.scala:6:31: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_prefix_2_empty	whole	run	err:alias_parent_trait_prefix_2_empty.scala:6:31: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_prefix_2_plain	whole	run	err:alias_parent_trait_prefix_2_plain.scala:6:31: too many arguments for constructor Parent in trait Parent: (): Parent[String]
+alias_parent_trait_queue_direct_0_member	whole	run	err:alias_parent_trait_queue_direct_0_member.scala:6:35: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_direct_0_empty	whole	run	err:alias_parent_trait_queue_direct_0_empty.scala:6:35: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_direct_1_member	whole	run	err:alias_parent_trait_queue_direct_1_member.scala:6:35: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_direct_1_empty	whole	run	err:alias_parent_trait_queue_direct_1_empty.scala:6:35: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_direct_2_member	whole	run	err:alias_parent_trait_queue_direct_2_member.scala:6:35: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_direct_2_empty	whole	run	err:alias_parent_trait_queue_direct_2_empty.scala:6:35: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_generic_0_member	whole	run	err:alias_parent_trait_queue_generic_0_member.scala:7:30: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_generic_0_empty	whole	run	err:alias_parent_trait_queue_generic_0_empty.scala:7:30: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_generic_1_member	whole	run	err:alias_parent_trait_queue_generic_1_member.scala:7:30: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_generic_1_empty	whole	run	err:alias_parent_trait_queue_generic_1_empty.scala:7:30: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_generic_2_member	whole	run	err:alias_parent_trait_queue_generic_2_member.scala:7:30: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_generic_2_empty	whole	run	err:alias_parent_trait_queue_generic_2_empty.scala:7:30: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_fixed_0_member	whole	run	err:alias_parent_trait_queue_fixed_0_member.scala:7:22: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_fixed_0_empty	whole	run	err:alias_parent_trait_queue_fixed_0_empty.scala:7:22: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_fixed_1_member	whole	run	err:alias_parent_trait_queue_fixed_1_member.scala:7:22: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_fixed_1_empty	whole	run	err:alias_parent_trait_queue_fixed_1_empty.scala:7:22: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_fixed_2_member	whole	run	err:alias_parent_trait_queue_fixed_2_member.scala:7:22: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_fixed_2_empty	whole	run	err:alias_parent_trait_queue_fixed_2_empty.scala:7:22: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_chain_0_member	whole	run	err:alias_parent_trait_queue_chain_0_member.scala:8:30: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_chain_0_empty	whole	run	err:alias_parent_trait_queue_chain_0_empty.scala:8:30: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_chain_1_member	whole	run	err:alias_parent_trait_queue_chain_1_member.scala:8:30: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_chain_1_empty	whole	run	err:alias_parent_trait_queue_chain_1_empty.scala:8:30: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_chain_2_member	whole	run	err:alias_parent_trait_queue_chain_2_member.scala:8:30: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_chain_2_empty	whole	run	err:alias_parent_trait_queue_chain_2_empty.scala:8:30: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_prefix_0_member	whole	run	err:alias_parent_trait_queue_prefix_0_member.scala:8:36: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_prefix_0_empty	whole	run	err:alias_parent_trait_queue_prefix_0_empty.scala:8:36: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_prefix_1_member	whole	run	err:alias_parent_trait_queue_prefix_1_member.scala:8:36: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_prefix_1_empty	whole	run	err:alias_parent_trait_queue_prefix_1_empty.scala:8:36: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_prefix_2_member	whole	run	err:alias_parent_trait_queue_prefix_2_member.scala:8:36: class ArrayBlockingQueue is not a trait
+alias_parent_trait_queue_prefix_2_empty	whole	run	err:alias_parent_trait_queue_prefix_2_empty.scala:8:36: class ArrayBlockingQueue is not a trait
+alias_parent_trait_visitor_direct_0_member	whole	run	err:alias_parent_trait_visitor_direct_0_member.scala:4:35: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_direct_0_empty	whole	run	err:alias_parent_trait_visitor_direct_0_empty.scala:4:35: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_direct_1_member	whole	run	err:alias_parent_trait_visitor_direct_1_member.scala:4:35: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_direct_1_empty	whole	run	err:alias_parent_trait_visitor_direct_1_empty.scala:4:35: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_direct_2_member	whole	run	err:alias_parent_trait_visitor_direct_2_member.scala:4:35: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_direct_2_empty	whole	run	err:alias_parent_trait_visitor_direct_2_empty.scala:4:35: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_generic_0_member	whole	run	err:alias_parent_trait_visitor_generic_0_member.scala:5:30: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_generic_0_empty	whole	run	err:alias_parent_trait_visitor_generic_0_empty.scala:5:30: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_generic_1_member	whole	run	err:alias_parent_trait_visitor_generic_1_member.scala:5:30: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_generic_1_empty	whole	run	err:alias_parent_trait_visitor_generic_1_empty.scala:5:30: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_generic_2_member	whole	run	err:alias_parent_trait_visitor_generic_2_member.scala:5:30: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_generic_2_empty	whole	run	err:alias_parent_trait_visitor_generic_2_empty.scala:5:30: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_fixed_0_member	whole	run	err:alias_parent_trait_visitor_fixed_0_member.scala:5:22: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_fixed_0_empty	whole	run	err:alias_parent_trait_visitor_fixed_0_empty.scala:5:22: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_fixed_1_member	whole	run	err:alias_parent_trait_visitor_fixed_1_member.scala:5:22: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_fixed_1_empty	whole	run	err:alias_parent_trait_visitor_fixed_1_empty.scala:5:22: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_fixed_2_member	whole	run	err:alias_parent_trait_visitor_fixed_2_member.scala:5:22: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_fixed_2_empty	whole	run	err:alias_parent_trait_visitor_fixed_2_empty.scala:5:22: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_chain_0_member	whole	run	err:alias_parent_trait_visitor_chain_0_member.scala:6:30: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_chain_0_empty	whole	run	err:alias_parent_trait_visitor_chain_0_empty.scala:6:30: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_chain_1_member	whole	run	err:alias_parent_trait_visitor_chain_1_member.scala:6:30: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_chain_1_empty	whole	run	err:alias_parent_trait_visitor_chain_1_empty.scala:6:30: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_chain_2_member	whole	run	err:alias_parent_trait_visitor_chain_2_member.scala:6:30: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_chain_2_empty	whole	run	err:alias_parent_trait_visitor_chain_2_empty.scala:6:30: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_prefix_0_member	whole	run	err:alias_parent_trait_visitor_prefix_0_member.scala:6:36: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_prefix_0_empty	whole	run	err:alias_parent_trait_visitor_prefix_0_empty.scala:6:36: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_prefix_1_member	whole	run	err:alias_parent_trait_visitor_prefix_1_member.scala:6:36: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_prefix_1_empty	whole	run	err:alias_parent_trait_visitor_prefix_1_empty.scala:6:36: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_prefix_2_member	whole	run	err:alias_parent_trait_visitor_prefix_2_member.scala:6:36: class SimpleFileVisitor is not a trait
+alias_parent_trait_visitor_prefix_2_empty	whole	run	err:alias_parent_trait_visitor_prefix_2_empty.scala:6:36: class SimpleFileVisitor is not a trait
+alias_parent_trait_overloaded_direct_0_member	whole	run	err:alias_parent_trait_overloaded_direct_0_member.scala:7:35: class C is not a trait
+alias_parent_trait_overloaded_direct_0_empty	whole	run	err:alias_parent_trait_overloaded_direct_0_empty.scala:7:35: class C is not a trait
+alias_parent_trait_overloaded_direct_1_member	whole	run	err:alias_parent_trait_overloaded_direct_1_member.scala:7:35: class C is not a trait
+alias_parent_trait_overloaded_direct_1_empty	whole	run	err:alias_parent_trait_overloaded_direct_1_empty.scala:7:35: class C is not a trait
+alias_parent_trait_overloaded_direct_2_member	whole	run	err:alias_parent_trait_overloaded_direct_2_member.scala:7:35: class C is not a trait
+alias_parent_trait_overloaded_direct_2_empty	whole	run	err:alias_parent_trait_overloaded_direct_2_empty.scala:7:35: class C is not a trait
+alias_parent_trait_overloaded_generic_0_member	whole	run	err:alias_parent_trait_overloaded_generic_0_member.scala:8:30: class C is not a trait
+alias_parent_trait_overloaded_generic_0_empty	whole	run	err:alias_parent_trait_overloaded_generic_0_empty.scala:8:30: class C is not a trait
+alias_parent_trait_overloaded_generic_1_member	whole	run	err:alias_parent_trait_overloaded_generic_1_member.scala:8:30: class C is not a trait
+alias_parent_trait_overloaded_generic_1_empty	whole	run	err:alias_parent_trait_overloaded_generic_1_empty.scala:8:30: class C is not a trait
+alias_parent_trait_overloaded_generic_2_member	whole	run	err:alias_parent_trait_overloaded_generic_2_member.scala:8:30: class C is not a trait
+alias_parent_trait_overloaded_generic_2_empty	whole	run	err:alias_parent_trait_overloaded_generic_2_empty.scala:8:30: class C is not a trait
+alias_parent_trait_overloaded_fixed_0_member	whole	run	err:alias_parent_trait_overloaded_fixed_0_member.scala:8:22: class C is not a trait
+alias_parent_trait_overloaded_fixed_0_empty	whole	run	err:alias_parent_trait_overloaded_fixed_0_empty.scala:8:22: class C is not a trait
+alias_parent_trait_overloaded_fixed_1_member	whole	run	err:alias_parent_trait_overloaded_fixed_1_member.scala:8:22: class C is not a trait
+alias_parent_trait_overloaded_fixed_1_empty	whole	run	err:alias_parent_trait_overloaded_fixed_1_empty.scala:8:22: class C is not a trait
+alias_parent_trait_overloaded_fixed_2_member	whole	run	err:alias_parent_trait_overloaded_fixed_2_member.scala:8:22: class C is not a trait
+alias_parent_trait_overloaded_fixed_2_empty	whole	run	err:alias_parent_trait_overloaded_fixed_2_empty.scala:8:22: class C is not a trait
+alias_parent_trait_overloaded_chain_0_member	whole	run	err:alias_parent_trait_overloaded_chain_0_member.scala:9:30: class C is not a trait
+alias_parent_trait_overloaded_chain_0_empty	whole	run	err:alias_parent_trait_overloaded_chain_0_empty.scala:9:30: class C is not a trait
+alias_parent_trait_overloaded_chain_1_member	whole	run	err:alias_parent_trait_overloaded_chain_1_member.scala:9:30: class C is not a trait
+alias_parent_trait_overloaded_chain_1_empty	whole	run	err:alias_parent_trait_overloaded_chain_1_empty.scala:9:30: class C is not a trait
+alias_parent_trait_overloaded_chain_2_member	whole	run	err:alias_parent_trait_overloaded_chain_2_member.scala:9:30: class C is not a trait
+alias_parent_trait_overloaded_chain_2_empty	whole	run	err:alias_parent_trait_overloaded_chain_2_empty.scala:9:30: class C is not a trait
+alias_parent_trait_overloaded_prefix_0_member	whole	run	err:alias_parent_trait_overloaded_prefix_0_member.scala:9:36: class C is not a trait
+alias_parent_trait_overloaded_prefix_0_empty	whole	run	err:alias_parent_trait_overloaded_prefix_0_empty.scala:9:36: class C is not a trait
+alias_parent_trait_overloaded_prefix_1_member	whole	run	err:alias_parent_trait_overloaded_prefix_1_member.scala:9:36: class C is not a trait
+alias_parent_trait_overloaded_prefix_1_empty	whole	run	err:alias_parent_trait_overloaded_prefix_1_empty.scala:9:36: class C is not a trait
+alias_parent_trait_overloaded_prefix_2_member	whole	run	err:alias_parent_trait_overloaded_prefix_2_member.scala:9:36: class C is not a trait
+alias_parent_trait_overloaded_prefix_2_empty	whole	run	err:alias_parent_trait_overloaded_prefix_2_empty.scala:9:36: class C is not a trait
+alias_parent_trait_default_direct_0_member	whole	run	err:alias_parent_trait_default_direct_0_member.scala:6:35: class C is not a trait
+alias_parent_trait_default_direct_0_empty	whole	run	err:alias_parent_trait_default_direct_0_empty.scala:6:35: class C is not a trait
+alias_parent_trait_default_direct_1_member	whole	run	err:alias_parent_trait_default_direct_1_member.scala:6:35: class C is not a trait
+alias_parent_trait_default_direct_1_empty	whole	run	err:alias_parent_trait_default_direct_1_empty.scala:6:35: class C is not a trait
+alias_parent_trait_default_direct_2_member	whole	run	err:alias_parent_trait_default_direct_2_member.scala:6:35: class C is not a trait
+alias_parent_trait_default_direct_2_empty	whole	run	err:alias_parent_trait_default_direct_2_empty.scala:6:35: class C is not a trait
+alias_parent_trait_default_generic_0_member	whole	run	err:alias_parent_trait_default_generic_0_member.scala:7:30: class C is not a trait
+alias_parent_trait_default_generic_0_empty	whole	run	err:alias_parent_trait_default_generic_0_empty.scala:7:30: class C is not a trait
+alias_parent_trait_default_generic_1_member	whole	run	err:alias_parent_trait_default_generic_1_member.scala:7:30: class C is not a trait
+alias_parent_trait_default_generic_1_empty	whole	run	err:alias_parent_trait_default_generic_1_empty.scala:7:30: class C is not a trait
+alias_parent_trait_default_generic_2_member	whole	run	err:alias_parent_trait_default_generic_2_member.scala:7:30: class C is not a trait
+alias_parent_trait_default_generic_2_empty	whole	run	err:alias_parent_trait_default_generic_2_empty.scala:7:30: class C is not a trait
+alias_parent_trait_default_fixed_0_member	whole	run	err:alias_parent_trait_default_fixed_0_member.scala:7:22: class C is not a trait
+alias_parent_trait_default_fixed_0_empty	whole	run	err:alias_parent_trait_default_fixed_0_empty.scala:7:22: class C is not a trait
+alias_parent_trait_default_fixed_1_member	whole	run	err:alias_parent_trait_default_fixed_1_member.scala:7:22: class C is not a trait
+alias_parent_trait_default_fixed_1_empty	whole	run	err:alias_parent_trait_default_fixed_1_empty.scala:7:22: class C is not a trait
+alias_parent_trait_default_fixed_2_member	whole	run	err:alias_parent_trait_default_fixed_2_member.scala:7:22: class C is not a trait
+alias_parent_trait_default_fixed_2_empty	whole	run	err:alias_parent_trait_default_fixed_2_empty.scala:7:22: class C is not a trait
+alias_parent_trait_default_chain_0_member	whole	run	err:alias_parent_trait_default_chain_0_member.scala:8:30: class C is not a trait
+alias_parent_trait_default_chain_0_empty	whole	run	err:alias_parent_trait_default_chain_0_empty.scala:8:30: class C is not a trait
+alias_parent_trait_default_chain_1_member	whole	run	err:alias_parent_trait_default_chain_1_member.scala:8:30: class C is not a trait
+alias_parent_trait_default_chain_1_empty	whole	run	err:alias_parent_trait_default_chain_1_empty.scala:8:30: class C is not a trait
+alias_parent_trait_default_chain_2_member	whole	run	err:alias_parent_trait_default_chain_2_member.scala:8:30: class C is not a trait
+alias_parent_trait_default_chain_2_empty	whole	run	err:alias_parent_trait_default_chain_2_empty.scala:8:30: class C is not a trait
+alias_parent_trait_default_prefix_0_member	whole	run	err:alias_parent_trait_default_prefix_0_member.scala:8:36: class C is not a trait
+alias_parent_trait_default_prefix_0_empty	whole	run	err:alias_parent_trait_default_prefix_0_empty.scala:8:36: class C is not a trait
+alias_parent_trait_default_prefix_1_member	whole	run	err:alias_parent_trait_default_prefix_1_member.scala:8:36: class C is not a trait
+alias_parent_trait_default_prefix_1_empty	whole	run	err:alias_parent_trait_default_prefix_1_empty.scala:8:36: class C is not a trait
+alias_parent_trait_default_prefix_2_member	whole	run	err:alias_parent_trait_default_prefix_2_member.scala:8:36: class C is not a trait
+alias_parent_trait_default_prefix_2_empty	whole	run	err:alias_parent_trait_default_prefix_2_empty.scala:8:36: class C is not a trait
+alias_parent_filtered_anyref_direct_0_member	whole	run	err:alias_parent_filtered_anyref_direct_0_member.scala:4:27: class C is not a trait
+alias_parent_filtered_anyref_direct_0_empty	whole	run	err:alias_parent_filtered_anyref_direct_0_empty.scala:4:27: class C is not a trait
+alias_parent_filtered_anyref_direct_1_member	whole	run	err:alias_parent_filtered_anyref_direct_1_member.scala:4:27: class C is not a trait
+alias_parent_filtered_anyref_direct_1_empty	whole	run	err:alias_parent_filtered_anyref_direct_1_empty.scala:4:27: class C is not a trait
+alias_parent_filtered_anyref_direct_2_member	whole	run	err:alias_parent_filtered_anyref_direct_2_member.scala:4:27: class C is not a trait
+alias_parent_filtered_anyref_direct_2_empty	whole	run	err:alias_parent_filtered_anyref_direct_2_empty.scala:4:27: class C is not a trait
+alias_parent_filtered_anyref_generic_0_member	whole	run	err:alias_parent_filtered_anyref_generic_0_member.scala:5:27: class C is not a trait
+alias_parent_filtered_anyref_generic_0_empty	whole	run	err:alias_parent_filtered_anyref_generic_0_empty.scala:5:27: class C is not a trait
+alias_parent_filtered_anyref_generic_1_member	whole	run	err:alias_parent_filtered_anyref_generic_1_member.scala:5:27: class C is not a trait
+alias_parent_filtered_anyref_generic_1_empty	whole	run	err:alias_parent_filtered_anyref_generic_1_empty.scala:5:27: class C is not a trait
+alias_parent_filtered_anyref_generic_2_member	whole	run	err:alias_parent_filtered_anyref_generic_2_member.scala:5:27: class C is not a trait
+alias_parent_filtered_anyref_generic_2_empty	whole	run	err:alias_parent_filtered_anyref_generic_2_empty.scala:5:27: class C is not a trait
+alias_parent_filtered_anyref_fixed_0_member	whole	run	err:alias_parent_filtered_anyref_fixed_0_member.scala:5:27: class C is not a trait
+alias_parent_filtered_anyref_fixed_0_empty	whole	run	err:alias_parent_filtered_anyref_fixed_0_empty.scala:5:27: class C is not a trait
+alias_parent_filtered_anyref_fixed_1_member	whole	run	err:alias_parent_filtered_anyref_fixed_1_member.scala:5:27: class C is not a trait
+alias_parent_filtered_anyref_fixed_1_empty	whole	run	err:alias_parent_filtered_anyref_fixed_1_empty.scala:5:27: class C is not a trait
+alias_parent_filtered_anyref_fixed_2_member	whole	run	err:alias_parent_filtered_anyref_fixed_2_member.scala:5:27: class C is not a trait
+alias_parent_filtered_anyref_fixed_2_empty	whole	run	err:alias_parent_filtered_anyref_fixed_2_empty.scala:5:27: class C is not a trait
+alias_parent_filtered_anyref_chain_0_member	whole	run	err:alias_parent_filtered_anyref_chain_0_member.scala:6:27: class C is not a trait
+alias_parent_filtered_anyref_chain_0_empty	whole	run	err:alias_parent_filtered_anyref_chain_0_empty.scala:6:27: class C is not a trait
+alias_parent_filtered_anyref_chain_1_member	whole	run	err:alias_parent_filtered_anyref_chain_1_member.scala:6:27: class C is not a trait
+alias_parent_filtered_anyref_chain_1_empty	whole	run	err:alias_parent_filtered_anyref_chain_1_empty.scala:6:27: class C is not a trait
+alias_parent_filtered_anyref_chain_2_member	whole	run	err:alias_parent_filtered_anyref_chain_2_member.scala:6:27: class C is not a trait
+alias_parent_filtered_anyref_chain_2_empty	whole	run	err:alias_parent_filtered_anyref_chain_2_empty.scala:6:27: class C is not a trait
+alias_parent_filtered_anyref_prefix_0_member	whole	run	err:alias_parent_filtered_anyref_prefix_0_member.scala:6:27: class C is not a trait
+alias_parent_filtered_anyref_prefix_0_empty	whole	run	err:alias_parent_filtered_anyref_prefix_0_empty.scala:6:27: class C is not a trait
+alias_parent_filtered_anyref_prefix_1_member	whole	run	err:alias_parent_filtered_anyref_prefix_1_member.scala:6:27: class C is not a trait
+alias_parent_filtered_anyref_prefix_1_empty	whole	run	err:alias_parent_filtered_anyref_prefix_1_empty.scala:6:27: class C is not a trait
+alias_parent_filtered_anyref_prefix_2_member	whole	run	err:alias_parent_filtered_anyref_prefix_2_member.scala:6:27: class C is not a trait
+alias_parent_filtered_anyref_prefix_2_empty	whole	run	err:alias_parent_filtered_anyref_prefix_2_empty.scala:6:27: class C is not a trait
+alias_parent_filtered_object_direct_0_member	whole	run	err:alias_parent_filtered_object_direct_0_member.scala:4:27: class C is not a trait
+alias_parent_filtered_object_direct_0_empty	whole	run	err:alias_parent_filtered_object_direct_0_empty.scala:4:27: class C is not a trait
+alias_parent_filtered_object_direct_1_member	whole	run	err:alias_parent_filtered_object_direct_1_member.scala:4:27: class C is not a trait
+alias_parent_filtered_object_direct_1_empty	whole	run	err:alias_parent_filtered_object_direct_1_empty.scala:4:27: class C is not a trait
+alias_parent_filtered_object_direct_2_member	whole	run	err:alias_parent_filtered_object_direct_2_member.scala:4:27: class C is not a trait
+alias_parent_filtered_object_direct_2_empty	whole	run	err:alias_parent_filtered_object_direct_2_empty.scala:4:27: class C is not a trait
+alias_parent_filtered_object_generic_0_member	whole	run	err:alias_parent_filtered_object_generic_0_member.scala:5:27: class C is not a trait
+alias_parent_filtered_object_generic_0_empty	whole	run	err:alias_parent_filtered_object_generic_0_empty.scala:5:27: class C is not a trait
+alias_parent_filtered_object_generic_1_member	whole	run	err:alias_parent_filtered_object_generic_1_member.scala:5:27: class C is not a trait
+alias_parent_filtered_object_generic_1_empty	whole	run	err:alias_parent_filtered_object_generic_1_empty.scala:5:27: class C is not a trait
+alias_parent_filtered_object_generic_2_member	whole	run	err:alias_parent_filtered_object_generic_2_member.scala:5:27: class C is not a trait
+alias_parent_filtered_object_generic_2_empty	whole	run	err:alias_parent_filtered_object_generic_2_empty.scala:5:27: class C is not a trait
+alias_parent_filtered_object_fixed_0_member	whole	run	err:alias_parent_filtered_object_fixed_0_member.scala:5:27: class C is not a trait
+alias_parent_filtered_object_fixed_0_empty	whole	run	err:alias_parent_filtered_object_fixed_0_empty.scala:5:27: class C is not a trait
+alias_parent_filtered_object_fixed_1_member	whole	run	err:alias_parent_filtered_object_fixed_1_member.scala:5:27: class C is not a trait
+alias_parent_filtered_object_fixed_1_empty	whole	run	err:alias_parent_filtered_object_fixed_1_empty.scala:5:27: class C is not a trait
+alias_parent_filtered_object_fixed_2_member	whole	run	err:alias_parent_filtered_object_fixed_2_member.scala:5:27: class C is not a trait
+alias_parent_filtered_object_fixed_2_empty	whole	run	err:alias_parent_filtered_object_fixed_2_empty.scala:5:27: class C is not a trait
+alias_parent_filtered_object_chain_0_member	whole	run	err:alias_parent_filtered_object_chain_0_member.scala:6:27: class C is not a trait
+alias_parent_filtered_object_chain_0_empty	whole	run	err:alias_parent_filtered_object_chain_0_empty.scala:6:27: class C is not a trait
+alias_parent_filtered_object_chain_1_member	whole	run	err:alias_parent_filtered_object_chain_1_member.scala:6:27: class C is not a trait
+alias_parent_filtered_object_chain_1_empty	whole	run	err:alias_parent_filtered_object_chain_1_empty.scala:6:27: class C is not a trait
+alias_parent_filtered_object_chain_2_member	whole	run	err:alias_parent_filtered_object_chain_2_member.scala:6:27: class C is not a trait
+alias_parent_filtered_object_chain_2_empty	whole	run	err:alias_parent_filtered_object_chain_2_empty.scala:6:27: class C is not a trait
+alias_parent_filtered_object_prefix_0_member	whole	run	err:alias_parent_filtered_object_prefix_0_member.scala:6:27: class C is not a trait
+alias_parent_filtered_object_prefix_0_empty	whole	run	err:alias_parent_filtered_object_prefix_0_empty.scala:6:27: class C is not a trait
+alias_parent_filtered_object_prefix_1_member	whole	run	err:alias_parent_filtered_object_prefix_1_member.scala:6:27: class C is not a trait
+alias_parent_filtered_object_prefix_1_empty	whole	run	err:alias_parent_filtered_object_prefix_1_empty.scala:6:27: class C is not a trait
+alias_parent_filtered_object_prefix_2_member	whole	run	err:alias_parent_filtered_object_prefix_2_member.scala:6:27: class C is not a trait
+alias_parent_filtered_object_prefix_2_empty	whole	run	err:alias_parent_filtered_object_prefix_2_empty.scala:6:27: class C is not a trait
+alias_parent_filtered_any_direct_0_member	whole	run	err:alias_parent_filtered_any_direct_0_member.scala:4:24: class C is not a trait
+alias_parent_filtered_any_direct_0_empty	whole	run	err:alias_parent_filtered_any_direct_0_empty.scala:4:24: class C is not a trait
+alias_parent_filtered_any_direct_1_member	whole	run	err:alias_parent_filtered_any_direct_1_member.scala:4:24: class C is not a trait
+alias_parent_filtered_any_direct_1_empty	whole	run	err:alias_parent_filtered_any_direct_1_empty.scala:4:24: class C is not a trait
+alias_parent_filtered_any_direct_2_member	whole	run	err:alias_parent_filtered_any_direct_2_member.scala:4:24: class C is not a trait
+alias_parent_filtered_any_direct_2_empty	whole	run	err:alias_parent_filtered_any_direct_2_empty.scala:4:24: class C is not a trait
+alias_parent_filtered_any_generic_0_member	whole	run	err:alias_parent_filtered_any_generic_0_member.scala:5:24: class C is not a trait
+alias_parent_filtered_any_generic_0_empty	whole	run	err:alias_parent_filtered_any_generic_0_empty.scala:5:24: class C is not a trait
+alias_parent_filtered_any_generic_1_member	whole	run	err:alias_parent_filtered_any_generic_1_member.scala:5:24: class C is not a trait
+alias_parent_filtered_any_generic_1_empty	whole	run	err:alias_parent_filtered_any_generic_1_empty.scala:5:24: class C is not a trait
+alias_parent_filtered_any_generic_2_member	whole	run	err:alias_parent_filtered_any_generic_2_member.scala:5:24: class C is not a trait
+alias_parent_filtered_any_generic_2_empty	whole	run	err:alias_parent_filtered_any_generic_2_empty.scala:5:24: class C is not a trait
+alias_parent_filtered_any_fixed_0_member	whole	run	err:alias_parent_filtered_any_fixed_0_member.scala:5:24: class C is not a trait
+alias_parent_filtered_any_fixed_0_empty	whole	run	err:alias_parent_filtered_any_fixed_0_empty.scala:5:24: class C is not a trait
+alias_parent_filtered_any_fixed_1_member	whole	run	err:alias_parent_filtered_any_fixed_1_member.scala:5:24: class C is not a trait
+alias_parent_filtered_any_fixed_1_empty	whole	run	err:alias_parent_filtered_any_fixed_1_empty.scala:5:24: class C is not a trait
+alias_parent_filtered_any_fixed_2_member	whole	run	err:alias_parent_filtered_any_fixed_2_member.scala:5:24: class C is not a trait
+alias_parent_filtered_any_fixed_2_empty	whole	run	err:alias_parent_filtered_any_fixed_2_empty.scala:5:24: class C is not a trait
+alias_parent_filtered_any_chain_0_member	whole	run	err:alias_parent_filtered_any_chain_0_member.scala:6:24: class C is not a trait
+alias_parent_filtered_any_chain_0_empty	whole	run	err:alias_parent_filtered_any_chain_0_empty.scala:6:24: class C is not a trait
+alias_parent_filtered_any_chain_1_member	whole	run	err:alias_parent_filtered_any_chain_1_member.scala:6:24: class C is not a trait
+alias_parent_filtered_any_chain_1_empty	whole	run	err:alias_parent_filtered_any_chain_1_empty.scala:6:24: class C is not a trait
+alias_parent_filtered_any_chain_2_member	whole	run	err:alias_parent_filtered_any_chain_2_member.scala:6:24: class C is not a trait
+alias_parent_filtered_any_chain_2_empty	whole	run	err:alias_parent_filtered_any_chain_2_empty.scala:6:24: class C is not a trait
+alias_parent_filtered_any_prefix_0_member	whole	run	err:alias_parent_filtered_any_prefix_0_member.scala:6:24: class C is not a trait
+alias_parent_filtered_any_prefix_0_empty	whole	run	err:alias_parent_filtered_any_prefix_0_empty.scala:6:24: class C is not a trait
+alias_parent_filtered_any_prefix_1_member	whole	run	err:alias_parent_filtered_any_prefix_1_member.scala:6:24: class C is not a trait
+alias_parent_filtered_any_prefix_1_empty	whole	run	err:alias_parent_filtered_any_prefix_1_empty.scala:6:24: class C is not a trait
+alias_parent_filtered_any_prefix_2_member	whole	run	err:alias_parent_filtered_any_prefix_2_member.scala:6:24: class C is not a trait
+alias_parent_filtered_any_prefix_2_empty	whole	run	err:alias_parent_filtered_any_prefix_2_empty.scala:6:24: class C is not a trait
+alias_parent_filtered_universal_direct_0_member	whole	run	err:alias_parent_filtered_universal_direct_0_member.scala:5:30: class C is not a trait
+alias_parent_filtered_universal_direct_0_empty	whole	run	err:alias_parent_filtered_universal_direct_0_empty.scala:5:30: class C is not a trait
+alias_parent_filtered_universal_direct_1_member	whole	run	err:alias_parent_filtered_universal_direct_1_member.scala:5:30: class C is not a trait
+alias_parent_filtered_universal_direct_1_empty	whole	run	err:alias_parent_filtered_universal_direct_1_empty.scala:5:30: class C is not a trait
+alias_parent_filtered_universal_direct_2_member	whole	run	err:alias_parent_filtered_universal_direct_2_member.scala:5:30: class C is not a trait
+alias_parent_filtered_universal_direct_2_empty	whole	run	err:alias_parent_filtered_universal_direct_2_empty.scala:5:30: class C is not a trait
+alias_parent_filtered_universal_generic_0_member	whole	run	err:alias_parent_filtered_universal_generic_0_member.scala:6:30: class C is not a trait
+alias_parent_filtered_universal_generic_0_empty	whole	run	err:alias_parent_filtered_universal_generic_0_empty.scala:6:30: class C is not a trait
+alias_parent_filtered_universal_generic_1_member	whole	run	err:alias_parent_filtered_universal_generic_1_member.scala:6:30: class C is not a trait
+alias_parent_filtered_universal_generic_1_empty	whole	run	err:alias_parent_filtered_universal_generic_1_empty.scala:6:30: class C is not a trait
+alias_parent_filtered_universal_generic_2_member	whole	run	err:alias_parent_filtered_universal_generic_2_member.scala:6:30: class C is not a trait
+alias_parent_filtered_universal_generic_2_empty	whole	run	err:alias_parent_filtered_universal_generic_2_empty.scala:6:30: class C is not a trait
+alias_parent_filtered_universal_fixed_0_member	whole	run	err:alias_parent_filtered_universal_fixed_0_member.scala:6:30: class C is not a trait
+alias_parent_filtered_universal_fixed_0_empty	whole	run	err:alias_parent_filtered_universal_fixed_0_empty.scala:6:30: class C is not a trait
+alias_parent_filtered_universal_fixed_1_member	whole	run	err:alias_parent_filtered_universal_fixed_1_member.scala:6:30: class C is not a trait
+alias_parent_filtered_universal_fixed_1_empty	whole	run	err:alias_parent_filtered_universal_fixed_1_empty.scala:6:30: class C is not a trait
+alias_parent_filtered_universal_fixed_2_member	whole	run	err:alias_parent_filtered_universal_fixed_2_member.scala:6:30: class C is not a trait
+alias_parent_filtered_universal_fixed_2_empty	whole	run	err:alias_parent_filtered_universal_fixed_2_empty.scala:6:30: class C is not a trait
+alias_parent_filtered_universal_chain_0_member	whole	run	err:alias_parent_filtered_universal_chain_0_member.scala:7:30: class C is not a trait
+alias_parent_filtered_universal_chain_0_empty	whole	run	err:alias_parent_filtered_universal_chain_0_empty.scala:7:30: class C is not a trait
+alias_parent_filtered_universal_chain_1_member	whole	run	err:alias_parent_filtered_universal_chain_1_member.scala:7:30: class C is not a trait
+alias_parent_filtered_universal_chain_1_empty	whole	run	err:alias_parent_filtered_universal_chain_1_empty.scala:7:30: class C is not a trait
+alias_parent_filtered_universal_chain_2_member	whole	run	err:alias_parent_filtered_universal_chain_2_member.scala:7:30: class C is not a trait
+alias_parent_filtered_universal_chain_2_empty	whole	run	err:alias_parent_filtered_universal_chain_2_empty.scala:7:30: class C is not a trait
+alias_parent_filtered_universal_prefix_0_member	whole	run	err:alias_parent_filtered_universal_prefix_0_member.scala:7:30: class C is not a trait
+alias_parent_filtered_universal_prefix_0_empty	whole	run	err:alias_parent_filtered_universal_prefix_0_empty.scala:7:30: class C is not a trait
+alias_parent_filtered_universal_prefix_1_member	whole	run	err:alias_parent_filtered_universal_prefix_1_member.scala:7:30: class C is not a trait
+alias_parent_filtered_universal_prefix_1_empty	whole	run	err:alias_parent_filtered_universal_prefix_1_empty.scala:7:30: class C is not a trait
+alias_parent_filtered_universal_prefix_2_member	whole	run	err:alias_parent_filtered_universal_prefix_2_member.scala:7:30: class C is not a trait
+alias_parent_filtered_universal_prefix_2_empty	whole	run	err:alias_parent_filtered_universal_prefix_2_empty.scala:7:30: class C is not a trait

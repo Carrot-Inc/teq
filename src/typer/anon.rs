@@ -298,6 +298,7 @@ impl<'a> Worker<'a> {
             };
             parents.push((t, ast.ty_spans[p.ty.idx()]));
         }
+        let first_parent_ty = parents[0].0;
         self.set_parents_of(c, parents, refused_ahead);
         self.syms.class_mut(c).state().set(Completion::Done);
         // Its export clauses, completed where it is made as any class's at its completion
@@ -310,12 +311,13 @@ impl<'a> Worker<'a> {
         // Its entries meeting inherited alternatives are named where it is made, as after
         // `complete_class` (a std body's class typed after the final passes).
         self.late_naming_done();
-        let extends_class = class_parent.filter(|&k| self.syms.class(c).superclass == Some(k));
+        // Dotty 3.8.4 Typer.scala:3277-3290 types the parent call in superCtx and uses the dealiased parent symbol.
+        let parent_ty = self.deref_alias_canonical(first_parent_ty);
+        let extends_class = self.types.named_class(parent_ty).filter(|&k| self.syms.class(c).superclass == Some(k));
         if let (Some(k), None) = (extends_class, parent_args) {
-            let parent_ty = self.syms.class(c).parents.first().copied();
             // A bare generic parent without an argument list came through the expected type or was refused where
             // it was resolved (`resolve_anon_parent`): nothing of it is typed ahead here.
-            parent_args = self.type_parent_ctor_at(c, Some(first), k, parent_ty, true, Some(false)).map(|(call, _)| call);
+            parent_args = self.type_parent_ctor_at(c, Some(first), k, Some(parent_ty), true, Some(false)).map(|(call, _)| call);
         }
         let parent_args = parent_args.filter(|call| extends_class.is_some() && (!call.args.is_empty() || call.via.is_some()));
         let first_expr = self.prog.exprs.len();
@@ -3116,6 +3118,52 @@ impl Missing {
 /// no definition).
 pub fn is_outer_accessor_name(name: &str, defined: bool) -> bool {
     name.starts_with("$outer") || !defined && name.ends_with("$$$outer")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn anonymous_parents_keep_the_java_constructor_through_an_alias() {
+        let source = include_str!("../../tests/cases/anonymous_subclass_jdk_generic.scala");
+        crate::with_typed_program("visitor", source, &["--target", "jvm"], |w| {
+            assert!(!w.diags.has_errors());
+            let java = &w.loaded.as_ref().unwrap().java;
+            let mut count = 0;
+            for tc in w.prog.classes.iter() {
+                let info = w.syms.class(tc.id);
+                if info.kind == ClassKind::Anon && !w.source(info.file).is_std {
+                    let via = tc.parent_via.expect("the typed parent call retained its constructor");
+                    let selected = java.syms.get(&via).expect("the selected Java declaration");
+                    assert_eq!(Some(selected.class), info.superclass);
+                    assert_eq!(java.classes.get(&selected.class).unwrap().cf.name, "java/nio/file/SimpleFileVisitor");
+                    assert_eq!(w.java_ctor_descriptor(via).as_deref(), Some("()V"));
+                    count += 1;
+                }
+            }
+            assert_eq!(count, 3);
+        });
+    }
+
+    #[test]
+    fn anonymous_constructor_belongs_to_the_written_parent_clause() {
+        let source = "class C(val n: Int = 3)
+@main def capacity(): Unit =
+  val q = new AnyRef with C(7) { def marker: Int = 1 }
+  assert(q.n == 7)
+  println(q.n)";
+        crate::with_typed_program("capacity", source, &["--target", "jvm"], |w| {
+            let mut anon = w.prog.classes.iter().filter(|tc| {
+                let info = w.syms.class(tc.id);
+                info.kind == ClassKind::Anon && !w.source(info.file).is_std
+            });
+            let tc = anon.next().expect("the anonymous subclass");
+            assert!(tc.parent_via.is_none());
+            assert!(tc.parent_args.is_none());
+            assert!(anon.next().is_none());
+        });
+    }
 }
 
 #[cfg(test)]
