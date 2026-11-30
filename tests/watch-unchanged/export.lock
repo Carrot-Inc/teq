@@ -1,0 +1,19 @@
+teq: "0.1.11"
+format: 1
+binaries: {}
+inputs:
+  files: {}
+repositories: []
+jars: {}
+projects:
+  app:
+    base: .
+    platform: js
+    configurations:
+      compile:
+        sources:
+          - src
+        classpath:
+          - file: v1/classes
+        flags: {}
+    description: {}

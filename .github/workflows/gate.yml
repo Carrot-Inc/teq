@@ -221,7 +221,7 @@ jobs:
             minutes: 30
             jars: true
           - group: watch-2
-            suites: jvm-watch
+            suites: jvm-watch watch-unchanged
             minutes: 30
             jars: true
           - group: lsp

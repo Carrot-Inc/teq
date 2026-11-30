@@ -1,0 +1,8 @@
+{"scala": "3.8.4"}
+{"case": "class-dir", "exit": 1, "comparable": ["error", "Use.scala", 1, 27, ["Found:    String", "Required: Int"]]}
+{"case": "dir-dependent", "exit": 1, "comparable": ["error", "Main.scala", 1, 34, ["Not found: Lib"]]}
+{"case": "manifest-dir", "exit": 1, "comparable": ["error", "Use.scala", 1, 27, ["Found:    String", "Required: Int"]]}
+{"case": "missing", "exit": 1, "comparable": ["error", null, 0, 0, ["source file not found: src/Lib.scala"]]}
+{"case": "named-request", "exit": 1, "comparable": ["error", "A.scala", 1, 25, ["Found:    (\"x\" : String)", "Required: Int"]]}
+{"case": "racy-semantic", "exit": 1, "comparable": ["error", "Use.scala", 1, 27, ["Found:    Boolean", "Required: Int"]]}
+{"case": "unreadable", "exit": 1, "comparable": ["error", "Main.scala", 1, 34, ["Not found: Lib"]]}

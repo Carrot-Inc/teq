@@ -1705,14 +1705,17 @@ for case in tests/cases/*.scala tests/cases/*/ tests/interop/*.scala tests/inter
   if [ "$suite" = tests/interop ] && grep -rq 'scala\.scalajs' "$src" && ! grep -rq '^package scala\.scalajs' "$src"; then
     extra=$(pwd)/$STUB
   fi
-  flags=$(grep -h -o '^// teq: .*' "$src"/*.scala 2>/dev/null | head -1 | sed 's|^// teq: ||')
+  sources=$(case_files "$src")
+  flags=$(printf '%s\n' "$sources" | xargs -r grep -h -o '^// teq: .*' 2>/dev/null | head -1 | sed 's|^// teq: ||')
   jars_of "$src"
   if [ -n "$JARS_MISSING" ]; then
     not_run "$name" "not in the coursier cache:$JARS_MISSING" "$name"
     continue
   fi
   [ -n "$JARS_CP" ] && flags="$flags --classpath $JARS_CP"
-  file=$(ls "$src"/*.scala | head -1)
+  file=$(printf '%s\n' "$sources" | head -1)
+  # A case with no source to edit is no pass.
+  [ -n "$file" ] || { bad "$name: no source file to edit"; continue; }
   start "$src" $extra $flags --split "$work/out"
   if [ "$(field ok)" != true ]; then
     bad "$name: first build: $(echo "$RESULT" | head -c 300)"

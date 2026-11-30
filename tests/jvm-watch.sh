@@ -867,8 +867,9 @@ program_case() {
   rm -rf "$src" "$work/out"
   mkdir -p "$src"
   if [ -d "$case" ]; then cp -r "$case"/. "$src"; else cp "$case" "$src/"; fi
-  local flags
-  flags=$(grep -h -o '^// teq: .*' "$src"/*.scala 2>/dev/null | head -1 | sed 's|^// teq: ||')
+  local flags sources
+  sources=$(case_files "$src")
+  flags=$(printf '%s\n' "$sources" | xargs -r grep -h -o '^// teq: .*' 2>/dev/null | head -1 | sed 's|^// teq: ||')
   jars_of "$src" jvm
   if [ -n "$JARS_MISSING" ]; then
     not_run "$(basename "$case" .scala)" "not in the coursier cache:$JARS_MISSING"
@@ -876,7 +877,9 @@ program_case() {
   fi
   flags="$flags --classpath $SL${JARS_CP:+:$JARS_CP}"
   local file
-  file=$(ls "$src"/*.scala | head -1)
+  file=$(printf '%s\n' "$sources" | head -1)
+  # A case with no source to edit is no pass.
+  [ -n "$file" ] || { bad "$name: no source file to edit"; return; }
   start "$src" $flags
   if [ "$(field ok)" != true ]; then
     bad "$name: first build: $(echo "$RESULT" | head -c 300)"

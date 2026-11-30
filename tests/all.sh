@@ -177,6 +177,9 @@ suite kept-body-cut python3 tests/kept-body-cut/run.py
 # on two legs, held to scalac 3.8.4's answers and tests/pending/kept-body-lists.txt (mutants/controls.sh: its controls).
 suite kept-body-lists python3 tests/kept-body-lists/run.py
 suite ref-form      ./tests/ref-form.sh ${REF_FORM_CLIENT:+"$REF_FORM_CLIENT"}
+# What a watch session takes as unchanged (tests/watch-unchanged/run.py): one ordinary tool's change between two
+# builds on the three targets, held to a fresh build's outputs and run and to scalac 3.8.4's refusals.
+suite watch-unchanged tests/watch-unchanged/run.sh
 # The conformance board's rows (tests/board/dotty.py: dotty's own suites at the tag 3.8.4, each held to its list of
 # the tests expected to fail and to its committed list's verdicts), as four lines: the three longest rows one each,
 # every other row in the rest. They need dotty at the tag: SCALA3_TAG, else scala3-3.8.4 beside $SCALA3.

@@ -196,6 +196,12 @@ library-members@16 39
 library-members@guest -1
 jvm-assertions@16 112
 java-sources 13
+# measured: watch-unchanged/run.sh (its self-test included) by the wall on quiet pool machines under Node 22 and JDK 24
+# at load under 1: eight CPUs 33.2 s, sixteen 32.1 s, rounded up; kept off the kind guest (-1) until a gate measures it
+# there
+watch-unchanged 34
+watch-unchanged@16 33
+watch-unchanged@guest -1
 # measured: java-sources on sixteen CPUs, in the gates of 25 Nov that preceded these rows
 java-sources@16 10
 java-reader 23

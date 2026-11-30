@@ -277,6 +277,7 @@ machine=(
   "worker-count tests/worker-count/run.sh --sample"
   "kept-body-cut python3 tests/kept-body-cut/run.py"
   "kept-body-lists python3 tests/kept-body-lists/run.py"
+  "watch-unchanged ./tests/watch-unchanged/run.sh"
   "board-run BOARD_REQUIRE_SCOPE=1 python3 tests/board/dotty.py --row run \${JOBS:+--jobs \$JOBS}"
   "board-run-scalajs BOARD_REQUIRE_SCOPE=1 python3 tests/board/dotty.py --row run-scalajs \${JOBS:+--jobs \$JOBS}"
   "board-pos BOARD_REQUIRE_SCOPE=1 python3 tests/board/dotty.py --row pos \${JOBS:+--jobs \$JOBS}"

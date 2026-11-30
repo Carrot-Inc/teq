@@ -3,7 +3,9 @@
 # a caller's environment may ask for cleared, and every reference that stands for one worker's
 # output is pinned to one (`$ONE`). `sessions_log <file>` logs each full build a session answers
 # (`TEQ_SESSION_WORKERS_LOG`), `session_started <pid> <label>` names a session by its program, and
-# `sessions_forked <suite>` prints the line saying which sessions forked and at what count.
+# `sessions_forked <suite>` prints the line saying which sessions forked and at what count. `case_files <dir>`
+# prints a copied case's sources as the build takes them, nested directories included, in the glob's order: the
+# file a watch suite edits is the first, and a case with none has no edit to judge.
 unset TEQ_THREADS TEQ_SESSION_WORKERS TEQ_SESSION_THREADS
 ONE="--threads 1"
 SESSIONS_LABELS=
@@ -12,6 +14,9 @@ sessions_log() {
   : > "$1"
   SESSIONS_LABELS=$1.labels
   : > "$SESSIONS_LABELS"
+}
+case_files() {
+  (shopt -s globstar nullglob; printf '%s\n' "$1"/**/*.scala) | grep -v '^$'
 }
 session_started() {
   [ -n "$SESSIONS_LABELS" ] && echo "$1 $(basename "$2")" >> "$SESSIONS_LABELS"

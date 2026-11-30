@@ -3118,6 +3118,15 @@ tools_run "$t/tools.sh" 0 "$t/d8"
 check "tools: a directory where a tool goes refused, said, nothing asked, installed nor added" "$t/err" \
   eval '[ $code = 1 ] && grep -q "d8/scala-cli is a directory, where the scala-cli binary goes" "$t/err" && [ ! -s "$t/urls" ] && [ "$(ls "$t/d8")" = scala-cli ] && [ -z "$(ls "$t/d8/scala-cli")" ] && [ ! -s "$t/path" ]'
 
+# A watch suite's edited file (tests/support/sessions.sh `case_files`): a case whose sources are nested gives its first
+# nested file and a case with none gives nothing; each watch runner takes its sources so and reds a case with none.
+cf=$work/case-files
+mkdir -p "$cf/nested/a" "$cf/nested/b" "$cf/none" && touch "$cf/nested/b/Use.scala" "$cf/nested/a/Lib.scala"
+check "tools: a watch suite edits a nested case's first source and reds a case with none" /dev/null eval '
+  [ "$(. tests/support/sessions.sh; case_files "$cf/nested" | head -1)" = "$cf/nested/a/Lib.scala" ] &&
+  [ -z "$(. tests/support/sessions.sh; case_files "$cf/none")" ] &&
+  ( for r in tests/jvm-watch.sh tests/split-watch.sh; do grep -qF "sources=\$(case_files \"\$src\")" $r &&
+      grep -qF "|| { bad \"\$name: no source file to edit\";" $r || exit 1; done )'
 fi
 if piece_has members-self; then
 piece_ran members-self
