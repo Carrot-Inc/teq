@@ -200,10 +200,10 @@ def judge(out, expected, quiet=False):
 
     sample = next(iter(rows), next(iter(expected)))
     base = {leg: observe(out / "runs/base" / leg / sample, "base", leg) for leg in LEGS}
-    for option, (target, _) in proof_options(LEGS).items():
+    for option, (targets, _) in proof_options(LEGS).items():
         for leg in LEGS:
             result = observe(out / "proof" / option / leg, "base", leg)
-            if leg == target:
+            if leg in targets:
                 proved = base[leg][0] != "panic" and result[0] == "panic"
             else:
                 proved = result == base[leg]
@@ -212,7 +212,7 @@ def judge(out, expected, quiet=False):
                     print(f"inferred-override: a leg's option not proved: {option}, {leg}")
                 return 2
         if not quiet:
-            print(f"inferred-override proof: {option}: {target} panic, other legs equal")
+            print(f"inferred-override proof: {option}: {', '.join(sorted(targets))} panic, other legs equal")
 
     sides = ["base"]
     if (out / "head.sha256").exists():
@@ -320,11 +320,11 @@ def selftest(tmp):
                 if leg != "interp":
                     plant(side, leg, cell, "build", 0)
                 plant(side, leg, cell, "run", 0, "4\n")
-        for option, (target, _) in proof_options(LEGS).items():
+        for option, (targets, _) in proof_options(LEGS).items():
             for leg in LEGS:
                 directory = out / "proof" / option / leg
                 shutil.copytree(out / "runs/base" / leg / names[0], directory)
-                if leg == target:
+                if leg in targets:
                     (directory / ("run.exit" if leg == "interp" else "build.exit")).write_text("101\n")
         proof = out / "proof/--std=scala-library"
         for label, leg, status in (("dropped option", "jvm", "0"), ("leaked option", "js", "101"),

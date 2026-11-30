@@ -118,6 +118,9 @@ inline-placeholder 9
 # measured: numeric-operators' --check on this host's eight CPUs and on its sixteen, two runs each, beside another suite at a
 # load of 14 (1.19 and 1.15 s; 1.18 and 1.08 s), rounded up
 numeric-operators 2
+constant-val-reads 77
+constant-val-reads@16 52
+constant-val-reads@guest -1
 inline-placeholder@16 8
 # measured: java-enum-table's --check on a sixteen-CPU host at a load of about 103, two runs, 47 and 30 s; the eight
 # row by the kinds' ratio qualified-super's row uses (1.63 over the agent host), rounded up, until a gate measures it

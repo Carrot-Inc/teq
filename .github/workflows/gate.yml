@@ -128,7 +128,7 @@ jobs:
             minutes: 15
             jars: true
           - group: numeric-operators
-            suites: numeric-operators
+            suites: numeric-operators constant-val-reads
             minutes: 15
             jars: true
           - group: worker-count

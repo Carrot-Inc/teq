@@ -247,6 +247,7 @@ machine=(
   "numeric-operators ./tests/support/numeric-operators.sh --check"
   "members ./tests/members/run.sh"
   "ref-form ./tests/ref-form.sh --workers 8"
+  "constant-val-reads ./tests/support/constant-val-reads.sh --check"
   "box-ancestry ./tests/support/box-ancestry.sh --check"
   "getclass-receiver ./tests/support/getclass-receiver.sh --check"
   "inline-placeholder ./tests/support/inline-placeholder.sh --check"

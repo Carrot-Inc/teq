@@ -225,10 +225,10 @@ def verdict(oracle, actual):
     return "as scalac" if oracle == actual else "wrong value or static type"
 
 
-def check_option(option, target, name, expected, base, wrapped):
+def check_option(option, targets, name, expected, base, wrapped):
     for leg in LEGS:
         real, result = base.get(leg, {}), wrapped.get(leg, {})
-        if leg == target:
+        if leg in targets:
             proved = (name in real and real[name][0] != "panic" and name in result
                       and verdict(expected[name, leg], result[name]) == "panic")
         else:
@@ -245,7 +245,7 @@ def prove_options(root, recording, expected):
         oracle = collect(root / "oracle", "scalac", [sample], binary, library)[sample.name]
         expected = {(sample.name, leg): ("accepted", "") if leg == "check" and oracle[0] == "accepted" else oracle
                     for leg in LEGS}
-    for option, (target, condition) in proof_options(LEGS).items():
+    for option, (targets, condition) in proof_options(LEGS).items():
         wrapper = write_wrapper(root / option, binary, option, condition)
         wrapped = {}
         for leg in LEGS:
@@ -253,8 +253,8 @@ def prove_options(root, recording, expected):
                 wrapped[leg] = collect(wrapper.parent, leg, [sample], wrapper, library)
             except (OSError, ValueError) as error:
                 raise ValueError(f"a leg's option not proved: {option}, {leg}: {error}") from error
-        check_option(option, target, sample.name, expected, base, wrapped)
-        print(f"numeric-operators proof: {option}: {target} panic, other legs equal")
+        check_option(option, targets, sample.name, expected, base, wrapped)
+        print(f"numeric-operators proof: {option}: {', '.join(sorted(targets))} panic, other legs equal")
 
 
 def recorded(root, recording, expected, skipped):
@@ -325,7 +325,7 @@ def selftest(root):
     wrapped = base | {"jvm": {"a": ("panic", "")}}
     def option(results):
         oracle = {("a", leg): expected[a] for leg in LEGS}
-        check_option("--std=scala-library", "jvm", "a", oracle, base, results)
+        check_option("--std=scala-library", {"jvm"}, "a", oracle, base, results)
     option(wrapped)
     fails("dropped option", lambda: option(base))
     fails("leaked option", lambda: option(wrapped | {"js": wrapped["jvm"]}))

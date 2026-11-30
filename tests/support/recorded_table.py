@@ -103,6 +103,8 @@ def judge(table, mode, root):
 
     expected = {} if recording else load(oracle_path, 2)
     pending = {} if recording else load(pending_path, 3)
+    if not recording and hasattr(module, "validate_pending"):
+        module.validate_pending(expected, pending)
     actual = {}
     for cell, leg, oracle, observed, row in module.recorded(root, recording, expected, skipped):
         key = cell, leg
@@ -127,7 +129,7 @@ def judge(table, mode, root):
         print(*key, problem, "scalac", expected.get(key), "pending", pending.get(key), "observed", actual.get(key), sep="\t")
     if not errors:
         if recording:
-            save(oracle_path, ("scalac status", "output"), expected)
+            save(oracle_path, (getattr(module, "ORACLE_HEADER", "scalac status"), "output"), expected)
         if recording or (mode == "update" and fixed):
             for key in fixed:
                 del pending[key]
