@@ -89,6 +89,10 @@ getclass-receiver 16
 getclass-receiver@16 14
 inline-placeholder 9
 inline-placeholder@16 8
+# measured: java-enum-table's --check on a sixteen-CPU host at a load of about 103, two runs, 47 and 30 s; the eight
+# row by the kinds' ratio qualified-super's row uses (1.63 over the agent host), rounded up, until a gate measures it
+java-enum-table 77
+java-enum-table@16 47
 # estimated: default-getters on eight CPUs and on sixteen, from its 49 s at --jobs 6 and 27 s at --jobs 16 on the agent host
 default-getters 56
 tasty-exec 74
@@ -297,6 +301,7 @@ init-view@guest -1
 box-ancestry@guest -1
 getclass-receiver@guest -1
 inline-placeholder@guest -1
+java-enum-table@guest -1
 board-run@guest 86
 fix@guest 235
 fold@guest 2

@@ -1,0 +1,28 @@
+CONTINUE Enum name	CONTINUE
+CONTINUE Enum ordinal	0
+CONTINUE Enum toString	CONTINUE
+CONTINUE Enum hashCode==identity	true
+CONTINUE Enum equals self	true
+CONTINUE Comparable compareTo first	0
+CONTINUE generic	CONTINUE,0,0,true
+TERMINATE Enum name	TERMINATE
+TERMINATE Enum ordinal	1
+TERMINATE Enum toString	TERMINATE
+TERMINATE Enum hashCode==identity	true
+TERMINATE Enum equals self	true
+TERMINATE Comparable compareTo first	1
+TERMINATE generic	TERMINATE,1,1,true
+SKIP_SUBTREE Enum name	SKIP_SUBTREE
+SKIP_SUBTREE Enum ordinal	2
+SKIP_SUBTREE Enum toString	SKIP_SUBTREE
+SKIP_SUBTREE Enum hashCode==identity	true
+SKIP_SUBTREE Enum equals self	true
+SKIP_SUBTREE Comparable compareTo first	2
+SKIP_SUBTREE generic	SKIP_SUBTREE,2,2,true
+SKIP_SIBLINGS Enum name	SKIP_SIBLINGS
+SKIP_SIBLINGS Enum ordinal	3
+SKIP_SIBLINGS Enum toString	SKIP_SIBLINGS
+SKIP_SIBLINGS Enum hashCode==identity	true
+SKIP_SIBLINGS Enum equals self	true
+SKIP_SIBLINGS Comparable compareTo first	3
+SKIP_SIBLINGS generic	SKIP_SIBLINGS,3,3,true

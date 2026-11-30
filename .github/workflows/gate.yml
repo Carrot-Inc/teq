@@ -125,6 +125,10 @@ jobs:
             suites: box-ancestry
             minutes: 15
             jars: true
+          - group: java-enum-table
+            suites: java-enum-table
+            minutes: 15
+            jars: true
           - group: getclass-receiver
             suites: getclass-receiver
             minutes: 15

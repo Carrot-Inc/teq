@@ -27,6 +27,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
+import pairs_programs as pp
+
+
 def arg(name, default=None):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
 
@@ -42,7 +45,6 @@ ENV = dict(os.environ, LC_ALL="C.UTF-8", TZ="UTC", TEQ_NO_CACHE="1", TEQ_THREADS
 
 
 def programs():
-    import pairs_programs as pp
     out = []
     if "--cases" in sys.argv:
         out += list(pp.case_programs(ROOT, ["js", "jvm"]))
@@ -55,9 +57,9 @@ def programs():
     return out[:LIMIT] if LIMIT else out
 
 
-def build(leg, files, flags, out, dump):
+def build(leg, files, flags, out, dump, cp):
     env = dict(ENV, TEQ_PAIRS_DUMP=dump)
-    cmd = [HEAD, "compiler", "build", "--no-cache"] + (["--target", "jvm", "--classpath", SL] if leg == "jvm" else []) + files + ["-o", out] + flags
+    cmd = [HEAD, "compiler", "build", "--no-cache"] + (["--target", "jvm", "--classpath", cp] if leg == "jvm" else []) + files + ["-o", out] + flags
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=300, env=env, cwd=os.path.dirname(out))
         if r.returncode == 1 and "several entry points" in r.stdout + r.stderr:
@@ -186,7 +188,8 @@ def program(p):
         dump = os.path.join(d, f"dump-{leg}.txt")
         if os.path.exists(dump):
             os.unlink(dump)
-        rc = build(leg, files, flags, os.path.join(d, "out.js" if leg == "js" else "out.jar"), dump)
+        cp = pp.jvm_classpath(name, files, SL) if leg == "jvm" else ""
+        rc = build(leg, files, flags, os.path.join(d, "out.js" if leg == "js" else "out.jar"), dump, cp)
         if rc != 0:
             continue
         built.append(leg)

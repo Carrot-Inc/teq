@@ -1,0 +1,92 @@
+values	Success,Error,Failure,Skipped,Ignored,Canceled,Pending
+Success name	Success
+Success ordinal	0
+Success toString	Success
+Success equals self	true
+Success equals first	true
+Success == first	true
+Success hashCode==identity	true
+Success ##==hashCode	true
+Success valueOf eq	true
+Success match first	first
+Success Any toString	Success
+Success Any ==	true
+Success Any hashCode==identity	true
+Error name	Error
+Error ordinal	1
+Error toString	Error
+Error equals self	true
+Error equals first	false
+Error == first	false
+Error hashCode==identity	true
+Error ##==hashCode	true
+Error valueOf eq	true
+Error match first	other
+Error Any toString	Error
+Error Any ==	true
+Error Any hashCode==identity	true
+Failure name	Failure
+Failure ordinal	2
+Failure toString	Failure
+Failure equals self	true
+Failure equals first	false
+Failure == first	false
+Failure hashCode==identity	true
+Failure ##==hashCode	true
+Failure valueOf eq	true
+Failure match first	other
+Failure Any toString	Failure
+Failure Any ==	true
+Failure Any hashCode==identity	true
+Skipped name	Skipped
+Skipped ordinal	3
+Skipped toString	Skipped
+Skipped equals self	true
+Skipped equals first	false
+Skipped == first	false
+Skipped hashCode==identity	true
+Skipped ##==hashCode	true
+Skipped valueOf eq	true
+Skipped match first	other
+Skipped Any toString	Skipped
+Skipped Any ==	true
+Skipped Any hashCode==identity	true
+Ignored name	Ignored
+Ignored ordinal	4
+Ignored toString	Ignored
+Ignored equals self	true
+Ignored equals first	false
+Ignored == first	false
+Ignored hashCode==identity	true
+Ignored ##==hashCode	true
+Ignored valueOf eq	true
+Ignored match first	other
+Ignored Any toString	Ignored
+Ignored Any ==	true
+Ignored Any hashCode==identity	true
+Canceled name	Canceled
+Canceled ordinal	5
+Canceled toString	Canceled
+Canceled equals self	true
+Canceled equals first	false
+Canceled == first	false
+Canceled hashCode==identity	true
+Canceled ##==hashCode	true
+Canceled valueOf eq	true
+Canceled match first	other
+Canceled Any toString	Canceled
+Canceled Any ==	true
+Canceled Any hashCode==identity	true
+Pending name	Pending
+Pending ordinal	6
+Pending toString	Pending
+Pending equals self	true
+Pending equals first	false
+Pending == first	false
+Pending hashCode==identity	true
+Pending ##==hashCode	true
+Pending valueOf eq	true
+Pending match first	other
+Pending Any toString	Pending
+Pending Any ==	true
+Pending Any hashCode==identity	true

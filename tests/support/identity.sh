@@ -429,7 +429,7 @@ one() {
   name=$(basename "$src" .scala)
   [ "${src#tests/errors/}" != "$src" ] && name=errors-$name
   . tests/support/jars.sh
-  jars_of "$src"
+  jars_of "$src" "$kind"
   # not run: no program of identical outputs, counted apart
   [ -z "$JARS_MISSING" ] || { echo "notrun $name jars missing:$JARS_MISSING"; return 0; }
   local side code launch=
@@ -458,7 +458,7 @@ for kind in ${kinds//,/ }; do
   done > "$out/$kind.inventory"
   canary=$(canary_of "$kind")
   if [ -n "$canary" ]; then
-    jars_of "tests/cases/$canary.scala"
+    jars_of "tests/cases/$canary.scala" "$kind"
     run_side "$kind" "tests/cases/$canary.scala" ref "$out/canary/$kind/$canary"
   fi
   void=$(void_line "$kind" "$canary" "$out/canary/$kind/$canary" "the reference binary")

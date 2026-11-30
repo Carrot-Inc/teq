@@ -1,0 +1,105 @@
+values	UP,DOWN,CEILING,FLOOR,HALF_UP,HALF_DOWN,HALF_EVEN,UNNECESSARY
+UP name	UP
+UP ordinal	0
+UP toString	UP
+UP equals self	true
+UP equals first	true
+UP == first	true
+UP hashCode==identity	true
+UP ##==hashCode	true
+UP valueOf eq	true
+UP match first	first
+UP Any toString	UP
+UP Any ==	true
+UP Any hashCode==identity	true
+DOWN name	DOWN
+DOWN ordinal	1
+DOWN toString	DOWN
+DOWN equals self	true
+DOWN equals first	false
+DOWN == first	false
+DOWN hashCode==identity	true
+DOWN ##==hashCode	true
+DOWN valueOf eq	true
+DOWN match first	other
+DOWN Any toString	DOWN
+DOWN Any ==	true
+DOWN Any hashCode==identity	true
+CEILING name	CEILING
+CEILING ordinal	2
+CEILING toString	CEILING
+CEILING equals self	true
+CEILING equals first	false
+CEILING == first	false
+CEILING hashCode==identity	true
+CEILING ##==hashCode	true
+CEILING valueOf eq	true
+CEILING match first	other
+CEILING Any toString	CEILING
+CEILING Any ==	true
+CEILING Any hashCode==identity	true
+FLOOR name	FLOOR
+FLOOR ordinal	3
+FLOOR toString	FLOOR
+FLOOR equals self	true
+FLOOR equals first	false
+FLOOR == first	false
+FLOOR hashCode==identity	true
+FLOOR ##==hashCode	true
+FLOOR valueOf eq	true
+FLOOR match first	other
+FLOOR Any toString	FLOOR
+FLOOR Any ==	true
+FLOOR Any hashCode==identity	true
+HALF_UP name	HALF_UP
+HALF_UP ordinal	4
+HALF_UP toString	HALF_UP
+HALF_UP equals self	true
+HALF_UP equals first	false
+HALF_UP == first	false
+HALF_UP hashCode==identity	true
+HALF_UP ##==hashCode	true
+HALF_UP valueOf eq	true
+HALF_UP match first	other
+HALF_UP Any toString	HALF_UP
+HALF_UP Any ==	true
+HALF_UP Any hashCode==identity	true
+HALF_DOWN name	HALF_DOWN
+HALF_DOWN ordinal	5
+HALF_DOWN toString	HALF_DOWN
+HALF_DOWN equals self	true
+HALF_DOWN equals first	false
+HALF_DOWN == first	false
+HALF_DOWN hashCode==identity	true
+HALF_DOWN ##==hashCode	true
+HALF_DOWN valueOf eq	true
+HALF_DOWN match first	other
+HALF_DOWN Any toString	HALF_DOWN
+HALF_DOWN Any ==	true
+HALF_DOWN Any hashCode==identity	true
+HALF_EVEN name	HALF_EVEN
+HALF_EVEN ordinal	6
+HALF_EVEN toString	HALF_EVEN
+HALF_EVEN equals self	true
+HALF_EVEN equals first	false
+HALF_EVEN == first	false
+HALF_EVEN hashCode==identity	true
+HALF_EVEN ##==hashCode	true
+HALF_EVEN valueOf eq	true
+HALF_EVEN match first	other
+HALF_EVEN Any toString	HALF_EVEN
+HALF_EVEN Any ==	true
+HALF_EVEN Any hashCode==identity	true
+UNNECESSARY name	UNNECESSARY
+UNNECESSARY ordinal	7
+UNNECESSARY toString	UNNECESSARY
+UNNECESSARY equals self	true
+UNNECESSARY equals first	false
+UNNECESSARY == first	false
+UNNECESSARY hashCode==identity	true
+UNNECESSARY ##==hashCode	true
+UNNECESSARY valueOf eq	true
+UNNECESSARY match first	other
+UNNECESSARY Any toString	UNNECESSARY
+UNNECESSARY Any ==	true
+UNNECESSARY Any hashCode==identity	true

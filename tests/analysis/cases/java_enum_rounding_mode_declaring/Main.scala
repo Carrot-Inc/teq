@@ -1,0 +1,1 @@
+../../../cases/java_enum_rounding_mode_declaring.scala

@@ -1,0 +1,63 @@
+OWNER_READ Enum name	OWNER_READ
+OWNER_READ Enum ordinal	0
+OWNER_READ Enum toString	OWNER_READ
+OWNER_READ Enum hashCode==identity	true
+OWNER_READ Enum equals self	true
+OWNER_READ Comparable compareTo first	0
+OWNER_READ generic	OWNER_READ,0,0,true
+OWNER_WRITE Enum name	OWNER_WRITE
+OWNER_WRITE Enum ordinal	1
+OWNER_WRITE Enum toString	OWNER_WRITE
+OWNER_WRITE Enum hashCode==identity	true
+OWNER_WRITE Enum equals self	true
+OWNER_WRITE Comparable compareTo first	1
+OWNER_WRITE generic	OWNER_WRITE,1,1,true
+OWNER_EXECUTE Enum name	OWNER_EXECUTE
+OWNER_EXECUTE Enum ordinal	2
+OWNER_EXECUTE Enum toString	OWNER_EXECUTE
+OWNER_EXECUTE Enum hashCode==identity	true
+OWNER_EXECUTE Enum equals self	true
+OWNER_EXECUTE Comparable compareTo first	2
+OWNER_EXECUTE generic	OWNER_EXECUTE,2,2,true
+GROUP_READ Enum name	GROUP_READ
+GROUP_READ Enum ordinal	3
+GROUP_READ Enum toString	GROUP_READ
+GROUP_READ Enum hashCode==identity	true
+GROUP_READ Enum equals self	true
+GROUP_READ Comparable compareTo first	3
+GROUP_READ generic	GROUP_READ,3,3,true
+GROUP_WRITE Enum name	GROUP_WRITE
+GROUP_WRITE Enum ordinal	4
+GROUP_WRITE Enum toString	GROUP_WRITE
+GROUP_WRITE Enum hashCode==identity	true
+GROUP_WRITE Enum equals self	true
+GROUP_WRITE Comparable compareTo first	4
+GROUP_WRITE generic	GROUP_WRITE,4,4,true
+GROUP_EXECUTE Enum name	GROUP_EXECUTE
+GROUP_EXECUTE Enum ordinal	5
+GROUP_EXECUTE Enum toString	GROUP_EXECUTE
+GROUP_EXECUTE Enum hashCode==identity	true
+GROUP_EXECUTE Enum equals self	true
+GROUP_EXECUTE Comparable compareTo first	5
+GROUP_EXECUTE generic	GROUP_EXECUTE,5,5,true
+OTHERS_READ Enum name	OTHERS_READ
+OTHERS_READ Enum ordinal	6
+OTHERS_READ Enum toString	OTHERS_READ
+OTHERS_READ Enum hashCode==identity	true
+OTHERS_READ Enum equals self	true
+OTHERS_READ Comparable compareTo first	6
+OTHERS_READ generic	OTHERS_READ,6,6,true
+OTHERS_WRITE Enum name	OTHERS_WRITE
+OTHERS_WRITE Enum ordinal	7
+OTHERS_WRITE Enum toString	OTHERS_WRITE
+OTHERS_WRITE Enum hashCode==identity	true
+OTHERS_WRITE Enum equals self	true
+OTHERS_WRITE Comparable compareTo first	7
+OTHERS_WRITE generic	OTHERS_WRITE,7,7,true
+OTHERS_EXECUTE Enum name	OTHERS_EXECUTE
+OTHERS_EXECUTE Enum ordinal	8
+OTHERS_EXECUTE Enum toString	OTHERS_EXECUTE
+OTHERS_EXECUTE Enum hashCode==identity	true
+OTHERS_EXECUTE Enum equals self	true
+OTHERS_EXECUTE Comparable compareTo first	8
+OTHERS_EXECUTE generic	OTHERS_EXECUTE,8,8,true

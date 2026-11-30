@@ -53,7 +53,10 @@ python3 tests/support/rewording.py test || fail=1
 run_program() {
   local teq=$1 dir=$2
   flags=$(grep -h -o '^// teq: .*' "$src" "$src"/*.scala 2>/dev/null | head -1 | sed 's|^// teq: ||')
-  jars_of "$src"
+  case " $flags " in
+    *" --target jvm "*) jars_of "$src" jvm ;;
+    *) jars_of "$src" ;;
+  esac
   [ -n "$JARS_MISSING" ] && return
   [ -n "$JARS_CP" ] && flags="$flags --classpath $JARS_CP"
   command=$(grep -h -o '^// command: .*' "$src" "$src"/*.scala 2>/dev/null | head -1 | sed 's|^// command: ||')

@@ -86,6 +86,27 @@ inline_val_purity.check	< tests/errors/inline_val_purity.scala:18:18: error: inl
 jar_alias_in_alias_given_using_names_program_val	exit code 0 (accepted since pickle-path-under-lock: a val a pickle names is read as its path)
 jar_alias_in_refined_result_names_program_val	exit code 0 (accepted since pickle-path-under-lock: a val a pickle names is read as its path)
 jar_alias_in_using_names_program_val	exit code 0 (accepted since pickle-path-under-lock: a val a pickle names is read as its path)
+java_enum_extends_anonymous	exit code 0
+java_enum_extends_class	exit code 0
+java_enum_extends_class_args	exit code 0
+java_enum_extends_external	missing 'class X in package <empty> extends enum P, but extending enums is prohibited.'
+java_enum_extends_object	exit code 0
+java_enum_final_clone_bare	missing 'error overriding method clone in class Enum of type (): Object;'
+java_enum_final_clone_override	exit code 0
+java_enum_final_compareTo_bare	missing 'error overriding method compareTo in class Enum of type (x$0: Q): Int;'
+java_enum_final_compareTo_override	exit code 0
+java_enum_final_equals_bare	missing 'error overriding method equals in class Enum of type (x$0: Object): Boolean;'
+java_enum_final_equals_override	exit code 0
+java_enum_final_finalize_bare	exit code 0
+java_enum_final_finalize_override	missing 'error overriding method finalize in class Enum of type (): Unit;'
+java_enum_final_getDeclaringClass_bare	exit code 0
+java_enum_final_getDeclaringClass_override	missing 'error overriding method getDeclaringClass in class Enum of type (): Class[Q];'
+java_enum_final_hashCode_bare	missing 'error overriding method hashCode in class Enum of type (): Int;'
+java_enum_final_hashCode_override	exit code 0
+java_enum_final_name_bare	missing 'error overriding method name in class Enum of type (): String;'
+java_enum_final_name_override	exit code 0
+java_enum_final_ordinal_bare	missing 'error overriding method ordinal in class Enum of type (): Int;'
+java_enum_final_ordinal_override	exit code 0
 java_module_not_a_value	missing 'error: Java defined class Future is not a value'
 java_signature_missing_class	exit code 0
 java_signature_missing_class_bound	exit code 0

@@ -1,0 +1,319 @@
+program	build	result
+java_enum_month_direct	Scala.js	build exit 1: Scala.js linker: missing class java.time.Month
+java_enum_month_compare	Scala.js	build exit 1: Scala.js linker: missing class java.time.Month
+java_enum_month_typed	Scala.js	build exit 1: Scala.js linker: missing class java.time.Month
+java_enum_month_declaring	Scala.js	build exit 1: Scala.js linker: missing class java.time.Month
+java_enum_month_declaring	interp	build exit 1: value getDeclaringClass is not a member of Month
+java_enum_month_declaring	js	build exit 1: value getDeclaringClass is not a member of Month
+java_enum_month_declaring	js-scala-library	build exit 1: not supported on JavaScript: class Month java.time.Month (a Java definition without an implementation in the std's platform layer)
+java_enum_month_as_enum	Scala.js	build exit 1: Scala.js linker: missing class java.time.Month
+java_enum_month_as_enum	js-scala-library	build exit 1: not supported on JavaScript: object Month java.time.Month (a Java definition without an implementation in the std's platform layer)
+java_enum_day_of_week_direct	Scala.js	build exit 1: Scala.js linker: missing class java.time.DayOfWeek
+java_enum_day_of_week_compare	Scala.js	build exit 1: Scala.js linker: missing class java.time.DayOfWeek
+java_enum_day_of_week_typed	Scala.js	build exit 1: Scala.js linker: missing class java.time.DayOfWeek
+java_enum_day_of_week_declaring	Scala.js	build exit 1: Scala.js linker: missing class java.time.DayOfWeek
+java_enum_day_of_week_declaring	interp	build exit 1: value getDeclaringClass is not a member of DayOfWeek
+java_enum_day_of_week_declaring	js	build exit 1: value getDeclaringClass is not a member of DayOfWeek
+java_enum_day_of_week_declaring	js-scala-library	build exit 1: not supported on JavaScript: class DayOfWeek java.time.DayOfWeek (a Java definition without an implementation in the std's platform layer)
+java_enum_day_of_week_as_enum	Scala.js	build exit 1: Scala.js linker: missing class java.time.DayOfWeek
+java_enum_day_of_week_as_enum	js-scala-library	build exit 1: not supported on JavaScript: object DayOfWeek java.time.DayOfWeek (a Java definition without an implementation in the std's platform layer)
+java_enum_chrono_unit_direct	Scala.js	build exit 1: Scala.js linker: missing class java.time.temporal.ChronoUnit
+java_enum_chrono_unit_compare	Scala.js	build exit 1: Scala.js linker: missing class java.time.temporal.ChronoUnit
+java_enum_chrono_unit_typed	Scala.js	build exit 1: Scala.js linker: missing class java.time.temporal.ChronoUnit
+java_enum_chrono_unit_declaring	Scala.js	build exit 1: Scala.js linker: missing class java.time.temporal.ChronoUnit
+java_enum_chrono_unit_declaring	interp	build exit 1: value getDeclaringClass is not a member of ChronoUnit
+java_enum_chrono_unit_declaring	js	build exit 1: value getDeclaringClass is not a member of ChronoUnit
+java_enum_chrono_unit_declaring	js-scala-library	build exit 1: not supported on JavaScript: class ChronoUnit java.time.temporal.ChronoUnit (a Java definition without an implementation in the std's platform layer)
+java_enum_chrono_unit_as_enum	Scala.js	build exit 1: Scala.js linker: missing class java.time.temporal.ChronoUnit
+java_enum_chrono_unit_as_enum	js-scala-library	build exit 1: not supported on JavaScript: object ChronoUnit java.time.temporal.ChronoUnit (a Java definition without an implementation in the std's platform layer)
+java_enum_time_unit_declaring	Scala.js	build exit 1: Scala.js linker reported missing methods
+java_enum_time_unit_declaring	interp	build exit 1: value getDeclaringClass is not a member of TimeUnit
+java_enum_time_unit_declaring	js	build exit 1: value getDeclaringClass is not a member of TimeUnit
+java_enum_time_unit_declaring	js-scala-library	build exit 1: not supported on JavaScript: method getDeclaringClass of java.lang.Enum (a Java definition without an implementation in the std's platform layer)
+java_enum_characteristics_direct	Scala.js	build exit 1: Scala.js linker: missing class java.util.stream.Collector$Characteristics
+java_enum_characteristics_compare	Scala.js	build exit 1: Scala.js linker: missing class java.util.stream.Collector$Characteristics
+java_enum_characteristics_typed	Scala.js	build exit 1: Scala.js linker: missing class java.util.stream.Collector$Characteristics
+java_enum_characteristics_declaring	Scala.js	build exit 1: Scala.js linker: missing class java.util.stream.Collector$Characteristics
+java_enum_characteristics_declaring	interp	build exit 1: value getDeclaringClass is not a member of Characteristics
+java_enum_characteristics_declaring	js	build exit 1: value getDeclaringClass is not a member of Characteristics
+java_enum_characteristics_declaring	js-scala-library	build exit 1: not supported on JavaScript: method getDeclaringClass of java.lang.Enum (a Java definition without an implementation in the std's platform layer)
+java_enum_characteristics_as_enum	Scala.js	build exit 1: Scala.js linker: missing class java.util.stream.Collector$Characteristics
+java_enum_thread_state_direct	Scala.js	build exit 1: Scala.js linker: missing class java.lang.Thread$State
+java_enum_thread_state_compare	Scala.js	build exit 1: Scala.js linker: missing class java.lang.Thread$State
+java_enum_thread_state_typed	Scala.js	build exit 1: Scala.js linker: missing class java.lang.Thread$State
+java_enum_thread_state_declaring	Scala.js	build exit 1: Scala.js linker: missing class java.lang.Thread$State
+java_enum_thread_state_declaring	interp	build exit 1: value getDeclaringClass is not a member of State
+java_enum_thread_state_declaring	js	build exit 1: value getDeclaringClass is not a member of State
+java_enum_thread_state_declaring	js-scala-library	build exit 1: not supported on JavaScript: method getDeclaringClass of java.lang.Enum (a Java definition without an implementation in the std's platform layer)
+java_enum_thread_state_as_enum	Scala.js	build exit 1: Scala.js linker: missing class java.lang.Thread$State
+java_enum_rounding_mode_compare	jvm	build exit 1: value compareTo is not a member of RoundingMode
+java_enum_rounding_mode_compare	interp	build exit 1: value compareTo is not a member of RoundingMode
+java_enum_rounding_mode_compare	js	build exit 1: value compareTo is not a member of RoundingMode
+java_enum_rounding_mode_compare	js-scala-library	build exit 1: value compareTo is not a member of RoundingMode
+java_enum_rounding_mode_typed	jvm	build exit 1: Found:    RoundingMode Required: Comparable[RoundingMode]
+java_enum_rounding_mode_typed	interp	build exit 1: Found:    RoundingMode Required: Comparable[RoundingMode]
+java_enum_rounding_mode_typed	js	build exit 1: Found:    RoundingMode Required: Comparable[RoundingMode]
+java_enum_rounding_mode_typed	js-scala-library	build exit 1: Found:    RoundingMode Required: Comparable[RoundingMode]
+java_enum_rounding_mode_declaring	Scala.js	build exit 1: Scala.js linker reported missing methods
+java_enum_rounding_mode_declaring	jvm	build exit 1: value getDeclaringClass is not a member of RoundingMode
+java_enum_rounding_mode_declaring	interp	build exit 1: value getDeclaringClass is not a member of RoundingMode
+java_enum_rounding_mode_declaring	js	build exit 1: value getDeclaringClass is not a member of RoundingMode
+java_enum_rounding_mode_declaring	js-scala-library	build exit 1: value getDeclaringClass is not a member of RoundingMode
+java_enum_rounding_mode_as_enum	jvm	build exit 1: Found:    RoundingMode Required: Enum[?]
+java_enum_rounding_mode_as_enum	interp	build exit 1: Found:    RoundingMode Required: Enum[?]
+java_enum_rounding_mode_as_enum	js	build exit 1: Found:    RoundingMode Required: Enum[?]
+java_enum_rounding_mode_as_enum	js-scala-library	build exit 1: Found:    RoundingMode Required: Enum[?]
+java_enum_status_direct	interp	run exit 3: sbt.testing.Status has no member named
+java_enum_status_compare	interp	run exit 3: sbt.testing.Status has no member named
+java_enum_status_typed	interp	run exit 3: sbt.testing.Status has no member named
+java_enum_status_declaring	Scala.js	build exit 1: Scala.js linker reported missing methods
+java_enum_status_declaring	interp	build exit 1: value getDeclaringClass is not a member of Status
+java_enum_status_declaring	js	build exit 1: value getDeclaringClass is not a member of Status
+java_enum_status_declaring	js-scala-library	build exit 1: not supported on JavaScript: method getDeclaringClass of java.lang.Enum (a Java definition without an implementation in the std's platform layer)
+java_enum_status_as_enum	interp	run exit 3: sbt.testing.Status has no member named
+java_enum_standard_open_option_direct	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.StandardOpenOption
+java_enum_standard_open_option_direct	interp	build exit 1: value name is not a member of StandardOpenOption
+java_enum_standard_open_option_direct	js	build exit 1: value name is not a member of StandardOpenOption
+java_enum_standard_open_option_direct	js-scala-library	build exit 1: not supported on JavaScript: method valueOf of java.nio.file.StandardOpenOption (a Java definition without an implementation in the std's platform layer)
+java_enum_standard_open_option_compare	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.StandardOpenOption
+java_enum_standard_open_option_compare	interp	build exit 1: value compareTo is not a member of StandardOpenOption
+java_enum_standard_open_option_compare	js	build exit 1: value compareTo is not a member of StandardOpenOption
+java_enum_standard_open_option_compare	js-scala-library	build exit 1: not supported on JavaScript: object StandardOpenOption java.nio.file.StandardOpenOption (a Java definition without an implementation in the std's platform layer)
+java_enum_standard_open_option_typed	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.StandardOpenOption
+java_enum_standard_open_option_typed	interp	build exit 1: Found:    StandardOpenOption Required: Comparable[StandardOpenOption]
+java_enum_standard_open_option_typed	js	build exit 1: Found:    StandardOpenOption Required: Comparable[StandardOpenOption]
+java_enum_standard_open_option_typed	js-scala-library	build exit 1: not supported on JavaScript: object StandardOpenOption java.nio.file.StandardOpenOption (a Java definition without an implementation in the std's platform layer)
+java_enum_standard_open_option_declaring	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.StandardOpenOption
+java_enum_standard_open_option_declaring	interp	build exit 1: value getDeclaringClass is not a member of StandardOpenOption
+java_enum_standard_open_option_declaring	js	build exit 1: value getDeclaringClass is not a member of StandardOpenOption
+java_enum_standard_open_option_declaring	js-scala-library	build exit 1: not supported on JavaScript: class StandardOpenOption java.nio.file.StandardOpenOption (a Java definition without an implementation in the std's platform layer)
+java_enum_standard_open_option_as_enum	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.StandardOpenOption
+java_enum_standard_open_option_as_enum	interp	build exit 1: Found:    StandardOpenOption Required: Enum[?]
+java_enum_standard_open_option_as_enum	js	build exit 1: Found:    StandardOpenOption Required: Enum[?]
+java_enum_standard_open_option_as_enum	js-scala-library	build exit 1: not supported on JavaScript: object StandardOpenOption java.nio.file.StandardOpenOption (a Java definition without an implementation in the std's platform layer)
+java_enum_standard_copy_option_direct	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.StandardCopyOption
+java_enum_standard_copy_option_direct	interp	build exit 1: value name is not a member of StandardCopyOption
+java_enum_standard_copy_option_direct	js	build exit 1: value name is not a member of StandardCopyOption
+java_enum_standard_copy_option_direct	js-scala-library	build exit 1: not supported on JavaScript: method valueOf of java.nio.file.StandardCopyOption (a Java definition without an implementation in the std's platform layer)
+java_enum_standard_copy_option_compare	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.StandardCopyOption
+java_enum_standard_copy_option_compare	interp	build exit 1: value compareTo is not a member of StandardCopyOption
+java_enum_standard_copy_option_compare	js	build exit 1: value compareTo is not a member of StandardCopyOption
+java_enum_standard_copy_option_compare	js-scala-library	build exit 1: not supported on JavaScript: object StandardCopyOption java.nio.file.StandardCopyOption (a Java definition without an implementation in the std's platform layer)
+java_enum_standard_copy_option_typed	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.StandardCopyOption
+java_enum_standard_copy_option_typed	interp	build exit 1: Found:    StandardCopyOption Required: Comparable[StandardCopyOption]
+java_enum_standard_copy_option_typed	js	build exit 1: Found:    StandardCopyOption Required: Comparable[StandardCopyOption]
+java_enum_standard_copy_option_typed	js-scala-library	build exit 1: not supported on JavaScript: object StandardCopyOption java.nio.file.StandardCopyOption (a Java definition without an implementation in the std's platform layer)
+java_enum_standard_copy_option_declaring	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.StandardCopyOption
+java_enum_standard_copy_option_declaring	interp	build exit 1: value getDeclaringClass is not a member of StandardCopyOption
+java_enum_standard_copy_option_declaring	js	build exit 1: value getDeclaringClass is not a member of StandardCopyOption
+java_enum_standard_copy_option_declaring	js-scala-library	build exit 1: not supported on JavaScript: class StandardCopyOption java.nio.file.StandardCopyOption (a Java definition without an implementation in the std's platform layer)
+java_enum_standard_copy_option_as_enum	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.StandardCopyOption
+java_enum_standard_copy_option_as_enum	interp	build exit 1: Found:    StandardCopyOption Required: Enum[?]
+java_enum_standard_copy_option_as_enum	js	build exit 1: Found:    StandardCopyOption Required: Enum[?]
+java_enum_standard_copy_option_as_enum	js-scala-library	build exit 1: not supported on JavaScript: object StandardCopyOption java.nio.file.StandardCopyOption (a Java definition without an implementation in the std's platform layer)
+java_enum_link_option_direct	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.LinkOption
+java_enum_link_option_direct	interp	build exit 1: value name is not a member of LinkOption
+java_enum_link_option_direct	js	build exit 1: value name is not a member of LinkOption
+java_enum_link_option_direct	js-scala-library	build exit 1: not supported on JavaScript: method valueOf of java.nio.file.LinkOption (a Java definition without an implementation in the std's platform layer)
+java_enum_link_option_compare	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.LinkOption
+java_enum_link_option_compare	interp	build exit 1: value compareTo is not a member of LinkOption
+java_enum_link_option_compare	js	build exit 1: value compareTo is not a member of LinkOption
+java_enum_link_option_compare	js-scala-library	build exit 1: not supported on JavaScript: object LinkOption java.nio.file.LinkOption (a Java definition without an implementation in the std's platform layer)
+java_enum_link_option_typed	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.LinkOption
+java_enum_link_option_typed	interp	build exit 1: Found:    LinkOption Required: Comparable[LinkOption]
+java_enum_link_option_typed	js	build exit 1: Found:    LinkOption Required: Comparable[LinkOption]
+java_enum_link_option_typed	js-scala-library	build exit 1: not supported on JavaScript: object LinkOption java.nio.file.LinkOption (a Java definition without an implementation in the std's platform layer)
+java_enum_link_option_declaring	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.LinkOption
+java_enum_link_option_declaring	interp	build exit 1: value getDeclaringClass is not a member of LinkOption
+java_enum_link_option_declaring	js	build exit 1: value getDeclaringClass is not a member of LinkOption
+java_enum_link_option_declaring	js-scala-library	build exit 1: not supported on JavaScript: class LinkOption java.nio.file.LinkOption (a Java definition without an implementation in the std's platform layer)
+java_enum_link_option_as_enum	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.LinkOption
+java_enum_link_option_as_enum	interp	build exit 1: Found:    LinkOption Required: Enum[?]
+java_enum_link_option_as_enum	js	build exit 1: Found:    LinkOption Required: Enum[?]
+java_enum_link_option_as_enum	js-scala-library	build exit 1: not supported on JavaScript: object LinkOption java.nio.file.LinkOption (a Java definition without an implementation in the std's platform layer)
+java_enum_file_visit_option_direct	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.FileVisitOption
+java_enum_file_visit_option_direct	interp	build exit 1: value name is not a member of FileVisitOption
+java_enum_file_visit_option_direct	js	build exit 1: value name is not a member of FileVisitOption
+java_enum_file_visit_option_direct	js-scala-library	build exit 1: not supported on JavaScript: method valueOf of java.nio.file.FileVisitOption (a Java definition without an implementation in the std's platform layer)
+java_enum_file_visit_option_compare	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.FileVisitOption
+java_enum_file_visit_option_compare	interp	build exit 1: value compareTo is not a member of FileVisitOption
+java_enum_file_visit_option_compare	js	build exit 1: value compareTo is not a member of FileVisitOption
+java_enum_file_visit_option_compare	js-scala-library	build exit 1: not supported on JavaScript: object FileVisitOption java.nio.file.FileVisitOption (a Java definition without an implementation in the std's platform layer)
+java_enum_file_visit_option_typed	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.FileVisitOption
+java_enum_file_visit_option_typed	interp	build exit 1: Found:    FileVisitOption Required: Comparable[FileVisitOption]
+java_enum_file_visit_option_typed	js	build exit 1: Found:    FileVisitOption Required: Comparable[FileVisitOption]
+java_enum_file_visit_option_typed	js-scala-library	build exit 1: not supported on JavaScript: object FileVisitOption java.nio.file.FileVisitOption (a Java definition without an implementation in the std's platform layer)
+java_enum_file_visit_option_declaring	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.FileVisitOption
+java_enum_file_visit_option_declaring	interp	build exit 1: value getDeclaringClass is not a member of FileVisitOption
+java_enum_file_visit_option_declaring	js	build exit 1: value getDeclaringClass is not a member of FileVisitOption
+java_enum_file_visit_option_declaring	js-scala-library	build exit 1: not supported on JavaScript: class FileVisitOption java.nio.file.FileVisitOption (a Java definition without an implementation in the std's platform layer)
+java_enum_file_visit_option_as_enum	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.FileVisitOption
+java_enum_file_visit_option_as_enum	interp	build exit 1: Found:    FileVisitOption Required: Enum[?]
+java_enum_file_visit_option_as_enum	js	build exit 1: Found:    FileVisitOption Required: Enum[?]
+java_enum_file_visit_option_as_enum	js-scala-library	build exit 1: not supported on JavaScript: object FileVisitOption java.nio.file.FileVisitOption (a Java definition without an implementation in the std's platform layer)
+java_enum_file_visit_result_direct	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.FileVisitResult
+java_enum_file_visit_result_direct	interp	build exit 1: value name is not a member of FileVisitResult
+java_enum_file_visit_result_direct	js	build exit 1: value name is not a member of FileVisitResult
+java_enum_file_visit_result_direct	js-scala-library	build exit 1: not supported on JavaScript: method valueOf of java.nio.file.FileVisitResult (a Java definition without an implementation in the std's platform layer)
+java_enum_file_visit_result_compare	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.FileVisitResult
+java_enum_file_visit_result_compare	interp	build exit 1: value compareTo is not a member of FileVisitResult
+java_enum_file_visit_result_compare	js	build exit 1: value compareTo is not a member of FileVisitResult
+java_enum_file_visit_result_compare	js-scala-library	build exit 1: not supported on JavaScript: object FileVisitResult java.nio.file.FileVisitResult (a Java definition without an implementation in the std's platform layer)
+java_enum_file_visit_result_typed	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.FileVisitResult
+java_enum_file_visit_result_typed	interp	build exit 1: Found:    FileVisitResult Required: Comparable[FileVisitResult]
+java_enum_file_visit_result_typed	js	build exit 1: Found:    FileVisitResult Required: Comparable[FileVisitResult]
+java_enum_file_visit_result_typed	js-scala-library	build exit 1: not supported on JavaScript: object FileVisitResult java.nio.file.FileVisitResult (a Java definition without an implementation in the std's platform layer)
+java_enum_file_visit_result_declaring	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.FileVisitResult
+java_enum_file_visit_result_declaring	interp	build exit 1: value getDeclaringClass is not a member of FileVisitResult
+java_enum_file_visit_result_declaring	js	build exit 1: value getDeclaringClass is not a member of FileVisitResult
+java_enum_file_visit_result_declaring	js-scala-library	build exit 1: not supported on JavaScript: class FileVisitResult java.nio.file.FileVisitResult (a Java definition without an implementation in the std's platform layer)
+java_enum_file_visit_result_as_enum	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.FileVisitResult
+java_enum_file_visit_result_as_enum	interp	build exit 1: Found:    FileVisitResult Required: Enum[?]
+java_enum_file_visit_result_as_enum	js	build exit 1: Found:    FileVisitResult Required: Enum[?]
+java_enum_file_visit_result_as_enum	js-scala-library	build exit 1: not supported on JavaScript: object FileVisitResult java.nio.file.FileVisitResult (a Java definition without an implementation in the std's platform layer)
+java_enum_posix_file_permission_direct	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.attribute.PosixFilePermission
+java_enum_posix_file_permission_direct	interp	build exit 1: value name is not a member of PosixFilePermission
+java_enum_posix_file_permission_direct	js	build exit 1: value name is not a member of PosixFilePermission
+java_enum_posix_file_permission_direct	js-scala-library	build exit 1: not supported on JavaScript: method valueOf of java.nio.file.attribute.PosixFilePermission (a Java definition without an implementation in the std's platform layer)
+java_enum_posix_file_permission_compare	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.attribute.PosixFilePermission
+java_enum_posix_file_permission_compare	interp	build exit 1: value compareTo is not a member of PosixFilePermission
+java_enum_posix_file_permission_compare	js	build exit 1: value compareTo is not a member of PosixFilePermission
+java_enum_posix_file_permission_compare	js-scala-library	build exit 1: not supported on JavaScript: object PosixFilePermission java.nio.file.attribute.PosixFilePermission (a Java definition without an implementation in the std's platform layer)
+java_enum_posix_file_permission_typed	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.attribute.PosixFilePermission
+java_enum_posix_file_permission_typed	interp	build exit 1: Found:    PosixFilePermission Required: Comparable[PosixFilePermission]
+java_enum_posix_file_permission_typed	js	build exit 1: Found:    PosixFilePermission Required: Comparable[PosixFilePermission]
+java_enum_posix_file_permission_typed	js-scala-library	build exit 1: not supported on JavaScript: object PosixFilePermission java.nio.file.attribute.PosixFilePermission (a Java definition without an implementation in the std's platform layer)
+java_enum_posix_file_permission_declaring	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.attribute.PosixFilePermission
+java_enum_posix_file_permission_declaring	interp	build exit 1: value getDeclaringClass is not a member of PosixFilePermission
+java_enum_posix_file_permission_declaring	js	build exit 1: value getDeclaringClass is not a member of PosixFilePermission
+java_enum_posix_file_permission_declaring	js-scala-library	build exit 1: not supported on JavaScript: class PosixFilePermission java.nio.file.attribute.PosixFilePermission (a Java definition without an implementation in the std's platform layer)
+java_enum_posix_file_permission_as_enum	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.attribute.PosixFilePermission
+java_enum_posix_file_permission_as_enum	interp	build exit 1: Found:    PosixFilePermission Required: Enum[?]
+java_enum_posix_file_permission_as_enum	js	build exit 1: Found:    PosixFilePermission Required: Enum[?]
+java_enum_posix_file_permission_as_enum	js-scala-library	build exit 1: not supported on JavaScript: object PosixFilePermission java.nio.file.attribute.PosixFilePermission (a Java definition without an implementation in the std's platform layer)
+java_enum_redirect_type_direct	Scala.js	build exit 1: Scala.js linker: missing class java.lang.ProcessBuilder$Redirect$Type
+java_enum_redirect_type_direct	interp	build exit 1: value name is not a member of Type
+java_enum_redirect_type_direct	js	build exit 1: value name is not a member of Type
+java_enum_redirect_type_direct	js-scala-library	build exit 1: not supported on JavaScript: method valueOf of java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in the std's platform layer)
+java_enum_redirect_type_compare	Scala.js	build exit 1: Scala.js linker: missing class java.lang.ProcessBuilder$Redirect$Type
+java_enum_redirect_type_compare	interp	build exit 1: value compareTo is not a member of Type
+java_enum_redirect_type_compare	js	build exit 1: value compareTo is not a member of Type
+java_enum_redirect_type_compare	js-scala-library	build exit 1: not supported on JavaScript: object Type java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in the std's platform layer)
+java_enum_redirect_type_typed	Scala.js	build exit 1: Scala.js linker: missing class java.lang.ProcessBuilder$Redirect$Type
+java_enum_redirect_type_typed	interp	build exit 1: Found:    Type Required: Comparable[Type]
+java_enum_redirect_type_typed	js	build exit 1: Found:    Type Required: Comparable[Type]
+java_enum_redirect_type_typed	js-scala-library	build exit 1: not supported on JavaScript: object Type java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in the std's platform layer)
+java_enum_redirect_type_declaring	Scala.js	build exit 1: Scala.js linker: missing class java.lang.ProcessBuilder$Redirect$Type
+java_enum_redirect_type_declaring	interp	build exit 1: value getDeclaringClass is not a member of Type
+java_enum_redirect_type_declaring	js	build exit 1: value getDeclaringClass is not a member of Type
+java_enum_redirect_type_declaring	js-scala-library	build exit 1: not supported on JavaScript: class Type java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in the std's platform layer)
+java_enum_redirect_type_as_enum	Scala.js	build exit 1: Scala.js linker: missing class java.lang.ProcessBuilder$Redirect$Type
+java_enum_redirect_type_as_enum	interp	build exit 1: Found:    Type Required: Enum[?]
+java_enum_redirect_type_as_enum	js	build exit 1: Found:    Type Required: Enum[?]
+java_enum_redirect_type_as_enum	js-scala-library	build exit 1: not supported on JavaScript: object Type java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in the std's platform layer)
+java_enum_own_direct	interp	run exit 3: P$A has no member name
+java_enum_own_typed	interp	run exit 3: P$A has no member name
+java_enum_own_declaring	Scala.js	build exit 1: Scala.js linker reported missing methods
+java_enum_own_declaring	interp	build exit 1: value getDeclaringClass is not a member of P
+java_enum_own_declaring	js	build exit 1: value getDeclaringClass is not a member of P
+java_enum_own_declaring	js-scala-library	build exit 1: not supported on JavaScript: method getDeclaringClass of java.lang.Enum (a Java definition without an implementation in the std's platform layer)
+java_enum_serializable	jvm	build exit 1: Found:    Enum[_] Required: Serializable
+java_enum_serializable	interp	build exit 1: Found:    Enum[_] Required: Serializable
+java_enum_serializable	js	build exit 1: Found:    Enum[_] Required: Serializable
+java_enum_serializable	js-scala-library	build exit 1: Found:    Enum[_] Required: Serializable
+java_enum_final_name_override	jvm	accepted where scalac refuses
+java_enum_final_name_override	interp	accepted where scalac refuses
+java_enum_final_name_override	js	accepted where scalac refuses
+java_enum_final_name_override	js-scala-library	accepted where scalac refuses
+java_enum_final_name_bare	jvm	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method name in class Enum of type (): String;; teq's is error Main.scala:4:7 method name needs `override` modifier to override method name in class Enum
+java_enum_final_name_bare	interp	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method name in class Enum of type (): String;; teq's is error Main.scala:4:7 method name needs `override` modifier to override method name in class Enum
+java_enum_final_name_bare	js	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method name in class Enum of type (): String;; teq's is error Main.scala:4:7 method name needs `override` modifier to override method name in class Enum
+java_enum_final_name_bare	js-scala-library	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method name in class Enum of type (): String;; teq's is error Main.scala:4:7 method name needs `override` modifier to override method name in class Enum
+java_enum_final_ordinal_override	jvm	accepted where scalac refuses
+java_enum_final_ordinal_override	interp	accepted where scalac refuses
+java_enum_final_ordinal_override	js	accepted where scalac refuses
+java_enum_final_ordinal_override	js-scala-library	accepted where scalac refuses
+java_enum_final_ordinal_bare	jvm	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method ordinal in class Enum of type (): Int;; teq's is error Main.scala:4:7 method ordinal needs `override` modifier to override method ordinal in class Enum
+java_enum_final_ordinal_bare	interp	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method ordinal in class Enum of type (): Int;; teq's is error Main.scala:4:7 method ordinal needs `override` modifier to override method ordinal in class Enum
+java_enum_final_ordinal_bare	js	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method ordinal in class Enum of type (): Int;; teq's is error Main.scala:4:7 method ordinal needs `override` modifier to override method ordinal in class Enum
+java_enum_final_ordinal_bare	js-scala-library	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method ordinal in class Enum of type (): Int;; teq's is error Main.scala:4:7 method ordinal needs `override` modifier to override method ordinal in class Enum
+java_enum_final_compareTo_override	jvm	accepted where scalac refuses
+java_enum_final_compareTo_override	interp	accepted where scalac refuses
+java_enum_final_compareTo_override	js	accepted where scalac refuses
+java_enum_final_compareTo_override	js-scala-library	accepted where scalac refuses
+java_enum_final_compareTo_bare	jvm	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method compareTo in class Enum of type (x$0: Q): Int;; teq's is error Main.scala:4:7 method compareTo needs `override` modifier to override method compareTo in class Enum
+java_enum_final_compareTo_bare	interp	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method compareTo in class Enum of type (x$0: Q): Int;; teq's is error Main.scala:4:7 method compareTo needs `override` modifier to override method compareTo in class Enum
+java_enum_final_compareTo_bare	js	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method compareTo in class Enum of type (x$0: Q): Int;; teq's is error Main.scala:4:7 method compareTo needs `override` modifier to override method compareTo in class Enum
+java_enum_final_compareTo_bare	js-scala-library	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method compareTo in class Enum of type (x$0: Q): Int;; teq's is error Main.scala:4:7 method compareTo needs `override` modifier to override method compareTo in class Enum
+java_enum_final_equals_override	jvm	accepted where scalac refuses
+java_enum_final_equals_override	interp	accepted where scalac refuses
+java_enum_final_equals_override	js	accepted where scalac refuses
+java_enum_final_equals_override	js-scala-library	accepted where scalac refuses
+java_enum_final_equals_bare	jvm	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method equals in class Enum of type (x$0: Object): Boolean;; teq's is error Main.scala:4:7 method equals needs `override` modifier to override method equals in class Enum
+java_enum_final_equals_bare	interp	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method equals in class Enum of type (x$0: Object): Boolean;; teq's is error Main.scala:4:7 method equals needs `override` modifier to override method equals in class Enum
+java_enum_final_equals_bare	js	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method equals in class Enum of type (x$0: Object): Boolean;; teq's is error Main.scala:4:7 method equals needs `override` modifier to override method equals in class Enum
+java_enum_final_equals_bare	js-scala-library	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method equals in class Enum of type (x$0: Object): Boolean;; teq's is error Main.scala:4:7 method equals needs `override` modifier to override method equals in class Enum
+java_enum_final_hashCode_override	jvm	accepted where scalac refuses
+java_enum_final_hashCode_override	interp	accepted where scalac refuses
+java_enum_final_hashCode_override	js	accepted where scalac refuses
+java_enum_final_hashCode_override	js-scala-library	accepted where scalac refuses
+java_enum_final_hashCode_bare	jvm	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method hashCode in class Enum of type (): Int;; teq's is error Main.scala:4:7 method hashCode needs `override` modifier to override method hashCode in class Enum
+java_enum_final_hashCode_bare	interp	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method hashCode in class Enum of type (): Int;; teq's is error Main.scala:4:7 method hashCode needs `override` modifier to override method hashCode in class Enum
+java_enum_final_hashCode_bare	js	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method hashCode in class Enum of type (): Int;; teq's is error Main.scala:4:7 method hashCode needs `override` modifier to override method hashCode in class Enum
+java_enum_final_hashCode_bare	js-scala-library	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method hashCode in class Enum of type (): Int;; teq's is error Main.scala:4:7 method hashCode needs `override` modifier to override method hashCode in class Enum
+java_enum_final_clone_override	jvm	accepted where scalac refuses
+java_enum_final_clone_override	interp	accepted where scalac refuses
+java_enum_final_clone_override	js	accepted where scalac refuses
+java_enum_final_clone_override	js-scala-library	accepted where scalac refuses
+java_enum_final_clone_bare	jvm	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method clone in class Enum of type (): Object;; teq's is error Main.scala:4:7 method clone needs `override` modifier to override the clone of Any
+java_enum_final_clone_bare	interp	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method clone in class Enum of type (): Object;; teq's is error Main.scala:4:7 method clone needs `override` modifier to override the clone of Any
+java_enum_final_clone_bare	js	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method clone in class Enum of type (): Object;; teq's is error Main.scala:4:7 method clone needs `override` modifier to override the clone of Any
+java_enum_final_clone_bare	js-scala-library	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method clone in class Enum of type (): Object;; teq's is error Main.scala:4:7 method clone needs `override` modifier to override the clone of Any
+java_enum_final_finalize_override	jvm	check: diagnostic 1 of 1: scalac's is error Main.scala:4:26 error overriding method finalize in class Enum of type (): Unit;; teq's is error Main.scala:4:26 method finalize has weaker access privileges than method finalize in class Enum; it should be public
+java_enum_final_finalize_override	interp	check: diagnostic 1 of 1: scalac's is error Main.scala:4:26 error overriding method finalize in class Enum of type (): Unit;; teq's is error Main.scala:4:26 method finalize overrides nothing
+java_enum_final_finalize_override	js	check: diagnostic 1 of 1: scalac's is error Main.scala:4:26 error overriding method finalize in class Enum of type (): Unit;; teq's is error Main.scala:4:26 method finalize overrides nothing
+java_enum_final_finalize_override	js-scala-library	check: diagnostic 1 of 1: scalac's is error Main.scala:4:26 error overriding method finalize in class Enum of type (): Unit;; teq's is error Main.scala:4:26 method finalize overrides nothing
+java_enum_final_finalize_bare	jvm	check: diagnostic 1 of 1: scalac's is error Main.scala:4:17 error overriding method finalize in class Enum of type (): Unit;; teq's is error Main.scala:4:17 method finalize has weaker access privileges than method finalize in class Enum; it should be public
+java_enum_final_finalize_bare	interp	accepted where scalac refuses
+java_enum_final_finalize_bare	js	accepted where scalac refuses
+java_enum_final_finalize_bare	js-scala-library	accepted where scalac refuses
+java_enum_final_getDeclaringClass_override	jvm	accepted where scalac refuses
+java_enum_final_getDeclaringClass_override	interp	check: diagnostic 1 of 1: scalac's is error Main.scala:4:16 error overriding method getDeclaringClass in class Enum of type (): Class[Q];; teq's is error Main.scala:4:16 method getDeclaringClass overrides nothing
+java_enum_final_getDeclaringClass_override	js	check: diagnostic 1 of 1: scalac's is error Main.scala:4:16 error overriding method getDeclaringClass in class Enum of type (): Class[Q];; teq's is error Main.scala:4:16 method getDeclaringClass overrides nothing
+java_enum_final_getDeclaringClass_override	js-scala-library	check: diagnostic 1 of 1: scalac's is error Main.scala:4:16 error overriding method getDeclaringClass in class Enum of type (): Class[Q];; teq's is error Main.scala:4:16 method getDeclaringClass overrides nothing
+java_enum_final_getDeclaringClass_bare	jvm	check: diagnostic 1 of 1: scalac's is error Main.scala:4:7 error overriding method getDeclaringClass in class Enum of type (): Class[Q];; teq's is error Main.scala:4:7 method getDeclaringClass needs `override` modifier to override method getDeclaringClass in class Enum
+java_enum_final_getDeclaringClass_bare	interp	accepted where scalac refuses
+java_enum_final_getDeclaringClass_bare	js	accepted where scalac refuses
+java_enum_final_getDeclaringClass_bare	js-scala-library	accepted where scalac refuses
+java_enum_extends_class_args	jvm	accepted where scalac refuses
+java_enum_extends_class_args	interp	accepted where scalac refuses
+java_enum_extends_class_args	js	accepted where scalac refuses
+java_enum_extends_class_args	js-scala-library	accepted where scalac refuses
+java_enum_extends_class	jvm	accepted where scalac refuses
+java_enum_extends_class	interp	accepted where scalac refuses
+java_enum_extends_class	js	accepted where scalac refuses
+java_enum_extends_class	js-scala-library	accepted where scalac refuses
+java_enum_extends_object	jvm	accepted where scalac refuses
+java_enum_extends_object	interp	accepted where scalac refuses
+java_enum_extends_object	js	accepted where scalac refuses
+java_enum_extends_object	js-scala-library	accepted where scalac refuses
+java_enum_extends_anonymous	jvm	accepted where scalac refuses
+java_enum_extends_anonymous	interp	accepted where scalac refuses
+java_enum_extends_anonymous	js	accepted where scalac refuses
+java_enum_extends_anonymous	js-scala-library	accepted where scalac refuses
+java_enum_extends_external	jvm	check: diagnostic 1 of 1: scalac's is error Main.scala:4:1 class X in package <empty> extends enum P, but extending enums is prohibited.; teq's is error Main.scala:4:17 this type cannot be extended
+java_enum_extends_external	interp	check: diagnostic 1 of 1: scalac's is error Main.scala:4:1 class X in package <empty> extends enum P, but extending enums is prohibited.; teq's is error Main.scala:4:17 this type cannot be extended
+java_enum_extends_external	js	check: diagnostic 1 of 1: scalac's is error Main.scala:4:1 class X in package <empty> extends enum P, but extending enums is prohibited.; teq's is error Main.scala:4:17 this type cannot be extended
+java_enum_extends_external	js-scala-library	check: diagnostic 1 of 1: scalac's is error Main.scala:4:1 class X in package <empty> extends enum P, but extending enums is prohibited.; teq's is error Main.scala:4:17 this type cannot be extended
+java_enum_cross_class	Scala.js	build exit 1: Scala.js linker: missing class java.time.Month
+java_enum_cross_class	js-scala-library	build exit 1: not supported on JavaScript: method from of java.time.Month (a Java definition without an implementation in the std's platform layer)
+java_enum_null	Scala.js	run exit 1: $c_Lorg_scalajs_linker_runtime_UndefinedBehaviorError [org.scalajs.linker.runtime.UndefinedBehaviorError]: java.lang.NullPointerException
+java_enum_null	js	run exit 1: TypeError: Cannot read properties of null (reading 'ordinal')
+java_enum_null	js-scala-library	run exit 1: TypeError: Cannot read properties of null (reading 'ordinal')
+java_enum_clone	interp	build exit 1: Not found: type CloneNotSupportedException
+java_enum_clone	js	build exit 1: Not found: type CloneNotSupportedException
+java_enum_clone	js-scala-library	build exit 1: not supported on JavaScript: class CloneNotSupportedException java.lang.CloneNotSupportedException (a Java definition without an implementation in the std's platform layer)
+java_enum_declaring_body	Scala.js	build exit 1: Scala.js linker reported missing methods
+java_enum_declaring_body	interp	build exit 1: value getDeclaringClass is not a member of C
+java_enum_declaring_body	js	build exit 1: value getDeclaringClass is not a member of C
+java_enum_declaring_body	js-scala-library	build exit 1: not supported on JavaScript: method getDeclaringClass of java.lang.Enum (a Java definition without an implementation in the std's platform layer)

@@ -1,0 +1,1 @@
+../../../cases/java_enum_link_option_declaring.scala

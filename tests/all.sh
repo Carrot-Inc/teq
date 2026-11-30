@@ -119,6 +119,7 @@ suite qualified-super ./tests/qualified-super/check.sh
 suite box-ancestry ./tests/support/box-ancestry.sh --check
 suite getclass-receiver ./tests/support/getclass-receiver.sh --check
 suite inline-placeholder ./tests/support/inline-placeholder.sh --check
+suite java-enum-table ./tests/support/java-enum-table.sh --check
 suite tasty-exec    ./teq interp tests/tasty-exec.scala
 suite analysis-bytes ./tests/analysis-bytes.sh
 suite classfile     ./teq interp tests/classfile.scala

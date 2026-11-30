@@ -1693,7 +1693,93 @@ java_collection_defaults	fail	-	error: not supported on JavaScript: class Abstra
 java_collection_iterator_removal	pass	-	
 java_collection_to_array	pass	-	
 java_converters_buffer_iterator	fail	-	error: not supported on JavaScript: class AbstractList java.util.AbstractList (a Java definition without an implementation in the std's plat
+java_enum_case_classes	pass	-	
+java_enum_characteristics_as_enum	pass	-	
+java_enum_characteristics_compare	pass	-	
+java_enum_characteristics_declaring	fail	-	error: not supported on JavaScript: method getDeclaringClass of java.lang.Enum (a Java definition without an implementation in the std's pla
+java_enum_characteristics_direct	fail	-	output differs
+java_enum_characteristics_typed	fail	-	output differs
+java_enum_chrono_unit_as_enum	fail	-	error: not supported on JavaScript: object ChronoUnit java.time.temporal.ChronoUnit (a Java definition without an implementation in the std'
+java_enum_chrono_unit_compare	fail	-	error: not supported on JavaScript: object ChronoUnit java.time.temporal.ChronoUnit (a Java definition without an implementation in the std'
+java_enum_chrono_unit_declaring	fail	-	error: not supported on JavaScript: class ChronoUnit java.time.temporal.ChronoUnit (a Java definition without an implementation in the std's
+java_enum_chrono_unit_direct	fail	-	error: not supported on JavaScript: method toString of java.time.temporal.ChronoUnit (a Java definition without an implementation in the std
+java_enum_chrono_unit_typed	fail	-	error: not supported on JavaScript: object ChronoUnit java.time.temporal.ChronoUnit (a Java definition without an implementation in the std'
+java_enum_clone	fail	-	error: not supported on JavaScript: class CloneNotSupportedException java.lang.CloneNotSupportedException (a Java definition without an impl
+java_enum_cross_class	fail	-	error: not supported on JavaScript: method from of java.time.Month (a Java definition without an implementation in the std's platform layer)
+java_enum_day_of_week_as_enum	fail	-	error: not supported on JavaScript: object DayOfWeek java.time.DayOfWeek (a Java definition without an implementation in the std's platform
+java_enum_day_of_week_compare	fail	-	error: not supported on JavaScript: object DayOfWeek java.time.DayOfWeek (a Java definition without an implementation in the std's platform
+java_enum_day_of_week_declaring	fail	-	error: not supported on JavaScript: class DayOfWeek java.time.DayOfWeek (a Java definition without an implementation in the std's platform l
+java_enum_day_of_week_direct	fail	-	error: not supported on JavaScript: method from of java.time.DayOfWeek (a Java definition without an implementation in the std's platform la
+java_enum_day_of_week_typed	fail	-	error: not supported on JavaScript: object DayOfWeek java.time.DayOfWeek (a Java definition without an implementation in the std's platform
+java_enum_declaring_body	fail	-	error: not supported on JavaScript: method getDeclaringClass of java.lang.Enum (a Java definition without an implementation in the std's pla
+java_enum_extends_trait	pass	-	
+java_enum_file_visit_option_as_enum	fail	-	error: not supported on JavaScript: object FileVisitOption java.nio.file.FileVisitOption (a Java definition without an implementation in the
+java_enum_file_visit_option_compare	fail	-	error: not supported on JavaScript: object FileVisitOption java.nio.file.FileVisitOption (a Java definition without an implementation in the
+java_enum_file_visit_option_declaring	fail	-	error: not supported on JavaScript: class FileVisitOption java.nio.file.FileVisitOption (a Java definition without an implementation in the
+java_enum_file_visit_option_direct	fail	-	error: not supported on JavaScript: method valueOf of java.nio.file.FileVisitOption (a Java definition without an implementation in the std'
+java_enum_file_visit_option_typed	fail	-	error: not supported on JavaScript: object FileVisitOption java.nio.file.FileVisitOption (a Java definition without an implementation in the
+java_enum_file_visit_result_as_enum	fail	-	error: not supported on JavaScript: object FileVisitResult java.nio.file.FileVisitResult (a Java definition without an implementation in the
+java_enum_file_visit_result_compare	fail	-	error: not supported on JavaScript: object FileVisitResult java.nio.file.FileVisitResult (a Java definition without an implementation in the
+java_enum_file_visit_result_declaring	fail	-	error: not supported on JavaScript: class FileVisitResult java.nio.file.FileVisitResult (a Java definition without an implementation in the
+java_enum_file_visit_result_direct	fail	-	error: not supported on JavaScript: method valueOf of java.nio.file.FileVisitResult (a Java definition without an implementation in the std'
+java_enum_file_visit_result_typed	fail	-	error: not supported on JavaScript: object FileVisitResult java.nio.file.FileVisitResult (a Java definition without an implementation in the
+java_enum_link_option_as_enum	fail	-	error: not supported on JavaScript: object LinkOption java.nio.file.LinkOption (a Java definition without an implementation in the std's pla
+java_enum_link_option_compare	fail	-	error: not supported on JavaScript: object LinkOption java.nio.file.LinkOption (a Java definition without an implementation in the std's pla
+java_enum_link_option_declaring	fail	-	error: not supported on JavaScript: class LinkOption java.nio.file.LinkOption (a Java definition without an implementation in the std's plat
+java_enum_link_option_direct	fail	-	error: not supported on JavaScript: method valueOf of java.nio.file.LinkOption (a Java definition without an implementation in the std's pla
+java_enum_link_option_typed	fail	-	error: not supported on JavaScript: object LinkOption java.nio.file.LinkOption (a Java definition without an implementation in the std's pla
+java_enum_month_as_enum	fail	-	error: not supported on JavaScript: object Month java.time.Month (a Java definition without an implementation in the std's platform layer)
+java_enum_month_compare	fail	-	error: not supported on JavaScript: object Month java.time.Month (a Java definition without an implementation in the std's platform layer)
+java_enum_month_declaring	fail	-	error: not supported on JavaScript: class Month java.time.Month (a Java definition without an implementation in the std's platform layer)
+java_enum_month_direct	fail	-	error: not supported on JavaScript: method from of java.time.Month (a Java definition without an implementation in the std's platform layer)
+java_enum_month_typed	fail	-	error: not supported on JavaScript: object Month java.time.Month (a Java definition without an implementation in the std's platform layer)
+java_enum_null	fail	-	TypeError: Cannot read properties of null (reading 'ordinal')
+java_enum_own_compare	pass	-	
+java_enum_own_declaring	fail	-	error: not supported on JavaScript: method getDeclaringClass of java.lang.Enum (a Java definition without an implementation in the std's pla
+java_enum_own_direct	fail	-	output differs
+java_enum_own_typed	fail	-	output differs
 java_enum_parent	pass	-	
+java_enum_posix_file_permission_as_enum	fail	-	error: not supported on JavaScript: object PosixFilePermission java.nio.file.attribute.PosixFilePermission (a Java definition without an imp
+java_enum_posix_file_permission_compare	fail	-	error: not supported on JavaScript: object PosixFilePermission java.nio.file.attribute.PosixFilePermission (a Java definition without an imp
+java_enum_posix_file_permission_declaring	fail	-	error: not supported on JavaScript: class PosixFilePermission java.nio.file.attribute.PosixFilePermission (a Java definition without an impl
+java_enum_posix_file_permission_direct	fail	-	error: not supported on JavaScript: method valueOf of java.nio.file.attribute.PosixFilePermission (a Java definition without an implementati
+java_enum_posix_file_permission_typed	fail	-	error: not supported on JavaScript: object PosixFilePermission java.nio.file.attribute.PosixFilePermission (a Java definition without an imp
+java_enum_redirect_type_as_enum	fail	-	error: not supported on JavaScript: object Type java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in the s
+java_enum_redirect_type_compare	fail	-	error: not supported on JavaScript: object Type java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in the s
+java_enum_redirect_type_declaring	fail	-	error: not supported on JavaScript: class Type java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in the st
+java_enum_redirect_type_direct	fail	-	error: not supported on JavaScript: method valueOf of java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in
+java_enum_redirect_type_typed	fail	-	error: not supported on JavaScript: object Type java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in the s
+java_enum_rounding_mode_as_enum	fail	-	error: Found: RoundingMode
+java_enum_rounding_mode_compare	fail	-	error: value compareTo is not a member of RoundingMode
+java_enum_rounding_mode_declaring	fail	-	error: value getDeclaringClass is not a member of RoundingMode
+java_enum_rounding_mode_direct	fail	-	output differs
+java_enum_rounding_mode_typed	fail	-	error: Found: RoundingMode
+java_enum_serializable	fail	-	error: Found: Enum[_]
+java_enum_standard_copy_option_as_enum	fail	-	error: not supported on JavaScript: object StandardCopyOption java.nio.file.StandardCopyOption (a Java definition without an implementation
+java_enum_standard_copy_option_compare	fail	-	error: not supported on JavaScript: object StandardCopyOption java.nio.file.StandardCopyOption (a Java definition without an implementation
+java_enum_standard_copy_option_declaring	fail	-	error: not supported on JavaScript: class StandardCopyOption java.nio.file.StandardCopyOption (a Java definition without an implementation i
+java_enum_standard_copy_option_direct	fail	-	error: not supported on JavaScript: method valueOf of java.nio.file.StandardCopyOption (a Java definition without an implementation in the s
+java_enum_standard_copy_option_typed	fail	-	error: not supported on JavaScript: object StandardCopyOption java.nio.file.StandardCopyOption (a Java definition without an implementation
+java_enum_standard_open_option_as_enum	fail	-	error: not supported on JavaScript: object StandardOpenOption java.nio.file.StandardOpenOption (a Java definition without an implementation
+java_enum_standard_open_option_compare	fail	-	error: not supported on JavaScript: object StandardOpenOption java.nio.file.StandardOpenOption (a Java definition without an implementation
+java_enum_standard_open_option_declaring	fail	-	error: not supported on JavaScript: class StandardOpenOption java.nio.file.StandardOpenOption (a Java definition without an implementation i
+java_enum_standard_open_option_direct	fail	-	error: not supported on JavaScript: method valueOf of java.nio.file.StandardOpenOption (a Java definition without an implementation in the s
+java_enum_standard_open_option_typed	fail	-	error: not supported on JavaScript: object StandardOpenOption java.nio.file.StandardOpenOption (a Java definition without an implementation
+java_enum_status_as_enum	pass	-	
+java_enum_status_compare	pass	-	
+java_enum_status_declaring	fail	-	error: not supported on JavaScript: method getDeclaringClass of java.lang.Enum (a Java definition without an implementation in the std's pla
+java_enum_status_direct	fail	-	values Success,Error,Failure,Skipped,Ignored,Canceled,Pending
+java_enum_status_typed	fail	-	Error Enum name Error
+java_enum_thread_state_as_enum	pass	-	
+java_enum_thread_state_compare	pass	-	
+java_enum_thread_state_declaring	fail	-	error: not supported on JavaScript: method getDeclaringClass of java.lang.Enum (a Java definition without an implementation in the std's pla
+java_enum_thread_state_direct	fail	-	output differs
+java_enum_thread_state_typed	fail	-	output differs
+java_enum_time_unit_as_enum	pass	-	
+java_enum_time_unit_compare	pass	-	
+java_enum_time_unit_declaring	fail	-	error: not supported on JavaScript: method getDeclaringClass of java.lang.Enum (a Java definition without an implementation in the std's pla
+java_enum_time_unit_direct	fail	-	output differs
+java_enum_time_unit_typed	fail	-	output differs
 java_identity_hash_map	pass	-	
 java_identity_map_entry_set	pass	-	
 java_interface_abstract	pass	-	

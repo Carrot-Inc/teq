@@ -1512,8 +1512,8 @@ set_of() {
     esac
   done
 }
-# The `// jars:` line of a test, a file or a directory of them: the class path in JARS_CP (empty
-# without one) and the names that are not in the coursier cache in JARS_MISSING.
+# jars_of <source> [target]: the case's class path and missing jars. The JVM also takes its
+# `// jvm-dep:` coordinates. JARS_COMMON_CP holds the class path shared with the other targets.
 jars_of() {
   JARS_CP=""
   JARS_MISSING=""
@@ -1524,6 +1524,17 @@ jars_of() {
     JARS_CP="$JARS_CP:$path"
   done
   JARS_CP=${JARS_CP#:}
+  JARS_COMMON_CP=$JARS_CP
+  if [ "${2:-}" = jvm ]; then
+    deps_jars_of "$1" jvm
+    [ -z "$DEPS_CP" ] || JARS_CP="${JARS_CP:+$JARS_CP:}$DEPS_CP"
+    JARS_MISSING="$JARS_MISSING$DEPS_MISSING"
+  fi
+}
+dependency_coordinates() {
+  local directive='// jvm-dep:'
+  [ "${2:-jvm}" = jvm ] || directive='//> using deps\{0,1\}'
+  grep -h -o "^${directive} .*" "$1" "$1"/*.scala 2> /dev/null | sed "s|^${directive} ||"
 }
 # The JVM jars of a test's `//> using dep` coordinates in the coursier cache, which `teq interp` checks the
 # directives against under --classpath (src/scriptdeps.rs): `org::name:version` (and `org::name::version`) the
@@ -1532,7 +1543,7 @@ jars_of() {
 deps_jars_of() {
   DEPS_CP="" DEPS_MISSING="" DEPS_SCALA2=""
   local c org rest name version path
-  for c in $(grep -h -o '^//> using deps\{0,1\} .*' "$1" "$1"/*.scala 2> /dev/null | sed 's|^//> using deps\{0,1\} ||'); do
+  for c in $(dependency_coordinates "$1" "${2:-script}"); do
     case $c in
       *::*) org=${c%%::*}; rest=${c#*::}; name=${rest%%:*}_3 ;;
       *) org=${c%%:*}; rest=${c#*:}; name=${rest%%:*} ;;

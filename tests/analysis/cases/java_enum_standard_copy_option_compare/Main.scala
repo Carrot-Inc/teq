@@ -1,0 +1,1 @@
+../../../cases/java_enum_standard_copy_option_compare.scala

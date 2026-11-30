@@ -1,0 +1,1 @@
+../../../cases/java_enum_posix_file_permission_declaring.scala

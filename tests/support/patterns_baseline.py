@@ -48,6 +48,8 @@ import shutil
 import subprocess
 import sys
 
+from case_jars import jars_of
+
 # The Maven tree of the coursier cache, as tests/support/jars.sh finds it.
 M2 = pathlib.Path(os.environ.get('COURSIER_CACHE', str(pathlib.Path.home() / 'Library/Caches/Coursier/v1'))) / 'https/repo1.maven.org/maven2'
 SCALA_LIBRARY = M2 / 'org/scala-lang/scala-library/3.8.4/scala-library-3.8.4.jar'
@@ -78,13 +80,6 @@ def first_line(src, prefix):
             if line.startswith(prefix):
                 return line[len(prefix):].strip()
     return ''
-
-
-def jars(src):
-    p = subprocess.run(['bash', '-c', '. tests/support/jars.sh; jars_of "$1"; printf "%s\\n%s" "$JARS_CP" "$JARS_MISSING"',
-                        '_', str(src)], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=60)
-    lines = p.stdout.decode().split('\n')
-    return (lines[0] if lines else ''), (lines[1].strip() if len(lines) > 1 else '')
 
 
 # tests/tasty's sources that the driver does not build, each built by its own suite with what the driver does not give
@@ -147,7 +142,8 @@ def case_units(only, extra=()):
 def measure(teq, work, unit):
     kind, name, src = unit
     flags = first_line(src, '// teq:').split()
-    cp, missing = jars(src)
+    target = 'jvm' if kind != 'errors' or ' --target jvm ' in ' ' + ' '.join(flags) + ' ' else 'js'
+    cp, target_cp, missing = jars_of(src, target)
     rec = {'kind': kind, 'name': name}
     if missing:
         rec['nojar'] = missing
@@ -157,11 +153,11 @@ def measure(teq, work, unit):
         shutil.rmtree(w)
     w.mkdir(parents=True)
     if kind in ('modules', 'tasty'):
-        return measure_products(teq, w, unit, cp, rec)
+        return measure_products(teq, w, unit, cp, target_cp, rec)
     if kind == 'errors':
         # As tests/run_errors.sh runs it: `// command: build` builds JavaScript, `// jdk: none` runs without a JDK.
         command = first_line(src, '// command:') or 'check'
-        extra = ['--classpath', cp] if cp else []
+        extra = ['--classpath', target_cp] if target_cp else []
         if command == 'build':
             extra += ['-o', str(w / 'errors.js')]
         env = None
@@ -174,7 +170,7 @@ def measure(teq, work, unit):
     js_cp = ['--classpath', cp] if cp else []
     r = run([teq, 'compiler', 'build', str(src)] + flags + js_cp + ['--target', 'js', '-o', str(w / 'out.js')], BOUND['js'])
     rec['js'] = {'rc': r['rc'], 'diag': r['out'] + r['err'], 'sha': sha(w / 'out.js') if (w / 'out.js').is_file() else None}
-    jvm_cp = str(SCALA_LIBRARY) + (':' + cp if cp else '')
+    jvm_cp = str(SCALA_LIBRARY) + (':' + target_cp if target_cp else '')
     r = run([teq, 'compiler', 'build', str(src)] + flags + ['--classpath', jvm_cp, '--target', 'jvm', '-o', str(w / 'jvm')],
             BOUND['jvm'])
     classes = {}
@@ -196,7 +192,7 @@ def measure(teq, work, unit):
     return rec
 
 
-def measure_products(teq, w, unit, cp, rec):
+def measure_products(teq, w, unit, cp, target_cp, rec):
     """A case of tests/modules built whole, or a program of tests/tasty: the JVM build's and the check build's
     products. The work directories' paths are taken out of the diagnostics, as they differ between two runs."""
     kind, name, src = unit
@@ -225,7 +221,7 @@ def measure_products(teq, w, unit, cp, rec):
     def diag(r):
         return (r['out'] + r['err']).replace(str(w), '<work>')
     teq = os.path.abspath(teq)
-    jvm_cp = str(SCALA_LIBRARY) + (':' + cp if cp else '')
+    jvm_cp = str(SCALA_LIBRARY) + (':' + target_cp if target_cp else '')
     r = run([teq, 'compiler', 'build', '--target', 'jvm', '--products', str(w / 'jvm')] + where + ['--classpath', jvm_cp] + srcs,
             bound, cwd=cwd)
     rec['jvm'] = {'rc': r['rc'], 'diag': diag(r), 'classes': masked(tree_shas(w / 'jvm'), w / 'jvm', cwd)}

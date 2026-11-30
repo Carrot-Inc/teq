@@ -1,0 +1,40 @@
+values	REPLACE_EXISTING,COPY_ATTRIBUTES,ATOMIC_MOVE
+REPLACE_EXISTING name	REPLACE_EXISTING
+REPLACE_EXISTING ordinal	0
+REPLACE_EXISTING toString	REPLACE_EXISTING
+REPLACE_EXISTING equals self	true
+REPLACE_EXISTING equals first	true
+REPLACE_EXISTING == first	true
+REPLACE_EXISTING hashCode==identity	true
+REPLACE_EXISTING ##==hashCode	true
+REPLACE_EXISTING valueOf eq	true
+REPLACE_EXISTING match first	first
+REPLACE_EXISTING Any toString	REPLACE_EXISTING
+REPLACE_EXISTING Any ==	true
+REPLACE_EXISTING Any hashCode==identity	true
+COPY_ATTRIBUTES name	COPY_ATTRIBUTES
+COPY_ATTRIBUTES ordinal	1
+COPY_ATTRIBUTES toString	COPY_ATTRIBUTES
+COPY_ATTRIBUTES equals self	true
+COPY_ATTRIBUTES equals first	false
+COPY_ATTRIBUTES == first	false
+COPY_ATTRIBUTES hashCode==identity	true
+COPY_ATTRIBUTES ##==hashCode	true
+COPY_ATTRIBUTES valueOf eq	true
+COPY_ATTRIBUTES match first	other
+COPY_ATTRIBUTES Any toString	COPY_ATTRIBUTES
+COPY_ATTRIBUTES Any ==	true
+COPY_ATTRIBUTES Any hashCode==identity	true
+ATOMIC_MOVE name	ATOMIC_MOVE
+ATOMIC_MOVE ordinal	2
+ATOMIC_MOVE toString	ATOMIC_MOVE
+ATOMIC_MOVE equals self	true
+ATOMIC_MOVE equals first	false
+ATOMIC_MOVE == first	false
+ATOMIC_MOVE hashCode==identity	true
+ATOMIC_MOVE ##==hashCode	true
+ATOMIC_MOVE valueOf eq	true
+ATOMIC_MOVE match first	other
+ATOMIC_MOVE Any toString	ATOMIC_MOVE
+ATOMIC_MOVE Any ==	true
+ATOMIC_MOVE Any hashCode==identity	true

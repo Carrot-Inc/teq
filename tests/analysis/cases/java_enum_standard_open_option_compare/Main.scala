@@ -1,0 +1,1 @@
+../../../cases/java_enum_standard_open_option_compare.scala

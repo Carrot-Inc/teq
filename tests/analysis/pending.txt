@@ -3951,6 +3951,284 @@ jarvalueclass_b usedName jvb.Use$package _$1 pending scalac Default
 jarvalueclass_b usedName jvb.Use$package _$2 pending scalac Default
 jarvalueclass_b usedName jvb.Use$package newArray pending teq Default
 jarvalueclass_b usedName jvb.Use$package scala;Array;init; pending scalac Default
+java_enum_case_classes C <parents> pending
+java_enum_case_classes C C pending
+java_enum_case_classes C clone pending
+java_enum_case_classes C compareTo pending
+java_enum_case_classes C describeConstable pending
+java_enum_case_classes C equals pending
+java_enum_case_classes C finalize pending
+java_enum_case_classes C getDeclaringClass pending
+java_enum_case_classes C hashCode pending
+java_enum_case_classes C java;io;Serializable;init; pending
+java_enum_case_classes C java;lang;Comparable;init; pending
+java_enum_case_classes C java;lang;Enum;init; pending
+java_enum_case_classes C java;lang;constant;Constable;init; pending
+java_enum_case_classes C name pending
+java_enum_case_classes C ordinal pending
+java_enum_case_classes C toString pending
+java_enum_case_classes usedName Main getClass pending scalac Default
+java_enum_characteristics_as_enum usedName Main A pending teq Default
+java_enum_characteristics_as_enum usedName Main R pending teq Default
+java_enum_characteristics_as_enum usedName Main T pending teq Default
+java_enum_characteristics_compare usedName Main A pending teq Default
+java_enum_characteristics_compare usedName Main Nothing pending teq Default
+java_enum_characteristics_compare usedName Main R pending teq Default
+java_enum_characteristics_compare usedName Main T pending teq Default
+java_enum_characteristics_declaring usedName Main A pending teq Default
+java_enum_characteristics_declaring usedName Main R pending teq Default
+java_enum_characteristics_declaring usedName Main T pending teq Default
+java_enum_characteristics_declaring usedName Main classOf pending scalac Default
+java_enum_characteristics_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_characteristics_direct usedName Main A pending teq Default
+java_enum_characteristics_direct usedName Main AnyRef pending scalac Default
+java_enum_characteristics_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_characteristics_direct usedName Main R pending teq Default
+java_enum_characteristics_direct usedName Main T pending teq Default
+java_enum_characteristics_direct usedName Main _$1 pending scalac Default
+java_enum_characteristics_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_characteristics_typed usedName Main A pending teq Default
+java_enum_characteristics_typed usedName Main R pending teq Default
+java_enum_chrono_unit_declaring usedName Main Nothing pending scalac Default
+java_enum_chrono_unit_declaring usedName Main classOf pending scalac Default
+java_enum_chrono_unit_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_chrono_unit_direct usedName Main AnyRef pending scalac Default
+java_enum_chrono_unit_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_chrono_unit_direct usedName Main _$1 pending scalac Default
+java_enum_chrono_unit_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_clone Q <parents> pending
+java_enum_clone Q Q pending
+java_enum_clone Q clone pending
+java_enum_clone Q compareTo pending
+java_enum_clone Q describeConstable pending
+java_enum_clone Q equals pending
+java_enum_clone Q finalize pending
+java_enum_clone Q getDeclaringClass pending
+java_enum_clone Q hashCode pending
+java_enum_clone Q java;io;Serializable;init; pending
+java_enum_clone Q java;lang;Comparable;init; pending
+java_enum_clone Q java;lang;Enum;init; pending
+java_enum_clone Q java;lang;constant;Constable;init; pending
+java_enum_clone Q name pending
+java_enum_clone Q ordinal pending
+java_enum_clone Q toString pending
+java_enum_clone usedName Main AnyRef pending scalac Default
+java_enum_clone usedName Q <FromJavaObject> pending scalac Default
+java_enum_cross_class usedName Main Nothing pending scalac Default
+java_enum_day_of_week_declaring usedName Main Nothing pending scalac Default
+java_enum_day_of_week_declaring usedName Main classOf pending scalac Default
+java_enum_day_of_week_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_day_of_week_direct usedName Main AnyRef pending scalac Default
+java_enum_day_of_week_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_day_of_week_direct usedName Main _$1 pending scalac Default
+java_enum_day_of_week_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_declaring_body C <parents> pending
+java_enum_declaring_body C B pending
+java_enum_declaring_body C C pending
+java_enum_declaring_body C clone pending
+java_enum_declaring_body C compareTo pending
+java_enum_declaring_body C describeConstable pending
+java_enum_declaring_body C equals pending
+java_enum_declaring_body C finalize pending
+java_enum_declaring_body C getDeclaringClass pending
+java_enum_declaring_body C hashCode pending
+java_enum_declaring_body C java;io;Serializable;init; pending
+java_enum_declaring_body C java;lang;Comparable;init; pending
+java_enum_declaring_body C java;lang;Enum;init; pending
+java_enum_declaring_body C java;lang;constant;Constable;init; pending
+java_enum_declaring_body C name pending
+java_enum_declaring_body C ordinal pending
+java_enum_declaring_body C toString pending
+java_enum_declaring_body classDependency Main Body pending scalac LocalDependencyByInheritance
+java_enum_declaring_body usedName C Body pending scalac Default
+java_enum_declaring_body usedName Main Body pending scalac Default
+java_enum_declaring_body usedName Main Nothing pending scalac Default
+java_enum_declaring_body usedName Main classOf pending scalac Default
+java_enum_extends_trait X <parents> pending
+java_enum_extends_trait X X pending
+java_enum_extends_trait X clone pending
+java_enum_extends_trait X compareTo pending
+java_enum_extends_trait X describeConstable pending
+java_enum_extends_trait X equals pending
+java_enum_extends_trait X finalize pending
+java_enum_extends_trait X getDeclaringClass pending
+java_enum_extends_trait X hashCode pending
+java_enum_extends_trait X java;io;Serializable;init; pending
+java_enum_extends_trait X java;lang;Comparable;init; pending
+java_enum_extends_trait X java;lang;Enum;init; pending
+java_enum_extends_trait X java;lang;constant;Constable;init; pending
+java_enum_extends_trait X name pending
+java_enum_extends_trait X ordinal pending
+java_enum_extends_trait X toString pending
+java_enum_extends_trait usedName Main Nothing pending scalac Default
+java_enum_extends_trait usedName Main classOf pending scalac Default
+java_enum_file_visit_option_declaring usedName Main Nothing pending scalac Default
+java_enum_file_visit_option_declaring usedName Main classOf pending scalac Default
+java_enum_file_visit_option_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_file_visit_option_direct usedName Main AnyRef pending scalac Default
+java_enum_file_visit_option_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_file_visit_option_direct usedName Main _$1 pending scalac Default
+java_enum_file_visit_option_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_file_visit_result_declaring usedName Main Nothing pending scalac Default
+java_enum_file_visit_result_declaring usedName Main classOf pending scalac Default
+java_enum_file_visit_result_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_file_visit_result_direct usedName Main AnyRef pending scalac Default
+java_enum_file_visit_result_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_file_visit_result_direct usedName Main _$1 pending scalac Default
+java_enum_file_visit_result_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_link_option_declaring usedName Main Nothing pending scalac Default
+java_enum_link_option_declaring usedName Main classOf pending scalac Default
+java_enum_link_option_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_link_option_direct usedName Main AnyRef pending scalac Default
+java_enum_link_option_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_link_option_direct usedName Main _$1 pending scalac Default
+java_enum_link_option_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_month_declaring usedName Main Nothing pending scalac Default
+java_enum_month_declaring usedName Main classOf pending scalac Default
+java_enum_month_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_month_direct usedName Main AnyRef pending scalac Default
+java_enum_month_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_month_direct usedName Main _$1 pending scalac Default
+java_enum_month_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_null binaryDependency Main java.lang.Enum pending scalac jrt:/modules/java.base/java/lang/Enum.class,Main.scala,DependencyByMemberRef
+java_enum_own_compare P <parents> pending
+java_enum_own_compare P P pending
+java_enum_own_compare P clone pending
+java_enum_own_compare P compareTo pending
+java_enum_own_compare P describeConstable pending
+java_enum_own_compare P equals pending
+java_enum_own_compare P finalize pending
+java_enum_own_compare P getDeclaringClass pending
+java_enum_own_compare P hashCode pending
+java_enum_own_compare P java;io;Serializable;init; pending
+java_enum_own_compare P java;lang;Comparable;init; pending
+java_enum_own_compare P java;lang;Enum;init; pending
+java_enum_own_compare P java;lang;constant;Constable;init; pending
+java_enum_own_compare P name pending
+java_enum_own_compare P ordinal pending
+java_enum_own_compare P toString pending
+java_enum_own_declaring P <parents> pending
+java_enum_own_declaring P P pending
+java_enum_own_declaring P clone pending
+java_enum_own_declaring P compareTo pending
+java_enum_own_declaring P describeConstable pending
+java_enum_own_declaring P equals pending
+java_enum_own_declaring P finalize pending
+java_enum_own_declaring P getDeclaringClass pending
+java_enum_own_declaring P hashCode pending
+java_enum_own_declaring P java;io;Serializable;init; pending
+java_enum_own_declaring P java;lang;Comparable;init; pending
+java_enum_own_declaring P java;lang;Enum;init; pending
+java_enum_own_declaring P java;lang;constant;Constable;init; pending
+java_enum_own_declaring P name pending
+java_enum_own_declaring P ordinal pending
+java_enum_own_declaring P toString pending
+java_enum_own_declaring usedName Main Nothing pending scalac Default
+java_enum_own_declaring usedName Main classOf pending scalac Default
+java_enum_own_direct P <parents> pending
+java_enum_own_direct P P pending
+java_enum_own_direct P clone pending
+java_enum_own_direct P compareTo pending
+java_enum_own_direct P describeConstable pending
+java_enum_own_direct P equals pending
+java_enum_own_direct P finalize pending
+java_enum_own_direct P getDeclaringClass pending
+java_enum_own_direct P hashCode pending
+java_enum_own_direct P java;io;Serializable;init; pending
+java_enum_own_direct P java;lang;Comparable;init; pending
+java_enum_own_direct P java;lang;Enum;init; pending
+java_enum_own_direct P java;lang;constant;Constable;init; pending
+java_enum_own_direct P name pending
+java_enum_own_direct P ordinal pending
+java_enum_own_direct P toString pending
+java_enum_own_direct binaryDependency Main scala.reflect.Enum pending teq jar:scala-library,Main.scala,DependencyByMemberRef
+java_enum_own_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_own_direct usedName Main AnyRef pending scalac Default
+java_enum_own_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_own_direct usedName Main _$1 pending scalac Default
+java_enum_own_typed P <parents> pending
+java_enum_own_typed P P pending
+java_enum_own_typed P clone pending
+java_enum_own_typed P compareTo pending
+java_enum_own_typed P describeConstable pending
+java_enum_own_typed P equals pending
+java_enum_own_typed P finalize pending
+java_enum_own_typed P getDeclaringClass pending
+java_enum_own_typed P hashCode pending
+java_enum_own_typed P java;io;Serializable;init; pending
+java_enum_own_typed P java;lang;Comparable;init; pending
+java_enum_own_typed P java;lang;Enum;init; pending
+java_enum_own_typed P java;lang;constant;Constable;init; pending
+java_enum_own_typed P name pending
+java_enum_own_typed P ordinal pending
+java_enum_own_typed P toString pending
+java_enum_own_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_posix_file_permission_declaring usedName Main Nothing pending scalac Default
+java_enum_posix_file_permission_declaring usedName Main classOf pending scalac Default
+java_enum_posix_file_permission_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_posix_file_permission_direct usedName Main AnyRef pending scalac Default
+java_enum_posix_file_permission_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_posix_file_permission_direct usedName Main _$1 pending scalac Default
+java_enum_posix_file_permission_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_redirect_type_compare Main check pending
+java_enum_redirect_type_declaring usedName Main Nothing pending scalac Default
+java_enum_redirect_type_declaring usedName Main classOf pending scalac Default
+java_enum_redirect_type_direct Main check pending
+java_enum_redirect_type_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_redirect_type_direct usedName Main AnyRef pending scalac Default
+java_enum_redirect_type_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_redirect_type_direct usedName Main _$1 pending scalac Default
+java_enum_redirect_type_typed Main check pending
+java_enum_redirect_type_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_rounding_mode_as_enum (no-analysis) - pending
+java_enum_rounding_mode_compare (no-analysis) - pending
+java_enum_rounding_mode_declaring (no-analysis) - pending
+java_enum_rounding_mode_direct binaryDependency Main java.lang.Enum pending scalac jrt:/modules/java.base/java/lang/Enum.class,Main.scala,DependencyByMemberRef
+java_enum_rounding_mode_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_rounding_mode_direct usedName Main AnyRef pending scalac Default
+java_enum_rounding_mode_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_rounding_mode_direct usedName Main RoundingMode pending scalac Default,PatMatTarget
+java_enum_rounding_mode_direct usedName Main _$1 pending scalac Default
+java_enum_rounding_mode_typed (no-analysis) - pending
+java_enum_serializable (no-analysis) - pending
+java_enum_standard_copy_option_declaring usedName Main Nothing pending scalac Default
+java_enum_standard_copy_option_declaring usedName Main classOf pending scalac Default
+java_enum_standard_copy_option_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_standard_copy_option_direct usedName Main AnyRef pending scalac Default
+java_enum_standard_copy_option_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_standard_copy_option_direct usedName Main _$1 pending scalac Default
+java_enum_standard_copy_option_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_standard_open_option_declaring usedName Main Nothing pending scalac Default
+java_enum_standard_open_option_declaring usedName Main classOf pending scalac Default
+java_enum_standard_open_option_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_standard_open_option_direct usedName Main AnyRef pending scalac Default
+java_enum_standard_open_option_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_standard_open_option_direct usedName Main _$1 pending scalac Default
+java_enum_standard_open_option_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_status_declaring usedName Main Nothing pending scalac Default
+java_enum_status_declaring usedName Main classOf pending scalac Default
+java_enum_status_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_status_direct usedName Main AnyRef pending scalac Default
+java_enum_status_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_status_direct usedName Main _$1 pending scalac Default
+java_enum_status_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_thread_state_declaring usedName Main Nothing pending scalac Default
+java_enum_thread_state_declaring usedName Main classOf pending scalac Default
+java_enum_thread_state_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_thread_state_direct usedName Main AnyRef pending scalac Default
+java_enum_thread_state_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_thread_state_direct usedName Main _$1 pending scalac Default
+java_enum_thread_state_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_time_unit_compare binaryDependency Main java.lang.Enum pending scalac jrt:/modules/java.base/java/lang/Enum.class,Main.scala,DependencyByMemberRef
+java_enum_time_unit_declaring usedName Main Nothing pending scalac Default
+java_enum_time_unit_declaring usedName Main classOf pending scalac Default
+java_enum_time_unit_direct binaryDependency Main java.lang.Enum pending scalac jrt:/modules/java.base/java/lang/Enum.class,Main.scala,DependencyByMemberRef
+java_enum_time_unit_direct usedName Main <FromJavaObject> pending scalac Default
+java_enum_time_unit_direct usedName Main AnyRef pending scalac Default
+java_enum_time_unit_direct usedName Main ImpureFunction1 pending scalac Default
+java_enum_time_unit_direct usedName Main TimeUnit pending scalac Default,PatMatTarget
+java_enum_time_unit_direct usedName Main _$1 pending scalac Default
+java_enum_time_unit_typed usedName Main <FromJavaObject> pending scalac Default
 javavarargs_a binaryDependency jva.Probe scala.Int pending scalac jar:scala-library,Paths.scala,DependencyByMemberRef
 javavarargs_a usedName jva.Probe Int pending scalac Default
 keptanonparent_a kap.T kap;T;init; pending

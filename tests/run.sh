@@ -78,8 +78,13 @@ for src in $(case_sources "$dir" TEQ_CASES); do
   fi
   if [ $by_hand = 0 ] && { [ $regen = 1 ] || [ ! -f "$expected" ]; }; then
     limit=120
-    grep -q -h '^//> using platform js' "$src" "$src"/*.scala 2>/dev/null && limit=300
-    if ! timeout $limit scala-cli run -S "$scala_version" --jvm system "$src" --server=false -q > "$expected" 2> "$out/$name.ref.err"; then
+    oracle_deps=()
+    if grep -q -h '^//> using platform js' "$src" "$src"/*.scala 2>/dev/null; then
+      limit=300
+    else
+      while read -r dep; do oracle_deps+=(--dep "$dep"); done < <(dependency_coordinates "$src")
+    fi
+    if ! timeout $limit scala-cli run "${oracle_deps[@]}" -S "$scala_version" --jvm system "$src" --server=false -q > "$expected" 2> "$out/$name.ref.err"; then
       echo "REF FAIL $name (see $out/$name.ref.err)"
       rm -f "$expected"
       fail=$((fail + 1))

@@ -1,0 +1,1 @@
+../../../cases/java_enum_thread_state_direct.scala

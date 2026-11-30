@@ -1,6 +1,8 @@
 """The programs of tests/pairs-equality.sh and tests/pairs-twin.sh: (name, files, flags, legs, expectation per leg)."""
 import os, re
 
+from case_jars import jars_of
+
 
 def sources(src):
     if os.path.isdir(src):
@@ -38,6 +40,15 @@ def case_programs(root, legs):
         lean = os.path.join(root, "tests/lean-expected", name + ".expected")
         expected = {"js": lean if os.path.exists(lean) else os.path.join(d, name + ".expected"), "jvm": os.path.join(d, name + ".expected")}
         yield "cases/" + name, files, flags, own, expected
+
+
+def jvm_classpath(name, files, scala_library):
+    if name.startswith("cases/") and files:
+        src = files[0] if len(files) == 1 else os.path.dirname(files[0])
+        _, cp, _ = jars_of(src, "jvm")
+        if cp:
+            return scala_library + os.pathsep + cp
+    return scala_library
 
 
 def board_programs(root, scala3, legs):

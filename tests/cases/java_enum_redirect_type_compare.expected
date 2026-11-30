@@ -1,0 +1,5 @@
+PIPE compareTo first	0
+INHERIT compareTo first	1
+READ compareTo first	2
+WRITE compareTo first	3
+APPEND compareTo first	4

@@ -1,0 +1,66 @@
+values	PIPE,INHERIT,READ,WRITE,APPEND
+PIPE name	PIPE
+PIPE ordinal	0
+PIPE toString	PIPE
+PIPE equals self	true
+PIPE equals first	true
+PIPE == first	true
+PIPE hashCode==identity	true
+PIPE ##==hashCode	true
+PIPE valueOf eq	true
+PIPE match first	first
+PIPE Any toString	PIPE
+PIPE Any ==	true
+PIPE Any hashCode==identity	true
+INHERIT name	INHERIT
+INHERIT ordinal	1
+INHERIT toString	INHERIT
+INHERIT equals self	true
+INHERIT equals first	false
+INHERIT == first	false
+INHERIT hashCode==identity	true
+INHERIT ##==hashCode	true
+INHERIT valueOf eq	true
+INHERIT match first	other
+INHERIT Any toString	INHERIT
+INHERIT Any ==	true
+INHERIT Any hashCode==identity	true
+READ name	READ
+READ ordinal	2
+READ toString	READ
+READ equals self	true
+READ equals first	false
+READ == first	false
+READ hashCode==identity	true
+READ ##==hashCode	true
+READ valueOf eq	true
+READ match first	other
+READ Any toString	READ
+READ Any ==	true
+READ Any hashCode==identity	true
+WRITE name	WRITE
+WRITE ordinal	3
+WRITE toString	WRITE
+WRITE equals self	true
+WRITE equals first	false
+WRITE == first	false
+WRITE hashCode==identity	true
+WRITE ##==hashCode	true
+WRITE valueOf eq	true
+WRITE match first	other
+WRITE Any toString	WRITE
+WRITE Any ==	true
+WRITE Any hashCode==identity	true
+APPEND name	APPEND
+APPEND ordinal	4
+APPEND toString	APPEND
+APPEND equals self	true
+APPEND equals first	false
+APPEND == first	false
+APPEND hashCode==identity	true
+APPEND ##==hashCode	true
+APPEND valueOf eq	true
+APPEND match first	other
+APPEND Any toString	APPEND
+APPEND Any ==	true
+APPEND Any hashCode==identity	true

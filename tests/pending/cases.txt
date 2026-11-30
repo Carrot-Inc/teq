@@ -115,6 +115,75 @@ intrinsic_call_records	< s.isEmpty()
 intrinsic_call_reflection	< Apply:isEmpty:0/Apply:isEmpty:0
 jar_signed_extension_macro	< 7
 java_byte_short_constants	< List(127, -32768, -128, 32767)
+java_enum_characteristics_declaring	< declaring class true
+java_enum_characteristics_direct	< CONCURRENT hashCode==identity true
+java_enum_characteristics_typed	< CONCURRENT Enum name CONCURRENT
+java_enum_chrono_unit_declaring	< declaring class true
+java_enum_chrono_unit_direct	< NANOS hashCode==identity true
+java_enum_chrono_unit_typed	< NANOS Enum name NANOS
+java_enum_clone	< result CloneNotSupportedException
+java_enum_cross_class	< result ClassCastException
+java_enum_day_of_week_declaring	< declaring class true
+java_enum_day_of_week_direct	< MONDAY hashCode==identity true
+java_enum_day_of_week_typed	< MONDAY Enum name MONDAY
+java_enum_declaring_body	< case body body
+java_enum_file_visit_option_as_enum	< Enum parent true
+java_enum_file_visit_option_compare	< FOLLOW_LINKS compareTo first 0
+java_enum_file_visit_option_declaring	< declaring class true
+java_enum_file_visit_option_direct	< values FOLLOW_LINKS
+java_enum_file_visit_option_typed	< FOLLOW_LINKS Enum name FOLLOW_LINKS
+java_enum_file_visit_result_as_enum	< Enum parent true
+java_enum_file_visit_result_compare	< CONTINUE compareTo first 0
+java_enum_file_visit_result_declaring	< declaring class true
+java_enum_file_visit_result_direct	< values CONTINUE,TERMINATE,SKIP_SUBTREE,SKIP_SIBLINGS
+java_enum_file_visit_result_typed	< CONTINUE Enum name CONTINUE
+java_enum_link_option_as_enum	< Enum parent true
+java_enum_link_option_compare	< NOFOLLOW_LINKS compareTo first 0
+java_enum_link_option_declaring	< declaring class true
+java_enum_link_option_direct	< values NOFOLLOW_LINKS
+java_enum_link_option_typed	< NOFOLLOW_LINKS Enum name NOFOLLOW_LINKS
+java_enum_month_declaring	< declaring class true
+java_enum_month_direct	< JANUARY hashCode==identity true
+java_enum_month_typed	< JANUARY Enum name JANUARY
+java_enum_null	< result NullPointerException
+java_enum_own_declaring	< declaring class true
+java_enum_own_direct	< A hashCode==identity true
+java_enum_own_typed	< A Enum hashCode==identity true
+java_enum_posix_file_permission_as_enum	< Enum parent true
+java_enum_posix_file_permission_compare	< OWNER_READ compareTo first 0
+java_enum_posix_file_permission_declaring	< declaring class true
+java_enum_posix_file_permission_direct	< values OWNER_READ,OWNER_WRITE,OWNER_EXECUTE,GROUP_READ,GROUP_WRITE,GROUP_EXECUTE,OTHERS_READ,OTHERS_WRITE,OTHERS_EXECUTE
+java_enum_posix_file_permission_typed	< OWNER_READ Enum name OWNER_READ
+java_enum_redirect_type_as_enum	< Enum parent true
+java_enum_redirect_type_compare	< PIPE compareTo first 0
+java_enum_redirect_type_declaring	< declaring class true
+java_enum_redirect_type_direct	< values PIPE,INHERIT,READ,WRITE,APPEND
+java_enum_redirect_type_typed	< PIPE Enum name PIPE
+java_enum_rounding_mode_as_enum	< Enum parent true
+java_enum_rounding_mode_compare	< UP compareTo first 0
+java_enum_rounding_mode_declaring	< declaring class true
+java_enum_rounding_mode_direct	< UP hashCode==identity true
+java_enum_rounding_mode_typed	< UP Enum name UP
+java_enum_serializable	< Serializable parent true
+java_enum_standard_copy_option_as_enum	< Enum parent true
+java_enum_standard_copy_option_compare	< REPLACE_EXISTING compareTo first 0
+java_enum_standard_copy_option_declaring	< declaring class true
+java_enum_standard_copy_option_direct	< values REPLACE_EXISTING,COPY_ATTRIBUTES,ATOMIC_MOVE
+java_enum_standard_copy_option_typed	< REPLACE_EXISTING Enum name REPLACE_EXISTING
+java_enum_standard_open_option_as_enum	< Enum parent true
+java_enum_standard_open_option_compare	< READ compareTo first 0
+java_enum_standard_open_option_declaring	< declaring class true
+java_enum_standard_open_option_direct	< values READ,WRITE,APPEND,TRUNCATE_EXISTING,CREATE,CREATE_NEW,DELETE_ON_CLOSE,SPARSE,SYNC,DSYNC
+java_enum_standard_open_option_typed	< READ Enum name READ
+java_enum_status_declaring	< declaring class true
+java_enum_status_direct	< Success hashCode==identity true
+java_enum_status_typed	< Success Enum hashCode==identity true
+java_enum_thread_state_declaring	< declaring class true
+java_enum_thread_state_direct	< NEW hashCode==identity true
+java_enum_thread_state_typed	< NEW Enum name NEW
+java_enum_time_unit_declaring	< declaring class true
+java_enum_time_unit_direct	< NANOSECONDS hashCode==identity true
+java_enum_time_unit_typed	< NANOSECONDS Enum name NANOSECONDS
 java_varargs_spread_unimported	< Hello/a/b
 jdk_enum_stable_values	< s ms other
 jdk_static_values_stable	< us france other

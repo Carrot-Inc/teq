@@ -2798,7 +2798,7 @@ check "outcomes: the seven runners over tests/cases and tests/errors take the fi
 # adding nothing any suite takes, every one not reached by its rule.
 nc=$work/newcases
 mkdir -p "$nc/tests/support" "$nc/tests/board/suites" "$nc/tests/pending" "$nc/tests/tasty/exec" "$nc/tests/cases" "$nc/tests/errors" "$nc/tests/modules" "$nc/tests/interop"
-cp tests/new-cases.sh "$nc/tests/" && cp tests/support/new_cases.py tests/support/board_names.py tests/support/pairs_programs.py "$nc/tests/support/"
+cp tests/new-cases.sh "$nc/tests/" && cp tests/support/new_cases.py tests/support/board_names.py tests/support/pairs_programs.py tests/support/case_jars.py "$nc/tests/support/"
 : > "$nc/tests/pending/cases.txt"; : > "$nc/tests/pending/modules.txt"; echo in_closure > "$nc/tests/tasty/exec/closure.txt"
 printf '@main def m() = println(1)\n' > "$nc/tests/cases/old.scala"; echo 1 > "$nc/tests/cases/old.expected"; touch "$nc/tests/interop/.keep" "$nc/tests/errors/.keep" "$nc/tests/modules/.keep"
 rows() { for l in cases interp jvm stdlib interop errors modules pairs-twin; do printf '# test\tverdict\tthe other ways\tthe first line of the difference\n' > "$nc/tests/board/suites/$l.tsv"; done

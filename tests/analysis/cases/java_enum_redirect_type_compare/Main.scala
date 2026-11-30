@@ -1,0 +1,1 @@
+../../../cases/java_enum_redirect_type_compare.scala

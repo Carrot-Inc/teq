@@ -1,0 +1,3 @@
+REPLACE_EXISTING compareTo first	0
+COPY_ATTRIBUTES compareTo first	1
+ATOMIC_MOVE compareTo first	2

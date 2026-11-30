@@ -103,7 +103,7 @@ build_one() {
   fi
   flags=$(grep -h -o '^// teq: .*' "$src" "$src"/*.scala 2> /dev/null | head -1 | sed 's|^// teq: ||')
   . tests/support/jars.sh
-  jars_of "$src"
+  jars_of "$src" jvm
   if [ -n "$JARS_MISSING" ]; then
     printf 'nojar %s\t%s\n' "$name" "$JARS_MISSING" > "$DIR/$name.$KIND"
     return

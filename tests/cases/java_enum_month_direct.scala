@@ -1,0 +1,31 @@
+// The scala-library JavaScript platform lacks this java.time implementation.
+// java.time.Month constants read directly and through Any, including their identity hash.
+object Main:
+  def check(label: String, v: java.time.Month): Unit =
+    println(label + " name\t" + (v.name()))
+    println(label + " ordinal\t" + (v.ordinal()))
+    println(label + " toString\t" + (v.toString))
+    println(label + " equals self\t" + (v.equals(v)))
+    println(label + " equals first\t" + (v.equals(java.time.Month.JANUARY)))
+    println(label + " == first\t" + (v == java.time.Month.JANUARY))
+    println(label + " hashCode==identity\t" + (v.hashCode() == System.identityHashCode(v)))
+    println(label + " ##==hashCode\t" + (v.## == v.hashCode()))
+    println(label + " valueOf eq\t" + (java.time.Month.valueOf(label) eq v))
+    println(label + " match first\t" + (v match { case java.time.Month.JANUARY => "first"; case _ => "other" }))
+    println(label + " Any toString\t" + ((v: Any).toString))
+    println(label + " Any ==\t" + ((v: Any) == (v: Any)))
+    println(label + " Any hashCode==identity\t" + ((v: Any).hashCode == System.identityHashCode(v)))
+  def main(args: Array[String]): Unit =
+    println("values\t" + java.time.Month.values().map(_.name()).mkString(","))
+    check("JANUARY", java.time.Month.JANUARY)
+    check("FEBRUARY", java.time.Month.FEBRUARY)
+    check("MARCH", java.time.Month.MARCH)
+    check("APRIL", java.time.Month.APRIL)
+    check("MAY", java.time.Month.MAY)
+    check("JUNE", java.time.Month.JUNE)
+    check("JULY", java.time.Month.JULY)
+    check("AUGUST", java.time.Month.AUGUST)
+    check("SEPTEMBER", java.time.Month.SEPTEMBER)
+    check("OCTOBER", java.time.Month.OCTOBER)
+    check("NOVEMBER", java.time.Month.NOVEMBER)
+    check("DECEMBER", java.time.Month.DECEMBER)

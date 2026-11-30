@@ -1,0 +1,49 @@
+NANOSECONDS Enum name	NANOSECONDS
+NANOSECONDS Enum ordinal	0
+NANOSECONDS Enum toString	NANOSECONDS
+NANOSECONDS Enum hashCode==identity	true
+NANOSECONDS Enum equals self	true
+NANOSECONDS Comparable compareTo first	0
+NANOSECONDS generic	NANOSECONDS,0,0,true
+MICROSECONDS Enum name	MICROSECONDS
+MICROSECONDS Enum ordinal	1
+MICROSECONDS Enum toString	MICROSECONDS
+MICROSECONDS Enum hashCode==identity	true
+MICROSECONDS Enum equals self	true
+MICROSECONDS Comparable compareTo first	1
+MICROSECONDS generic	MICROSECONDS,1,1,true
+MILLISECONDS Enum name	MILLISECONDS
+MILLISECONDS Enum ordinal	2
+MILLISECONDS Enum toString	MILLISECONDS
+MILLISECONDS Enum hashCode==identity	true
+MILLISECONDS Enum equals self	true
+MILLISECONDS Comparable compareTo first	2
+MILLISECONDS generic	MILLISECONDS,2,2,true
+SECONDS Enum name	SECONDS
+SECONDS Enum ordinal	3
+SECONDS Enum toString	SECONDS
+SECONDS Enum hashCode==identity	true
+SECONDS Enum equals self	true
+SECONDS Comparable compareTo first	3
+SECONDS generic	SECONDS,3,3,true
+MINUTES Enum name	MINUTES
+MINUTES Enum ordinal	4
+MINUTES Enum toString	MINUTES
+MINUTES Enum hashCode==identity	true
+MINUTES Enum equals self	true
+MINUTES Comparable compareTo first	4
+MINUTES generic	MINUTES,4,4,true
+HOURS Enum name	HOURS
+HOURS Enum ordinal	5
+HOURS Enum toString	HOURS
+HOURS Enum hashCode==identity	true
+HOURS Enum equals self	true
+HOURS Comparable compareTo first	5
+HOURS generic	HOURS,5,5,true
+DAYS Enum name	DAYS
+DAYS Enum ordinal	6
+DAYS Enum toString	DAYS
+DAYS Enum hashCode==identity	true
+DAYS Enum equals self	true
+DAYS Comparable compareTo first	6
+DAYS generic	DAYS,6,6,true

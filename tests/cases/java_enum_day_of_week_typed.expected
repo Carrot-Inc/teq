@@ -1,0 +1,49 @@
+MONDAY Enum name	MONDAY
+MONDAY Enum ordinal	0
+MONDAY Enum toString	MONDAY
+MONDAY Enum hashCode==identity	true
+MONDAY Enum equals self	true
+MONDAY Comparable compareTo first	0
+MONDAY generic	MONDAY,0,0,true
+TUESDAY Enum name	TUESDAY
+TUESDAY Enum ordinal	1
+TUESDAY Enum toString	TUESDAY
+TUESDAY Enum hashCode==identity	true
+TUESDAY Enum equals self	true
+TUESDAY Comparable compareTo first	1
+TUESDAY generic	TUESDAY,1,1,true
+WEDNESDAY Enum name	WEDNESDAY
+WEDNESDAY Enum ordinal	2
+WEDNESDAY Enum toString	WEDNESDAY
+WEDNESDAY Enum hashCode==identity	true
+WEDNESDAY Enum equals self	true
+WEDNESDAY Comparable compareTo first	2
+WEDNESDAY generic	WEDNESDAY,2,2,true
+THURSDAY Enum name	THURSDAY
+THURSDAY Enum ordinal	3
+THURSDAY Enum toString	THURSDAY
+THURSDAY Enum hashCode==identity	true
+THURSDAY Enum equals self	true
+THURSDAY Comparable compareTo first	3
+THURSDAY generic	THURSDAY,3,3,true
+FRIDAY Enum name	FRIDAY
+FRIDAY Enum ordinal	4
+FRIDAY Enum toString	FRIDAY
+FRIDAY Enum hashCode==identity	true
+FRIDAY Enum equals self	true
+FRIDAY Comparable compareTo first	4
+FRIDAY generic	FRIDAY,4,4,true
+SATURDAY Enum name	SATURDAY
+SATURDAY Enum ordinal	5
+SATURDAY Enum toString	SATURDAY
+SATURDAY Enum hashCode==identity	true
+SATURDAY Enum equals self	true
+SATURDAY Comparable compareTo first	5
+SATURDAY generic	SATURDAY,5,5,true
+SUNDAY Enum name	SUNDAY
+SUNDAY Enum ordinal	6
+SUNDAY Enum toString	SUNDAY
+SUNDAY Enum hashCode==identity	true
+SUNDAY Enum equals self	true
+SUNDAY Comparable compareTo first	6
+SUNDAY generic	SUNDAY,6,6,true

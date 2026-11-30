@@ -869,7 +869,7 @@ program_case() {
   if [ -d "$case" ]; then cp -r "$case"/. "$src"; else cp "$case" "$src/"; fi
   local flags
   flags=$(grep -h -o '^// teq: .*' "$src"/*.scala 2>/dev/null | head -1 | sed 's|^// teq: ||')
-  jars_of "$src"
+  jars_of "$src" jvm
   if [ -n "$JARS_MISSING" ]; then
     not_run "$(basename "$case" .scala)" "not in the coursier cache:$JARS_MISSING"
     return

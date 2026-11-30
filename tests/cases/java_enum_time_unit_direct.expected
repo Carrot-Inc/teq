@@ -1,0 +1,92 @@
+values	NANOSECONDS,MICROSECONDS,MILLISECONDS,SECONDS,MINUTES,HOURS,DAYS
+NANOSECONDS name	NANOSECONDS
+NANOSECONDS ordinal	0
+NANOSECONDS toString	NANOSECONDS
+NANOSECONDS equals self	true
+NANOSECONDS equals first	true
+NANOSECONDS == first	true
+NANOSECONDS hashCode==identity	true
+NANOSECONDS ##==hashCode	true
+NANOSECONDS valueOf eq	true
+NANOSECONDS match first	first
+NANOSECONDS Any toString	NANOSECONDS
+NANOSECONDS Any ==	true
+NANOSECONDS Any hashCode==identity	true
+MICROSECONDS name	MICROSECONDS
+MICROSECONDS ordinal	1
+MICROSECONDS toString	MICROSECONDS
+MICROSECONDS equals self	true
+MICROSECONDS equals first	false
+MICROSECONDS == first	false
+MICROSECONDS hashCode==identity	true
+MICROSECONDS ##==hashCode	true
+MICROSECONDS valueOf eq	true
+MICROSECONDS match first	other
+MICROSECONDS Any toString	MICROSECONDS
+MICROSECONDS Any ==	true
+MICROSECONDS Any hashCode==identity	true
+MILLISECONDS name	MILLISECONDS
+MILLISECONDS ordinal	2
+MILLISECONDS toString	MILLISECONDS
+MILLISECONDS equals self	true
+MILLISECONDS equals first	false
+MILLISECONDS == first	false
+MILLISECONDS hashCode==identity	true
+MILLISECONDS ##==hashCode	true
+MILLISECONDS valueOf eq	true
+MILLISECONDS match first	other
+MILLISECONDS Any toString	MILLISECONDS
+MILLISECONDS Any ==	true
+MILLISECONDS Any hashCode==identity	true
+SECONDS name	SECONDS
+SECONDS ordinal	3
+SECONDS toString	SECONDS
+SECONDS equals self	true
+SECONDS equals first	false
+SECONDS == first	false
+SECONDS hashCode==identity	true
+SECONDS ##==hashCode	true
+SECONDS valueOf eq	true
+SECONDS match first	other
+SECONDS Any toString	SECONDS
+SECONDS Any ==	true
+SECONDS Any hashCode==identity	true
+MINUTES name	MINUTES
+MINUTES ordinal	4
+MINUTES toString	MINUTES
+MINUTES equals self	true
+MINUTES equals first	false
+MINUTES == first	false
+MINUTES hashCode==identity	true
+MINUTES ##==hashCode	true
+MINUTES valueOf eq	true
+MINUTES match first	other
+MINUTES Any toString	MINUTES
+MINUTES Any ==	true
+MINUTES Any hashCode==identity	true
+HOURS name	HOURS
+HOURS ordinal	5
+HOURS toString	HOURS
+HOURS equals self	true
+HOURS equals first	false
+HOURS == first	false
+HOURS hashCode==identity	true
+HOURS ##==hashCode	true
+HOURS valueOf eq	true
+HOURS match first	other
+HOURS Any toString	HOURS
+HOURS Any ==	true
+HOURS Any hashCode==identity	true
+DAYS name	DAYS
+DAYS ordinal	6
+DAYS toString	DAYS
+DAYS equals self	true
+DAYS equals first	false
+DAYS == first	false
+DAYS hashCode==identity	true
+DAYS ##==hashCode	true
+DAYS valueOf eq	true
+DAYS match first	other
+DAYS Any toString	DAYS
+DAYS Any ==	true
+DAYS Any hashCode==identity	true

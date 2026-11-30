@@ -103,26 +103,26 @@ def held(name, leg, h, m, want):
     return "VALUE", f"not the expectation: master {str(m[1])[:100]!r} head {str(h[1])[:100]!r} want {' | '.join(want)[:100]!r}"
 
 
-def build(teq, leg, files, flags, out, dump=None):
+def build(teq, leg, files, flags, out, cp, dump=None):
     env = dict(ENV)
     if dump:
         env["TEQ_PAIRS_DUMP"] = dump
     if leg == "js":
         cmd = [teq, "compiler", "build", "--no-cache"] + files + ["-o", out] + flags
     else:
-        cmd = [teq, "compiler", "build", "--no-cache", "--target", "jvm", "--classpath", SL] + files + ["-o", out] + flags
+        cmd = [teq, "compiler", "build", "--no-cache", "--target", "jvm", "--classpath", cp] + files + ["-o", out] + flags
     rc, text = run(cmd, os.path.dirname(out), 300, env)
     if rc == 1 and "several entry points" in text:
         rc, text = run(cmd + ["--main", "Test"], os.path.dirname(out), 300, env)
     return rc
 
 
-def execute(leg, out):
+def execute(leg, out, cp):
     if leg == "js":
         js = out if os.path.exists(out) else out[:-3] + ".mjs"
         return run(["node", js], os.path.dirname(out), 60)
     main = "Test" if zip_has(out, "Test.class") else "TeqMain"
-    return run(["java", "-XX:-UsePerfData", "-cp", out + ":" + SL, main], os.path.dirname(out), 60)
+    return run(["java", "-XX:-UsePerfData", "-cp", out + ":" + cp, main], os.path.dirname(out), 60)
 
 
 def zip_has(path, entry):
@@ -277,11 +277,12 @@ def program(p):
             os.unlink(dump)
         ext = ".js" if leg == "js" else ".jar"
         mo, ho = os.path.join(d, "master" + ext), os.path.join(d, "head" + ext)
+        cp = pp.jvm_classpath(name, files, SL) if leg == "jvm" else ""
         if REUSE and os.path.exists(mo) and os.path.exists(ho):
             mrc = hrc = 0
         else:
-            mrc = build(MASTER, leg, files, flags, mo)
-            hrc = build(HEAD, leg, files, flags, ho, dump)
+            mrc = build(MASTER, leg, files, flags, mo, cp)
+            hrc = build(HEAD, leg, files, flags, ho, cp, dump)
         if mrc != 0 or hrc != 0:
             if (mrc == 0) != (hrc == 0):
                 rows.append((leg, "BUILD", f"master exit {mrc}, head exit {hrc}"))
@@ -302,7 +303,7 @@ def program(p):
         if same and not claimed:
             rows.append((leg, "value ok", "unchanged"))
             continue
-        mv, hv = execute(leg, mo), execute(leg, ho)
+        mv, hv = execute(leg, mo, cp), execute(leg, ho, cp)
         want = lines_of(expected[leg]) if expected.get(leg) and os.path.exists(expected[leg]) else scalac_expectation(files)
         if claimed:
             verdict, detail = held(name, leg, hv, mv, want)

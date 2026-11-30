@@ -1,0 +1,84 @@
+JANUARY Enum name	JANUARY
+JANUARY Enum ordinal	0
+JANUARY Enum toString	JANUARY
+JANUARY Enum hashCode==identity	true
+JANUARY Enum equals self	true
+JANUARY Comparable compareTo first	0
+JANUARY generic	JANUARY,0,0,true
+FEBRUARY Enum name	FEBRUARY
+FEBRUARY Enum ordinal	1
+FEBRUARY Enum toString	FEBRUARY
+FEBRUARY Enum hashCode==identity	true
+FEBRUARY Enum equals self	true
+FEBRUARY Comparable compareTo first	1
+FEBRUARY generic	FEBRUARY,1,1,true
+MARCH Enum name	MARCH
+MARCH Enum ordinal	2
+MARCH Enum toString	MARCH
+MARCH Enum hashCode==identity	true
+MARCH Enum equals self	true
+MARCH Comparable compareTo first	2
+MARCH generic	MARCH,2,2,true
+APRIL Enum name	APRIL
+APRIL Enum ordinal	3
+APRIL Enum toString	APRIL
+APRIL Enum hashCode==identity	true
+APRIL Enum equals self	true
+APRIL Comparable compareTo first	3
+APRIL generic	APRIL,3,3,true
+MAY Enum name	MAY
+MAY Enum ordinal	4
+MAY Enum toString	MAY
+MAY Enum hashCode==identity	true
+MAY Enum equals self	true
+MAY Comparable compareTo first	4
+MAY generic	MAY,4,4,true
+JUNE Enum name	JUNE
+JUNE Enum ordinal	5
+JUNE Enum toString	JUNE
+JUNE Enum hashCode==identity	true
+JUNE Enum equals self	true
+JUNE Comparable compareTo first	5
+JUNE generic	JUNE,5,5,true
+JULY Enum name	JULY
+JULY Enum ordinal	6
+JULY Enum toString	JULY
+JULY Enum hashCode==identity	true
+JULY Enum equals self	true
+JULY Comparable compareTo first	6
+JULY generic	JULY,6,6,true
+AUGUST Enum name	AUGUST
+AUGUST Enum ordinal	7
+AUGUST Enum toString	AUGUST
+AUGUST Enum hashCode==identity	true
+AUGUST Enum equals self	true
+AUGUST Comparable compareTo first	7
+AUGUST generic	AUGUST,7,7,true
+SEPTEMBER Enum name	SEPTEMBER
+SEPTEMBER Enum ordinal	8
+SEPTEMBER Enum toString	SEPTEMBER
+SEPTEMBER Enum hashCode==identity	true
+SEPTEMBER Enum equals self	true
+SEPTEMBER Comparable compareTo first	8
+SEPTEMBER generic	SEPTEMBER,8,8,true
+OCTOBER Enum name	OCTOBER
+OCTOBER Enum ordinal	9
+OCTOBER Enum toString	OCTOBER
+OCTOBER Enum hashCode==identity	true
+OCTOBER Enum equals self	true
+OCTOBER Comparable compareTo first	9
+OCTOBER generic	OCTOBER,9,9,true
+NOVEMBER Enum name	NOVEMBER
+NOVEMBER Enum ordinal	10
+NOVEMBER Enum toString	NOVEMBER
+NOVEMBER Enum hashCode==identity	true
+NOVEMBER Enum equals self	true
+NOVEMBER Comparable compareTo first	10
+NOVEMBER generic	NOVEMBER,10,10,true
+DECEMBER Enum name	DECEMBER
+DECEMBER Enum ordinal	11
+DECEMBER Enum toString	DECEMBER
+DECEMBER Enum hashCode==identity	true
+DECEMBER Enum equals self	true
+DECEMBER Comparable compareTo first	11
+DECEMBER generic	DECEMBER,11,11,true

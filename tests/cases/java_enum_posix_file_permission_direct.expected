@@ -1,0 +1,118 @@
+values	OWNER_READ,OWNER_WRITE,OWNER_EXECUTE,GROUP_READ,GROUP_WRITE,GROUP_EXECUTE,OTHERS_READ,OTHERS_WRITE,OTHERS_EXECUTE
+OWNER_READ name	OWNER_READ
+OWNER_READ ordinal	0
+OWNER_READ toString	OWNER_READ
+OWNER_READ equals self	true
+OWNER_READ equals first	true
+OWNER_READ == first	true
+OWNER_READ hashCode==identity	true
+OWNER_READ ##==hashCode	true
+OWNER_READ valueOf eq	true
+OWNER_READ match first	first
+OWNER_READ Any toString	OWNER_READ
+OWNER_READ Any ==	true
+OWNER_READ Any hashCode==identity	true
+OWNER_WRITE name	OWNER_WRITE
+OWNER_WRITE ordinal	1
+OWNER_WRITE toString	OWNER_WRITE
+OWNER_WRITE equals self	true
+OWNER_WRITE equals first	false
+OWNER_WRITE == first	false
+OWNER_WRITE hashCode==identity	true
+OWNER_WRITE ##==hashCode	true
+OWNER_WRITE valueOf eq	true
+OWNER_WRITE match first	other
+OWNER_WRITE Any toString	OWNER_WRITE
+OWNER_WRITE Any ==	true
+OWNER_WRITE Any hashCode==identity	true
+OWNER_EXECUTE name	OWNER_EXECUTE
+OWNER_EXECUTE ordinal	2
+OWNER_EXECUTE toString	OWNER_EXECUTE
+OWNER_EXECUTE equals self	true
+OWNER_EXECUTE equals first	false
+OWNER_EXECUTE == first	false
+OWNER_EXECUTE hashCode==identity	true
+OWNER_EXECUTE ##==hashCode	true
+OWNER_EXECUTE valueOf eq	true
+OWNER_EXECUTE match first	other
+OWNER_EXECUTE Any toString	OWNER_EXECUTE
+OWNER_EXECUTE Any ==	true
+OWNER_EXECUTE Any hashCode==identity	true
+GROUP_READ name	GROUP_READ
+GROUP_READ ordinal	3
+GROUP_READ toString	GROUP_READ
+GROUP_READ equals self	true
+GROUP_READ equals first	false
+GROUP_READ == first	false
+GROUP_READ hashCode==identity	true
+GROUP_READ ##==hashCode	true
+GROUP_READ valueOf eq	true
+GROUP_READ match first	other
+GROUP_READ Any toString	GROUP_READ
+GROUP_READ Any ==	true
+GROUP_READ Any hashCode==identity	true
+GROUP_WRITE name	GROUP_WRITE
+GROUP_WRITE ordinal	4
+GROUP_WRITE toString	GROUP_WRITE
+GROUP_WRITE equals self	true
+GROUP_WRITE equals first	false
+GROUP_WRITE == first	false
+GROUP_WRITE hashCode==identity	true
+GROUP_WRITE ##==hashCode	true
+GROUP_WRITE valueOf eq	true
+GROUP_WRITE match first	other
+GROUP_WRITE Any toString	GROUP_WRITE
+GROUP_WRITE Any ==	true
+GROUP_WRITE Any hashCode==identity	true
+GROUP_EXECUTE name	GROUP_EXECUTE
+GROUP_EXECUTE ordinal	5
+GROUP_EXECUTE toString	GROUP_EXECUTE
+GROUP_EXECUTE equals self	true
+GROUP_EXECUTE equals first	false
+GROUP_EXECUTE == first	false
+GROUP_EXECUTE hashCode==identity	true
+GROUP_EXECUTE ##==hashCode	true
+GROUP_EXECUTE valueOf eq	true
+GROUP_EXECUTE match first	other
+GROUP_EXECUTE Any toString	GROUP_EXECUTE
+GROUP_EXECUTE Any ==	true
+GROUP_EXECUTE Any hashCode==identity	true
+OTHERS_READ name	OTHERS_READ
+OTHERS_READ ordinal	6
+OTHERS_READ toString	OTHERS_READ
+OTHERS_READ equals self	true
+OTHERS_READ equals first	false
+OTHERS_READ == first	false
+OTHERS_READ hashCode==identity	true
+OTHERS_READ ##==hashCode	true
+OTHERS_READ valueOf eq	true
+OTHERS_READ match first	other
+OTHERS_READ Any toString	OTHERS_READ
+OTHERS_READ Any ==	true
+OTHERS_READ Any hashCode==identity	true
+OTHERS_WRITE name	OTHERS_WRITE
+OTHERS_WRITE ordinal	7
+OTHERS_WRITE toString	OTHERS_WRITE
+OTHERS_WRITE equals self	true
+OTHERS_WRITE equals first	false
+OTHERS_WRITE == first	false
+OTHERS_WRITE hashCode==identity	true
+OTHERS_WRITE ##==hashCode	true
+OTHERS_WRITE valueOf eq	true
+OTHERS_WRITE match first	other
+OTHERS_WRITE Any toString	OTHERS_WRITE
+OTHERS_WRITE Any ==	true
+OTHERS_WRITE Any hashCode==identity	true
+OTHERS_EXECUTE name	OTHERS_EXECUTE
+OTHERS_EXECUTE ordinal	8
+OTHERS_EXECUTE toString	OTHERS_EXECUTE
+OTHERS_EXECUTE equals self	true
+OTHERS_EXECUTE equals first	false
+OTHERS_EXECUTE == first	false
+OTHERS_EXECUTE hashCode==identity	true
+OTHERS_EXECUTE ##==hashCode	true
+OTHERS_EXECUTE valueOf eq	true
+OTHERS_EXECUTE match first	other
+OTHERS_EXECUTE Any toString	OTHERS_EXECUTE
+OTHERS_EXECUTE Any ==	true
+OTHERS_EXECUTE Any hashCode==identity	true

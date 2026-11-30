@@ -1,0 +1,1 @@
+../../../cases/java_enum_status_as_enum.scala

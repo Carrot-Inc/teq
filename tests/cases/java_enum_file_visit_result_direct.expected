@@ -1,0 +1,53 @@
+values	CONTINUE,TERMINATE,SKIP_SUBTREE,SKIP_SIBLINGS
+CONTINUE name	CONTINUE
+CONTINUE ordinal	0
+CONTINUE toString	CONTINUE
+CONTINUE equals self	true
+CONTINUE equals first	true
+CONTINUE == first	true
+CONTINUE hashCode==identity	true
+CONTINUE ##==hashCode	true
+CONTINUE valueOf eq	true
+CONTINUE match first	first
+CONTINUE Any toString	CONTINUE
+CONTINUE Any ==	true
+CONTINUE Any hashCode==identity	true
+TERMINATE name	TERMINATE
+TERMINATE ordinal	1
+TERMINATE toString	TERMINATE
+TERMINATE equals self	true
+TERMINATE equals first	false
+TERMINATE == first	false
+TERMINATE hashCode==identity	true
+TERMINATE ##==hashCode	true
+TERMINATE valueOf eq	true
+TERMINATE match first	other
+TERMINATE Any toString	TERMINATE
+TERMINATE Any ==	true
+TERMINATE Any hashCode==identity	true
+SKIP_SUBTREE name	SKIP_SUBTREE
+SKIP_SUBTREE ordinal	2
+SKIP_SUBTREE toString	SKIP_SUBTREE
+SKIP_SUBTREE equals self	true
+SKIP_SUBTREE equals first	false
+SKIP_SUBTREE == first	false
+SKIP_SUBTREE hashCode==identity	true
+SKIP_SUBTREE ##==hashCode	true
+SKIP_SUBTREE valueOf eq	true
+SKIP_SUBTREE match first	other
+SKIP_SUBTREE Any toString	SKIP_SUBTREE
+SKIP_SUBTREE Any ==	true
+SKIP_SUBTREE Any hashCode==identity	true
+SKIP_SIBLINGS name	SKIP_SIBLINGS
+SKIP_SIBLINGS ordinal	3
+SKIP_SIBLINGS toString	SKIP_SIBLINGS
+SKIP_SIBLINGS equals self	true
+SKIP_SIBLINGS equals first	false
+SKIP_SIBLINGS == first	false
+SKIP_SIBLINGS hashCode==identity	true
+SKIP_SIBLINGS ##==hashCode	true
+SKIP_SIBLINGS valueOf eq	true
+SKIP_SIBLINGS match first	other
+SKIP_SIBLINGS Any toString	SKIP_SIBLINGS
+SKIP_SIBLINGS Any ==	true
+SKIP_SIBLINGS Any hashCode==identity	true

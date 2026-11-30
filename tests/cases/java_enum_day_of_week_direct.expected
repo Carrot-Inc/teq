@@ -1,0 +1,92 @@
+values	MONDAY,TUESDAY,WEDNESDAY,THURSDAY,FRIDAY,SATURDAY,SUNDAY
+MONDAY name	MONDAY
+MONDAY ordinal	0
+MONDAY toString	MONDAY
+MONDAY equals self	true
+MONDAY equals first	true
+MONDAY == first	true
+MONDAY hashCode==identity	true
+MONDAY ##==hashCode	true
+MONDAY valueOf eq	true
+MONDAY match first	first
+MONDAY Any toString	MONDAY
+MONDAY Any ==	true
+MONDAY Any hashCode==identity	true
+TUESDAY name	TUESDAY
+TUESDAY ordinal	1
+TUESDAY toString	TUESDAY
+TUESDAY equals self	true
+TUESDAY equals first	false
+TUESDAY == first	false
+TUESDAY hashCode==identity	true
+TUESDAY ##==hashCode	true
+TUESDAY valueOf eq	true
+TUESDAY match first	other
+TUESDAY Any toString	TUESDAY
+TUESDAY Any ==	true
+TUESDAY Any hashCode==identity	true
+WEDNESDAY name	WEDNESDAY
+WEDNESDAY ordinal	2
+WEDNESDAY toString	WEDNESDAY
+WEDNESDAY equals self	true
+WEDNESDAY equals first	false
+WEDNESDAY == first	false
+WEDNESDAY hashCode==identity	true
+WEDNESDAY ##==hashCode	true
+WEDNESDAY valueOf eq	true
+WEDNESDAY match first	other
+WEDNESDAY Any toString	WEDNESDAY
+WEDNESDAY Any ==	true
+WEDNESDAY Any hashCode==identity	true
+THURSDAY name	THURSDAY
+THURSDAY ordinal	3
+THURSDAY toString	THURSDAY
+THURSDAY equals self	true
+THURSDAY equals first	false
+THURSDAY == first	false
+THURSDAY hashCode==identity	true
+THURSDAY ##==hashCode	true
+THURSDAY valueOf eq	true
+THURSDAY match first	other
+THURSDAY Any toString	THURSDAY
+THURSDAY Any ==	true
+THURSDAY Any hashCode==identity	true
+FRIDAY name	FRIDAY
+FRIDAY ordinal	4
+FRIDAY toString	FRIDAY
+FRIDAY equals self	true
+FRIDAY equals first	false
+FRIDAY == first	false
+FRIDAY hashCode==identity	true
+FRIDAY ##==hashCode	true
+FRIDAY valueOf eq	true
+FRIDAY match first	other
+FRIDAY Any toString	FRIDAY
+FRIDAY Any ==	true
+FRIDAY Any hashCode==identity	true
+SATURDAY name	SATURDAY
+SATURDAY ordinal	5
+SATURDAY toString	SATURDAY
+SATURDAY equals self	true
+SATURDAY equals first	false
+SATURDAY == first	false
+SATURDAY hashCode==identity	true
+SATURDAY ##==hashCode	true
+SATURDAY valueOf eq	true
+SATURDAY match first	other
+SATURDAY Any toString	SATURDAY
+SATURDAY Any ==	true
+SATURDAY Any hashCode==identity	true
+SUNDAY name	SUNDAY
+SUNDAY ordinal	6
+SUNDAY toString	SUNDAY
+SUNDAY equals self	true
+SUNDAY equals first	false
+SUNDAY == first	false
+SUNDAY hashCode==identity	true
+SUNDAY ##==hashCode	true
+SUNDAY valueOf eq	true
+SUNDAY match first	other
+SUNDAY Any toString	SUNDAY
+SUNDAY Any ==	true
+SUNDAY Any hashCode==identity	true

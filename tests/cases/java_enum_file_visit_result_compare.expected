@@ -1,0 +1,4 @@
+CONTINUE compareTo first	0
+TERMINATE compareTo first	1
+SKIP_SUBTREE compareTo first	2
+SKIP_SIBLINGS compareTo first	3

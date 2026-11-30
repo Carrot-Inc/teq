@@ -1,0 +1,56 @@
+UP Enum name	UP
+UP Enum ordinal	0
+UP Enum toString	UP
+UP Enum hashCode==identity	true
+UP Enum equals self	true
+UP Comparable compareTo first	0
+UP generic	UP,0,0,true
+DOWN Enum name	DOWN
+DOWN Enum ordinal	1
+DOWN Enum toString	DOWN
+DOWN Enum hashCode==identity	true
+DOWN Enum equals self	true
+DOWN Comparable compareTo first	1
+DOWN generic	DOWN,1,1,true
+CEILING Enum name	CEILING
+CEILING Enum ordinal	2
+CEILING Enum toString	CEILING
+CEILING Enum hashCode==identity	true
+CEILING Enum equals self	true
+CEILING Comparable compareTo first	2
+CEILING generic	CEILING,2,2,true
+FLOOR Enum name	FLOOR
+FLOOR Enum ordinal	3
+FLOOR Enum toString	FLOOR
+FLOOR Enum hashCode==identity	true
+FLOOR Enum equals self	true
+FLOOR Comparable compareTo first	3
+FLOOR generic	FLOOR,3,3,true
+HALF_UP Enum name	HALF_UP
+HALF_UP Enum ordinal	4
+HALF_UP Enum toString	HALF_UP
+HALF_UP Enum hashCode==identity	true
+HALF_UP Enum equals self	true
+HALF_UP Comparable compareTo first	4
+HALF_UP generic	HALF_UP,4,4,true
+HALF_DOWN Enum name	HALF_DOWN
+HALF_DOWN Enum ordinal	5
+HALF_DOWN Enum toString	HALF_DOWN
+HALF_DOWN Enum hashCode==identity	true
+HALF_DOWN Enum equals self	true
+HALF_DOWN Comparable compareTo first	5
+HALF_DOWN generic	HALF_DOWN,5,5,true
+HALF_EVEN Enum name	HALF_EVEN
+HALF_EVEN Enum ordinal	6
+HALF_EVEN Enum toString	HALF_EVEN
+HALF_EVEN Enum hashCode==identity	true
+HALF_EVEN Enum equals self	true
+HALF_EVEN Comparable compareTo first	6
+HALF_EVEN generic	HALF_EVEN,6,6,true
+UNNECESSARY Enum name	UNNECESSARY
+UNNECESSARY Enum ordinal	7
+UNNECESSARY Enum toString	UNNECESSARY
+UNNECESSARY Enum hashCode==identity	true
+UNNECESSARY Enum equals self	true
+UNNECESSARY Comparable compareTo first	7
+UNNECESSARY generic	UNNECESSARY,7,7,true

@@ -1,0 +1,21 @@
+CONCURRENT Enum name	CONCURRENT
+CONCURRENT Enum ordinal	0
+CONCURRENT Enum toString	CONCURRENT
+CONCURRENT Enum hashCode==identity	true
+CONCURRENT Enum equals self	true
+CONCURRENT Comparable compareTo first	0
+CONCURRENT generic	CONCURRENT,0,0,true
+UNORDERED Enum name	UNORDERED
+UNORDERED Enum ordinal	1
+UNORDERED Enum toString	UNORDERED
+UNORDERED Enum hashCode==identity	true
+UNORDERED Enum equals self	true
+UNORDERED Comparable compareTo first	1
+UNORDERED generic	UNORDERED,1,1,true
+IDENTITY_FINISH Enum name	IDENTITY_FINISH
+IDENTITY_FINISH Enum ordinal	2
+IDENTITY_FINISH Enum toString	IDENTITY_FINISH
+IDENTITY_FINISH Enum hashCode==identity	true
+IDENTITY_FINISH Enum equals self	true
+IDENTITY_FINISH Comparable compareTo first	2
+IDENTITY_FINISH generic	IDENTITY_FINISH,2,2,true

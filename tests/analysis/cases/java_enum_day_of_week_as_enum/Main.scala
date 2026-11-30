@@ -1,0 +1,1 @@
+../../../cases/java_enum_day_of_week_as_enum.scala

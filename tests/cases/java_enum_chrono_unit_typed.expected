@@ -1,0 +1,112 @@
+NANOS Enum name	NANOS
+NANOS Enum ordinal	0
+NANOS Enum toString	Nanos
+NANOS Enum hashCode==identity	true
+NANOS Enum equals self	true
+NANOS Comparable compareTo first	0
+NANOS generic	NANOS,0,0,true
+MICROS Enum name	MICROS
+MICROS Enum ordinal	1
+MICROS Enum toString	Micros
+MICROS Enum hashCode==identity	true
+MICROS Enum equals self	true
+MICROS Comparable compareTo first	1
+MICROS generic	MICROS,1,1,true
+MILLIS Enum name	MILLIS
+MILLIS Enum ordinal	2
+MILLIS Enum toString	Millis
+MILLIS Enum hashCode==identity	true
+MILLIS Enum equals self	true
+MILLIS Comparable compareTo first	2
+MILLIS generic	MILLIS,2,2,true
+SECONDS Enum name	SECONDS
+SECONDS Enum ordinal	3
+SECONDS Enum toString	Seconds
+SECONDS Enum hashCode==identity	true
+SECONDS Enum equals self	true
+SECONDS Comparable compareTo first	3
+SECONDS generic	SECONDS,3,3,true
+MINUTES Enum name	MINUTES
+MINUTES Enum ordinal	4
+MINUTES Enum toString	Minutes
+MINUTES Enum hashCode==identity	true
+MINUTES Enum equals self	true
+MINUTES Comparable compareTo first	4
+MINUTES generic	MINUTES,4,4,true
+HOURS Enum name	HOURS
+HOURS Enum ordinal	5
+HOURS Enum toString	Hours
+HOURS Enum hashCode==identity	true
+HOURS Enum equals self	true
+HOURS Comparable compareTo first	5
+HOURS generic	HOURS,5,5,true
+HALF_DAYS Enum name	HALF_DAYS
+HALF_DAYS Enum ordinal	6
+HALF_DAYS Enum toString	HalfDays
+HALF_DAYS Enum hashCode==identity	true
+HALF_DAYS Enum equals self	true
+HALF_DAYS Comparable compareTo first	6
+HALF_DAYS generic	HALF_DAYS,6,6,true
+DAYS Enum name	DAYS
+DAYS Enum ordinal	7
+DAYS Enum toString	Days
+DAYS Enum hashCode==identity	true
+DAYS Enum equals self	true
+DAYS Comparable compareTo first	7
+DAYS generic	DAYS,7,7,true
+WEEKS Enum name	WEEKS
+WEEKS Enum ordinal	8
+WEEKS Enum toString	Weeks
+WEEKS Enum hashCode==identity	true
+WEEKS Enum equals self	true
+WEEKS Comparable compareTo first	8
+WEEKS generic	WEEKS,8,8,true
+MONTHS Enum name	MONTHS
+MONTHS Enum ordinal	9
+MONTHS Enum toString	Months
+MONTHS Enum hashCode==identity	true
+MONTHS Enum equals self	true
+MONTHS Comparable compareTo first	9
+MONTHS generic	MONTHS,9,9,true
+YEARS Enum name	YEARS
+YEARS Enum ordinal	10
+YEARS Enum toString	Years
+YEARS Enum hashCode==identity	true
+YEARS Enum equals self	true
+YEARS Comparable compareTo first	10
+YEARS generic	YEARS,10,10,true
+DECADES Enum name	DECADES
+DECADES Enum ordinal	11
+DECADES Enum toString	Decades
+DECADES Enum hashCode==identity	true
+DECADES Enum equals self	true
+DECADES Comparable compareTo first	11
+DECADES generic	DECADES,11,11,true
+CENTURIES Enum name	CENTURIES
+CENTURIES Enum ordinal	12
+CENTURIES Enum toString	Centuries
+CENTURIES Enum hashCode==identity	true
+CENTURIES Enum equals self	true
+CENTURIES Comparable compareTo first	12
+CENTURIES generic	CENTURIES,12,12,true
+MILLENNIA Enum name	MILLENNIA
+MILLENNIA Enum ordinal	13
+MILLENNIA Enum toString	Millennia
+MILLENNIA Enum hashCode==identity	true
+MILLENNIA Enum equals self	true
+MILLENNIA Comparable compareTo first	13
+MILLENNIA generic	MILLENNIA,13,13,true
+ERAS Enum name	ERAS
+ERAS Enum ordinal	14
+ERAS Enum toString	Eras
+ERAS Enum hashCode==identity	true
+ERAS Enum equals self	true
+ERAS Comparable compareTo first	14
+ERAS generic	ERAS,14,14,true
+FOREVER Enum name	FOREVER
+FOREVER Enum ordinal	15
+FOREVER Enum toString	Forever
+FOREVER Enum hashCode==identity	true
+FOREVER Enum equals self	true
+FOREVER Comparable compareTo first	15
+FOREVER generic	FOREVER,15,15,true

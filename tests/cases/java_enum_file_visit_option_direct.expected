@@ -1,0 +1,14 @@
+values	FOLLOW_LINKS
+FOLLOW_LINKS name	FOLLOW_LINKS
+FOLLOW_LINKS ordinal	0
+FOLLOW_LINKS toString	FOLLOW_LINKS
+FOLLOW_LINKS equals self	true
+FOLLOW_LINKS equals first	true
+FOLLOW_LINKS == first	true
+FOLLOW_LINKS hashCode==identity	true
+FOLLOW_LINKS ##==hashCode	true
+FOLLOW_LINKS valueOf eq	true
+FOLLOW_LINKS match first	first
+FOLLOW_LINKS Any toString	FOLLOW_LINKS
+FOLLOW_LINKS Any ==	true
+FOLLOW_LINKS Any hashCode==identity	true

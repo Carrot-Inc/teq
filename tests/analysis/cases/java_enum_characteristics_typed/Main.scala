@@ -1,0 +1,1 @@
+../../../cases/java_enum_characteristics_typed.scala

@@ -1,0 +1,40 @@
+values	A,B,C
+A name	A
+A ordinal	0
+A toString	A
+A equals self	true
+A equals first	true
+A == first	true
+A hashCode==identity	true
+A ##==hashCode	true
+A valueOf eq	true
+A match first	first
+A Any toString	A
+A Any ==	true
+A Any hashCode==identity	true
+B name	B
+B ordinal	1
+B toString	B
+B equals self	true
+B equals first	false
+B == first	false
+B hashCode==identity	true
+B ##==hashCode	true
+B valueOf eq	true
+B match first	other
+B Any toString	B
+B Any ==	true
+B Any hashCode==identity	true
+C name	C
+C ordinal	2
+C toString	C
+C equals self	true
+C equals first	false
+C == first	false
+C hashCode==identity	true
+C ##==hashCode	true
+C valueOf eq	true
+C match first	other
+C Any toString	C
+C Any ==	true
+C Any hashCode==identity	true

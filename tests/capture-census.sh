@@ -95,16 +95,15 @@ for src in tests/cases/*.scala tests/cases/*/ tests/split/*/; do
   src=${src%/}
   name=$(basename "$src" .scala)
   flags=$(grep -h -o '^// teq: .*' "$src" "$src"/*.scala 2> /dev/null | head -1 | sed 's|^// teq: ||')
-  jars_of "$src"
+  case " $flags " in
+    *" --target interp "*) left+=("$name (interpreter)"); continue ;;
+    *" --target jvm "*) mode=(compiler build --target jvm); jars_of "$src" jvm ;;
+    *) mode=(compiler check); jars_of "$src" ;;
+  esac
   if [ -n "$JARS_MISSING" ]; then
     left+=("$name (jars)")
     continue
   fi
-  case " $flags " in
-    *" --target interp "*) left+=("$name (interpreter)"); continue ;;
-    *" --target jvm "*) mode=(compiler build --target jvm) ;;
-    *) mode=(compiler check) ;;
-  esac
   kept=()
   for f in $flags; do
     case $f in --target | jvm | js | --all-mains) ;; *) kept+=("$f") ;; esac

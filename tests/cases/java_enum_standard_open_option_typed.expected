@@ -1,0 +1,70 @@
+READ Enum name	READ
+READ Enum ordinal	0
+READ Enum toString	READ
+READ Enum hashCode==identity	true
+READ Enum equals self	true
+READ Comparable compareTo first	0
+READ generic	READ,0,0,true
+WRITE Enum name	WRITE
+WRITE Enum ordinal	1
+WRITE Enum toString	WRITE
+WRITE Enum hashCode==identity	true
+WRITE Enum equals self	true
+WRITE Comparable compareTo first	1
+WRITE generic	WRITE,1,1,true
+APPEND Enum name	APPEND
+APPEND Enum ordinal	2
+APPEND Enum toString	APPEND
+APPEND Enum hashCode==identity	true
+APPEND Enum equals self	true
+APPEND Comparable compareTo first	2
+APPEND generic	APPEND,2,2,true
+TRUNCATE_EXISTING Enum name	TRUNCATE_EXISTING
+TRUNCATE_EXISTING Enum ordinal	3
+TRUNCATE_EXISTING Enum toString	TRUNCATE_EXISTING
+TRUNCATE_EXISTING Enum hashCode==identity	true
+TRUNCATE_EXISTING Enum equals self	true
+TRUNCATE_EXISTING Comparable compareTo first	3
+TRUNCATE_EXISTING generic	TRUNCATE_EXISTING,3,3,true
+CREATE Enum name	CREATE
+CREATE Enum ordinal	4
+CREATE Enum toString	CREATE
+CREATE Enum hashCode==identity	true
+CREATE Enum equals self	true
+CREATE Comparable compareTo first	4
+CREATE generic	CREATE,4,4,true
+CREATE_NEW Enum name	CREATE_NEW
+CREATE_NEW Enum ordinal	5
+CREATE_NEW Enum toString	CREATE_NEW
+CREATE_NEW Enum hashCode==identity	true
+CREATE_NEW Enum equals self	true
+CREATE_NEW Comparable compareTo first	5
+CREATE_NEW generic	CREATE_NEW,5,5,true
+DELETE_ON_CLOSE Enum name	DELETE_ON_CLOSE
+DELETE_ON_CLOSE Enum ordinal	6
+DELETE_ON_CLOSE Enum toString	DELETE_ON_CLOSE
+DELETE_ON_CLOSE Enum hashCode==identity	true
+DELETE_ON_CLOSE Enum equals self	true
+DELETE_ON_CLOSE Comparable compareTo first	6
+DELETE_ON_CLOSE generic	DELETE_ON_CLOSE,6,6,true
+SPARSE Enum name	SPARSE
+SPARSE Enum ordinal	7
+SPARSE Enum toString	SPARSE
+SPARSE Enum hashCode==identity	true
+SPARSE Enum equals self	true
+SPARSE Comparable compareTo first	7
+SPARSE generic	SPARSE,7,7,true
+SYNC Enum name	SYNC
+SYNC Enum ordinal	8
+SYNC Enum toString	SYNC
+SYNC Enum hashCode==identity	true
+SYNC Enum equals self	true
+SYNC Comparable compareTo first	8
+SYNC generic	SYNC,8,8,true
+DSYNC Enum name	DSYNC
+DSYNC Enum ordinal	9
+DSYNC Enum toString	DSYNC
+DSYNC Enum hashCode==identity	true
+DSYNC Enum equals self	true
+DSYNC Comparable compareTo first	9
+DSYNC generic	DSYNC,9,9,true

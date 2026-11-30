@@ -1,0 +1,1 @@
+../../../cases/java_enum_own_declaring.scala

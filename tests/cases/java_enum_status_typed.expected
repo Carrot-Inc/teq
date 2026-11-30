@@ -1,0 +1,49 @@
+Success Enum name	Success
+Success Enum ordinal	0
+Success Enum toString	Success
+Success Enum hashCode==identity	true
+Success Enum equals self	true
+Success Comparable compareTo first	0
+Success generic	Success,0,0,true
+Error Enum name	Error
+Error Enum ordinal	1
+Error Enum toString	Error
+Error Enum hashCode==identity	true
+Error Enum equals self	true
+Error Comparable compareTo first	1
+Error generic	Error,1,1,true
+Failure Enum name	Failure
+Failure Enum ordinal	2
+Failure Enum toString	Failure
+Failure Enum hashCode==identity	true
+Failure Enum equals self	true
+Failure Comparable compareTo first	2
+Failure generic	Failure,2,2,true
+Skipped Enum name	Skipped
+Skipped Enum ordinal	3
+Skipped Enum toString	Skipped
+Skipped Enum hashCode==identity	true
+Skipped Enum equals self	true
+Skipped Comparable compareTo first	3
+Skipped generic	Skipped,3,3,true
+Ignored Enum name	Ignored
+Ignored Enum ordinal	4
+Ignored Enum toString	Ignored
+Ignored Enum hashCode==identity	true
+Ignored Enum equals self	true
+Ignored Comparable compareTo first	4
+Ignored generic	Ignored,4,4,true
+Canceled Enum name	Canceled
+Canceled Enum ordinal	5
+Canceled Enum toString	Canceled
+Canceled Enum hashCode==identity	true
+Canceled Enum equals self	true
+Canceled Comparable compareTo first	5
+Canceled generic	Canceled,5,5,true
+Pending Enum name	Pending
+Pending Enum ordinal	6
+Pending Enum toString	Pending
+Pending Enum hashCode==identity	true
+Pending Enum equals self	true
+Pending Comparable compareTo first	6
+Pending generic	Pending,6,6,true

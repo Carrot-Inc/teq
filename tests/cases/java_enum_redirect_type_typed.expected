@@ -1,0 +1,35 @@
+PIPE Enum name	PIPE
+PIPE Enum ordinal	0
+PIPE Enum toString	PIPE
+PIPE Enum hashCode==identity	true
+PIPE Enum equals self	true
+PIPE Comparable compareTo first	0
+PIPE generic	PIPE,0,0,true
+INHERIT Enum name	INHERIT
+INHERIT Enum ordinal	1
+INHERIT Enum toString	INHERIT
+INHERIT Enum hashCode==identity	true
+INHERIT Enum equals self	true
+INHERIT Comparable compareTo first	1
+INHERIT generic	INHERIT,1,1,true
+READ Enum name	READ
+READ Enum ordinal	2
+READ Enum toString	READ
+READ Enum hashCode==identity	true
+READ Enum equals self	true
+READ Comparable compareTo first	2
+READ generic	READ,2,2,true
+WRITE Enum name	WRITE
+WRITE Enum ordinal	3
+WRITE Enum toString	WRITE
+WRITE Enum hashCode==identity	true
+WRITE Enum equals self	true
+WRITE Comparable compareTo first	3
+WRITE generic	WRITE,3,3,true
+APPEND Enum name	APPEND
+APPEND Enum ordinal	4
+APPEND Enum toString	APPEND
+APPEND Enum hashCode==identity	true
+APPEND Enum equals self	true
+APPEND Comparable compareTo first	4
+APPEND generic	APPEND,4,4,true

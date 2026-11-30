@@ -112,6 +112,11 @@ jar_covariant_factory_bridge	output
 jar_signed_extension_macro	compile
 java_atomics	compile
 java_byte_short_constants	compile
+java_enum_rounding_mode_as_enum	compile
+java_enum_rounding_mode_compare	compile
+java_enum_rounding_mode_declaring	compile
+java_enum_rounding_mode_typed	compile
+java_enum_serializable	compile
 java_stand_ins	compile
 java_tree_map	output
 java_tree_map_views	output

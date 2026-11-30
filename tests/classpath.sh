@@ -122,7 +122,7 @@ for src in tests/classpath/jvm/*.scala tests/classpath/jvm/*/; do
       continue
     fi
   fi
-  jars_of "$src"
+  jars_of "$src" jvm
   if [ -n "$JARS_MISSING" ]; then
     echo "skip $src: not in the coursier cache:$JARS_MISSING"
     skipped=$((skipped + 1))
@@ -233,23 +233,26 @@ for src in tests/classpath/js/*.scala tests/classpath/js/*/; do
       continue
     fi
   fi
-  jars_of "$src"
+  why=
+  modes=$(grep -h -o '^// std: .*' "$src" "$src"/*.scala 2> /dev/null | head -1 | sed 's|^// std: ||')
+  flags=$(grep -h -o '^// teq: .*' "$src" "$src"/*.scala 2> /dev/null | head -1 | sed 's|^// teq: ||')
+  targets=$(grep -h -o '^// targets: .*' "$src" "$src"/*.scala 2> /dev/null | head -1 | sed 's|^// targets: ||')
+  case " $targets " in
+    *" jvm "*) jars_of "$src" jvm ;;
+    *) jars_of "$src" ;;
+  esac
   if [ -n "$JARS_MISSING" ]; then
     echo "skip $src: not in the coursier cache:$JARS_MISSING"
     skipped=$((skipped + 1))
     pending_skip "js/$name" "not in the coursier cache:$JARS_MISSING"
     continue
   fi
-  why=
-  modes=$(grep -h -o '^// std: .*' "$src" "$src"/*.scala 2> /dev/null | head -1 | sed 's|^// std: ||')
-  flags=$(grep -h -o '^// teq: .*' "$src" "$src"/*.scala 2> /dev/null | head -1 | sed 's|^// teq: ||')
-  targets=$(grep -h -o '^// targets: .*' "$src" "$src"/*.scala 2> /dev/null | head -1 | sed 's|^// targets: ||')
   for target in ${targets:-js}; do
   target_modes=${modes:-lean}
   [ "$target" = jvm ] && target_modes=link
   for mode in $target_modes; do
     std_flag=--std=$mode
-    cp=$JARS_CP
+    cp=$JARS_COMMON_CP
     if [ "$target" = jvm ]; then
       std_flag=
       cp=$(with_scala_library "$(with_fixture_classes "$JARS_CP")")

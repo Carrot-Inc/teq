@@ -101,25 +101,42 @@ fi
 
 # The projects of each case, in their order: a module case's modules, a plain case itself.
 projects=()
+source_dirs=()
 case_projects() for d in "$@"; do
   c=$(basename "$d")
   found=0
   for m in a b c main; do
     if [ -d "$d/$m" ]; then
       projects+=("${c}_$m")
+      source_dirs+=("$d/$m")
       found=1
     fi
   done
-  [ $found = 0 ] && projects+=("$c")
+  if [ $found = 0 ]; then
+    projects+=("$c")
+    source_dirs+=("$d")
+  fi
 done
 for d in "${skipped[@]}"; do
   case_projects "$d"
   for p in "${projects[@]}"; do echo "$p $c"; done >> "$out/skipped"
   projects=()
+  source_dirs=()
 done
 case_projects "${cases[@]}"
 
+# The JVM oracle and teq read a case's JVM dependencies on the same class path.
+. tests/support/jars.sh
+settings=()
+for i in "${!projects[@]}"; do
+  while IFS=: read -r group artifact version; do
+    settings+=("LocalProject(\"${projects[i]}\") / libraryDependencies += \"$group\" % \"$artifact\" % \"$version\"")
+  done < <(dependency_coordinates "${source_dirs[i]}")
+done
 commands=""
+if (( ${#settings[@]} )); then
+  commands="; set Seq($(IFS=,; echo "${settings[*]}"))"
+fi
 for p in "${projects[@]}"; do
   commands="$commands; $p/analysisScalac; $p/analysisTeq"
 done

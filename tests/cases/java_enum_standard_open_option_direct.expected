@@ -1,0 +1,131 @@
+values	READ,WRITE,APPEND,TRUNCATE_EXISTING,CREATE,CREATE_NEW,DELETE_ON_CLOSE,SPARSE,SYNC,DSYNC
+READ name	READ
+READ ordinal	0
+READ toString	READ
+READ equals self	true
+READ equals first	true
+READ == first	true
+READ hashCode==identity	true
+READ ##==hashCode	true
+READ valueOf eq	true
+READ match first	first
+READ Any toString	READ
+READ Any ==	true
+READ Any hashCode==identity	true
+WRITE name	WRITE
+WRITE ordinal	1
+WRITE toString	WRITE
+WRITE equals self	true
+WRITE equals first	false
+WRITE == first	false
+WRITE hashCode==identity	true
+WRITE ##==hashCode	true
+WRITE valueOf eq	true
+WRITE match first	other
+WRITE Any toString	WRITE
+WRITE Any ==	true
+WRITE Any hashCode==identity	true
+APPEND name	APPEND
+APPEND ordinal	2
+APPEND toString	APPEND
+APPEND equals self	true
+APPEND equals first	false
+APPEND == first	false
+APPEND hashCode==identity	true
+APPEND ##==hashCode	true
+APPEND valueOf eq	true
+APPEND match first	other
+APPEND Any toString	APPEND
+APPEND Any ==	true
+APPEND Any hashCode==identity	true
+TRUNCATE_EXISTING name	TRUNCATE_EXISTING
+TRUNCATE_EXISTING ordinal	3
+TRUNCATE_EXISTING toString	TRUNCATE_EXISTING
+TRUNCATE_EXISTING equals self	true
+TRUNCATE_EXISTING equals first	false
+TRUNCATE_EXISTING == first	false
+TRUNCATE_EXISTING hashCode==identity	true
+TRUNCATE_EXISTING ##==hashCode	true
+TRUNCATE_EXISTING valueOf eq	true
+TRUNCATE_EXISTING match first	other
+TRUNCATE_EXISTING Any toString	TRUNCATE_EXISTING
+TRUNCATE_EXISTING Any ==	true
+TRUNCATE_EXISTING Any hashCode==identity	true
+CREATE name	CREATE
+CREATE ordinal	4
+CREATE toString	CREATE
+CREATE equals self	true
+CREATE equals first	false
+CREATE == first	false
+CREATE hashCode==identity	true
+CREATE ##==hashCode	true
+CREATE valueOf eq	true
+CREATE match first	other
+CREATE Any toString	CREATE
+CREATE Any ==	true
+CREATE Any hashCode==identity	true
+CREATE_NEW name	CREATE_NEW
+CREATE_NEW ordinal	5
+CREATE_NEW toString	CREATE_NEW
+CREATE_NEW equals self	true
+CREATE_NEW equals first	false
+CREATE_NEW == first	false
+CREATE_NEW hashCode==identity	true
+CREATE_NEW ##==hashCode	true
+CREATE_NEW valueOf eq	true
+CREATE_NEW match first	other
+CREATE_NEW Any toString	CREATE_NEW
+CREATE_NEW Any ==	true
+CREATE_NEW Any hashCode==identity	true
+DELETE_ON_CLOSE name	DELETE_ON_CLOSE
+DELETE_ON_CLOSE ordinal	6
+DELETE_ON_CLOSE toString	DELETE_ON_CLOSE
+DELETE_ON_CLOSE equals self	true
+DELETE_ON_CLOSE equals first	false
+DELETE_ON_CLOSE == first	false
+DELETE_ON_CLOSE hashCode==identity	true
+DELETE_ON_CLOSE ##==hashCode	true
+DELETE_ON_CLOSE valueOf eq	true
+DELETE_ON_CLOSE match first	other
+DELETE_ON_CLOSE Any toString	DELETE_ON_CLOSE
+DELETE_ON_CLOSE Any ==	true
+DELETE_ON_CLOSE Any hashCode==identity	true
+SPARSE name	SPARSE
+SPARSE ordinal	7
+SPARSE toString	SPARSE
+SPARSE equals self	true
+SPARSE equals first	false
+SPARSE == first	false
+SPARSE hashCode==identity	true
+SPARSE ##==hashCode	true
+SPARSE valueOf eq	true
+SPARSE match first	other
+SPARSE Any toString	SPARSE
+SPARSE Any ==	true
+SPARSE Any hashCode==identity	true
+SYNC name	SYNC
+SYNC ordinal	8
+SYNC toString	SYNC
+SYNC equals self	true
+SYNC equals first	false
+SYNC == first	false
+SYNC hashCode==identity	true
+SYNC ##==hashCode	true
+SYNC valueOf eq	true
+SYNC match first	other
+SYNC Any toString	SYNC
+SYNC Any ==	true
+SYNC Any hashCode==identity	true
+DSYNC name	DSYNC
+DSYNC ordinal	9
+DSYNC toString	DSYNC
+DSYNC equals self	true
+DSYNC equals first	false
+DSYNC == first	false
+DSYNC hashCode==identity	true
+DSYNC ##==hashCode	true
+DSYNC valueOf eq	true
+DSYNC match first	other
+DSYNC Any toString	DSYNC
+DSYNC Any ==	true
+DSYNC Any hashCode==identity	true

@@ -1,0 +1,21 @@
+REPLACE_EXISTING Enum name	REPLACE_EXISTING
+REPLACE_EXISTING Enum ordinal	0
+REPLACE_EXISTING Enum toString	REPLACE_EXISTING
+REPLACE_EXISTING Enum hashCode==identity	true
+REPLACE_EXISTING Enum equals self	true
+REPLACE_EXISTING Comparable compareTo first	0
+REPLACE_EXISTING generic	REPLACE_EXISTING,0,0,true
+COPY_ATTRIBUTES Enum name	COPY_ATTRIBUTES
+COPY_ATTRIBUTES Enum ordinal	1
+COPY_ATTRIBUTES Enum toString	COPY_ATTRIBUTES
+COPY_ATTRIBUTES Enum hashCode==identity	true
+COPY_ATTRIBUTES Enum equals self	true
+COPY_ATTRIBUTES Comparable compareTo first	1
+COPY_ATTRIBUTES generic	COPY_ATTRIBUTES,1,1,true
+ATOMIC_MOVE Enum name	ATOMIC_MOVE
+ATOMIC_MOVE Enum ordinal	2
+ATOMIC_MOVE Enum toString	ATOMIC_MOVE
+ATOMIC_MOVE Enum hashCode==identity	true
+ATOMIC_MOVE Enum equals self	true
+ATOMIC_MOVE Comparable compareTo first	2
+ATOMIC_MOVE generic	ATOMIC_MOVE,2,2,true

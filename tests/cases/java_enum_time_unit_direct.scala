@@ -1,0 +1,25 @@
+// java.util.concurrent.TimeUnit constants read directly and through Any, including their identity hash.
+object Main:
+  def check(label: String, v: java.util.concurrent.TimeUnit): Unit =
+    println(label + " name\t" + (v.name()))
+    println(label + " ordinal\t" + (v.ordinal()))
+    println(label + " toString\t" + (v.toString))
+    println(label + " equals self\t" + (v.equals(v)))
+    println(label + " equals first\t" + (v.equals(java.util.concurrent.TimeUnit.NANOSECONDS)))
+    println(label + " == first\t" + (v == java.util.concurrent.TimeUnit.NANOSECONDS))
+    println(label + " hashCode==identity\t" + (v.hashCode() == System.identityHashCode(v)))
+    println(label + " ##==hashCode\t" + (v.## == v.hashCode()))
+    println(label + " valueOf eq\t" + (java.util.concurrent.TimeUnit.valueOf(label) eq v))
+    println(label + " match first\t" + (v match { case java.util.concurrent.TimeUnit.NANOSECONDS => "first"; case _ => "other" }))
+    println(label + " Any toString\t" + ((v: Any).toString))
+    println(label + " Any ==\t" + ((v: Any) == (v: Any)))
+    println(label + " Any hashCode==identity\t" + ((v: Any).hashCode == System.identityHashCode(v)))
+  def main(args: Array[String]): Unit =
+    println("values\t" + java.util.concurrent.TimeUnit.values().map(_.name()).mkString(","))
+    check("NANOSECONDS", java.util.concurrent.TimeUnit.NANOSECONDS)
+    check("MICROSECONDS", java.util.concurrent.TimeUnit.MICROSECONDS)
+    check("MILLISECONDS", java.util.concurrent.TimeUnit.MILLISECONDS)
+    check("SECONDS", java.util.concurrent.TimeUnit.SECONDS)
+    check("MINUTES", java.util.concurrent.TimeUnit.MINUTES)
+    check("HOURS", java.util.concurrent.TimeUnit.HOURS)
+    check("DAYS", java.util.concurrent.TimeUnit.DAYS)

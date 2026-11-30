@@ -1,0 +1,14 @@
+values	NOFOLLOW_LINKS
+NOFOLLOW_LINKS name	NOFOLLOW_LINKS
+NOFOLLOW_LINKS ordinal	0
+NOFOLLOW_LINKS toString	NOFOLLOW_LINKS
+NOFOLLOW_LINKS equals self	true
+NOFOLLOW_LINKS equals first	true
+NOFOLLOW_LINKS == first	true
+NOFOLLOW_LINKS hashCode==identity	true
+NOFOLLOW_LINKS ##==hashCode	true
+NOFOLLOW_LINKS valueOf eq	true
+NOFOLLOW_LINKS match first	first
+NOFOLLOW_LINKS Any toString	NOFOLLOW_LINKS
+NOFOLLOW_LINKS Any ==	true
+NOFOLLOW_LINKS Any hashCode==identity	true

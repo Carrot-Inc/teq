@@ -466,7 +466,7 @@ fi
 # jar's bytes, and the jar printing what scalac's prints.
 one_jar() {
   local name=$1 want=$2 trials=$3 counts=${4:-"2 4 8"} t i said
-  jars_of tests/workers/$name
+  jars_of tests/workers/$name jvm
   if [ -n "$JARS_MISSING" ]; then
     not_run "$name" "not in the coursier cache:$JARS_MISSING"
     return
@@ -588,7 +588,7 @@ fi
 # A local enum's name in the message of its `fromOrdinal` is kept by the enum's class (`Program::local_enum_names`), a
 # class of a block: the merge numbers the class again, and the JVM's companion reads the name by the new number at
 # every count (dotty's `enumClass.fullName`, under the file's object).
-jars_of tests/workers/local_enum_lookup_message.scala
+jars_of tests/workers/local_enum_lookup_message.scala jvm
 if [ -n "$JARS_MISSING" ]; then
   not_run "local_enum_lookup_message" "not in the coursier cache:$JARS_MISSING"
 else
@@ -1438,7 +1438,7 @@ done
 # A known cache's pooled buffers (izumi's `BufferPool`): what a run releases into the pool is the
 # pool's, and the next run that takes a buffer and writes it stays on its worker; with the known
 # caches off as well, its plain macro's runs being the inlining phase's on one worker after the merge.
-jars_of tests/workers/pool_buffers
+jars_of tests/workers/pool_buffers jvm
 if [ -n "$JARS_MISSING" ]; then
   not_run pool_buffers "not in the coursier cache:$JARS_MISSING"
 else
@@ -1811,7 +1811,7 @@ COUNTS=$saved_counts
 # lock holder read types from the holder's own overlay" in every forked check of zio-json's derivation for a case
 # class nested in a class, one forked worker included, on master too). Under the hook at two and eight workers; the
 # release builds carry no such check, so the case proves nothing there.
-jars_of tests/classpath/jvm/nested_object_codec.scala
+jars_of tests/classpath/jvm/nested_object_codec.scala jvm
 if [ -n "$JARS_MISSING" ]; then
   not_run "base_memo_view" "not in the coursier cache:$JARS_MISSING"
 else
@@ -2587,7 +2587,7 @@ fi
 # owned by the dropped class and carries no mark of its own): one jar at every count and under the check.
 one_jar assign_op_dropped_nested_lazy 3 3
 for dropped in assign_op_dropped_count assign_op_dropped_nested_lazy; do
-  jars_of tests/workers/$dropped
+  jars_of tests/workers/$dropped jvm
   TEQ_CHECK_OPMEMO=1 timeout 120 "$TEQ" compiler build tests/workers/$dropped --target jvm --classpath "$JARS_CP" --threads 1 -o "$work/$dropped.checked.jar" > /dev/null 2>&1
   if cmp -s "$work/$dropped.one.jar" "$work/$dropped.checked.jar"; then
     ok

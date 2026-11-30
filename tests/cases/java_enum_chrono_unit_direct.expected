@@ -1,0 +1,209 @@
+values	NANOS,MICROS,MILLIS,SECONDS,MINUTES,HOURS,HALF_DAYS,DAYS,WEEKS,MONTHS,YEARS,DECADES,CENTURIES,MILLENNIA,ERAS,FOREVER
+NANOS name	NANOS
+NANOS ordinal	0
+NANOS toString	Nanos
+NANOS equals self	true
+NANOS equals first	true
+NANOS == first	true
+NANOS hashCode==identity	true
+NANOS ##==hashCode	true
+NANOS valueOf eq	true
+NANOS match first	first
+NANOS Any toString	Nanos
+NANOS Any ==	true
+NANOS Any hashCode==identity	true
+MICROS name	MICROS
+MICROS ordinal	1
+MICROS toString	Micros
+MICROS equals self	true
+MICROS equals first	false
+MICROS == first	false
+MICROS hashCode==identity	true
+MICROS ##==hashCode	true
+MICROS valueOf eq	true
+MICROS match first	other
+MICROS Any toString	Micros
+MICROS Any ==	true
+MICROS Any hashCode==identity	true
+MILLIS name	MILLIS
+MILLIS ordinal	2
+MILLIS toString	Millis
+MILLIS equals self	true
+MILLIS equals first	false
+MILLIS == first	false
+MILLIS hashCode==identity	true
+MILLIS ##==hashCode	true
+MILLIS valueOf eq	true
+MILLIS match first	other
+MILLIS Any toString	Millis
+MILLIS Any ==	true
+MILLIS Any hashCode==identity	true
+SECONDS name	SECONDS
+SECONDS ordinal	3
+SECONDS toString	Seconds
+SECONDS equals self	true
+SECONDS equals first	false
+SECONDS == first	false
+SECONDS hashCode==identity	true
+SECONDS ##==hashCode	true
+SECONDS valueOf eq	true
+SECONDS match first	other
+SECONDS Any toString	Seconds
+SECONDS Any ==	true
+SECONDS Any hashCode==identity	true
+MINUTES name	MINUTES
+MINUTES ordinal	4
+MINUTES toString	Minutes
+MINUTES equals self	true
+MINUTES equals first	false
+MINUTES == first	false
+MINUTES hashCode==identity	true
+MINUTES ##==hashCode	true
+MINUTES valueOf eq	true
+MINUTES match first	other
+MINUTES Any toString	Minutes
+MINUTES Any ==	true
+MINUTES Any hashCode==identity	true
+HOURS name	HOURS
+HOURS ordinal	5
+HOURS toString	Hours
+HOURS equals self	true
+HOURS equals first	false
+HOURS == first	false
+HOURS hashCode==identity	true
+HOURS ##==hashCode	true
+HOURS valueOf eq	true
+HOURS match first	other
+HOURS Any toString	Hours
+HOURS Any ==	true
+HOURS Any hashCode==identity	true
+HALF_DAYS name	HALF_DAYS
+HALF_DAYS ordinal	6
+HALF_DAYS toString	HalfDays
+HALF_DAYS equals self	true
+HALF_DAYS equals first	false
+HALF_DAYS == first	false
+HALF_DAYS hashCode==identity	true
+HALF_DAYS ##==hashCode	true
+HALF_DAYS valueOf eq	true
+HALF_DAYS match first	other
+HALF_DAYS Any toString	HalfDays
+HALF_DAYS Any ==	true
+HALF_DAYS Any hashCode==identity	true
+DAYS name	DAYS
+DAYS ordinal	7
+DAYS toString	Days
+DAYS equals self	true
+DAYS equals first	false
+DAYS == first	false
+DAYS hashCode==identity	true
+DAYS ##==hashCode	true
+DAYS valueOf eq	true
+DAYS match first	other
+DAYS Any toString	Days
+DAYS Any ==	true
+DAYS Any hashCode==identity	true
+WEEKS name	WEEKS
+WEEKS ordinal	8
+WEEKS toString	Weeks
+WEEKS equals self	true
+WEEKS equals first	false
+WEEKS == first	false
+WEEKS hashCode==identity	true
+WEEKS ##==hashCode	true
+WEEKS valueOf eq	true
+WEEKS match first	other
+WEEKS Any toString	Weeks
+WEEKS Any ==	true
+WEEKS Any hashCode==identity	true
+MONTHS name	MONTHS
+MONTHS ordinal	9
+MONTHS toString	Months
+MONTHS equals self	true
+MONTHS equals first	false
+MONTHS == first	false
+MONTHS hashCode==identity	true
+MONTHS ##==hashCode	true
+MONTHS valueOf eq	true
+MONTHS match first	other
+MONTHS Any toString	Months
+MONTHS Any ==	true
+MONTHS Any hashCode==identity	true
+YEARS name	YEARS
+YEARS ordinal	10
+YEARS toString	Years
+YEARS equals self	true
+YEARS equals first	false
+YEARS == first	false
+YEARS hashCode==identity	true
+YEARS ##==hashCode	true
+YEARS valueOf eq	true
+YEARS match first	other
+YEARS Any toString	Years
+YEARS Any ==	true
+YEARS Any hashCode==identity	true
+DECADES name	DECADES
+DECADES ordinal	11
+DECADES toString	Decades
+DECADES equals self	true
+DECADES equals first	false
+DECADES == first	false
+DECADES hashCode==identity	true
+DECADES ##==hashCode	true
+DECADES valueOf eq	true
+DECADES match first	other
+DECADES Any toString	Decades
+DECADES Any ==	true
+DECADES Any hashCode==identity	true
+CENTURIES name	CENTURIES
+CENTURIES ordinal	12
+CENTURIES toString	Centuries
+CENTURIES equals self	true
+CENTURIES equals first	false
+CENTURIES == first	false
+CENTURIES hashCode==identity	true
+CENTURIES ##==hashCode	true
+CENTURIES valueOf eq	true
+CENTURIES match first	other
+CENTURIES Any toString	Centuries
+CENTURIES Any ==	true
+CENTURIES Any hashCode==identity	true
+MILLENNIA name	MILLENNIA
+MILLENNIA ordinal	13
+MILLENNIA toString	Millennia
+MILLENNIA equals self	true
+MILLENNIA equals first	false
+MILLENNIA == first	false
+MILLENNIA hashCode==identity	true
+MILLENNIA ##==hashCode	true
+MILLENNIA valueOf eq	true
+MILLENNIA match first	other
+MILLENNIA Any toString	Millennia
+MILLENNIA Any ==	true
+MILLENNIA Any hashCode==identity	true
+ERAS name	ERAS
+ERAS ordinal	14
+ERAS toString	Eras
+ERAS equals self	true
+ERAS equals first	false
+ERAS == first	false
+ERAS hashCode==identity	true
+ERAS ##==hashCode	true
+ERAS valueOf eq	true
+ERAS match first	other
+ERAS Any toString	Eras
+ERAS Any ==	true
+ERAS Any hashCode==identity	true
+FOREVER name	FOREVER
+FOREVER ordinal	15
+FOREVER toString	Forever
+FOREVER equals self	true
+FOREVER equals first	false
+FOREVER == first	false
+FOREVER hashCode==identity	true
+FOREVER ##==hashCode	true
+FOREVER valueOf eq	true
+FOREVER match first	other
+FOREVER Any toString	Forever
+FOREVER Any ==	true
+FOREVER Any hashCode==identity	true

@@ -1,0 +1,42 @@
+NEW Enum name	NEW
+NEW Enum ordinal	0
+NEW Enum toString	NEW
+NEW Enum hashCode==identity	true
+NEW Enum equals self	true
+NEW Comparable compareTo first	0
+NEW generic	NEW,0,0,true
+RUNNABLE Enum name	RUNNABLE
+RUNNABLE Enum ordinal	1
+RUNNABLE Enum toString	RUNNABLE
+RUNNABLE Enum hashCode==identity	true
+RUNNABLE Enum equals self	true
+RUNNABLE Comparable compareTo first	1
+RUNNABLE generic	RUNNABLE,1,1,true
+BLOCKED Enum name	BLOCKED
+BLOCKED Enum ordinal	2
+BLOCKED Enum toString	BLOCKED
+BLOCKED Enum hashCode==identity	true
+BLOCKED Enum equals self	true
+BLOCKED Comparable compareTo first	2
+BLOCKED generic	BLOCKED,2,2,true
+WAITING Enum name	WAITING
+WAITING Enum ordinal	3
+WAITING Enum toString	WAITING
+WAITING Enum hashCode==identity	true
+WAITING Enum equals self	true
+WAITING Comparable compareTo first	3
+WAITING generic	WAITING,3,3,true
+TIMED_WAITING Enum name	TIMED_WAITING
+TIMED_WAITING Enum ordinal	4
+TIMED_WAITING Enum toString	TIMED_WAITING
+TIMED_WAITING Enum hashCode==identity	true
+TIMED_WAITING Enum equals self	true
+TIMED_WAITING Comparable compareTo first	4
+TIMED_WAITING generic	TIMED_WAITING,4,4,true
+TERMINATED Enum name	TERMINATED
+TERMINATED Enum ordinal	5
+TERMINATED Enum toString	TERMINATED
+TERMINATED Enum hashCode==identity	true
+TERMINATED Enum equals self	true
+TERMINATED Comparable compareTo first	5
+TERMINATED generic	TERMINATED,5,5,true

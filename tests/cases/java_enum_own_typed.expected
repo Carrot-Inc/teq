@@ -1,0 +1,21 @@
+A Enum name	A
+A Enum ordinal	0
+A Enum toString	A
+A Enum hashCode==identity	true
+A Enum equals self	true
+A Comparable compareTo first	0
+A generic	A,0,0,true
+B Enum name	B
+B Enum ordinal	1
+B Enum toString	B
+B Enum hashCode==identity	true
+B Enum equals self	true
+B Comparable compareTo first	1
+B generic	B,1,1,true
+C Enum name	C
+C Enum ordinal	2
+C Enum toString	C
+C Enum hashCode==identity	true
+C Enum equals self	true
+C Comparable compareTo first	2
+C generic	C,2,2,true

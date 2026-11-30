@@ -1,0 +1,1 @@
+../../../cases/java_enum_file_visit_result_typed.scala

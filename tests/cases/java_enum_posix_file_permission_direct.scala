@@ -1,0 +1,27 @@
+// java.nio.file.attribute.PosixFilePermission constants read directly and through Any, including their identity hash.
+object Main:
+  def check(label: String, v: java.nio.file.attribute.PosixFilePermission): Unit =
+    println(label + " name\t" + (v.name()))
+    println(label + " ordinal\t" + (v.ordinal()))
+    println(label + " toString\t" + (v.toString))
+    println(label + " equals self\t" + (v.equals(v)))
+    println(label + " equals first\t" + (v.equals(java.nio.file.attribute.PosixFilePermission.OWNER_READ)))
+    println(label + " == first\t" + (v == java.nio.file.attribute.PosixFilePermission.OWNER_READ))
+    println(label + " hashCode==identity\t" + (v.hashCode() == System.identityHashCode(v)))
+    println(label + " ##==hashCode\t" + (v.## == v.hashCode()))
+    println(label + " valueOf eq\t" + (java.nio.file.attribute.PosixFilePermission.valueOf(label) eq v))
+    println(label + " match first\t" + (v match { case java.nio.file.attribute.PosixFilePermission.OWNER_READ => "first"; case _ => "other" }))
+    println(label + " Any toString\t" + ((v: Any).toString))
+    println(label + " Any ==\t" + ((v: Any) == (v: Any)))
+    println(label + " Any hashCode==identity\t" + ((v: Any).hashCode == System.identityHashCode(v)))
+  def main(args: Array[String]): Unit =
+    println("values\t" + java.nio.file.attribute.PosixFilePermission.values().map(_.name()).mkString(","))
+    check("OWNER_READ", java.nio.file.attribute.PosixFilePermission.OWNER_READ)
+    check("OWNER_WRITE", java.nio.file.attribute.PosixFilePermission.OWNER_WRITE)
+    check("OWNER_EXECUTE", java.nio.file.attribute.PosixFilePermission.OWNER_EXECUTE)
+    check("GROUP_READ", java.nio.file.attribute.PosixFilePermission.GROUP_READ)
+    check("GROUP_WRITE", java.nio.file.attribute.PosixFilePermission.GROUP_WRITE)
+    check("GROUP_EXECUTE", java.nio.file.attribute.PosixFilePermission.GROUP_EXECUTE)
+    check("OTHERS_READ", java.nio.file.attribute.PosixFilePermission.OTHERS_READ)
+    check("OTHERS_WRITE", java.nio.file.attribute.PosixFilePermission.OTHERS_WRITE)
+    check("OTHERS_EXECUTE", java.nio.file.attribute.PosixFilePermission.OTHERS_EXECUTE)

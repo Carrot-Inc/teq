@@ -1,0 +1,157 @@
+values	JANUARY,FEBRUARY,MARCH,APRIL,MAY,JUNE,JULY,AUGUST,SEPTEMBER,OCTOBER,NOVEMBER,DECEMBER
+JANUARY name	JANUARY
+JANUARY ordinal	0
+JANUARY toString	JANUARY
+JANUARY equals self	true
+JANUARY equals first	true
+JANUARY == first	true
+JANUARY hashCode==identity	true
+JANUARY ##==hashCode	true
+JANUARY valueOf eq	true
+JANUARY match first	first
+JANUARY Any toString	JANUARY
+JANUARY Any ==	true
+JANUARY Any hashCode==identity	true
+FEBRUARY name	FEBRUARY
+FEBRUARY ordinal	1
+FEBRUARY toString	FEBRUARY
+FEBRUARY equals self	true
+FEBRUARY equals first	false
+FEBRUARY == first	false
+FEBRUARY hashCode==identity	true
+FEBRUARY ##==hashCode	true
+FEBRUARY valueOf eq	true
+FEBRUARY match first	other
+FEBRUARY Any toString	FEBRUARY
+FEBRUARY Any ==	true
+FEBRUARY Any hashCode==identity	true
+MARCH name	MARCH
+MARCH ordinal	2
+MARCH toString	MARCH
+MARCH equals self	true
+MARCH equals first	false
+MARCH == first	false
+MARCH hashCode==identity	true
+MARCH ##==hashCode	true
+MARCH valueOf eq	true
+MARCH match first	other
+MARCH Any toString	MARCH
+MARCH Any ==	true
+MARCH Any hashCode==identity	true
+APRIL name	APRIL
+APRIL ordinal	3
+APRIL toString	APRIL
+APRIL equals self	true
+APRIL equals first	false
+APRIL == first	false
+APRIL hashCode==identity	true
+APRIL ##==hashCode	true
+APRIL valueOf eq	true
+APRIL match first	other
+APRIL Any toString	APRIL
+APRIL Any ==	true
+APRIL Any hashCode==identity	true
+MAY name	MAY
+MAY ordinal	4
+MAY toString	MAY
+MAY equals self	true
+MAY equals first	false
+MAY == first	false
+MAY hashCode==identity	true
+MAY ##==hashCode	true
+MAY valueOf eq	true
+MAY match first	other
+MAY Any toString	MAY
+MAY Any ==	true
+MAY Any hashCode==identity	true
+JUNE name	JUNE
+JUNE ordinal	5
+JUNE toString	JUNE
+JUNE equals self	true
+JUNE equals first	false
+JUNE == first	false
+JUNE hashCode==identity	true
+JUNE ##==hashCode	true
+JUNE valueOf eq	true
+JUNE match first	other
+JUNE Any toString	JUNE
+JUNE Any ==	true
+JUNE Any hashCode==identity	true
+JULY name	JULY
+JULY ordinal	6
+JULY toString	JULY
+JULY equals self	true
+JULY equals first	false
+JULY == first	false
+JULY hashCode==identity	true
+JULY ##==hashCode	true
+JULY valueOf eq	true
+JULY match first	other
+JULY Any toString	JULY
+JULY Any ==	true
+JULY Any hashCode==identity	true
+AUGUST name	AUGUST
+AUGUST ordinal	7
+AUGUST toString	AUGUST
+AUGUST equals self	true
+AUGUST equals first	false
+AUGUST == first	false
+AUGUST hashCode==identity	true
+AUGUST ##==hashCode	true
+AUGUST valueOf eq	true
+AUGUST match first	other
+AUGUST Any toString	AUGUST
+AUGUST Any ==	true
+AUGUST Any hashCode==identity	true
+SEPTEMBER name	SEPTEMBER
+SEPTEMBER ordinal	8
+SEPTEMBER toString	SEPTEMBER
+SEPTEMBER equals self	true
+SEPTEMBER equals first	false
+SEPTEMBER == first	false
+SEPTEMBER hashCode==identity	true
+SEPTEMBER ##==hashCode	true
+SEPTEMBER valueOf eq	true
+SEPTEMBER match first	other
+SEPTEMBER Any toString	SEPTEMBER
+SEPTEMBER Any ==	true
+SEPTEMBER Any hashCode==identity	true
+OCTOBER name	OCTOBER
+OCTOBER ordinal	9
+OCTOBER toString	OCTOBER
+OCTOBER equals self	true
+OCTOBER equals first	false
+OCTOBER == first	false
+OCTOBER hashCode==identity	true
+OCTOBER ##==hashCode	true
+OCTOBER valueOf eq	true
+OCTOBER match first	other
+OCTOBER Any toString	OCTOBER
+OCTOBER Any ==	true
+OCTOBER Any hashCode==identity	true
+NOVEMBER name	NOVEMBER
+NOVEMBER ordinal	10
+NOVEMBER toString	NOVEMBER
+NOVEMBER equals self	true
+NOVEMBER equals first	false
+NOVEMBER == first	false
+NOVEMBER hashCode==identity	true
+NOVEMBER ##==hashCode	true
+NOVEMBER valueOf eq	true
+NOVEMBER match first	other
+NOVEMBER Any toString	NOVEMBER
+NOVEMBER Any ==	true
+NOVEMBER Any hashCode==identity	true
+DECEMBER name	DECEMBER
+DECEMBER ordinal	11
+DECEMBER toString	DECEMBER
+DECEMBER equals self	true
+DECEMBER equals first	false
+DECEMBER == first	false
+DECEMBER hashCode==identity	true
+DECEMBER ##==hashCode	true
+DECEMBER valueOf eq	true
+DECEMBER match first	other
+DECEMBER Any toString	DECEMBER
+DECEMBER Any ==	true
+DECEMBER Any hashCode==identity	true

@@ -1,0 +1,1 @@
+../../../cases/java_enum_chrono_unit_declaring.scala

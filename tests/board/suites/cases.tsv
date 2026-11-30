@@ -1696,7 +1696,93 @@ java_collection_defaults	pass	-
 java_collection_iterator_removal	pass	-	
 java_collection_to_array	pass	-	
 java_converters_buffer_iterator	pass	-	
+java_enum_case_classes	pass	-	
+java_enum_characteristics_as_enum	pass	-	
+java_enum_characteristics_compare	pass	-	
+java_enum_characteristics_declaring	fail	-	< declaring class true
+java_enum_characteristics_direct	fail	-	< CONCURRENT hashCode==identity true
+java_enum_characteristics_typed	fail	-	< CONCURRENT Enum name CONCURRENT
+java_enum_chrono_unit_as_enum	pass	-	
+java_enum_chrono_unit_compare	pass	-	
+java_enum_chrono_unit_declaring	fail	-	< declaring class true
+java_enum_chrono_unit_direct	fail	-	< NANOS hashCode==identity true
+java_enum_chrono_unit_typed	fail	-	< NANOS Enum name NANOS
+java_enum_clone	fail	-	< result CloneNotSupportedException
+java_enum_cross_class	fail	-	< result ClassCastException
+java_enum_day_of_week_as_enum	pass	-	
+java_enum_day_of_week_compare	pass	-	
+java_enum_day_of_week_declaring	fail	-	< declaring class true
+java_enum_day_of_week_direct	fail	-	< MONDAY hashCode==identity true
+java_enum_day_of_week_typed	fail	-	< MONDAY Enum name MONDAY
+java_enum_declaring_body	fail	-	< case body body
+java_enum_extends_trait	pass	-	
+java_enum_file_visit_option_as_enum	fail	-	< Enum parent true
+java_enum_file_visit_option_compare	fail	-	< FOLLOW_LINKS compareTo first 0
+java_enum_file_visit_option_declaring	fail	-	< declaring class true
+java_enum_file_visit_option_direct	fail	-	< values FOLLOW_LINKS
+java_enum_file_visit_option_typed	fail	-	< FOLLOW_LINKS Enum name FOLLOW_LINKS
+java_enum_file_visit_result_as_enum	fail	-	< Enum parent true
+java_enum_file_visit_result_compare	fail	-	< CONTINUE compareTo first 0
+java_enum_file_visit_result_declaring	fail	-	< declaring class true
+java_enum_file_visit_result_direct	fail	-	< values CONTINUE,TERMINATE,SKIP_SUBTREE,SKIP_SIBLINGS
+java_enum_file_visit_result_typed	fail	-	< CONTINUE Enum name CONTINUE
+java_enum_link_option_as_enum	fail	-	< Enum parent true
+java_enum_link_option_compare	fail	-	< NOFOLLOW_LINKS compareTo first 0
+java_enum_link_option_declaring	fail	-	< declaring class true
+java_enum_link_option_direct	fail	-	< values NOFOLLOW_LINKS
+java_enum_link_option_typed	fail	-	< NOFOLLOW_LINKS Enum name NOFOLLOW_LINKS
+java_enum_month_as_enum	pass	-	
+java_enum_month_compare	pass	-	
+java_enum_month_declaring	fail	-	< declaring class true
+java_enum_month_direct	fail	-	< JANUARY hashCode==identity true
+java_enum_month_typed	fail	-	< JANUARY Enum name JANUARY
+java_enum_null	fail	-	< result NullPointerException
+java_enum_own_compare	pass	-	
+java_enum_own_declaring	fail	-	< declaring class true
+java_enum_own_direct	fail	-	< A hashCode==identity true
+java_enum_own_typed	fail	-	< A Enum hashCode==identity true
 java_enum_parent	pass	-	
+java_enum_posix_file_permission_as_enum	fail	-	< Enum parent true
+java_enum_posix_file_permission_compare	fail	-	< OWNER_READ compareTo first 0
+java_enum_posix_file_permission_declaring	fail	-	< declaring class true
+java_enum_posix_file_permission_direct	fail	-	< values OWNER_READ,OWNER_WRITE,OWNER_EXECUTE,GROUP_READ,GROUP_WRITE,GROUP_EXECUTE,OTHERS_READ,OTHERS_WRITE,OTHERS_EXECUTE
+java_enum_posix_file_permission_typed	fail	-	< OWNER_READ Enum name OWNER_READ
+java_enum_redirect_type_as_enum	fail	-	< Enum parent true
+java_enum_redirect_type_compare	fail	-	< PIPE compareTo first 0
+java_enum_redirect_type_declaring	fail	-	< declaring class true
+java_enum_redirect_type_direct	fail	-	< values PIPE,INHERIT,READ,WRITE,APPEND
+java_enum_redirect_type_typed	fail	-	< PIPE Enum name PIPE
+java_enum_rounding_mode_as_enum	fail	-	< Enum parent true
+java_enum_rounding_mode_compare	fail	-	< UP compareTo first 0
+java_enum_rounding_mode_declaring	fail	-	< declaring class true
+java_enum_rounding_mode_direct	fail	-	< UP hashCode==identity true
+java_enum_rounding_mode_typed	fail	-	< UP Enum name UP
+java_enum_serializable	fail	-	< Serializable parent true
+java_enum_standard_copy_option_as_enum	fail	-	< Enum parent true
+java_enum_standard_copy_option_compare	fail	-	< REPLACE_EXISTING compareTo first 0
+java_enum_standard_copy_option_declaring	fail	-	< declaring class true
+java_enum_standard_copy_option_direct	fail	-	< values REPLACE_EXISTING,COPY_ATTRIBUTES,ATOMIC_MOVE
+java_enum_standard_copy_option_typed	fail	-	< REPLACE_EXISTING Enum name REPLACE_EXISTING
+java_enum_standard_open_option_as_enum	fail	-	< Enum parent true
+java_enum_standard_open_option_compare	fail	-	< READ compareTo first 0
+java_enum_standard_open_option_declaring	fail	-	< declaring class true
+java_enum_standard_open_option_direct	fail	-	< values READ,WRITE,APPEND,TRUNCATE_EXISTING,CREATE,CREATE_NEW,DELETE_ON_CLOSE,SPARSE,SYNC,DSYNC
+java_enum_standard_open_option_typed	fail	-	< READ Enum name READ
+java_enum_status_as_enum	pass	-	
+java_enum_status_compare	pass	-	
+java_enum_status_declaring	fail	-	< declaring class true
+java_enum_status_direct	fail	-	< Success hashCode==identity true
+java_enum_status_typed	fail	-	< Success Enum hashCode==identity true
+java_enum_thread_state_as_enum	pass	-	
+java_enum_thread_state_compare	pass	-	
+java_enum_thread_state_declaring	fail	-	< declaring class true
+java_enum_thread_state_direct	fail	-	< NEW hashCode==identity true
+java_enum_thread_state_typed	fail	-	< NEW Enum name NEW
+java_enum_time_unit_as_enum	pass	-	
+java_enum_time_unit_compare	pass	-	
+java_enum_time_unit_declaring	fail	-	< declaring class true
+java_enum_time_unit_direct	fail	-	< NANOSECONDS hashCode==identity true
+java_enum_time_unit_typed	fail	-	< NANOSECONDS Enum name NANOSECONDS
 java_identity_hash_map	pass	-	
 java_identity_map_entry_set	pass	-	
 java_interface_abstract	pass	-	

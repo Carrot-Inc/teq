@@ -87,6 +87,8 @@ for d in tests/modules/*/ tests/analysis/cases/*/; do
   for m in "${modules[@]}"; do
     src=$d$m
     [ "$m" = top ] && src=${d%/}
+    # a case's `// jvm-dep:` jars, the class path tests/analysis.sh gives its project
+    deps_jars_of "$src" jvm
     for v in plain api threads deps deps4; do
       case $v in
         plain) extra=() ;;
@@ -95,7 +97,7 @@ for d in tests/modules/*/ tests/analysis/cases/*/; do
         deps) extra=(--analysis-version 3) ;;
         deps4) extra=(--analysis-version 3 --threads 4) ;;
       esac
-      "$TEQ" compiler build --target jvm --classpath "$plain_cp" --products "$work/$c/$v/$m" --sourceroot "$root" "${extra[@]}" "$src" > "$work/$c-$m-$v.json" 2> "$work/$c-$m-$v.err"
+      "$TEQ" compiler build --target jvm --classpath "$plain_cp${DEPS_CP:+:$DEPS_CP}" --products "$work/$c/$v/$m" --sourceroot "$root" "${extra[@]}" "$src" > "$work/$c-$m-$v.json" 2> "$work/$c-$m-$v.err"
       echo $? > "$work/$c-$m-$v.exit"
     done
     if [ "$m" = b ] && [ -f "$d/expect-errors.txt" ]; then
@@ -106,6 +108,29 @@ for d in tests/modules/*/ tests/analysis/cases/*/; do
         [ -e "$work/$c/$v/$m" ] && refused=1
       done
       check "$c/$m refused with and without the analysis" $refused
+      graph=0
+      failed_answer "$(cat "$work/$c-$m-api.json")" 2 || graph=1
+      same_answer "$work/$c-$m-api.json" "$work/$c-$m-threads.json" || graph=1
+      check "$c/$m failed answer of the graph under --threads 4" $graph
+      deps=0
+      failed_answer "$(cat "$work/$c-$m-deps.json")" 3 || deps=1
+      same_answer "$work/$c-$m-deps.json" "$work/$c-$m-deps4.json" || deps=1
+      check "$c/$m failed answer of the dependencies under --threads 4" $deps
+      continue
+    fi
+    project=$c
+    [ "$m" = top ] || project=${c}_$m
+    if [ "$(cat "$work/$c-$m-plain.exit")" = 1 ] && grep -qxF "$project (no-analysis) - pending" tests/analysis/pending.txt; then
+      # a build teq refuses, of a project tests/analysis.sh lists as one without teq's analysis: every
+      # build is refused, with the plain build's diagnostics and no products, its answer the failed
+      # answer of the version asked
+      refused=0
+      for v in plain api threads deps deps4; do
+        [ "$(cat "$work/$c-$m-$v.exit")" = 1 ] || refused=1
+        [ -s "$work/$c-$m-$v.err" ] && cmp -s "$work/$c-$m-plain.err" "$work/$c-$m-$v.err" || refused=1
+        [ -e "$work/$c/$v/$m" ] && refused=1
+      done
+      check "$c/$m refused with and without the analysis, as tests/analysis/pending.txt lists" $refused
       graph=0
       failed_answer "$(cat "$work/$c-$m-api.json")" 2 || graph=1
       same_answer "$work/$c-$m-api.json" "$work/$c-$m-threads.json" || graph=1

@@ -1,0 +1,40 @@
+values	CONCURRENT,UNORDERED,IDENTITY_FINISH
+CONCURRENT name	CONCURRENT
+CONCURRENT ordinal	0
+CONCURRENT toString	CONCURRENT
+CONCURRENT equals self	true
+CONCURRENT equals first	true
+CONCURRENT == first	true
+CONCURRENT hashCode==identity	true
+CONCURRENT ##==hashCode	true
+CONCURRENT valueOf eq	true
+CONCURRENT match first	first
+CONCURRENT Any toString	CONCURRENT
+CONCURRENT Any ==	true
+CONCURRENT Any hashCode==identity	true
+UNORDERED name	UNORDERED
+UNORDERED ordinal	1
+UNORDERED toString	UNORDERED
+UNORDERED equals self	true
+UNORDERED equals first	false
+UNORDERED == first	false
+UNORDERED hashCode==identity	true
+UNORDERED ##==hashCode	true
+UNORDERED valueOf eq	true
+UNORDERED match first	other
+UNORDERED Any toString	UNORDERED
+UNORDERED Any ==	true
+UNORDERED Any hashCode==identity	true
+IDENTITY_FINISH name	IDENTITY_FINISH
+IDENTITY_FINISH ordinal	2
+IDENTITY_FINISH toString	IDENTITY_FINISH
+IDENTITY_FINISH equals self	true
+IDENTITY_FINISH equals first	false
+IDENTITY_FINISH == first	false
+IDENTITY_FINISH hashCode==identity	true
+IDENTITY_FINISH ##==hashCode	true
+IDENTITY_FINISH valueOf eq	true
+IDENTITY_FINISH match first	other
+IDENTITY_FINISH Any toString	IDENTITY_FINISH
+IDENTITY_FINISH Any ==	true
+IDENTITY_FINISH Any hashCode==identity	true

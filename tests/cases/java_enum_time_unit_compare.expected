@@ -1,0 +1,7 @@
+NANOSECONDS compareTo first	0
+MICROSECONDS compareTo first	1
+MILLISECONDS compareTo first	2
+SECONDS compareTo first	3
+MINUTES compareTo first	4
+HOURS compareTo first	5
+DAYS compareTo first	6

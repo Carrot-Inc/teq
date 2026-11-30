@@ -1,0 +1,28 @@
+// java.nio.file.StandardOpenOption constants read directly and through Any, including their identity hash.
+object Main:
+  def check(label: String, v: java.nio.file.StandardOpenOption): Unit =
+    println(label + " name\t" + (v.name()))
+    println(label + " ordinal\t" + (v.ordinal()))
+    println(label + " toString\t" + (v.toString))
+    println(label + " equals self\t" + (v.equals(v)))
+    println(label + " equals first\t" + (v.equals(java.nio.file.StandardOpenOption.READ)))
+    println(label + " == first\t" + (v == java.nio.file.StandardOpenOption.READ))
+    println(label + " hashCode==identity\t" + (v.hashCode() == System.identityHashCode(v)))
+    println(label + " ##==hashCode\t" + (v.## == v.hashCode()))
+    println(label + " valueOf eq\t" + (java.nio.file.StandardOpenOption.valueOf(label) eq v))
+    println(label + " match first\t" + (v match { case java.nio.file.StandardOpenOption.READ => "first"; case _ => "other" }))
+    println(label + " Any toString\t" + ((v: Any).toString))
+    println(label + " Any ==\t" + ((v: Any) == (v: Any)))
+    println(label + " Any hashCode==identity\t" + ((v: Any).hashCode == System.identityHashCode(v)))
+  def main(args: Array[String]): Unit =
+    println("values\t" + java.nio.file.StandardOpenOption.values().map(_.name()).mkString(","))
+    check("READ", java.nio.file.StandardOpenOption.READ)
+    check("WRITE", java.nio.file.StandardOpenOption.WRITE)
+    check("APPEND", java.nio.file.StandardOpenOption.APPEND)
+    check("TRUNCATE_EXISTING", java.nio.file.StandardOpenOption.TRUNCATE_EXISTING)
+    check("CREATE", java.nio.file.StandardOpenOption.CREATE)
+    check("CREATE_NEW", java.nio.file.StandardOpenOption.CREATE_NEW)
+    check("DELETE_ON_CLOSE", java.nio.file.StandardOpenOption.DELETE_ON_CLOSE)
+    check("SPARSE", java.nio.file.StandardOpenOption.SPARSE)
+    check("SYNC", java.nio.file.StandardOpenOption.SYNC)
+    check("DSYNC", java.nio.file.StandardOpenOption.DSYNC)

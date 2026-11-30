@@ -1,0 +1,7 @@
+FOLLOW_LINKS Enum name	FOLLOW_LINKS
+FOLLOW_LINKS Enum ordinal	0
+FOLLOW_LINKS Enum toString	FOLLOW_LINKS
+FOLLOW_LINKS Enum hashCode==identity	true
+FOLLOW_LINKS Enum equals self	true
+FOLLOW_LINKS Comparable compareTo first	0
+FOLLOW_LINKS generic	FOLLOW_LINKS,0,0,true

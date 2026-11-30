@@ -1,0 +1,6 @@
+NEW compareTo first	0
+RUNNABLE compareTo first	1
+BLOCKED compareTo first	2
+WAITING compareTo first	3
+TIMED_WAITING compareTo first	4
+TERMINATED compareTo first	5

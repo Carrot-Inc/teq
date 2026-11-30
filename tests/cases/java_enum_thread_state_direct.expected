@@ -1,0 +1,79 @@
+values	NEW,RUNNABLE,BLOCKED,WAITING,TIMED_WAITING,TERMINATED
+NEW name	NEW
+NEW ordinal	0
+NEW toString	NEW
+NEW equals self	true
+NEW equals first	true
+NEW == first	true
+NEW hashCode==identity	true
+NEW ##==hashCode	true
+NEW valueOf eq	true
+NEW match first	first
+NEW Any toString	NEW
+NEW Any ==	true
+NEW Any hashCode==identity	true
+RUNNABLE name	RUNNABLE
+RUNNABLE ordinal	1
+RUNNABLE toString	RUNNABLE
+RUNNABLE equals self	true
+RUNNABLE equals first	false
+RUNNABLE == first	false
+RUNNABLE hashCode==identity	true
+RUNNABLE ##==hashCode	true
+RUNNABLE valueOf eq	true
+RUNNABLE match first	other
+RUNNABLE Any toString	RUNNABLE
+RUNNABLE Any ==	true
+RUNNABLE Any hashCode==identity	true
+BLOCKED name	BLOCKED
+BLOCKED ordinal	2
+BLOCKED toString	BLOCKED
+BLOCKED equals self	true
+BLOCKED equals first	false
+BLOCKED == first	false
+BLOCKED hashCode==identity	true
+BLOCKED ##==hashCode	true
+BLOCKED valueOf eq	true
+BLOCKED match first	other
+BLOCKED Any toString	BLOCKED
+BLOCKED Any ==	true
+BLOCKED Any hashCode==identity	true
+WAITING name	WAITING
+WAITING ordinal	3
+WAITING toString	WAITING
+WAITING equals self	true
+WAITING equals first	false
+WAITING == first	false
+WAITING hashCode==identity	true
+WAITING ##==hashCode	true
+WAITING valueOf eq	true
+WAITING match first	other
+WAITING Any toString	WAITING
+WAITING Any ==	true
+WAITING Any hashCode==identity	true
+TIMED_WAITING name	TIMED_WAITING
+TIMED_WAITING ordinal	4
+TIMED_WAITING toString	TIMED_WAITING
+TIMED_WAITING equals self	true
+TIMED_WAITING equals first	false
+TIMED_WAITING == first	false
+TIMED_WAITING hashCode==identity	true
+TIMED_WAITING ##==hashCode	true
+TIMED_WAITING valueOf eq	true
+TIMED_WAITING match first	other
+TIMED_WAITING Any toString	TIMED_WAITING
+TIMED_WAITING Any ==	true
+TIMED_WAITING Any hashCode==identity	true
+TERMINATED name	TERMINATED
+TERMINATED ordinal	5
+TERMINATED toString	TERMINATED
+TERMINATED equals self	true
+TERMINATED equals first	false
+TERMINATED == first	false
+TERMINATED hashCode==identity	true
+TERMINATED ##==hashCode	true
+TERMINATED valueOf eq	true
+TERMINATED match first	other
+TERMINATED Any toString	TERMINATED
+TERMINATED Any ==	true
+TERMINATED Any hashCode==identity	true

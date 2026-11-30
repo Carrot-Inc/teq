@@ -725,6 +725,27 @@ java_body_on_javascript	pass	-
 java_char_two_units	pass	-	
 java_constants_as_written	pass	-	
 java_declaration_naming_program_scala	pass	-	
+java_enum_extends_anonymous	fail	-	exit code 0
+java_enum_extends_class	fail	-	exit code 0
+java_enum_extends_class_args	fail	-	exit code 0
+java_enum_extends_external	fail	-	missing 'class X in package <empty> extends enum P, but extending enums is prohibited.'
+java_enum_extends_object	fail	-	exit code 0
+java_enum_final_clone_bare	fail	-	missing 'error overriding method clone in class Enum of type (): Object;'
+java_enum_final_clone_override	fail	-	exit code 0
+java_enum_final_compareTo_bare	fail	-	missing 'error overriding method compareTo in class Enum of type (x$0: Q): Int;'
+java_enum_final_compareTo_override	fail	-	exit code 0
+java_enum_final_equals_bare	fail	-	missing 'error overriding method equals in class Enum of type (x$0: Object): Boolean;'
+java_enum_final_equals_override	fail	-	exit code 0
+java_enum_final_finalize_bare	fail	-	exit code 0
+java_enum_final_finalize_override	fail	-	missing 'error overriding method finalize in class Enum of type (): Unit;'
+java_enum_final_getDeclaringClass_bare	fail	-	exit code 0
+java_enum_final_getDeclaringClass_override	fail	-	missing 'error overriding method getDeclaringClass in class Enum of type (): Class[Q];'
+java_enum_final_hashCode_bare	fail	-	missing 'error overriding method hashCode in class Enum of type (): Int;'
+java_enum_final_hashCode_override	fail	-	exit code 0
+java_enum_final_name_bare	fail	-	missing 'error overriding method name in class Enum of type (): String;'
+java_enum_final_name_override	fail	-	exit code 0
+java_enum_final_ordinal_bare	fail	-	missing 'error overriding method ordinal in class Enum of type (): Int;'
+java_enum_final_ordinal_override	fail	-	exit code 0
 java_import_claims	pass	-	
 java_import_jdk_unexported	pass	-	
 java_import_name_not_found	pass	-	

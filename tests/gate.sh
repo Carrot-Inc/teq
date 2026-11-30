@@ -244,6 +244,7 @@ machine=(
   "box-ancestry ./tests/support/box-ancestry.sh --check"
   "getclass-receiver ./tests/support/getclass-receiver.sh --check"
   "inline-placeholder ./tests/support/inline-placeholder.sh --check"
+  "java-enum-table ./tests/support/java-enum-table.sh --check"
   "default-getters ./tests/default-getters/run.sh"
   "interp ./tests/run_interp.sh"
   "interp-script ./tests/interp-script.sh"

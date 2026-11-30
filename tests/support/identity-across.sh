@@ -63,7 +63,7 @@ produce_one() {
   local kind=$1 name=$2 src=$3 at=${4:-$1} flags cp entry sum file canon= dir words status
   local -a args entries
   . tests/support/jars.sh
-  jars_of "$src"
+  jars_of "$src" "$kind"
   if [ -n "$JARS_MISSING" ]; then
     if [ -n "$skips" ] && grep -qx "$kind $name" "$skips"; then echo "skip $kind $name$JARS_MISSING"; else echo "missing $kind $name:$JARS_MISSING"; fi
     return 0

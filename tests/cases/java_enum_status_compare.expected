@@ -1,0 +1,7 @@
+Success compareTo first	0
+Error compareTo first	1
+Failure compareTo first	2
+Skipped compareTo first	3
+Ignored compareTo first	4
+Canceled compareTo first	5
+Pending compareTo first	6
