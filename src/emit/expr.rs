@@ -232,7 +232,7 @@ impl<'a> Emitter<'a> {
         for (i, p) in sig.clauses.iter().flat_map(|c| c.params.iter()).enumerate() {
             let k = offset + i;
             let function1 = self.types.named_class(p.ty).is_some_and(|c| {
-                self.is_function_class(c) && self.syms.class(c).tparams.len() == 2 && !self.interner.get(self.syms.class(c).name).starts_with("Context")
+                self.syms.class(c).function_interface == Some(FunctionInterface::Plain(1))
             });
             if k < 64 && function1 && !self.callee_is_function(args[k]) {
                 leaving |= 1 << k;
@@ -263,8 +263,7 @@ impl<'a> Emitter<'a> {
     /// (`super::has_object_instances`); not `ContextFunction1`, another arity's, nor a trait of the program's,
     /// whose classes' instances are JS functions (`super::is_callable_class`).
     fn may_be_object(&self, c: ClassId) -> bool {
-        let info = self.syms.class(c);
-        (self.is_function_class(c) && info.tparams.len() == 2 && !self.interner.get(info.name).starts_with("Context"))
+        self.syms.class(c).function_interface == Some(FunctionInterface::Plain(1))
             || super::is_partial_function_class(self.syms, self.interner, c)
             || super::has_object_instances(self.syms, self.types, self.interner, c)
     }
@@ -280,7 +279,7 @@ impl<'a> Emitter<'a> {
             return false;
         }
         let Owner::Class(k) = info.owner else { return false };
-        if self.is_function_class(k) {
+        if self.syms.class(k).function_interface.is_some() {
             return true;
         }
         let owner = self.syms.class(k);
@@ -288,7 +287,7 @@ impl<'a> Emitter<'a> {
         owner.kind == ClassKind::Trait
             && !info.alternative
             && self.reach.is_abstract(self.syms, s)
-            && owner.base_types.iter().skip(1).any(|&(b, _)| self.is_function_class(b) && self.syms.class(b).tparams.len() == params + 1)
+            && owner.base_types.iter().skip(1).any(|&(b, _)| self.syms.class(b).function_interface.and_then(|role| role.arity()) == Some(params))
             && !owner.base_types.iter().any(|&(b, _)| self.syms.class(b).object_function)
     }
 

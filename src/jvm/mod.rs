@@ -23,7 +23,8 @@ mod plan;
 pub mod analysis;
 pub mod api;
 mod runtime;
-pub(crate) use runtime::{Helper, Helpers};
+pub(crate) use runtime::{Helper, Helpers, RuntimeClass, TemplateOwner, TemplateOwners, RUNTIME_SOURCE};
+pub(crate) use intrinsic::tokenize as template_tokens;
 mod write;
 
 use crate::ast::mods;

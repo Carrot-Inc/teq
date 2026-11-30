@@ -440,7 +440,7 @@ pub fn emit(
     let size_report = size_report.is_some();
     let runtime = runtime::Runtime::parse(RUNTIME, release);
     let mut layout = layout::Layout::new(prog, syms, types, interner);
-    layout.lower_closures(prog, syms, interner, reach);
+    layout.lower_closures(prog, syms, reach);
     lap.done("closures lowered", layout.closure_anons.len());
     if outline {
         layout.shared = share::Shared::compute(prog, syms, interner, reach, &layout.closure_anons, cache.as_deref_mut().map(|c| &mut c.classes));
@@ -761,20 +761,19 @@ pub(super) fn array_class_name(element: &str, dims: u8) -> String {
 /// function (`$jsFn`), its prototype saying its arity for a type test (`$fn`).
 pub(crate) fn is_callable_class(syms: &Symbols, types: &TypeStore, interner: &Interner, c: ClassId) -> bool {
     let info = syms.class(c);
-    if info.kind == ClassKind::Trait || function_arity(syms, interner, c).is_none() {
+    if info.kind == ClassKind::Trait || function_arity(syms, c).is_none() {
         return false;
     }
     let below_object_function = |b: ClassId| syms.class(b).base_types.iter().any(|&(a, _)| syms.class(a).object_function);
     // A trait of the program's below a function type (`trait F extends (Int => Int)`) whose value is
     // called as a JS function.
     let own_function = |b: ClassId| {
-        let name = interner.get(syms.class(b).name);
-        (function_arity(syms, interner, b).is_some() || (is_function_class(syms, interner, b) && (syms.class(b).tparams.len() != 2 || name.starts_with("Context"))))
+        (function_arity(syms, b).is_some() || syms.class(b).function_interface.is_some_and(|role| role != FunctionInterface::Plain(1)))
             && !is_partial_function_class(syms, interner, b)
             && !below_object_function(b)
     };
     !below_object_function(c)
-        || info.parents.iter().any(|&p| types.named_class(p).is_some_and(|b| is_function_class(syms, interner, b) || is_partial_function_class(syms, interner, b)))
+        || info.parents.iter().any(|&p| types.named_class(p).is_some_and(|b| syms.class(b).function_interface.is_some() || is_partial_function_class(syms, interner, b)))
         || info.base_types.iter().skip(1).any(|&(b, _)| own_function(b))
         || info.superclass.is_some_and(|s| is_callable_class(syms, types, interner, s))
 }
@@ -784,7 +783,7 @@ pub(crate) fn is_callable_class(syms: &Symbols, types: &TypeStore, interner: &In
 /// (`is_callable_class`); a value of another trait below a function type (`Conversion`) is a JS function,
 /// a lambda or an instance of a callable class.
 pub(crate) fn has_object_instances(syms: &Symbols, types: &TypeStore, interner: &Interner, c: ClassId) -> bool {
-    function_arity(syms, interner, c).is_some()
+    function_arity(syms, c).is_some()
         && syms.class(c).base_types.iter().any(|&(b, _)| syms.class(b).object_function)
         && !is_callable_class(syms, types, interner, c)
 }
@@ -797,17 +796,8 @@ pub(crate) fn is_partial_function_class(syms: &Symbols, interner: &Interner, c: 
 }
 
 /// The arity of the function type a class's instances are, where it has one among its bases.
-pub(crate) fn function_arity(syms: &Symbols, interner: &Interner, c: ClassId) -> Option<usize> {
-    syms.class(c).base_types.iter().skip(1).find(|&&(b, _)| is_function_class(syms, interner, b)).map(|&(b, _)| syms.class(b).tparams.len() - 1)
-}
-
-pub(crate) fn is_function_class(syms: &Symbols, interner: &Interner, c: ClassId) -> bool {
-    let info = syms.class(c);
-    let Owner::Package(p) = info.owner else { return false };
-    let name = interner.get(info.name);
-    let name = name.strip_prefix("Context").unwrap_or(name);
-    interner.get(syms.pkg(p).name) == "scala"
-        && name.strip_prefix("Function").map_or(false, |rest| !rest.is_empty() && rest.bytes().all(|b| b.is_ascii_digit()))
+pub(crate) fn function_arity(syms: &Symbols, c: ClassId) -> Option<usize> {
+    syms.class(c).base_types.iter().skip(1).find_map(|&(b, _)| syms.class(b).function_interface?.arity())
 }
 
 /// An object nested in a class or trait beside a companion class of its name, which the output
@@ -2745,7 +2735,7 @@ impl<'a> Emitter<'a> {
         // Instances of a class with a function type among its parents are JS functions: the
         // constructor builds one that forwards to `apply`, gives it the class prototype and
         // returns it in place of `this`.
-        let function_arity = function_arity(self.syms, self.interner, tc.id);
+        let function_arity = function_arity(self.syms, tc.id);
         let callable = !matches!(info.kind, ClassKind::Trait | ClassKind::Enum) && is_callable_class(self.syms, self.types, self.interner, tc.id);
         // The first callable class of a chain makes the function; a subclass continues with
         // the one its superclass constructor returned (an enum's case makes its own).
@@ -4064,7 +4054,7 @@ impl<'a> Emitter<'a> {
         // that is an object is no JS function (`is_callable_class`), and a JS function's `length` may be
         // a member's (`$callable`), a sequence's.
         if !matches!(info.kind, ClassKind::Trait | ClassKind::Enum) {
-            if let Some(n) = function_arity(self.syms, self.interner, tc.id) {
+            if let Some(n) = function_arity(self.syms, tc.id) {
                 let _ = write!(self.out, " {}.prototype.$fn = {};", name, n);
             }
         }
@@ -4128,7 +4118,7 @@ impl<'a> Emitter<'a> {
                     name
                 );
             }
-            if self.runtime_thrown(tc.id) {
+            if self.reach.jvm_helpers.is_runtime_exception(tc.id) {
                 let _ = write!(self.out, " $exc.{} = {};", self.interner.get(info.name), name);
             }
         }
@@ -4254,16 +4244,6 @@ impl<'a> Emitter<'a> {
         self.interner.get(info.name) == "ScalaNumber" && self.interner.get(pkg.name) == "math" && in_scala
     }
 
-    /// Whether the runtime throws instances of this class of the standard library (`$exc`).
-    fn runtime_thrown(&self, c: ClassId) -> bool {
-        let info = self.syms.class(c);
-        let Owner::Package(p) = info.owner else { return false };
-        let pkg = self.interner.get(self.syms.pkg(p).name);
-        let name = self.interner.get(info.name);
-        (matches!(pkg, "lang" | "scala" | "js" | "util") && reach::RUNTIME_THROWN.contains(&name))
-            || reach::TEMPLATE_FAILURES.iter().any(|&(path, n, _)| path.last() == Some(&pkg) && n == name)
-    }
-
     /// Whether a base of `c` other than the classes whose declarations the rule implements
     /// (`Any`, `Object`, `Product`, `Equals`, `Enum`, `Serializable`) has a concrete member named
     /// `name`, which the prototype chain or the registration's copy of a trait would find.
@@ -4300,10 +4280,6 @@ impl<'a> Emitter<'a> {
 
     pub(super) fn is_tuple_name(&self, name: &str) -> bool {
         name.strip_prefix("Tuple").map_or(false, |rest| !rest.is_empty() && rest.bytes().all(|b| b.is_ascii_digit()))
-    }
-
-    fn is_function_class(&self, c: ClassId) -> bool {
-        is_function_class(self.syms, self.interner, c)
     }
 
     fn enum_of_case(&self, case: ClassId) -> Option<&'a ClassInfo> {

@@ -1022,14 +1022,6 @@ impl<'a> Gen<'a> {
     }
 
     fn erase_uncached(&mut self, t: TypeId) -> ErasedType {
-        fn context_function_arity(cx: &Cx, c: ClassId) -> Option<usize> {
-            let info = cx.input.syms.class(c);
-            let Owner::Package(p) = info.owner else { return None };
-            if cx.input.interner.get(cx.input.syms.pkg(p).name) != "scala" {
-                return None;
-            }
-            cx.input.interner.get(info.name).strip_prefix("ContextFunction")?.parse().ok()
-        }
         let cx = self.cx;
         if self.bottom_markers {
             if let Some(j) = self.bottom_class(t) {
@@ -1040,7 +1032,7 @@ impl<'a> Gen<'a> {
             Type::Class(c, args) => {
                 let info = cx.input.syms.class(c);
                 // A context function is a plain function of its arity at run time.
-                if let Some(n) = context_function_arity(cx, c) {
+                if let Some(n) = info.function_interface.and_then(|role| role.context_arity()) {
                     return self.function_type(n);
                 }
                 if let Some(name) = special_erasure(cx, c) {

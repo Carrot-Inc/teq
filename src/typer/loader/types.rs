@@ -1372,6 +1372,7 @@ impl<'a> Worker<'a> {
         info.tparams = tparams;
         info.base_types.push((c, self_ty));
         self.syms.enter_scoped(self.interner, pkg, name).class = Some(c);
+        self.note_runtime_class(pkg, name, c);
         self.loaded_mut().java.add_placeholder(c, pkg, name);
         Some(c)
     }

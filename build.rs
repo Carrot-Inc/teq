@@ -136,6 +136,7 @@ const TERM: u8 = 2;
 /// Set for a definition with no `private` or `protected` modifier, which completion may offer
 /// to import outside its package (`stdindex::PUBLIC`).
 const PUBLIC: u8 = 4;
+const RUNTIME_STAND_IN: u8 = 8;
 
 #[derive(Default)]
 struct Scanned {
@@ -188,6 +189,7 @@ struct Block {
 fn scan(text: &str) -> Scanned {
     let mut out = Scanned::default();
     let mut blocks: Vec<Block> = vec![Block { indent: -1, path: String::new() }];
+    let mut runtime_stand_in = false;
     let mut in_header = true;
     let mut in_comment = false;
     // The indentation of an `extension` clause whose methods follow on their own lines.
@@ -200,6 +202,7 @@ fn scan(text: &str) -> Scanned {
         }
         let indent = (line.len() - trimmed.len()) as i64;
         let words = words_of(trimmed);
+        let stand_in = !trimmed.starts_with('@') && std::mem::take(&mut runtime_stand_in);
         if words == ["@", "predef"] {
             out.predef_pending = true;
             continue;
@@ -280,8 +283,19 @@ fn scan(text: &str) -> Scanned {
             out.imports.extend(import_clauses(&words[1..]));
             continue;
         }
+        if trimmed.starts_with('@') {
+            runtime_stand_in |= trimmed.strip_prefix("@jvmClass")
+                .and_then(|s| s.trim_start().strip_prefix('('))
+                .is_some_and(|s| s.trim_start().starts_with("\"scala/runtime/"));
+            continue;
+        }
         let Some((keyword, rest, implicit, hidden)) = definition_of(&words) else { continue };
-        let public = if hidden { 0 } else { PUBLIC };
+        let visibility = if hidden { 0 } else { PUBLIC };
+        let flags = if stand_in && matches!(keyword.as_str(), "class" | "trait" | "object" | "enum") {
+            visibility | RUNTIME_STAND_IN
+        } else {
+            visibility
+        };
         if implicit {
             out.unnamed_given(&pkg);
         }
@@ -293,17 +307,17 @@ fn scan(text: &str) -> Scanned {
         match keyword.as_str() {
             "class" | "trait" | "enum" => {
                 if let Some(name) = rest.first() {
-                    out.define(&pkg, &identifier(name), TYPE | TERM | public);
+                    out.define(&pkg, &identifier(name), TYPE | TERM | flags);
                 }
             }
             "type" => {
                 if let Some(name) = rest.first() {
-                    out.define(&pkg, &identifier(name), TYPE | public);
+                    out.define(&pkg, &identifier(name), TYPE | flags);
                 }
             }
             "object" | "def" | "val" | "var" => {
                 if let Some(name) = rest.first() {
-                    out.define(&pkg, &identifier(name), TERM | public);
+                    out.define(&pkg, &identifier(name), TERM | flags);
                 }
             }
             // A given is found by its type whether or not it has a name: the package's given
@@ -311,14 +325,14 @@ fn scan(text: &str) -> Scanned {
             "given" => {
                 out.unnamed_given(&pkg);
                 if let Some(name) = given_name(&rest) {
-                    out.define(&pkg, &name, TERM | public);
+                    out.define(&pkg, &name, TERM | flags);
                 }
             }
             "extension" => {
                 // `extension (x: T) def m` on one line, or the methods on the lines below.
                 if let Some(pos) = rest.iter().position(|w| w == "def") {
                     if let Some(name) = rest.get(pos + 1) {
-                        out.define(&pkg, &identifier(name), TERM | public);
+                        out.define(&pkg, &identifier(name), TERM | flags);
                     }
                 } else {
                     extension_at = Some(indent);
@@ -326,7 +340,7 @@ fn scan(text: &str) -> Scanned {
             }
             "export" => {
                 for name in exported_names(&rest) {
-                    out.define(&pkg, &name, TYPE | TERM | public);
+                    out.define(&pkg, &name, TYPE | TERM | flags);
                 }
             }
             _ => {}

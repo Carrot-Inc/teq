@@ -6829,6 +6829,7 @@ rightassocunhoist_b usedName B$package Nothing pending scalac Default
 rightassocunhoist_b usedName B$package elem$1 pending scalac Default
 rightassocunhoist_b usedName B$package package pending scalac Default
 rollbackprefix_a rba.Api good pending
+runtimearrays_b usedName Use Nothing pending teq Default
 runtimecheckedinline_a rci.Checked checked pending
 runtimecheckedinline_b binaryDependency rci.Main scala.annotation.internal.RuntimeChecked pending scalac jar:scala-library,Main.scala,DependencyByMemberRef
 runtimecheckedinline_b usedName rci.Main Option pending scalac Default,PatMatTarget

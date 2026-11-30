@@ -16,7 +16,7 @@
 use super::layout::{given_class_initialises_file, initialises_file, is_eager_top_val, Layout};
 use crate::ast::{mods, ListRef};
 use crate::intern::{FxMap, Interner, Name};
-use crate::jvm::{Helper, Helpers};
+use crate::jvm::{Helper, Helpers, RuntimeClass};
 use crate::names;
 use crate::source::FileId;
 use crate::symbols::*;
@@ -145,7 +145,6 @@ pub struct Reach {
     /// stand for them.
     pub interpolators: Vec<(SymId, SymId)>,
     pub jvm_helpers: Helpers,
-    pub partial_function: Option<ClassId>,
     /// The registrations of the reflectively instantiatable classes and objects, in the order of
     /// their classes, once a lookup of `scala.scalajs.reflect.Reflect` is reached.
     pub reflective: Vec<(ClassId, TExprId)>,
@@ -216,7 +215,6 @@ impl Reach {
             roots: Vec::new(),
             interpolators: Vec::new(),
             jvm_helpers: Helpers::default(),
-            partial_function: None,
             reflective: Vec::new(),
             reflective_reached: false,
             partial_values: false,
@@ -373,7 +371,7 @@ impl<'a> Typing<'a> for Worker<'a> {
     }
 
     fn runtime_exceptions(&mut self) -> Vec<ClassId> {
-        runtime_exceptions(self)
+        js_runtime_exceptions(self)
     }
 
     fn take_poisoned(&mut self, reached: &[FunId]) {
@@ -740,9 +738,7 @@ fn differences(typer: &Worker, kept: &Reach, fresh: &Reach, out: &mut Vec<String
     same("reflective proxies", proxies(kept) == proxies(fresh));
     same("the uses of element names", kept.uses_element_names == fresh.uses_element_names);
     same("the uses of isAssignableFrom", kept.uses_assignable_from == fresh.uses_assignable_from);
-    if typer.jvm {
-        same("JVM helpers", kept.jvm_helpers == fresh.jvm_helpers && kept.partial_function == fresh.partial_function);
-    }
+    same("runtime bindings", kept.jvm_helpers == fresh.jvm_helpers);
     same("interpolators", kept.interpolators == fresh.interpolators);
     same("registrations", kept.reflective.iter().map(|&(c, e)| (c, e)).eq(fresh.reflective.iter().copied()) && kept.reflective_reached == fresh.reflective_reached);
     same("partial function values", kept.partial_values == fresh.partial_values);
@@ -780,7 +776,7 @@ fn compute_now(typer: &mut Worker, array_seq: Option<ClassId>, js_visible: bool,
     let diags_before = typer.diags.items.len();
     // The JVM backend names `MatchError` in every match; on JavaScript the runtime's exception
     // classes are looked up, and their std files entered, when the program first catches.
-    let thrown = if typer.jvm { runtime_exceptions(typer) } else { Vec::new() };
+    let thrown = if typer.jvm { jvm_runtime_exceptions(typer) } else { Vec::new() };
     // Found first: finding them may enter a std file of the runtime.
     let helpers = if typer.jvm { Some(JvmHelpers::find(typer)) } else { None };
     // JavaScript may call any member of a class an exported definition takes or returns: found
@@ -1044,6 +1040,10 @@ fn rounds<'a, T: Typing<'a>>(t: &mut T, mut w: Walker, setup: &mut Setup, lap: &
                     }
                 }
             }
+            // A class entered during the walk can need a JS registration even without a catch.
+            if !typer.jvm {
+                w.reach.jvm_helpers = typer.std.jvm_helpers.clone();
+            }
             w.reach.library_classes = std::mem::take(&mut w.library_classes);
             w.reach.product_classes = std::mem::take(&mut w.product_classes);
             w.reach.external_bodies = std::mem::take(&mut w.external_bodies);
@@ -1126,43 +1126,48 @@ impl Reach {
     }
 }
 
-/// The exception classes the JavaScript runtime throws (`$exc` in `rt.js`), by their names in
-/// `java.lang`, `java.util`, `scala` and `js`; the last, a failed cast's, only where a cast is
-/// reached.
-pub const RUNTIME_THROWN: [&str; 16] = [
-    "Throwable",
-    "JavaScriptException",
-    "MatchError",
-    "ArithmeticException",
-    "NullPointerException",
-    "NumberFormatException",
-    "IndexOutOfBoundsException",
-    "StringIndexOutOfBoundsException",
-    "ArrayIndexOutOfBoundsException",
-    "IllegalArgumentException",
-    "NoSuchElementException",
-    "RuntimeException",
-    "UnsupportedOperationException",
-    "AssertionError",
-    "NotImplementedError",
-    "ClassCastException",
-];
-
 /// The exceptions the runtime's helpers throw, each linked only where a template calling its helper
 /// is reached: an invalid pattern given to a template of `String` (`$re` in `rt.js`), a negative
 /// length given to `$newArray`, as the JVM's `newarray` refuses it, and a name `$forName` finds no
 /// class by. By package, name and the helpers' calls.
-pub const TEMPLATE_FAILURES: [(&[&str], &str, &[&str]); 3] = [
+const TEMPLATE_FAILURES: [(&[&str], &str, &[&str]); 3] = [
     (&["java", "util", "regex"], "PatternSyntaxException", &["$reExec(", "$reAll(", "$reReplace(", "$reSplit(", "$split("]),
     (&["java", "lang"], "NegativeArraySizeException", &["$newArray("]),
     (&["java", "lang"], "ClassNotFoundException", &["$forName("]),
 ];
 
-fn runtime_exceptions(typer: &mut Worker) -> Vec<ClassId> {
-    let mut out = Vec::with_capacity(RUNTIME_THROWN.len());
+fn jvm_runtime_exceptions(typer: &mut Worker) -> Vec<ClassId> {
+    let mut out = Vec::new();
+    for &(role, owner, name) in RuntimeClass::THROWN {
+        let n = typer.interner.intern(name);
+        if owner == "scala" {
+            let _ = typer.std_class(name);
+        } else {
+            let p = match owner {
+                "java.lang" => typer.java_lang_pkg(),
+                "java.util" => typer.java_util_pkg(),
+                "js" => typer.syms.entry_at(ROOT_PKG, names::JS).and_then(|e| e.pkg),
+                _ => unreachable!(),
+            };
+            if let Some(p) = p {
+                let _ = typer.demand_class(p, n);
+            }
+        }
+        out.extend(typer.std.jvm_helpers.class(role));
+    }
+    for (&(path, name, _), &(role, _, _)) in TEMPLATE_FAILURES.iter().zip(RuntimeClass::TEMPLATE_FAILURES) {
+        let path: Vec<&str> = path.iter().copied().chain([name]).collect();
+        let _ = typer.class_at(&path);
+        out.extend(typer.std.jvm_helpers.class(role));
+    }
+    out
+}
+
+fn js_runtime_exceptions(typer: &mut Worker) -> Vec<ClassId> {
+    let mut out = Vec::with_capacity(RuntimeClass::THROWN.len());
     let js = typer.syms.entry_at(ROOT_PKG, names::JS).and_then(|e| e.pkg);
     let pkgs = [typer.java_lang_pkg(), typer.java_util_pkg(), Some(typer.b.scala_pkg), js];
-    for name in RUNTIME_THROWN {
+    for &(_, _, name) in RuntimeClass::THROWN {
         let n = typer.interner.intern(name);
         for p in pkgs.into_iter().flatten() {
             // A class of the std or of scala-library's jar is entered when first named, which
@@ -1186,10 +1191,6 @@ fn runtime_exceptions(typer: &mut Worker) -> Vec<ClassId> {
 /// definitions every program needs, and the ones that a construct of the program brings in.
 #[derive(Clone)]
 struct JvmHelpers {
-    /// The definitions and classes of package `scala.runtime` by name.
-    terms: FxMap<String, SymId>,
-    classes: FxMap<String, ClassId>,
-    partial_function: Option<ClassId>,
     /// In link mode, the jar's `StringContext.s` and `raw` with the runtime's definitions that
     /// stand for them (`Gen::call_interpolator`).
     interpolators: Vec<(SymId, SymId)>,
@@ -1201,9 +1202,6 @@ impl JvmHelpers {
     fn find(typer: &mut Worker) -> JvmHelpers {
         let runtime = typer.interner.intern("runtime");
         let mut out = JvmHelpers {
-            terms: FxMap::default(),
-            classes: FxMap::default(),
-            partial_function: None,
             interpolators: Vec::new(),
             jdk_classes: typer
                 .syms
@@ -1213,16 +1211,6 @@ impl JvmHelpers {
                 .collect(),
         };
         let Some(pkg) = typer.syms.entry_at(typer.b.scala_pkg, runtime).and_then(|e| e.pkg) else { return out };
-        for (name, entry) in typer.syms.members(pkg) {
-            if let Some(s) = entry.term {
-                out.terms.insert(typer.interner.get(name).to_string(), s);
-            }
-            if let Some(c) = entry.class {
-                out.classes.insert(typer.interner.get(name).to_string(), c);
-            }
-        }
-        let n = typer.interner.intern("PartialFunctionImpl");
-        out.partial_function = typer.syms.scoped(typer.interner, pkg, n).and_then(|e| e.class);
         if typer.link_mode() {
             out.interpolators = crate::jvm::interpolators(typer, pkg);
         }
@@ -1350,6 +1338,7 @@ impl<T: Copy> Links<T> {
 
 struct Walker {
     jvm: Option<JvmHelpers>,
+    template_owners: crate::jvm::TemplateOwners,
     /// The initialisers of the vals of companions the typer made for case classes nested in a
     /// class (`is_desugared_companion_val`), walked when the val is first read.
     deferred_companions: FxMap<SymId, TExprId>,
@@ -1498,6 +1487,7 @@ impl Walker {
         let n_files = layout.file_groups.iter().map(|(f, _)| f.0 as usize + 1).max().unwrap_or(0);
         let mut w = Walker {
             jvm: None,
+            template_owners: cx.typer.std.jvm_template_owners.clone(),
             deferred_companions: FxMap::default(),
             pending_extenders: Vec::new(),
             std_checked: FxMap::default(),
@@ -1597,8 +1587,7 @@ impl Walker {
         let mut w = Walker::new(Cx::of(typer), setup.array_seq, layout, std_files, typer.link_mode());
         w.abstract_syms = typer.abstract_members();
         if let Some(helpers) = &setup.helpers {
-            w.reach.jvm_helpers = typer.std.jvm_helpers;
-            w.reach.partial_function = helpers.partial_function;
+            w.reach.jvm_helpers = typer.std.jvm_helpers.clone();
             w.reach.interpolators = helpers.interpolators.clone();
             w.jvm = Some(helpers.clone());
         }
@@ -1712,7 +1701,7 @@ impl Walker {
                     self.reach_static(cx, s);
                 }
             }
-            if let Some(c) = self.runtime_exceptions.iter().copied().find(|&c| cx.interner.get(cx.syms.class(c).name) == "MatchError") {
+            if let Some(c) = self.reach.jvm_helpers.class(RuntimeClass::MatchError) {
                 self.reach_class(cx, c);
             }
         }
@@ -2464,7 +2453,7 @@ impl Walker {
         let info = cx.syms.class(d);
         // A trait or an abstract class has no instances of its own, except the traits whose
         // instances the runtime makes from a function (`$pf`), which keep every definition.
-        let runtime_made = cx.prog.partial_function == Some(d) || super::is_function_class(cx.syms, cx.interner, d);
+        let runtime_made = cx.prog.partial_function == Some(d) || cx.syms.class(d).function_interface.is_some();
         if (info.kind == ClassKind::Trait || info.mods & mods::ABSTRACT != 0) && !runtime_made {
             return;
         }
@@ -2795,7 +2784,7 @@ impl Walker {
         // A callable class's function calls its `apply`, and on JavaScript so does the calling convention of
         // one whose instances are objects (`super::is_callable_class`: `$ap`, `$jsFn`).
         let callable = !matches!(info.kind, ClassKind::Trait | ClassKind::Enum)
-            && info.base_types.iter().skip(1).any(|&(b, _)| super::is_function_class(syms, cx.interner, b));
+            && info.base_types.iter().skip(1).any(|&(b, _)| syms.class(b).function_interface.is_some());
         if callable {
             self.call_name(cx, names::APPLY, Some(c));
         }
@@ -2965,13 +2954,20 @@ impl Walker {
     /// Which of `TEMPLATE_FAILURES` `c` is, which only a program reaching its helpers meets from the
     /// runtime.
     fn template_failure(&self, cx: Cx, c: ClassId) -> Option<usize> {
+        if self.jvm.is_some() {
+            return RuntimeClass::TEMPLATE_FAILURES.iter().position(|&(role, _, _)| self.reach.jvm_helpers.class(role) == Some(c));
+        }
         let name = cx.interner.get(cx.syms.class(c).name);
         TEMPLATE_FAILURES.iter().position(|&(_, n, _)| n == name)
     }
 
     /// `ClassCastException`, which only a program with casts to test meets from the runtime.
     fn is_cast_failure(&self, cx: Cx, c: ClassId) -> bool {
-        cx.interner.get(cx.syms.class(c).name) == RUNTIME_THROWN[RUNTIME_THROWN.len() - 1]
+        if self.jvm.is_some() {
+            self.reach.jvm_helpers.class(RuntimeClass::ClassCastException) == Some(c)
+        } else {
+            cx.interner.get(cx.syms.class(c).name) == "ClassCastException"
+        }
     }
 
     /// The std's templates of the symbols entered since the last look.
@@ -3023,36 +3019,59 @@ impl Walker {
     /// What a `@jvm` template names in `std/jvm.scala`: `rtcall name(desc)` a definition,
     /// `scala/runtime/Class` a class and `scala/runtime/Class.name(desc)` a member of it.
     fn reach_jvm_template(&mut self, cx: Cx, text: &str) {
-        let mut after_rtcall = false;
-        for token in text.split_whitespace() {
-            let Some(j) = &self.jvm else { return };
-            if after_rtcall {
+        if self.jvm.is_none() { return; }
+        let tokens = crate::jvm::template_tokens(text);
+        let mut op = "";
+        for token in &tokens {
+            if op == "rtcall" {
                 let name = token.split('(').next().unwrap_or(token);
-                if let Some(&s) = j.terms.get(name) {
+                if let Some(s) = self.reach.jvm_helpers.runtime_term(cx.interner, name) {
                     self.reach_static(cx, s);
                 }
-            } else if matches!(token, "array_apply" | "array_update" | "array_length" | "array_clone") {
-                // An array whose kind only the value knows is read through the lean runtime's
-                // definition of the name; link mode has scala-library's and none of its own.
-                if let Some(&s) = j.terms.get(token) {
+            } else if let Some(role) = Helper::array_op(token) {
+                if let Some(s) = self.reach.jvm_helpers.get(role) {
                     self.reach_static(cx, s);
                 }
             } else if let Some(rest) = token.strip_prefix("scala/runtime/") {
-                let (class, member) = match rest.split_once('.') {
-                    Some((c, m)) => (c, m.split('(').next()),
-                    None => (rest, None),
-                };
-                if let Some(&c) = j.classes.get(class) {
-                    self.reach_class(cx, c);
-                    let found = member.and_then(|m| {
-                        cx.syms.class(c).member_order.iter().map(|&s| cx.syms.sym(s).name).find(|&n| cx.interner.get(n) == m)
-                    });
-                    if let Some(name) = found {
-                        self.call_name(cx, name, Some(c));
-                    }
-                }
+                self.reach_template_owner(cx, op, rest);
             }
-            after_rtcall = token == "rtcall";
+            op = token;
+        }
+    }
+
+    fn reach_template_owner(&mut self, cx: Cx, op: &str, token: &str) {
+        let (name, member) = token.split_once('.').map_or((token, None), |(n, m)| (n, Some(m)));
+        let Some(owner) = self.template_owners.template_owner(name) else { return };
+        let is_static = matches!(op, "getstatic" | "putstatic" | "invokestatic");
+        let is_field = matches!(op, "getstatic" | "putstatic" | "getfield" | "putfield");
+        let member = match op {
+            "new" | "checkcast" | "instanceof" | "anewarray" => None,
+            "invokestatic" | "invokevirtual" | "invokeinterface" | "invokespecial" => member.and_then(|m| m.split_once('(')).map(|(n, _)| n),
+            _ if is_field => member.and_then(|m| m.split_once(':')).map(|(n, _)| n),
+            _ => return,
+        };
+        use crate::jvm::TemplateOwner;
+        let c = match owner {
+            TemplateOwner::Class(c) => c,
+            TemplateOwner::Platform { class, statics } => {
+                let Some(c) = (if is_static { statics.or(class) } else { class.or(statics) }) else { return };
+                c
+            }
+            TemplateOwner::FileModule(c) => {
+                self.reach_class(cx, c);
+                if let Some(s) = member.and_then(|m| self.reach.jvm_helpers.runtime_term(cx.interner, m)) {
+                    self.reach_static(cx, s);
+                }
+                return;
+            }
+        };
+        self.reach_class(cx, c);
+        let Some(n) = member.and_then(|m| cx.interner.lookup(m)) else { return };
+        let Some(&s) = cx.syms.class(c).members.get(&n) else { return };
+        match cx.syms.sym(s).kind {
+            SymKind::Val | SymKind::Var if is_field => self.field(cx, false, s),
+            SymKind::Def | SymKind::Overloaded(_) => self.call_name(cx, n, Some(c)),
+            _ => {}
         }
     }
 }
@@ -3603,7 +3622,7 @@ impl Meet for Walker {
             if let Some(c) = prog.partial_function {
                 self.reach_class(cx, c);
             }
-            if let Some(c) = self.jvm.as_ref().and_then(|j| j.partial_function) {
+            if let Some(c) = self.reach.jvm_helpers.class(RuntimeClass::PartialFunctionImpl) {
                 self.reach_class(cx, c);
             }
         }
@@ -3691,7 +3710,7 @@ impl Meet for Walker {
 
     /// A test against an array of any kind asks the lean runtime on the JVM.
     fn test_array(&mut self, cx: Cx) {
-        if let Some(s) = self.jvm.as_ref().and_then(|j| j.terms.get("isArray").copied()) {
+        if let Some(s) = self.reach.jvm_helpers.get(Helper::IsArray) {
             self.reach_static(cx, s);
         }
     }

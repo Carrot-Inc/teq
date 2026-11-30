@@ -1398,6 +1398,7 @@ impl<'a> Worker<'a> {
         if shadowed {
             if let Owner::Package(p) = owner {
                 self.loaded_mut().shadowed.insert((p, name), cid);
+                self.bind_function_interface(p, name, cid);
             }
         }
         self.loaded_mut().classes.insert(cid, LClass { file, addr: e.addr, value_case: false });
@@ -1423,7 +1424,10 @@ impl<'a> Worker<'a> {
         } else if shadowed {
         } else {
             match owner {
-                Owner::Package(p) => self.syms.enter_scoped(self.interner, p, name).class = Some(cid),
+                Owner::Package(p) => {
+                    self.syms.enter_scoped(self.interner, p, name).class = Some(cid);
+                    self.note_runtime_class(p, name, cid);
+                }
                 Owner::Class(_) if inner_object && companion_class => {}
                 Owner::Class(c) => {
                     let mut info = self.syms.class_mut(c);

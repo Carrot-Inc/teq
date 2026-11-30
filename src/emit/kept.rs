@@ -932,6 +932,9 @@ impl Kept {
             }
         }
         let r = &mut self.reach;
+        if !typer.jvm {
+            r.jvm_helpers = typer.std.jvm_helpers.clone();
+        }
         typer.extend_abstract_members(&mut r.abstract_syms);
         r.cover(typer.syms.classes.len(), typer.syms.syms.len());
         if r.funs.len() < typer.prog.funs.len() {

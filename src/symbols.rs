@@ -30,6 +30,52 @@ pub enum ClassKind {
     Anon,
 }
 
+/// A function interface entered in the root scala package (Definitions.scala 1626–1643,
+/// 1652–1672 and NameOps.scala 195–253).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(crate) enum FunctionInterface {
+    Plain(u32),
+    Context(u32),
+    Impure(u32),
+    ImpureContext(u32),
+    Xxl,
+}
+
+impl FunctionInterface {
+    pub fn declared(name: &str) -> Option<Self> {
+        if name == "FunctionXXL" {
+            return Some(Self::Xxl);
+        }
+        let (impure, name) = name.strip_prefix("Impure").map_or((false, name), |s| (true, s));
+        let (context, name) = name.strip_prefix("Context").map_or((false, name), |s| (true, s));
+        let digits = name.strip_prefix("Function")?;
+        if !digits.bytes().all(|b| b.is_ascii_digit()) {
+            return None;
+        }
+        let n = digits.parse::<i32>().ok()? as u32;
+        Some(match (impure, context) {
+            (false, false) => Self::Plain(n),
+            (false, true) => Self::Context(n),
+            (true, false) => Self::Impure(n),
+            (true, true) => Self::ImpureContext(n),
+        })
+    }
+
+    pub fn arity(self) -> Option<usize> {
+        match self {
+            Self::Xxl => None,
+            Self::Plain(n) | Self::Context(n) | Self::Impure(n) | Self::ImpureContext(n) => Some(n as usize),
+        }
+    }
+
+    pub fn context_arity(self) -> Option<usize> {
+        match self {
+            Self::Context(n) | Self::ImpureContext(n) => Some(n as usize),
+            _ => None,
+        }
+    }
+}
+
 /// How a class relates to JavaScript (Scala.js facade syntax).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum JsKind {
@@ -246,6 +292,7 @@ pub struct ClassInfo {
     /// `collection.Map`, `Seq` and `Set`): the instances of a class that is a function through one of
     /// them stay objects (`emit::is_callable_class`).
     pub object_function: bool,
+    pub(crate) function_interface: Option<FunctionInterface>,
     pub extensions: Vec<SymId>,
     pub givens: Vec<SymId>,
     /// For enum cases without parameters: the value symbol in the enum companion.
@@ -1529,6 +1576,7 @@ impl Symbols {
             underlying: None,
             underlying_js: false,
             object_function: false,
+            function_interface: None,
             extensions: Vec::new(),
             givens: Vec::new(),
             singleton: None,
@@ -2234,6 +2282,26 @@ impl crate::arena::Record for (SymId, Vec<SymId>) {}
 mod tests {
     use super::*;
     use crate::shared::ReentrantLock;
+
+    #[test]
+    fn function_interface_names() {
+        use FunctionInterface::*;
+        for (name, expected) in [
+            ("Function0", Some(Plain(0))),
+            ("Function63", Some(Plain(63))),
+            ("ContextFunction01", Some(Context(1))),
+            ("ImpureFunction2", Some(Impure(2))),
+            ("ImpureContextFunction1", Some(ImpureContext(1))),
+            ("FunctionXXL", Some(Xxl)),
+            ("ContextFunctionXXL", None),
+            ("Function", None),
+            ("Function١", None),
+            ("Function+1", None),
+            ("Function2147483648", None),
+        ] {
+            assert!(FunctionInterface::declared(name) == expected, "{name}");
+        }
+    }
 
     /// A build past its signature phase at one worker through the fork, the overlays' shared
     /// namespace: the symbols' tables forked with one class `c`

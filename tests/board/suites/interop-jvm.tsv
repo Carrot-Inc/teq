@@ -44,5 +44,7 @@ super_call_of_annotated_method	pass	-
 super_call_of_annotated_method_dead_branch	pass	-	
 super_call_then_global_read	pass	-	
 template_literal_across_argument	pass	-	
+template_missing_runtime_call	pass	-	
 template_null_comparison	pass	-	
+template_runtime_call	pass	-	
 typer_template_too_few_arguments_jvm	pass	-	

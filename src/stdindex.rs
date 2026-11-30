@@ -30,6 +30,8 @@ pub(crate) const TERM: u8 = 2;
 /// Beside `TYPE` and `TERM`: a definition of the name has no `private` or `protected` modifier,
 /// so that completion offers to import it outside its package.
 pub(crate) const PUBLIC: u8 = 4;
+/// A class or object with a `@jvmClass` owner under `scala/runtime/`.
+pub(crate) const RUNTIME_STAND_IN: u8 = 8;
 
 // `STD_INDEX`, and `STD_IDENTITY`: a hash of every std file's path and text, which names the
 // std's documents in the language server (`typer/loader/attach.rs`).

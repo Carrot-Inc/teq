@@ -487,7 +487,6 @@ fn facts(cx: &Cx, prev: &Snapshot) -> (Digests, Snapshot) {
     sorted(reach.linked.iter().map(|c| c.0 as u64).collect()).hash(&mut h);
     sorted(reach.external_bodies.iter().map(|c| c.0 as u64).collect()).hash(&mut h);
     reach.jvm_helpers.hash(&mut h);
-    reach.partial_function.hash(&mut h);
     sorted(reach.interpolators.iter().map(|(a, b)| (a.0 as u64) << 32 | b.0 as u64).collect()).hash(&mut h);
     whole[0] = h.finish();
     let mut h = FxHasher::default();

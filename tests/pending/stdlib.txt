@@ -160,6 +160,8 @@ given_open_variable_tapir_joins	error: cannot resolve import: sttp not found
 given_owners	output differs
 given_publish_during_init	output differs
 helper_binding_interpolation	throw NotImplementedError.$new1();
+helper_binding_root_function	the typer rejects Suffix, which extends the program's scala.Function1, where String => String is required
+helper_binding_template_arrays	error: not supported on JavaScript: method getLength of java.lang.reflect.Array (a Java definition without an implementation in the std's pl
 helper_call_equality_values	output differs
 helper_call_interpolation	throw NotImplementedError.$new1();
 helper_call_monitor	output differs

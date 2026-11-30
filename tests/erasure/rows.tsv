@@ -1,5 +1,4 @@
 row	cell	verdict	second cell	evidence
-cal-2	e118a0p0	WRONG	-	"A class named ContextFunction1 in a nested package named scala supplies the formal. scalac: {""method"": [{""name"": ""focus"", ""descriptor"": ""(Le118a0p0/fake/scala/ContextFunction1;)I"", ""flags"": 1}]} / teq: {""method"": [{""name"": ""focus"", ""descriptor"": ""(Lscala/Function1;)I"", ""flags"": 1}]}"
 cal-3	e000a0p0	WRONG	-	"The formal's higher-kinded upper bound contains two array layers. scalac: {""method"": [{""name"": ""focus"", ""descriptor"": ""([[I)I"", ""flags"": 1}]} / teq: {""method"": [{""name"": ""focus"", ""descriptor"": ""([Ljava/lang/Object;)I"", ""flags"": 1}]}"
 cal-4	cal-4	NOT ESTABLISHED	-	not established: A signature-mode run must retain an instantiated TypeVar at the eraser, rather than its solved Null type. Compare the resulting descriptor with TypeErasure.scala:793–797.
 cal-5	e003a0p0	WRONG	-	"The formal applies an abstract type member whose bound uses its argument. scalac: {""method"": [{""name"": ""focus"", ""descriptor"": ""([I)I"", ""flags"": 1}]} / teq: {""method"": [{""name"": ""focus"", ""descriptor"": ""(Ljava/lang/Object;)I"", ""flags"": 1}]}"

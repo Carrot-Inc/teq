@@ -32,7 +32,7 @@ pub(super) fn single_form(text: &str, tokens: &[String]) -> bool {
 }
 
 /// Blank-separated tokens; a double-quoted token may hold blanks and the escapes `\n`, `\"`, `\\`.
-pub(super) fn tokenize(text: &str) -> Vec<String> {
+pub(crate) fn tokenize(text: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut chars = text.chars().peekable();
     while let Some(&c) = chars.peek() {

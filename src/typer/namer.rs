@@ -301,6 +301,17 @@ impl<'a> Worker<'a> {
             let s = self.syms.sym(sym);
             (s.name, s.span, s.file)
         };
+        if self.jvm && matches!(owner, Owner::Package(_)) {
+            if let SymKind::Object(c) = self.syms.sym(sym).kind {
+                self.bind_platform_owner(c);
+            }
+            if let Some(input) = self.std.declaration_input(file) {
+                let role = crate::jvm::Helper::declared(input, self.interner.get(name));
+                if input == crate::jvm::RUNTIME_SOURCE || role.is_some() {
+                    self.std_mut().jvm_helpers.bind(input, role, name, sym);
+                }
+            }
+        }
         // An object stands under its package's scope key (`Symbols::scope_key`), a def or a val under its name.
         let key = match owner {
             Owner::Package(p) if matches!(self.syms.sym(sym).kind, SymKind::Object(_)) => self.syms.scope_key(self.interner, p, name),
@@ -316,8 +327,7 @@ impl<'a> Worker<'a> {
                 Some(true) => {
                     self.note_shadowed(owner, name, file);
                     if let SymKind::Object(c) = self.syms.sym(sym).kind {
-                        self.syms.class_mut(c).replaced = true;
-                        self.std_mut().shadowed_classes.insert(c, ());
+                        return self.hide_std_class(c);
                     }
                     return false;
                 }
@@ -340,8 +350,7 @@ impl<'a> Worker<'a> {
             if program_type.map_or(false, |f| !self.source(f).is_std) {
                 self.note_shadowed(owner, name, file);
                 if let SymKind::Object(c) = self.syms.sym(sym).kind {
-                    self.syms.class_mut(c).replaced = true;
-                    self.std_mut().shadowed_classes.insert(c, ());
+                    return self.hide_std_class(c);
                 }
                 return false;
             }
@@ -397,8 +406,7 @@ impl<'a> Worker<'a> {
         let alternatives: Vec<SymId> = self.syms.alternatives(old).map_or(vec![old], |alts| alts.to_vec());
         for s in alternatives {
             if let SymKind::Object(c) = self.syms.sym(s).kind {
-                self.syms.class_mut(c).replaced = true;
-                self.std_mut().shadowed_classes.insert(c, ());
+                self.hide_std_class(c);
             }
             if let Some(d) = self.syms.sym(s).def {
                 self.def_syms.remove(self.syms.sym(s).file.0 as usize, &d);
@@ -527,6 +535,42 @@ impl<'a> Worker<'a> {
                 .map_or(false, |d| self.ast(info.file).def(d).annots.iter().any(|a| a.name == names::JAVA_DEFINED))
     }
 
+    pub(super) fn bind_function_interface(&mut self, p: PkgId, name: crate::intern::Name, c: ClassId) {
+        if p == self.b.scala_pkg && self.syms.class(c).kind != ClassKind::Opaque {
+            if let Some(role) = FunctionInterface::declared(self.interner.get(name)) {
+                self.syms.class_mut(c).function_interface = Some(role);
+            }
+        }
+    }
+
+    pub(super) fn note_runtime_class(&mut self, p: PkgId, name: crate::intern::Name, c: ClassId) {
+        self.bind_function_interface(p, name, c);
+        if self.jvm && self.pkg_is(p, "scala.runtime") {
+            let stand_in = self.std.index().by_name.get(&(p, name)).is_some_and(|slots|
+                slots.iter().any(|&(_, flags)| flags & crate::stdindex::RUNTIME_STAND_IN != 0));
+            if !stand_in || !self.program_source(self.syms.class(c).file) {
+                let name = self.name_str(name);
+                self.std_mut().jvm_template_owners.bind_template_class(name, c);
+            }
+        }
+        if let Some((role, pkg)) = crate::jvm::RuntimeClass::exception(self.interner.get(name)) {
+            if !matches!(role, crate::jvm::RuntimeClass::JavaScriptException) && self.pkg_is(p, pkg) {
+                self.std_mut().jvm_helpers.bind_class(role, c);
+            }
+        }
+    }
+
+    fn bind_platform_owner(&mut self, c: ClassId) {
+        let info = self.syms.class(c);
+        let (file, module) = (info.file, info.kind == ClassKind::Object);
+        let Some(d) = info.def else { return };
+        if self.std.slot_of(file).is_none() { return; }
+        let ast = self.ast(file);
+        let Some(a) = ast.def(d).annots.iter().find(|a| a.name == names::JVM_CLASS) else { return };
+        let Some(name) = ast.annot_args(a).first().and_then(|&s| ast.str(s).strip_prefix("scala/runtime/")) else { return };
+        self.std_mut().jvm_template_owners.bind_platform_owner(name, c, module);
+    }
+
     /// Registers a class with its owner; false when a definition of the program shadows this
     /// one of the std, which then stays out of the tables.
     fn register_class(&mut self, owner: Owner, cid: ClassId) -> bool {
@@ -534,6 +578,16 @@ impl<'a> Worker<'a> {
             let c = self.syms.class(cid);
             (c.name, c.span, c.file)
         };
+        if matches!(owner, Owner::Package(_)) {
+            if self.jvm {
+                self.bind_platform_owner(cid);
+            }
+            let role = self.std.declaration_input(file)
+                .and_then(|input| crate::jvm::RuntimeClass::declared(input, self.interner.get(name)));
+            if let Some(role) = role {
+                self.std_mut().jvm_helpers.bind_class(role, cid);
+            }
+        }
         let key = match owner {
             Owner::Package(p) => self.syms.scope_key(self.interner, p, name),
             _ => name,
@@ -552,9 +606,7 @@ impl<'a> Worker<'a> {
                 match taken.and_then(|old_file| self.shadowing(old_file, file)) {
                     Some(true) => {
                         self.note_shadowed(owner, name, file);
-                        self.syms.class_mut(cid).replaced = true;
-                        self.std_mut().shadowed_classes.insert(cid, ());
-                        return false;
+                        return self.hide_std_class(cid);
                     }
                     Some(false) => {
                         self.note_shadowed(owner, name, taken.unwrap());
@@ -576,6 +628,7 @@ impl<'a> Worker<'a> {
                 }
                 if replaced != Some(cid) {
                     self.syms.enter_at(p, key).class = Some(cid);
+                    self.note_runtime_class(p, name, cid);
                 }
                 (old.is_some() && replaced.is_none()) || has_alias
             }
@@ -614,8 +667,7 @@ impl<'a> Worker<'a> {
         let class = self.syms.entry_at_mut(p, key).and_then(|e| e.class.take());
         let alias = self.syms.package_object_entry_mut(p, name).and_then(|e| e.alias.take());
         if let Some(c) = class {
-            self.syms.class_mut(c).replaced = true;
-            self.std_mut().shadowed_classes.insert(c, ());
+            self.hide_std_class(c);
         }
         if let Some(a) = alias {
             let (file, def) = (self.syms.aliases[a.idx()].file, self.syms.aliases[a.idx()].def);
@@ -623,6 +675,14 @@ impl<'a> Worker<'a> {
                 self.def_aliases.remove(file.0 as usize, &d);
             }
         }
+    }
+
+    /// A shadowed class bound by the back end still needs its members when generated code reaches it.
+    fn hide_std_class(&mut self, c: ClassId) -> bool {
+        let retained = self.std.jvm_helpers.binds_class(c) || self.std.jvm_template_owners.binds_platform_class(c);
+        self.syms.class_mut(c).replaced = !retained;
+        self.std_mut().shadowed_classes.insert(c, ());
+        retained
     }
 
     fn report_duplicate_type(&mut self, name: crate::intern::Name, span: crate::source::Span) {
@@ -707,11 +767,6 @@ impl<'a> Worker<'a> {
                 let jvm = self.jvm;
                 // A std stand-in's markers are read of an annotated definition alone.
                 let is_std = !def.annots.is_empty() && self.source(file).is_std;
-                if jvm && matches!(owner, Owner::Package(_)) {
-                    if let Some(role) = self.std.jvm_helper(file, self.interner.get(def.name)) {
-                        self.std_mut().jvm_helpers.bind(role, sym);
-                    }
-                }
                 let def_name = if jvm { self.interner.get(def.name).to_string() } else { String::new() };
                 {
                     let ast = self.ast(file);
@@ -1164,7 +1219,8 @@ impl<'a> Worker<'a> {
                 if let Some(module) = self.syms.class(cid).module_sym {
                     self.register_implicit(owner, module);
                 }
-                if let Some(class) = self.existing_class(owner, def.name) {
+                // Namer.createCompanionLinks links declarations in the effective scope (Namer.scala 644–674).
+                if let Some(class) = self.existing_class(owner, def.name).filter(|_| !self.std.shadowed_classes.contains_key(&cid)) {
                     self.syms.class_mut(class).companion = Some(cid);
                     self.syms.class_mut(cid).companion = Some(class);
                     self.enter_desugared_to_string(cid);
@@ -1195,7 +1251,7 @@ impl<'a> Worker<'a> {
                     self.reserve_case_members(cid, &cls.clauses, cls.body.len());
                 }
                 self.enter_ctor_params(file, cid, &cls.clauses);
-                if let Some(obj) = self.existing_object(owner, def.name) {
+                if let Some(obj) = self.existing_object(owner, def.name).filter(|_| !self.std.shadowed_classes.contains_key(&cid)) {
                     self.syms.class_mut(cid).companion = Some(obj);
                     self.syms.class_mut(obj).companion = Some(cid);
                 } else if kind == ClassKind::Class && def.mods & mods::CASE != 0 && matches!(owner, Owner::Class(o) if !self.body_defines_method(o, def.name) && !self.body_holds_made_companion(o, def.name)) {
@@ -1347,6 +1403,10 @@ impl<'a> Worker<'a> {
             info.base_types.push((c, ty));
             info.state().set(Completion::Done);
             self.file_modules.insert((file.0, pkg.0), c);
+            if self.jvm && self.std.declaration_input(file) == Some(crate::jvm::RUNTIME_SOURCE) {
+                let binary = format!("{}$", self.interner.get(name));
+                self.std_mut().jvm_template_owners.bind_file_module(binary, c);
+            }
         }
     }
 

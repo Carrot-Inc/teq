@@ -1,0 +1,2 @@
+jvm backend: Main$.main: the runtime call missingRuntimeMethod()Ljava/lang/String; of rt rtcall missingRuntimeMethod()Ljava/lang/String;
+1 construct not supported by the JVM backend

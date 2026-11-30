@@ -3,8 +3,8 @@
   "rows left out": 12,
   "no oracle": 18,
   "cells": 856,
-  "equal": 89,
-  "listed": 767,
+  "equal": 90,
+  "listed": 766,
   "by kind": {
     "refusal": {
       "cells": 200,
@@ -13,8 +13,8 @@
     },
     "value": {
       "cells": 532,
-      "equal": 89,
-      "listed": 443
+      "equal": 90,
+      "listed": 442
     },
     "warning": {
       "cells": 124,
@@ -40,8 +40,8 @@
     },
     "jvm": {
       "cells": 214,
-      "equal": 25,
-      "listed": 189
+      "equal": 26,
+      "listed": 188
     }
   }
 }

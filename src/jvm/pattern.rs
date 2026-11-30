@@ -354,9 +354,11 @@ impl<'a> Gen<'a> {
         let scrutinee = self.lower_temp_as(temp, ty, &object);
         let params = vec![object];
         let desc = method_desc(&params, &ErasedType::V);
-        let ctor = Rc::new(MethodRef { owner: Rc::from(MATCH_ERROR), owner_is_interface: false, name: "<init>".to_string(), params, ret: ErasedType::V, desc, kind: Invoke::Special });
+        let owner = self.cx.input.reach.jvm_helpers.class(super::RuntimeClass::MatchError)
+            .map_or_else(|| Rc::from(MATCH_ERROR), |c| self.class_name(c));
+        let ctor = Rc::new(MethodRef { owner: owner.clone(), owner_is_interface: false, name: "<init>".to_string(), params, ret: ErasedType::V, desc, kind: Invoke::Special });
         let args = self.lir.list(&[scrutinee]);
-        let error = self.lir.push(Kind::New { touch: None, ctor, args }, ErasedType::L(Rc::from(MATCH_ERROR)));
+        let error = self.lir.push(Kind::New { touch: None, ctor, args }, ErasedType::L(owner));
         self.lir.push(Kind::Throw(error), want.clone())
     }
 

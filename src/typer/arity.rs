@@ -369,6 +369,11 @@ impl<'a> Worker<'a> {
         info.tparams = tparams;
         info.base_types = vec![(c, self_ty)];
         info.rule_prefix = 0;
+        info.function_interface = Some(if context {
+            FunctionInterface::Context(n as u32)
+        } else {
+            FunctionInterface::Plain(n as u32)
+        });
         info.state().set(Completion::Done);
         self.register_arity_class(n, c, if context { ArityTable::ContextFunctions } else { ArityTable::Functions });
         c

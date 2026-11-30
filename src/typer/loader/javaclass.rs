@@ -1511,7 +1511,10 @@ impl<'a> Worker<'a> {
         }
         if placeholder.is_none() || matches!(owner, Owner::Class(_)) {
             match owner {
-                Owner::Package(p) => self.syms.enter_scoped(self.interner, p, name).class = Some(c),
+                Owner::Package(p) => {
+                    self.syms.enter_scoped(self.interner, p, name).class = Some(c);
+                    self.note_runtime_class(p, name, c);
+                }
                 Owner::Class(o) => {
                     let mut info = self.syms.class_mut(o);
                     let old = info.nested.insert(name, c);

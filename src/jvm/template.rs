@@ -148,9 +148,14 @@ impl<'a> Gen<'a> {
         if let Some(read) = self.templates.get(text) {
             return read.clone();
         }
-        let read = Rc::new(read_template(text));
+        let read = Rc::new(read_template(text, |name| self.runtime_call_declared(name)));
         self.templates.insert(Box::from(text), read.clone());
         read
+    }
+
+    fn runtime_call_declared(&self, name: &str) -> bool {
+        let input = &self.cx.input;
+        input.reach.jvm_helpers.runtime_term(input.interner, name).is_some()
     }
 
     /// How the use `e` of a template is generated, including the array and element types for an allocation.
@@ -192,7 +197,7 @@ impl<'a> Gen<'a> {
                 }
             }
             Template::Unread(at) => {
-                let (what, item) = unread(&tokens(), *at);
+                let (what, item) = unread(&tokens(), *at, |name| self.runtime_call_declared(name));
                 refused(what, &item)
             }
         }
@@ -307,7 +312,7 @@ impl<'a> Gen<'a> {
                 TemplateRoute::Member(lookup)
             }
             "$pf($0, $1)" => {
-                let c = self.cx.input.reach.partial_function?;
+                let c = self.cx.input.reach.jvm_helpers.class(super::RuntimeClass::PartialFunctionImpl)?;
                 let owner = self.class_name(c);
                 let params = self.ctor_param_types(c);
                 TemplateRoute::Made(Rc::new(reference(Invoke::Special, &*owner, "<init>", params, ErasedType::V)))
@@ -849,11 +854,11 @@ pub(super) fn declared_type(text: &str) -> ErasedType {
     }
 }
 
-fn read_template(text: &str) -> Template {
+fn read_template(text: &str, declared: impl Fn(&str) -> bool) -> Template {
     let tokens = tokenize(text);
     if !single_form(text, &tokens) {
         let mut at = 0;
-        return match read_tree(&tokens, &mut at) {
+        return match read_tree(&tokens, &mut at, declared) {
             Some(tree) => Template::Tree(Rc::new(tree)),
             None => Template::Unread(at),
         };
@@ -885,16 +890,21 @@ fn any_member_over_super(text: &str) -> Option<(&'static str, ErasedType)> {
 /// What a refusal of stack code no tree is read from names, in the old assembler's words: the
 /// instruction at token `at` where reading stopped, or the placeholder, the member or the field
 /// reference, or the runtime call it could not read.
-fn unread(tokens: &[String], at: usize) -> (&'static str, String) {
+fn unread(tokens: &[String], at: usize, declared: impl Fn(&str) -> bool) -> (&'static str, String) {
     let t = tokens.get(at).map_or("", |t| t.as_str());
     let item = tokens.get(at + 1).cloned().unwrap_or_default();
     match t {
         _ if t.starts_with('$') && t[1..].split(':').next().is_none_or(|n| n.parse::<usize>().is_err()) => ("placeholder", t.to_string()),
         "invokestatic" | "invokevirtual" | "invokeinterface" | "invokespecial" if split_method(&item).is_none() => ("method reference", item),
         "getstatic" | "getfield" | "putstatic" | "putfield" if item.split_once(':').and_then(|(o, _)| o.rsplit_once('.')).is_none() => ("field reference", item),
-        "rtcall" if !item.contains('(') => ("runtime call", item),
+        "rtcall" if runtime_call(&item, declared).is_none() => ("runtime call", item),
         _ => ("instruction", t.to_string()),
     }
+}
+
+fn runtime_call(text: &str, declared: impl Fn(&str) -> bool) -> Option<(&str, &str)> {
+    let (name, desc) = text.split_at(text.find('(')?);
+    declared(name).then_some((name, desc))
 }
 
 /// `owner.name(desc)ret` as a method's reference; None for a text that is none, or whose
@@ -967,7 +977,7 @@ fn reference_value(stack: &mut Vec<Slot>) -> Option<()> {
 /// set) makes a statement of the template's block. None for code that is none (an instruction
 /// that finds too little, one after the last value, more than one value left).
 /// `at` is left at the token of the instruction being read, where reading stops when it does.
-fn read_tree(tokens: &[String], at: &mut usize) -> Option<Tree> {
+fn read_tree(tokens: &[String], at: &mut usize, declared: impl Fn(&str) -> bool) -> Option<Tree> {
     const ARITHS: [Arith; 11] = [Arith::Add, Arith::Sub, Arith::Mul, Arith::Div, Arith::Rem, Arith::And, Arith::Or, Arith::Xor, Arith::Shl, Arith::Shr, Arith::Ushr];
     let mut ops: Vec<Op> = Vec::new();
     let mut op_at: Vec<usize> = Vec::new();
@@ -1015,7 +1025,7 @@ fn read_tree(tokens: &[String], at: &mut usize) -> Option<Tree> {
                     "invokevirtual" => member(Invoke::Virtual, member_text)?,
                     "invokeinterface" => member(Invoke::Interface, member_text)?,
                     _ => {
-                        let (name, desc) = member_text.split_at(member_text.find('(')?);
+                        let (name, desc) = runtime_call(member_text, &declared)?;
                         method(Invoke::Virtual, RUNTIME_MODULE, name, desc)?
                     }
                 };
@@ -1386,12 +1396,12 @@ mod tests {
             let lowered = if text.starts_with('!') || typer_text(text) {
                 "a typer's text".to_string()
             } else {
-                match read_template(text) {
+                match read_template(text, |_| true) {
                     Template::Single(m) => (if m.kind == Invoke::Static { "StaticCall" } else { "Call" }).to_string(),
                     Template::Tree(tree) => format!("tree: {}", tree_kinds(&tree)),
                     Template::Unread(at) => {
                         without_node.push(text);
-                        let (what, item) = unread(&tokenize(text), at);
+                        let (what, item) = unread(&tokenize(text), at, |_| true);
                         format!("refused: the {} {}", what, item)
                     }
                 }

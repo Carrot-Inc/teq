@@ -12,7 +12,6 @@
 
 use super::names::sanitize;
 use super::reach::Reach;
-use super::is_function_class;
 use crate::ast::mods;
 use crate::intern::{FxMap, Interner};
 use crate::source::{FileId, SourceFile};
@@ -282,7 +281,7 @@ impl Layout {
     /// `this` alone. JavaScript writes such a class as an arrow function at the place that
     /// creates it, with no class, registration or number of its own; what distinguished the
     /// instance from a lambda was its class name alone. The class-based targets keep the class.
-    pub fn lower_closures(&mut self, prog: &Program, syms: &Symbols, interner: &Interner, reach: &Reach) {
+    pub fn lower_closures(&mut self, prog: &Program, syms: &Symbols, reach: &Reach) {
         let mut created = vec![Created::Never; syms.classes.len()];
         for (c, plain) in anon_creations(prog, syms) {
             let at = &mut created[c.idx()];
@@ -293,7 +292,7 @@ impl Layout {
             };
         }
         let candidates: Vec<usize> = (0..prog.classes.len()).filter(|&i| reach.classes[prog.classes[i].id.idx()] && created[prog.classes[i].id.idx()] == Created::WithLocals).collect();
-        let shaped = |slice: &[usize]| -> Vec<usize> { slice.iter().copied().filter(|&i| is_closure_shaped(prog, syms, interner, reach, &prog.classes[i])).collect() };
+        let shaped = |slice: &[usize]| -> Vec<usize> { slice.iter().copied().filter(|&i| is_closure_shaped(prog, syms, reach, &prog.classes[i])).collect() };
         let workers = (candidates.len() / 1024).clamp(1, crate::workers());
         let lowered: Vec<usize> = if workers == 1 {
             shaped(&candidates)
@@ -511,7 +510,7 @@ fn anon_creations(prog: &Program, syms: &Symbols) -> Vec<(ClassId, bool)> {
 /// Whether the anonymous class `tc` holds nothing a closure could not: see `lower_closures`.
 /// A parent trait may redeclare the function's `apply` abstractly, as Magnolia's
 /// `SerializableFunction0` does; it may declare nothing else.
-fn is_closure_shaped(prog: &Program, syms: &Symbols, interner: &Interner, reach: &Reach, tc: &TClass) -> bool {
+fn is_closure_shaped(prog: &Program, syms: &Symbols, reach: &Reach, tc: &TClass) -> bool {
     let info = syms.class(tc.id);
     if info.kind != ClassKind::Anon || info.js != JsKind::Scala || info.superclass.is_some() {
         return false;
@@ -528,8 +527,9 @@ fn is_closure_shaped(prog: &Program, syms: &Symbols, interner: &Interner, reach:
     let mut arity = None;
     for &(b, _) in info.base_types.iter().skip(1) {
         let base = syms.class(b);
-        if is_function_class(syms, interner, b) {
-            arity.get_or_insert(base.tparams.len() - 1);
+        if let Some(role) = base.function_interface {
+            let Some(n) = role.arity() else { return false };
+            arity.get_or_insert(n);
             continue;
         }
         let redeclares_apply_only = base.member_order.iter().all(|&m| syms.sym(m).name == crate::names::APPLY && reach.is_abstract(syms, m));
@@ -606,12 +606,15 @@ fn is_arity_class(syms: &Symbols, interner: &Interner, c: ClassId) -> bool {
     if info.def.is_some() {
         return false;
     }
+    if matches!(info.function_interface, Some(FunctionInterface::Plain(_))) {
+        return true;
+    }
     let Owner::Package(p) = info.owner else { return false };
     if interner.get(syms.pkg(p).name) != "scala" {
         return false;
     }
     let name = interner.get(info.name);
-    let rest = name.strip_prefix("Tuple").or_else(|| name.strip_prefix("Function"));
+    let rest = name.strip_prefix("Tuple");
     rest.map_or(false, |r| !r.is_empty() && r.bytes().all(|b| b.is_ascii_digit()))
 }
 

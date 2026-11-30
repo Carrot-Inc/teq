@@ -100,6 +100,8 @@ given_object_several_parents_mixed	< 3.6: 12; default: 12 (teq: 10 in both, a co
 given_object_singleton_scope	< 42
 given_owners	< 21
 given_publish_during_init	< 7
+helper_binding_root_function	the typer rejects Suffix, which extends the program's scala.Function1, where String => String is required
+helper_binding_template_arrays	< 2
 helper_call_equality_values	< true
 impure_function_alias	< 42
 inferred_result_tracked	< 3

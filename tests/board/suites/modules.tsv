@@ -547,6 +547,7 @@ rightassocloaded	pass	-
 rightassocparam	fail	-	known classes: the downstream's class differs where the whole build's expansion of the upstream's inline body took a right-associative operator's binding back (`onList(plain)`, `acc.pre()`: the parame
 rightassocunhoist	pass	-	
 rollbackprefix	pass	-	
+runtimearrays	pass	-	
 runtimecheckedalias	pass	-	
 runtimecheckedinline	pass	-	
 runtimecheckedresult	pass	-	
