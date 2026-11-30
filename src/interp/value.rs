@@ -144,7 +144,7 @@ pub struct Object {
     /// The scope an anonymous class was created in, which its members read their captures from.
     pub env: Option<Rc<Frame>>,
     /// The name and ordinal of an enum value; the ordinal of a class case.
-    pub name: Option<Rc<str>>,
+    pub name: std::cell::OnceCell<Rc<str>>,
     pub ordinal: Cell<i32>,
     /// The identity hash: a function of the object's contents when it was first asked, kept
     /// for the object's life, 0 until then (`identity.rs`).

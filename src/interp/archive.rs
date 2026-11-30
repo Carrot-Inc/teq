@@ -476,7 +476,7 @@ pub(super) fn install(it: &mut Table) {
             return it.unsupported("java.time.ZoneId is not on the class path");
         };
         let fields = std::cell::RefCell::new(vec![Value::string(zone_name())]);
-        Ok(Value::Obj(Rc::new(Object { class: c, fields, env: None, name: None, ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) })))
+        Ok(Value::Obj(Rc::new(Object { class: c, fields, env: None, name: Default::default(), ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) })))
     });
     reg!(it, "java.util.zip.zoneName", |it, _a| {
         if it.pure && it.macro_ctx.is_none() {

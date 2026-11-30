@@ -2,7 +2,7 @@
 // expect: 30:16: error: error overriding method g in trait T of type (): Int: method g of type Int has incompatible type
 // expect: 32:7: error: method v needs to be a stable, immutable value to override value v in trait S
 // expect: 34:16: error: value lz must be declared lazy to override lazy value lz in trait T
-// expect: 36:16: error: method fin cannot override final member method fin in trait T
+// expect: 36:16: error: error overriding method fin in trait T of type => Int;⏎  method fin of type => Int cannot override final member method fin in trait T
 // C6 overloads h, which is no error.
 // expect: 40:16: error: method m overrides nothing
 // expect: 42:16: error: error overriding method h in trait T of type (x: Int): Int: method h of type (x: Int): Any has incompatible type

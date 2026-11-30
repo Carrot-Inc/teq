@@ -218,7 +218,7 @@ impl<'a, 't> Interp<'a, 't> {
     /// rule too; a case object's or an enum value's is its name.
     pub(super) fn case_to_string(&mut self, v: &Value) -> R<String> {
         let Value::Obj(o) = v else { return self.to_str(v) };
-        if let Some(name) = &o.name {
+        if let Some(name) = o.name.get() {
             return Ok(name.to_string());
         }
         let Some((fields, display)) = self.case_info(o.class) else { return Ok(self.any_to_string(v)) };
@@ -309,7 +309,7 @@ impl<'a, 't> Interp<'a, 't> {
         if let Some(m) = self.defined_member(o.class, name) {
             return Ok(self.invoke_member(p.clone(), m, name, vec![that.clone()])?.as_bool().unwrap_or(false));
         }
-        if o.name.is_some() {
+        if o.name.get().is_some() {
             return Ok(p.same(that));
         }
         let Value::Obj(t) = that else { return Ok(false) };
@@ -384,7 +384,7 @@ impl<'a, 't> Interp<'a, 't> {
     /// MurmurHash3's `productHash`; an enum value hashes as its name, a tuple under `TupleN`.
     pub(super) fn case_hash(&mut self, v: &Value) -> R<i32> {
         let Value::Obj(o) = v else { return self.hash(v) };
-        if let Some(name) = &o.name {
+        if let Some(name) = o.name.get() {
             return Ok(str_hash(name));
         }
         let Some((fields, display)) = self.case_info(o.class) else { return Ok(self.identity_hash(o)) };
@@ -566,7 +566,7 @@ impl<'a, 't> Interp<'a, 't> {
             let prefix = self.invoke_member(v.clone(), m, name, Vec::new())?;
             return self.to_str(&prefix);
         }
-        if let Some(name) = &o.name {
+        if let Some(name) = o.name.get() {
             return Ok(name.to_string());
         }
         match self.case_info(o.class) {

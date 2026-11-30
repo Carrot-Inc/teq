@@ -964,6 +964,29 @@ companion_method_lib_jar() {
   fi
   echo "$jar"
 }
+# The Java-style enum of the separate-compilation case, compiled by scalac.
+java_enum_lib_jar() {
+  local src=tests/modules/java_enum_product/a/Color.scala
+  local jar=$scratch/java-enum-lib.jar dir=$scratch/java-enum-lib.$$
+  if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
+    mkdir -p "$dir" && cp "$src" "$dir/" &&
+      timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/Color.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
+      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+    rm -rf "${dir:?}"
+  fi
+  echo "$jar"
+}
+# Enum value cases whose parent calls are read from scalac's TASTy.
+enum_parent_jar() {
+  local src=$2 jar=$scratch/$1.jar dir=$scratch/$1.$$
+  if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
+    mkdir -p "$dir" && cp "$src" "$dir/E.scala" &&
+      timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/E.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
+      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+    rm -rf "${dir:?}"
+  fi
+  echo "$jar"
+}
 # tests/support/universal_equality_lib.scala compiled by scalac into a jar: universal traits that
 # override `equals` and `hashCode`.
 universal_equality_lib_jar() {
@@ -1318,6 +1341,10 @@ jar_of() {
     parammeta-lib) param_meta_jar ;;
     parammeta-scalac) scalac_use_jar parammeta parammeta-lib ;;
     companionmethod-lib) companion_method_lib_jar ;;
+    java-enum-lib) java_enum_lib_jar ;;
+    java-enum-mixed) enum_parent_jar "$1" tests/modules/java_enum_mixed/a/E.scala ;;
+    enum-mixed) enum_parent_jar "$1" tests/modules/enum_mixed/a/E.scala ;;
+    java-enum-refused-parent) enum_parent_jar "$1" tests/support/java_enum_refused_parent.scala ;;
     universal-equality-lib) universal_equality_lib_jar ;;
     joined-function-lib) joined_function_lib_jar ;;
     lazyval-lib) lazyval_lib_jar ;;

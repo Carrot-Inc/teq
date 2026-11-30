@@ -734,17 +734,7 @@ impl<'a> Worker<'a> {
         let SymKind::EnumValue(case) = self.syms.sym(sym).kind else { return };
         let name = self.syms.sym(sym).name;
         let span = cv.line(&format!("case {}", self.name_ref(name)));
-        let anon = match rhs.map(|t| &t.kind) {
-            Some(TermKind::Block(stats, _)) => stats.iter().find_map(|s| match s {
-                Stat::Class(cd) => Some(cd),
-                _ => None,
-            }),
-            _ => None,
-        };
-        let parents = match anon {
-            Some(cd) => self.conv_parents(cv, &cd.template.parents).into_iter().take(1).collect(),
-            None => Vec::new(),
-        };
+        let parents = rhs.map_or_else(Vec::new, |r| self.enum_value_parents(cv, r));
         let cls = ast::ClassDef { kind: ast::ClassKind::EnumCase, tparams: Vec::new(), clauses: Vec::new(), parents, body: Vec::new(), exports: ListRef::EMPTY, self_type: None, self_alias: crate::names::EMPTY };
         let d = cv.ast.add_def(Def { name, span, mods: mods::FINAL | mods::CASE, annots: Vec::new(), kind: DefKind::Class(Box::new(cls)) });
         cv.def_at.push((d, sig.addr));
@@ -804,42 +794,9 @@ impl<'a> Worker<'a> {
         let mut out = Vec::with_capacity(parents.len());
         let mut builtin = None;
         for p in parents {
-            // `{ val h$0 = ..; val h$1 = ..; new A(h$0, z = h$1, ..) }`: named arguments out of
-            // order, which the call's temporaries hold in the order the source wrote them;
-            // read back as the source's arguments. A block
-            // that does not read back stays a block, a parent of a shape the converter refuses.
-            let mut hoisted: Vec<(Addr, &Term)> = Vec::new();
-            let mut p = p;
-            if let TermKind::Block(stats, call) = &p.kind {
-                if self.converts_product(cv) {
-                    let vals: Vec<(Addr, &Term)> = stats
-                        .iter()
-                        .filter_map(|st| match st {
-                            Stat::Val(sig, Some(rhs)) => Some((sig.addr, rhs)),
-                            _ => None,
-                        })
-                        .collect();
-                    if !vals.is_empty() && vals.len() == stats.len() && hoisted_order(&call_lists(call), &vals).is_some() {
-                        hoisted = vals;
-                        p = &**call;
-                    }
-                }
-            }
-            let mut head = p;
+            let (p, hoisted) = parent_call_tree(p, self.converts_product(cv));
             let lists = call_lists(p);
-            while let TermKind::Apply(f, _) | TermKind::TypeApply(f, ..) = &head.kind {
-                head = f;
-            }
-            let tpt: Option<TType> = match &head.kind {
-                TermKind::Select(q, n) | TermKind::SelectIn(q, n, ..) if cv.tasty.simple(cv.tasty.source_name(*n)) == Some("<init>") => match &q.kind {
-                    TermKind::New(t) => Some(t.clone()),
-                    _ => None,
-                },
-                TermKind::Path(t) => Some(t.clone()),
-                TermKind::Typed(_, t, ..) => Some(t.clone()),
-                _ => None,
-            };
-            let Some(tpt) = tpt else {
+            let Some(tpt) = template_parent_type(&cv.tasty, p).cloned() else {
                 let e = cv.refuse("a parent of that shape");
                 // By the parent's kind (`block_parent_kind`): a class's constructor block of any place (utest's
                 // `PPrinter.BlackWhite`) keeps the earlier behaviour, the call left out (no such block is read back yet);
@@ -5346,8 +5303,7 @@ impl<'a> Worker<'a> {
                     if clauses.is_empty() {
                         clauses.push(ParamClause { params: Vec::new(), is_using: false, is_implicit: false, span: crate::source::Span::default() });
                     }
-                    let parents = self.conv_template_parents(cv, &k.template.parents, false);
-                    let parents = self.enum_case_parents(cv, parents);
+                    let parents = self.enum_case_parents(cv, &k.template.parents, Some(cd.addr));
                     cases.push((name, tparams, clauses, parents, k.addr, std::mem::take(&mut cv.refused_parents)));
                 }
                 // A class case's companion, the lookups, `$new`, the mirror's members: what the
@@ -5389,46 +5345,43 @@ impl<'a> Worker<'a> {
         (Some(d), self.conv_local_class(cv, &object))
     }
 
-    /// The parent a value case of a local enum writes (`case Small extends Planet(k)`), from the
-    /// anonymous class its companion's val makes; none for a value `$new` makes.
     fn enum_value_parents(&mut self, cv: &mut Conv, rhs: &Term) -> Vec<Parent> {
-        let mut t = rhs;
-        while let TermKind::Typed(inner, ..) = &t.kind {
-            t = inner;
-        }
-        let TermKind::Block(stats, _) = &t.kind else { return Vec::new() };
-        let Some(anon) = stats.iter().find_map(|s| match s {
-            Stat::Class(k) => Some(k),
-            _ => None,
-        }) else {
-            return Vec::new();
-        };
-        let parents = self.conv_template_parents(cv, &anon.template.parents, false);
-        self.enum_case_parents(cv, parents)
+        enum_value_template(rhs).map_or_else(Vec::new, |anon| self.enum_case_parents(cv, &anon.template.parents, None))
     }
 
-    /// A case's parents as the source writes them: those `DesugarEnums` adds (`EnumValue`,
-    /// `Product`, `Serializable`) left out, and the enum alone left out where it takes no arguments.
-    fn enum_case_parents(&mut self, cv: &mut Conv, parents: Vec<Parent>) -> Vec<Parent> {
-        let kept: Vec<Parent> = parents.into_iter().filter(|p| !self.synthetic_enum_parent(cv, p)).collect();
-        if kept.len() == 1 && kept[0].args.is_empty() {
-            return Vec::new();
+    /// An anonymous value class has an explicit parent even for `case G extends S`; a
+    /// simple case has no template here (DesugarEnums.scala 283-305). A class case may
+    /// leave its own enum implicit.
+    fn enum_case_parents(&mut self, cv: &mut Conv, trees: &[Term], implicit_enum: Option<Addr>) -> Vec<Parent> {
+        let parents = self.conv_parents(cv, trees);
+        let kept: Vec<_> = parents.into_iter().filter(|p| !self.synthetic_enum_parent(cv, p)).collect();
+        if let (Some(addr), [p]) = (implicit_enum, kept.as_slice()) {
+            if p.args.is_empty() && trees.iter().any(|tree| {
+                let Some(mut ty) = template_parent_type(&cv.tasty, tree) else { return false };
+                while let TType::Applied(f, _) | TType::Lambda { result: f, .. } = ty {
+                    ty = f;
+                }
+                matches!(ty, TType::LocalType(a, _) if *a == addr)
+            }) {
+                return Vec::new();
+            }
         }
         kept
     }
 
     /// Whether a parent is one dotty's desugaring of an enum adds: `scala.reflect.Enum`,
     /// `scala.runtime.EnumValue`, `scala.Product`, `java.io.Serializable`, a mirror.
-    fn synthetic_enum_parent(&self, cv: &Conv, p: &Parent) -> bool {
+    fn synthetic_enum_parent(&mut self, cv: &Conv, p: &Parent) -> bool {
         let TyExpr::Resolved(t) = cv.ast.tys[p.ty.idx()] else { return false };
         let Type::Class(k, _) = self.types.get(t) else { return false };
-        let name = self.name_str(self.syms.class(k).name);
-        let pkg = match self.syms.class(k).owner {
-            Owner::Package(q) => self.pkg_description(q),
-            Owner::Class(o) => self.name_str(self.syms.class(o).name).to_string(),
-            Owner::Local => String::new(),
-        };
-        matches!((pkg.as_str(), name.as_str()), ("scala.reflect", "Enum") | ("scala.runtime", "EnumValue") | ("scala", "Product") | ("java.io", "Serializable") | ("Mirror", "Sum") | ("Mirror", "Singleton") | ("Mirror", "Product"))
+        self.enum_synthetic_class(k)
+    }
+
+    pub(super) fn enum_synthetic_class(&mut self, k: ClassId) -> bool {
+        Some(k) == self.b.reflect_enum || Some(k) == self.b.product
+            || (self.is_mirror_class(k) && matches!(self.syms.class(k).owner, Owner::Class(_)))
+            || Some(k) == self.entered_class_at(&["scala", "runtime", "EnumValue"])
+            || Some(k) == self.entered_class_at(&["java", "io", "Serializable"])
     }
 
     /// A polymorphic function literal as Scala 3.3 pickles it: a block of one anonymous class
@@ -6944,6 +6897,47 @@ fn is_lifted_name(tasty: &TastyFile, n: NameRef) -> bool {
         Some(TName::Unique { separator, .. }) => tasty.simple(*separator) == Some("$"),
         _ => false,
     }
+}
+
+/// Named arguments lifted into a product's parent block, in their source order.
+pub(super) fn parent_call_tree(parent: &Term, product: bool) -> (&Term, Vec<(Addr, &Term)>) {
+    if product {
+        if let TermKind::Block(stats, call) = &parent.kind {
+            let vals: Vec<_> = stats.iter().filter_map(|s| match s {
+                Stat::Val(sig, Some(rhs)) => Some((sig.addr, rhs)),
+                _ => None,
+            }).collect();
+            if !vals.is_empty() && vals.len() == stats.len() && hoisted_order(&call_lists(call), &vals).is_some() {
+                return (call, vals);
+            }
+        }
+    }
+    (parent, Vec::new())
+}
+
+pub(super) fn template_parent_type<'t>(tasty: &TastyFile, mut head: &'t Term) -> Option<&'t TType> {
+    while let TermKind::Apply(f, _) | TermKind::TypeApply(f, ..) = &head.kind {
+        head = f;
+    }
+    match &head.kind {
+        TermKind::Select(q, n) | TermKind::SelectIn(q, n, ..) if tasty.simple(tasty.source_name(*n)) == Some("<init>") => match &q.kind {
+            TermKind::New(t) => Some(t),
+            _ => None,
+        },
+        TermKind::Path(t) | TermKind::Typed(_, t, ..) => Some(t),
+        _ => None,
+    }
+}
+
+pub(super) fn enum_value_template(mut rhs: &Term) -> Option<&TClassDef> {
+    while let TermKind::Typed(inner, ..) = &rhs.kind {
+        rhs = inner;
+    }
+    let TermKind::Block(stats, _) = &rhs.kind else { return None };
+    stats.iter().find_map(|s| match s {
+        Stat::Class(k) => Some(k.as_ref()),
+        _ => None,
+    })
 }
 
 fn call_lists(call: &Term) -> Vec<&[Term]> {

@@ -1,0 +1,10 @@
+# Scala compiler version 3.8.4 -- Copyright 2002-2026, LAMP/EPFL
+time/TimeDefinitionClient.values	[[true, "SELECTin", ["SIGNED", ["UTF8", "values"], [], ["QUALIFIED", ["OBJECTCLASS", ["QUALIFIED", ["QUALIFIED", ["QUALIFIED", ["UTF8", "java"], ["UTF8", "time"]], ["UTF8", "zone"]], ["UTF8", "ZoneOffsetTransitionRule"]]], ["UTF8", "TimeDefinition[]"]]]]]
+time/TimeDefinitionClient.valueOf	[[true, "SELECTin", ["SIGNED", ["UTF8", "valueOf"], [["QUALIFIED", ["QUALIFIED", ["UTF8", "java"], ["UTF8", "lang"]], ["UTF8", "String"]]], ["QUALIFIED", ["OBJECTCLASS", ["QUALIFIED", ["QUALIFIED", ["QUALIFIED", ["UTF8", "java"], ["UTF8", "time"]], ["UTF8", "zone"]], ["UTF8", "ZoneOffsetTransitionRule"]]], ["UTF8", "TimeDefinition"]]]]]
+time/TimeDefinitionClient.UTC	[[false, "SELECT", ["UTF8", "UTC"]]]
+jar/ColorClient.values	[[false, "SELECT", ["UTF8", "values"]]]
+jar/ColorClient.valueOf	[[true, "SELECTin", ["SIGNED", ["UTF8", "valueOf"], [["QUALIFIED", ["QUALIFIED", ["UTF8", "java"], ["UTF8", "lang"]], ["UTF8", "String"]]], ["QUALIFIED", ["UTF8", "colors"], ["UTF8", "Color"]]]]]
+jar/ColorClient.Red	[[false, "SELECT", ["UTF8", "Red"]]]
+product/ColorClient.values	[[false, "SELECT", ["UTF8", "values"]]]
+product/ColorClient.valueOf	[[true, "SELECTin", ["SIGNED", ["UTF8", "valueOf"], [["QUALIFIED", ["QUALIFIED", ["UTF8", "java"], ["UTF8", "lang"]], ["UTF8", "String"]]], ["QUALIFIED", ["UTF8", "colors"], ["UTF8", "Color"]]]]]
+product/ColorClient.Red	[[false, "SELECT", ["UTF8", "Red"]]]

@@ -544,7 +544,7 @@ impl<'a, 't> Interp<'a, 't> {
         fields.resize(n, Value::Absent);
         fields[shape.slots[0] as usize] = head;
         fields[shape.slots[1] as usize] = tail;
-        Value::Obj(Rc::new(Object { class: shape.cons, fields: RefCell::new(fields), env: None, name: None, ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) }))
+        Value::Obj(Rc::new(Object { class: shape.cons, fields: RefCell::new(fields), env: None, name: Default::default(), ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) }))
     }
 
     pub(super) fn vec_list(&self, shape: &ListShape, items: Vec<Value>) -> Value {

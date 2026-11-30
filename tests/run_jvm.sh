@@ -361,6 +361,16 @@ case_listing() {
   bash "$fixture/list.sh" "${jars[@]}" > "$out/$name.list" || return 1
   diff -u "$fixture/$name.expected" "$out/$name.list"
 }
+java_enum_ctor() {
+  command -v javap > /dev/null || { aux_not_run java_enum_ctor "no javap"; return 0; }
+  local fixture=tests/support/java_enum_ctor work=$out/java_enum_ctor
+  rm -rf "${work:?}"
+  if ! timeout 60 "$TEQ" compiler build "$fixture/java_enum_ctor.scala" --target jvm --products "$work" --classpath "$M2/org/scala-lang/scala-library/3.8.4/scala-library-3.8.4.jar" > "$work.log" 2>&1; then
+    echo "JAVA ENUM CTOR: the fixture does not build (see $work.log)"
+    return 1
+  fi
+  bash "$fixture/list.sh" "$work" > "$work.txt" && diff -u "$fixture/java_enum_ctor.expected" "$work.txt"
+}
 final_select() {
   command -v javap > /dev/null || { aux_not_run final_select "no javap"; return 0; }
   local work=$out/final_select
@@ -452,6 +462,7 @@ elif [ -z "$VERSION" ]; then
   case_listing underlying_line || status=1
   case_listing wide_branch || status=1
   case_listing frame_locals_end_at_a_value || status=1
+  java_enum_ctor || status=1
   final_select || status=1
   byname_ctor || status=1
   synchronized_shape || status=1

@@ -299,7 +299,7 @@ mod tests {
     }
 
     fn an_object() -> Rc<Object> {
-        Rc::new(Object { class: ClassId(0), fields: RefCell::new(Vec::new()), env: None, name: None, ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(0) })
+        Rc::new(Object { class: ClassId(0), fields: RefCell::new(Vec::new()), env: None, name: Default::default(), ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(0) })
     }
 
     fn closure(env: &Rc<Frame>, this: Value) -> Value {

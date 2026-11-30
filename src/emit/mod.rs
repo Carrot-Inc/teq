@@ -211,6 +211,7 @@ pub struct Emitter<'a> {
     class_numbers: &'a [u32],
     partial_function_number: Option<u32>,
     anon_parent_args: &'a crate::intern::FxMap<ClassId, u32>,
+    literal_enum_values: &'a crate::intern::FxMap<ClassId, ()>,
     local_captures: &'a crate::intern::FxMap<ClassId, u32>,
     proxied: &'a crate::intern::FxMap<SymId, u32>,
     lifted: &'a crate::intern::FxMap<SymId, (u32, u32)>,
@@ -1093,6 +1094,7 @@ impl<'a> Emitter<'a> {
             class_numbers: &layout.class_numbers,
             partial_function_number: layout.partial_function_number,
             anon_parent_args: &layout.anon_parent_args,
+            literal_enum_values: &layout.literal_enum_values,
             local_captures: &layout.local_captures,
             proxied: &layout.proxied,
             lifted: &layout.lifted,
@@ -2731,6 +2733,7 @@ impl<'a> Emitter<'a> {
         if n_captures > 0 {
             self.captures = tc.ctor_params[..n_captures].to_vec();
         }
+        let (parent_args, parent_via) = tc.constructor_call();
         let is_enum_value = info.kind == ClassKind::EnumCase && info.singleton.is_some();
         // Instances of a class with a function type among its parents are JS functions: the
         // constructor builds one that forwards to `apply`, gives it the class prototype and
@@ -2793,7 +2796,7 @@ impl<'a> Emitter<'a> {
                 || callable
                 || !tc.ctor_params.is_empty()
                 || (initialised && !defers_body)
-                || tc.parent_args.is_some()
+                || parent_args.is_some()
         };
         if needs_ctor {
             self.line();
@@ -2806,7 +2809,7 @@ impl<'a> Emitter<'a> {
             });
             let mark = self.scope_names.len();
             self.enter_scope(Root::Ctor(idx as u32));
-            if is_enum_value {
+            if is_enum_value && tc.java_enum.is_none() {
                 // The value of an enum of a block or a class takes its companion's instance and
                 // what it captures first (`Program::enum_value_tail`).
                 self.out.push('(');
@@ -2826,16 +2829,18 @@ impl<'a> Emitter<'a> {
                     self.declare_fixed(&format!("$c{}", i));
                 }
                 // What an anonymous class over a class passes to its superclass is evaluated where it is created.
-                for i in 0..tc.parent_args.filter(|_| at_creation).map_or(0, |args| args.len) {
+                for i in 0..parent_args.filter(|_| at_creation).map_or(0, |args| args.len) {
                     let _ = write!(self.out, "{}$p{}", if i > 0 || !tc.ctor_params.is_empty() { ", " } else { "" }, i);
                     self.declare_fixed(&format!("$p{}", i));
                 }
                 self.out.push_str(") ");
-            } else if n_captures > 0 {
-                self.emit_params_of(DefaultOf::Ctor(tc.id), n_captures, &tc.ctor_params, &tc.ctor_defaults);
+            } else if let Some(added) = tc.java_enum.and_then(|k| k.params) {
+                let mut params = tc.ctor_params.clone();
+                params.extend(added);
+                self.emit_params_of(DefaultOf::Ctor(tc.id), n_captures, &params, &tc.ctor_defaults);
                 self.out.push(' ');
             } else {
-                self.emit_params_of(DefaultOf::Ctor(tc.id), 0, &tc.ctor_params, &tc.ctor_defaults);
+                self.emit_params_of(DefaultOf::Ctor(tc.id), n_captures, &tc.ctor_params, &tc.ctor_defaults);
                 self.out.push(' ');
             }
             self.open("{");
@@ -2886,9 +2891,9 @@ impl<'a> Emitter<'a> {
             // does not exist yet.
             let outer_locals = std::mem::replace(&mut self.ctor_locals, tc.ctor_params.clone());
             self.before_super = true;
-            if let (Some(via), Some(_), false) = (tc.parent_via, superclass, makes_function) {
+            if let (Some(via), Some(_), false) = (parent_via, superclass, makes_function) {
                 via_inits = self.emit_super_via(tc, via, at_creation, "super", "");
-            } else if let (Some(via), Some(_), true) = (tc.parent_via, superclass, makes_function) {
+            } else if let (Some(via), Some(_), true) = (parent_via, superclass, makes_function) {
                 // The first callable class of a chain over a secondary constructor of its
                 // superclass: the superclass constructed apart through it, its fields copied.
                 let own_name = self.class_name(tc.id);
@@ -2904,7 +2909,7 @@ impl<'a> Emitter<'a> {
                 // superclass constructor could not have made; it constructs nothing anyway.
                 self.line();
                 self.out.push_str("super");
-                match tc.parent_args {
+                match parent_args {
                     Some(args) if !at_creation => self.emit_parent_args(superclass.unwrap(), args),
                     Some(args) => {
                         self.out.push('(');
@@ -2923,7 +2928,7 @@ impl<'a> Emitter<'a> {
                 let own_name = self.class_name(tc.id);
                 self.line();
                 let _ = write!(self.out, "{}{}{}{}{}", SUPER_FIELDS[0], this, SUPER_FIELDS[1], own_name, SUPER_FIELDS[2]);
-                match tc.parent_args {
+                match parent_args {
                     Some(args) if !at_creation => self.emit_parent_args(parent, args),
                     Some(args) => {
                         self.out.push('(');
@@ -2935,6 +2940,12 @@ impl<'a> Emitter<'a> {
                     None => self.out.push_str("()"),
                 }
                 self.out.push_str(", new.target));");
+            }
+            if tc.java_enum.is_some() {
+                for init in via_inits.drain(..) {
+                    self.line();
+                    self.out.push_str(&init);
+                }
             }
             self.before_super = false;
             self.ctor_locals = outer_locals;
@@ -2948,7 +2959,7 @@ impl<'a> Emitter<'a> {
                 self.emit_stateful_enum_values(tc.id);
                 self.emit_enum_store(tc.id, this);
             }
-            if is_enum_value {
+            if is_enum_value && tc.java_enum.is_none() {
                 self.line();
                 let _ = write!(self.out, "{0}.$name = $name; {0}.$ordinal = $ordinal;", this);
             }
@@ -2961,8 +2972,8 @@ impl<'a> Emitter<'a> {
             for &(i, p) in &fields {
                 self.emit_ctor_param_field(this, i, p, i < n_captures, value_class, defers_body, enum_init);
             }
-            if let Some(args) = tc.parent_args.filter(|_| superclass.is_none()) {
-                match tc.parent_via {
+            if let Some(args) = parent_args.filter(|_| superclass.is_none()) {
+                match parent_via {
                     // A case's call of a secondary constructor of its enum runs its chain into `$init`.
                     Some(via) => {
                         let init = format!("{}.$init", this);
@@ -3623,7 +3634,7 @@ impl<'a> Emitter<'a> {
         let mut inits: Vec<String> = Vec::new();
         let mut placeholders: Vec<String> = Vec::new();
         let mut args: Vec<TExprId> = Vec::new();
-        match tc.parent_args {
+        match tc.constructor_call().0 {
             Some(l) if at_creation => placeholders = (0..l.len).map(|i| format!("$p{}", i)).collect(),
             Some(l) => args = self.prog.expr_list(l).to_vec(),
             None => {}
@@ -4305,6 +4316,18 @@ impl<'a> Emitter<'a> {
         }
     }
 
+    fn emit_value_pair(&mut self, c: ClassId, comma: bool) {
+        if self.literal_enum_values.contains_key(&c) {
+            return;
+        }
+        let info = self.syms.class(c);
+        if comma {
+            self.out.push_str(", ");
+        }
+        js_string(self.interner.get(info.name), &mut self.out);
+        let _ = write!(self.out, ", {}", info.ordinal);
+    }
+
     /// The values of a stateful enum are fields of its companion, created in declaration order
     /// before the companion's own initialisers run.
     fn emit_stateful_enum_values(&mut self, companion: ClassId) {
@@ -4320,8 +4343,8 @@ impl<'a> Emitter<'a> {
             let value = self.sym_name(sym);
             self.line();
             let _ = write!(self.out, "{}.{} = new {}(", self.this_name, value, class);
-            js_string(self.interner.get(info.name), &mut self.out);
-            let _ = write!(self.out, ", {});", info.ordinal);
+            self.emit_value_pair(case, false);
+            self.out.push_str(");");
         }
     }
 
@@ -4373,8 +4396,8 @@ impl<'a> Emitter<'a> {
             self.bindings.defs.push(Def::Sym(sym));
             self.line();
             let _ = write!(self.out, "{}{} = new {}(", if assign { "" } else { "const " }, value, class);
-            js_string(self.interner.get(info.name), &mut self.out);
-            let _ = write!(self.out, ", {});", info.ordinal);
+            self.emit_value_pair(c, false);
+            self.out.push_str(");");
             names.push(value);
         }
         names

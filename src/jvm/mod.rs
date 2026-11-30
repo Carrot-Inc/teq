@@ -997,7 +997,6 @@ impl<'a> Cx<'a> {
         self.input.syms.class(c).kind == ClassKind::Object && self.jvm_class(c).is_some()
     }
 
-    /// An enum whose superclass is `java.lang.Enum`.
     /// The members the rule gives class `c` (`TClass::synthesized`); every one for a class the
     /// compiler makes without a body.
     pub fn synthesized(&self, c: ClassId) -> u16 {
@@ -1027,9 +1026,9 @@ impl<'a> Cx<'a> {
         }
     }
 
-    pub fn is_java_enum(&self, e: ClassId) -> bool {
-        let info = self.input.syms.class(e);
-        info.kind == ClassKind::Enum && info.superclass.map_or(false, |s| self.class_names[s.idx()] == "java/lang/Enum")
+    pub fn java_enum_completion(&self, c: ClassId) -> Option<crate::tir::JavaEnumCompletion> {
+        let i = self.tclass_of[c.idx()];
+        (i != u32::MAX).then(|| self.input.prog.classes[i as usize].java_enum).flatten()
     }
 
     /// A case class, not a case object: a case object is its own module class, with scalac's

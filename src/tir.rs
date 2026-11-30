@@ -1004,10 +1004,27 @@ pub fn parent_call_at_creation(syms: &Symbols, types: &crate::types::TypeStore, 
         && info.parents.first().and_then(|&t| types.named_class(t)).is_some_and(|k| matches!(syms.class(k).kind, ClassKind::Class | ClassKind::EnumCase))
 }
 
+/// The post-pickler constructor of a Java-style enum or one of its singleton values
+/// (CompleteJavaEnums.scala 42-101, 191-212). A literal case appends no parameters.
+#[derive(Clone, Copy)]
+pub struct JavaEnumCompletion {
+    pub params: Option<[SymId; 2]>,
+    pub args: ListRef,
+    pub via: Option<SymId>,
+}
+
+impl JavaEnumCompletion {
+    pub fn added_args(self, written: Option<ListRef>) -> ListRef {
+        let prefix = written.map_or(0, |l| l.len);
+        ListRef { start: self.args.start + prefix, len: self.args.len - prefix }
+    }
+}
+
 #[derive(Clone)]
 pub struct TClass {
     pub id: ClassId,
     pub ctor_params: Vec<SymId>,
+    pub java_enum: Option<JavaEnumCompletion>,
     pub ctor_defaults: Vec<Option<TExprId>>,
     /// How many of `ctor_params`, from the front, are the locals a named local class captures
     /// from the block it is defined in; an anonymous class captures through all of them.
@@ -1134,6 +1151,13 @@ pub struct TClassLists {
 }
 
 impl TClass {
+    pub fn constructor_call(&self) -> (Option<ListRef>, Option<SymId>) {
+        match self.java_enum {
+            Some(completed) => (Some(completed.args), completed.via),
+            None => (self.parent_args, self.parent_via),
+        }
+    }
+
     pub fn eq_outer(&self) -> Option<SymId> {
         self.lists.as_deref().and_then(|l| l.eq_outer)
     }

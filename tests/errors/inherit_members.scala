@@ -12,14 +12,14 @@
 // expect: 56:19: error: Letter2 does not name a parent of class Parcel
 // expect: 58:62: error: method cost needs `override` modifier to override method cost in class Letter
 // expect: 59:65: error: value weight needs `override` modifier to override value weight in class Letter
-// expect: 60:72: error: method id cannot override final member method id in class Letter
+// expect: 60:72: error: error overriding method id in class Letter of type => Int;⏎  method id of type => Int cannot override final member method id in class Letter
 // expect: 61:71: error: method weight needs to be a stable, immutable value to override value weight in class Letter
 // expect: 62:72: error: value route must be declared lazy to override lazy value route in class Letter
 // expect: 63:77: error: lazy value weight may not override non-lazy value weight in class Letter
 // expect: 64:72: error: error overriding variable notes in class Letter of type String;
 // expect: 65:69: error: method absent overrides nothing
 // expect: 66:77: error: method cost has weaker access privileges than method cost in class Letter; it should be public
-// expect: 68:46: error: method seal cannot override final member method seal in class Sealed2
+// expect: 68:46: error: error overriding method seal in class Sealed2 of type => String;⏎  method seal of type => String cannot override final member method seal in class Sealed2
 // expect: 70:25: error: method draft in class Letter cannot be accessed as a member of Letter from object Office; protected method draft can only be accessed from class Letter or one of its subclasses
 // expect: 71:28: error: value margin in class Letter cannot be accessed as a member of Parcel from object Office; protected value margin can only be accessed from class Letter or one of its subclasses
 // expect: 76:56: error: Super call cannot be emitted: the selected method m is declared in class Base1, which is not the direct superclass of class Skips

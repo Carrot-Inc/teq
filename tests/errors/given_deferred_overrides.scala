@@ -3,8 +3,8 @@
 // subclass's member and to a trait the subclass mixes in.
 // expect: 11:27: error: given instance x needs `override` modifier to override given instance x in trait T
 // expect: 12:27: error: given instance list needs `override` modifier to override given instance list in trait U
-// expect: 14:46: error: given instance x cannot override final member given instance x in class D
-// expect: 16:7: error: given instance x in trait V cannot override final member given instance x in class D
+// expect: 14:46: error: error overriding given instance x in class D of type Int;⏎  given instance x of type Int cannot override final member given instance x in class D
+// expect: 16:7: error: error overriding given instance x in class D of type Int;⏎  given instance x in trait V of type Int cannot override final member given instance x in class D
 import scala.compiletime.deferred
 trait T { given x: Int = deferred }
 trait U { given list[A]: List[A] = deferred }

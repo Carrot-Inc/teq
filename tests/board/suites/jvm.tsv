@@ -759,6 +759,7 @@ enum_from_ordinal_receiver	pass	-
 enum_gadt	pass	-	
 enum_lookup_method_value	pass	-	
 enum_lookups	pass	-	
+enum_mixed_client	pass	-	
 enum_mixed_from_ordinal	pass	-	
 enum_nested	pass	-	
 enum_nested_prefix	pass	-	
@@ -766,6 +767,7 @@ enum_nested_tuple_match	pass	-
 enum_ordinal_dispatch	pass	-	
 enum_ordinal_null	pass	-	
 enum_param_runtime_names	fail	-	output
+enum_parameterized_ordinal	pass	-	
 enum_parents	pass	-	
 enum_reference	pass	-	
 enum_secondary_ctor	pass	-	
@@ -1767,11 +1769,13 @@ java_enum_file_visit_result_compare	pass	-
 java_enum_file_visit_result_declaring	pass	-	
 java_enum_file_visit_result_direct	pass	-	
 java_enum_file_visit_result_typed	pass	-	
+java_enum_lib_client	pass	-	
 java_enum_link_option_as_enum	pass	-	
 java_enum_link_option_compare	pass	-	
 java_enum_link_option_declaring	pass	-	
 java_enum_link_option_direct	pass	-	
 java_enum_link_option_typed	pass	-	
+java_enum_mixed_client	pass	-	
 java_enum_month_as_enum	pass	-	
 java_enum_month_compare	pass	-	
 java_enum_month_declaring	pass	-	
@@ -1793,6 +1797,7 @@ java_enum_redirect_type_compare	pass	-
 java_enum_redirect_type_declaring	pass	-	
 java_enum_redirect_type_direct	pass	-	
 java_enum_redirect_type_typed	pass	-	
+java_enum_refused_parent_client	pass	-	
 java_enum_rounding_mode_as_enum	fail	-	compile
 java_enum_rounding_mode_compare	fail	-	compile
 java_enum_rounding_mode_declaring	fail	-	compile

@@ -435,6 +435,11 @@ pub(in crate::typer) fn fun<M: Mapping + ?Sized>(m: &M, f: &mut TFun) {
 pub(in crate::typer) fn tclass<M: Mapping + ?Sized>(m: &M, tc: &mut TClass) {
     tc.id = m.class(tc.id);
     syms_in(m, &mut tc.ctor_params);
+    if let Some(k) = &mut tc.java_enum {
+        k.params = k.params.map(|ps| ps.map(|p| m.sym(p)));
+        k.args = m.expr_list(k.args);
+        k.via = k.via.map(|s| m.sym(s));
+    }
     for d in &mut tc.ctor_defaults {
         *d = d.map(|e| m.expr(e));
     }

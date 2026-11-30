@@ -124,6 +124,8 @@ pub struct Layout {
     /// How many of the arguments that create an anonymous class over a class go on to its
     /// superclass (`tir::parent_call_at_creation`); they follow what the class captures.
     pub anon_parent_args: FxMap<ClassId, u32>,
+    /// Enum values that supply literals to their parent and take no creator arguments.
+    pub literal_enum_values: FxMap<ClassId, ()>,
     /// How many of the arguments that create a named local class are its captures, which lead
     /// its own parameters.
     pub local_captures: FxMap<ClassId, u32>,
@@ -183,6 +185,7 @@ impl Layout {
             class_numbers: Vec::new(),
             partial_function_number: None,
             anon_parent_args: FxMap::default(),
+            literal_enum_values: FxMap::default(),
             local_captures: FxMap::default(),
             proxied: FxMap::default(),
             lifted: FxMap::default(),
@@ -235,6 +238,9 @@ impl Layout {
         self.has_body[tc.id.idx()] = runs_body(prog, syms, tc);
         if let Some(args) = tc.parent_args.filter(|_| crate::tir::parent_call_at_creation(syms, types, tc.id)) {
             self.anon_parent_args.insert(tc.id, args.len);
+        }
+        if tc.java_enum.is_some_and(|k| k.params.is_none()) {
+            self.literal_enum_values.insert(tc.id, ());
         }
         if tc.captures > 0 && syms.class(tc.id).kind != ClassKind::Anon {
             self.local_captures.insert(tc.id, tc.captures as u32);

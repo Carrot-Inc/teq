@@ -1862,7 +1862,7 @@ impl<'a> Worker<'a> {
     }
 
     /// A type's erasure as scalac shows it, its class by its simple name (`Object` for `Any`).
-    fn erased_shown(&mut self, t: TypeId) -> String {
+    pub(super) fn erased_shown(&mut self, t: TypeId) -> String {
         match self.stable_erasure(t) {
             Some(super::site::Erased::Of(c, dims)) => {
                 let base = if c == self.b.any_ref { "Object".to_string() } else { self.name_ref(self.syms.class(c).name).to_string() };

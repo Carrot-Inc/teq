@@ -43,7 +43,7 @@ fn make(it: &mut Interp, a: A, secs: i64, nanos: i64) -> R {
         return it.throw_named("DateTimeException", "Instant exceeds minimum or maximum instant");
     }
     let fields = vec![Value::Long(secs), Value::Int(nanos.rem_euclid(1_000_000_000) as i32)];
-    Ok(Value::Obj(Rc::new(Object { class, fields: RefCell::new(fields), env: None, name: None, ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) })))
+    Ok(Value::Obj(Rc::new(Object { class, fields: RefCell::new(fields), env: None, name: Default::default(), ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) })))
 }
 
 /// The seconds and nanoseconds of an `Instant` or a `Duration`.

@@ -1274,7 +1274,8 @@ impl<'w, 'a> P<'w, 'a> {
         // Stable without arguments to the parent, as `Namer`'s `parentsKind` has a class of no
         // initialisation.
         let passes = case.and_then(|c| self.index.tclasses.get(&c)).and_then(|&i| self.w.prog.classes[i as usize].parent_args);
-        let java = self.is_java_enum(e);
+        self.w.complete_class(e);
+        let java = self.w.derives_from_java_enum(e);
         if passes.map_or(true, |l| self.w.prog.expr_list(l).is_empty()) && !java {
             self.buf.byte(STABLE);
         }

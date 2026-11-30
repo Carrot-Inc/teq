@@ -1727,7 +1727,7 @@ impl<'a> Gen<'a> {
     pub(super) fn lower_enum_value_arguments(&mut self, c: ClassId) -> (Vec<LirId>, Vec<ErasedType>) {
         let cx = self.cx;
         let info = cx.input.syms.class(c);
-        if info.kind != ClassKind::EnumCase || info.singleton.is_none() {
+        if info.kind != ClassKind::EnumCase || info.singleton.is_none() || cx.java_enum_completion(c).is_some_and(|k| k.params.is_none()) {
             return (Vec::new(), Vec::new());
         }
         let string = ErasedType::L(Rc::from(STRING));

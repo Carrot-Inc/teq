@@ -757,6 +757,7 @@ enum_from_ordinal_receiver	pass	-
 enum_gadt	pass	-	
 enum_lookup_method_value	pass	-	
 enum_lookups	fail	-	output differs
+enum_mixed_client	fail	-	error: cannot resolve import: lib not found
 enum_mixed_from_ordinal	pass	-	
 enum_nested	pass	-	
 enum_nested_prefix	pass	-	
@@ -764,6 +765,7 @@ enum_nested_tuple_match	pass	-
 enum_ordinal_dispatch	pass	-	
 enum_ordinal_null	fail	-	TypeError: Cannot read properties of null (reading 'ordinal')
 enum_param_runtime_names	pass	-	
+enum_parameterized_ordinal	pass	-	
 enum_parents	pass	-	
 enum_reference	fail	-	TypeError: Token$Plus.equals is not a function
 enum_secondary_ctor	pass	-	
@@ -1764,11 +1766,13 @@ java_enum_file_visit_result_compare	fail	-	error: not supported on JavaScript: o
 java_enum_file_visit_result_declaring	fail	-	error: not supported on JavaScript: class FileVisitResult java.nio.file.FileVisitResult (a Java definition without an implementation in the
 java_enum_file_visit_result_direct	fail	-	error: not supported on JavaScript: method valueOf of java.nio.file.FileVisitResult (a Java definition without an implementation in the std'
 java_enum_file_visit_result_typed	fail	-	error: not supported on JavaScript: object FileVisitResult java.nio.file.FileVisitResult (a Java definition without an implementation in the
+java_enum_lib_client	fail	-	error: cannot resolve import: colors not found
 java_enum_link_option_as_enum	fail	-	error: not supported on JavaScript: object LinkOption java.nio.file.LinkOption (a Java definition without an implementation in the std's pla
 java_enum_link_option_compare	fail	-	error: not supported on JavaScript: object LinkOption java.nio.file.LinkOption (a Java definition without an implementation in the std's pla
 java_enum_link_option_declaring	fail	-	error: not supported on JavaScript: class LinkOption java.nio.file.LinkOption (a Java definition without an implementation in the std's plat
 java_enum_link_option_direct	fail	-	error: not supported on JavaScript: method valueOf of java.nio.file.LinkOption (a Java definition without an implementation in the std's pla
 java_enum_link_option_typed	fail	-	error: not supported on JavaScript: object LinkOption java.nio.file.LinkOption (a Java definition without an implementation in the std's pla
+java_enum_mixed_client	fail	-	error: cannot resolve import: lib not found
 java_enum_month_as_enum	fail	-	error: not supported on JavaScript: object Month java.time.Month (a Java definition without an implementation in the std's platform layer)
 java_enum_month_compare	fail	-	error: not supported on JavaScript: object Month java.time.Month (a Java definition without an implementation in the std's platform layer)
 java_enum_month_declaring	fail	-	error: not supported on JavaScript: class Month java.time.Month (a Java definition without an implementation in the std's platform layer)
@@ -1790,6 +1794,7 @@ java_enum_redirect_type_compare	fail	-	error: not supported on JavaScript: objec
 java_enum_redirect_type_declaring	fail	-	error: not supported on JavaScript: class Type java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in the st
 java_enum_redirect_type_direct	fail	-	error: not supported on JavaScript: method valueOf of java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in
 java_enum_redirect_type_typed	fail	-	error: not supported on JavaScript: object Type java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in the s
+java_enum_refused_parent_client	fail	-	error: cannot resolve import: lib not found
 java_enum_rounding_mode_as_enum	fail	-	error: Found: RoundingMode
 java_enum_rounding_mode_compare	fail	-	error: value compareTo is not a member of RoundingMode
 java_enum_rounding_mode_declaring	fail	-	error: value getDeclaringClass is not a member of RoundingMode

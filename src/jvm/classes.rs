@@ -261,20 +261,11 @@ struct PrimaryCtor<'t> {
     is_value_case: bool,
     is_object: bool,
     is_anon: bool,
-    /// It passes its name and ordinal up to `java.lang.Enum`.
-    java_enum: bool,
     /// The position among the parameters of a value of an enum's name, its ordinal after it.
     name_param: usize,
     /// The position of the first parameter an anonymous class passes its superclass.
     first_super_arg: usize,
     route: SuperCall,
-}
-
-impl PrimaryCtor<'_> {
-    /// The parameters a value of a Java enum passes up first: its name and ordinal.
-    fn leading_params(&self) -> Vec<usize> {
-        if self.java_enum { vec![self.name_param, self.name_param + 1] } else { Vec::new() }
-    }
 }
 
 /// What the writer knows of a method's definition where it begins it: where it is defined, the place of its
@@ -2131,8 +2122,10 @@ impl<'a> Gen<'a> {
         self.given_object_fields(&tc.init);
         let instance_enum = cx.enum_of_case(c).or(is_enum.then_some(c)).is_some_and(|e| cx.instance_enum(e));
         if is_value_case {
-            self.field(FieldFlags::PRIVATE, "$name", &ErasedType::L(Rc::from(STRING)), None);
-            self.field(FieldFlags::PRIVATE, "$ordinal", &ErasedType::I, None);
+            if tc.java_enum.is_none() {
+                self.field(FieldFlags::PRIVATE, "$name", &ErasedType::L(Rc::from(STRING)), None);
+                self.field(FieldFlags::PRIVATE, "$ordinal", &ErasedType::I, None);
+            }
             if !instance_enum {
                 self.field(FieldFlags { visibility: Visibility::Public, is_static: true, ..FieldFlags::PRIVATE }, "$instance", &ErasedType::L(name.clone()), None);
             }
@@ -2360,11 +2353,9 @@ impl<'a> Gen<'a> {
                     continue;
                 }
                 let case_name = g.class_name(case);
-                let string = ErasedType::L(Rc::from(STRING));
-                let init = method_ref(Invoke::Special, &case_name, false, "<init>", &[string.clone(), ErasedType::I], &ErasedType::V);
-                let name = g.lir.text(&Rc::from(cx.input.interner.get(cinfo.name)), string);
-                let ordinal = g.lir.int(cinfo.ordinal as i32);
-                let made = g.lir.make(&init, &[name, ordinal]);
+                let (nodes, types) = g.lower_enum_value_arguments(case);
+                let init = method_ref(Invoke::Special, &case_name, false, "<init>", &types, &ErasedType::V);
+                let made = g.lir.make(&init, &nodes);
                 stmts.push(g.lir.store_static(&case_name, "$instance", made));
             }
             let unit = g.lir.unit();
@@ -2532,21 +2523,16 @@ impl<'a> Gen<'a> {
         let enum_type = self.class_type(e);
         let desc = self.desc_of(&enum_type);
         let makes = self.cx.has_enum_fields(e);
-        let string = ErasedType::L(Rc::from(STRING));
         for (name, v) in values {
             self.declare(parts, FieldFlags { enum_value: true, ..MODULE_FIELD }, name, &enum_type);
             let SymKind::EnumValue(case) = self.cx.input.syms.sym(*v).kind else { continue };
             let case_name = self.class_name(case);
             let t = ErasedType::L(case_name.clone());
             if makes {
-                let cinfo = self.cx.input.syms.class(case);
-                let label: Rc<str> = Rc::from(self.cx.input.interner.get(cinfo.name));
-                let ordinal = cinfo.ordinal as i32;
-                let ctor = method_ref(Invoke::Special, &case_name, false, "<init>", &[string.clone(), ErasedType::I], &ErasedType::V);
                 self.part(parts, |g| {
-                    let text = g.lir.text(&label, string.clone());
-                    let at = g.lir.int(ordinal);
-                    let made = g.lir.make(&ctor, &[text, at]);
+                    let (nodes, types) = g.lower_enum_value_arguments(case);
+                    let ctor = method_ref(Invoke::Special, &case_name, false, "<init>", &types, &ErasedType::V);
+                    let made = g.lir.make(&ctor, &nodes);
                     let held = g.lir.temp();
                     let kept = g.lir.keep(held, made);
                     let instance = g.lir.kept(held, t.clone());
@@ -2832,15 +2818,12 @@ impl<'a> Gen<'a> {
         is_object: bool,
         is_anon: bool,
     ) -> (Vec<MethodParam>, PrimaryCtor<'t>) {
-        let cx = self.cx;
-        // An enum over `java.lang.Enum` passes the name and ordinal of its values up to it.
-        let java_enum = cx.is_java_enum(tc.id) || (is_value_case && cx.enum_of_case(tc.id).map_or(false, |e| cx.is_java_enum(e)));
         let n_captures = if is_anon { tc.ctor_params.len() } else { tc.captures };
         let mut params = self.class_capture_params(tc.id);
         // The name and ordinal follow what the class captures: a value of an enum of a block or a
         // class takes its companion's instance first (`enum_value_new`).
         let name_param = params.len();
-        if is_value_case || java_enum {
+        if is_value_case && tc.java_enum.is_none() {
             params.push(MethodParam::declared(None, ErasedType::L(Rc::from(STRING))));
             params.push(MethodParam::declared(None, ErasedType::I));
         }
@@ -2858,8 +2841,12 @@ impl<'a> Gen<'a> {
             let t = self.sym_type(p);
             params.push(MethodParam::declared(Some(p), t));
         }
+        for p in tc.java_enum.and_then(|k| k.params).into_iter().flatten() {
+            let ty = self.sym_type(p);
+            params.push(MethodParam::declared(Some(p), ty));
+        }
         let route = self.super_call_route(tc, enum_class, anon_super.map(|(_, _, types)| types), at_creation);
-        (params, PrimaryCtor { tc, fields, super_name, is_value_case, is_object, is_anon, java_enum, name_param, first_super_arg, route })
+        (params, PrimaryCtor { tc, fields, super_name, is_value_case, is_object, is_anon, name_param, first_super_arg, route })
     }
 
     /// Where scalac places the primary constructor of the source class `c`: `atSpan(in.lastOffset)` after the name
@@ -3048,7 +3035,7 @@ impl<'a> Gen<'a> {
         let tc = k.tc;
         let this = ErasedType::L(self.this_name.clone());
         let owner = self.this_name.clone();
-        if k.is_value_case {
+        if k.is_value_case && tc.java_enum.is_none() {
             // Before the enum's constructor runs, whose body may print the value.
             for (i, field) in [(k.name_param, "$name"), (k.name_param + 1, "$ordinal")] {
                 self.part(parts, |g| {
@@ -3176,14 +3163,13 @@ impl<'a> Gen<'a> {
         }
     }
 
-    /// The superclass's constructor run on the instance: the name and ordinal of a value of a
-    /// Java enum first, then the arguments by the route.
+    /// The superclass's constructor run on the instance.
     fn super_call(&mut self, parts: &mut Parts, k: &PrimaryCtor) {
         self.part(parts, |g| g.lower_superclass_ctor(k));
     }
 
     /// The superclass's constructor run on the instance, by its route:
-    /// the name and ordinal of a value of a Java enum, then an anonymous class's own parameters, the written
+    /// an anonymous class's own parameters, the written
     /// arguments at the declared parameters' types, or the arguments as a creation of the superclass passes
     /// them through its selected constructor, what it captures first, or as its class file takes them
     /// (`Gen::lower_via_arguments`, `Gen::lower_new_arguments`, `Gen::lower_unwritten_ctor_arguments`).
@@ -3191,11 +3177,8 @@ impl<'a> Gen<'a> {
         if let SuperCall::Refused(why) = &k.route {
             return self.refused_node(why.clone(), ErasedType::V);
         }
-        let leading = k.leading_params();
-        let mut params: Vec<ErasedType> = leading.iter().map(|&i| self.m.params[i].1.clone()).collect();
-        let mut args: Vec<LirId> = leading.iter().map(|&i| self.param(i)).collect();
         self.m.before_super = true;
-        let (nodes, types) = match &k.route {
+        let (mut args, mut params) = match &k.route {
             SuperCall::Own(types) => ((0..types.len()).map(|i| self.param(k.first_super_arg + i)).collect(), types.clone()),
             SuperCall::Declared(types, written) => {
                 let (list, _) = self.lower_arguments(None, *written, types);
@@ -3216,9 +3199,15 @@ impl<'a> Gen<'a> {
             }
             SuperCall::Refused(_) => unreachable!("refused above"),
         };
+        if let Some(completed) = k.tc.java_enum {
+            let added = self.cx.input.prog.expr_list(completed.added_args(k.tc.parent_args));
+            for &arg in added {
+                let ty = self.static_type(arg);
+                args.push(self.lower_expr(arg, &ty));
+                params.push(ty);
+            }
+        }
         self.m.before_super = false;
-        args.extend(nodes);
-        params.extend(types);
         let ctor = method_ref(Invoke::Special, &Rc::from(k.super_name), false, "<init>", &params, &ErasedType::V);
         self.lir.init(&ctor, &args)
     }
@@ -5032,7 +5021,11 @@ impl<'a> Gen<'a> {
         // productPrefix, productArity, productElement
         if takes(synthetic::PRODUCT_PREFIX) {
             self.hold_member(MethodFlags::PUBLIC, "productPrefix", "()Ljava/lang/String;", &[], string.clone(), &[], MethodSite::default(), "product member", |g| {
-                let prefix = if is_value_case {
+                let prefix = if cx.java_enum_completion(c).is_some() {
+                    let name = method_ref(Invoke::Virtual, &owner, false, "name", &[], &string);
+                    let instance = g.lir.this(this.clone());
+                    g.lir.call(&name, instance, &[])
+                } else if is_value_case {
                     let instance = g.lir.this(this.clone());
                     g.lir.field(instance, &owner, "$name", string.clone())
                 } else {

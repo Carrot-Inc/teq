@@ -1385,9 +1385,7 @@ impl<'a> Worker<'a> {
                 None => self.prog.list(&[]),
             };
             let l = insert(self, args);
-            if let Some(t) = self.checked_class_mut(tc.id) {
-                t.parent_args = Some(l);
-            }
+            self.replace_parent_args(tc.id, l);
             if !changed.contains(&tc.id) {
                 changed.push(tc.id);
             }

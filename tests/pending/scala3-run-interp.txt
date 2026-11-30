@@ -72,7 +72,6 @@ elidable-noflags	compile-error: cannot resolve import: elidable not found
 empty-array	compile-error: value emptyByteArray is not a member of Array
 enrich-gentraversable	compile-error: cannot resolve import: generic not found
 enum-HList	compile-error: type mismatch: found Any, required HLst
-enum-constrs	run-error: Color$Red has no member name
 enum-custom-toString	compile-error: type EnumValue not found
 enum-efficient-collections	compile-error: value EnumSet is not a member of util
 enum-java	compile-error: test contains Java sources
@@ -290,7 +289,6 @@ i5455	compile-error: value asInstanceOf is not a member of Int
 i5527	compile-error: missing parameter type
 i6219	compile-error: expected an expression, found '}'
 i6490b	compile-error: a sequence wildcard can only end a sequence pattern
-i6664b	run-error: Bomb$Kaboom has no member name
 i6834	compile-error: value getConstructors is not a member of Class[_]
 i7212	compile-error: test contains Java sources
 i7487	compile-error: cannot resolve import: testing not found

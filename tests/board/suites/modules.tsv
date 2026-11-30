@@ -187,6 +187,7 @@ elidedunused	pass	-
 elseunit	pass	-	
 encoded	pass	-	
 enum	pass	-	
+enum_mixed	fail	-	known js-run: wrong value over the products (run.txt line 3). E.A.toString prints A for scalac's body because the pickled case omits Body
 enumcasecompanion	pass	-	
 enumcasedefaults	pass	-	
 enumcompanionbody	pass	-	
@@ -368,6 +369,8 @@ intersectionabi	pass	-
 intersectionmeet	pass	-	
 jarvalueclass	pass	-	
 java	pass	-	
+java_enum_mixed	fail	-	known js-run: wrong value over the products (run.txt line 3). E.A.toString prints A for scalac's body because the pickled case omits Body
+java_enum_product	pass	-	
 javamemberoverload	pass	-	
 javapackagenullary	pass	-	
 javasuperstable	fail	-	javasuperstable bundle

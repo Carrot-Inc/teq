@@ -3571,6 +3571,13 @@ impl<'c> Copier<'c> {
         let ctor_defaults: Vec<Option<TExprId>> = tc.ctor_defaults.iter().map(|d| d.map(|e| self.expr(t, e))).collect();
         let created_outside = self.class_depth > 0 && crate::tir::parent_call_at_creation(&t.syms, &t.types, c);
         let parent_args = tc.parent_args.map(|l| if created_outside { self.outside_class(t, l) } else { self.list(t, l) });
+        let java_enum = tc.java_enum.map(|k| {
+            let mut args = parent_args.map_or_else(Vec::new, |l| t.prog.expr_list(l).to_vec());
+            for i in k.added_args(tc.parent_args).range() {
+                args.push(self.expr(t, t.prog.expr_lists[i]));
+            }
+            JavaEnumCompletion { params: k.params.map(|ps| ps.map(|p| self.sym(p))), args: t.prog.list(&args), via: k.via.map(|s| self.sym(s)) }
+        });
         let parent_prelude = self.stmts(t, tc.parent_prelude);
         self.body_depth += 1;
         let init: Vec<TInit> = tc
@@ -3606,6 +3613,7 @@ impl<'c> Copier<'c> {
         self.body_depth -= 1;
         let named = std::mem::replace(&mut self.locals, outer).unwrap_or_default();
         let mut bound: Vec<SymId> = ctor_params.clone();
+        bound.extend(java_enum.and_then(|k| k.params).into_iter().flatten());
         for &f in methods.iter().chain(&ctors) {
             let (params, body, defaults) = {
                 let fun = &t.prog.funs[f.idx()];
@@ -3633,6 +3641,7 @@ impl<'c> Copier<'c> {
         all_defaults.extend(added.iter().map(|_| None));
         t.prog.classes.push(TClass {
             id: nc,
+            java_enum,
             ctor_params: all_params.clone(),
             ctor_defaults: all_defaults,
             captures: tc.captures,

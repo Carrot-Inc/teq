@@ -410,7 +410,8 @@ mod tests {
         got.sort();
         let want: Vec<&str> = vec![
             "java.io", "java.io.File", "java.lang", "java.lang.Boolean", "java.lang.Byte", "java.lang.Character",
-            "java.lang.Class", "java.lang.Comparable", "java.lang.Double", "java.lang.Float", "java.lang.Integer",
+            "java.lang.Class", "java.lang.Comparable", "java.lang.Double", "java.lang.Enum", "java.lang.Float",
+            "java.lang.Integer",
             "java.lang.Long", "java.lang.Math", "java.lang.Number", "java.lang.Runtime", "java.lang.Short",
             "java.lang.String", "java.lang.System", "java.lang.Throwable", "java.lang.invoke", "java.lang.reflect",
             "java.math", "java.net", "java.nio.file", "java.nio.file.Path", "java.security", "java.time",

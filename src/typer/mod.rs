@@ -177,6 +177,7 @@ pub struct Builtins {
     pub t_equals: TypeId,
     /// `scala.reflect.Enum`, the parent `Desugar.classDef` gives every enum.
     pub reflect_enum: Option<ClassId>,
+    pub java_enum: Option<ClassId>,
     pub t_enum: TypeId,
     pub tuple_trait: Option<ClassId>,
     pub non_empty_tuple: Option<ClassId>,
@@ -3332,6 +3333,7 @@ impl<'a> Worker<'a> {
             t_singleton: ERROR,
             t_equals: ERROR,
             reflect_enum: None,
+            java_enum: None,
             t_enum: ERROR,
             tuple_trait: None,
             non_empty_tuple: None,
@@ -5607,6 +5609,7 @@ impl<'a> Worker<'a> {
         self.note_singleton_class();
         self.b.equals = self.entered_std_class("Equals");
         self.b.t_equals = self.b.equals.map_or(ERROR, |e| self.types.class(e, &[]));
+        self.b.java_enum = self.entered_java_lang_class("Enum");
         self.b.reflect_enum = self.entered_scala_reflect_class("Enum");
         self.b.t_enum = self.b.reflect_enum.map_or(ERROR, |e| self.types.class(e, &[]));
         self.b.tuple_members = crate::typer::arity::TUPLE_MEMBERS.iter().map(|n| self.interner.intern(n)).collect();

@@ -63,14 +63,10 @@ java_enum_rounding_mode_as_enum	jvm	build exit 1: Found:    RoundingMode Require
 java_enum_rounding_mode_as_enum	interp	build exit 1: Found:    RoundingMode Required: Enum[?]
 java_enum_rounding_mode_as_enum	js	build exit 1: Found:    RoundingMode Required: Enum[?]
 java_enum_rounding_mode_as_enum	js-scala-library	build exit 1: Found:    RoundingMode Required: Enum[?]
-java_enum_status_direct	interp	run exit 3: sbt.testing.Status has no member named
-java_enum_status_compare	interp	run exit 3: sbt.testing.Status has no member named
-java_enum_status_typed	interp	run exit 3: sbt.testing.Status has no member named
 java_enum_status_declaring	Scala.js	build exit 1: Scala.js linker reported missing methods
 java_enum_status_declaring	interp	build exit 1: value getDeclaringClass is not a member of Status
 java_enum_status_declaring	js	build exit 1: value getDeclaringClass is not a member of Status
 java_enum_status_declaring	js-scala-library	build exit 1: not supported on JavaScript: method getDeclaringClass of java.lang.Enum (a Java definition without an implementation in the std's platform layer)
-java_enum_status_as_enum	interp	run exit 3: sbt.testing.Status has no member named
 java_enum_standard_open_option_direct	Scala.js	build exit 1: Scala.js linker: missing class java.nio.file.StandardOpenOption
 java_enum_standard_open_option_direct	interp	build exit 1: value name is not a member of StandardOpenOption
 java_enum_standard_open_option_direct	js	build exit 1: value name is not a member of StandardOpenOption
@@ -211,8 +207,6 @@ java_enum_redirect_type_as_enum	Scala.js	build exit 1: Scala.js linker: missing 
 java_enum_redirect_type_as_enum	interp	build exit 1: Found:    Type Required: Enum[?]
 java_enum_redirect_type_as_enum	js	build exit 1: Found:    Type Required: Enum[?]
 java_enum_redirect_type_as_enum	js-scala-library	build exit 1: not supported on JavaScript: object Type java.lang.ProcessBuilder.Redirect.Type (a Java definition without an implementation in the std's platform layer)
-java_enum_own_direct	interp	run exit 3: P$A has no member name
-java_enum_own_typed	interp	run exit 3: P$A has no member name
 java_enum_own_declaring	Scala.js	build exit 1: Scala.js linker reported missing methods
 java_enum_own_declaring	interp	build exit 1: value getDeclaringClass is not a member of P
 java_enum_own_declaring	js	build exit 1: value getDeclaringClass is not a member of P

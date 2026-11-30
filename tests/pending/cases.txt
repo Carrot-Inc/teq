@@ -162,6 +162,7 @@ java_enum_redirect_type_compare	< PIPE compareTo first 0
 java_enum_redirect_type_declaring	< declaring class true
 java_enum_redirect_type_direct	< values PIPE,INHERIT,READ,WRITE,APPEND
 java_enum_redirect_type_typed	< PIPE Enum name PIPE
+java_enum_refused_parent_client	build refusal (a parent of that shape). Scalac prints b then 0 in java_enum_refused_parent_client.expected
 java_enum_rounding_mode_as_enum	< Enum parent true
 java_enum_rounding_mode_compare	< UP compareTo first 0
 java_enum_rounding_mode_declaring	< declaring class true

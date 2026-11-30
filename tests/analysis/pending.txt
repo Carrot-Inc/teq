@@ -1315,6 +1315,18 @@ efpure_b usedName esc.Main $1$ pending scalac Default
 efsecondtrait_b usedName esc.Main $1$ pending scalac Default
 enum_a (stale-mapping) na.Opt$.Some copy$default$1 default-getter-type pending
 enum_a (stale-mapping) na.Planet $new enum-new pending
+enum_mixed_a classDependency lib.S lib.Body pending scalac LocalDependencyByInheritance
+enum_mixed_a lib.E <parents> pending
+enum_mixed_a lib.E A pending
+enum_mixed_a lib.E E pending
+enum_mixed_a lib.E java;io;Serializable;init; pending
+enum_mixed_a lib.S <parents> pending
+enum_mixed_a lib.S S pending
+enum_mixed_a lib.S java;io;Serializable;init; pending
+enum_mixed_a usedName lib.E Body pending scalac Default
+enum_mixed_a usedName lib.S Body pending scalac Default
+enum_mixed_b binaryDependency Main lib.Body pending scalac products:enum_mixed_a/lib/Body.class,Main.scala,DependencyByMemberRef
+enum_mixed_b usedName Main Body pending scalac Default
 enumcasecompanion_a binaryDependency eca.Here scala.$times$colon pending scalac jar:scala-library,Draft.scala,DependencyByMemberRef
 enumcasecompanion_a binaryDependency eca.Here scala.Tuple$package$ pending scalac jar:scala-library,Draft.scala,DependencyByMemberRef
 enumcasecompanion_a binaryDependency eca.Here scala.Tuple$package$EmptyTuple$ pending scalac jar:scala-library,Draft.scala,DependencyByMemberRef
@@ -4083,6 +4095,45 @@ java_enum_link_option_direct usedName Main AnyRef pending scalac Default
 java_enum_link_option_direct usedName Main ImpureFunction1 pending scalac Default
 java_enum_link_option_direct usedName Main _$1 pending scalac Default
 java_enum_link_option_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_mixed_a classDependency lib.S lib.Body pending scalac LocalDependencyByInheritance
+java_enum_mixed_a lib.E <parents> pending
+java_enum_mixed_a lib.E A pending
+java_enum_mixed_a lib.E E pending
+java_enum_mixed_a lib.E clone pending
+java_enum_mixed_a lib.E compareTo pending
+java_enum_mixed_a lib.E describeConstable pending
+java_enum_mixed_a lib.E equals pending
+java_enum_mixed_a lib.E finalize pending
+java_enum_mixed_a lib.E getDeclaringClass pending
+java_enum_mixed_a lib.E hashCode pending
+java_enum_mixed_a lib.E java;io;Serializable;init; pending
+java_enum_mixed_a lib.E java;lang;Comparable;init; pending
+java_enum_mixed_a lib.E java;lang;Enum;init; pending
+java_enum_mixed_a lib.E java;lang;constant;Constable;init; pending
+java_enum_mixed_a lib.E name pending
+java_enum_mixed_a lib.E ordinal pending
+java_enum_mixed_a lib.E toString pending
+java_enum_mixed_a lib.S <parents> pending
+java_enum_mixed_a lib.S S pending
+java_enum_mixed_a lib.S clone pending
+java_enum_mixed_a lib.S compareTo pending
+java_enum_mixed_a lib.S describeConstable pending
+java_enum_mixed_a lib.S equals pending
+java_enum_mixed_a lib.S finalize pending
+java_enum_mixed_a lib.S getDeclaringClass pending
+java_enum_mixed_a lib.S hashCode pending
+java_enum_mixed_a lib.S java;io;Serializable;init; pending
+java_enum_mixed_a lib.S java;lang;Comparable;init; pending
+java_enum_mixed_a lib.S java;lang;Enum;init; pending
+java_enum_mixed_a lib.S java;lang;constant;Constable;init; pending
+java_enum_mixed_a lib.S name pending
+java_enum_mixed_a lib.S ordinal pending
+java_enum_mixed_a lib.S toString pending
+java_enum_mixed_a usedName lib.E Body pending scalac Default
+java_enum_mixed_a usedName lib.S Body pending scalac Default
+java_enum_mixed_b binaryDependency Main lib.Body pending scalac products:java_enum_mixed_a/lib/Body.class,Main.scala,DependencyByMemberRef
+java_enum_mixed_b binaryDependency Main scala.reflect.Enum pending teq jar:scala-library,Main.scala,DependencyByMemberRef
+java_enum_mixed_b usedName Main Body pending scalac Default
 java_enum_month_declaring usedName Main Nothing pending scalac Default
 java_enum_month_declaring usedName Main classOf pending scalac Default
 java_enum_month_direct usedName Main <FromJavaObject> pending scalac Default
@@ -4170,6 +4221,25 @@ java_enum_posix_file_permission_direct usedName Main AnyRef pending scalac Defau
 java_enum_posix_file_permission_direct usedName Main ImpureFunction1 pending scalac Default
 java_enum_posix_file_permission_direct usedName Main _$1 pending scalac Default
 java_enum_posix_file_permission_typed usedName Main <FromJavaObject> pending scalac Default
+java_enum_product_a colors.Color <parents> pending
+java_enum_product_a colors.Color Color pending
+java_enum_product_a colors.Color clone pending
+java_enum_product_a colors.Color compareTo pending
+java_enum_product_a colors.Color describeConstable pending
+java_enum_product_a colors.Color equals pending
+java_enum_product_a colors.Color finalize pending
+java_enum_product_a colors.Color getDeclaringClass pending
+java_enum_product_a colors.Color hashCode pending
+java_enum_product_a colors.Color java;io;Serializable;init; pending
+java_enum_product_a colors.Color java;lang;Comparable;init; pending
+java_enum_product_a colors.Color java;lang;Enum;init; pending
+java_enum_product_a colors.Color java;lang;constant;Constable;init; pending
+java_enum_product_a colors.Color name pending
+java_enum_product_a colors.Color ordinal pending
+java_enum_product_a colors.Color toString pending
+java_enum_product_b binaryDependency Main scala.reflect.Enum pending teq jar:scala-library,Main.scala,DependencyByMemberRef
+java_enum_product_b usedName Main AnyRef pending scalac Default
+java_enum_product_b usedName Main ImpureFunction1 pending scalac Default
 java_enum_redirect_type_compare Main check pending
 java_enum_redirect_type_declaring usedName Main Nothing pending scalac Default
 java_enum_redirect_type_declaring usedName Main classOf pending scalac Default

@@ -2850,10 +2850,10 @@ impl Walker {
         for &d in tc.ctor_defaults.iter().flatten() {
             self.walk(cx, d);
         }
-        if let Some(args) = tc.parent_args {
+        if let Some(args) = tc.constructor_call().0 {
             self.walk_list(cx, args);
         }
-        if let Some(via) = tc.parent_via {
+        if let Some(via) = tc.constructor_call().1 {
             self.reach_fun_of(cx, via);
         }
         for stmt in &cx.prog.stmts[tc.parent_prelude.range()] {

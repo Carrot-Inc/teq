@@ -717,7 +717,7 @@ i6490.scala	pass	interp:pass
 i6490b.scala	fail	interp:fail	i6490b.scala:10:19: a sequence wildcard can only end a sequence pattern
 i659.scala	pass	interp:pass	
 i6664	pass	interp:pass	
-i6664b	pass	interp:fail	
+i6664b	pass	interp:pass	
 i6677	pass	interp:pass	
 i6710.scala	pass	interp:pass	
 i6716.scala	fail	interp:fail	option: -Wsafe-init with -Werror (teq has no flag for it)

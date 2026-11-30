@@ -114,7 +114,7 @@ neg/byname-implicits-16.scala	same
 neg/byname-implicits-18.scala	same	
 neg/byname-implicits-21.scala	same	
 neg/byname-implicits-26.scala	same	
-neg/cannot-call-java-enum-constructor.scala	accepts	
+neg/cannot-call-java-enum-constructor.scala	same	
 neg/cannot-reduce-inline-match.scala	same	
 neg/cannot-reduce-summonFrom.scala	same	
 neg/capture-vars-subtyping.scala	syntax	expected {}, found {}
@@ -208,7 +208,7 @@ neg/endmarkers.scala	std	ArrowAssoc
 neg/endmarkers1.scala	accepts	
 neg/ensureReported.scala	different	missing parameter type
 neg/enum-List3.scala	same	
-neg/enum-constrs.scala	accepts	
+neg/enum-constrs.scala	different	paramerized case is not allowed in an enum that extends java.lang.Enum
 neg/enum-tparams.scala	same	
 neg/enum-values.scala	same	
 neg/enum-variance.scala	same	
@@ -288,7 +288,7 @@ neg/exports1.scala	same
 neg/exports2.scala	accepts	
 neg/exports3.scala	syntax	expected identifier, found {}
 neg/extend-java-enum-migration.scala	accepts	
-neg/extend-java-enum-nonstatic.scala	accepts	
+neg/extend-java-enum-nonstatic.scala	same	
 neg/extend-java-enum.scala	accepts	
 neg/extend-matchable.scala	superset	+3 lines: Any does not have a constructor
 neg/extendsTest.scala	same	
@@ -1392,7 +1392,7 @@ neg/i9328.scala	syntax	unmatched closing bracket
 neg/i9329.scala	same	
 neg/i9330.scala	superset	+1 lines: values of types {} and {} cannot be compared
 neg/i9331.scala	same	
-neg/i9332.scala	accepts	
+neg/i9332.scala	same	
 neg/i9344.scala	same	
 neg/i9408b	different	type mismatch
 neg/i941.scala	same	

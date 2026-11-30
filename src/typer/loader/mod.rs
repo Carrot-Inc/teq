@@ -1874,12 +1874,29 @@ impl<'a> Worker<'a> {
             return;
         }
         if lc.value_case {
-            let sig = decoder.def_sig(lc.addr);
+            let (sig, rhs) = crate::tasty::terms::TermDecoder::new(&mut decoder).def_with_body(lc.addr);
             let mut cx = MapCx::new(lc.file);
-            let parent = self.map_type(&mut cx, &sig.ret);
-            // The singleton case is its own `Mirror.Singleton`, as a program's (`mirror_parent`).
-            let mirror = self.mirror_parent(c).map(|m| self.types.class(m, &[]));
-            self.set_loaded_parents(c, std::iter::once(parent).chain(mirror).collect(), true);
+            let mut parents = Vec::new();
+            if let Some(anon) = rhs.as_ref().and_then(bodies::enum_value_template) {
+                let loaded = self.loaded.as_ref().unwrap();
+                let product = loaded.cp.is_products(loaded.file(lc.file).cp);
+                for p in &anon.template.parents {
+                    let (call, _) = bodies::parent_call_tree(p, product);
+                    if bodies::template_parent_type(&tasty, call).is_none() {
+                        continue;
+                    }
+                    let ty = self.map_type(&mut cx, &decoder.call_type(p.at));
+                    if !self.types.named_class(ty).is_some_and(|k| self.enum_synthetic_class(k)) {
+                        parents.push(ty);
+                    }
+                }
+            } else {
+                parents.push(self.map_type(&mut cx, &sig.ret));
+            }
+            if let Some(m) = self.mirror_parent(c) {
+                parents.push(self.types.class(m, &[]));
+            }
+            self.set_loaded_parents(c, parents, true);
             self.syms.class_mut(c).state().set(Completion::Done);
             return;
         }

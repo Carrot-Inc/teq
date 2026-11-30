@@ -107,6 +107,11 @@ java_enum_final_name_bare	missing 'error overriding method name in class Enum of
 java_enum_final_name_override	exit code 0
 java_enum_final_ordinal_bare	missing 'error overriding method ordinal in class Enum of type (): Int;'
 java_enum_final_ordinal_override	exit code 0
+java_enum_phase_order	missing '1 error found'
+java_enum_secondary_by_name	missing '2:16: error: wrong number of arguments at constructors for (x: Function0, _$name: String, _$ordinal: Int): ByName: (ByName.this.<init> : (x: Function0, _$name: String, _$ordinal: Int): ByName
+java_enum_secondary_lists	missing '2:16: error: wrong number of arguments at constructors for (x: Int, xs: scala.collection.immutable.List, _$name: String, _$ordinal: Int):'
+java_enum_secondary_qualified	missing '5:18: error: wrong number of arguments at constructors for (o: pp.Other[], u: scala.runtime.BoxedUnit, _$name: String, _$ordinal: Int):'
+java_enum_secondary_repeated	missing '2:25: error: wrong number of arguments at constructors for (x: scala.collection.immutable.Seq, _$name: String, _$ordinal: Int): Repeat: (Repeat.this.<init> :'
 java_module_not_a_value	missing 'error: Java defined class Future is not a value'
 java_signature_missing_class	exit code 0
 java_signature_missing_class_bound	exit code 0

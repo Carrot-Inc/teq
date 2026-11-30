@@ -341,3 +341,9 @@ inlinejdkplaceholder check-lean  the lean std models neither JDK interface (`typ
 inlinejdkplaceholder check-lean-whole  the lean std models neither JDK interface (`type Constable not found` and `type ConstantDesc not found`)
 inlinejdkplaceholder js-run  the whole JavaScript build stops at compilation with `type Constable not found` and `type ConstantDesc not found`
 inlinejdkplaceholder interp-run  the whole interpreter run exits 1 at compilation with `type Constable not found` and `type ConstantDesc not found`
+java_enum_mixed js-run  wrong value over the products (run.txt line 3). E.A.toString prints A for scalac's body because the pickled case omits Body
+java_enum_mixed interp-run  wrong value over the products (run.txt line 3). E.A.toString prints A for scalac's body because the pickled case omits Body
+enum_mixed js-run  wrong value over the products (run.txt line 3). E.A.toString prints A for scalac's body because the pickled case omits Body
+enum_mixed interp-run  wrong value over the products (run.txt line 3). E.A.toString prints A for scalac's body because the pickled case omits Body
+java_enum_mixed bundle  the bundle over the products lacks Body.toString, which the whole build's holds: the pickled case omits Body
+enum_mixed bundle  the same

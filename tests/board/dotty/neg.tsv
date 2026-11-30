@@ -65,7 +65,7 @@ OrType.scala	pass	-
 SummonFrom.scala	pass	-	
 WrongBounds.java	fail	-	marks: no error where 1 are marked
 abstract-givens-new.scala	fail	-	marks: 4 errors where 1 are marked: abstract-givens-new.scala:7:23: This defines an abstract given, which is no longer supported. Use a `deferred` given instead.
-abstract-givens.scala	fail	-	check: diagnostic 1 of 3: scalac's is error abstract-givens.scala:11:9 instance cannot be created, since def iterator: Iterator[A] in trait IterableOnce in package scala.collection is not defined; teq's is error abstract-givens.scala:8:9 gi
+abstract-givens.scala	fail	-	check: diagnostic 1 of 3: scalac's is error abstract-givens.scala:11:9 instance cannot be created, since def iterator: Iterator[A] in trait IterableOnce in package scala.collection is not defined; teq's is error abstract-givens.scala:8:9 er
 abstract-inline-val.scala	fail	-	marks: 1 errors where 2 are marked
 abstract-override.scala	pass	-	
 abstract-tracked-1.scala	fail	-	marks: 3 errors where 1 are marked: abstract-tracked-1.scala:5:11: expected end of statement, found 'val'
@@ -107,7 +107,7 @@ byname-implicits-16.scala	fail	-	check: diagnostic 1 of 1: scalac's is error byn
 byname-implicits-18.scala	fail	-	check: diagnostic 1 of 1: scalac's is error byname-implicits-18.scala:52:33 No given instance of type Test.Tc[Test.Bootstrap[Int]] was found for parameter e of method implicitly in object Predef.; teq's is error byname-implicits-18.scala:52
 byname-implicits-21.scala	fail	-	check: diagnostic 1 of 1: scalac's is error byname-implicits-21.scala:20:27 No given instance of type Test.Foo[Test.A[Unit]] was found for parameter e of method implicitly in object Predef.; teq's is error byname-implicits-21.scala:20:27 No
 byname-implicits-26.scala	fail	-	check: diagnostic 1 of 1: scalac's is error byname-implicits-26.scala:34:21 No given instance of type Test.Foo[Test.A] was found for parameter e of method implicitly in object Predef.; teq's is error byname-implicits-26.scala:34:21 No given
-cannot-call-java-enum-constructor.scala	fail	-	marks: no error where 1 are marked
+cannot-call-java-enum-constructor.scala	pass	-	
 cannot-reduce-inline-match.scala	fail	-	check: diagnostic 1 of 1: error cannot-reduce-inline-match.scala:9:3, line 2 of the message: scalac's is scrutinee:  "f" : ("f" : String); teq's is scrutinee:  x : "f"
 cannot-reduce-summonFrom.scala	fail	-	check: diagnostic 1 of 1: error cannot-reduce-summonFrom.scala:13:3, line 2 of the message: scalac's is patterns :  case given _$1 @ _:Int; teq's is patterns :  case _: Int
 capture-vars-subtyping.scala	fail	-	option: -language:experimental.captureChecking (a check teq does not perform)
@@ -197,7 +197,7 @@ endmarkers.scala	fail	-	marks: no error where 6 are marked
 endmarkers1.scala	fail	-	marks: no error where 4 are marked
 ensureReported.scala	fail	-	marks: error on an unmarked line ensureReported.scala:2: missing parameter type
 enum-List3.scala	pass	-	
-enum-constrs.scala	fail	-	marks: no error where 1 are marked
+enum-constrs.scala	fail	-	check: diagnostic 1 of 2: scalac's is error enum-constrs.scala:4:3 paramerized case is not allowed in an enum that extends java.lang.Enum; teq's is warning enum-constrs.scala:2:37 `_` is deprecated for wildcard arguments of types: use `?` i
 enum-tparams.scala	fail	-	check: diagnostic 1 of 11: scalac's is error enum-tparams.scala:23:3 method apply in object I does not take type parameters; teq's is error enum-tparams.scala:23:3 too many type arguments
 enum-values.scala	fail	-	check: diagnostic 1 of 8: scalac's is error enum-values.scala:32:42 value values is not a member of object example.Tag.; teq's is error enum-values.scala:32:42 value values is not a member of Tag
 enum-variance.scala	fail	-	check: diagnostic 1 of 2: error enum-variance.scala:4:13, line 2 of the message: scalac's is enum case Refl requires explicit declaration of type T to resolve this issue.; teq's is nothing
@@ -277,7 +277,7 @@ exports1.scala	fail	-	check: diagnostic 1 of 2: scalac's is error exports1.scala
 exports2.scala	fail	-	marks: no error where 1 are marked
 exports3.scala	fail	-	marks: 14 errors where 7 are marked: exports3.scala:5:10: expected an identifier, found 'this'
 extend-java-enum-migration.scala	fail	-	marks: no error where 4 are marked
-extend-java-enum-nonstatic.scala	fail	-	marks: no error where 4 are marked
+extend-java-enum-nonstatic.scala	fail	-	check: diagnostic 1 of 4: scalac's is error extend-java-enum-nonstatic.scala:6:5 An enum extending java.lang.Enum must be declared in a static scope; teq's is error extend-java-enum-nonstatic.scala:6:10 An enum extending java.lang.Enum must
 extend-java-enum.scala	fail	-	marks: no error where 3 are marked
 extend-matchable.scala	fail	-	marks: 7 errors where 3 are marked: extend-matchable.scala:4:17: Any does not have a constructor
 extendsTest.scala	fail	-	check: diagnostic 1 of 2: scalac's is error extendsTest.scala:2:24 case class B has case ancestor class A, but case-to-case inheritance is prohibited.; teq's is error extendsTest.scala:2:24 case class B has case ancestor class A, but case-t
@@ -1342,7 +1342,7 @@ i9328.scala	fail	-	marks: 12 errors where 5 are marked: i9328.scala:16:1: unmatc
 i9329.scala	fail	-	check: diagnostic 1 of 1: error i9329.scala:8:7, line 2 of the message: scalac's is (The class implements abstract override def name: String in trait Son but that definition still needs an implementation); teq's is nothing
 i9330.scala	fail	-	marks: error on an unmarked line i9330.scala:2: Values of types Unit and String cannot be compared with == or !=
 i9331.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i9331.scala:3:10 package Foo is not a value; teq's is error i9331.scala:3:10 Foo is a package, not a value
-i9332.scala	fail	-	marks: no error where 1 are marked
+i9332.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i9332.scala:2:3 An enum extending java.lang.Enum must be declared in a static scope; teq's is error i9332.scala:2:8 An enum extending java.lang.Enum must be declared in a static scope
 i9344.scala	pass	-	
 i9408b	fail	-	marks: error on an unmarked line Test_2.scala:8: Found:    "abc"
 i941.scala	fail	-	check: diagnostic 3 of 3: scalac's is error i941.scala:6:21 missing argument for parameter i of method apply in class StringOps: (i: Int): Char; teq's is error i941.scala:6:21 value apply is not a member of String

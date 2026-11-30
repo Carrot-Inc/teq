@@ -258,7 +258,7 @@ impl<'a, 't> Interp<'a, 't> {
     /// slot left out whether or not it was read, and the scope an anonymous class captured.
     fn object_digest(&mut self, w: &mut Walk, o: &Rc<Object>, class: u64, depth: u32) -> u64 {
         let mut h = class;
-        if let Some(n) = &o.name {
+        if let Some(n) = o.name.get() {
             h = mix(mix(h, bytes_digest(n.as_bytes())), o.ordinal.get() as u32 as u64);
         }
         let mut fields: Vec<(u64, u32)> = {

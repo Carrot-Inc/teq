@@ -1,0 +1,2 @@
+# cell	reason	scalac sha256	teq sha256
+time/TimeDefinitionClient.values	scalac types the client against the JDK's TimeDefinition; this compiler reads the jar's TASTy declaration	23c52b84e85a95487746c52fe00e8e7dceec7f6e057db392aa19ca0d2889c0b6	e3d2174c3f580de0c7edcea4dd880ac661855c5b18bd54dc66874d8606bd3813

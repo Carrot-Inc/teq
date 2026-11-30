@@ -1385,14 +1385,14 @@ impl<'a> Enc<'a> {
         self.tok(tc.synthesized as u64);
         self.tok(tc.retracted_unapply as u64);
         self.stmts(tc.parent_prelude);
-        match tc.parent_args {
+        match tc.constructor_call().0 {
             Some(l) => {
                 self.tok(T_SOME);
                 self.list(l);
             }
             None => self.tok(T_NONE),
         }
-        self.opt_sym(tc.parent_via);
+        self.opt_sym(tc.constructor_call().1);
         self.tok(tc.init.len() as u64);
         for init in &tc.init {
             match init {

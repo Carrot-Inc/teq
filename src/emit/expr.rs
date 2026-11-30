@@ -390,9 +390,7 @@ impl<'a> Emitter<'a> {
         // A value of an enum of a block or a class: its name and ordinal after what it takes.
         let info = self.syms.class(c);
         if info.singleton.is_some() {
-            self.out.push_str(if args.len > 0 { ", " } else { "" });
-            js_string(self.interner.get(info.name), &mut self.out);
-            let _ = write!(self.out, ", {}", info.ordinal);
+            self.emit_value_pair(c, args.len > 0);
         }
         self.out.push(')');
     }

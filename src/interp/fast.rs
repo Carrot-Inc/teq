@@ -417,6 +417,6 @@ impl<'a, 't> Interp<'a, 't> {
             fields[slot as usize] = v;
         }
         self.recycle_vec(args);
-        Value::Obj(Rc::new(Object { class: c, fields: RefCell::new(fields), env: None, name: None, ordinal: std::cell::Cell::new(0), hash: std::cell::Cell::new(0), slot: std::cell::Cell::new(0), born: std::cell::Cell::new(0), made: std::cell::Cell::new(super::made_now()) }))
+        Value::Obj(Rc::new(Object { class: c, fields: RefCell::new(fields), env: None, name: Default::default(), ordinal: std::cell::Cell::new(0), hash: std::cell::Cell::new(0), slot: std::cell::Cell::new(0), born: std::cell::Cell::new(0), made: std::cell::Cell::new(super::made_now()) }))
     }
 }

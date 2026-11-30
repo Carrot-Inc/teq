@@ -5318,6 +5318,30 @@ Here are two possible ways to resolve this:
                 self.error(at, "secondary constructor must call a preceding constructor");
             }
         }
+        if let Some(added) = tclass.java_enum.and_then(|k| k.params) {
+            let target = match self.prog.expr(call) {
+                TExpr::New(_, args) => self.syms.class(c).primary_ctor.map(|s| (s, args)),
+                TExpr::NewVia(s, args) => Some((s, args)),
+                _ => None,
+            };
+            if let Some((ctor, args)) = target {
+                let sig = self.sig_arc(ctor);
+                let mut ps = Vec::new();
+                for p in sig.clauses.iter().flat_map(|cl| &cl.params) {
+                    let ty = self.erased_shown(p.ty);
+                    ps.push(format!("{}: {ty}", self.name_ref(p.name)));
+                }
+                for p in added {
+                    let ty = self.sig_of(p).ret;
+                    let ty = self.erased_shown(ty);
+                    ps.push(format!("{}: {ty}", self.name_ref(self.syms.sym(p).name)));
+                }
+                let class = self.name_ref(self.syms.class(c).name);
+                let signature = format!("({}): {class}", ps.join(", "));
+                let msg = format!("wrong number of arguments at constructors for {signature}: ({class}.this.<init> : {signature}), expected: {}, found: {}", ps.len(), args.len);
+                self.diags.late_error_of(file, ast.expr_span(self_call), msg, crate::source::PHASE_CONSTRUCTORS);
+            }
+        }
         stmts.push(TStmt::Expr(call));
         let l = self.prog.stmts.push_slice(&stmts);
         let body = self.prog.add(TExpr::Block(l, after));
@@ -5997,6 +6021,7 @@ Here are two possible ways to resolve this:
         let ctor_params: Vec<SymId> =
             self.syms.class(c).ctor.iter().flat_map(|cl| cl.params.iter().map(|p| p.sym)).collect();
         let mut tclass = TClass {
+            java_enum: None,
             id: c,
             ctor_defaults: vec![None; ctor_params.len()],
             ctor_params,
@@ -6069,6 +6094,12 @@ Here are two possible ways to resolve this:
             return;
         };
         let def = self.ast(file).def(def_id);
+        if self.derives_from_java_enum(c) && !self.is_static_owner(self.syms.class(c).owner) {
+            self.diags.error(file, def.span, "An enum extending java.lang.Enum must be declared in a static scope");
+        }
+        if kind == ClassKind::EnumCase && self.syms.class(c).singleton.is_none() && self.b.java_enum.is_some_and(|e| self.typer_derives(c, e)) {
+            self.diags.error(file, def.span, "paramerized case is not allowed in an enum that extends java.lang.Enum");
+        }
         let (body, clauses, parents): (&[Stmt], &[ast::ParamClause], &[ast::Parent]) = match &def.kind {
             DefKind::Class(cls) => (&cls.body, &cls.clauses, &cls.parents),
             DefKind::Given(g) => (&g.body, &g.clauses, &g.parents[..]),
@@ -6085,13 +6116,16 @@ Here are two possible ways to resolve this:
         // statement is the inlining phase's at that place, as `InliningTreeMap` walks the template.
         let statement = std::mem::replace(&mut self.inlining.statement_place, Some((c, super::inlining::StatementPlace::At(def.span.start))));
         let parent_call = match &def.kind {
-            DefKind::Class(cls) if kind == ClassKind::EnumCase => self.check_enum_parent_args(c, cls),
+            DefKind::Class(cls) if kind == ClassKind::EnumCase => self.enum_case_parent_call(c, cls),
             _ => self.check_parent_args(c, parents),
         };
         if let Some(call) = parent_call {
             tclass.parent_args = Some(call.args);
             tclass.parent_via = call.via;
             tclass.parent_prelude = call.prelude;
+        }
+        if let DefKind::Class(cls) = &def.kind {
+            self.check_enum_parent_args(&mut tclass, cls);
         }
         if def.mods & mods::CASE != 0 {
             tclass.retracted_unapply = self.synthetic_unapply_retracted(c);
@@ -6426,7 +6460,7 @@ Here are two possible ways to resolve this:
     }
 
     /// The arguments an enum case passes to the constructor of its enum.
-    fn check_enum_parent_args(&mut self, case: ClassId, cls: &'a ast::ClassDef) -> Option<ParentCall> {
+    fn enum_case_parent_call(&mut self, case: ClassId, cls: &'a ast::ClassDef) -> Option<ParentCall> {
         let (file, Owner::Class(companion)) = ({
             let i = self.syms.class(case);
             (i.file, i.owner)
@@ -6469,7 +6503,7 @@ Here are two possible ways to resolve this:
             (i.kind, i.mods & mods::CASE != 0, i.singleton.is_some(), i.value_class, is_module)
         };
         let wanted = if kind == ClassKind::EnumCase && singleton {
-            if self.is_java_enum_value(c) { synthetic::PRODUCT_PREFIX } else { synthetic::ENUM_VALUE }
+            if self.java_enum_of_value(c).is_some() { synthetic::PRODUCT_PREFIX } else { synthetic::ENUM_VALUE }
         } else if kind == ClassKind::EnumCase {
             // A class case's `ordinal` is `Desugar.enumCaseMeths`'.
             synthetic::CASE | synthetic::ORDINAL
@@ -6882,14 +6916,81 @@ Here are two possible ways to resolve this:
         }
     }
 
-    /// Whether the value case `c` is one of an enum extending `java.lang.Enum`.
-    pub(super) fn is_java_enum_value(&self, c: ClassId) -> bool {
-        let Owner::Class(companion) = self.syms.class(c).owner else { return false };
-        let Some(e) = self.syms.class(companion).companion else { return false };
-        self.syms.class(e).superclass.is_some_and(|s| {
-            let info = self.syms.class(s);
-            self.interner.get(info.name) == "Enum" && matches!(info.owner, Owner::Package(p) if self.pkg_is(p, "java.lang"))
-        })
+    /// SymUtils.derivesFromJavaEnum (3.8.4, 78-80).
+    pub(crate) fn derives_from_java_enum(&self, c: ClassId) -> bool {
+        let info = self.syms.class(c);
+        info.kind == ClassKind::Enum && info.superclass.is_some_and(|s| Some(s) == self.b.java_enum)
+    }
+
+    fn java_enum_of_value(&self, c: ClassId) -> Option<ClassId> {
+        let info = self.syms.class(c);
+        if info.kind != ClassKind::EnumCase || info.singleton.is_none() {
+            return None;
+        }
+        let Owner::Class(companion) = info.owner else { return None };
+        self.syms.class(companion).companion.filter(|&e| self.derives_from_java_enum(e))
+    }
+
+    fn check_enum_parent_args(&mut self, tc: &mut TClass, cls: &'a ast::ClassDef) {
+        let Some(k) = self.complete_java_enum(tc, cls) else { return };
+        if self.syms.class(tc.id).kind == ClassKind::Enum && tc.parent_args.is_some_and(|args| !args.is_empty()) {
+            if let Some(p) = self.superclass_clause(tc.id, &cls.parents) {
+                let file = self.syms.class(tc.id).file;
+                let mut span = self.ast(file).ty_spans[p.ty.idx()];
+                if let Some(&end) = p.ends.last() {
+                    span.end = end;
+                }
+                self.diags.late_error_of(file, span, "the constructor of java.lang.Enum cannot be called explicitly", crate::source::PHASE_TAILREC);
+            }
+        }
+        tc.java_enum = Some(k);
+    }
+
+    fn complete_java_enum(&mut self, tc: &TClass, cls: &ast::ClassDef) -> Option<JavaEnumCompletion> {
+        let c = tc.id;
+        let enum_class = self.derives_from_java_enum(c);
+        let simple = if enum_class {
+            true
+        } else {
+            let e = self.java_enum_of_value(c)?;
+            cls.parents.is_empty() && self.syms.class(e).tparams.is_empty()
+        };
+        let (name, ordinal, span) = {
+            let info = self.syms.class(c);
+            (info.name, info.ordinal, info.span)
+        };
+        let name_param = if enum_class { "_$name" } else { "$name" };
+        let added_params = [(name_param, self.b.t_string), ("_$ordinal", self.b.t_int)];
+        let types = added_params.map(|(_, ty)| ty);
+        let params = simple.then(|| {
+            added_params.map(|(name, ty)| {
+                let n = self.interner.intern(name);
+                self.new_local(n, SymKind::Param, ty, span)
+            })
+        });
+        let mut args = tc.parent_args.map_or_else(Vec::new, |l| self.prog.expr_list(l).to_vec());
+        let added = match params {
+            Some(ps) => ps.map(|p| self.prog.add(TExpr::Local(p))),
+            None => {
+                let label = self.prog.add_str(self.interner.get(name));
+                [self.prog.add(TExpr::Str(label)), self.prog.add(TExpr::Int(ordinal as i32))]
+            }
+        };
+        for (arg, ty) in added.into_iter().zip(types) {
+            self.prog.set_type(arg, ty);
+            args.push(arg);
+        }
+        let via = if enum_class {
+            let model = self.syms.class(c).superclass.unwrap();
+            let ctors = self.syms.class(model).ctors.clone();
+            ctors.into_iter().find(|&s| {
+                let sig = self.sig_arc(s);
+                sig.clauses.iter().flat_map(|cl| cl.params.iter().map(|p| p.ty)).eq(types)
+            })
+        } else {
+            tc.parent_via
+        };
+        Some(JavaEnumCompletion { params, args: self.prog.list(&args), via })
     }
 
     /// Whether `Any`'s concrete `equals`, `hashCode` or `toString` implements the abstract member
@@ -9251,9 +9352,12 @@ Here are two possible ways to resolve this:
         if let Some(k) = if p_deferred { self.deferred_implemented_above(c, p) } else { None } {
             (p_final, pb) = (true, k);
         }
-        let problem = if p_final {
-            "{m} cannot override final member {p}"
-        } else if overridden_var.is_some() {
+        if p_final {
+            let msg = self.final_override_error(c, m, shown_p, pb);
+            self.report_override_error(c, m, own, msg);
+            return true;
+        }
+        let problem = if overridden_var.is_some() {
             "error overriding {p} of type {pt};\n  {m} of type {mt} cannot override a mutable variable"
         } else if agreement == Agreement::Params {
             "{m} of type {mt} does not match {p} of type {pt}; only methods can be overloaded"
@@ -9311,16 +9415,43 @@ Here are two possible ways to resolve this:
             .replace("{p}", &self.member_description(shown_p, Some(pb)))
             .replace("{mt}", &self.sig_string(m))
             .replace("{pt}", &self.sig_string(shown_p));
+        self.report_override_error(c, m, own, msg);
+        true
+    }
+
+    /// RefChecks.scala:561, OverrideError (messages.scala:1223-1224) and
+    /// ErrorReporting.scala:146-157 at 3.8.4. A deferred given's implementation is located in its class.
+    pub(super) fn final_override_error(&mut self, c: ClassId, m: SymId, p: SymId, p_class: ClassId) -> String {
+        let m_class = match self.syms.sym(m).owner {
+            Owner::Class(k) if k != c => Some(k),
+            _ => None,
+        };
+        let parent = self.member_description(p, Some(p_class));
+        let info = |w: &mut Self, sym, description: &str| {
+            if w.is_member_object(sym) {
+                return description.to_string();
+            }
+            let sig = w.super_member_info(sym, c, c);
+            let ty = if w.syms.sym(sym).kind == SymKind::Def || !sig.clauses.is_empty() || !sig.tparams.is_empty() {
+                w.show_method_info(&sig)
+            } else {
+                w.show(sig.ret)
+            };
+            format!("{description} of type {ty}")
+        };
+        let member = self.member_description(m, m_class);
+        let p_info = info(self, p, &parent);
+        let m_info = info(self, m, &member);
+        format!("error overriding {p_info};\n  {m_info} cannot override final member {parent}")
+    }
+
+    fn report_override_error(&mut self, c: ClassId, m: SymId, own: bool, msg: String) {
         if own {
             self.error_at_by(crate::source::Group::RefChecks, m, msg);
         } else {
-            let (file, span) = {
-                let i = self.syms.class(c);
-                (i.file, i.span)
-            };
+            let (file, span) = (self.syms.class(c).file, self.syms.class(c).span);
             self.diags.error_by(crate::source::Group::RefChecks, file, span, msg);
         }
-        true
     }
 
     /// scalac's rule on `@targetName` across an override: the same annotation on both, or none.
@@ -9527,16 +9658,8 @@ Here are two possible ways to resolve this:
                     }
                     let msig = self.sig_arc(m);
                     if matches!(self.compare_sigs(c, msig, Some(at), p, bt), Agreement::Same | Agreement::Result) {
-                        let msg = format!(
-                            "error overriding {} of type {};\n  {} of type {} cannot override final member {}",
-                            self.member_description(p, Some(b)),
-                            self.sig_string(p),
-                            self.member_description(m, Some(a)),
-                            self.sig_string(m),
-                            self.member_description(p, Some(b)),
-                        );
-                        let (file, span) = (self.syms.class(c).file, self.syms.class(c).span);
-                        self.diags.error_by(crate::source::Group::RefChecks, file, span, msg);
+                        let msg = self.final_override_error(c, m, p, b);
+                        self.report_override_error(c, m, false, msg);
                         return;
                     }
                 }

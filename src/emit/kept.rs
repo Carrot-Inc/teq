@@ -344,14 +344,14 @@ impl<'c> Recorder<'c> {
             self.opt_expr(d);
         }
         self.events.push(Event::Part("parent arguments"));
-        match tc.parent_args {
+        match tc.constructor_call().0 {
             Some(args) => {
                 let cx = self.cx;
                 visit_list(self, cx, args)
             }
             None => self.events.push(Event::Absent),
         }
-        self.opt_sym(tc.parent_via);
+        self.opt_sym(tc.constructor_call().1);
         self.prelude(tc.parent_prelude);
         for init in &tc.init {
             match *init {

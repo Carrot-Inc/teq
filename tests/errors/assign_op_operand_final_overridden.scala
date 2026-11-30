@@ -1,4 +1,4 @@
-// expect: 14:34: error: method h cannot override final member method h in class Base
+// expect: 14:34: error: error overriding method h in class Base of type => Int;⏎  method h of type => Int cannot override final member method h in class Base
 // absent: 14:5: error: value += is not a member of Int
 // expect: 1 error found
 // An operand of an assignment operator whose only error the reference tells after its typer (a final member overridden):

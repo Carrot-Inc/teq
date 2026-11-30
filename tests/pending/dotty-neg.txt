@@ -93,7 +93,6 @@ byname-implicits-16.scala	check: diagnostic 1 of 1: scalac's is error byname-imp
 byname-implicits-18.scala	check: diagnostic 1 of 1: scalac's is error byname-implicits-18.scala:52:33 No given instance of type Test.Tc[Test.Bootstrap[Int]] was found for parameter e of method implicitly in object Predef.; teq's is error byname-implicits-18.scala:52
 byname-implicits-21.scala	check: diagnostic 1 of 1: scalac's is error byname-implicits-21.scala:20:27 No given instance of type Test.Foo[Test.A[Unit]] was found for parameter e of method implicitly in object Predef.; teq's is error byname-implicits-21.scala:20:27 no
 byname-implicits-26.scala	check: diagnostic 1 of 1: scalac's is error byname-implicits-26.scala:34:21 No given instance of type Test.Foo[Test.A] was found for parameter e of method implicitly in object Predef.; teq's is error byname-implicits-26.scala:34:21 no given
-cannot-call-java-enum-constructor.scala	marks: no error where 1 are marked
 cannot-reduce-inline-match.scala	check: diagnostic 1 of 1: scalac's is error cannot-reduce-inline-match.scala:9:3 cannot reduce inline match with; teq's is error cannot-reduce-inline-match.scala:9:3 cannot reduce inline match with
 cannot-reduce-summonFrom.scala	check: diagnostic 1 of 1: error cannot-reduce-summonFrom.scala:13:3, line 2 of the message: scalac's is patterns : case given _$1 @ _:Int; teq's is patterns : case _: Int
 capture-vars-subtyping.scala	marks: 43 errors where 7 are marked: capture-vars-subtyping.scala:5:11: expected ',' or ']', found identifier

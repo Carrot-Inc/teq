@@ -144,7 +144,7 @@ impl<'a, 't> Interp<'a, 't> {
             class: c,
             fields: RefCell::new(Vec::new()),
             env: None,
-            name: None,
+            name: Default::default(),
             ordinal: Cell::new(0),
             hash: Cell::new(0),
             slot: Cell::new(0),
@@ -547,19 +547,35 @@ impl<'a, 't> Interp<'a, 't> {
         r
     }
 
+    fn enum_initial_state(&mut self, case: ClassId, args: &mut Vec<Value>) -> (std::cell::OnceCell<Rc<str>>, i32) {
+        let completion = self.tclass_field(case, |tc| tc.java_enum).flatten();
+        let info = self.syms().class(case);
+        let ordinal = info.ordinal as i32;
+        match completion {
+            Some(k) => {
+                if k.params.is_some() {
+                    args.push(Value::Str(Rc::from(self.name(info.name))));
+                    args.push(Value::Int(ordinal));
+                }
+                (Default::default(), 0)
+            }
+            None if info.singleton.is_some() => (Rc::<str>::from(self.name(info.name)).into(), ordinal),
+            None => (Default::default(), ordinal),
+        }
+    }
+
     fn make_enum_value_now(&mut self, case: ClassId, sym: SymId) -> R {
         // An enum's singleton value is a creation as a `new` is (`bodyless.rs`).
         if let Some(why) = self.creation_refusal(case, None) {
             return self.refuse(why.to_string());
         }
-        let info = self.syms().class(case);
-        let name: Rc<str> = Rc::from(self.name(info.name));
-        let ordinal = info.ordinal as i32;
+        let mut args = Vec::new();
+        let (name, ordinal) = self.enum_initial_state(case, &mut args);
         let obj = Rc::new(Object {
             class: case,
             fields: RefCell::new(Vec::new()),
             env: None,
-            name: Some(name),
+            name,
             ordinal: Cell::new(ordinal),
             hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) });
         let v = Value::Obj(obj.clone());
@@ -570,7 +586,7 @@ impl<'a, 't> Interp<'a, 't> {
             self.made.insert_static(sym, v.clone(), self.records.runs);
         }
         self.enter()?;
-        let r = self.construct(&obj, case, Vec::new());
+        let r = self.construct(&obj, case, args);
         self.exec.depth -= 1;
         r?;
         if stateful {
@@ -607,7 +623,7 @@ impl<'a, 't> Interp<'a, 't> {
         let info = self.syms().class(c);
         let kind = info.kind;
         if kind == ClassKind::Builtin {
-            let obj = Rc::new(Object { class: c, fields: RefCell::new(Vec::new()), env: None, name: None, ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) });
+            let obj = Rc::new(Object { class: c, fields: RefCell::new(Vec::new()), env: None, name: Default::default(), ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) });
             return Ok(Value::Obj(obj));
         }
         self.touch_companion(c)?;
@@ -630,10 +646,12 @@ impl<'a, 't> Interp<'a, 't> {
         if let Some(env) = env.as_ref().filter(|_| self.resident) {
             registry::frame(env);
         }
-        let ordinal = if kind == ClassKind::EnumCase { self.syms().class(c).ordinal as i32 } else { 0 };
-        // A value of an enum whose companion makes it (one of a block or a class) is named as
-        // `make_enum_value` names one.
-        let name: Option<Rc<str>> = (kind == ClassKind::EnumCase && self.syms().class(c).singleton.is_some()).then(|| Rc::from(self.name(self.syms().class(c).name)));
+        let mut args = args;
+        let (name, ordinal) = if kind == ClassKind::EnumCase {
+            self.enum_initial_state(c, &mut args)
+        } else {
+            (Default::default(), 0)
+        };
         let obj = Rc::new(Object { class: c, fields: RefCell::new(Vec::new()), env, name, ordinal: Cell::new(ordinal), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) });
         self.enter()?;
         let prof = self.prof_ctor(c);
@@ -654,7 +672,7 @@ impl<'a, 't> Interp<'a, 't> {
         if let Some(env) = env.as_ref().filter(|_| self.resident) {
             registry::frame(env);
         }
-        let obj = Rc::new(Object { class: c, fields: RefCell::new(Vec::new()), env, name: None, ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) });
+        let obj = Rc::new(Object { class: c, fields: RefCell::new(Vec::new()), env, name: Default::default(), ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) });
         self.enter()?;
         let r = self.construct_via(&obj, via, args);
         self.exec.depth -= 1;
@@ -705,9 +723,9 @@ impl<'a, 't> Interp<'a, 't> {
                 None => Ok(()),
             };
         }
-        let (params, defaults, parent_args, parent_via, prelude, captures) = {
+        let (params, defaults, (parent_args, parent_via), prelude, captures, added) = {
             let tc = &self.prog().classes[ti];
-            (tc.ctor_params.clone(), tc.ctor_defaults.clone(), tc.parent_args, tc.parent_via, tc.parent_prelude, tc.captures)
+            (tc.ctor_params.clone(), tc.ctor_defaults.clone(), tc.constructor_call(), tc.parent_prelude, tc.captures, tc.java_enum.and_then(|k| k.params))
         };
         let is_anon = kind == ClassKind::Anon;
         let at_creation = crate::tir::parent_call_at_creation(self.syms(), &self.typer.types, c);
@@ -752,6 +770,12 @@ impl<'a, 't> Interp<'a, 't> {
                     self.bind_slot(&this, key, v);
                 }
             }
+        }
+        for p in added.into_iter().flatten() {
+            let Some(value) = args.next() else {
+                return self.unsupported(format!("missing constructor argument {} of {}", self.name(self.syms().sym(p).name), self.class_path(c)));
+            };
+            frame.bind(p, value);
         }
         let frame = self.exec_stmts(prelude, &frame, &cx)?;
         match (parent_via, superclass, parent_args) {
@@ -973,7 +997,7 @@ impl<'a, 't> Interp<'a, 't> {
     /// takes it, an enum case's going to its enum), no captures, no initialiser.
     fn trivial_level(&self, ti: usize, has_superclass: bool) -> bool {
         let tc = &self.prog().classes[ti];
-        tc.ctor_params.is_empty() && tc.parent_via.is_none() && tc.parent_prelude.is_empty() && tc.parent_args.map_or(true, |l| l.is_empty() && has_superclass) && tc.captures == 0 && tc.init.is_empty()
+        tc.java_enum.is_none() && tc.ctor_params.is_empty() && tc.parent_via.is_none() && tc.parent_prelude.is_empty() && tc.parent_args.map_or(true, |l| l.is_empty() && has_superclass) && tc.captures == 0 && tc.init.is_empty()
     }
 
     /// The body of a trait, run with what the class passes to its parameters.
@@ -1772,7 +1796,7 @@ impl<'a, 't> Interp<'a, 't> {
             _ => return Ok(None),
         };
         let of = |p: String| -> R<Option<Value>> {
-            let obj = Rc::new(Object { class: o.class, fields: RefCell::new(vec![Value::string(p)]), env: None, name: None, ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) });
+            let obj = Rc::new(Object { class: o.class, fields: RefCell::new(vec![Value::string(p)]), env: None, name: Default::default(), ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) });
             Ok(Some(Value::Obj(obj)))
         };
         // The rules of std/javalib/nio.scala's bodies, Windows' on Windows (`files::path`).

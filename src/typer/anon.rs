@@ -1208,6 +1208,19 @@ impl<'a> Worker<'a> {
         }
     }
 
+    /// A lifted parent call keeps the post-pickler arguments after its captures and written arguments.
+    pub(super) fn replace_parent_args(&mut self, c: ClassId, args: ast::ListRef) {
+        let Some(tc) = self.checked_class_mut(c) else { return };
+        let completed = tc.java_enum.map(|k| k.added_args(tc.parent_args));
+        tc.parent_args = Some(args);
+        if let Some(tail) = completed {
+            let mut items = self.prog.expr_list(args).to_vec();
+            items.extend_from_slice(self.prog.expr_list(tail));
+            let full = self.prog.list(&items);
+            self.checked_class_mut(c).unwrap().java_enum.as_mut().unwrap().args = full;
+        }
+    }
+
     /// What an anonymous class passes on to a second constructor of the local class `k` it extends: that
     /// constructor takes its class's captures first (`ctors_take_captures`), and the anonymous class, whose
     /// constructor makes the call, captures them too.
@@ -1523,9 +1536,7 @@ impl<'a> Worker<'a> {
             let k = parts[at].0;
             let Some(args) = self.checked_class_mut(k).and_then(|tc| tc.parent_args) else { continue };
             let items = self.with_captures_at(args, before[sup], &taken[sup]);
-            if let Some(tc) = self.checked_class_mut(k) {
-                tc.parent_args = Some(items);
-            }
+            self.replace_parent_args(k, items);
             if let Some(call) = self.anon_parent_args.get_mut(&k) {
                 call.args = items;
             }
@@ -2371,6 +2382,7 @@ impl<'a> Worker<'a> {
         });
         self.fun_of_sym.insert(msym, f);
         let tclass = TClass {
+            java_enum: None,
             parent_via: None,
             ctors: Vec::new(),
             id: c,

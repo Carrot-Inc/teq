@@ -1259,156 +1259,156 @@ java_enum_rounding_mode_typed	UNNECESSARY Comparable compareTo first	7	1	missing
 java_enum_rounding_mode_typed	UNNECESSARY generic	UNNECESSARY,7,7,true	UNNECESSARY,7,1,true	missing	missing	missing	missing
 java_enum_rounding_mode_declaring	declaring class	true	missing	missing	missing	missing	missing
 java_enum_rounding_mode_as_enum	Enum parent	true	true	missing	missing	missing	missing
-java_enum_status_direct	values	Success,Error,Failure,Skipped,Ignored,Canceled,Pending	Success,Error,Failure,Skipped,Ignored,Canceled,Pending	Success,Error,Failure,Skipped,Ignored,Canceled,Pending	missing	Success,Error,Failure,Skipped,Ignored,Canceled,Pending	Success,Error,Failure,Skipped,Ignored,Canceled,Pending
-java_enum_status_direct	Success name	Success	Success	Success	missing	Success	Success
-java_enum_status_direct	Success ordinal	0	0	0	missing	0	0
-java_enum_status_direct	Success toString	Success	Success	Success	missing	Success	Success
-java_enum_status_direct	Success equals self	true	true	true	missing	true	true
-java_enum_status_direct	Success equals first	true	true	true	missing	true	true
-java_enum_status_direct	Success == first	true	true	true	missing	true	true
-java_enum_status_direct	Success hashCode==identity	true	true	true	missing	false	false
-java_enum_status_direct	Success ##==hashCode	true	true	true	missing	true	true
-java_enum_status_direct	Success valueOf eq	true	true	true	missing	true	true
-java_enum_status_direct	Success match first	first	first	first	missing	first	first
-java_enum_status_direct	Success Any toString	Success	Success	Success	missing	Success	Success
-java_enum_status_direct	Success Any ==	true	true	true	missing	true	true
-java_enum_status_direct	Success Any hashCode==identity	true	true	true	missing	false	false
-java_enum_status_direct	Error name	Error	Error	Error	missing	Error	Error
-java_enum_status_direct	Error ordinal	1	1	1	missing	1	1
-java_enum_status_direct	Error toString	Error	Error	Error	missing	Error	Error
-java_enum_status_direct	Error equals self	true	true	true	missing	true	true
-java_enum_status_direct	Error equals first	false	false	false	missing	false	false
-java_enum_status_direct	Error == first	false	false	false	missing	false	false
-java_enum_status_direct	Error hashCode==identity	true	true	true	missing	false	false
-java_enum_status_direct	Error ##==hashCode	true	true	true	missing	true	true
-java_enum_status_direct	Error valueOf eq	true	true	true	missing	true	true
-java_enum_status_direct	Error match first	other	other	other	missing	other	other
-java_enum_status_direct	Error Any toString	Error	Error	Error	missing	Error	Error
-java_enum_status_direct	Error Any ==	true	true	true	missing	true	true
-java_enum_status_direct	Error Any hashCode==identity	true	true	true	missing	false	false
-java_enum_status_direct	Failure name	Failure	Failure	Failure	missing	Failure	Failure
-java_enum_status_direct	Failure ordinal	2	2	2	missing	2	2
-java_enum_status_direct	Failure toString	Failure	Failure	Failure	missing	Failure	Failure
-java_enum_status_direct	Failure equals self	true	true	true	missing	true	true
-java_enum_status_direct	Failure equals first	false	false	false	missing	false	false
-java_enum_status_direct	Failure == first	false	false	false	missing	false	false
-java_enum_status_direct	Failure hashCode==identity	true	true	true	missing	false	false
-java_enum_status_direct	Failure ##==hashCode	true	true	true	missing	true	true
-java_enum_status_direct	Failure valueOf eq	true	true	true	missing	true	true
-java_enum_status_direct	Failure match first	other	other	other	missing	other	other
-java_enum_status_direct	Failure Any toString	Failure	Failure	Failure	missing	Failure	Failure
-java_enum_status_direct	Failure Any ==	true	true	true	missing	true	true
-java_enum_status_direct	Failure Any hashCode==identity	true	true	true	missing	false	false
-java_enum_status_direct	Skipped name	Skipped	Skipped	Skipped	missing	Skipped	Skipped
-java_enum_status_direct	Skipped ordinal	3	3	3	missing	3	3
-java_enum_status_direct	Skipped toString	Skipped	Skipped	Skipped	missing	Skipped	Skipped
-java_enum_status_direct	Skipped equals self	true	true	true	missing	true	true
-java_enum_status_direct	Skipped equals first	false	false	false	missing	false	false
-java_enum_status_direct	Skipped == first	false	false	false	missing	false	false
-java_enum_status_direct	Skipped hashCode==identity	true	true	true	missing	false	false
-java_enum_status_direct	Skipped ##==hashCode	true	true	true	missing	true	true
-java_enum_status_direct	Skipped valueOf eq	true	true	true	missing	true	true
-java_enum_status_direct	Skipped match first	other	other	other	missing	other	other
-java_enum_status_direct	Skipped Any toString	Skipped	Skipped	Skipped	missing	Skipped	Skipped
-java_enum_status_direct	Skipped Any ==	true	true	true	missing	true	true
-java_enum_status_direct	Skipped Any hashCode==identity	true	true	true	missing	false	false
-java_enum_status_direct	Ignored name	Ignored	Ignored	Ignored	missing	Ignored	Ignored
-java_enum_status_direct	Ignored ordinal	4	4	4	missing	4	4
-java_enum_status_direct	Ignored toString	Ignored	Ignored	Ignored	missing	Ignored	Ignored
-java_enum_status_direct	Ignored equals self	true	true	true	missing	true	true
-java_enum_status_direct	Ignored equals first	false	false	false	missing	false	false
-java_enum_status_direct	Ignored == first	false	false	false	missing	false	false
-java_enum_status_direct	Ignored hashCode==identity	true	true	true	missing	false	false
-java_enum_status_direct	Ignored ##==hashCode	true	true	true	missing	true	true
-java_enum_status_direct	Ignored valueOf eq	true	true	true	missing	true	true
-java_enum_status_direct	Ignored match first	other	other	other	missing	other	other
-java_enum_status_direct	Ignored Any toString	Ignored	Ignored	Ignored	missing	Ignored	Ignored
-java_enum_status_direct	Ignored Any ==	true	true	true	missing	true	true
-java_enum_status_direct	Ignored Any hashCode==identity	true	true	true	missing	false	false
-java_enum_status_direct	Canceled name	Canceled	Canceled	Canceled	missing	Canceled	Canceled
-java_enum_status_direct	Canceled ordinal	5	5	5	missing	5	5
-java_enum_status_direct	Canceled toString	Canceled	Canceled	Canceled	missing	Canceled	Canceled
-java_enum_status_direct	Canceled equals self	true	true	true	missing	true	true
-java_enum_status_direct	Canceled equals first	false	false	false	missing	false	false
-java_enum_status_direct	Canceled == first	false	false	false	missing	false	false
-java_enum_status_direct	Canceled hashCode==identity	true	true	true	missing	false	false
-java_enum_status_direct	Canceled ##==hashCode	true	true	true	missing	true	true
-java_enum_status_direct	Canceled valueOf eq	true	true	true	missing	true	true
-java_enum_status_direct	Canceled match first	other	other	other	missing	other	other
-java_enum_status_direct	Canceled Any toString	Canceled	Canceled	Canceled	missing	Canceled	Canceled
-java_enum_status_direct	Canceled Any ==	true	true	true	missing	true	true
-java_enum_status_direct	Canceled Any hashCode==identity	true	true	true	missing	false	false
-java_enum_status_direct	Pending name	Pending	Pending	Pending	missing	Pending	Pending
-java_enum_status_direct	Pending ordinal	6	6	6	missing	6	6
-java_enum_status_direct	Pending toString	Pending	Pending	Pending	missing	Pending	Pending
-java_enum_status_direct	Pending equals self	true	true	true	missing	true	true
-java_enum_status_direct	Pending equals first	false	false	false	missing	false	false
-java_enum_status_direct	Pending == first	false	false	false	missing	false	false
-java_enum_status_direct	Pending hashCode==identity	true	true	true	missing	false	false
-java_enum_status_direct	Pending ##==hashCode	true	true	true	missing	true	true
-java_enum_status_direct	Pending valueOf eq	true	true	true	missing	true	true
-java_enum_status_direct	Pending match first	other	other	other	missing	other	other
-java_enum_status_direct	Pending Any toString	Pending	Pending	Pending	missing	Pending	Pending
-java_enum_status_direct	Pending Any ==	true	true	true	missing	true	true
-java_enum_status_direct	Pending Any hashCode==identity	true	true	true	missing	false	false
-java_enum_status_compare	Success compareTo first	0	0	0	missing	0	0
-java_enum_status_compare	Error compareTo first	1	1	1	missing	1	1
-java_enum_status_compare	Failure compareTo first	2	1	2	missing	2	2
-java_enum_status_compare	Skipped compareTo first	3	1	3	missing	3	3
-java_enum_status_compare	Ignored compareTo first	4	1	4	missing	4	4
-java_enum_status_compare	Canceled compareTo first	5	1	5	missing	5	5
-java_enum_status_compare	Pending compareTo first	6	1	6	missing	6	6
-java_enum_status_typed	Success Enum name	Success	Success	Success	missing	Success	Success
-java_enum_status_typed	Success Enum ordinal	0	0	0	missing	0	0
-java_enum_status_typed	Success Enum toString	Success	Success	Success	missing	Success	Success
-java_enum_status_typed	Success Enum hashCode==identity	true	true	true	missing	false	false
-java_enum_status_typed	Success Enum equals self	true	true	true	missing	true	true
-java_enum_status_typed	Success Comparable compareTo first	0	0	0	missing	0	0
-java_enum_status_typed	Success generic	Success,0,0,true	Success,0,0,true	Success,0,0,true	missing	Success,0,0,false	Success,0,0,false
-java_enum_status_typed	Error Enum name	Error	Error	Error	missing	Error	Error
-java_enum_status_typed	Error Enum ordinal	1	1	1	missing	1	1
-java_enum_status_typed	Error Enum toString	Error	Error	Error	missing	Error	Error
-java_enum_status_typed	Error Enum hashCode==identity	true	true	true	missing	false	false
-java_enum_status_typed	Error Enum equals self	true	true	true	missing	true	true
-java_enum_status_typed	Error Comparable compareTo first	1	1	1	missing	1	1
-java_enum_status_typed	Error generic	Error,1,1,true	Error,1,1,true	Error,1,1,true	missing	Error,1,1,false	Error,1,1,false
-java_enum_status_typed	Failure Enum name	Failure	Failure	Failure	missing	Failure	Failure
-java_enum_status_typed	Failure Enum ordinal	2	2	2	missing	2	2
-java_enum_status_typed	Failure Enum toString	Failure	Failure	Failure	missing	Failure	Failure
-java_enum_status_typed	Failure Enum hashCode==identity	true	true	true	missing	false	false
-java_enum_status_typed	Failure Enum equals self	true	true	true	missing	true	true
-java_enum_status_typed	Failure Comparable compareTo first	2	1	2	missing	2	2
-java_enum_status_typed	Failure generic	Failure,2,2,true	Failure,2,1,true	Failure,2,2,true	missing	Failure,2,2,false	Failure,2,2,false
-java_enum_status_typed	Skipped Enum name	Skipped	Skipped	Skipped	missing	Skipped	Skipped
-java_enum_status_typed	Skipped Enum ordinal	3	3	3	missing	3	3
-java_enum_status_typed	Skipped Enum toString	Skipped	Skipped	Skipped	missing	Skipped	Skipped
-java_enum_status_typed	Skipped Enum hashCode==identity	true	true	true	missing	false	false
-java_enum_status_typed	Skipped Enum equals self	true	true	true	missing	true	true
-java_enum_status_typed	Skipped Comparable compareTo first	3	1	3	missing	3	3
-java_enum_status_typed	Skipped generic	Skipped,3,3,true	Skipped,3,1,true	Skipped,3,3,true	missing	Skipped,3,3,false	Skipped,3,3,false
-java_enum_status_typed	Ignored Enum name	Ignored	Ignored	Ignored	missing	Ignored	Ignored
-java_enum_status_typed	Ignored Enum ordinal	4	4	4	missing	4	4
-java_enum_status_typed	Ignored Enum toString	Ignored	Ignored	Ignored	missing	Ignored	Ignored
-java_enum_status_typed	Ignored Enum hashCode==identity	true	true	true	missing	false	false
-java_enum_status_typed	Ignored Enum equals self	true	true	true	missing	true	true
-java_enum_status_typed	Ignored Comparable compareTo first	4	1	4	missing	4	4
-java_enum_status_typed	Ignored generic	Ignored,4,4,true	Ignored,4,1,true	Ignored,4,4,true	missing	Ignored,4,4,false	Ignored,4,4,false
-java_enum_status_typed	Canceled Enum name	Canceled	Canceled	Canceled	missing	Canceled	Canceled
-java_enum_status_typed	Canceled Enum ordinal	5	5	5	missing	5	5
-java_enum_status_typed	Canceled Enum toString	Canceled	Canceled	Canceled	missing	Canceled	Canceled
-java_enum_status_typed	Canceled Enum hashCode==identity	true	true	true	missing	false	false
-java_enum_status_typed	Canceled Enum equals self	true	true	true	missing	true	true
-java_enum_status_typed	Canceled Comparable compareTo first	5	1	5	missing	5	5
-java_enum_status_typed	Canceled generic	Canceled,5,5,true	Canceled,5,1,true	Canceled,5,5,true	missing	Canceled,5,5,false	Canceled,5,5,false
-java_enum_status_typed	Pending Enum name	Pending	Pending	Pending	missing	Pending	Pending
-java_enum_status_typed	Pending Enum ordinal	6	6	6	missing	6	6
-java_enum_status_typed	Pending Enum toString	Pending	Pending	Pending	missing	Pending	Pending
-java_enum_status_typed	Pending Enum hashCode==identity	true	true	true	missing	false	false
-java_enum_status_typed	Pending Enum equals self	true	true	true	missing	true	true
-java_enum_status_typed	Pending Comparable compareTo first	6	1	6	missing	6	6
-java_enum_status_typed	Pending generic	Pending,6,6,true	Pending,6,1,true	Pending,6,6,true	missing	Pending,6,6,false	Pending,6,6,false
+java_enum_status_direct	values	Success,Error,Failure,Skipped,Ignored,Canceled,Pending	Success,Error,Failure,Skipped,Ignored,Canceled,Pending	Success,Error,Failure,Skipped,Ignored,Canceled,Pending	Success,Error,Failure,Skipped,Ignored,Canceled,Pending	Success,Error,Failure,Skipped,Ignored,Canceled,Pending	Success,Error,Failure,Skipped,Ignored,Canceled,Pending
+java_enum_status_direct	Success name	Success	Success	Success	Success	Success	Success
+java_enum_status_direct	Success ordinal	0	0	0	0	0	0
+java_enum_status_direct	Success toString	Success	Success	Success	Success	Success	Success
+java_enum_status_direct	Success equals self	true	true	true	true	true	true
+java_enum_status_direct	Success equals first	true	true	true	true	true	true
+java_enum_status_direct	Success == first	true	true	true	true	true	true
+java_enum_status_direct	Success hashCode==identity	true	true	true	false	false	false
+java_enum_status_direct	Success ##==hashCode	true	true	true	true	true	true
+java_enum_status_direct	Success valueOf eq	true	true	true	true	true	true
+java_enum_status_direct	Success match first	first	first	first	first	first	first
+java_enum_status_direct	Success Any toString	Success	Success	Success	Success	Success	Success
+java_enum_status_direct	Success Any ==	true	true	true	true	true	true
+java_enum_status_direct	Success Any hashCode==identity	true	true	true	false	false	false
+java_enum_status_direct	Error name	Error	Error	Error	Error	Error	Error
+java_enum_status_direct	Error ordinal	1	1	1	1	1	1
+java_enum_status_direct	Error toString	Error	Error	Error	Error	Error	Error
+java_enum_status_direct	Error equals self	true	true	true	true	true	true
+java_enum_status_direct	Error equals first	false	false	false	false	false	false
+java_enum_status_direct	Error == first	false	false	false	false	false	false
+java_enum_status_direct	Error hashCode==identity	true	true	true	false	false	false
+java_enum_status_direct	Error ##==hashCode	true	true	true	true	true	true
+java_enum_status_direct	Error valueOf eq	true	true	true	true	true	true
+java_enum_status_direct	Error match first	other	other	other	other	other	other
+java_enum_status_direct	Error Any toString	Error	Error	Error	Error	Error	Error
+java_enum_status_direct	Error Any ==	true	true	true	true	true	true
+java_enum_status_direct	Error Any hashCode==identity	true	true	true	false	false	false
+java_enum_status_direct	Failure name	Failure	Failure	Failure	Failure	Failure	Failure
+java_enum_status_direct	Failure ordinal	2	2	2	2	2	2
+java_enum_status_direct	Failure toString	Failure	Failure	Failure	Failure	Failure	Failure
+java_enum_status_direct	Failure equals self	true	true	true	true	true	true
+java_enum_status_direct	Failure equals first	false	false	false	false	false	false
+java_enum_status_direct	Failure == first	false	false	false	false	false	false
+java_enum_status_direct	Failure hashCode==identity	true	true	true	false	false	false
+java_enum_status_direct	Failure ##==hashCode	true	true	true	true	true	true
+java_enum_status_direct	Failure valueOf eq	true	true	true	true	true	true
+java_enum_status_direct	Failure match first	other	other	other	other	other	other
+java_enum_status_direct	Failure Any toString	Failure	Failure	Failure	Failure	Failure	Failure
+java_enum_status_direct	Failure Any ==	true	true	true	true	true	true
+java_enum_status_direct	Failure Any hashCode==identity	true	true	true	false	false	false
+java_enum_status_direct	Skipped name	Skipped	Skipped	Skipped	Skipped	Skipped	Skipped
+java_enum_status_direct	Skipped ordinal	3	3	3	3	3	3
+java_enum_status_direct	Skipped toString	Skipped	Skipped	Skipped	Skipped	Skipped	Skipped
+java_enum_status_direct	Skipped equals self	true	true	true	true	true	true
+java_enum_status_direct	Skipped equals first	false	false	false	false	false	false
+java_enum_status_direct	Skipped == first	false	false	false	false	false	false
+java_enum_status_direct	Skipped hashCode==identity	true	true	true	false	false	false
+java_enum_status_direct	Skipped ##==hashCode	true	true	true	true	true	true
+java_enum_status_direct	Skipped valueOf eq	true	true	true	true	true	true
+java_enum_status_direct	Skipped match first	other	other	other	other	other	other
+java_enum_status_direct	Skipped Any toString	Skipped	Skipped	Skipped	Skipped	Skipped	Skipped
+java_enum_status_direct	Skipped Any ==	true	true	true	true	true	true
+java_enum_status_direct	Skipped Any hashCode==identity	true	true	true	false	false	false
+java_enum_status_direct	Ignored name	Ignored	Ignored	Ignored	Ignored	Ignored	Ignored
+java_enum_status_direct	Ignored ordinal	4	4	4	4	4	4
+java_enum_status_direct	Ignored toString	Ignored	Ignored	Ignored	Ignored	Ignored	Ignored
+java_enum_status_direct	Ignored equals self	true	true	true	true	true	true
+java_enum_status_direct	Ignored equals first	false	false	false	false	false	false
+java_enum_status_direct	Ignored == first	false	false	false	false	false	false
+java_enum_status_direct	Ignored hashCode==identity	true	true	true	false	false	false
+java_enum_status_direct	Ignored ##==hashCode	true	true	true	true	true	true
+java_enum_status_direct	Ignored valueOf eq	true	true	true	true	true	true
+java_enum_status_direct	Ignored match first	other	other	other	other	other	other
+java_enum_status_direct	Ignored Any toString	Ignored	Ignored	Ignored	Ignored	Ignored	Ignored
+java_enum_status_direct	Ignored Any ==	true	true	true	true	true	true
+java_enum_status_direct	Ignored Any hashCode==identity	true	true	true	false	false	false
+java_enum_status_direct	Canceled name	Canceled	Canceled	Canceled	Canceled	Canceled	Canceled
+java_enum_status_direct	Canceled ordinal	5	5	5	5	5	5
+java_enum_status_direct	Canceled toString	Canceled	Canceled	Canceled	Canceled	Canceled	Canceled
+java_enum_status_direct	Canceled equals self	true	true	true	true	true	true
+java_enum_status_direct	Canceled equals first	false	false	false	false	false	false
+java_enum_status_direct	Canceled == first	false	false	false	false	false	false
+java_enum_status_direct	Canceled hashCode==identity	true	true	true	false	false	false
+java_enum_status_direct	Canceled ##==hashCode	true	true	true	true	true	true
+java_enum_status_direct	Canceled valueOf eq	true	true	true	true	true	true
+java_enum_status_direct	Canceled match first	other	other	other	other	other	other
+java_enum_status_direct	Canceled Any toString	Canceled	Canceled	Canceled	Canceled	Canceled	Canceled
+java_enum_status_direct	Canceled Any ==	true	true	true	true	true	true
+java_enum_status_direct	Canceled Any hashCode==identity	true	true	true	false	false	false
+java_enum_status_direct	Pending name	Pending	Pending	Pending	Pending	Pending	Pending
+java_enum_status_direct	Pending ordinal	6	6	6	6	6	6
+java_enum_status_direct	Pending toString	Pending	Pending	Pending	Pending	Pending	Pending
+java_enum_status_direct	Pending equals self	true	true	true	true	true	true
+java_enum_status_direct	Pending equals first	false	false	false	false	false	false
+java_enum_status_direct	Pending == first	false	false	false	false	false	false
+java_enum_status_direct	Pending hashCode==identity	true	true	true	false	false	false
+java_enum_status_direct	Pending ##==hashCode	true	true	true	true	true	true
+java_enum_status_direct	Pending valueOf eq	true	true	true	true	true	true
+java_enum_status_direct	Pending match first	other	other	other	other	other	other
+java_enum_status_direct	Pending Any toString	Pending	Pending	Pending	Pending	Pending	Pending
+java_enum_status_direct	Pending Any ==	true	true	true	true	true	true
+java_enum_status_direct	Pending Any hashCode==identity	true	true	true	false	false	false
+java_enum_status_compare	Success compareTo first	0	0	0	0	0	0
+java_enum_status_compare	Error compareTo first	1	1	1	1	1	1
+java_enum_status_compare	Failure compareTo first	2	1	2	2	2	2
+java_enum_status_compare	Skipped compareTo first	3	1	3	3	3	3
+java_enum_status_compare	Ignored compareTo first	4	1	4	4	4	4
+java_enum_status_compare	Canceled compareTo first	5	1	5	5	5	5
+java_enum_status_compare	Pending compareTo first	6	1	6	6	6	6
+java_enum_status_typed	Success Enum name	Success	Success	Success	Success	Success	Success
+java_enum_status_typed	Success Enum ordinal	0	0	0	0	0	0
+java_enum_status_typed	Success Enum toString	Success	Success	Success	Success	Success	Success
+java_enum_status_typed	Success Enum hashCode==identity	true	true	true	false	false	false
+java_enum_status_typed	Success Enum equals self	true	true	true	true	true	true
+java_enum_status_typed	Success Comparable compareTo first	0	0	0	0	0	0
+java_enum_status_typed	Success generic	Success,0,0,true	Success,0,0,true	Success,0,0,true	Success,0,0,false	Success,0,0,false	Success,0,0,false
+java_enum_status_typed	Error Enum name	Error	Error	Error	Error	Error	Error
+java_enum_status_typed	Error Enum ordinal	1	1	1	1	1	1
+java_enum_status_typed	Error Enum toString	Error	Error	Error	Error	Error	Error
+java_enum_status_typed	Error Enum hashCode==identity	true	true	true	false	false	false
+java_enum_status_typed	Error Enum equals self	true	true	true	true	true	true
+java_enum_status_typed	Error Comparable compareTo first	1	1	1	1	1	1
+java_enum_status_typed	Error generic	Error,1,1,true	Error,1,1,true	Error,1,1,true	Error,1,1,false	Error,1,1,false	Error,1,1,false
+java_enum_status_typed	Failure Enum name	Failure	Failure	Failure	Failure	Failure	Failure
+java_enum_status_typed	Failure Enum ordinal	2	2	2	2	2	2
+java_enum_status_typed	Failure Enum toString	Failure	Failure	Failure	Failure	Failure	Failure
+java_enum_status_typed	Failure Enum hashCode==identity	true	true	true	false	false	false
+java_enum_status_typed	Failure Enum equals self	true	true	true	true	true	true
+java_enum_status_typed	Failure Comparable compareTo first	2	1	2	2	2	2
+java_enum_status_typed	Failure generic	Failure,2,2,true	Failure,2,1,true	Failure,2,2,true	Failure,2,2,false	Failure,2,2,false	Failure,2,2,false
+java_enum_status_typed	Skipped Enum name	Skipped	Skipped	Skipped	Skipped	Skipped	Skipped
+java_enum_status_typed	Skipped Enum ordinal	3	3	3	3	3	3
+java_enum_status_typed	Skipped Enum toString	Skipped	Skipped	Skipped	Skipped	Skipped	Skipped
+java_enum_status_typed	Skipped Enum hashCode==identity	true	true	true	false	false	false
+java_enum_status_typed	Skipped Enum equals self	true	true	true	true	true	true
+java_enum_status_typed	Skipped Comparable compareTo first	3	1	3	3	3	3
+java_enum_status_typed	Skipped generic	Skipped,3,3,true	Skipped,3,1,true	Skipped,3,3,true	Skipped,3,3,false	Skipped,3,3,false	Skipped,3,3,false
+java_enum_status_typed	Ignored Enum name	Ignored	Ignored	Ignored	Ignored	Ignored	Ignored
+java_enum_status_typed	Ignored Enum ordinal	4	4	4	4	4	4
+java_enum_status_typed	Ignored Enum toString	Ignored	Ignored	Ignored	Ignored	Ignored	Ignored
+java_enum_status_typed	Ignored Enum hashCode==identity	true	true	true	false	false	false
+java_enum_status_typed	Ignored Enum equals self	true	true	true	true	true	true
+java_enum_status_typed	Ignored Comparable compareTo first	4	1	4	4	4	4
+java_enum_status_typed	Ignored generic	Ignored,4,4,true	Ignored,4,1,true	Ignored,4,4,true	Ignored,4,4,false	Ignored,4,4,false	Ignored,4,4,false
+java_enum_status_typed	Canceled Enum name	Canceled	Canceled	Canceled	Canceled	Canceled	Canceled
+java_enum_status_typed	Canceled Enum ordinal	5	5	5	5	5	5
+java_enum_status_typed	Canceled Enum toString	Canceled	Canceled	Canceled	Canceled	Canceled	Canceled
+java_enum_status_typed	Canceled Enum hashCode==identity	true	true	true	false	false	false
+java_enum_status_typed	Canceled Enum equals self	true	true	true	true	true	true
+java_enum_status_typed	Canceled Comparable compareTo first	5	1	5	5	5	5
+java_enum_status_typed	Canceled generic	Canceled,5,5,true	Canceled,5,1,true	Canceled,5,5,true	Canceled,5,5,false	Canceled,5,5,false	Canceled,5,5,false
+java_enum_status_typed	Pending Enum name	Pending	Pending	Pending	Pending	Pending	Pending
+java_enum_status_typed	Pending Enum ordinal	6	6	6	6	6	6
+java_enum_status_typed	Pending Enum toString	Pending	Pending	Pending	Pending	Pending	Pending
+java_enum_status_typed	Pending Enum hashCode==identity	true	true	true	false	false	false
+java_enum_status_typed	Pending Enum equals self	true	true	true	true	true	true
+java_enum_status_typed	Pending Comparable compareTo first	6	1	6	6	6	6
+java_enum_status_typed	Pending generic	Pending,6,6,true	Pending,6,1,true	Pending,6,6,true	Pending,6,6,false	Pending,6,6,false	Pending,6,6,false
 java_enum_status_declaring	declaring class	true	missing	true	missing	missing	missing
-java_enum_status_as_enum	Enum parent	true	true	true	missing	true	true
+java_enum_status_as_enum	Enum parent	true	true	true	true	true	true
 java_enum_standard_open_option_direct	values	READ,WRITE,APPEND,TRUNCATE_EXISTING,CREATE,CREATE_NEW,DELETE_ON_CLOSE,SPARSE,SYNC,DSYNC	missing	READ,WRITE,APPEND,TRUNCATE_EXISTING,CREATE,CREATE_NEW,DELETE_ON_CLOSE,SPARSE,SYNC,DSYNC	missing	missing	missing
 java_enum_standard_open_option_direct	READ name	READ	missing	READ	missing	missing	missing
 java_enum_standard_open_option_direct	READ ordinal	0	missing	0	missing	missing	missing
@@ -2123,70 +2123,70 @@ java_enum_redirect_type_typed	APPEND Comparable compareTo first	4	missing	4	miss
 java_enum_redirect_type_typed	APPEND generic	APPEND,4,4,true	missing	APPEND,4,4,true	missing	missing	missing
 java_enum_redirect_type_declaring	declaring class	true	missing	true	missing	missing	missing
 java_enum_redirect_type_as_enum	Enum parent	true	missing	true	missing	missing	missing
-java_enum_own_direct	values	A,B,C	A,B,C	A,B,C	missing	A,B,C	A,B,C
-java_enum_own_direct	A name	A	A	A	missing	A	A
-java_enum_own_direct	A ordinal	0	0	0	missing	0	0
-java_enum_own_direct	A toString	A	A	A	missing	A	A
-java_enum_own_direct	A equals self	true	true	true	missing	true	true
-java_enum_own_direct	A equals first	true	true	true	missing	true	true
-java_enum_own_direct	A == first	true	true	true	missing	true	true
-java_enum_own_direct	A hashCode==identity	true	true	true	missing	false	false
-java_enum_own_direct	A ##==hashCode	true	true	true	missing	true	true
-java_enum_own_direct	A valueOf eq	true	true	true	missing	true	true
-java_enum_own_direct	A match first	first	first	first	missing	first	first
-java_enum_own_direct	A Any toString	A	A	A	missing	A	A
-java_enum_own_direct	A Any ==	true	true	true	missing	true	true
-java_enum_own_direct	A Any hashCode==identity	true	true	true	missing	false	false
-java_enum_own_direct	B name	B	B	B	missing	B	B
-java_enum_own_direct	B ordinal	1	1	1	missing	1	1
-java_enum_own_direct	B toString	B	B	B	missing	B	B
-java_enum_own_direct	B equals self	true	true	true	missing	true	true
-java_enum_own_direct	B equals first	false	false	false	missing	false	false
-java_enum_own_direct	B == first	false	false	false	missing	false	false
-java_enum_own_direct	B hashCode==identity	true	true	true	missing	false	false
-java_enum_own_direct	B ##==hashCode	true	true	true	missing	true	true
-java_enum_own_direct	B valueOf eq	true	true	true	missing	true	true
-java_enum_own_direct	B match first	other	other	other	missing	other	other
-java_enum_own_direct	B Any toString	B	B	B	missing	B	B
-java_enum_own_direct	B Any ==	true	true	true	missing	true	true
-java_enum_own_direct	B Any hashCode==identity	true	true	true	missing	false	false
-java_enum_own_direct	C name	C	C	C	missing	C	C
-java_enum_own_direct	C ordinal	2	2	2	missing	2	2
-java_enum_own_direct	C toString	C	C	C	missing	C	C
-java_enum_own_direct	C equals self	true	true	true	missing	true	true
-java_enum_own_direct	C equals first	false	false	false	missing	false	false
-java_enum_own_direct	C == first	false	false	false	missing	false	false
-java_enum_own_direct	C hashCode==identity	true	true	true	missing	false	false
-java_enum_own_direct	C ##==hashCode	true	true	true	missing	true	true
-java_enum_own_direct	C valueOf eq	true	true	true	missing	true	true
-java_enum_own_direct	C match first	other	other	other	missing	other	other
-java_enum_own_direct	C Any toString	C	C	C	missing	C	C
-java_enum_own_direct	C Any ==	true	true	true	missing	true	true
-java_enum_own_direct	C Any hashCode==identity	true	true	true	missing	false	false
+java_enum_own_direct	values	A,B,C	A,B,C	A,B,C	A,B,C	A,B,C	A,B,C
+java_enum_own_direct	A name	A	A	A	A	A	A
+java_enum_own_direct	A ordinal	0	0	0	0	0	0
+java_enum_own_direct	A toString	A	A	A	A	A	A
+java_enum_own_direct	A equals self	true	true	true	true	true	true
+java_enum_own_direct	A equals first	true	true	true	true	true	true
+java_enum_own_direct	A == first	true	true	true	true	true	true
+java_enum_own_direct	A hashCode==identity	true	true	true	false	false	false
+java_enum_own_direct	A ##==hashCode	true	true	true	true	true	true
+java_enum_own_direct	A valueOf eq	true	true	true	true	true	true
+java_enum_own_direct	A match first	first	first	first	first	first	first
+java_enum_own_direct	A Any toString	A	A	A	A	A	A
+java_enum_own_direct	A Any ==	true	true	true	true	true	true
+java_enum_own_direct	A Any hashCode==identity	true	true	true	false	false	false
+java_enum_own_direct	B name	B	B	B	B	B	B
+java_enum_own_direct	B ordinal	1	1	1	1	1	1
+java_enum_own_direct	B toString	B	B	B	B	B	B
+java_enum_own_direct	B equals self	true	true	true	true	true	true
+java_enum_own_direct	B equals first	false	false	false	false	false	false
+java_enum_own_direct	B == first	false	false	false	false	false	false
+java_enum_own_direct	B hashCode==identity	true	true	true	false	false	false
+java_enum_own_direct	B ##==hashCode	true	true	true	true	true	true
+java_enum_own_direct	B valueOf eq	true	true	true	true	true	true
+java_enum_own_direct	B match first	other	other	other	other	other	other
+java_enum_own_direct	B Any toString	B	B	B	B	B	B
+java_enum_own_direct	B Any ==	true	true	true	true	true	true
+java_enum_own_direct	B Any hashCode==identity	true	true	true	false	false	false
+java_enum_own_direct	C name	C	C	C	C	C	C
+java_enum_own_direct	C ordinal	2	2	2	2	2	2
+java_enum_own_direct	C toString	C	C	C	C	C	C
+java_enum_own_direct	C equals self	true	true	true	true	true	true
+java_enum_own_direct	C equals first	false	false	false	false	false	false
+java_enum_own_direct	C == first	false	false	false	false	false	false
+java_enum_own_direct	C hashCode==identity	true	true	true	false	false	false
+java_enum_own_direct	C ##==hashCode	true	true	true	true	true	true
+java_enum_own_direct	C valueOf eq	true	true	true	true	true	true
+java_enum_own_direct	C match first	other	other	other	other	other	other
+java_enum_own_direct	C Any toString	C	C	C	C	C	C
+java_enum_own_direct	C Any ==	true	true	true	true	true	true
+java_enum_own_direct	C Any hashCode==identity	true	true	true	false	false	false
 java_enum_own_compare	A compareTo first	0	0	0	0	0	0
 java_enum_own_compare	B compareTo first	1	1	1	1	1	1
 java_enum_own_compare	C compareTo first	2	1	2	2	2	2
-java_enum_own_typed	A Enum name	A	A	A	missing	A	A
-java_enum_own_typed	A Enum ordinal	0	0	0	missing	0	0
-java_enum_own_typed	A Enum toString	A	A	A	missing	A	A
-java_enum_own_typed	A Enum hashCode==identity	true	true	true	missing	false	false
-java_enum_own_typed	A Enum equals self	true	true	true	missing	true	true
-java_enum_own_typed	A Comparable compareTo first	0	0	0	missing	0	0
-java_enum_own_typed	A generic	A,0,0,true	A,0,0,true	A,0,0,true	missing	A,0,0,false	A,0,0,false
-java_enum_own_typed	B Enum name	B	B	B	missing	B	B
-java_enum_own_typed	B Enum ordinal	1	1	1	missing	1	1
-java_enum_own_typed	B Enum toString	B	B	B	missing	B	B
-java_enum_own_typed	B Enum hashCode==identity	true	true	true	missing	false	false
-java_enum_own_typed	B Enum equals self	true	true	true	missing	true	true
-java_enum_own_typed	B Comparable compareTo first	1	1	1	missing	1	1
-java_enum_own_typed	B generic	B,1,1,true	B,1,1,true	B,1,1,true	missing	B,1,1,false	B,1,1,false
-java_enum_own_typed	C Enum name	C	C	C	missing	C	C
-java_enum_own_typed	C Enum ordinal	2	2	2	missing	2	2
-java_enum_own_typed	C Enum toString	C	C	C	missing	C	C
-java_enum_own_typed	C Enum hashCode==identity	true	true	true	missing	false	false
-java_enum_own_typed	C Enum equals self	true	true	true	missing	true	true
-java_enum_own_typed	C Comparable compareTo first	2	1	2	missing	2	2
-java_enum_own_typed	C generic	C,2,2,true	C,2,1,true	C,2,2,true	missing	C,2,2,false	C,2,2,false
+java_enum_own_typed	A Enum name	A	A	A	A	A	A
+java_enum_own_typed	A Enum ordinal	0	0	0	0	0	0
+java_enum_own_typed	A Enum toString	A	A	A	A	A	A
+java_enum_own_typed	A Enum hashCode==identity	true	true	true	false	false	false
+java_enum_own_typed	A Enum equals self	true	true	true	true	true	true
+java_enum_own_typed	A Comparable compareTo first	0	0	0	0	0	0
+java_enum_own_typed	A generic	A,0,0,true	A,0,0,true	A,0,0,true	A,0,0,false	A,0,0,false	A,0,0,false
+java_enum_own_typed	B Enum name	B	B	B	B	B	B
+java_enum_own_typed	B Enum ordinal	1	1	1	1	1	1
+java_enum_own_typed	B Enum toString	B	B	B	B	B	B
+java_enum_own_typed	B Enum hashCode==identity	true	true	true	false	false	false
+java_enum_own_typed	B Enum equals self	true	true	true	true	true	true
+java_enum_own_typed	B Comparable compareTo first	1	1	1	1	1	1
+java_enum_own_typed	B generic	B,1,1,true	B,1,1,true	B,1,1,true	B,1,1,false	B,1,1,false	B,1,1,false
+java_enum_own_typed	C Enum name	C	C	C	C	C	C
+java_enum_own_typed	C Enum ordinal	2	2	2	2	2	2
+java_enum_own_typed	C Enum toString	C	C	C	C	C	C
+java_enum_own_typed	C Enum hashCode==identity	true	true	true	false	false	false
+java_enum_own_typed	C Enum equals self	true	true	true	true	true	true
+java_enum_own_typed	C Comparable compareTo first	2	1	2	2	2	2
+java_enum_own_typed	C generic	C,2,2,true	C,2,1,true	C,2,2,true	C,2,2,false	C,2,2,false	C,2,2,false
 java_enum_own_declaring	declaring class	true	missing	true	missing	missing	missing
 java_enum_serializable	Serializable parent	true	true	missing	missing	missing	missing
 java_enum_final_name_override	acceptance	build exit 1: E164 error overriding method name in class Enum of type (): String; method name of type (): String cannot override final member method name in class Enum	build exit 1: E164 error overriding method name in class Enum of type (): String; method name of type (): String cannot override final member method name in class Enum	"run exit 1: Exception in thread ""main"" java.lang.IncompatibleClassChangeError: class Q overrides final method java.lang.Enum.name()Ljava/lang/String;"	accepted / ran = x	accepted / ran = x	accepted / ran = x
@@ -2202,14 +2202,14 @@ java_enum_final_hashCode_bare	acceptance	build exit 1: E164 error overriding met
 java_enum_final_clone_override	acceptance	build exit 1: E164 error overriding method clone in class Enum of type (): Object; method clone of type (): AnyRef cannot override final member method clone in class Enum	build exit 1: E164 error overriding method clone in class Enum of type (): Object; method clone of type (): AnyRef cannot override final member method clone in class Enum	"run exit 1: Exception in thread ""main"" java.lang.IncompatibleClassChangeError: class Q overrides final method java.lang.Enum.clone()Ljava/lang/Object;"	accepted / ran = true	accepted / ran = true	accepted / ran = true
 java_enum_final_clone_bare	acceptance	build exit 1: E164 error overriding method clone in class Enum of type (): Object; method clone of type (): AnyRef cannot override final member method clone in class Enum	build exit 1: E164 error overriding method clone in class Enum of type (): Object; method clone of type (): AnyRef cannot override final member method clone in class Enum	build exit 1: method clone needs `override` modifier to override the clone of Any	build exit 1: method clone needs `override` modifier to override the clone of Any	build exit 1: method clone needs `override` modifier to override the clone of Any	build exit 1: method clone needs `override` modifier to override the clone of Any
 java_enum_final_finalize_override	acceptance	build exit 1: E164 error overriding method finalize in class Enum of type (): Unit; method finalize of type (): Unit cannot override final member method finalize in class Enum	build exit 1: E164 error overriding method finalize in class Enum of type (): Unit; method finalize of type (): Unit cannot override final member method finalize in class Enum	build exit 1: method finalize has weaker access privileges than method finalize in class Enum; it should be public	build exit 1: method finalize overrides nothing	build exit 1: method finalize overrides nothing	build exit 1: method finalize overrides nothing
-java_enum_final_finalize_bare	acceptance	build exit 1: E164 error overriding method finalize in class Enum of type (): Unit; method finalize of type (): Unit cannot override final member method finalize in class Enum	build exit 1: E164 error overriding method finalize in class Enum of type (): Unit; method finalize of type (): Unit cannot override final member method finalize in class Enum	build exit 1: method finalize has weaker access privileges than method finalize in class Enum; it should be public	run exit 3: Q$A has no member name	accepted / ran = A	accepted / ran = A
+java_enum_final_finalize_bare	acceptance	build exit 1: E164 error overriding method finalize in class Enum of type (): Unit; method finalize of type (): Unit cannot override final member method finalize in class Enum	build exit 1: E164 error overriding method finalize in class Enum of type (): Unit; method finalize of type (): Unit cannot override final member method finalize in class Enum	build exit 1: method finalize has weaker access privileges than method finalize in class Enum; it should be public	accepted / ran = A	accepted / ran = A	accepted / ran = A
 java_enum_final_getDeclaringClass_override	acceptance	build exit 1: E164 error overriding method getDeclaringClass in class Enum of type (): Class[Q]; method getDeclaringClass of type (): Class[Q] cannot override final member method getDeclaringClass in class Enum	build exit 1: E164 error overriding method getDeclaringClass in class Enum of type (): Class[Q]; method getDeclaringClass of type (): Class[Q] cannot override final member method getDeclaringClass in class Enum	"run exit 1: Exception in thread ""main"" java.lang.IncompatibleClassChangeError: class Q overrides final method java.lang.Enum.getDeclaringClass()Ljava/lang/Class;"	build exit 1: method getDeclaringClass overrides nothing	build exit 1: method getDeclaringClass overrides nothing	build exit 1: method getDeclaringClass overrides nothing
 java_enum_final_getDeclaringClass_bare	acceptance	build exit 1: E164 error overriding method getDeclaringClass in class Enum of type (): Class[Q]; method getDeclaringClass of type (): Class[Q] cannot override final member method getDeclaringClass in class Enum	build exit 1: E164 error overriding method getDeclaringClass in class Enum of type (): Class[Q]; method getDeclaringClass of type (): Class[Q] cannot override final member method getDeclaringClass in class Enum	build exit 1: method getDeclaringClass needs `override` modifier to override method getDeclaringClass in class Enum	accepted / ran = true	accepted / ran = true	accepted / ran = true
 java_enum_extends_class_args	acceptance	build exit 1: E157 class X cannot extend java.lang.Enum: only enums defined with the enum syntax can	build exit 1: E157 class X cannot extend java.lang.Enum: only enums defined with the enum syntax can	accepted / ran = X	accepted / ran = X	accepted / ran = X	accepted / ran = X
 java_enum_extends_class	acceptance	build exit 1: E157 class X cannot extend java.lang.Enum: only enums defined with the enum syntax can	build exit 1: E157 class X cannot extend java.lang.Enum: only enums defined with the enum syntax can	accepted / ran = X	accepted / ran = X	accepted / ran = X	accepted / ran = X
-java_enum_extends_object	acceptance	build exit 1: E157 object X cannot extend java.lang.Enum: only enums defined with the enum syntax can	build exit 1: E157 object X cannot extend java.lang.Enum: only enums defined with the enum syntax can	accepted / ran = a	run exit 3: X$ has no member named	accepted / ran = a	accepted / ran = a
+java_enum_extends_object	acceptance	build exit 1: E157 object X cannot extend java.lang.Enum: only enums defined with the enum syntax can	build exit 1: E157 object X cannot extend java.lang.Enum: only enums defined with the enum syntax can	accepted / ran = a	accepted / ran = a	accepted / ran = a	accepted / ran = a
 java_enum_extends_trait	ran	X	X	X	X	X	X
-java_enum_extends_anonymous	acceptance	build exit 1: E157 anonymous class Enum[P] {...} cannot extend java.lang.Enum: only enums defined with the enum syntax can	build exit 1: E157 anonymous class Enum[P] {...} cannot extend java.lang.Enum: only enums defined with the enum syntax can	accepted / ran = a	run exit 3: Main$$anon$12t8tmc_189 has no member named	accepted / ran = a	accepted / ran = a
+java_enum_extends_anonymous	acceptance	build exit 1: E157 anonymous class Enum[P] {...} cannot extend java.lang.Enum: only enums defined with the enum syntax can	build exit 1: E157 anonymous class Enum[P] {...} cannot extend java.lang.Enum: only enums defined with the enum syntax can	accepted / ran = a	accepted / ran = a	accepted / ran = a	accepted / ran = a
 java_enum_extends_external	acceptance	build exit 1: E125 class X in package <empty> extends enum P, but extending enums is prohibited.	build exit 1: E125 class X in package <empty> extends enum P, but extending enums is prohibited.	build exit 1: this type cannot be extended	build exit 1: this type cannot be extended	build exit 1: this type cannot be extended	build exit 1: this type cannot be extended
 java_enum_cross_class	result	ClassCastException	missing	ClassCastException	6	6	missing
 java_enum_null	result	NullPointerException	missing	NullPointerException	NullPointerException	missing	missing

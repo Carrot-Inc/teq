@@ -3611,7 +3611,8 @@ impl<'w, 'a> P<'w, 'a> {
     /// `x.ordinal` of a value of the enum `e`: `scala.reflect.Enum`'s parameterless member, or
     /// `java.lang.Enum`'s `ordinal()` for an enum over it.
     pub(super) fn ordinal_of(&mut self, e: ClassId, recv: impl FnOnce(&mut Self)) {
-        let java_enum = self.is_java_enum(e);
+        self.w.complete_class(e);
+        let java_enum = self.w.derives_from_java_enum(e);
         self.term_at(None);
         if !java_enum {
             self.buf.byte(SELECT);
@@ -3656,11 +3657,6 @@ impl<'w, 'a> P<'w, 'a> {
         self.buf.end_length(sl);
         self.tpt(t);
         self.buf.end_length(l);
-    }
-
-    pub(super) fn is_java_enum(&mut self, e: ClassId) -> bool {
-        self.w.complete_class(e);
-        self.w.syms.class(e).base_types.iter().any(|&(b, _)| scala_name(self.w, b) == "java.lang.Enum")
     }
 
     /// The kind of an array's element type: a primitive, a reference type `refArrayOps` takes
@@ -7480,17 +7476,6 @@ impl<'w, 'a> P<'w, 'a> {
             self.companion_path(ec);
             self.companion_class_ref(ec);
             self.buf.end_length(sl);
-        } else if self.is_java_enum(ec) && self.w.syms.class(ec).def.is_none() {
-            // A library's enum over `java.lang.Enum`, whose companion scalac's unpickler gives a
-            // Java enum's `values()`.
-            let l = self.open(APPLY);
-            let sl = self.open(SELECTIN);
-            let k = self.names.signed(&name, None, &[], &format!("{}[]", res));
-            self.buf.nat(k as u64);
-            self.companion_path(ec);
-            self.companion_class_ref(ec);
-            self.buf.end_length(sl);
-            self.buf.end_length(l);
         } else {
             self.buf.byte(SELECT);
             let k = self.names.simple(&name);

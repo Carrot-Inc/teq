@@ -801,6 +801,11 @@ impl<'a> Worker<'a> {
                     }
                     let tc = p.classes.raw(i);
                     work.push(Node::Class(tc.id.0));
+                    if let Some(k) = tc.java_enum {
+                        work.extend(k.params.into_iter().flatten().map(|p| Node::Sym(p.0)));
+                        list(&mut work, k.args, Node::Exprs);
+                        work.extend(k.via.map(|s| Node::Sym(s.0)));
+                    }
                     work.extend(tc.ctor_params.iter().map(|x| Node::Sym(x.0)));
                     work.extend(tc.ctor_defaults.iter().flatten().map(|e| Node::Expr(e.0)));
                     if let Some(l) = tc.parent_args {

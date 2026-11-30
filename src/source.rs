@@ -368,6 +368,8 @@ pub enum Group {
     Erasure,
     /// `ElimErasedValueType`, `TailRec`, `Mixin`, `NonLocalReturns` and the phases fused with them.
     TailRec,
+    /// Constructors and Instrumentation (Compiler.scala 129-131 at 3.8.4).
+    Constructors,
     Backend,
     /// The run's final report (`Run.runFinished`, `Reporter.finalizeReporting`).
     RunEnd,
@@ -442,6 +444,7 @@ impl Group {
             PHASE_TUPLE_OPTIMIZATIONS => Group::PruneErasedDefs,
             PHASE_ERASURE => Group::Erasure,
             PHASE_TAILREC | PHASE_NONLOCAL_RETURNS => Group::TailRec,
+            PHASE_CONSTRUCTORS => Group::Constructors,
             _ => Group::Unstamped,
         }
     }
@@ -786,6 +789,7 @@ pub const PHASE_ERASURE: u8 = 11;
 pub const PHASE_TAILREC: u8 = 12;
 /// `NonLocalReturns`, of `TailRec`'s group, after it.
 pub const PHASE_NONLOCAL_RETURNS: u8 = 13;
+pub const PHASE_CONSTRUCTORS: u8 = 14;
 
 /// What a build presents (`Diagnostics::report`): the diagnostics, and how many errors and
 /// warnings are counted.

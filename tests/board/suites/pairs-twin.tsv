@@ -758,6 +758,7 @@ cases/enum_nested_tuple_match	pass	-
 cases/enum_ordinal_dispatch	pass	-	
 cases/enum_ordinal_null	pass	-	
 cases/enum_param_runtime_names	pass	-	
+cases/enum_parameterized_ordinal	pass	-	
 cases/enum_parents	pass	-	
 cases/enum_reference	pass	-	
 cases/enum_secondary_ctor	pass	-	

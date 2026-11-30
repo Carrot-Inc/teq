@@ -445,11 +445,11 @@ impl<'a> Worker<'a> {
                 let name = self.syms.sym(p).name;
                 let overriding = mixed.iter().find_map(|&b| {
                     let s = self.inherited_member(b, name, false, 0)?;
-                    (self.syms.sym(s).owner == Owner::Class(b) && !self.is_private(s) && !self.is_abstract_member(s)).then_some((s, b))
+                    (self.syms.sym(s).owner == Owner::Class(b) && !self.is_private(s) && !self.is_abstract_member(s)).then_some(s)
                 });
-                let Some((s, b)) = overriding else { continue };
+                let Some(s) = overriding else { continue };
                 if let Some(k) = self.deferred_implemented_above(c, p) {
-                    let msg = format!("{} cannot override final member {}", self.member_description(s, Some(b)), self.member_description(p, Some(k)));
+                    let msg = self.final_override_error(c, s, p, k);
                     self.report_at_class(crate::source::Group::RefChecks, c, first, msg);
                 }
             }

@@ -1,15 +1,15 @@
 family	cells	differing
-Java member	2159	181
-Scala 2 member	2826	661
+Java member	2174	184
+Scala 2 member	2850	661
 array member	7	0
 bridge	150	91
 constructor	632	28
 default getter	181	22
-field	96	9
+field	117	9
 inline accessor	81	27
-module field	4331	876
-plain method	3077	710
+module field	4358	876
+plain method	3088	713
 super accessor	26	13
 trait static helper	44	25
-unplaced	83811	6637
-value class extension	45	25
+unplaced	83844	6661
+value class extension	46	25

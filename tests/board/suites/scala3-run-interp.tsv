@@ -192,7 +192,7 @@ enum-Option	pass	-
 enum-Option1	pass	-	
 enum-Tree	pass	-	
 enum-approx	pass	-	
-enum-constrs	fail	-	run-error: Color$Red has no member name
+enum-constrs	pass	-	
 enum-custom-toString	fail	-	compile-error: type EnumValue not found
 enum-efficient-collections	fail	-	compile-error: value EnumSet is not a member of util
 enum-in-trait	pass	-	
@@ -201,7 +201,7 @@ enum-java-scala	fail	-	compile-error: test contains Java sources
 enum-nat	fail	-	compile-error: type mismatch: found Any, required (Nat.Zero : Nat) | Succ[?]
 enum-ordinal-java	pass	-	
 enum-values	fail	-	compile-error: value stringOf is not a member of ScalaRunTime
-enum-values-order	fail	-	run-error: LatinAlphabet2$A has no member name
+enum-values-order	fail	-	run-error: Exception in thread "main" java.lang.AssertionError: assertion failed
 enums	fail	-	compile-error: type Enumeration not found
 enums-java-compat	fail	-	compile-error: object creation impossible, since it has 2 unimplemented members: valueOf, values
 enums-precise	pass	-	
@@ -747,7 +747,7 @@ i6490	pass	-
 i6490b	fail	-	compile-error: a sequence wildcard can only end a sequence pattern
 i659	pass	-	
 i6664	pass	-	
-i6664b	fail	-	run-error: Bomb$Kaboom has no member name
+i6664b	pass	-	
 i6677	pass	-	
 i6710	pass	-	
 i6716	pass	-	

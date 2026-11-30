@@ -1471,14 +1471,14 @@ impl<'a> Emitter<'a> {
         if let Some(s) = info.superclass {
             self.walk_class(w, s);
         }
-        for &p in &tc.ctor_params {
+        for p in tc.ctor_params.iter().copied().chain(tc.java_enum.and_then(|k| k.params).into_iter().flatten()) {
             w.bind(p);
         }
         for d in tc.ctor_defaults.iter().flatten() {
             self.walk(w, *d);
         }
         self.walk_block(w, tc.parent_prelude, None);
-        if let Some(args) = tc.parent_args {
+        if let Some(args) = tc.constructor_call().0 {
             // What a local superclass captures, as `emit_parent_args` passes it, but where an anonymous class's
             // creation evaluates the arguments (`tir::parent_call_at_creation`).
             match info.superclass {
@@ -1486,7 +1486,7 @@ impl<'a> Emitter<'a> {
                 _ => self.walk_list(w, args),
             }
         }
-        if let Some(via) = tc.parent_via {
+        if let Some(via) = tc.constructor_call().1 {
             for f in super::layout::ctor_chain(prog, self.syms, via) {
                 let fun = &prog.funs[f.idx()];
                 for d in fun.defaults.iter().flatten() {

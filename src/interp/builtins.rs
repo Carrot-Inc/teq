@@ -2134,7 +2134,7 @@ fn install_java(it: &mut Table) {
             fields.push(Value::string(key));
             fields.push(Value::string(value));
         }
-        let obj = Rc::new(Object { class: c, fields: std::cell::RefCell::new(fields), env: None, name: None, ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) });
+        let obj = Rc::new(Object { class: c, fields: std::cell::RefCell::new(fields), env: None, name: Default::default(), ordinal: Cell::new(0), hash: Cell::new(0), slot: Cell::new(0), born: Cell::new(0), made: Cell::new(super::made_now()) });
         Ok(Value::Obj(obj))
     });
     // The program's end with its status, as the JVM halts: nothing after the call runs, a
@@ -2724,6 +2724,19 @@ fn install_typer_templates(it: &mut Table) {
             _ => Ok(Value::Int(0)),
         }
     }
+    reg!(it, "java.lang.Enum.named", |it, a| {
+        let Value::Obj(o) = arg(a, 0) else { return it.unsupported("Enum.named without an instance") };
+        let name = text(it, a, 1)?;
+        let ordinal = int(it, a, 2)?;
+        o.name.set(name).expect("the enum constructor initializes its instance once");
+        o.ordinal.set(ordinal);
+        Ok(Value::Unit)
+    });
+    reg!(it, "java.lang.Enum.name", |it, a| {
+        let Value::Obj(o) = arg(a, 0) else { return it.unsupported("Enum.name without an instance") };
+        Ok(o.name.get().map_or(Value::Null, |name| Value::Str(name.clone())))
+    });
+    reg!(it, "java.lang.Enum.ordinal", |it, a| case_ordinal(it, a));
     reg!(it, "$0.$ordinal", |it, a| case_ordinal(it, a));
     // `ordinal` called through `scala.reflect.Enum` on an enum case, whose class has no member of
     // its own (`Template::AbstractBuiltin` dispatches to one first): the synthesized ordinal
