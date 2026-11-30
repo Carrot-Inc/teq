@@ -125,6 +125,10 @@ jobs:
             suites: numeric-operators
             minutes: 15
             jars: true
+          - group: worker-count
+            suites: worker-count
+            minutes: 15
+            jars: true
           - group: box-ancestry
             suites: box-ancestry
             minutes: 15

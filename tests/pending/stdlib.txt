@@ -96,6 +96,8 @@ enum_usage	output differs
 enum_value_effectful_prefix	output differs
 enum_value_null_receiver	output differs
 enum_value_receiver_effects	output differs
+enumset_none_of	error: not supported on JavaScript: method noneOf of java.util.EnumSet (a Java definition without an implementation in the std's platform la
+enumset_none_of_workers	error: not supported on JavaScript: method noneOf of java.util.EnumSet (a Java definition without an implementation in the std's platform la
 equals_trait	TypeError: e.canEqual is not a function
 erasure_deep_types	ReferenceError: O$O33 is not defined
 erasure_nested_bounds	ReferenceError: O$Id is not defined

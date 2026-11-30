@@ -2595,10 +2595,6 @@ pub struct Worker<'a> {
     /// (`value_exports::export_scope`): the export table of a program class not complete yet is
     /// none, rather than built, completing the class, inside the resolution of those imports.
     pub making_value_forwarders: bool,
-    /// Set while this worker maps a library signature (the loader's lock holder alone maps one):
-    /// a class it names becomes a placeholder rather than a reason to open the JDK, and the std's
-    /// files see the classpath (`sees_classpath`).
-    pub mapping_signature: bool,
     /// The merge's check found a worker's id or an overlay's entry left in the merged program
     /// (`Worker::check_merge`): the build ends with its error before anything reads the program.
     pub merge_failed: bool,
@@ -3817,7 +3813,6 @@ impl<'a> Worker<'a> {
             blocked_clauses: Vec::new(),
             importing_files: Vec::new(),
             making_value_forwarders: false,
-            mapping_signature: false,
             merge_failed: false,
             serial: Default::default(),
             types_at_fork: 0,
@@ -4301,7 +4296,6 @@ impl<'a> Worker<'a> {
             blocked_clauses: Vec::new(),
             importing_files: Vec::new(),
             making_value_forwarders: false,
-            mapping_signature: false,
             merge_failed: false,
             serial: self.serial.clone(),
             types_at_fork: self.types_at_fork,

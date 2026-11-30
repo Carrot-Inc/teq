@@ -1768,13 +1768,18 @@ impl<'a> Worker<'a> {
     /// selection admits them, `select_pkg_member`), what the selection reports given.
     #[inline]
     pub fn pkg_type(&mut self, p: PkgId, name: Name) -> Option<TypeRef> {
-        let found = self.pkg_type_entered(p, name);
+        self.pkg_type_with_java(p, name, true)
+    }
+
+    #[inline]
+    pub(super) fn pkg_type_with_java(&mut self, p: PkgId, name: Name, read_java: bool) -> Option<TypeRef> {
+        let found = self.pkg_type_entered(p, name, read_java);
         self.note_pkg_selection(p, name, true);
         found
     }
 
     #[inline]
-    fn pkg_type_entered(&mut self, p: PkgId, name: Name) -> Option<TypeRef> {
+    fn pkg_type_entered(&mut self, p: PkgId, name: Name, read_java: bool) -> Option<TypeRef> {
         self.complete_package_forwarders(p, name);
         let (class, alias) = self.syms.type_named(self.interner, p, name);
         if let Some(found) = class.map(TypeRef::Class).or(alias.map(TypeRef::Alias)) {
@@ -1810,7 +1815,7 @@ impl<'a> Worker<'a> {
                 return Some(bound);
             }
             // With several workers, what another worker entered since the entries were read above.
-            if self.load_pkg_member(p, name) || self.forked {
+            if self.load_pkg_member_with_java(p, name, read_java) || self.forked {
                 // An object of the jar names no type: the package object's alias of the same name
                 // (`zio.Trace`) is the type.
                 let (class, alias) = self.syms.type_named(self.interner, p, name);
@@ -1871,13 +1876,12 @@ impl<'a> Worker<'a> {
         false
     }
 
-    /// The standard library is written against itself alone; a program's files and the jars
-    /// see the classpath, and so does the library signature this worker maps.
+    /// A program's files and the jars see the classpath. The lean std is written against itself.
     #[inline]
     pub(super) fn sees_classpath(&self) -> bool {
         let Some(loaded) = &self.loaded else { return false };
         let file = self.env.file;
-        loaded.scala_library || self.mapping_signature || !self.source(file).is_std || loaded.is_jar(file)
+        loaded.scala_library || !self.source(file).is_std || loaded.is_jar(file)
     }
 
     /// A program's file without a class path, whose library names (`scala.collection.Seq`) are the
@@ -1891,14 +1895,6 @@ impl<'a> Worker<'a> {
         }
         let root = self.syms.pkg(top).name;
         (root == crate::names::SCALA || root == crate::names::JAVA) && self.loaded.is_none() && !self.source(self.env.file).is_std
-    }
-
-    /// `sees_classpath` for a worker that does not hold the loader's lock, which a library
-    /// signature is mapped under alone: what the lock's holder maps is not this worker's.
-    pub(super) fn sees_classpath_outside_lock(&self) -> bool {
-        let Some(loaded) = &self.loaded else { return false };
-        let file = self.env.file;
-        loaded.scala_library || !self.source(file).is_std || loaded.is_jar(file)
     }
 
     #[inline]

@@ -160,6 +160,7 @@ suite scala3-typing python3 tests/scala3-typing/harness.py
 suite conversion-matrix python3 tests/conversion-matrix/run.py --tenth
 suite array-classes tests/array-classes/run.sh --whole --claim tests/array-classes/claim.json
 suite scalac-rows tests/scalac-rows/run.sh --whole
+suite worker-count tests/worker-count/run.sh --whole
 # The cut of the kept body's clause question (tests/kept-body-cut/run.py): the programs generated from the std's
 # definitions, over lean products on two legs, held to their recorded observables.
 suite kept-body-cut python3 tests/kept-body-cut/run.py

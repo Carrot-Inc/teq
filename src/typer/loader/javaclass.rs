@@ -1321,11 +1321,6 @@ impl<'a> Worker<'a> {
             }
             return false;
         }
-        // A class a signature names becomes a placeholder (`type_in_pkg`, `java_top_level`),
-        // whichever source holds it, and is read when the program needs it.
-        if self.mapping_signature {
-            return false;
-        }
         let text = self.interner.get(name).to_string();
         if !self.java().jdk_open() && self.jdk_rooted(p) && std::env::var_os("TEQ_CLASSPATH_DETAIL").is_some() {
             eprintln!("open jdk for {}", self.dotted(p, Some(&text)));
@@ -1627,8 +1622,6 @@ impl<'a> Worker<'a> {
         }
         let csig = sig::class_sig(&cf);
         let mut cx = self.java_cx(c);
-        let was_mapping = self.mapping_signature;
-        self.mapping_signature = true;
         let mut parents = Vec::new();
         if let Ok(csig) = &csig {
             let ids = self.syms.class(c).tparams.clone();
@@ -1648,7 +1641,6 @@ impl<'a> Worker<'a> {
                 }
             }
         }
-        self.mapping_signature = was_mapping;
         self.set_loaded_parents(c, parents, false);
         if cf.sealed {
             for binary in self.java_source_children(&cf.name) {
@@ -1787,7 +1779,7 @@ impl<'a> Worker<'a> {
     /// `PrintWriter(File)`, a type the std, written for JavaScript too, cannot name. On the JVM
     /// with a class path only, where the class is the JDK's.
     pub(in crate::typer) fn absorb_java_ctors(&mut self, c: ClassId) {
-        if self.forked && crate::shared::lock_depth() == 0 && (!self.jvm || !self.sees_classpath_outside_lock() || self.java().ctors_done.contains_key(&c)) {
+        if self.forked && crate::shared::lock_depth() == 0 && (!self.jvm || !self.sees_classpath() || self.java().ctors_done.contains_key(&c)) {
             crate::measure::looked_up_unlocked(crate::measure::Lookup::JavaClassEntry);
             return;
         }
@@ -2246,8 +2238,6 @@ impl<'a> Worker<'a> {
         let (cf, inner) = (jc.cf.clone(), jc.inner);
         let file = self.syms.sym(sym).file;
         self.java_mut().stats.signatures_decoded += 1;
-        let was_mapping = self.mapping_signature;
-        self.mapping_signature = true;
         let mut cx = self.java_cx(js.class);
         let out = match js.member {
             JMember::Field(i) => {
@@ -2268,7 +2258,6 @@ impl<'a> Worker<'a> {
                     Ok(s) => s,
                     Err(e) => {
                         let ty = self.java_blocked(&e);
-                        self.mapping_signature = was_mapping;
                         return Some(Arc::new(MethodSig::value(ty)));
                     }
                 };
@@ -2327,7 +2316,6 @@ impl<'a> Worker<'a> {
                 Arc::new(MethodSig { tparams, clauses: vec![ClauseSig { params, is_using: false, is_implicit: false }], ret, declared: crate::tir::NO_TYPE })
             }
         };
-        self.mapping_signature = was_mapping;
         Some(out)
     }
 
@@ -2477,7 +2465,8 @@ impl<'a> Worker<'a> {
             }
             return Some(c);
         }
-        if self.load_java_pkg_member(p, name) {
+        // ClassfileParser.classNameToSymbol refers to the symbol entered by the package loader.
+        if read && self.load_java_pkg_member(p, name) {
             return self.syms.scoped(self.interner, p, name).and_then(|e| e.class);
         }
         if let Some(c) = self.scala_pkg_class(p, name) {
@@ -2502,7 +2491,7 @@ impl<'a> Worker<'a> {
     /// class file, which `locate_java_class` refuses.
     fn scala_pkg_class(&mut self, p: PkgId, name: Name) -> Option<ClassId> {
         self.loaded.as_ref()?.slot(p)?;
-        if !self.load_pkg_member(p, name) {
+        if !self.load_pkg_member_with_java(p, name, false) {
             return None;
         }
         self.syms.scoped(self.interner, p, name).and_then(|e| e.class)

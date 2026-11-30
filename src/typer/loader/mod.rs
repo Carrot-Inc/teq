@@ -791,12 +791,16 @@ impl<'a> Worker<'a> {
     #[cold]
     #[inline(never)]
     pub(super) fn load_pkg_member(&mut self, p: PkgId, name: Name) -> bool {
+        self.load_pkg_member_with_java(p, name, true)
+    }
+
+    pub(super) fn load_pkg_member_with_java(&mut self, p: PkgId, name: Name, read_java: bool) -> bool {
         if self.forked && self.pkg_member_settled(p, name) {
             crate::measure::looked_up_unlocked(crate::measure::Lookup::JarMember);
             return false;
         }
         self.with_loader_for(crate::measure::Hold::JarLookup, |w| {
-            let entered = w.load_pkg_member_unlocked(p, name);
+            let entered = w.load_pkg_member_unlocked(p, name, read_java);
             crate::measure::looked_up(crate::measure::Lookup::JarMember, entered);
             entered
         })
@@ -843,7 +847,7 @@ impl<'a> Worker<'a> {
         true
     }
 
-    pub(super) fn load_pkg_member_unlocked(&mut self, p: PkgId, name: Name) -> bool {
+    pub(super) fn load_pkg_member_unlocked(&mut self, p: PkgId, name: Name, read_java: bool) -> bool {
         if let Some(slot) = self.loaded.as_ref().and_then(|l| l.slot(p)) {
             if let Some(f) = self.class_file_named(slot, name) {
                 if !self.file_entered(f) {
@@ -863,7 +867,7 @@ impl<'a> Worker<'a> {
         if objects && defined {
             return true;
         }
-        if self.loaded.is_some() && (self.load_scala2_pkg_member(p, name) || self.load_java_pkg_member(p, name)) {
+        if self.loaded.is_some() && (self.load_scala2_pkg_member(p, name) || (read_java && self.load_java_pkg_member(p, name))) {
             return true;
         }
         objects

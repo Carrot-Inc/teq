@@ -1,0 +1,9 @@
+# case	row	workers	result	detail	scalac's result	scalac's detail
+c1484	std-js-package-visible-on-jvm	all	output	"ok\n"	refused	{"exit": 1, "error": [null, 3, 10, ["Not found: js"]]}
+c1499	std-js-package-visible-on-jvm	all	output	"ok\n"	refused	{"exit": 1, "error": [null, 3, 10, ["Not found: js"]]}
+c1614	std-js-package-visible-on-jvm	all	output	"ok\n"	refused	{"exit": 1, "error": [null, 3, 10, ["Not found: js"]]}
+c1629	std-js-package-visible-on-jvm	all	output	"ok\n"	refused	{"exit": 1, "error": [null, 3, 10, ["Not found: js"]]}
+c1958	std-js-package-visible-on-jvm	all	output	"ok\n"	refused	{"exit": 1, "error": [null, 3, 10, ["Not found: js"]]}
+c1969	std-js-package-visible-on-jvm	all	output	"ok\n"	refused	{"exit": 1, "error": [null, 3, 10, ["Not found: js"]]}
+c1979	std-js-package-visible-on-jvm	all	output	"ok\n"	refused	{"exit": 1, "error": [null, 3, 10, ["Not found: js"]]}
+c2021	std-js-package-visible-on-jvm	all	output	"ok\n"	refused	{"exit": 1, "error": [null, 3, 10, ["Not found: js"]]}

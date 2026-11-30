@@ -265,6 +265,7 @@ machine=(
   "conversion-matrix python3 tests/conversion-matrix/run.py --tenth"
   "array-classes tests/array-classes/run.sh --tenth"
   "scalac-rows tests/scalac-rows/run.sh --sample"
+  "worker-count tests/worker-count/run.sh --sample"
   "kept-body-cut python3 tests/kept-body-cut/run.py"
   "kept-body-lists python3 tests/kept-body-lists/run.py"
   "board-run BOARD_REQUIRE_SCOPE=1 python3 tests/board/dotty.py --row run \${JOBS:+--jobs \$JOBS}"

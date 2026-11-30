@@ -775,6 +775,8 @@ enum_value_effectful_prefix	fail	-	output
 enum_value_null_receiver	fail	-	output
 enum_value_receiver_effects	fail	-	output
 enum_value_singleton_test	pass	-	
+enumset_none_of	fail	-	unsupported
+enumset_none_of_workers	fail	-	unsupported
 enumvalues	pass	-	
 equality_default	pass	-	
 equality_helper_initialization	pass	-	

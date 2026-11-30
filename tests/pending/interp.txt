@@ -62,6 +62,8 @@ enum_case_widening	compile
 enum_value_effectful_prefix	output
 enum_value_null_receiver	output
 enum_value_receiver_effects	output
+enumset_none_of	unsupported
+enumset_none_of_workers	unsupported
 erasure_deep_types	unsupported
 erasure_nested_bounds	output
 erasure_opaque_pure_phase	compile

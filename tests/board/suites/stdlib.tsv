@@ -773,6 +773,8 @@ enum_value_effectful_prefix	fail	-	output differs
 enum_value_null_receiver	fail	-	output differs
 enum_value_receiver_effects	fail	-	output differs
 enum_value_singleton_test	pass	-	
+enumset_none_of	fail	-	error: not supported on JavaScript: method noneOf of java.util.EnumSet (a Java definition without an implementation in the std's platform la
+enumset_none_of_workers	fail	-	error: not supported on JavaScript: method noneOf of java.util.EnumSet (a Java definition without an implementation in the std's platform la
 enumvalues	pass	-	
 equality_default	pass	-	
 equality_helper_initialization	pass	-	

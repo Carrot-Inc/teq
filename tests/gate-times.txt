@@ -142,6 +142,10 @@ jvm-assertions 421
 # guest (-1) until a gate measures it there, as a line new to a kind is
 array-classes 60
 array-classes@guest -1
+# estimated: worker-count (tests/worker-count/run.sh --sample), 4.8 s on the agent host at a load of 111 before any
+# gate has run it; kept off the kind guest (-1) until a gate measures it there, as a line new to a kind is
+worker-count 5
+worker-count@guest -1
 jvm-assertions@16 270
 java-sources 14
 # measured: java-sources on sixteen CPUs, in the gates of 25 Nov that preceded these rows

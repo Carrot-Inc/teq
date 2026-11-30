@@ -775,6 +775,8 @@ enum_value_effectful_prefix	fail	-	< pick
 enum_value_null_receiver	fail	-	< d
 enum_value_receiver_effects	fail	-	< lz
 enum_value_singleton_test	pass	-	
+enumset_none_of	cannot run	-	the JVM's platform
+enumset_none_of_workers	cannot run	-	the JVM's platform
 enumvalues	pass	-	
 equality_default	pass	-	
 equality_helper_initialization	pass	-	

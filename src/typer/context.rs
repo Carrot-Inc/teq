@@ -347,7 +347,7 @@ worker_fields! {
         semantic_alias_ctor, poly_targs, poly_pending, walk, shadowed_object, show_depth, show_qualified,
         show_recs, path_approx, overload_arg_spans, match_pt, last_typed_pattern, pattern_alternatives,
         refutable_is_error, unchecked_typed_pats, for_map_watch, applied_extension, probing_forward_names,
-        making_value_forwarders, mapping_signature, predecoded,
+        making_value_forwarders, predecoded,
     }
 }
 

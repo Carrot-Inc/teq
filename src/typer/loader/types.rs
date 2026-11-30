@@ -231,10 +231,10 @@ impl<'a> Worker<'a> {
     /// the right-hand side of an alias. A Java class or package the type names is not read:
     /// the class becomes a placeholder, the package a sub-package.
     pub(super) fn map_type_ctor(&mut self, cx: &mut MapCx, t: &TType) -> TypeId {
-        let was_mapping = self.mapping_signature;
-        self.mapping_signature = true;
+        let file = self.loaded_file(cx).file_id;
+        let asking_file = std::mem::replace(&mut self.env.file, file);
         let mapped = self.map_type_ctor_in(cx, t);
-        self.mapping_signature = was_mapping;
+        self.env.file = asking_file;
         mapped
     }
 
@@ -814,7 +814,7 @@ impl<'a> Worker<'a> {
             let n = self.interner.intern(seg);
             target = self.syms.entry_at(target, n).and_then(|e| e.pkg)?;
         }
-        match self.pkg_type(target, name)? {
+        match self.pkg_type_with_java(target, name, false)? {
             TypeRef::Class(c) if !self.in_jar(self.syms.class(c).file) => Some(target),
             TypeRef::Alias(a) if !self.in_jar(self.syms.aliases[a.idx()].file) => Some(target),
             _ => None,
@@ -846,7 +846,7 @@ impl<'a> Worker<'a> {
                 let TType::Package(p) = &**pkg else { unreachable!() };
                 let name = self.intern_name(&tasty, n);
                 let pkg_id = self.resolve_package(cx, *p);
-                let std_defined = match self.pkg_type(pkg_id, name) {
+                let std_defined = match self.pkg_type_with_java(pkg_id, name, false) {
                     Some(TypeRef::Class(c)) => !self.in_jar(self.syms.class(c).file),
                     Some(TypeRef::Alias(a)) => !self.in_jar(self.syms.aliases[a.idx()].file),
                     _ => false,
@@ -1072,18 +1072,18 @@ impl<'a> Worker<'a> {
             }
             // `Predef.Class`, scala-library's alias of `java.lang.Class`.
             if self.interner.get(name) == "Class" {
-                if let Some(r) = self.java_lang_pkg().and_then(|lang| self.pkg_type(lang, name)) {
+                if let Some(r) = self.java_lang_pkg().and_then(|lang| self.pkg_type_with_java(lang, name, false)) {
                     return self.type_ref_to_type(r, crate::source::Span::default(), false);
                 }
             }
             if let Some(special) = self.special_scala_type(self.b.scala_pkg, name) {
                 return special;
             }
-            if let Some(r) = self.pkg_type(self.b.scala_pkg, name) {
+            if let Some(r) = self.pkg_type_with_java(self.b.scala_pkg, name, false) {
                 return self.type_ref_to_type(r, crate::source::Span::default(), false);
             }
         }
-        match self.pkg_type(pkg, name) {
+        match self.pkg_type_with_java(pkg, name, false) {
             Some(r) => {
                 // A library class the std stands for under another name: the name the pickle
                 // gave, which the member's signature keeps (`declared_names`).
