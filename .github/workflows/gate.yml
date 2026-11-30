@@ -184,14 +184,18 @@ jobs:
             suites: gate-scripts.1/3
             minutes: 30
             jars: true
+            # The members suite's self-test, dealt to one of the three pieces, reads dotty's sources at the tag.
+            board: true
           - group: gate-scripts-2
             suites: gate-scripts.2/3
             minutes: 30
             jars: true
+            board: true
           - group: gate-scripts-3
             suites: gate-scripts.3/3
             minutes: 30
             jars: true
+            board: true
           - group: array-classes
             suites: array-classes
             minutes: 30
