@@ -88,6 +88,9 @@ box-ancestry@16 22
 getclass-receiver 16
 getclass-receiver@16 14
 inline-placeholder 9
+# measured: numeric-operators' --check on this host's eight CPUs and on its sixteen, two runs each, beside another suite at a
+# load of 14 (1.19 and 1.15 s; 1.18 and 1.08 s), rounded up
+numeric-operators 2
 inline-placeholder@16 8
 # measured: java-enum-table's --check on a sixteen-CPU host at a load of about 103, two runs, 47 and 30 s; the eight
 # row by the kinds' ratio qualified-super's row uses (1.63 over the agent host), rounded up, until a gate measures it
@@ -307,6 +310,7 @@ getclass-receiver@guest -1
 inline-placeholder@guest -1
 java-enum-table@guest -1
 inline-match@guest -1
+numeric-operators@guest -1
 board-run@guest 86
 fix@guest 235
 fold@guest 2

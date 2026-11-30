@@ -121,6 +121,10 @@ jobs:
             suites: qualified-super
             minutes: 15
             jars: true
+          - group: numeric-operators
+            suites: numeric-operators
+            minutes: 15
+            jars: true
           - group: box-ancestry
             suites: box-ancestry
             minutes: 15
