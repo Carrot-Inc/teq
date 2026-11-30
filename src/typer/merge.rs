@@ -1259,6 +1259,7 @@ impl Remap {
                 info.lower = Vec::new();
                 info.upper = Vec::new();
                 info.drop_declared();
+                info.drop_origin();
             }
         }
         let c = &mut self.promoted.get_mut().counts;
@@ -1463,7 +1464,11 @@ impl Remap {
             }
         });
         self.map(&mut p.forward.patterns, |r, t| r.pat(t), |_, _| {});
-        self.map(&mut p.forward.accessors, |r, e| r.expr(e), |_, _| {});
+        self.map(&mut p.forward.accessors, |r, e| r.expr(e), |r, note| match &mut note.shape.target {
+            ReferenceTarget::Symbol(s) => *s = r.sym(*s),
+            ReferenceTarget::Class(c) => *c = r.class(*c),
+            ReferenceTarget::Default(_) | ReferenceTarget::None => {}
+        });
         self.map(&mut p.leaf_tests, |r, t| r.test(t), |_, _| {});
         self.map(&mut p.stored_tests, |r, t| r.test(t), |_, _| {});
         self.map(&mut p.stored_pats, |r, t| r.pat(t), |_, _| {});
@@ -1780,6 +1785,11 @@ impl Remap {
             c.ret_ty = self.ty(c.ret_ty);
             c.expected = c.expected.map(|t| self.ty(t));
             c.recv_type = c.recv_type.map(|t| self.ty(t));
+            if !crate::planted::for_map_mark() {
+                // A worker's for-map mark does not cross the merge: DropForMap's search of an inline expansion reads the
+                // inliner's bindings, which are not dotty's yet; the mark crosses again, renumbered, when they are.
+                c.for_map = None;
+            }
             let key = Arc::as_ptr(&c.env);
             if let Some(done) = envs.get(&key) {
                 c.env = done.clone();
@@ -3331,6 +3341,8 @@ impl<'a> Worker<'a> {
     /// the build ends with an error naming what was found (`merge_failed`). The types checked.
     fn check_merge(&mut self, types_from: u32) -> Result<u64, String> {
         let mut check = Remap::checking(self.types.clone(), types_from);
+        // Read the boundary before the replay, which drops the kept calls' cached environment.
+        let left = self.validate_merge(&check);
         check.apply(self);
         // The library bodies' converted trees, which the loader's lock holder resolves types
         // into (`TyExpr::Resolved`) and a session's retype reads again.
@@ -3341,8 +3353,6 @@ impl<'a> Worker<'a> {
                 }
             }
         }
-        // What the walk has no line for (`validate`): read before the counts are, which its refusals join.
-        let left = self.validate_merge(&check);
         let mut found: Vec<String> = check.ids.all().iter().filter(|(_, t)| t.refused() > 0).map(|(what, t)| format!("{} ids of {}", t.refused(), what)).collect();
         found.extend(self.loader_left_local());
         if !left.is_empty() {

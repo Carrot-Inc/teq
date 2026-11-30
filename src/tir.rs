@@ -1206,7 +1206,21 @@ pub struct AccessorNote {
     pub file: FileId,
     pub span: Span,
     pub msg: Box<str>,
-    pub shape: (std::mem::Discriminant<TExpr>, u32),
+    pub shape: ReferenceShape,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub struct ReferenceShape {
+    pub kind: std::mem::Discriminant<TExpr>,
+    pub target: ReferenceTarget,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum ReferenceTarget {
+    Symbol(SymId),
+    Class(ClassId),
+    Default(u32),
+    None,
 }
 
 /// A pattern's note.
@@ -1895,14 +1909,14 @@ pub enum ChainHead {
 impl TExpr {
     /// The node's kind and what it names where it names a member, a class or a default (`AccessorNote::shape`): the
     /// same for a copy of the node, whatever its operands are.
-    pub fn reference_shape(self) -> (std::mem::Discriminant<TExpr>, u32) {
-        let named = match self {
-            TExpr::CallMethod(_, s, _) | TExpr::Field(_, s) | TExpr::Static(s) | TExpr::CallStatic(s, _) => s.0,
-            TExpr::New(c, _) => c.0,
-            TExpr::Default(_, at, _) => at,
-            _ => u32::MAX,
+    pub fn reference_shape(self) -> ReferenceShape {
+        let target = match self {
+            TExpr::CallMethod(_, s, _) | TExpr::Field(_, s) | TExpr::Static(s) | TExpr::CallStatic(s, _) => ReferenceTarget::Symbol(s),
+            TExpr::New(c, _) => ReferenceTarget::Class(c),
+            TExpr::Default(_, at, _) => ReferenceTarget::Default(at),
+            _ => ReferenceTarget::None,
         };
-        (std::mem::discriminant(&self), named)
+        ReferenceShape { kind: std::mem::discriminant(&self), target }
     }
 
     /// The operand and the kind of the rendering, where the node is a concatenation's own

@@ -991,6 +991,7 @@ cases/for_lowering_3_3	pass	-
 cases/for_lowering_3_7	pass	-	
 cases/for_lowering_3_8	pass	-	
 cases/for_map_generator_overload	pass	-	
+cases/for_map_inline_merge	pass	-	
 cases/for_nested_given_3_3	pass	-	
 cases/for_nested_given_3_8	pass	-	
 cases/for_paren_patterns_3_3	pass	-	

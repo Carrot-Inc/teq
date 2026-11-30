@@ -646,19 +646,27 @@ impl TVars {
     /// The validator's read of the variables (`merge::validate`): the bounds a variable was declared
     /// with are types of the body's, as its instance and the bounds it has now are, which the walk reads.
     pub(super) fn left_ids(&self, v: &mut merge::validate::Left) {
-        let others: Box<dyn Iterator<Item = &TVarInfo>> = match &self.kept {
-            Some(kept) => Box::new(kept.values()),
-            None => Box::new(self.others.iter().flatten()),
+        let extras = || {
+            let others: Box<dyn Iterator<Item = &TVarInfo>> = match &self.kept {
+                Some(kept) => Box::new(kept.values()),
+                None => Box::new(self.others.iter().flatten()),
+            };
+            self.own.iter().chain(others).filter_map(|info| {
+                let TVarInfo { inst: _, lower: _, upper: _, extra, base_shown: _, solving: _, guide: _, name: _, shown_low: _ } = info;
+                extra.as_deref()
+            })
         };
         v.field("a variable's declared bounds (TVarExtra::declared)", |v| {
-            for info in self.own.iter().chain(others) {
-                let TVarInfo { inst: _, lower: _, upper: _, extra, base_shown: _, solving: _, guide: _, name: _, shown_low: _ } = info;
-                let Some(extra) = extra.as_deref() else { continue };
-                let TVarExtra { deps: _, declared, origin: _, fixed: _ } = extra;
+            for TVarExtra { deps: _, declared, origin: _, fixed: _ } in extras() {
                 if let Some((lower, upper)) = *declared {
                     v.ty(lower);
                     v.ty(upper);
                 }
+            }
+        });
+        v.field("TVarExtra::origin", |v| {
+            for p in extras().filter_map(|e| e.origin) {
+                v.tparam(p);
             }
         });
     }
@@ -953,6 +961,12 @@ impl TVarInfo {
     pub fn drop_declared(&mut self) {
         if let Some(e) = self.extra.as_deref_mut() {
             e.declared = None;
+        }
+    }
+
+    pub fn drop_origin(&mut self) {
+        if let Some(e) = self.extra.as_deref_mut() {
+            e.origin = None;
         }
     }
 

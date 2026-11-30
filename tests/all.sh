@@ -89,6 +89,8 @@ suite() {
   fi
 }
 suite cases         ./tests/run.sh
+suite cases-threads ./tests/cases_threads.sh
+suite for-map-inline ./tests/for-map-inline.sh
 suite errors        ./tests/run_errors.sh
 suite parser        ./tests/parser.sh
 suite interop       ./tests/run_interop.sh

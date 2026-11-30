@@ -1,0 +1,269 @@
+# test	verdict	the other ways	the first line of the difference
+int_call_implicit_member@1	fail	-	expected box|map ran|2, got box|2
+int_call_implicit_member@2	pass	-	
+int_call_implicit_member@4	pass	-	
+int_call_implicit_member@8	pass	-	
+int_call_nested_implicit_member@1	fail	-	expected box|map ran|2, got box|2
+int_call_nested_implicit_member@2	pass	-	
+int_call_nested_implicit_member@4	pass	-	
+int_call_nested_implicit_member@8	pass	-	
+int_call_nested_this@1	pass	-	
+int_call_nested_this@2	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@4	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@8	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this_member@1	fail	-	expected box|map ran|2, got box|2
+int_call_nested_this_member@2	pass	-	
+int_call_nested_this_member@4	pass	-	
+int_call_nested_this_member@8	pass	-	
+int_call_no_use@1	pass	-	
+int_call_no_use@2	pass	-	
+int_call_no_use@4	pass	-	
+int_call_no_use@8	pass	-	
+int_call_this_alone@1	pass	-	
+int_call_this_alone@2	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@4	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@8	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@1	pass	-	
+int_call_this_member@2	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@4	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@8	fail	-	expected box|2, got box|map ran|2
+int_call_twice_implicit_member@1	fail	-	expected box|map ran|2, got box|2
+int_call_twice_implicit_member@2	pass	-	
+int_call_twice_implicit_member@4	pass	-	
+int_call_twice_implicit_member@8	pass	-	
+int_call_twice_this_member@1	pass	-	
+int_call_twice_this_member@2	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@4	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@8	fail	-	expected box|2, got box|map ran|2
+int_ctor_implicit_member@1	fail	-	expected map ran|2, got 2
+int_ctor_implicit_member@2	pass	-	
+int_ctor_implicit_member@4	pass	-	
+int_ctor_implicit_member@8	pass	-	
+int_ctor_nested_implicit_member@1	fail	-	expected map ran|2, got 2
+int_ctor_nested_implicit_member@2	pass	-	
+int_ctor_nested_implicit_member@4	pass	-	
+int_ctor_nested_implicit_member@8	pass	-	
+int_ctor_nested_this@1	fail	-	expected map ran|2, got 2
+int_ctor_nested_this@2	pass	-	
+int_ctor_nested_this@4	pass	-	
+int_ctor_nested_this@8	pass	-	
+int_ctor_nested_this_member@1	fail	-	expected map ran|2, got 2
+int_ctor_nested_this_member@2	pass	-	
+int_ctor_nested_this_member@4	pass	-	
+int_ctor_nested_this_member@8	pass	-	
+int_ctor_no_use@1	pass	-	
+int_ctor_no_use@2	pass	-	
+int_ctor_no_use@4	pass	-	
+int_ctor_no_use@8	pass	-	
+int_ctor_this_alone@1	fail	-	expected map ran|2, got 2
+int_ctor_this_alone@2	pass	-	
+int_ctor_this_alone@4	pass	-	
+int_ctor_this_alone@8	pass	-	
+int_ctor_this_member@1	fail	-	expected map ran|2, got 2
+int_ctor_this_member@2	pass	-	
+int_ctor_this_member@4	pass	-	
+int_ctor_this_member@8	pass	-	
+int_ctor_twice_implicit_member@1	fail	-	expected map ran|2, got 2
+int_ctor_twice_implicit_member@2	pass	-	
+int_ctor_twice_implicit_member@4	pass	-	
+int_ctor_twice_implicit_member@8	pass	-	
+int_ctor_twice_this_member@1	fail	-	expected map ran|2, got 2
+int_ctor_twice_this_member@2	pass	-	
+int_ctor_twice_this_member@4	pass	-	
+int_ctor_twice_this_member@8	pass	-	
+int_gen2_call_implicit_member@1	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_implicit_member@2	pass	-	
+int_gen2_call_implicit_member@4	pass	-	
+int_gen2_call_implicit_member@8	pass	-	
+int_gen2_call_nested_implicit_member@1	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_nested_implicit_member@2	pass	-	
+int_gen2_call_nested_implicit_member@4	pass	-	
+int_gen2_call_nested_implicit_member@8	pass	-	
+int_gen2_call_nested_this@1	pass	-	
+int_gen2_call_nested_this@2	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@4	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@8	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this_member@1	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_nested_this_member@2	pass	-	
+int_gen2_call_nested_this_member@4	pass	-	
+int_gen2_call_nested_this_member@8	pass	-	
+int_gen2_call_no_use@1	pass	-	
+int_gen2_call_no_use@2	pass	-	
+int_gen2_call_no_use@4	pass	-	
+int_gen2_call_no_use@8	pass	-	
+int_gen2_call_this_alone@1	pass	-	
+int_gen2_call_this_alone@2	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@4	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@8	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@1	pass	-	
+int_gen2_call_this_member@2	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@4	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@8	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_implicit_member@1	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_twice_implicit_member@2	pass	-	
+int_gen2_call_twice_implicit_member@4	pass	-	
+int_gen2_call_twice_implicit_member@8	pass	-	
+int_gen2_call_twice_this_member@1	pass	-	
+int_gen2_call_twice_this_member@2	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@4	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@8	fail	-	expected box|2, got box|map ran|2
+int_gen2_ctor_implicit_member@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_implicit_member@2	pass	-	
+int_gen2_ctor_implicit_member@4	pass	-	
+int_gen2_ctor_implicit_member@8	pass	-	
+int_gen2_ctor_nested_implicit_member@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_nested_implicit_member@2	pass	-	
+int_gen2_ctor_nested_implicit_member@4	pass	-	
+int_gen2_ctor_nested_implicit_member@8	pass	-	
+int_gen2_ctor_nested_this@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_nested_this@2	pass	-	
+int_gen2_ctor_nested_this@4	pass	-	
+int_gen2_ctor_nested_this@8	pass	-	
+int_gen2_ctor_nested_this_member@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_nested_this_member@2	pass	-	
+int_gen2_ctor_nested_this_member@4	pass	-	
+int_gen2_ctor_nested_this_member@8	pass	-	
+int_gen2_ctor_no_use@1	pass	-	
+int_gen2_ctor_no_use@2	pass	-	
+int_gen2_ctor_no_use@4	pass	-	
+int_gen2_ctor_no_use@8	pass	-	
+int_gen2_ctor_this_alone@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_this_alone@2	pass	-	
+int_gen2_ctor_this_alone@4	pass	-	
+int_gen2_ctor_this_alone@8	pass	-	
+int_gen2_ctor_this_member@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_this_member@2	pass	-	
+int_gen2_ctor_this_member@4	pass	-	
+int_gen2_ctor_this_member@8	pass	-	
+int_gen2_ctor_twice_implicit_member@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_twice_implicit_member@2	pass	-	
+int_gen2_ctor_twice_implicit_member@4	pass	-	
+int_gen2_ctor_twice_implicit_member@8	pass	-	
+int_gen2_ctor_twice_this_member@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_twice_this_member@2	pass	-	
+int_gen2_ctor_twice_this_member@4	pass	-	
+int_gen2_ctor_twice_this_member@8	pass	-	
+int_new_implicit_member@1	fail	-	expected map ran|2, got 2
+int_new_implicit_member@2	pass	-	
+int_new_implicit_member@4	pass	-	
+int_new_implicit_member@8	pass	-	
+int_new_nested_implicit_member@1	fail	-	expected map ran|2, got 2
+int_new_nested_implicit_member@2	pass	-	
+int_new_nested_implicit_member@4	pass	-	
+int_new_nested_implicit_member@8	pass	-	
+int_new_nested_this@1	fail	-	expected map ran|2, got 2
+int_new_nested_this@2	pass	-	
+int_new_nested_this@4	pass	-	
+int_new_nested_this@8	pass	-	
+int_new_nested_this_member@1	fail	-	expected map ran|2, got 2
+int_new_nested_this_member@2	pass	-	
+int_new_nested_this_member@4	pass	-	
+int_new_nested_this_member@8	pass	-	
+int_new_no_use@1	pass	-	
+int_new_no_use@2	pass	-	
+int_new_no_use@4	pass	-	
+int_new_no_use@8	pass	-	
+int_new_this_alone@1	fail	-	expected map ran|2, got 2
+int_new_this_alone@2	pass	-	
+int_new_this_alone@4	pass	-	
+int_new_this_alone@8	pass	-	
+int_new_this_member@1	fail	-	expected map ran|2, got 2
+int_new_this_member@2	pass	-	
+int_new_this_member@4	pass	-	
+int_new_this_member@8	pass	-	
+int_new_twice_implicit_member@1	fail	-	expected map ran|2, got 2
+int_new_twice_implicit_member@2	pass	-	
+int_new_twice_implicit_member@4	pass	-	
+int_new_twice_implicit_member@8	pass	-	
+int_new_twice_this_member@1	fail	-	expected map ran|2, got 2
+int_new_twice_this_member@2	pass	-	
+int_new_twice_this_member@4	pass	-	
+int_new_twice_this_member@8	pass	-	
+int_stable_implicit_member@1	pass	-	
+int_stable_implicit_member@2	pass	-	
+int_stable_implicit_member@4	pass	-	
+int_stable_implicit_member@8	pass	-	
+int_stable_nested_implicit_member@1	pass	-	
+int_stable_nested_implicit_member@2	pass	-	
+int_stable_nested_implicit_member@4	pass	-	
+int_stable_nested_implicit_member@8	pass	-	
+int_stable_nested_this@1	fail	-	expected 2, got map ran|2
+int_stable_nested_this@2	fail	-	expected 2, got map ran|2
+int_stable_nested_this@4	fail	-	expected 2, got map ran|2
+int_stable_nested_this@8	fail	-	expected 2, got map ran|2
+int_stable_nested_this_member@1	pass	-	
+int_stable_nested_this_member@2	pass	-	
+int_stable_nested_this_member@4	pass	-	
+int_stable_nested_this_member@8	pass	-	
+int_stable_no_use@1	pass	-	
+int_stable_no_use@2	pass	-	
+int_stable_no_use@4	pass	-	
+int_stable_no_use@8	pass	-	
+int_stable_this_alone@1	fail	-	expected 2, got map ran|2
+int_stable_this_alone@2	fail	-	expected 2, got map ran|2
+int_stable_this_alone@4	fail	-	expected 2, got map ran|2
+int_stable_this_alone@8	fail	-	expected 2, got map ran|2
+int_stable_this_member@1	fail	-	expected 2, got map ran|2
+int_stable_this_member@2	fail	-	expected 2, got map ran|2
+int_stable_this_member@4	fail	-	expected 2, got map ran|2
+int_stable_this_member@8	fail	-	expected 2, got map ran|2
+int_stable_twice_implicit_member@1	pass	-	
+int_stable_twice_implicit_member@2	pass	-	
+int_stable_twice_implicit_member@4	pass	-	
+int_stable_twice_implicit_member@8	pass	-	
+int_stable_twice_this_member@1	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@2	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@4	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@8	fail	-	expected 2, got map ran|2
+review_nested_min@1	fail	-	expected map ran|2, got 2
+review_nested_min@2	pass	-	
+review_nested_min@4	pass	-	
+review_nested_min@8	pass	-	
+unit_call_implicit_member@1	fail	-	expected box|map ran|unit, got box|unit
+unit_call_implicit_member@2	pass	-	
+unit_call_implicit_member@4	pass	-	
+unit_call_implicit_member@8	pass	-	
+unit_call_nested_implicit_member@1	fail	-	expected box|map ran|unit, got box|unit
+unit_call_nested_implicit_member@2	pass	-	
+unit_call_nested_implicit_member@4	pass	-	
+unit_call_nested_implicit_member@8	pass	-	
+unit_call_this_alone@1	pass	-	
+unit_call_this_alone@2	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@4	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@8	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@1	pass	-	
+unit_call_this_member@2	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@4	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@8	fail	-	expected box|unit, got box|map ran|unit
+unit_ctor_implicit_member@1	fail	-	expected map ran|unit, got unit
+unit_ctor_implicit_member@2	pass	-	
+unit_ctor_implicit_member@4	pass	-	
+unit_ctor_implicit_member@8	pass	-	
+unit_ctor_nested_implicit_member@1	fail	-	expected map ran|unit, got unit
+unit_ctor_nested_implicit_member@2	pass	-	
+unit_ctor_nested_implicit_member@4	pass	-	
+unit_ctor_nested_implicit_member@8	pass	-	
+unit_ctor_this_alone@1	fail	-	expected map ran|unit, got unit
+unit_ctor_this_alone@2	pass	-	
+unit_ctor_this_alone@4	pass	-	
+unit_ctor_this_alone@8	pass	-	
+unit_ctor_this_member@1	fail	-	expected map ran|unit, got unit
+unit_ctor_this_member@2	pass	-	
+unit_ctor_this_member@4	pass	-	
+unit_ctor_this_member@8	pass	-	
+unit_stable_implicit_member@1	pass	-	
+unit_stable_implicit_member@2	pass	-	
+unit_stable_implicit_member@4	pass	-	
+unit_stable_implicit_member@8	pass	-	
+unit_stable_nested_implicit_member@1	pass	-	
+unit_stable_nested_implicit_member@2	pass	-	
+unit_stable_nested_implicit_member@4	pass	-	
+unit_stable_nested_implicit_member@8	pass	-	
+unit_stable_this_alone@1	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@2	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@4	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@8	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@1	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@2	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@4	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@8	fail	-	expected unit, got map ran|unit

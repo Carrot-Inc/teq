@@ -493,7 +493,7 @@ pub struct Inlining {
     /// canonical ids of the phase, by id while the workers type.
     checked_funs: Vec<bool>,
     checked_funs_typing: FxMap<FunId, ()>,
-    checked_classes: Vec<bool>,
+    pub(super) checked_classes: Vec<bool>,
     checked_classes_typing: FxMap<usize, ()>,
     /// The kept calls whose expansion is under way, innermost last.
     expanding: Vec<TExprId>,
@@ -591,6 +591,7 @@ impl Inlining {
         const LOCAL: u32 = crate::arena::LOCAL_BASE;
         self.typed_copies.clear();
         self.checked_funs_typing.retain(|f, _| f.0 < LOCAL);
+        self.checked_classes.clear();
         self.checked_classes_typing.clear();
         if let Some(memo) = self.reflect.as_mut() {
             memo.settle_merge();
@@ -606,6 +607,8 @@ impl Inlining {
             typed_copies,
             checked_funs_typing,
             checked_classes_typing,
+            checked_classes,
+            last_env,
             template_ranks,
             reflect,
             statement_place, tree_owner,
@@ -621,8 +624,7 @@ impl Inlining {
             tailrec: _, lifted: _, deferred_traits: _, suspending: _, suspended_hit: _, suspended: _,
             suspendable: _, splices_name_run: _, current_run: _, reached_other: _, anon_log: _, round_nodes: _,
             round_file: _, suspension_reports: _, round_diags: _, suspension_prefix: _, unit_reports: _,
-            journal: _, typed_view: _, shared_reflect: _, running: _, checked_funs: _, checked_classes: _,
-            last_env: _, walk_top: _,
+            journal: _, typed_view: _, shared_reflect: _, running: _, checked_funs: _, walk_top: _,
         } = self;
         v.field("the calls kept for the inlining phase (Inlining::kept)", |v| {
             for k in kept.iter() {
@@ -634,6 +636,7 @@ impl Inlining {
                 }
             }
         });
+        v.empty("Inlining::last_env", last_env.is_none());
         v.field("Inlining::typed_copies", |v| {
             for (&root, &copy) in typed_copies.iter() {
                 v.expr(root);
@@ -642,6 +645,7 @@ impl Inlining {
         });
         v.field("Inlining::checked_funs_typing", |v| checked_funs_typing.keys().for_each(|&f| v.fun(f)));
         // By a class's place in the program's list, which the merge lays out again.
+        v.empty("Inlining::checked_classes", checked_classes.is_empty());
         v.empty("Inlining::checked_classes_typing", checked_classes_typing.is_empty());
         v.field("Inlining::template_ranks", |v| {
             for (&c, ranks) in template_ranks.iter() {

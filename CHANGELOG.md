@@ -7,6 +7,8 @@ notes of its GitHub release, which carries the binaries (`teq-<version>-<classif
 
 ## Unreleased
 
+- An access to a protected member that scalac refuses ("illegal access to protected ...", where no accessor can be
+  made) is refused whatever the number of workers typing the program. With two or more, teq accepted it.
 - A program's own annotation class named `jvm`, `jvmLink`, `js` or `jvmEvidence`, defined or imported where the
   definition stands, is an ordinary annotation, as under scalac: the annotated definition's body runs, where teq took
   the annotation's text for JVM or JavaScript code (`@jvm("invokestatic java/lang/Math.abs(I)I") def f(x: Int) = x +

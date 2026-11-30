@@ -22,6 +22,8 @@
 # case passes and when an unlisted one fails; --update takes the cases that pass now out of the list, --add
 # writes the unlisted failures in (for the change that brings the cases), and either writes the suite's row of
 # the board, tests/board/suites/cases.tsv. A listed case's difference is not printed.
+# --threads=<n> sets the worker count for cases without their own --threads flag.
+# --known=<file> lists failures for this run (case, two spaces, reason). A listed case that passes fails the run.
 # --dir=<directory> runs the programs of another directory the same way, as a suite of the directory's name with
 # a list of its own (tests/pending-cases: the programs teq does not pass yet, which no other suite runs); there a
 # program without an .expected beside it is skipped, never given one.
@@ -38,8 +40,12 @@ regen=0
 update=
 add=
 dir=tests/cases
+threads=()
+known_file=
 for arg in "$@"; do
   case $arg in
+    --threads=*) threads=(--threads "${arg#--threads=}") ;;
+    --known=*) known_file=${arg#--known=} ;;
     --regen) regen=1 ;;
     --update) update=--update ;;
     --add) add=--add ;;
@@ -53,7 +59,14 @@ cases_filter_begin "$suite" "$dir" TEQ_CASES "$@"
 [ "$dir" = tests/cases ] || out=$out-$suite
 mkdir -p "$out"
 : > "$out/results.txt"
-declare -A listed
+declare -A listed known
+if [ -n "$known_file" ]; then
+  [ -r "$known_file" ] || { echo "cannot read $known_file" >&2; exit 2; }
+  while read -r name _; do
+    [ -n "$name" ] && known[$name]=1
+  done < "$known_file"
+fi
+known_pass=0
 while IFS=$'\t' read -r listed_name _; do [ -n "$listed_name" ] && listed[$listed_name]=1; done < <(cat "tests/pending/$suite.txt" 2> /dev/null)
 pass=0
 fail=0
@@ -106,20 +119,33 @@ for src in $(case_sources "$dir" TEQ_CASES); do
     continue
   fi
   [ -n "$JARS_CP" ] && flags="$flags --classpath $JARS_CP"
-  if run_js "$limit_case" "$out/$name.js" "$src" $flags > "$out/$name.actual" 2>&1 \
+  if run_js "$limit_case" "$out/$name.js" "$src" "${threads[@]}" $flags > "$out/$name.actual" 2>&1 \
     && diff -q "$expected" "$out/$name.actual" > /dev/null; then
+    if [ -n "${known[$name]:-}" ]; then
+      echo "$name listed in $known_file but passes: take its line out"
+      known_pass=1
+    fi
     pass=$((pass + 1))
     printf 'pass %s\n' "$name" >> "$out/results.txt"
   else
-    if [ -z "${listed[$name]:-}" ]; then
+    if [ "${TEQ_MERGE_SWEEP:-}" = 1 ] && grep -Fq "the merge left the workers' ids in the merged program:" "$out/$name.actual"; then
+      echo "FAIL $name"
+      cat "$out/$name.actual"
+      exit 1
+    fi
+    verdict=fail
+    if [ -n "${known[$name]:-}" ]; then
+      verdict=known
+    elif [ -z "${listed[$name]:-}" ]; then
       echo "FAIL $name"
       diff "$expected" "$out/$name.actual" | head -${DIFF_LINES:-10}
     fi
     fail=$((fail + 1))
-    printf 'fail %s\t%s\n' "$name" "$(diff "$expected" "$out/$name.actual" | grep -m1 '^[<>]' | cut -c1-200 | tr '\t' ' ')" >> "$out/results.txt"
+    printf '%s %s\t%s\n' "$verdict" "$name" "$(diff "$expected" "$out/$name.actual" | grep -m1 '^[<>]' | cut -c1-200 | tr '\t' ' ')" >> "$out/results.txt"
   fi
 done
 echo "$pass passed, $fail failed"
+[ "$known_pass" = 0 ] || exit 1
 # A machine without python3 (the floor's container of bench/cross-ship.sh) names TEQ_TEST_PENDING=later: the one
 # that started it holds $out/results.txt to the list.
 [ "${TEQ_TEST_PENDING:-}" != later ] || exit 0

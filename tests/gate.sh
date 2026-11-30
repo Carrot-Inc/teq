@@ -200,6 +200,8 @@ done
 # (the repository's launcher, ./teq, aside: a suite written in Scala is the path it interprets).
 machine=(
   "cases ./tests/run.sh"
+  "cases-threads ./tests/cases_threads.sh"
+  "for-map-inline ./tests/for-map-inline.sh"
   "errors ./tests/run_errors.sh"
   "parser ./tests/parser.sh"
   "interop ./tests/run_interop.sh"

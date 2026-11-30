@@ -17,7 +17,7 @@ use super::Remap;
 use crate::symbols::Forward;
 use crate::tir::capture::BlockStmt;
 use crate::typer::resolve::TypeRef;
-use crate::tir::TExprId;
+use crate::tir::{AccessorNote, ForwardNotes, ReferenceShape, ReferenceTarget, TExprId};
 use crate::typer::{FunId, ImportTarget, ResolvedImport, Worker};
 use crate::types::{AliasId, ClassId, PkgId, SymId, TParamId, TypeId};
 
@@ -45,7 +45,7 @@ impl<'r> Left<'r> {
 
     /// One field read: `read` hands its ids to the check, and the field is named among the failures
     /// when the check refused one of them.
-    pub(crate) fn field(&mut self, name: &'static str, read: impl FnOnce(&Left<'r>)) {
+    pub(crate) fn field(&mut self, name: &'static str, read: impl FnOnce(&mut Left<'r>)) {
         let before = self.refused();
         read(self);
         if self.refused() != before {
@@ -139,21 +139,33 @@ impl<'a> Worker<'a> {
             class_tag_module,
             aside_types,
             capture,
+            class_bodies,
+            forward: ForwardNotes { places: _, patterns: _, units: _, accessors, owed: _ },
             // The arenas of records and the registers the merge's walk renumbers, which the check replays; the
             // switches and counters among them hold no id.
             exprs: _, pats: _, strings: _, expr_lists: _, pat_lists: _, sym_lists: _, stmts: _, cases: _, tries: _,
             tests: _, deferred_tests: _, funs: _, classes: _, top_funs: _, top_vals: _, main: _, main_object: _,
             overrides: _, inherited_defaults: _, partial_function: _, throwable: _, js_exception: _, js_imports: _, js_exports: _,
             record_types: _, types_only: _, types_aside: _, template_calls: _, get_class_units: _, jdk_box_ancestry: _,
-            template_syms: _, class_bodies: _, expr_types: _, expr_spans: _, file_tags: _, quotes: _,
+            template_syms: _, expr_types: _, expr_spans: _, file_tags: _, quotes: _,
             quote_pats: _, expansions: _, block_classes: _, expansion_bits: _, chain_end_bits: _,
             taken_then_bits: _, taken_else_bits: _, widened_bits: _, opaque_bits: _, by_name_arg_bits: _, spread_bits: _,
             ascribed_bits: _, inlined_null_bits: _, cast_bits: _, written_cast_bits: _, apply_creation_bits: _, setter_assign_bits: _, removed_bits: _, tuple_index_bits: _, kept_bits: _, leaf_bits: _,
             leaf_tests: _, in_place_operands: _, stored_tests: _, stored_pats: _, shifts: _, build_start: _, plans_epoch: _, runs: _, lifted_funs: _,
-            block_class_traits: _, forward: _,
+            block_class_traits: _,
             // The merge drops the workers' plans and builds the merged program's again from its patterns.
             matchers: _,
         } = &self.prog;
+        v.empty("Program::class_bodies", class_bodies.is_empty());
+        v.field("AccessorNote::shape", |v| {
+            for AccessorNote { file: _, span: _, msg: _, shape: ReferenceShape { kind: _, target } } in accessors.values() {
+                match *target {
+                    ReferenceTarget::Symbol(s) => v.sym(s),
+                    ReferenceTarget::Class(c) => v.class(c),
+                    ReferenceTarget::Default(_) | ReferenceTarget::None => {}
+                }
+            }
+        });
         // A local enum's name is kept by its class, a class of a block: renumbered with the program.
         v.field("the local enums' names (Program::local_enum_names)", |v| {
             for &(c, _) in local_enum_names.iter() {
@@ -314,3 +326,6 @@ impl<'a> Worker<'a> {
         v.field("Worker::mixins_bound", |v| self.mixins_bound.1.keys().for_each(|&c| v.class(c)));
     }
 }
+
+#[cfg(test)]
+mod tests;

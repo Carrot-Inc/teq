@@ -1,0 +1,2 @@
+for_drop_map_3_8  above one worker a worker's for-map mark does not cross the merge (the inline body's bindings, rows)
+for_drop_map_lifted_receiver  above one worker a worker's for-map mark does not cross the merge (the inline body's bindings, rows)

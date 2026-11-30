@@ -1000,6 +1000,7 @@ for_lowering_3_3	pass	-
 for_lowering_3_7	pass	-	
 for_lowering_3_8	pass	-	
 for_map_generator_overload	pass	-	
+for_map_inline_merge	fail	-	> inline map
 for_nested_given_3_3	pass	-	
 for_nested_given_3_8	pass	-	
 for_paren_patterns_3_3	pass	-	

@@ -132,10 +132,8 @@ pub(super) struct PendingInline {
 impl PendingCall {
     /// The validator's read of a kept call (`merge::validate`): the ids the merge's walk renumbers, read
     /// apart from it; the signature and the environment are records of their own, the walk's; the site's facts
-    /// and the bodies under way are emptied where the call is kept (`kept_clean`). The mark of a comprehension's
-    /// trailing `map` is the one field with ids that is not read: the rule that reads it
-    /// (`Worker::transform_inlined_map`) compares its nodes with the call's, and the two are settled together.
-    pub(super) fn left_ids(&self, v: &super::merge::validate::Left) {
+    /// and the bodies under way are emptied where the call is kept (`kept_clean`).
+    pub(super) fn left_ids(&self, v: &mut super::merge::validate::Left) {
         let PendingCall {
             call,
             subst,
@@ -146,7 +144,7 @@ impl PendingCall {
             recv_type,
             owners,
             outer_locals,
-            for_map: _,
+            for_map,
             gadt: _,
             tree_owner, bodies_in_progress: _,
             sig: _, span: _, env: _, body_node: _, of_bodies: _, owner: _, completing: _, at_end: _,
@@ -179,6 +177,7 @@ impl PendingCall {
             }
         }
         outer_locals.iter().flatten().for_each(|&s| v.sym(s));
+        v.empty("PendingCall::for_map", for_map.is_none());
     }
 
     /// Whether a kept call holds none of its site's facts and none of the bodies that were under way: both are
@@ -219,7 +218,7 @@ pub(super) struct PendingCall {
     pub(super) at_end: bool,
     /// A comprehension's trailing `map` `markTrailingMap` marks (`Worker::mark_pending_for_map`), whose
     /// expansion `DropForMap.transformInlined` reads.
-    for_map: Option<std::sync::Arc<super::apply::ForMapMark>>,
+    pub(super) for_map: Option<std::sync::Arc<super::apply::ForMapMark>>,
     /// For a call kept inside a transparent expansion, the locals of the expansions around it,
     /// innermost last, which a class its expansion makes captures (`InlineState::outer_locals`).
     pub(super) outer_locals: Vec<Vec<crate::types::SymId>>,

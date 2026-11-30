@@ -132,6 +132,7 @@ files_tree_visitor	error: not supported on JavaScript: class SimpleFileVisitor j
 files_walk_copy	error: not supported on JavaScript: class AbstractList java.util.AbstractList (a Java definition without an implementation in the std's plat
 for_generator_callee_guard	error: cannot infer the element type of this generator
 for_generator_callee_parameter	error: cannot infer the element type of this generator
+for_map_inline_merge	output differs
 function_synthetic_class_reflection	error: type ContextFunction01 not found
 function_synthetic_named_arguments	error: type Function023 not found
 function_xxl	error: type Function023 not found

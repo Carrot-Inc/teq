@@ -21,6 +21,16 @@
 # written from gates' lines (each shard's seconds less its suites'), --record keeping it as it is.
 cases 262
 cases@16 242
+# measured: cases-threads (tests/cases_threads.sh) and for-map-inline (tests/for-map-inline.sh), the larger of two runs
+# each on a quiet machine of each kind, the release of 206cda1940 (29 Nov): cases-threads 170 and 147 s on eight CPUs,
+# 168 and 145 on sixteen; for-map-inline 17 s in all four; kept off the kind guest (-1) until a gate measures them
+# there, as a line new to a kind is
+cases-threads 170
+cases-threads@16 168
+cases-threads@guest -1
+for-map-inline 17
+for-map-inline@16 17
+for-map-inline@guest -1
 errors 99
 # estimated: errors on sixteen CPUs, from its 115 s on eight by every measured line's ratio 0.89 (17 lines)
 errors@16 102

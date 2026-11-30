@@ -76,6 +76,7 @@ extractor_sequence_wrapper_result	compile
 file_module_overrides	compile
 for_generator_callee_guard	compile
 for_generator_callee_parameter	compile
+for_map_inline_merge	output
 function_synthetic_class_reflection	compile
 function_synthetic_named_arguments	compile
 function_xxl	compile

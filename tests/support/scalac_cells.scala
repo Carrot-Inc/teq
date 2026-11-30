@@ -10,11 +10,12 @@
 // the first error scalac reports (columns from 1, as teq's), with scalac's console filters (UniqueMessagePositions,
 // HideNonSensicalMessages), or the exception the run throws.
 //
+// With `--whole`, only the whole build is compiled, run and recorded.
 // With `--over <tag>`, scalac compiles each cell's user over teq's library instead, the products of the split build
 // tests/support/pkgobj-given-import.sh's run <tag> left (<cells>/teq-<tag>/<cell>/split/lib, class files and TASTy),
 // and runs it beside them: `cell <TAB> split <TAB> over <TAB> <verdict>` lines in <cells>/scalac-over-<tag>.tsv.
 //
-//   scala-cli run tests/support/scalac_cells.scala --server=false -q -- <cells dir> <out dir> <scala-library jar> [<first> <last>] [--over <tag>]
+//   scala-cli run tests/support/scalac_cells.scala --server=false -q -- <cells dir> <out dir> <scala-library jar> [<first> <last>] [--whole | --over <tag>]
 
 import dotty.tools.dotc.Driver
 import dotty.tools.dotc.core.Contexts.*
@@ -65,7 +66,7 @@ def run(dirs: Seq[Path], main: String): String =
   val cells = Paths.get(cellsDir)
   val names = Files.readAllLines(cells.resolve("cells.txt")).asScala.map(_.trim).filter(_.nonEmpty).toSeq
   val over = rest.sliding(2).collectFirst { case Seq("--over", tag) => tag }
-  val range = rest.filterNot(a => a == "--over" || over.contains(a))
+  val range = rest.filterNot(a => a == "--whole" || a == "--over" || over.contains(a))
   val (first, last) = range match
     case Seq(a, b) => (a.toInt, b.toInt)
     case _ => (1, names.size)
@@ -91,13 +92,14 @@ def run(dirs: Seq[Path], main: String): String =
         val whole = compile(lib ++ use, out.resolve("whole"), library) match
           case Some(e) => s"err:$e"
           case None => run(Seq(out.resolve("whole")), main)
-        val split = compile(lib, out.resolve("lib"), library) match
-          case Some(e) => s"err:$e"
-          case None => compile(use, out.resolve("use"), s"$library:${out.resolve("lib")}") match
-            case Some(e) => s"err:$e"
-            case None => run(Seq(out.resolve("use"), out.resolve("lib")), main)
         table.println(s"$name\twhole\trun\t$whole")
-        table.println(s"$name\tsplit\trun\t$split")
+        if !rest.contains("--whole") then
+          val split = compile(lib, out.resolve("lib"), library) match
+            case Some(e) => s"err:$e"
+            case None => compile(use, out.resolve("use"), s"$library:${out.resolve("lib")}") match
+              case Some(e) => s"err:$e"
+              case None => run(Seq(out.resolve("use"), out.resolve("lib")), main)
+          table.println(s"$name\tsplit\trun\t$split")
         table.flush()
   table.close()
   println(s"scalac_cells: cells $first-$last of ${names.size}")

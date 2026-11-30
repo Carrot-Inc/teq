@@ -81,6 +81,7 @@ extractor_sequence_wrapper_result	< 1 2 List(3)
 file_module_overrides	< holder
 for_generator_callee_guard	< 4
 for_generator_callee_parameter	< 3
+for_map_inline_merge	> inline map
 function_synthetic_class_reflection	< scala.ContextFunction01: -scala$ContextFunction01$$T1, +scala$ContextFunction01$$R | (x$0) | AnyRef: true | trait: true
 function_synthetic_named_arguments	< 123
 function_xxl	< 4324

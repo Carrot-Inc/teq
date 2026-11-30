@@ -8,6 +8,12 @@
 use std::sync::OnceLock;
 use std::time::{Duration, Instant};
 
+/// Leave the trailing inline map's mark in the worker's numbering for the cases-threads check.
+pub fn for_map_mark() -> bool {
+    static PLANT: OnceLock<bool> = OnceLock::new();
+    *PLANT.get_or_init(|| std::env::var_os("TEQ_PLANT_FOR_MAP_MARK").is_some_and(|v| v == "1"))
+}
+
 pub fn percent() -> Option<u64> {
     static PERCENT: OnceLock<Option<u64>> = OnceLock::new();
     *PERCENT.get_or_init(|| std::env::var("TEQ_BENCH_SLOW").ok().and_then(|v| v.parse().ok()).filter(|&p| p > 0))
