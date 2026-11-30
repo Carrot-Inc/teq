@@ -93,6 +93,10 @@ inline-placeholder@16 8
 # row by the kinds' ratio qualified-super's row uses (1.63 over the agent host), rounded up, until a gate measures it
 java-enum-table 77
 java-enum-table@16 47
+# measured: inline-match's --check on eight CPUs and on sixteen, two runs each (3.53 and 3.51 s; 3.35 and 3.32 s),
+# rounded up
+inline-match 4
+inline-match@16 4
 # estimated: default-getters on eight CPUs and on sixteen, from its 49 s at --jobs 6 and 27 s at --jobs 16 on the agent host
 default-getters 56
 tasty-exec 74
@@ -297,11 +301,12 @@ head-wait@guest 205
 # without --record then builds those caches on the kind's machines, and the next gate with --record writes the rows.
 classfile@guest -1
 init-view@guest -1
-# These rows keep the three recorded table checks off the kind guest.
+# These rows keep the four recorded table checks off the kind guest.
 box-ancestry@guest -1
 getclass-receiver@guest -1
 inline-placeholder@guest -1
 java-enum-table@guest -1
+inline-match@guest -1
 board-run@guest 86
 fix@guest 235
 fold@guest 2

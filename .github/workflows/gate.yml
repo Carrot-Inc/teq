@@ -129,6 +129,10 @@ jobs:
             suites: java-enum-table
             minutes: 15
             jars: true
+          - group: inline-match
+            suites: inline-match
+            minutes: 15
+            jars: true
           - group: getclass-receiver
             suites: getclass-receiver
             minutes: 15
