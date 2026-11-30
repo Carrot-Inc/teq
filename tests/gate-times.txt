@@ -92,6 +92,11 @@ modules.2/2 695
 modules.2/2@16 471
 right-assoc 110
 right-assoc-readers 1
+# measured: root-members/run.sh --sample by the wall on quiet pool machines under Node 22 and JDK 24 at load under 1.2:
+# eight CPUs 19.3 s, sixteen 18.5 s, rounded up
+root-members 20
+root-members@16 19
+root-members@guest -1
 # estimated: qualified-super on eight CPUs and on sixteen, from its 32 s on the agent host's sixteen (run.py --check 6 s,
 # products.py --check 26 s) by the kinds' ratios to that host, 1.63 and 0.79
 qualified-super 52

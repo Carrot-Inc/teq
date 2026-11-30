@@ -1,0 +1,2104 @@
+{
+  "accepted-overrides/interp": {
+    "source_lines": 9
+  },
+  "accepted-overrides/jvm": {
+    "bodies": [
+      "Hash.hashCode()I",
+      "Text.toString()Ljava/lang/String;"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Hash", "hashCode", "Signature(List(),)", "Hash", "[]", "scala.Int", "scala.Int", "select"],
+      ["Main$package$.probe", "Text", "toString", "Signature(List(),)", "Text", "[]", "java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Hash.hashCode:()I"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Text.toString:()Ljava/lang/String;"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "", "toString"],
+      ["Main$package.tasty", "probe", "", "hashCode"]
+    ]
+  },
+  "accepted-overrides/lean": {
+    "bodies": [
+      "Hash.hashCode",
+      "Text.toString"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Hash", "hashCode", "Signature(List(),)", "Hash", "[]", "scala.Int", "scala.Int", "select"],
+      ["Main$package$.probe", "Text", "toString", "Signature(List(),)", "Text", "[]", "java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["probe", "method", "new Hash().hashCode"],
+      ["probe", "method", "new Text().toString"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "", "toString"],
+      ["Main$package.tasty", "probe", "", "hashCode"]
+    ]
+  },
+  "accepted-overrides/library": {
+    "bodies": [
+      "Hash.hashCode",
+      "Text$$.toString"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Hash", "hashCode", "Signature(List(),)", "Hash", "[]", "scala.Int", "scala.Int", "select"],
+      ["Main$package$.probe", "Text", "toString", "Signature(List(),)", "Text", "[]", "java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["probe", "method", "new Hash().hashCode"],
+      ["probe", "method", "new Text$$().toString"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "", "toString"],
+      ["Main$package.tasty", "probe", "", "hashCode"]
+    ]
+  },
+  "bottom/interp": {
+    "source_lines": 13
+  },
+  "bottom/jvm": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.unreachable", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Nothing", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.generic", "scala.Any", "toString", "Signature(List(),java.lang.String)", "A", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["Main$package$", "public java.lang.String unreachable(scala.runtime.Nothing$);", "invokevirtual", "Method", "java/lang/Object.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public java.lang.String generic(java.lang.Object);", "invokevirtual", "Method", "java/lang/Object.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "checkcast", "class", "scala/runtime/Null$"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "scala/runtime/jvm$package$.anyHash:(Ljava/lang/Object;)I"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "java/lang/Object.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "java/lang/String.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "checkcast", "class", "scala/collection/immutable/Seq"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "\"[I\".clone:()Ljava/lang/Object;"],
+      ["Main$package$", "public void probe();", "checkcast", "class", "\"[I\""]
+    ],
+    "selections": [
+      ["Main$package.tasty", "unreachable", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "generic", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"]
+    ]
+  },
+  "bottom/lean": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.unreachable", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Nothing", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.generic", "scala.Any", "toString", "Signature(List(),java.lang.String)", "A", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["generic", "function", "$toStr"],
+      ["probe", "function", "$hash"],
+      ["probe", "operator", "==="],
+      ["probe", "function", "$toStr"],
+      ["probe", "function", "$toStr"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "unreachable", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "generic", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"]
+    ]
+  },
+  "bottom/library": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.unreachable", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Nothing", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.generic", "scala.Any", "toString", "Signature(List(),java.lang.String)", "A", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["generic", "function", "$toStr"],
+      ["probe", "function", "$hash"],
+      ["probe", "operator", "==="],
+      ["probe", "function", "$toStr"],
+      ["probe", "function", "$toStr"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "unreachable", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "generic", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"]
+    ]
+  },
+  "boxed-monitor/interp": {
+    "source_lines": null
+  },
+  "boxed-monitor/jvm": {},
+  "boxed-monitor/lean": {},
+  "boxed-monitor/library": {},
+  "concat-any/interp": {
+    "source_lines": null
+  },
+  "concat-any/jvm": {},
+  "concat-any/lean": {},
+  "concat-any/library": {},
+  "concat-pattern/interp": {
+    "source_lines": 13
+  },
+  "concat-pattern/jvm": {
+    "bodies": [
+      "Token.toString()Ljava/lang/String;",
+      "Token.toString()Ljava/lang/String;",
+      "Token.toString()Ljava/lang/String;"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[<empty>.Token]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Token", "toString", "Signature(List(),java.lang.String)", "<empty>.Token", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[<empty>.Token]", "<empty>.Token", "<empty>.Token", "select"],
+      ["Main$package$.probe", "Token", "toString", "Signature(List(),java.lang.String)", "<empty>.Token", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["Main$package$", "public void probe();", "instanceof", "class", "Token"],
+      ["Main$package$", "public void probe();", "checkcast", "class", "Token"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Token.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "Token"],
+      ["Main$package$", "public void probe();", "checkcast", "class", "Token"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Token.toString:()Ljava/lang/String;"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Token, TERMREFpkg(<empty>))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "isInstanceOf(TYPEPARAMS(1)): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Token, TERMREFpkg(<empty>))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "asInstanceOf(TYPEPARAMS(1)): java.lang.Object"]
+    ]
+  },
+  "concat-pattern/lean": {
+    "bodies": [
+      "Token.toString",
+      "Token.toString",
+      "Token.toString"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[<empty>.Token]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Token", "toString", "Signature(List(),java.lang.String)", "<empty>.Token", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[<empty>.Token]", "<empty>.Token", "<empty>.Token", "select"],
+      ["Main$package$.probe", "Token", "toString", "Signature(List(),java.lang.String)", "<empty>.Token", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["probe", "function", "$str"],
+      ["probe", "operator", "instanceof", "Token"],
+      ["probe", "method", "$as(ref, Token).toString"],
+      ["probe", "function", "$as"],
+      ["probe", "operator", "instanceof", "Token"],
+      ["probe", "method", "t.toString"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Token, TERMREFpkg(<empty>))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "isInstanceOf(TYPEPARAMS(1)): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Token, TERMREFpkg(<empty>))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "asInstanceOf(TYPEPARAMS(1)): java.lang.Object"]
+    ]
+  },
+  "concat-pattern/library": {
+    "bodies": [
+      "Token.toString",
+      "Token.toString",
+      "Token.toString"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[<empty>.Token]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Token", "toString", "Signature(List(),java.lang.String)", "<empty>.Token", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[<empty>.Token]", "<empty>.Token", "<empty>.Token", "select"],
+      ["Main$package$.probe", "Token", "toString", "Signature(List(),java.lang.String)", "<empty>.Token", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["probe", "function", "$str"],
+      ["probe", "operator", "instanceof", "Token"],
+      ["probe", "method", "$as(ref, Token).toString"],
+      ["probe", "function", "$as"],
+      ["probe", "operator", "instanceof", "Token"],
+      ["probe", "method", "t.toString"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Token, TERMREFpkg(<empty>))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "isInstanceOf(TYPEPARAMS(1)): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Token, TERMREFpkg(<empty>))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "asInstanceOf(TYPEPARAMS(1)): java.lang.Object"]
+    ]
+  },
+  "declarations/interp": {
+    "source_lines": 16
+  },
+  "declarations/jvm": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [],
+    "selections": []
+  },
+  "declarations/lean": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [],
+    "selections": []
+  },
+  "declarations/library": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [],
+    "selections": []
+  },
+  "equals-overload/interp": {
+    "source_lines": 15
+  },
+  "equals-overload/jvm": {
+    "bodies": [
+      "Choices.toString(I)Ljava/lang/String;",
+      "Choices.equals(LChoices;)Z",
+      "Choices.equals(LChoices;)Z",
+      "Choices.$eq$eq(Ljava/lang/String;Ljava/lang/String;)Z"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Choices", "toString", "Signature(List(scala.Int),java.lang.String)", "<empty>.Choices", "[]", "(n: scala.Int)java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Choices", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "Choices", "equals", "Signature(List(Choices),scala.Boolean)", "<empty>.Choices", "[]", "(other: <empty>.Choices)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Choices", "equals", "Signature(List(Choices),scala.Boolean)", "<empty>.Choices", "[]", "(other: <empty>.Choices)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Choices", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Choices", "==", "Signature(List(java.lang.String, java.lang.String),scala.Boolean)", "<empty>.Choices", "[]", "(left: java.lang.String, right: java.lang.String)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Choices.toString:(I)Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Choices.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Choices.equals:(LChoices;)Z"],
+      ["Main$package$", "public void probe();", "checkcast", "class", "Choices"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Choices.equals:(LChoices;)Z"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "scala/runtime/jvm$package$.equal:(Ljava/lang/Object;Ljava/lang/Object;)Z"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Choices.$eq$eq:(Ljava/lang/String;Ljava/lang/String;)Z"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "==(java.lang.String, java.lang.String): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "toString(scala.Int): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "equals(Choices): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "equals(Choices): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "==(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "equals-overload/lean": {
+    "bodies": [
+      "Choices.toString$Int",
+      "Choices.equals$Choices",
+      "Choices.equals$Choices",
+      "Choices.$eq$eq"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Choices", "toString", "Signature(List(scala.Int),java.lang.String)", "<empty>.Choices", "[]", "(n: scala.Int)java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Choices", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "Choices", "equals", "Signature(List(Choices),scala.Boolean)", "<empty>.Choices", "[]", "(other: <empty>.Choices)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Choices", "equals", "Signature(List(Choices),scala.Boolean)", "<empty>.Choices", "[]", "(other: <empty>.Choices)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Choices", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Choices", "==", "Signature(List(java.lang.String, java.lang.String),scala.Boolean)", "<empty>.Choices", "[]", "(left: java.lang.String, right: java.lang.String)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["probe", "method", "x.toString$Int"],
+      ["probe", "function", "$toStr"],
+      ["probe", "method", "x.equals$Choices"],
+      ["probe", "method", "x.equals$Choices"],
+      ["probe", "function", "$eq"],
+      ["probe", "method", "x.$eq$eq"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "==(java.lang.String, java.lang.String): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "toString(scala.Int): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "equals(Choices): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "equals(Choices): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "==(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "equals-overload/library": {
+    "bodies": [
+      "Choices.toString$Int",
+      "Choices.equals$Choices",
+      "Choices.equals$Choices",
+      "Choices.$eq$eq"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Choices", "toString", "Signature(List(scala.Int),java.lang.String)", "<empty>.Choices", "[]", "(n: scala.Int)java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Choices", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "Choices", "equals", "Signature(List(Choices),scala.Boolean)", "<empty>.Choices", "[]", "(other: <empty>.Choices)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Choices", "equals", "Signature(List(Choices),scala.Boolean)", "<empty>.Choices", "[]", "(other: <empty>.Choices)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Choices", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Choices", "==", "Signature(List(java.lang.String, java.lang.String),scala.Boolean)", "<empty>.Choices", "[]", "(left: java.lang.String, right: java.lang.String)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["probe", "method", "x.toString$Int"],
+      ["probe", "function", "$toStr"],
+      ["probe", "method", "x.equals$Choices"],
+      ["probe", "method", "x.equals$Choices"],
+      ["probe", "function", "$eq"],
+      ["probe", "method", "x.$eq$eq"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "==(java.lang.String, java.lang.String): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "toString(scala.Int): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "equals(Choices): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "equals(Choices): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "==(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "exports/interp": {
+    "source_lines": null
+  },
+  "exports/jvm": {},
+  "exports/lean": {},
+  "exports/library": {},
+  "final-equality/interp": {
+    "source_lines": null
+  },
+  "final-equality/jvm": {},
+  "final-equality/lean": {},
+  "final-equality/library": {},
+  "final-hash/interp": {
+    "source_lines": null
+  },
+  "final-hash/jvm": {},
+  "final-hash/lean": {},
+  "final-hash/library": {},
+  "final-identity/interp": {
+    "source_lines": null
+  },
+  "final-identity/jvm": {},
+  "final-identity/lean": {},
+  "final-identity/library": {},
+  "final-synchronized/interp": {
+    "source_lines": null
+  },
+  "final-synchronized/jvm": {},
+  "final-synchronized/lean": {},
+  "final-synchronized/library": {},
+  "getclass-explicit/interp": {
+    "source_lines": null
+  },
+  "getclass-explicit/jvm": {},
+  "getclass-explicit/lean": {},
+  "getclass-explicit/library": {},
+  "getclass-narrow/interp": {
+    "source_lines": 3
+  },
+  "getclass-narrow/jvm": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.receiverClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"]
+    ],
+    "instructions": [
+      ["Main$package$", "public java.lang.Class receiverClass(java.lang.String);", "invokevirtual", "Method", "java/lang/String.getClass:()Ljava/lang/Class;"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "receiverClass", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"]
+    ]
+  },
+  "getclass-narrow/lean": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.receiverClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"]
+    ],
+    "instructions": [
+      ["receiverClass", "function", "$getClass"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "receiverClass", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"]
+    ]
+  },
+  "getclass-narrow/library": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.receiverClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"]
+    ],
+    "instructions": [
+      ["receiverClass", "function", "$getClass"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "receiverClass", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"]
+    ]
+  },
+  "getclass-types/interp": {
+    "source_lines": 43
+  },
+  "getclass-types/jvm": {
+    "bodies": [],
+    "instantiated": [
+      ["AbstractType.elementClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "AbstractType.this.Element", "[AbstractType.this.Element]", "()java.lang.Class[_ >: scala.Nothing <: AbstractType.this.Element]", "java.lang.Class[_ >: scala.Nothing <: AbstractType.this.Element]", "select"],
+      ["Meter.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Meter.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["SelfType.selfClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "SelfType", "[<empty>.SelfType]", "()java.lang.Class[_ >: scala.Nothing <: <empty>.SelfType]", "java.lang.Class[_ >: scala.Nothing <: <empty>.SelfType]", "select"],
+      ["Types$.literal", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Int", "[scala.Int]", "()java.lang.Class[_ >: scala.Nothing <: scala.Int]", "classOf[scala.Int]", "select"],
+      ["Types$.generic", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "A", "[A]", "()java.lang.Class[_ >: scala.Nothing <: A]", "java.lang.Class[_ >: scala.Nothing <: A]", "select"],
+      ["Types$.union", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Int | java.lang.String", "[scala.Int | java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: scala.Int | java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: scala.Int | java.lang.String]", "select"],
+      ["Types$.value", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "<empty>.Meter", "[<empty>.Meter]", "()java.lang.Class[_ >: scala.Nothing <: <empty>.Meter]", "java.lang.Class[_ >: scala.Nothing <: <empty>.Meter]", "select"],
+      ["Types$.cast", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"],
+      ["Types$.cast", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.String]", "java.lang.String", "java.lang.String", "select"],
+      ["Types$.intersection", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Product & java.io.Serializable", "[scala.Product & java.io.Serializable]", "()java.lang.Class[_ >: scala.Nothing <: scala.Product & java.io.Serializable]", "java.lang.Class[_ >: scala.Nothing <: scala.Product & java.io.Serializable]", "select"],
+      ["Types$.singleton", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"]
+    ],
+    "instructions": [
+      ["Meter", "public int hashCode();", "invokevirtual", "Method", "Meter$.hashCode$extension:(I)I"],
+      ["Meter", "public boolean equals(java.lang.Object);", "invokevirtual", "Method", "Meter$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Meter", "public static boolean equals$extension(int, java.lang.Object);", "invokevirtual", "Method", "Meter$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Meter", "public static int hashCode$extension(int);", "invokevirtual", "Method", "Meter$.hashCode$extension:(I)I"],
+      ["Meter$", "public final int hashCode$extension(int);", "invokestatic", "Method", "java/lang/Integer.hashCode:(I)I"],
+      ["Meter$", "public final boolean equals$extension(int, java.lang.Object);", "instanceof", "class", "Meter"],
+      ["Meter$", "public final boolean equals$extension(int, java.lang.Object);", "checkcast", "class", "Meter"],
+      ["Types$", "public java.lang.Class generic(java.lang.Object);", "invokevirtual", "Method", "java/lang/Object.getClass:()Ljava/lang/Class;"],
+      ["Types$", "public java.lang.Class union(java.lang.Object);", "invokevirtual", "Method", "java/lang/Object.getClass:()Ljava/lang/Class;"],
+      ["Types$", "public java.lang.Class value(int);", "invokevirtual", "Method", "Meter.getClass:()Ljava/lang/Class;"],
+      ["Types$", "public java.lang.Class cast(java.lang.Object);", "checkcast", "class", "java/lang/String"],
+      ["Types$", "public java.lang.Class cast(java.lang.Object);", "invokevirtual", "Method", "java/lang/String.getClass:()Ljava/lang/Class;"],
+      ["Types$", "public java.lang.Class intersection(java.io.Serializable);", "invokeinterface", "InterfaceMethod", "java/io/Serializable.getClass:()Ljava/lang/Class;"],
+      ["Types$", "public java.lang.Class singleton(java.lang.String);", "invokevirtual", "Method", "java/lang/String.getClass:()Ljava/lang/Class;"]
+    ],
+    "selections": [
+      ["AbstractType.tasty", "elementClass", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Meter.tasty", "hashCode", "TYPEREF(Int, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Meter.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["SelfType.tasty", "selfClass", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "literal", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "generic", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "union", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "value", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "cast", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "cast", "TYPEREF(Any, TERMREFpkg(scala))", "asInstanceOf(TYPEPARAMS(1)): java.lang.Object"],
+      ["Types.tasty", "intersection", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "singleton", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"]
+    ]
+  },
+  "getclass-types/lean": {
+    "bodies": [],
+    "instantiated": [
+      ["AbstractType.elementClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "AbstractType.this.Element", "[AbstractType.this.Element]", "()java.lang.Class[_ >: scala.Nothing <: AbstractType.this.Element]", "java.lang.Class[_ >: scala.Nothing <: AbstractType.this.Element]", "select"],
+      ["Meter.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Meter.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["SelfType.selfClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "SelfType", "[<empty>.SelfType]", "()java.lang.Class[_ >: scala.Nothing <: <empty>.SelfType]", "java.lang.Class[_ >: scala.Nothing <: <empty>.SelfType]", "select"],
+      ["Types$.literal", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Int", "[scala.Int]", "()java.lang.Class[_ >: scala.Nothing <: scala.Int]", "classOf[scala.Int]", "select"],
+      ["Types$.generic", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "A", "[A]", "()java.lang.Class[_ >: scala.Nothing <: A]", "java.lang.Class[_ >: scala.Nothing <: A]", "select"],
+      ["Types$.union", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Int | java.lang.String", "[scala.Int | java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: scala.Int | java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: scala.Int | java.lang.String]", "select"],
+      ["Types$.value", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "<empty>.Meter", "[<empty>.Meter]", "()java.lang.Class[_ >: scala.Nothing <: <empty>.Meter]", "java.lang.Class[_ >: scala.Nothing <: <empty>.Meter]", "select"],
+      ["Types$.cast", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"],
+      ["Types$.cast", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.String]", "java.lang.String", "java.lang.String", "select"],
+      ["Types$.intersection", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Product & java.io.Serializable", "[scala.Product & java.io.Serializable]", "()java.lang.Class[_ >: scala.Nothing <: scala.Product & java.io.Serializable]", "java.lang.Class[_ >: scala.Nothing <: scala.Product & java.io.Serializable]", "select"],
+      ["Types$.singleton", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"]
+    ],
+    "instructions": [
+      ["Meter.equals", "operator", "instanceof", "Meter"],
+      ["Meter.equals", "function", "$eq"],
+      ["Meter.hashCode", "function", "$hash"],
+      ["Types$M.generic", "function", "$getClass"],
+      ["Types$M.union", "function", "$getClass"],
+      ["Types$M.value", "function", "$getClass"],
+      ["Types$M.cast", "function", "$getClass"],
+      ["Types$M.cast", "function", "$asS"],
+      ["Types$M.singleton", "function", "$getClass"]
+    ],
+    "selections": [
+      ["AbstractType.tasty", "elementClass", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Meter.tasty", "hashCode", "TYPEREF(Int, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Meter.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["SelfType.tasty", "selfClass", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "literal", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "generic", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "union", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "value", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "cast", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "cast", "TYPEREF(Any, TERMREFpkg(scala))", "asInstanceOf(TYPEPARAMS(1)): java.lang.Object"],
+      ["Types.tasty", "intersection", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "singleton", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"]
+    ]
+  },
+  "getclass-types/library": {
+    "bodies": [],
+    "instantiated": [
+      ["AbstractType.elementClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "AbstractType.this.Element", "[AbstractType.this.Element]", "()java.lang.Class[_ >: scala.Nothing <: AbstractType.this.Element]", "java.lang.Class[_ >: scala.Nothing <: AbstractType.this.Element]", "select"],
+      ["Meter.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Meter.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["SelfType.selfClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "SelfType", "[<empty>.SelfType]", "()java.lang.Class[_ >: scala.Nothing <: <empty>.SelfType]", "java.lang.Class[_ >: scala.Nothing <: <empty>.SelfType]", "select"],
+      ["Types$.literal", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Int", "[scala.Int]", "()java.lang.Class[_ >: scala.Nothing <: scala.Int]", "classOf[scala.Int]", "select"],
+      ["Types$.generic", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "A", "[A]", "()java.lang.Class[_ >: scala.Nothing <: A]", "java.lang.Class[_ >: scala.Nothing <: A]", "select"],
+      ["Types$.union", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Int | java.lang.String", "[scala.Int | java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: scala.Int | java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: scala.Int | java.lang.String]", "select"],
+      ["Types$.value", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "<empty>.Meter", "[<empty>.Meter]", "()java.lang.Class[_ >: scala.Nothing <: <empty>.Meter]", "java.lang.Class[_ >: scala.Nothing <: <empty>.Meter]", "select"],
+      ["Types$.cast", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"],
+      ["Types$.cast", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.String]", "java.lang.String", "java.lang.String", "select"],
+      ["Types$.intersection", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Product & java.io.Serializable", "[scala.Product & java.io.Serializable]", "()java.lang.Class[_ >: scala.Nothing <: scala.Product & java.io.Serializable]", "java.lang.Class[_ >: scala.Nothing <: scala.Product & java.io.Serializable]", "select"],
+      ["Types$.singleton", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"]
+    ],
+    "instructions": [
+      ["Meter.equals", "operator", "instanceof", "Meter"],
+      ["Meter.equals", "function", "$eq"],
+      ["Meter.hashCode", "function", "$hash"],
+      ["Types$M.generic", "function", "$getClass"],
+      ["Types$M.union", "function", "$getClass"],
+      ["Types$M.value", "function", "$getClass"],
+      ["Types$M.cast", "function", "$getClass"],
+      ["Types$M.cast", "function", "$asS"],
+      ["Types$M.singleton", "function", "$getClass"]
+    ],
+    "selections": [
+      ["AbstractType.tasty", "elementClass", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Meter.tasty", "hashCode", "TYPEREF(Int, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Meter.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["SelfType.tasty", "selfClass", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "literal", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "generic", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "union", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "value", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "cast", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "cast", "TYPEREF(Any, TERMREFpkg(scala))", "asInstanceOf(TYPEPARAMS(1)): java.lang.Object"],
+      ["Types.tasty", "intersection", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"],
+      ["Types.tasty", "singleton", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"]
+    ]
+  },
+  "getclass-wide/interp": {
+    "source_lines": 3
+  },
+  "getclass-wide/jvm": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.receiverClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"]
+    ],
+    "instructions": [
+      ["Main$package$", "public java.lang.Class receiverClass(java.lang.String);", "invokevirtual", "Method", "java/lang/String.getClass:()Ljava/lang/Class;"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "receiverClass", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"]
+    ]
+  },
+  "getclass-wide/lean": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.receiverClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"]
+    ],
+    "instructions": [
+      ["receiverClass", "function", "$getClass"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "receiverClass", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"]
+    ]
+  },
+  "getclass-wide/library": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.receiverClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"]
+    ],
+    "instructions": [
+      ["receiverClass", "function", "$getClass"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "receiverClass", "TYPEREF(Any, TERMREFpkg(scala))", "getClass(TYPEPARAMS(1)): java.lang.Class"]
+    ]
+  },
+  "hash-extension/interp": {
+    "source_lines": 7
+  },
+  "hash-extension/jvm": {
+    "bodies": [
+      "Imported$.$hash$hash(Ljava/lang/Object;)I"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Imported$", "##", "Signature(List(java.lang.Object),scala.Int)", "<empty>.Imported", "[]", "(x: scala.Any)scala.Int", "scala.Int", "select"]
+    ],
+    "instructions": [
+      ["Imported", "public static int $hash$hash(java.lang.Object);", "invokevirtual", "Method", "Imported$.$hash$hash:(Ljava/lang/Object;)I"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Imported$.$hash$hash:(Ljava/lang/Object;)I"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(OBJECTCLASS(Imported), TERMREFpkg(<empty>))", "##(java.lang.Object): scala.Int"]
+    ]
+  },
+  "hash-extension/lean": {
+    "bodies": [
+      "Imported$M.$hash$hash"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Imported$", "##", "Signature(List(java.lang.Object),scala.Int)", "<empty>.Imported", "[]", "(x: scala.Any)scala.Int", "scala.Int", "select"]
+    ],
+    "instructions": [
+      ["probe", "method", "Imported$().$hash$hash"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(OBJECTCLASS(Imported), TERMREFpkg(<empty>))", "##(java.lang.Object): scala.Int"]
+    ]
+  },
+  "hash-extension/library": {
+    "bodies": [
+      "Imported$M.$hash$hash"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Imported$", "##", "Signature(List(java.lang.Object),scala.Int)", "<empty>.Imported", "[]", "(x: scala.Any)scala.Int", "scala.Int", "select"]
+    ],
+    "instructions": [
+      ["probe", "method", "Imported$().$hash$hash"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(OBJECTCLASS(Imported), TERMREFpkg(<empty>))", "##(java.lang.Object): scala.Int"]
+    ]
+  },
+  "identity/interp": {
+    "source_lines": 5
+  },
+  "identity/jvm": {
+    "bodies": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "if_acmpne"]
+    ],
+    "reader": {
+      "diagnostics": [["error", "Main.scala", 2, 11, ["undefined: 1.eq # -1: TermRef(ConstantType(Constant(1)),eq) at readTasty"]]],
+      "error": "",
+      "phase": "refused",
+      "status": 1,
+      "stdout": ""
+    },
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Object, TERMREFpkg(java.lang))", "ne(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Int, TERMREFpkg(scala))", "eq(scala.Int): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Object, TERMREFpkg(java.lang))", "eq(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "identity/lean": {
+    "bodies": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="]
+    ],
+    "reader": {
+      "diagnostics": [["error", "Main.scala", 2, 11, ["undefined: 1.eq # -1: TermRef(ConstantType(Constant(1)),eq) at readTasty"]]],
+      "error": "",
+      "phase": "refused",
+      "status": 1,
+      "stdout": ""
+    },
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Object, TERMREFpkg(java.lang))", "ne(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Int, TERMREFpkg(scala))", "eq(scala.Int): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Object, TERMREFpkg(java.lang))", "eq(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "identity/library": {
+    "bodies": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="]
+    ],
+    "reader": {
+      "diagnostics": [["error", "Main.scala", 2, 11, ["undefined: 1.eq # -1: TermRef(ConstantType(Constant(1)),eq) at readTasty"]]],
+      "error": "",
+      "phase": "refused",
+      "status": 1,
+      "stdout": ""
+    },
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Object, TERMREFpkg(java.lang))", "ne(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Int, TERMREFpkg(scala))", "eq(scala.Int): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Object, TERMREFpkg(java.lang))", "eq(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "internal-cast/interp": {
+    "source_lines": null
+  },
+  "internal-cast/jvm": {},
+  "internal-cast/lean": {},
+  "internal-cast/library": {},
+  "internal/interp": {
+    "source_lines": null
+  },
+  "internal/jvm": {},
+  "internal/lean": {},
+  "internal/library": {},
+  "java-parent/interp": {
+    "source_lines": 13
+  },
+  "java-parent/jvm": {
+    "bodies": [
+      "Child.toString()Ljava/lang/String;",
+      "Decorate.toString()Ljava/lang/String;",
+      "Child.Decorate$$super$toString()Ljava/lang/String;",
+      "Parent.toString()Ljava/lang/String;",
+      "Parent.equals(Ljava/lang/Object;)Z",
+      "Child.toString()Ljava/lang/String;",
+      "Decorate.toString()Ljava/lang/String;",
+      "Child.Decorate$$super$toString()Ljava/lang/String;",
+      "Parent.toString()Ljava/lang/String;",
+      "Parent.hashCode()I"
+    ],
+    "instantiated": [
+      ["Decorate.toString", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Decorate.this.super", "[]", "()java.lang.String", "java.lang.String", "super"],
+      ["Main$package$.probe", "Decorate", "toString", "Signature(List(),java.lang.String)", "<empty>.Child", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "Parent", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Child", "[]", "(x$0: <special-ops>.<FromJavaObject>)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.View", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "<empty>.View", "[]", "()scala.Int", "scala.Int", "select"]
+    ],
+    "instructions": [
+      ["Child", "public java.lang.String Decorate$$super$toString();", "invokespecial", "Method", "Parent.toString:()Ljava/lang/String;"],
+      ["Child", "public java.lang.String toString();", "invokespecial", "InterfaceMethod", "Decorate.toString:()Ljava/lang/String;"],
+      ["Decorate", "public default java.lang.String toString();", "invokeinterface", "InterfaceMethod", "Decorate.Decorate$$super$toString:()Ljava/lang/String;"],
+      ["Decorate", "public static java.lang.String toString$(Decorate);", "invokespecial", "InterfaceMethod", "Decorate.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Child.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Child.equals:(Ljava/lang/Object;)Z"],
+      ["Main$package$", "public void probe();", "invokeinterface", "InterfaceMethod", "View.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokeinterface", "InterfaceMethod", "View.hashCode:()I"]
+    ],
+    "selections": [
+      ["Decorate.tasty", "toString", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Main$package.tasty", "probe", "TYPEREF(Decorate, TERMREFpkg(<empty>))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Parent, TERMREFpkg(<empty>))", "equals(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"]
+    ]
+  },
+  "java-parent/lean": {},
+  "java-parent/library": {},
+  "lookup-hit/interp": {
+    "source_lines": 12
+  },
+  "lookup-hit/jvm": {
+    "bodies": [
+      "Hit.toString(I)Ljava/lang/String;",
+      "Hit.$eq$eq(Ljava/lang/String;Ljava/lang/String;)Z"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Hit", "toString", "Signature(List(scala.Int),java.lang.String)", "<empty>.Hit", "[]", "(number: scala.Int)java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Hit", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Hit", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Hit", "==", "Signature(List(java.lang.String, java.lang.String),scala.Boolean)", "<empty>.Hit", "[]", "(left: java.lang.String, right: java.lang.String)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Hit.toString:(I)Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Hit.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "scala/runtime/jvm$package$.equal:(Ljava/lang/Object;Ljava/lang/Object;)Z"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Hit.$eq$eq:(Ljava/lang/String;Ljava/lang/String;)Z"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Hit, TERMREFpkg(<empty>))", "==(java.lang.String, java.lang.String): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Hit, TERMREFpkg(<empty>))", "toString(scala.Int): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "==(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "lookup-hit/lean": {
+    "bodies": [
+      "Hit.toString$Int",
+      "Hit.$eq$eq"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Hit", "toString", "Signature(List(scala.Int),java.lang.String)", "<empty>.Hit", "[]", "(number: scala.Int)java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Hit", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Hit", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Hit", "==", "Signature(List(java.lang.String, java.lang.String),scala.Boolean)", "<empty>.Hit", "[]", "(left: java.lang.String, right: java.lang.String)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["probe", "method", "hit.toString$Int"],
+      ["probe", "function", "$toStr"],
+      ["probe", "function", "$eq"],
+      ["probe", "method", "hit.$eq$eq"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Hit, TERMREFpkg(<empty>))", "==(java.lang.String, java.lang.String): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Hit, TERMREFpkg(<empty>))", "toString(scala.Int): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "==(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "lookup-hit/library": {
+    "bodies": [
+      "Hit.toString$Int",
+      "Hit.$eq$eq"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Hit", "toString", "Signature(List(scala.Int),java.lang.String)", "<empty>.Hit", "[]", "(number: scala.Int)java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Hit", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Hit", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Hit", "==", "Signature(List(java.lang.String, java.lang.String),scala.Boolean)", "<empty>.Hit", "[]", "(left: java.lang.String, right: java.lang.String)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["probe", "method", "hit.toString$Int"],
+      ["probe", "function", "$toStr"],
+      ["probe", "function", "$eq"],
+      ["probe", "method", "hit.$eq$eq"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Hit, TERMREFpkg(<empty>))", "==(java.lang.String, java.lang.String): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Hit, TERMREFpkg(<empty>))", "toString(scala.Int): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "==(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "lookup-miss/interp": {
+    "source_lines": 7
+  },
+  "lookup-miss/jvm": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Plain", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Plain", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "!=", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Plain", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Plain.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Plain.equals:(Ljava/lang/Object;)Z"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "scala/runtime/jvm$package$.equal:(Ljava/lang/Object;Ljava/lang/Object;)Z"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "!=(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "equals(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "lookup-miss/lean": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Plain", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Plain", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "!=", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Plain", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["probe", "function", "$toStr"],
+      ["probe", "function", "$equals"],
+      ["probe", "function", "$eq"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "!=(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "equals(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "lookup-miss/library": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Plain", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Plain", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "!=", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Plain", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["probe", "function", "$toStr"],
+      ["probe", "function", "$equals"],
+      ["probe", "function", "$eq"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "!=(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "equals(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "missing-override/interp": {
+    "source_lines": null
+  },
+  "missing-override/jvm": {},
+  "missing-override/lean": {},
+  "missing-override/library": {},
+  "nullable-equality/interp": {
+    "source_lines": null
+  },
+  "nullable-equality/jvm": {},
+  "nullable-equality/lean": {},
+  "nullable-equality/library": {},
+  "operators/interp": {
+    "source_lines": 14
+  },
+  "operators/jvm": {
+    "bodies": [
+      "Choices.$eq$eq(LChoices;)Z",
+      "Choices.toString()Ljava/lang/String;"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Choices", "==", "Signature(List(Choices),scala.Boolean)", "<empty>.Choices", "[]", "(other: <empty>.Choices)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "scala.Any", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Choices.$eq$eq:(LChoices;)Z"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "scala/runtime/jvm$package$.equal:(Ljava/lang/Object;Ljava/lang/Object;)Z"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "==(Choices): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "==(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "operators/lean": {
+    "bodies": [
+      "Choices.$eq$eq",
+      "Choices.toString"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Choices", "==", "Signature(List(Choices),scala.Boolean)", "<empty>.Choices", "[]", "(other: <empty>.Choices)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "scala.Any", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["probe", "method", "ref.$eq$eq"],
+      ["probe", "function", "$eq"],
+      ["probe", "function", "$str"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "==(Choices): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "==(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "operators/library": {
+    "bodies": [
+      "Choices.$eq$eq",
+      "Choices.toString"
+    ],
+    "instantiated": [
+      ["Main$package$.probe", "Choices", "==", "Signature(List(Choices),scala.Boolean)", "<empty>.Choices", "[]", "(other: <empty>.Choices)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "scala.Any", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["probe", "method", "ref.$eq$eq"],
+      ["probe", "function", "$eq"],
+      ["probe", "function", "$str"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Choices, TERMREFpkg(<empty>))", "==(Choices): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "==(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "override-getclass/interp": {
+    "source_lines": null
+  },
+  "override-getclass/jvm": {},
+  "override-getclass/lean": {},
+  "override-getclass/library": {},
+  "pickle/new/1": {
+    "declarations": [
+      ["<init>", "Signature(List(),RootCalls$)", "Flags.Method", "()RootCalls"],
+      ["writeReplace", "Signature(List(),java.lang.Object)", "Flags.Method | Flags.Private | Flags.Synthetic", "()scala.AnyRef"],
+      ["hash", "Signature(List(java.lang.Object),scala.Int)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Int"],
+      ["identical", "Signature(List(java.lang.Object, java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(left: scala.AnyRef, right: scala.AnyRef)scala.Boolean"],
+      ["present", "Signature(List(java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(value: scala.AnyRef | scala.Null)scala.Boolean"],
+      ["text", "Signature(List(java.lang.Object),java.lang.String)", "Flags.Inline | Flags.Method", "(value: scala.Any)java.lang.String"],
+      ["stringTest", "Signature(List(java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Boolean"],
+      ["stringCast", "Signature(List(java.lang.Object),java.lang.String)", "Flags.Inline | Flags.Method", "(value: scala.Any)java.lang.String"]
+    ],
+    "selections": [
+      ["RootCalls$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Any", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["RootCalls$.stringTest", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[java.lang.String]", "scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.stringCast", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.String]", "java.lang.String", "java.lang.String", "select"]
+    ]
+  },
+  "pickle/new/8": {
+    "declarations": [
+      ["<init>", "Signature(List(),RootCalls$)", "Flags.Method", "()RootCalls"],
+      ["writeReplace", "Signature(List(),java.lang.Object)", "Flags.Method | Flags.Private | Flags.Synthetic", "()scala.AnyRef"],
+      ["hash", "Signature(List(java.lang.Object),scala.Int)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Int"],
+      ["identical", "Signature(List(java.lang.Object, java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(left: scala.AnyRef, right: scala.AnyRef)scala.Boolean"],
+      ["present", "Signature(List(java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(value: scala.AnyRef | scala.Null)scala.Boolean"],
+      ["text", "Signature(List(java.lang.Object),java.lang.String)", "Flags.Inline | Flags.Method", "(value: scala.Any)java.lang.String"],
+      ["stringTest", "Signature(List(java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Boolean"],
+      ["stringCast", "Signature(List(java.lang.Object),java.lang.String)", "Flags.Inline | Flags.Method", "(value: scala.Any)java.lang.String"]
+    ],
+    "selections": [
+      ["RootCalls$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Any", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["RootCalls$.stringTest", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[java.lang.String]", "scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.stringCast", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.String]", "java.lang.String", "java.lang.String", "select"]
+    ]
+  },
+  "pickle/old/1": {
+    "declarations": [
+      ["<init>", "Signature(List(),RootCalls$)", "Flags.Method", "()RootCalls"],
+      ["writeReplace", "Signature(List(),java.lang.Object)", "Flags.Method | Flags.Private | Flags.Synthetic", "()scala.AnyRef"],
+      ["hash", "Signature(List(java.lang.Object),scala.Int)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Int"],
+      ["identical", "Signature(List(java.lang.Object, java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(left: scala.AnyRef, right: scala.AnyRef)scala.Boolean"],
+      ["present", "Signature(List(java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(value: scala.AnyRef | scala.Null)scala.Boolean"],
+      ["text", "Signature(List(java.lang.Object),java.lang.String)", "Flags.Inline | Flags.Method", "(value: scala.Any)java.lang.String"],
+      ["stringTest", "Signature(List(java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Boolean"],
+      ["stringCast", "Signature(List(java.lang.Object),java.lang.String)", "Flags.Inline | Flags.Method", "(value: scala.Any)java.lang.String"]
+    ],
+    "selections": [
+      ["RootCalls$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Any", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["RootCalls$.stringTest", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[java.lang.String]", "scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.stringCast", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.String]", "java.lang.String", "java.lang.String", "select"]
+    ]
+  },
+  "pickle/old/8": {
+    "declarations": [
+      ["<init>", "Signature(List(),RootCalls$)", "Flags.Method", "()RootCalls"],
+      ["writeReplace", "Signature(List(),java.lang.Object)", "Flags.Method | Flags.Private | Flags.Synthetic", "()scala.AnyRef"],
+      ["hash", "Signature(List(java.lang.Object),scala.Int)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Int"],
+      ["identical", "Signature(List(java.lang.Object, java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(left: scala.AnyRef, right: scala.AnyRef)scala.Boolean"],
+      ["present", "Signature(List(java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(value: scala.AnyRef | scala.Null)scala.Boolean"],
+      ["text", "Signature(List(java.lang.Object),java.lang.String)", "Flags.Inline | Flags.Method", "(value: scala.Any)java.lang.String"],
+      ["stringTest", "Signature(List(java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Boolean"],
+      ["stringCast", "Signature(List(java.lang.Object),java.lang.String)", "Flags.Inline | Flags.Method", "(value: scala.Any)java.lang.String"]
+    ],
+    "selections": [
+      ["RootCalls$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Any", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["RootCalls$.stringTest", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[java.lang.String]", "scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.stringCast", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.String]", "java.lang.String", "java.lang.String", "select"]
+    ]
+  },
+  "pickle/scalac/1": {
+    "declarations": [
+      ["<init>", "Signature(List(),RootCalls$)", "Flags.Method | Flags.StableRealizable", "()RootCalls"],
+      ["writeReplace", "Signature(List(),java.lang.Object)", "Flags.Method | Flags.Private | Flags.Synthetic", "()scala.AnyRef"],
+      ["hash", "Signature(List(java.lang.Object),scala.Int)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Int"],
+      ["identical", "Signature(List(java.lang.Object, java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(left: scala.AnyRef, right: scala.AnyRef)scala.Boolean"],
+      ["present", "Signature(List(java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(value: scala.AnyRef | scala.Null)scala.Boolean"],
+      ["text", "Signature(List(java.lang.Object),java.lang.String)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Predef.String"],
+      ["stringTest", "Signature(List(java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Boolean"],
+      ["stringCast", "Signature(List(java.lang.Object),java.lang.String)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Predef.String"]
+    ],
+    "selections": [
+      ["RootCalls$.hash", "scala.Any", "##", "Signature(List(),)", "scala.Any", "[]", "scala.Int", "scala.Int", "select"],
+      ["RootCalls$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Any", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["RootCalls$.stringTest", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[scala.Predef.String]", "scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.stringCast", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Predef.String]", "scala.Predef.String", "scala.Predef.String", "select"]
+    ]
+  },
+  "pickle/scalac/8": {
+    "declarations": [
+      ["<init>", "Signature(List(),RootCalls$)", "Flags.Method | Flags.StableRealizable", "()RootCalls"],
+      ["writeReplace", "Signature(List(),java.lang.Object)", "Flags.Method | Flags.Private | Flags.Synthetic", "()scala.AnyRef"],
+      ["hash", "Signature(List(java.lang.Object),scala.Int)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Int"],
+      ["identical", "Signature(List(java.lang.Object, java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(left: scala.AnyRef, right: scala.AnyRef)scala.Boolean"],
+      ["present", "Signature(List(java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(value: scala.AnyRef | scala.Null)scala.Boolean"],
+      ["text", "Signature(List(java.lang.Object),java.lang.String)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Predef.String"],
+      ["stringTest", "Signature(List(java.lang.Object),scala.Boolean)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Boolean"],
+      ["stringCast", "Signature(List(java.lang.Object),java.lang.String)", "Flags.Inline | Flags.Method", "(value: scala.Any)scala.Predef.String"]
+    ],
+    "selections": [
+      ["RootCalls$.hash", "scala.Any", "##", "Signature(List(),)", "scala.Any", "[]", "scala.Int", "scala.Int", "select"],
+      ["RootCalls$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Any", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["RootCalls$.stringTest", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[scala.Predef.String]", "scala.Boolean", "scala.Boolean", "select"],
+      ["RootCalls$.stringCast", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Predef.String]", "scala.Predef.String", "scala.Predef.String", "select"]
+    ]
+  },
+  "product-controls/new/1/interp": {
+    "source_lines": 7
+  },
+  "product-controls/new/1/jvm": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "if_acmpne"],
+      ["Main$package$", "public void probe();", "if_acmpeq"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "java/lang/String"]
+    ],
+    "selections": []
+  },
+  "product-controls/new/1/lean": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-controls/new/1/library": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-controls/new/8/interp": {
+    "source_lines": 7
+  },
+  "product-controls/new/8/jvm": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "if_acmpne"],
+      ["Main$package$", "public void probe();", "if_acmpeq"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "java/lang/String"]
+    ],
+    "selections": []
+  },
+  "product-controls/new/8/lean": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-controls/new/8/library": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-controls/old/1/interp": {
+    "source_lines": 7
+  },
+  "product-controls/old/1/jvm": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "if_acmpne"],
+      ["Main$package$", "public void probe();", "if_acmpeq"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "java/lang/String"]
+    ],
+    "selections": []
+  },
+  "product-controls/old/1/lean": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-controls/old/1/library": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-controls/old/8/interp": {
+    "source_lines": 7
+  },
+  "product-controls/old/8/jvm": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "if_acmpne"],
+      ["Main$package$", "public void probe();", "if_acmpeq"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "java/lang/String"]
+    ],
+    "selections": []
+  },
+  "product-controls/old/8/lean": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-controls/old/8/library": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-controls/scalac/1/interp": {
+    "source_lines": 7
+  },
+  "product-controls/scalac/1/jvm": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "if_acmpne"],
+      ["Main$package$", "public void probe();", "if_acmpeq"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "java/lang/String"]
+    ],
+    "selections": []
+  },
+  "product-controls/scalac/1/lean": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-controls/scalac/1/library": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-controls/scalac/8/interp": {
+    "source_lines": 7
+  },
+  "product-controls/scalac/8/jvm": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "if_acmpne"],
+      ["Main$package$", "public void probe();", "if_acmpeq"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "java/lang/String"]
+    ],
+    "selections": []
+  },
+  "product-controls/scalac/8/lean": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-controls/scalac/8/library": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-hash/new/1/interp": {
+    "source_lines": null
+  },
+  "product-hash/new/1/jvm": {},
+  "product-hash/new/1/lean": {},
+  "product-hash/new/1/library": {},
+  "product-hash/new/8/interp": {
+    "source_lines": null
+  },
+  "product-hash/new/8/jvm": {},
+  "product-hash/new/8/lean": {},
+  "product-hash/new/8/library": {},
+  "product-hash/old/1/interp": {
+    "source_lines": null
+  },
+  "product-hash/old/1/jvm": {},
+  "product-hash/old/1/lean": {},
+  "product-hash/old/1/library": {},
+  "product-hash/old/8/interp": {
+    "source_lines": null
+  },
+  "product-hash/old/8/jvm": {},
+  "product-hash/old/8/lean": {},
+  "product-hash/old/8/library": {},
+  "product-hash/scalac/1/interp": {
+    "source_lines": 9
+  },
+  "product-hash/scalac/1/jvm": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "scala/runtime/jvm$package$.anyHash:(Ljava/lang/Object;)I"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "scala/runtime/jvm$package$.anyHash:(Ljava/lang/Object;)I"],
+      ["Main$package$", "public void probe();", "if_acmpne"],
+      ["Main$package$", "public void probe();", "if_acmpeq"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "java/lang/String"]
+    ],
+    "selections": []
+  },
+  "product-hash/scalac/1/lean": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "function", "$hash"],
+      ["probe", "function", "$hash"],
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-hash/scalac/1/library": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "function", "$hash"],
+      ["probe", "function", "$hash"],
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-hash/scalac/8/interp": {
+    "source_lines": 9
+  },
+  "product-hash/scalac/8/jvm": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "scala/runtime/jvm$package$.anyHash:(Ljava/lang/Object;)I"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "scala/runtime/jvm$package$.anyHash:(Ljava/lang/Object;)I"],
+      ["Main$package$", "public void probe();", "if_acmpne"],
+      ["Main$package$", "public void probe();", "if_acmpeq"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "java/lang/String"]
+    ],
+    "selections": []
+  },
+  "product-hash/scalac/8/lean": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "function", "$hash"],
+      ["probe", "function", "$hash"],
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "product-hash/scalac/8/library": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["probe", "function", "$hash"],
+      ["probe", "function", "$hash"],
+      ["probe", "operator", "==="],
+      ["probe", "operator", "!=="],
+      ["probe", "operator", "==="]
+    ],
+    "selections": []
+  },
+  "protected-clone/interp": {
+    "source_lines": null
+  },
+  "protected-clone/jvm": {},
+  "protected-clone/lean": {},
+  "protected-clone/library": {},
+  "protected-finalize/interp": {
+    "source_lines": null
+  },
+  "protected-finalize/jvm": {
+    "bodies": [],
+    "instantiated": [
+      ["Caller.invoke", "java.lang.Object", "finalize", "Signature(List(),scala.Unit)", "java.lang.Object", "[]", "()scala.Unit", "scala.Unit", "select"]
+    ],
+    "instructions": [
+      ["Caller", "public void invoke();", "invokevirtual", "Method", "java/lang/Object.finalize:()V"]
+    ],
+    "selections": [
+      ["Caller.tasty", "invoke", "TYPEREF(AnyRef, TERMREFpkg(scala))", "finalize(): scala.Unit"]
+    ]
+  },
+  "protected-finalize/lean": {},
+  "protected-finalize/library": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [],
+    "selections": []
+  },
+  "public-clone/interp": {
+    "source_lines": 10
+  },
+  "public-clone/jvm": {
+    "bodies": [
+      "Copy.clone()LCopy;"
+    ],
+    "instantiated": [
+      ["Main$package$._$copy", "Copy", "clone", "Signature(List(),Copy)", "<empty>.Copy", "[]", "()<empty>.Copy", "<empty>.Copy", "select"],
+      ["Main$package$.probe", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Copy", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["Copy", "public Copy clone();", "invokespecial", "Method", "java/lang/Object.clone:()Ljava/lang/Object;"],
+      ["Copy", "public Copy clone();", "checkcast", "class", "Copy"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Copy.clone:()LCopy;"],
+      ["Main$package$", "public void probe();", "if_acmpeq"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Object, TERMREFpkg(java.lang))", "ne(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Copy, TERMREFpkg(<empty>))", "clone(): Copy"]
+    ]
+  },
+  "public-clone/lean": {
+    "bodies": [
+      "Copy.clone"
+    ],
+    "instantiated": [
+      ["Main$package$._$copy", "Copy", "clone", "Signature(List(),Copy)", "<empty>.Copy", "[]", "()<empty>.Copy", "<empty>.Copy", "select"],
+      ["Main$package$.probe", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Copy", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["Copy.clone", "function", "$as"],
+      ["Copy.clone", "function", "$cloneObject"],
+      ["probe", "method", "original.clone"],
+      ["probe", "operator", "!=="]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Object, TERMREFpkg(java.lang))", "ne(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Copy, TERMREFpkg(<empty>))", "clone(): Copy"]
+    ]
+  },
+  "public-clone/library": {
+    "bodies": [
+      "Copy.clone"
+    ],
+    "instantiated": [
+      ["Main$package$._$copy", "Copy", "clone", "Signature(List(),Copy)", "<empty>.Copy", "[]", "()<empty>.Copy", "<empty>.Copy", "select"],
+      ["Main$package$.probe", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Copy", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["Copy.clone", "function", "$as"],
+      ["Copy.clone", "function", "$cloneObject"],
+      ["probe", "method", "original.clone"],
+      ["probe", "operator", "!=="]
+    ],
+    "selections": [
+      ["Main$package.tasty", "probe", "TYPEREF(Object, TERMREFpkg(java.lang))", "ne(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Copy, TERMREFpkg(<empty>))", "clone(): Copy"]
+    ]
+  },
+  "public-finalize/interp": {
+    "source_lines": null
+  },
+  "public-finalize/jvm": {},
+  "public-finalize/lean": {},
+  "public-finalize/library": {},
+  "shapes/interp": {
+    "source_lines": null
+  },
+  "shapes/jvm": {},
+  "shapes/lean": {},
+  "shapes/library": {},
+  "standins/8/interp": {
+    "source_lines": 11
+  },
+  "standins/8/jvm": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["Main$package$", "public int universalHash(java.lang.Object);", "invokevirtual", "Method", "scala/runtime/jvm$package$.anyHash:(Ljava/lang/Object;)I"],
+      ["Main$package$", "public boolean identical(java.lang.Object, java.lang.Object);", "if_acmpne"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "identical", "TYPEREF(Object, TERMREFpkg(java.lang))", "eq(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "present", "TYPEREF(Object, TERMREFpkg(java.lang))", "ne(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "standins/8/lean": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["universalHash", "function", "$hash"],
+      ["identical", "operator", "==="],
+      ["present", "operator", "!=="]
+    ],
+    "selections": [
+      ["Main$package.tasty", "identical", "TYPEREF(Object, TERMREFpkg(java.lang))", "eq(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "present", "TYPEREF(Object, TERMREFpkg(java.lang))", "ne(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "standins/8/library": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["universalHash", "function", "$hash"],
+      ["identical", "operator", "==="],
+      ["present", "operator", "!=="]
+    ],
+    "selections": [
+      ["Main$package.tasty", "identical", "TYPEREF(Object, TERMREFpkg(java.lang))", "eq(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "present", "TYPEREF(Object, TERMREFpkg(java.lang))", "ne(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "standins/interp": {
+    "source_lines": 11
+  },
+  "standins/jvm": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["Main$package$", "public int universalHash(java.lang.Object);", "invokevirtual", "Method", "scala/runtime/jvm$package$.anyHash:(Ljava/lang/Object;)I"],
+      ["Main$package$", "public boolean identical(java.lang.Object, java.lang.Object);", "if_acmpne"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "identical", "TYPEREF(Object, TERMREFpkg(java.lang))", "eq(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "present", "TYPEREF(Object, TERMREFpkg(java.lang))", "ne(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "standins/lean": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["universalHash", "function", "$hash"],
+      ["identical", "operator", "==="],
+      ["present", "operator", "!=="]
+    ],
+    "selections": [
+      ["Main$package.tasty", "identical", "TYPEREF(Object, TERMREFpkg(java.lang))", "eq(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "present", "TYPEREF(Object, TERMREFpkg(java.lang))", "ne(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "standins/library": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ],
+    "instructions": [
+      ["universalHash", "function", "$hash"],
+      ["identical", "operator", "==="],
+      ["present", "operator", "!=="]
+    ],
+    "selections": [
+      ["Main$package.tasty", "identical", "TYPEREF(Object, TERMREFpkg(java.lang))", "eq(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "present", "TYPEREF(Object, TERMREFpkg(java.lang))", "ne(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "strict/interp": {
+    "source_lines": null
+  },
+  "strict/jvm": {},
+  "strict/lean": {},
+  "strict/library": {},
+  "structural/interp": {
+    "source_lines": 12
+  },
+  "structural/jvm": {
+    "bodies": [
+      "Marked.toString()Ljava/lang/String;",
+      "Marked.hashCode()I"
+    ],
+    "instantiated": [
+      ["Main$package$.through", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.String]", "java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.through", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Int]", "scala.Int", "scala.Int", "select"]
+    ],
+    "instructions": [
+      ["Main$package$", "public java.lang.String through(java.lang.Object);", "checkcast", "class", "scala/collection/immutable/Seq"],
+      ["Main$package$", "public java.lang.String through(java.lang.Object);", "checkcast", "class", "scala/collection/immutable/Seq"],
+      ["Main$package$", "public java.lang.String through(java.lang.Object);", "invokeinterface", "InterfaceMethod", "scala/reflect/Selectable.applyDynamic:(Ljava/lang/String;Lscala/collection/immutable/Seq;Lscala/collection/immutable/Seq;)Ljava/lang/Object;", "toString"],
+      ["Main$package$", "public java.lang.String through(java.lang.Object);", "checkcast", "class", "java/lang/String"],
+      ["Main$package$", "public java.lang.String through(java.lang.Object);", "checkcast", "class", "scala/collection/immutable/Seq"],
+      ["Main$package$", "public java.lang.String through(java.lang.Object);", "checkcast", "class", "scala/collection/immutable/Seq"],
+      ["Main$package$", "public java.lang.String through(java.lang.Object);", "invokeinterface", "InterfaceMethod", "scala/reflect/Selectable.applyDynamic:(Ljava/lang/String;Lscala/collection/immutable/Seq;Lscala/collection/immutable/Seq;)Ljava/lang/Object;", "hashCode"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "through", "TYPEREF(Any, TERMREFpkg(scala))", "$asInstanceOf$(TYPEPARAMS(1)): java.lang.Object"],
+      ["Main$package.tasty", "through", "TYPEREF(Any, TERMREFpkg(scala))", "$asInstanceOf$(TYPEPARAMS(1)): java.lang.Object"]
+    ]
+  },
+  "structural/lean": {
+    "bodies": [
+      "Marked.toString$$r",
+      "Marked.toString",
+      "Marked.hashCode$$r",
+      "Marked.hashCode"
+    ],
+    "instantiated": [],
+    "instructions": [
+      ["Marked.toString$$r", "method", "this.toString"],
+      ["Marked.hashCode$$r", "method", "this.hashCode"]
+    ],
+    "selections": []
+  },
+  "structural/library": {
+    "bodies": [],
+    "instantiated": [
+      ["Main$package$.through", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.String]", "java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.through", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Int]", "scala.Int", "scala.Int", "select"]
+    ],
+    "instructions": [
+      ["through", "reflective", "Selectable$().reflectiveSelectable(ref).applyDynamic", "toString"],
+      ["through", "reflective", "Selectable$().reflectiveSelectable(ref).applyDynamic", "hashCode"]
+    ],
+    "selections": [
+      ["Main$package.tasty", "through", "TYPEREF(Any, TERMREFpkg(scala))", "$asInstanceOf$(TYPEPARAMS(1)): java.lang.Object"],
+      ["Main$package.tasty", "through", "TYPEREF(Any, TERMREFpkg(scala))", "$asInstanceOf$(TYPEPARAMS(1)): java.lang.Object"]
+    ]
+  },
+  "super-call/interp": {
+    "source_lines": 15
+  },
+  "super-call/jvm": {
+    "bodies": [
+      "Child.toString()Ljava/lang/String;",
+      "Decorate.toString()Ljava/lang/String;",
+      "Child.Decorate$$super$toString()Ljava/lang/String;",
+      "Parent.toString()Ljava/lang/String;",
+      "Parent.equals(Ljava/lang/Object;)Z",
+      "Count.hashCode()I",
+      "Count$.hashCode$extension(I)I"
+    ],
+    "instantiated": [
+      ["Count.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Count.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Decorate.toString", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Decorate.this.super", "[]", "()java.lang.String", "java.lang.String", "super"],
+      ["Main$package$.probe", "Decorate", "toString", "Signature(List(),java.lang.String)", "<empty>.Child", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "Parent", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Child", "[]", "(other: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "Count", "[]", "()scala.Int", "scala.Int", "select"]
+    ],
+    "instructions": [
+      ["Child", "public java.lang.String Decorate$$super$toString();", "invokespecial", "Method", "Parent.toString:()Ljava/lang/String;"],
+      ["Child", "public java.lang.String toString();", "invokespecial", "InterfaceMethod", "Decorate.toString:()Ljava/lang/String;"],
+      ["Count", "public int hashCode();", "invokevirtual", "Method", "Count$.hashCode$extension:(I)I"],
+      ["Count", "public boolean equals(java.lang.Object);", "invokevirtual", "Method", "Count$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Count", "public static boolean equals$extension(int, java.lang.Object);", "invokevirtual", "Method", "Count$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Count", "public static int hashCode$extension(int);", "invokevirtual", "Method", "Count$.hashCode$extension:(I)I"],
+      ["Count$", "public final int hashCode$extension(int);", "invokestatic", "Method", "java/lang/Integer.hashCode:(I)I"],
+      ["Count$", "public final boolean equals$extension(int, java.lang.Object);", "instanceof", "class", "Count"],
+      ["Count$", "public final boolean equals$extension(int, java.lang.Object);", "checkcast", "class", "Count"],
+      ["Decorate", "public default java.lang.String toString();", "invokeinterface", "InterfaceMethod", "Decorate.Decorate$$super$toString:()Ljava/lang/String;"],
+      ["Decorate", "public static java.lang.String toString$(Decorate);", "invokespecial", "InterfaceMethod", "Decorate.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Child.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Child.equals:(Ljava/lang/Object;)Z"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Count.hashCode:()I"]
+    ],
+    "selections": [
+      ["Count.tasty", "hashCode", "TYPEREF(Int, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Count.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["Decorate.tasty", "toString", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Main$package.tasty", "probe", "TYPEREF(Decorate, TERMREFpkg(<empty>))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Parent, TERMREFpkg(<empty>))", "equals(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "super-call/lean": {
+    "bodies": [
+      "Decorate.toString",
+      "Child.toString$super2",
+      "Parent.toString",
+      "Parent.equals",
+      "Count.hashCode"
+    ],
+    "instantiated": [
+      ["Count.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Count.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Decorate.toString", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Decorate.this.super", "[]", "()java.lang.String", "java.lang.String", "super"],
+      ["Main$package$.probe", "Decorate", "toString", "Signature(List(),java.lang.String)", "<empty>.Child", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "Parent", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Child", "[]", "(other: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "Count", "[]", "()scala.Int", "scala.Int", "select"]
+    ],
+    "instructions": [
+      ["Decorate.toString", "method", "this.toString$super2"],
+      ["Child.toString$super2", "method", "super.toString"],
+      ["Count.equals", "operator", "instanceof", "Count"],
+      ["Count.equals", "function", "$eq"],
+      ["Count.hashCode", "function", "$hash"],
+      ["probe", "method", "child.toString"],
+      ["probe", "method", "child.equals"],
+      ["probe", "function", "$hashCode"]
+    ],
+    "selections": [
+      ["Count.tasty", "hashCode", "TYPEREF(Int, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Count.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["Decorate.tasty", "toString", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Main$package.tasty", "probe", "TYPEREF(Decorate, TERMREFpkg(<empty>))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Parent, TERMREFpkg(<empty>))", "equals(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "super-call/library": {
+    "bodies": [
+      "Decorate.toString",
+      "Child.toString$super2",
+      "Parent.toString",
+      "Parent.equals",
+      "Count.hashCode"
+    ],
+    "instantiated": [
+      ["Count.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Count.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Decorate.toString", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Decorate.this.super", "[]", "()java.lang.String", "java.lang.String", "super"],
+      ["Main$package$.probe", "Decorate", "toString", "Signature(List(),java.lang.String)", "<empty>.Child", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "Parent", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Child", "[]", "(other: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "Count", "[]", "()scala.Int", "scala.Int", "select"]
+    ],
+    "instructions": [
+      ["Decorate.toString", "method", "this.toString$super2"],
+      ["Child.toString$super2", "method", "super.toString"],
+      ["Count.equals", "operator", "instanceof", "Count"],
+      ["Count.equals", "function", "$eq"],
+      ["Count.hashCode", "function", "$hash"],
+      ["probe", "method", "child.toString"],
+      ["probe", "method", "child.equals"],
+      ["probe", "function", "$hashCode"]
+    ],
+    "selections": [
+      ["Count.tasty", "hashCode", "TYPEREF(Int, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Count.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["Decorate.tasty", "toString", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Main$package.tasty", "probe", "TYPEREF(Decorate, TERMREFpkg(<empty>))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Parent, TERMREFpkg(<empty>))", "equals(java.lang.Object): scala.Boolean"]
+    ]
+  },
+  "synthesis/interp": {
+    "source_lines": 26
+  },
+  "synthesis/jvm": {
+    "bodies": [
+      "Point.toString()Ljava/lang/String;",
+      "Point.equals(Ljava/lang/Object;)Z",
+      "Color$Blue$V.toString()Ljava/lang/String;",
+      "Meter.hashCode()I",
+      "Meter$.hashCode$extension(I)I",
+      "Copy.clone()LCopy;"
+    ],
+    "instantiated": [
+      ["Color$.values", "scala.Array", "clone", "Signature(List(),java.lang.Object)", "scala.Array[<empty>.Color]", "[]", "()scala.Array[<empty>.Color]", "scala.Array[<empty>.Color]", "select"],
+      ["Color$._$$anon.hashCode", "java.lang.String", "hashCode", "Signature(List(),scala.Int)", "java.lang.String", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Color$.fromOrdinal", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Point", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Point", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Color", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "Meter", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Token.Id", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "<empty>.Copy", "[<empty>.Copy]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Copy", "clone", "Signature(List(),Copy)", "Copy", "[]", "()<empty>.Copy", "<empty>.Copy", "select"],
+      ["Main$package$.probe", "scala.Array", "clone", "Signature(List(),java.lang.Object)", "scala.Array[scala.Int]", "[]", "()scala.Array[scala.Int]", "scala.Array[scala.Int]", "select"],
+      ["Meter.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Meter.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.equals", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "Point", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.equals", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.Object]", "java.lang.Object", "java.lang.Object", "select"],
+      ["Point.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.canEqual", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[<empty>.Point @scala.unchecked]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Point.productElement", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Point.productElementName", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Point$._$x$1", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Int]", "scala.Int", "scala.Int", "select"],
+      ["Text.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Text", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Token$.inside", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Token.Id", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["Color$", "public int ordinal(java.lang.Object);", "checkcast", "class", "Color"],
+      ["Color$", "public Color fromOrdinal(int);", "invokevirtual", "Method", "java/lang/Integer.toString:()Ljava/lang/String;"],
+      ["Color$", "public Color[] values();", "invokevirtual", "Method", "\"[LColor;\".clone:()Ljava/lang/Object;"],
+      ["Color$", "public Color[] values();", "checkcast", "class", "\"[LColor;\""],
+      ["Color$", "public Color valueOf(java.lang.String);", "invokevirtual", "Method", "java/lang/Object.equals:(Ljava/lang/Object;)Z"],
+      ["Color$", "public Color valueOf(java.lang.String);", "invokevirtual", "Method", "java/lang/Object.equals:(Ljava/lang/Object;)Z"],
+      ["Color$Blue$V", "public boolean canEqual(java.lang.Object);", "instanceof", "class", "Color$Blue$V"],
+      ["Color$Blue$V", "public int hashCode();", "invokevirtual", "Method", "java/lang/String.hashCode:()I"],
+      ["Color$Green$V", "public boolean canEqual(java.lang.Object);", "instanceof", "class", "Color$Green$V"],
+      ["Color$Green$V", "public int hashCode();", "invokevirtual", "Method", "java/lang/String.hashCode:()I"],
+      ["Copy", "public Copy clone();", "invokespecial", "Method", "java/lang/Object.clone:()Ljava/lang/Object;"],
+      ["Copy", "public Copy clone();", "checkcast", "class", "Copy"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Point.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "scala/runtime/jvm$package$.equal:(Ljava/lang/Object;Ljava/lang/Object;)Z"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Color.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Meter.hashCode:()I"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Copy.clone:()LCopy;"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "Copy"],
+      ["Main$package$", "public void probe();", "checkcast", "class", "scala/collection/immutable/Seq"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "\"[I\".clone:()Ljava/lang/Object;"],
+      ["Main$package$", "public void probe();", "checkcast", "class", "\"[I\""],
+      ["Meter", "public int hashCode();", "invokevirtual", "Method", "Meter$.hashCode$extension:(I)I"],
+      ["Meter", "public boolean equals(java.lang.Object);", "invokevirtual", "Method", "Meter$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Meter", "public static boolean equals$extension(int, java.lang.Object);", "invokevirtual", "Method", "Meter$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Meter", "public static int hashCode$extension(int);", "invokevirtual", "Method", "Meter$.hashCode$extension:(I)I"],
+      ["Meter$", "public final int hashCode$extension(int);", "invokestatic", "Method", "java/lang/Integer.hashCode:(I)I"],
+      ["Meter$", "public final boolean equals$extension(int, java.lang.Object);", "instanceof", "class", "Meter"],
+      ["Meter$", "public final boolean equals$extension(int, java.lang.Object);", "checkcast", "class", "Meter"],
+      ["Point", "public boolean canEqual(java.lang.Object);", "instanceof", "class", "Point"],
+      ["Point", "public java.lang.String toString();", "invokestatic", "Method", "scala/runtime/ScalaRunTime._toString:(Lscala/Product;)Ljava/lang/String;"],
+      ["Point", "public int hashCode();", "invokevirtual", "Method", "java/lang/String.hashCode:()I"],
+      ["Point", "public int hashCode();", "invokevirtual", "Method", "scala/runtime/jvm$package$.mix:(II)I"],
+      ["Point", "public int hashCode();", "invokevirtual", "Method", "scala/runtime/jvm$package$.anyHash:(Ljava/lang/Object;)I"],
+      ["Point", "public int hashCode();", "invokevirtual", "Method", "scala/runtime/jvm$package$.mix:(II)I"],
+      ["Point", "public int hashCode();", "invokevirtual", "Method", "scala/runtime/jvm$package$.finalizeHash:(II)I"],
+      ["Point", "public boolean equals(java.lang.Object);", "if_acmpeq"],
+      ["Point", "public boolean equals(java.lang.Object);", "instanceof", "class", "Point"],
+      ["Point", "public boolean equals(java.lang.Object);", "checkcast", "class", "Point"],
+      ["Point$", "public final scala.CanEqual derived$CanEqual();", "instanceof", "class", "scala/CanEqual"],
+      ["Point$", "public final scala.CanEqual derived$CanEqual();", "checkcast", "class", "scala/CanEqual"],
+      ["Point$", "public final scala.CanEqual derived$CanEqual();", "if_acmpne"],
+      ["Point$", "public final scala.CanEqual derived$CanEqual();", "checkcast", "class", "scala/CanEqual"],
+      ["Point$", "public final scala.CanEqual derived$CanEqual();", "checkcast", "class", "scala/CanEqual"],
+      ["Point$", "private java.lang.Object derived$CanEqual$lzyINIT1();", "checkcast", "class", "scala/CanEqual"],
+      ["Point$", "private java.lang.Object derived$CanEqual$lzyINIT1();", "checkcast", "class", "scala/runtime/LazyVals$Waiting"],
+      ["Point$", "private java.lang.Object derived$CanEqual$lzyINIT1();", "checkcast", "class", "scala/runtime/LazyVals$Waiting"],
+      ["Point$", "private java.lang.Object derived$CanEqual$lzyINIT1();", "instanceof", "class", "scala/runtime/LazyVals$LazyValControlState"],
+      ["Point$", "private java.lang.Object derived$CanEqual$lzyINIT1();", "if_acmpne"],
+      ["Point$", "private java.lang.Object derived$CanEqual$lzyINIT1();", "instanceof", "class", "scala/runtime/LazyVals$Waiting"],
+      ["Point$", "private java.lang.Object derived$CanEqual$lzyINIT1();", "checkcast", "class", "scala/runtime/LazyVals$Waiting"],
+      ["Text", "public default java.lang.String text();", "invokeinterface", "InterfaceMethod", "Text.toString:()Ljava/lang/String;"]
+    ],
+    "selections": [
+      ["Color.tasty", "values", "APPLIEDtype(TYPEREF(Array, TERMREFpkg(scala)), TYPEREFsymbol(Color))", "clone(): java.lang.Object"],
+      ["Color.tasty", "hashCode", "TYPEREF(String, TERMREFpkg(java.lang))", "hashCode(): scala.Int"],
+      ["Color.tasty", "fromOrdinal", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Array, TERMREFpkg(scala))", "clone(): java.lang.Object"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "==(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "isInstanceOf(TYPEPARAMS(1)): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Copy, TERMREFpkg(<empty>))", "clone(): Copy"],
+      ["Meter.tasty", "hashCode", "TYPEREF(Int, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Meter.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["Point.tasty", "equals", "TYPEREF(Object, TERMREFpkg(java.lang))", "eq(java.lang.Object): scala.Boolean"],
+      ["Point.tasty", "equals", "TYPEREF(Any, TERMREFpkg(scala))", "$asInstanceOf$(TYPEPARAMS(1)): java.lang.Object"],
+      ["Point.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["Point.tasty", "canEqual", "TYPEREF(Any, TERMREFpkg(scala))", "isInstanceOf(TYPEPARAMS(1)): scala.Boolean"],
+      ["Point.tasty", "productElement", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Point.tasty", "productElementName", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Point.tasty", "fromProduct", "TYPEREF(Any, TERMREFpkg(scala))", "$asInstanceOf$(TYPEPARAMS(1)): java.lang.Object"],
+      ["Text.tasty", "text", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Token.tasty", "inside", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"]
+    ]
+  },
+  "synthesis/lean": {
+    "bodies": [
+      "Meter.hashCode",
+      "Copy.clone"
+    ],
+    "instantiated": [
+      ["Color$.values", "scala.Array", "clone", "Signature(List(),java.lang.Object)", "scala.Array[<empty>.Color]", "[]", "()scala.Array[<empty>.Color]", "scala.Array[<empty>.Color]", "select"],
+      ["Color$._$$anon.hashCode", "java.lang.String", "hashCode", "Signature(List(),scala.Int)", "java.lang.String", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Color$.fromOrdinal", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Point", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Point", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Color", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "Meter", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Token.Id", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "<empty>.Copy", "[<empty>.Copy]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Copy", "clone", "Signature(List(),Copy)", "Copy", "[]", "()<empty>.Copy", "<empty>.Copy", "select"],
+      ["Main$package$.probe", "scala.Array", "clone", "Signature(List(),java.lang.Object)", "scala.Array[scala.Int]", "[]", "()scala.Array[scala.Int]", "scala.Array[scala.Int]", "select"],
+      ["Meter.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Meter.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.equals", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "Point", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.equals", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.Object]", "java.lang.Object", "java.lang.Object", "select"],
+      ["Point.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.canEqual", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[<empty>.Point @scala.unchecked]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Point.productElement", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Point.productElementName", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Point$._$x$1", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Int]", "scala.Int", "scala.Int", "select"],
+      ["Text.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Text", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Token$.inside", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Token.Id", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["Meter.equals", "operator", "instanceof", "Meter"],
+      ["Meter.equals", "function", "$eq"],
+      ["Meter.hashCode", "function", "$hash"],
+      ["Copy.clone", "function", "$as"],
+      ["Copy.clone", "function", "$cloneObject"],
+      ["probe", "function", "$toStr"],
+      ["probe", "function", "$eq"],
+      ["probe", "function", "$toStr"],
+      ["probe", "function", "$hashCode"],
+      ["probe", "function", "$toStr"],
+      ["probe", "operator", "instanceof", "Copy"],
+      ["probe", "method", "new Copy().clone"]
+    ],
+    "selections": [
+      ["Color.tasty", "values", "APPLIEDtype(TYPEREF(Array, TERMREFpkg(scala)), TYPEREFsymbol(Color))", "clone(): java.lang.Object"],
+      ["Color.tasty", "hashCode", "TYPEREF(String, TERMREFpkg(java.lang))", "hashCode(): scala.Int"],
+      ["Color.tasty", "fromOrdinal", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Array, TERMREFpkg(scala))", "clone(): java.lang.Object"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "==(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "isInstanceOf(TYPEPARAMS(1)): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Copy, TERMREFpkg(<empty>))", "clone(): Copy"],
+      ["Meter.tasty", "hashCode", "TYPEREF(Int, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Meter.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["Point.tasty", "equals", "TYPEREF(Object, TERMREFpkg(java.lang))", "eq(java.lang.Object): scala.Boolean"],
+      ["Point.tasty", "equals", "TYPEREF(Any, TERMREFpkg(scala))", "$asInstanceOf$(TYPEPARAMS(1)): java.lang.Object"],
+      ["Point.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["Point.tasty", "canEqual", "TYPEREF(Any, TERMREFpkg(scala))", "isInstanceOf(TYPEPARAMS(1)): scala.Boolean"],
+      ["Point.tasty", "productElement", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Point.tasty", "productElementName", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Point.tasty", "fromProduct", "TYPEREF(Any, TERMREFpkg(scala))", "$asInstanceOf$(TYPEPARAMS(1)): java.lang.Object"],
+      ["Text.tasty", "text", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Token.tasty", "inside", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"]
+    ]
+  },
+  "synthesis/library": {
+    "bodies": [
+      "Meter.hashCode",
+      "Copy.clone"
+    ],
+    "instantiated": [
+      ["Color$.values", "scala.Array", "clone", "Signature(List(),java.lang.Object)", "scala.Array[<empty>.Color]", "[]", "()scala.Array[<empty>.Color]", "scala.Array[<empty>.Color]", "select"],
+      ["Color$._$$anon.hashCode", "java.lang.String", "hashCode", "Signature(List(),scala.Int)", "java.lang.String", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Color$.fromOrdinal", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Point", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "<empty>.Point", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Color", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "Meter", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Token.Id", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "<empty>.Copy", "[<empty>.Copy]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Copy", "clone", "Signature(List(),Copy)", "Copy", "[]", "()<empty>.Copy", "<empty>.Copy", "select"],
+      ["Main$package$.probe", "scala.Array", "clone", "Signature(List(),java.lang.Object)", "scala.Array[scala.Int]", "[]", "()scala.Array[scala.Int]", "scala.Array[scala.Int]", "select"],
+      ["Meter.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Meter.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.equals", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "Point", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.equals", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.Object]", "java.lang.Object", "java.lang.Object", "select"],
+      ["Point.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.canEqual", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[<empty>.Point @scala.unchecked]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Point.productElement", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Point.productElementName", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Point$._$x$1", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Int]", "scala.Int", "scala.Int", "select"],
+      ["Text.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Text", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Token$.inside", "scala.Any", "toString", "Signature(List(),java.lang.String)", "<empty>.Token.Id", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["Meter.equals", "operator", "instanceof", "Meter"],
+      ["Meter.equals", "function", "$eq"],
+      ["Meter.hashCode", "function", "$hash"],
+      ["Copy.clone", "function", "$as"],
+      ["Copy.clone", "function", "$cloneObject"],
+      ["probe", "function", "$toStr"],
+      ["probe", "function", "$eq"],
+      ["probe", "function", "$toStr"],
+      ["probe", "function", "$hashCode"],
+      ["probe", "function", "$toStr"],
+      ["probe", "operator", "instanceof", "Copy"],
+      ["probe", "method", "new Copy().clone"]
+    ],
+    "selections": [
+      ["Color.tasty", "values", "APPLIEDtype(TYPEREF(Array, TERMREFpkg(scala)), TYPEREFsymbol(Color))", "clone(): java.lang.Object"],
+      ["Color.tasty", "hashCode", "TYPEREF(String, TERMREFpkg(java.lang))", "hashCode(): scala.Int"],
+      ["Color.tasty", "fromOrdinal", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Array, TERMREFpkg(scala))", "clone(): java.lang.Object"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "==(java.lang.Object): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Main$package.tasty", "probe", "TYPEREF(Any, TERMREFpkg(scala))", "isInstanceOf(TYPEPARAMS(1)): scala.Boolean"],
+      ["Main$package.tasty", "probe", "TYPEREF(Copy, TERMREFpkg(<empty>))", "clone(): Copy"],
+      ["Meter.tasty", "hashCode", "TYPEREF(Int, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Meter.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["Point.tasty", "equals", "TYPEREF(Object, TERMREFpkg(java.lang))", "eq(java.lang.Object): scala.Boolean"],
+      ["Point.tasty", "equals", "TYPEREF(Any, TERMREFpkg(scala))", "$asInstanceOf$(TYPEPARAMS(1)): java.lang.Object"],
+      ["Point.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["Point.tasty", "canEqual", "TYPEREF(Any, TERMREFpkg(scala))", "isInstanceOf(TYPEPARAMS(1)): scala.Boolean"],
+      ["Point.tasty", "productElement", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Point.tasty", "productElementName", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Point.tasty", "fromProduct", "TYPEREF(Any, TERMREFpkg(scala))", "$asInstanceOf$(TYPEPARAMS(1)): java.lang.Object"],
+      ["Text.tasty", "text", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"],
+      ["Token.tasty", "inside", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"]
+    ]
+  },
+  "universal-trait/interp": {
+    "source_lines": 6
+  },
+  "universal-trait/jvm": {
+    "bodies": [
+      "Label.toString()Ljava/lang/String;",
+      "Label$.toString$extension(I)Ljava/lang/String;"
+    ],
+    "instantiated": [
+      ["Label.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Label.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Text.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Text", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["Label", "public java.lang.String toString();", "invokevirtual", "Method", "Label$.toString$extension:(I)Ljava/lang/String;"],
+      ["Label", "public int hashCode();", "invokevirtual", "Method", "Label$.hashCode$extension:(I)I"],
+      ["Label", "public boolean equals(java.lang.Object);", "invokevirtual", "Method", "Label$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Label", "public static boolean equals$extension(int, java.lang.Object);", "invokevirtual", "Method", "Label$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Label", "public static int hashCode$extension(int);", "invokevirtual", "Method", "Label$.hashCode$extension:(I)I"],
+      ["Label", "public static java.lang.String toString$extension(int);", "invokevirtual", "Method", "Label$.toString$extension:(I)Ljava/lang/String;"],
+      ["Label$", "public final int hashCode$extension(int);", "invokestatic", "Method", "java/lang/Integer.hashCode:(I)I"],
+      ["Label$", "public final boolean equals$extension(int, java.lang.Object);", "instanceof", "class", "Label"],
+      ["Label$", "public final boolean equals$extension(int, java.lang.Object);", "checkcast", "class", "Label"],
+      ["Text", "public default java.lang.String text();", "invokeinterface", "InterfaceMethod", "Text.toString:()Ljava/lang/String;"]
+    ],
+    "selections": [
+      ["Label.tasty", "hashCode", "TYPEREF(Int, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Label.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["Text.tasty", "text", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"]
+    ]
+  },
+  "universal-trait/lean": {
+    "bodies": [
+      "Label.toString"
+    ],
+    "instantiated": [
+      ["Label.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Label.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Text.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Text", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["Text.text", "function", "$toStr"],
+      ["Label.equals", "operator", "instanceof", "Label"],
+      ["Label.equals", "function", "$eq"],
+      ["Label.hashCode", "function", "$hash"]
+    ],
+    "selections": [
+      ["Label.tasty", "hashCode", "TYPEREF(Int, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Label.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["Text.tasty", "text", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"]
+    ]
+  },
+  "universal-trait/library": {
+    "bodies": [
+      "Label.toString"
+    ],
+    "instantiated": [
+      ["Label.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Label.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Text.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Text", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ],
+    "instructions": [
+      ["Text$$.text", "function", "$toStr"],
+      ["Label.equals", "operator", "instanceof", "Label"],
+      ["Label.equals", "function", "$eq"],
+      ["Label.hashCode", "function", "$hash"]
+    ],
+    "selections": [
+      ["Label.tasty", "hashCode", "TYPEREF(Int, TERMREFpkg(scala))", "hashCode(): scala.Int"],
+      ["Label.tasty", "equals", "TYPEREF(Int, TERMREFpkg(scala))", "==(scala.Int): scala.Boolean"],
+      ["Text.tasty", "text", "TYPEREF(Any, TERMREFpkg(scala))", "toString(): java.lang.String"]
+    ]
+  },
+  "waits/interp": {
+    "source_lines": 15
+  },
+  "waits/jvm": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [
+      ["Main$package$", "public void indefinite(Monitor);", "invokevirtual", "Method", "Monitor.wait:()V"],
+      ["Main$package$", "public void millis(Monitor);", "invokevirtual", "Method", "Monitor.wait:(J)V"],
+      ["Main$package$", "public void nanos(Monitor);", "invokevirtual", "Method", "Monitor.wait:(JI)V"],
+      ["Main$package$", "public void probe();", "monitorenter"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Monitor.notify:()V"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Monitor.notifyAll:()V"],
+      ["Main$package$", "public void probe();", "monitorexit"],
+      ["Main$package$", "public void probe();", "monitorexit"]
+    ],
+    "selections": []
+  },
+  "waits/lean": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [],
+    "selections": []
+  },
+  "waits/library": {
+    "bodies": [],
+    "instantiated": [],
+    "instructions": [],
+    "selections": []
+  }
+}

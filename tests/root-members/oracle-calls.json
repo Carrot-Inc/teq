@@ -1,0 +1,918 @@
+{
+  "accepted-overrides/scalac": {
+    "bodies": [
+      "Hash.hashCode()I",
+      "Text.toString()Ljava/lang/String;"
+    ],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Hash.hashCode:()I"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Text.toString:()Ljava/lang/String;"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "Hash", "hashCode", "Signature(List(),)", "Hash", "[]", "scala.Int", "scala.Int", "select"],
+      ["Main$package$.probe", "Text", "toString", "Signature(List(),)", "Text", "[]", "java.lang.String", "java.lang.String", "select"]
+    ]
+  },
+  "accepted-overrides/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "Hash", "hashCode", "Signature(List(),)", "Hash", "[]", "scala.Int", "scala.Int", "select"],
+      ["Main$package$.probe", "Text", "toString", "Signature(List(),)", "Text", "[]", "java.lang.String", "java.lang.String", "select"]
+    ]
+  },
+  "bottom/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["Main$package$", "public java.lang.String unreachable(scala.runtime.Nothing$);", "invokevirtual", "Method", "java/lang/Object.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public <A> java.lang.String generic(A);", "invokevirtual", "Method", "java/lang/Object.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "java/lang/Object.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "java/lang/String.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "\"[I\".clone:()Ljava/lang/Object;"],
+      ["Main$package$", "public void probe();", "checkcast", "class", "\"[I\""]
+    ],
+    "selections": [
+      ["Main$package$.unreachable", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Nothing", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.generic", "scala.Any", "toString", "Signature(List(),java.lang.String)", "A", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "##", "Signature(List(),)", "scala.Null", "[]", "scala.Int", "scala.Int", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "scala.Null", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Predef.String | scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "java.lang.String", "toString", "Signature(List(),java.lang.String)", "java.lang.String", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Array", "clone", "Signature(List(),java.lang.Object)", "scala.Array[scala.Int]", "[]", "()scala.Array[scala.Int]", "scala.Array[scala.Int]", "select"]
+    ]
+  },
+  "bottom/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "method", "this$18.clone__O"],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.unreachable", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Nothing", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.generic", "scala.Any", "toString", "Signature(List(),java.lang.String)", "A", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "##", "Signature(List(),)", "scala.Null", "[]", "scala.Int", "scala.Int", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "scala.Null", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Predef.String | scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "java.lang.String", "toString", "Signature(List(),java.lang.String)", "java.lang.String", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Array", "clone", "Signature(List(),java.lang.Object)", "scala.Array[scala.Int]", "[]", "()scala.Array[scala.Int]", "scala.Array[scala.Int]", "select"]
+    ]
+  },
+  "boxed-monitor/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "monitorenter"],
+      ["Main$package$", "public void probe();", "monitorexit"],
+      ["Main$package$", "public void probe();", "monitorexit"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "java.lang.Object", "synchronized", "Signature(List(1, java.lang.Object),java.lang.Object)", "java.lang.Integer", "[scala.Int]", "(x$0: scala.Int)scala.Int", "scala.Int", "select"]
+    ]
+  },
+  "boxed-monitor/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "java.lang.Object", "synchronized", "Signature(List(1, java.lang.Object),java.lang.Object)", "java.lang.Integer", "[scala.Int]", "(x$0: scala.Int)scala.Int", "scala.Int", "select"]
+    ]
+  },
+  "concat-any/scalac": {},
+  "concat-any/scalajs": {},
+  "concat-pattern/scalac": {
+    "bodies": [
+      "Token.toString()Ljava/lang/String;",
+      "Token.toString()Ljava/lang/String;",
+      "Token.toString()Ljava/lang/String;"
+    ],
+    "instructions": [
+      ["Main$package$", "public void probe();", "instanceof", "class", "Token"],
+      ["Main$package$", "public void probe();", "checkcast", "class", "Token"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Token.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "Token"],
+      ["Main$package$", "public void probe();", "checkcast", "class", "Token"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Token.toString:()Ljava/lang/String;"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[Token]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Token", "toString", "Signature(List(),java.lang.String)", "Token", "[]", "()scala.Predef.String", "scala.Predef.String", "select"],
+      ["Main$package$.probe", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[Token]", "Token", "Token", "select"],
+      ["Main$package$.probe", "Token", "toString", "Signature(List(),java.lang.String)", "Token", "[]", "()scala.Predef.String", "scala.Predef.String", "select"]
+    ]
+  },
+  "concat-pattern/scalajs": {
+    "bodies": [
+      "$c_LToken.prototype.toString__T",
+      "$c_LToken.prototype.toString__T",
+      "$c_LToken.prototype.toString__T"
+    ],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "method", "ref.toString__T"],
+      ["$c_LMain$package$.prototype.probe__V", "method", "ref.toString__T"],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[Token]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Token", "toString", "Signature(List(),java.lang.String)", "Token", "[]", "()scala.Predef.String", "scala.Predef.String", "select"],
+      ["Main$package$.probe", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[Token]", "Token", "Token", "select"],
+      ["Main$package$.probe", "Token", "toString", "Signature(List(),java.lang.String)", "Token", "[]", "()scala.Predef.String", "scala.Predef.String", "select"]
+    ]
+  },
+  "declarations/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["Members$", "public scala.quoted.Expr<java.lang.String> declarations(scala.quoted.Quotes);", "checkcast", "class", "java/lang/Object"],
+      ["Members$", "public scala.quoted.Expr<java.lang.String> declarations(scala.quoted.Quotes);", "checkcast", "class", "scala/collection/immutable/List"],
+      ["Members$", "private static final java.lang.String $anonfun$1$$anonfun$2(scala.quoted.Quotes, java.lang.Object);", "checkcast", "class", "java/lang/Object"],
+      ["Members$", "private static final java.lang.String $anonfun$1$$anonfun$2(scala.quoted.Quotes, java.lang.Object);", "checkcast", "class", "scala/collection/IterableOnceOps"]
+    ],
+    "selections": []
+  },
+  "declarations/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": []
+  },
+  "equals-overload/scalac": {
+    "bodies": [
+      "Choices.toString(I)Ljava/lang/String;",
+      "Choices.equals(LChoices;)Z",
+      "Choices.$eq$eq(Ljava/lang/String;Ljava/lang/String;)Z"
+    ],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Choices.toString:(I)Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Choices.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Choices.equals:(LChoices;)Z"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Choices.equals:(Ljava/lang/Object;)Z"],
+      ["Main$package$", "public void probe();", "invokestatic", "Method", "java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Choices.$eq$eq:(Ljava/lang/String;Ljava/lang/String;)Z"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "Choices", "toString", "Signature(List(scala.Int),java.lang.String)", "Choices", "[]", "(n: scala.Int)scala.Predef.String", "scala.Predef.String", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Choices", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "Choices", "equals", "Signature(List(Choices),scala.Boolean)", "Choices", "[]", "(other: Choices)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "Choices", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "Choices", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Choices", "==", "Signature(List(java.lang.String, java.lang.String),scala.Boolean)", "Choices", "[]", "(left: scala.Predef.String, right: scala.Predef.String)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "equals-overload/scalajs": {
+    "bodies": [
+      "$c_LChoices.prototype.equals__LChoices__Z"
+    ],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "method", "x.toString__T"],
+      ["$c_LMain$package$.prototype.probe__V", "method", "x.equals__LChoices__Z"],
+      ["$c_LMain$package$.prototype.probe__V", "operator", "==="],
+      ["$c_LMain$package$.prototype.probe__V", "operator", "==="],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "Choices", "toString", "Signature(List(scala.Int),java.lang.String)", "Choices", "[]", "(n: scala.Int)scala.Predef.String", "scala.Predef.String", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Choices", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "Choices", "equals", "Signature(List(Choices),scala.Boolean)", "Choices", "[]", "(other: Choices)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "Choices", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "Choices", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Choices", "==", "Signature(List(java.lang.String, java.lang.String),scala.Boolean)", "Choices", "[]", "(left: scala.Predef.String, right: scala.Predef.String)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "exports/scalac": {},
+  "exports/scalajs": {},
+  "final-equality/scalac": {},
+  "final-equality/scalajs": {},
+  "final-hash/scalac": {},
+  "final-hash/scalajs": {},
+  "final-identity/scalac": {},
+  "final-identity/scalajs": {},
+  "final-synchronized/scalac": {},
+  "final-synchronized/scalajs": {},
+  "getclass-explicit/scalac": {},
+  "getclass-explicit/scalajs": {},
+  "getclass-narrow/scalac": {},
+  "getclass-narrow/scalajs": {},
+  "getclass-types/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["AbstractType", "public default java.lang.Class<? extends java.lang.Object> elementClass(java.lang.Object);", "invokevirtual", "Method", "java/lang/Object.getClass:()Ljava/lang/Class;"],
+      ["Inferred$", "public scala.quoted.Expr<java.lang.String> types(scala.quoted.Quotes);", "checkcast", "class", "scala/quoted/runtime/QuoteUnpickler"],
+      ["Inferred$", "public scala.quoted.Expr<java.lang.String> types(scala.quoted.Quotes);", "checkcast", "class", "scala/quoted/runtime/QuoteUnpickler"],
+      ["Inferred$", "public scala.quoted.Expr<java.lang.String> types(scala.quoted.Quotes);", "checkcast", "class", "scala/quoted/runtime/QuoteUnpickler"],
+      ["Inferred$", "public scala.quoted.Expr<java.lang.String> types(scala.quoted.Quotes);", "checkcast", "class", "scala/collection/immutable/List"],
+      ["Inferred$", "public scala.quoted.Expr<java.lang.String> types(scala.quoted.Quotes);", "checkcast", "class", "scala/collection/IterableOnceOps"],
+      ["Meter$", "public final int hashCode$extension(int);", "invokevirtual", "Method", "java/lang/Integer.hashCode:()I"],
+      ["Meter$", "public final boolean equals$extension(int, java.lang.Object);", "instanceof", "class", "Meter"],
+      ["Meter$", "public final boolean equals$extension(int, java.lang.Object);", "checkcast", "class", "Meter"],
+      ["Meter", "public int hashCode();", "invokevirtual", "Method", "Meter$.hashCode$extension:(I)I"],
+      ["Meter", "public boolean equals(java.lang.Object);", "invokevirtual", "Method", "Meter$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Meter", "public static boolean equals$extension(int, java.lang.Object);", "invokevirtual", "Method", "Meter$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Meter", "public static int hashCode$extension(int);", "invokevirtual", "Method", "Meter$.hashCode$extension:(I)I"],
+      ["SelfType", "public default java.lang.Class<? extends SelfType> selfClass();", "invokeinterface", "InterfaceMethod", "SelfType.getClass:()Ljava/lang/Class;"],
+      ["Types$", "public <A> java.lang.Class<? extends A> generic(A);", "invokevirtual", "Method", "java/lang/Object.getClass:()Ljava/lang/Class;"],
+      ["Types$", "public java.lang.Class<? extends java.lang.Object> union(java.lang.Object);", "invokevirtual", "Method", "java/lang/Object.getClass:()Ljava/lang/Class;"],
+      ["Types$", "public java.lang.Class<? extends Meter> value(int);", "invokevirtual", "Method", "Meter.getClass:()Ljava/lang/Class;"],
+      ["Types$", "public java.lang.Class<? extends java.lang.String> cast(java.lang.Object);", "checkcast", "class", "java/lang/String"],
+      ["Types$", "public java.lang.Class<? extends java.lang.String> cast(java.lang.Object);", "invokevirtual", "Method", "java/lang/String.getClass:()Ljava/lang/Class;"],
+      ["Types$", "public java.lang.Class<? extends java.io.Serializable> intersection(java.io.Serializable);", "invokeinterface", "InterfaceMethod", "java/io/Serializable.getClass:()Ljava/lang/Class;"],
+      ["Types$", "public java.lang.Class<? extends java.lang.String> singleton(java.lang.String);", "invokevirtual", "Method", "java/lang/String.getClass:()Ljava/lang/Class;"]
+    ],
+    "selections": [
+      ["AbstractType.elementClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "AbstractType.this.Element", "[AbstractType.this.Element]", "()java.lang.Class[_ >: scala.Nothing <: AbstractType.this.Element]", "java.lang.Class[_ >: scala.Nothing <: AbstractType.this.Element]", "select"],
+      ["Meter.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Meter.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["SelfType.selfClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "SelfType", "[SelfType]", "()java.lang.Class[_ >: scala.Nothing <: SelfType]", "java.lang.Class[_ >: scala.Nothing <: SelfType]", "select"],
+      ["Types$.literal", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Int", "[scala.Int]", "()java.lang.Class[_ >: scala.Nothing <: scala.Int]", "classOf[scala.Int]", "select"],
+      ["Types$.generic", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "A", "[A]", "()java.lang.Class[_ >: scala.Nothing <: A]", "java.lang.Class[_ >: scala.Nothing <: A]", "select"],
+      ["Types$.union", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Int | scala.Predef.String", "[scala.Int | scala.Predef.String]", "()java.lang.Class[_ >: scala.Nothing <: scala.Int | scala.Predef.String]", "java.lang.Class[_ >: scala.Nothing <: scala.Int | scala.Predef.String]", "select"],
+      ["Types$.value", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "Meter", "[Meter]", "()java.lang.Class[_ >: scala.Nothing <: Meter]", "java.lang.Class[_ >: scala.Nothing <: Meter]", "select"],
+      ["Types$.cast", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Predef.String", "[scala.Predef.String]", "()java.lang.Class[_ >: scala.Nothing <: scala.Predef.String]", "java.lang.Class[_ >: scala.Nothing <: scala.Predef.String]", "select"],
+      ["Types$.cast", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Predef.String]", "scala.Predef.String", "scala.Predef.String", "select"],
+      ["Types$.intersection", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Product & scala.Serializable", "[scala.Product & scala.Serializable]", "()java.lang.Class[_ >: scala.Nothing <: scala.Product & scala.Serializable]", "java.lang.Class[_ >: scala.Nothing <: scala.Product & scala.Serializable]", "select"],
+      ["Types$.singleton", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"]
+    ]
+  },
+  "getclass-types/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "function", "$objectClassName"],
+      ["$c_LMain$package$.prototype.probe__V", "function", "$objectClassName"],
+      ["$c_LMain$package$.prototype.probe__V", "function", "$objectClassName"],
+      ["$c_LMain$package$.prototype.probe__V", "function", "$objectClassName"],
+      ["$c_LTypes$.prototype.value__I__jl_Class", "method", "$d_LMeter.getClassOf"],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["AbstractType.elementClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "AbstractType.this.Element", "[AbstractType.this.Element]", "()java.lang.Class[_ >: scala.Nothing <: AbstractType.this.Element]", "java.lang.Class[_ >: scala.Nothing <: AbstractType.this.Element]", "select"],
+      ["Meter.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Meter.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["SelfType.selfClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "SelfType", "[SelfType]", "()java.lang.Class[_ >: scala.Nothing <: SelfType]", "java.lang.Class[_ >: scala.Nothing <: SelfType]", "select"],
+      ["Types$.literal", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Int", "[scala.Int]", "()java.lang.Class[_ >: scala.Nothing <: scala.Int]", "classOf[scala.Int]", "select"],
+      ["Types$.generic", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "A", "[A]", "()java.lang.Class[_ >: scala.Nothing <: A]", "java.lang.Class[_ >: scala.Nothing <: A]", "select"],
+      ["Types$.union", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Int | scala.Predef.String", "[scala.Int | scala.Predef.String]", "()java.lang.Class[_ >: scala.Nothing <: scala.Int | scala.Predef.String]", "java.lang.Class[_ >: scala.Nothing <: scala.Int | scala.Predef.String]", "select"],
+      ["Types$.value", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "Meter", "[Meter]", "()java.lang.Class[_ >: scala.Nothing <: Meter]", "java.lang.Class[_ >: scala.Nothing <: Meter]", "select"],
+      ["Types$.cast", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Predef.String", "[scala.Predef.String]", "()java.lang.Class[_ >: scala.Nothing <: scala.Predef.String]", "java.lang.Class[_ >: scala.Nothing <: scala.Predef.String]", "select"],
+      ["Types$.cast", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Predef.String]", "scala.Predef.String", "scala.Predef.String", "select"],
+      ["Types$.intersection", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Product & scala.Serializable", "[scala.Product & scala.Serializable]", "()java.lang.Class[_ >: scala.Nothing <: scala.Product & scala.Serializable]", "java.lang.Class[_ >: scala.Nothing <: scala.Product & scala.Serializable]", "select"],
+      ["Types$.singleton", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "java.lang.String", "[java.lang.String]", "()java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "java.lang.Class[_ >: scala.Nothing <: java.lang.String]", "select"]
+    ]
+  },
+  "getclass-wide/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["Main$package$", "public java.lang.Class<?> receiverClass(java.lang.String);", "invokevirtual", "Method", "java/lang/String.getClass:()Ljava/lang/Class;"]
+    ],
+    "selections": [
+      ["Main$package$.receiverClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Predef.String", "[scala.Any]", "()java.lang.Class[_ >: scala.Nothing <: scala.Any]", "java.lang.Class[_ >: scala.Nothing <: scala.Any]", "select"]
+    ]
+  },
+  "getclass-wide/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "function", "$objectClassName"],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.receiverClass", "scala.Any", "getClass", "Signature(List(1),java.lang.Class)", "scala.Predef.String", "[scala.Any]", "()java.lang.Class[_ >: scala.Nothing <: scala.Any]", "java.lang.Class[_ >: scala.Nothing <: scala.Any]", "select"]
+    ]
+  },
+  "hash-extension/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["Imported", "public static int $hash$hash(java.lang.Object);", "invokevirtual", "Method", "Imported$.$hash$hash:(Ljava/lang/Object;)I"],
+      ["Main$package$", "public void probe();", "invokestatic", "Method", "scala/runtime/Statics.anyHash:(Ljava/lang/Object;)I"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "scala.Any", "##", "Signature(List(),)", "scala.Any", "[]", "scala.Int", "scala.Int", "select"]
+    ]
+  },
+  "hash-extension/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "method", "$m_sr_Statics$().anyHash__O__I"],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "scala.Any", "##", "Signature(List(),)", "scala.Any", "[]", "scala.Int", "scala.Int", "select"]
+    ]
+  },
+  "identity/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "if_acmpne"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "scala.Predef$", "eq", "Signature(List(java.lang.Object, java.lang.Object),scala.Boolean)", "", "[]", "(y: scala.AnyRef | scala.Null @scala.annotation.internal.InlineParam)scala.Boolean", "scala.Boolean", "reference"],
+      ["Main$package$.probe", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "identity/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "scala.Predef$", "eq", "Signature(List(java.lang.Object, java.lang.Object),scala.Boolean)", "", "[]", "(y: scala.AnyRef | scala.Null @scala.annotation.internal.InlineParam)scala.Boolean", "scala.Boolean", "reference"],
+      ["Main$package$.probe", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "internal-cast/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["Main$package$", "public java.lang.String cast(java.lang.Object);", "checkcast", "class", "java/lang/String"]
+    ],
+    "selections": [
+      ["Main$package$.cast", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Predef.String]", "scala.Predef.String", "scala.Predef.String", "select"]
+    ]
+  },
+  "internal-cast/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.cast", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Predef.String]", "scala.Predef.String", "scala.Predef.String", "select"]
+    ]
+  },
+  "internal/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "instanceof", "class", "java/lang/String"],
+      ["Main$package$", "public void probe();", "checkcast", "class", "java/lang/String"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "scala.Any", "$isInstanceOf$", "Signature(List(1),scala.Boolean)", "scala.Any", "[scala.Predef.String]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Predef.String]", "scala.Predef.String", "scala.Predef.String", "select"]
+    ]
+  },
+  "internal/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "scala.Any", "$isInstanceOf$", "Signature(List(1),scala.Boolean)", "scala.Any", "[scala.Predef.String]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Predef.String]", "scala.Predef.String", "scala.Predef.String", "select"]
+    ]
+  },
+  "java-parent/scalac": {
+    "bodies": [
+      "Child.toString()Ljava/lang/String;",
+      "Decorate.toString$(LDecorate;)Ljava/lang/String;",
+      "Decorate.toString()Ljava/lang/String;",
+      "Child.Decorate$$super$toString()Ljava/lang/String;",
+      "Parent.toString()Ljava/lang/String;",
+      "Parent.equals(Ljava/lang/Object;)Z",
+      "Child.toString()Ljava/lang/String;",
+      "Decorate.toString$(LDecorate;)Ljava/lang/String;",
+      "Decorate.toString()Ljava/lang/String;",
+      "Child.Decorate$$super$toString()Ljava/lang/String;",
+      "Parent.toString()Ljava/lang/String;",
+      "Parent.hashCode()I"
+    ],
+    "instructions": [
+      ["Child", "public java.lang.String toString();", "invokestatic", "InterfaceMethod", "Decorate.toString$:(LDecorate;)Ljava/lang/String;"],
+      ["Child", "public java.lang.String Decorate$$super$toString();", "invokespecial", "Method", "Parent.toString:()Ljava/lang/String;"],
+      ["Decorate", "public static java.lang.String toString$(Decorate);", "invokespecial", "InterfaceMethod", "Decorate.toString:()Ljava/lang/String;"],
+      ["Decorate", "public default java.lang.String toString();", "invokeinterface", "InterfaceMethod", "Decorate.Decorate$$super$toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Child.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Child.equals:(Ljava/lang/Object;)Z"],
+      ["Main$package$", "public void probe();", "invokeinterface", "InterfaceMethod", "View.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokeinterface", "InterfaceMethod", "View.hashCode:()I"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "Decorate", "toString", "Signature(List(),java.lang.String)", "Child", "[]", "()scala.Predef.String", "scala.Predef.String", "select"],
+      ["Main$package$.probe", "Parent", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "Child", "[]", "(x$0: <special-ops>.<FromJavaObject>)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "View", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "View", "[]", "()scala.Int", "scala.Int", "select"]
+    ]
+  },
+  "java-parent/scalajs": {
+    "selections": [
+      ["Main$package$.probe", "Decorate", "toString", "Signature(List(),java.lang.String)", "Child", "[]", "()scala.Predef.String", "scala.Predef.String", "select"],
+      ["Main$package$.probe", "Parent", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "Child", "[]", "(x$0: <special-ops>.<FromJavaObject>)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "View", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "View", "[]", "()scala.Int", "scala.Int", "select"]
+    ]
+  },
+  "lookup-hit/scalac": {
+    "bodies": [
+      "Hit.toString(I)Ljava/lang/String;",
+      "Hit.$eq$eq(Ljava/lang/String;Ljava/lang/String;)Z"
+    ],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Hit.toString:(I)Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Hit.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokestatic", "Method", "java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Hit.$eq$eq:(Ljava/lang/String;Ljava/lang/String;)Z"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "Hit", "toString", "Signature(List(scala.Int),java.lang.String)", "Hit", "[]", "(number: scala.Int)scala.Predef.String", "scala.Predef.String", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Hit", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "Hit", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Hit", "==", "Signature(List(java.lang.String, java.lang.String),scala.Boolean)", "Hit", "[]", "(left: scala.Predef.String, right: scala.Predef.String)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "lookup-hit/scalajs": {
+    "bodies": [
+      "$c_LHit.prototype.$eq$eq__T__T__Z"
+    ],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "method", "hit.toString__T"],
+      ["$c_LMain$package$.prototype.probe__V", "operator", "==="],
+      ["$c_LMain$package$.prototype.probe__V", "method", "hit.$eq$eq__T__T__Z"],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "Hit", "toString", "Signature(List(scala.Int),java.lang.String)", "Hit", "[]", "(number: scala.Int)scala.Predef.String", "scala.Predef.String", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Hit", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "Hit", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Hit", "==", "Signature(List(java.lang.String, java.lang.String),scala.Boolean)", "Hit", "[]", "(left: scala.Predef.String, right: scala.Predef.String)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "lookup-miss/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Plain.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Plain.equals:(Ljava/lang/Object;)Z"],
+      ["Main$package$", "public void probe();", "invokestatic", "Method", "java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Plain", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "Plain", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "!=", "Signature(List(java.lang.Object),scala.Boolean)", "Plain", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "lookup-miss/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "method", "ref.toString__T"],
+      ["$c_LMain$package$.prototype.probe__V", "operator", "==="],
+      ["$c_LMain$package$.prototype.probe__V", "operator", "==="],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Plain", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "Plain", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "!=", "Signature(List(java.lang.Object),scala.Boolean)", "Plain", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "missing-override/scalac": {},
+  "missing-override/scalajs": {},
+  "nullable-equality/scalac": {},
+  "nullable-equality/scalajs": {},
+  "operators/scalac": {
+    "bodies": [
+      "Choices.$eq$eq(LChoices;)Z",
+      "Choices.toString()Ljava/lang/String;"
+    ],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Choices.$eq$eq:(LChoices;)Z"],
+      ["Main$package$", "public void probe();", "invokestatic", "Method", "java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "Choices", "==", "Signature(List(Choices),scala.Boolean)", "Choices", "[]", "(other: Choices)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "scala.Any", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "operators/scalajs": {
+    "bodies": [
+      "$c_LChoices.prototype.$eq$eq__LChoices__Z",
+      "$c_LChoices.prototype.equals__O__Z",
+      "$c_LChoices.prototype.toString__T"
+    ],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "method", "ref.$eq$eq__LChoices__Z"],
+      ["$c_LMain$package$.prototype.probe__V", "method", "ref.equals__O__Z"],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "Choices", "==", "Signature(List(Choices),scala.Boolean)", "Choices", "[]", "(other: Choices)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "scala.Any", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "override-getclass/scalac": {},
+  "override-getclass/scalajs": {},
+  "product-controls/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "if_acmpne"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "java/lang/Integer.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "java/lang/String"]
+    ],
+    "selections": []
+  },
+  "product-controls/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "operator", "==="],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": []
+  },
+  "product-hash/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokestatic", "Method", "scala/runtime/Statics.anyHash:(Ljava/lang/Object;)I"],
+      ["Main$package$", "public void probe();", "invokestatic", "Method", "scala/runtime/Statics.anyHash:(Ljava/lang/Object;)I"],
+      ["Main$package$", "public void probe();", "if_acmpne"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "java/lang/Integer.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "java/lang/String"]
+    ],
+    "selections": []
+  },
+  "product-hash/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "method", "$m_sr_Statics$().anyHash__O__I"],
+      ["$c_LMain$package$.prototype.probe__V", "method", "$m_sr_Statics$().anyHash__O__I"],
+      ["$c_LMain$package$.prototype.probe__V", "operator", "==="],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": []
+  },
+  "protected-clone/scalac": {},
+  "protected-clone/scalajs": {},
+  "protected-finalize/scalac": {},
+  "protected-finalize/scalajs": {},
+  "public-clone/scalac": {
+    "bodies": [
+      "Copy.clone()LCopy;"
+    ],
+    "instructions": [
+      ["Copy", "public Copy clone();", "invokespecial", "Method", "java/lang/Object.clone:()Ljava/lang/Object;"],
+      ["Copy", "public Copy clone();", "checkcast", "class", "Copy"],
+      ["Copy", "public java.lang.Object clone();", "invokevirtual", "Method", "Copy.clone:()LCopy;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Copy.clone:()LCopy;"],
+      ["Main$package$", "public void probe();", "if_acmpeq"]
+    ],
+    "selections": [
+      ["Copy.clone", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "java.lang.Object", "[Copy]", "Copy", "Copy", "select"],
+      ["Copy.clone", "java.lang.Object", "clone", "Signature(List(),java.lang.Object)", "Copy.this.super", "[]", "()java.lang.Object", "java.lang.Object", "super"],
+      ["Main$package$._$copy", "Copy", "clone", "Signature(List(),Copy)", "Copy", "[]", "()Copy", "Copy", "select"],
+      ["Main$package$.probe", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "Copy", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "public-clone/scalajs": {
+    "bodies": [
+      "$c_LCopy.prototype.clone__LCopy"
+    ],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "method", "original.clone__LCopy"],
+      ["$c_LMain$package$.prototype.probe__V", "operator", "!=="],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"],
+      ["$c_LCopy.prototype.clone__LCopy", "function", "$objectClone"]
+    ],
+    "selections": [
+      ["Copy.clone", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "java.lang.Object", "[Copy]", "Copy", "Copy", "select"],
+      ["Copy.clone", "java.lang.Object", "clone", "Signature(List(),java.lang.Object)", "Copy.this.super", "[]", "()java.lang.Object", "java.lang.Object", "super"],
+      ["Main$package$._$copy", "Copy", "clone", "Signature(List(),Copy)", "Copy", "[]", "()Copy", "Copy", "select"],
+      ["Main$package$.probe", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "Copy", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "public-finalize/scalac": {
+    "bodies": [
+      "Public.finalize()V"
+    ],
+    "instructions": [
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Public.finalize:()V"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "Public", "finalize", "Signature(List(),scala.Unit)", "Public", "[]", "()scala.Unit", "scala.Unit", "select"]
+    ]
+  },
+  "public-finalize/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.probe", "Public", "finalize", "Signature(List(),scala.Unit)", "Public", "[]", "()scala.Unit", "scala.Unit", "select"]
+    ]
+  },
+  "shapes/scalac": {},
+  "shapes/scalajs": {},
+  "standins/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["Main$package$", "public int universalHash(java.lang.Object);", "invokestatic", "Method", "scala/runtime/Statics.anyHash:(Ljava/lang/Object;)I"],
+      ["Main$package$", "public boolean identical(java.lang.Object, java.lang.Object);", "if_acmpne"]
+    ],
+    "selections": [
+      ["Main$package$.universalHash", "scala.Any", "##", "Signature(List(),)", "scala.Any", "[]", "scala.Int", "scala.Int", "select"],
+      ["Main$package$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "standins/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$c_LMain$package$.prototype.identical__O__O__Z", "method", "Object.is"],
+      ["$c_LMain$package$.prototype.present__O__Z", "operator", "!=="],
+      ["$c_LMain$package$.prototype.probe__V", "method", "$m_sr_Statics$().anyHash__O__I"],
+      ["$c_LMain$package$.prototype.probe__V", "method", "$m_sr_Statics$().anyHash__O__I"],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.universalHash", "scala.Any", "##", "Signature(List(),)", "scala.Any", "[]", "scala.Int", "scala.Int", "select"],
+      ["Main$package$.identical", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.present", "java.lang.Object", "ne", "Signature(List(java.lang.Object),scala.Boolean)", "scala.AnyRef | scala.Null", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"]
+    ]
+  },
+  "strict/scalac": {},
+  "strict/scalajs": {},
+  "structural/scalac": {
+    "bodies": [
+      "Marked.toString()Ljava/lang/String;",
+      "Marked.hashCode()I"
+    ],
+    "instructions": [
+      ["Main$package$", "public java.lang.String through(java.lang.Object);", "invokevirtual", "Method", "java/lang/Object.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public java.lang.String through(java.lang.Object);", "invokevirtual", "Method", "java/lang/Object.hashCode:()I"]
+    ],
+    "selections": [
+      ["Main$package$.through", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.AnyRef {   def toString(): scala.Predef.String   def hashCode(): scala.Int }", "[]", "()scala.Predef.String", "scala.Predef.String", "select"],
+      ["Main$package$.through", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.AnyRef {   def toString(): scala.Predef.String   def hashCode(): scala.Int }", "[]", "()scala.Int", "scala.Int", "select"]
+    ]
+  },
+  "structural/scalajs": {
+    "bodies": [
+      "$c_LMarked.prototype.toString__T",
+      "$c_LMarked.prototype.hashCode__I"
+    ],
+    "instructions": [
+      ["$c_LMain$package$.prototype.through__O__T", "function", "$dp_toString__T"],
+      ["$c_LMain$package$.prototype.through__O__T", "function", "$dp_hashCode__I"],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Main$package$.through", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.AnyRef {   def toString(): scala.Predef.String   def hashCode(): scala.Int }", "[]", "()scala.Predef.String", "scala.Predef.String", "select"],
+      ["Main$package$.through", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.AnyRef {   def toString(): scala.Predef.String   def hashCode(): scala.Int }", "[]", "()scala.Int", "scala.Int", "select"]
+    ]
+  },
+  "super-call/scalac": {
+    "bodies": [
+      "Child.toString()Ljava/lang/String;",
+      "Decorate.toString$(LDecorate;)Ljava/lang/String;",
+      "Decorate.toString()Ljava/lang/String;",
+      "Child.Decorate$$super$toString()Ljava/lang/String;",
+      "Parent.toString()Ljava/lang/String;",
+      "Parent.equals(Ljava/lang/Object;)Z",
+      "Count.hashCode()I",
+      "Count$.hashCode$extension(I)I"
+    ],
+    "instructions": [
+      ["Child", "public java.lang.String toString();", "invokestatic", "InterfaceMethod", "Decorate.toString$:(LDecorate;)Ljava/lang/String;"],
+      ["Child", "public java.lang.String Decorate$$super$toString();", "invokespecial", "Method", "Parent.toString:()Ljava/lang/String;"],
+      ["Count$", "public final int hashCode$extension(int);", "invokevirtual", "Method", "java/lang/Integer.hashCode:()I"],
+      ["Count$", "public final boolean equals$extension(int, java.lang.Object);", "instanceof", "class", "Count"],
+      ["Count$", "public final boolean equals$extension(int, java.lang.Object);", "checkcast", "class", "Count"],
+      ["Count", "public int hashCode();", "invokevirtual", "Method", "Count$.hashCode$extension:(I)I"],
+      ["Count", "public boolean equals(java.lang.Object);", "invokevirtual", "Method", "Count$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Count", "public static boolean equals$extension(int, java.lang.Object);", "invokevirtual", "Method", "Count$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Count", "public static int hashCode$extension(int);", "invokevirtual", "Method", "Count$.hashCode$extension:(I)I"],
+      ["Decorate", "public static java.lang.String toString$(Decorate);", "invokespecial", "InterfaceMethod", "Decorate.toString:()Ljava/lang/String;"],
+      ["Decorate", "public default java.lang.String toString();", "invokeinterface", "InterfaceMethod", "Decorate.Decorate$$super$toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Child.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Child.equals:(Ljava/lang/Object;)Z"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Count.hashCode:()I"]
+    ],
+    "selections": [
+      ["Count.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Count.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Decorate", "toString", "Signature(List(),java.lang.String)", "Child", "[]", "()scala.Predef.String", "scala.Predef.String", "select"],
+      ["Main$package$.probe", "Parent", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "Child", "[]", "(other: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "Count", "[]", "()scala.Int", "scala.Int", "select"]
+    ]
+  },
+  "super-call/scalajs": {
+    "bodies": [
+      "$f_LDecorate__toString__T",
+      "$c_LParent.prototype.equals__O__Z"
+    ],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "function", "$f_LDecorate__toString__T"],
+      ["$c_LMain$package$.prototype.probe__V", "method", "child.equals__O__Z"],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"],
+      ["$c_LChild.prototype.toString__T", "function", "$f_LDecorate__toString__T"]
+    ],
+    "selections": [
+      ["Count.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Count.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Decorate", "toString", "Signature(List(),java.lang.String)", "Child", "[]", "()scala.Predef.String", "scala.Predef.String", "select"],
+      ["Main$package$.probe", "Parent", "equals", "Signature(List(java.lang.Object),scala.Boolean)", "Child", "[]", "(other: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "Count", "[]", "()scala.Int", "scala.Int", "select"]
+    ]
+  },
+  "synthesis/scalac": {
+    "bodies": [
+      "Point.toString()Ljava/lang/String;",
+      "Point.equals(Ljava/lang/Object;)Z",
+      "Color$$anon$1.toString()Ljava/lang/String;",
+      "Meter.hashCode()I",
+      "Meter$.hashCode$extension(I)I",
+      "Copy.clone()LCopy;"
+    ],
+    "instructions": [
+      ["Color$$anon$1", "public int hashCode();", "invokevirtual", "Method", "java/lang/String.hashCode:()I"],
+      ["Color$", "private Color$();", "checkcast", "class", "\"[LColor;\""],
+      ["Color$", "public Color[] values();", "invokevirtual", "Method", "\"[LColor;\".clone:()Ljava/lang/Object;"],
+      ["Color$", "public Color[] values();", "checkcast", "class", "\"[LColor;\""],
+      ["Color$", "public Color valueOf(java.lang.String);", "invokevirtual", "Method", "java/lang/Object.equals:(Ljava/lang/Object;)Z"],
+      ["Color$", "public Color valueOf(java.lang.String);", "invokevirtual", "Method", "java/lang/Object.equals:(Ljava/lang/Object;)Z"],
+      ["Color$", "public Color fromOrdinal(int);", "invokevirtual", "Method", "java/lang/Integer.toString:()Ljava/lang/String;"],
+      ["Color$", "public int ordinal(java.lang.Object);", "checkcast", "class", "Color"],
+      ["Copy", "public Copy clone();", "invokespecial", "Method", "java/lang/Object.clone:()Ljava/lang/Object;"],
+      ["Copy", "public Copy clone();", "checkcast", "class", "Copy"],
+      ["Copy", "public java.lang.Object clone();", "invokevirtual", "Method", "Copy.clone:()LCopy;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Point.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokestatic", "Method", "java/util/Objects.equals:(Ljava/lang/Object;Ljava/lang/Object;)Z"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Color.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Meter.hashCode:()I"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "java/lang/Integer.toString:()Ljava/lang/String;"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Copy.clone:()LCopy;"],
+      ["Main$package$", "public void probe();", "instanceof", "class", "Copy"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "\"[I\".clone:()Ljava/lang/Object;"],
+      ["Main$package$", "public void probe();", "checkcast", "class", "\"[I\""],
+      ["Meter$", "public final int hashCode$extension(int);", "invokevirtual", "Method", "java/lang/Integer.hashCode:()I"],
+      ["Meter$", "public final boolean equals$extension(int, java.lang.Object);", "instanceof", "class", "Meter"],
+      ["Meter$", "public final boolean equals$extension(int, java.lang.Object);", "checkcast", "class", "Meter"],
+      ["Meter", "public int hashCode();", "invokevirtual", "Method", "Meter$.hashCode$extension:(I)I"],
+      ["Meter", "public boolean equals(java.lang.Object);", "invokevirtual", "Method", "Meter$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Meter", "public static boolean equals$extension(int, java.lang.Object);", "invokevirtual", "Method", "Meter$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Meter", "public static int hashCode$extension(int);", "invokevirtual", "Method", "Meter$.hashCode$extension:(I)I"],
+      ["Point$", "public scala.CanEqual<Point, Point> derived$CanEqual();", "instanceof", "class", "scala/CanEqual"],
+      ["Point$", "public scala.CanEqual<Point, Point> derived$CanEqual();", "checkcast", "class", "scala/CanEqual"],
+      ["Point$", "public scala.CanEqual<Point, Point> derived$CanEqual();", "if_acmpne"],
+      ["Point$", "public scala.CanEqual<Point, Point> derived$CanEqual();", "checkcast", "class", "scala/CanEqual"],
+      ["Point$", "private java.lang.Object derived$CanEqual$lzyINIT1();", "checkcast", "class", "scala/runtime/LazyVals$Waiting"],
+      ["Point$", "private java.lang.Object derived$CanEqual$lzyINIT1();", "checkcast", "class", "scala/runtime/LazyVals$Waiting"],
+      ["Point$", "private java.lang.Object derived$CanEqual$lzyINIT1();", "instanceof", "class", "scala/runtime/LazyVals$LazyValControlState"],
+      ["Point$", "private java.lang.Object derived$CanEqual$lzyINIT1();", "if_acmpne"],
+      ["Point$", "private java.lang.Object derived$CanEqual$lzyINIT1();", "instanceof", "class", "scala/runtime/LazyVals$Waiting"],
+      ["Point$", "private java.lang.Object derived$CanEqual$lzyINIT1();", "checkcast", "class", "scala/runtime/LazyVals$Waiting"],
+      ["Point", "public int hashCode();", "invokestatic", "Method", "scala/runtime/Statics.mix:(II)I"],
+      ["Point", "public int hashCode();", "invokestatic", "Method", "scala/runtime/Statics.mix:(II)I"],
+      ["Point", "public int hashCode();", "invokestatic", "Method", "scala/runtime/Statics.finalizeHash:(II)I"],
+      ["Point", "public boolean equals(java.lang.Object);", "if_acmpeq"],
+      ["Point", "public boolean equals(java.lang.Object);", "instanceof", "class", "Point"],
+      ["Point", "public boolean equals(java.lang.Object);", "checkcast", "class", "Point"],
+      ["Point", "public java.lang.String toString();", "invokevirtual", "Method", "scala/runtime/ScalaRunTime$._toString:(Lscala/Product;)Ljava/lang/String;"],
+      ["Point", "public boolean canEqual(java.lang.Object);", "instanceof", "class", "Point"],
+      ["Point", "public java.lang.Object productElement(int);", "invokevirtual", "Method", "java/lang/Integer.toString:()Ljava/lang/String;"],
+      ["Point", "public java.lang.String productElementName(int);", "invokevirtual", "Method", "java/lang/Integer.toString:()Ljava/lang/String;"],
+      ["Text", "public default java.lang.String text();", "invokeinterface", "InterfaceMethod", "Text.toString:()Ljava/lang/String;"],
+      ["Token$", "public java.lang.String inside(int);", "invokevirtual", "Method", "java/lang/Integer.toString:()Ljava/lang/String;"]
+    ],
+    "selections": [
+      ["Color$.values", "scala.Array", "clone", "Signature(List(),java.lang.Object)", "scala.Array[Color]", "[]", "()scala.Array[Color]", "scala.Array[Color]", "select"],
+      ["Color$._$$anon.hashCode", "java.lang.String", "hashCode", "Signature(List(),scala.Int)", "java.lang.String", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Color$.fromOrdinal", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Copy.clone", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "java.lang.Object", "[Copy]", "Copy", "Copy", "select"],
+      ["Copy.clone", "java.lang.Object", "clone", "Signature(List(),java.lang.Object)", "Copy.this.super", "[]", "()java.lang.Object", "java.lang.Object", "super"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Point", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "Point", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Color", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "Meter", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Token.Id", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "Copy", "[Copy]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Copy", "clone", "Signature(List(),Copy)", "Copy", "[]", "()Copy", "Copy", "select"],
+      ["Main$package$.probe", "scala.Array", "clone", "Signature(List(),java.lang.Object)", "scala.Array[scala.Int]", "[]", "()scala.Array[scala.Int]", "scala.Array[scala.Int]", "select"],
+      ["Meter.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Meter.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.equals", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "Point", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.equals", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.Object]", "java.lang.Object", "java.lang.Object", "select"],
+      ["Point.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.canEqual", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[Point @scala.unchecked]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Point.productElement", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Point.productElementName", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Point$._$x$1", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Int]", "scala.Int", "scala.Int", "select"],
+      ["Text.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Text", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Token$.inside", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Token.Id", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ]
+  },
+  "synthesis/scalajs": {
+    "bodies": [
+      "$c_LPoint.prototype.equals__O__Z",
+      "$c_LColor$$anon$1.prototype.toString__T",
+      "$c_LCopy.prototype.clone__LCopy"
+    ],
+    "instructions": [
+      ["$c_LMain$package$.prototype.probe__V", "method", "$m_sr_ScalaRunTime$()._toString__s_Product__T"],
+      ["$c_LMain$package$.prototype.probe__V", "method", "x$1.equals__O__Z"],
+      ["$c_LMain$package$.prototype.probe__V", "method", "$n($s_LColor$__Blue__LColor()).toString__T"],
+      ["$c_LMain$package$.prototype.probe__V", "operator", "!=="],
+      ["$c_LMain$package$.prototype.probe__V", "method", "new $c_LCopy().clone__LCopy"],
+      ["$c_LMain$package$.prototype.probe__V", "method", "this$31.clone__O"],
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"],
+      ["$c_LCopy.prototype.clone__LCopy", "function", "$objectClone"],
+      ["$c_LPoint.prototype.hashCode__I", "method", "$m_sr_Statics$().mix__I__I__I"],
+      ["$c_LPoint.prototype.hashCode__I", "method", "$m_sr_Statics$().mix__I__I__I"],
+      ["$c_LPoint.prototype.hashCode__I", "method", "$m_sr_Statics$().finalizeHash__I__I__I"],
+      ["$c_LPoint.prototype.equals__O__Z", "operator", "==="],
+      ["$c_LPoint.prototype.equals__O__Z", "operator", "instanceof", "$c_LPoint"],
+      ["$c_LPoint.prototype.equals__O__Z", "function", "$as_LPoint"],
+      ["$c_LPoint.prototype.equals__O__Z", "operator", "==="],
+      ["$c_LPoint.prototype.toString__T", "method", "$m_sr_ScalaRunTime$()._toString__s_Product__T"],
+      ["$c_LPoint.prototype.productElement__I__O", "operator", "==="],
+      ["$c_LColor$$anon$1.prototype.hashCode__I", "function", "$f_T__hashCode__I"]
+    ],
+    "selections": [
+      ["Color$.values", "scala.Array", "clone", "Signature(List(),java.lang.Object)", "scala.Array[Color]", "[]", "()scala.Array[Color]", "scala.Array[Color]", "select"],
+      ["Color$._$$anon.hashCode", "java.lang.String", "hashCode", "Signature(List(),scala.Int)", "java.lang.String", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Color$.fromOrdinal", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Copy.clone", "scala.Any", "asInstanceOf", "Signature(List(1),java.lang.Object)", "java.lang.Object", "[Copy]", "Copy", "Copy", "select"],
+      ["Copy.clone", "java.lang.Object", "clone", "Signature(List(),java.lang.Object)", "Copy.this.super", "[]", "()java.lang.Object", "java.lang.Object", "super"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Point", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "==", "Signature(List(java.lang.Object),scala.Boolean)", "Point", "[]", "(x$0: scala.Any)scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Color", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "Meter", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Main$package$.probe", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Token.Id", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Main$package$.probe", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "Copy", "[Copy]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Main$package$.probe", "Copy", "clone", "Signature(List(),Copy)", "Copy", "[]", "()Copy", "Copy", "select"],
+      ["Main$package$.probe", "scala.Array", "clone", "Signature(List(),java.lang.Object)", "scala.Array[scala.Int]", "[]", "()scala.Array[scala.Int]", "scala.Array[scala.Int]", "select"],
+      ["Meter.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Meter.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.equals", "java.lang.Object", "eq", "Signature(List(java.lang.Object),scala.Boolean)", "Point", "[]", "(x$0: java.lang.Object)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.equals", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[java.lang.Object]", "java.lang.Object", "java.lang.Object", "select"],
+      ["Point.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Point.canEqual", "scala.Any", "isInstanceOf", "Signature(List(1),scala.Boolean)", "scala.Any", "[Point @scala.unchecked]", "scala.Boolean", "scala.Boolean", "select"],
+      ["Point.productElement", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Point.productElementName", "scala.Any", "toString", "Signature(List(),java.lang.String)", "scala.Int", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Point$._$x$1", "scala.Any", "$asInstanceOf$", "Signature(List(1),java.lang.Object)", "scala.Any", "[scala.Int]", "scala.Int", "scala.Int", "select"],
+      ["Text.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Text", "[]", "()java.lang.String", "java.lang.String", "select"],
+      ["Token$.inside", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Token.Id", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ]
+  },
+  "universal-trait/scalac": {
+    "bodies": [
+      "Label.toString()Ljava/lang/String;",
+      "Label$.toString$extension(I)Ljava/lang/String;"
+    ],
+    "instructions": [
+      ["Label$", "public final int hashCode$extension(int);", "invokevirtual", "Method", "java/lang/Integer.hashCode:()I"],
+      ["Label$", "public final boolean equals$extension(int, java.lang.Object);", "instanceof", "class", "Label"],
+      ["Label$", "public final boolean equals$extension(int, java.lang.Object);", "checkcast", "class", "Label"],
+      ["Label", "public int hashCode();", "invokevirtual", "Method", "Label$.hashCode$extension:(I)I"],
+      ["Label", "public boolean equals(java.lang.Object);", "invokevirtual", "Method", "Label$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Label", "public java.lang.String toString();", "invokevirtual", "Method", "Label$.toString$extension:(I)Ljava/lang/String;"],
+      ["Label", "public static boolean equals$extension(int, java.lang.Object);", "invokevirtual", "Method", "Label$.equals$extension:(ILjava/lang/Object;)Z"],
+      ["Label", "public static int hashCode$extension(int);", "invokevirtual", "Method", "Label$.hashCode$extension:(I)I"],
+      ["Label", "public static java.lang.String toString$extension(int);", "invokevirtual", "Method", "Label$.toString$extension:(I)Ljava/lang/String;"],
+      ["Text", "public default java.lang.String text();", "invokeinterface", "InterfaceMethod", "Text.toString:()Ljava/lang/String;"]
+    ],
+    "selections": [
+      ["Label.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Label.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Text.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Text", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ]
+  },
+  "universal-trait/scalajs": {
+    "bodies": [],
+    "instructions": [
+      ["$s_Lprobe__main__AT__V", "function", "$as_s_util_CommandLineParser$ParseError"]
+    ],
+    "selections": [
+      ["Label.hashCode", "scala.Any", "hashCode", "Signature(List(),scala.Int)", "scala.Int", "[]", "()scala.Int", "scala.Int", "select"],
+      ["Label.equals", "scala.Int", "==", "Signature(List(scala.Int),scala.Boolean)", "scala.Int", "[]", "(x: scala.Int)scala.Boolean", "scala.Boolean", "select"],
+      ["Text.text", "scala.Any", "toString", "Signature(List(),java.lang.String)", "Text", "[]", "()java.lang.String", "java.lang.String", "select"]
+    ]
+  },
+  "waits/scalac": {
+    "bodies": [],
+    "instructions": [
+      ["Main$package$", "public void indefinite(Monitor);", "invokevirtual", "Method", "Monitor.wait:()V"],
+      ["Main$package$", "public void millis(Monitor);", "invokevirtual", "Method", "Monitor.wait:(J)V"],
+      ["Main$package$", "public void nanos(Monitor);", "invokevirtual", "Method", "Monitor.wait:(JI)V"],
+      ["Main$package$", "public void probe();", "monitorenter"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Monitor.notify:()V"],
+      ["Main$package$", "public void probe();", "invokevirtual", "Method", "Monitor.notifyAll:()V"],
+      ["Main$package$", "public void probe();", "monitorexit"],
+      ["Main$package$", "public void probe();", "monitorexit"]
+    ],
+    "selections": [
+      ["Main$package$.indefinite", "java.lang.Object", "wait", "Signature(List(),scala.Unit)", "Monitor", "[]", "()scala.Unit", "scala.Unit", "select"],
+      ["Main$package$.millis", "java.lang.Object", "wait", "Signature(List(scala.Long),scala.Unit)", "Monitor", "[]", "(x$0: scala.Long)scala.Unit", "scala.Unit", "select"],
+      ["Main$package$.nanos", "java.lang.Object", "wait", "Signature(List(scala.Long, scala.Int),scala.Unit)", "Monitor", "[]", "(x$0: scala.Long, x$1: scala.Int)scala.Unit", "scala.Unit", "select"],
+      ["Main$package$.probe", "java.lang.Object", "synchronized", "Signature(List(1, java.lang.Object),java.lang.Object)", "Monitor", "[scala.Unit]", "(x$0: scala.Unit)scala.Unit", "scala.Unit", "select"],
+      ["Main$package$.probe", "java.lang.Object", "notify", "Signature(List(),scala.Unit)", "Monitor", "[]", "()scala.Unit", "scala.Unit", "select"],
+      ["Main$package$.probe", "java.lang.Object", "notifyAll", "Signature(List(),scala.Unit)", "Monitor", "[]", "()scala.Unit", "scala.Unit", "select"]
+    ]
+  },
+  "waits/scalajs": {
+    "selections": [
+      ["Main$package$.indefinite", "java.lang.Object", "wait", "Signature(List(),scala.Unit)", "Monitor", "[]", "()scala.Unit", "scala.Unit", "select"],
+      ["Main$package$.millis", "java.lang.Object", "wait", "Signature(List(scala.Long),scala.Unit)", "Monitor", "[]", "(x$0: scala.Long)scala.Unit", "scala.Unit", "select"],
+      ["Main$package$.nanos", "java.lang.Object", "wait", "Signature(List(scala.Long, scala.Int),scala.Unit)", "Monitor", "[]", "(x$0: scala.Long, x$1: scala.Int)scala.Unit", "scala.Unit", "select"],
+      ["Main$package$.probe", "java.lang.Object", "synchronized", "Signature(List(1, java.lang.Object),java.lang.Object)", "Monitor", "[scala.Unit]", "(x$0: scala.Unit)scala.Unit", "scala.Unit", "select"],
+      ["Main$package$.probe", "java.lang.Object", "notify", "Signature(List(),scala.Unit)", "Monitor", "[]", "()scala.Unit", "scala.Unit", "select"],
+      ["Main$package$.probe", "java.lang.Object", "notifyAll", "Signature(List(),scala.Unit)", "Monitor", "[]", "()scala.Unit", "scala.Unit", "select"]
+    ]
+  }
+}

@@ -132,6 +132,10 @@ jobs:
             suites: super-accessors
             minutes: 25
             jars: true
+          - group: root-members
+            suites: root-members
+            minutes: 10
+            jars: true
           - group: qualified-super
             suites: qualified-super
             minutes: 15

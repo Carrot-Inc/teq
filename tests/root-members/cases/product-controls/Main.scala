@@ -1,0 +1,7 @@
+@main def probe(): Unit =
+  val ref = new Object
+  println(RootCalls.identical(ref, ref))
+  println(RootCalls.present(null))
+  println(RootCalls.text(7))
+  println(RootCalls.stringTest("product"))
+  println(RootCalls.stringCast("product"))

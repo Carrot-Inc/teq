@@ -244,6 +244,7 @@ machine=(
   "constants ./tests/constants/run.sh"
   "right-assoc ./tests/right-assoc/run.sh"
   "right-assoc-readers python3 tests/right-assoc/readers.py"
+  "root-members ./tests/root-members/run.sh --sample"
   "qualified-super ./tests/qualified-super/check.sh"
   "numeric-operators ./tests/support/numeric-operators.sh --check"
   "members ./tests/members/run.sh"
