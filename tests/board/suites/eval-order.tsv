@@ -231,11 +231,11 @@ objecttextcontrol@interp	pass	-
 objecttextcontrol@js	pass	-	
 objecttextcontrol@js-std	pass	-	
 objecttextcontrol@jvm	pass	-	
-ordernested@interp	fail	-	stdout line 1: expected '1:receiver', got '1:value' [oracle 3eafc6432a7e] [teq f3fa81c94819]
+ordernested@interp	pass	-	
 ordernested@js	pass	-	
 ordernested@js-std	pass	-	
 ordernested@jvm	pass	-	
-orderplain@interp	fail	-	stdout line 1: expected '1:receiver', got '1:value' [oracle b68052a53cca] [teq 40aca8a8ee18]
+orderplain@interp	pass	-	
 orderplain@js	pass	-	
 orderplain@js-std	pass	-	
 orderplain@jvm	pass	-	
@@ -243,15 +243,15 @@ ordersetter@interp	pass	-
 ordersetter@js	pass	-	
 ordersetter@js-std	pass	-	
 ordersetter@jvm	pass	-	
-orderstate@interp	fail	-	stdout line 1: expected '1:receiver', got '1:value' [oracle c36fdeb3a2c1] [teq 8abc3514d0cf]
+orderstate@interp	pass	-	
 orderstate@js	pass	-	
 orderstate@js-std	pass	-	
 orderstate@jvm	pass	-	
-orderthrow@interp	fail	-	stdout line 1: expected '1:receiver', got '1:value' [oracle c42c5a703fba] [teq 00c082aa85f0]
+orderthrow@interp	pass	-	
 orderthrow@js	pass	-	
 orderthrow@js-std	pass	-	
 orderthrow@jvm	pass	-	
-ordervaluefield@interp	fail	-	stdout line 1: expected '1:receiver', got '1:value' [oracle 602eedc1f767] [teq 339b18a0fac9]
+ordervaluefield@interp	pass	-	
 ordervaluefield@js	pass	-	
 ordervaluefield@js-std	pass	-	
 ordervaluefield@jvm	pass	-	

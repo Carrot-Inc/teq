@@ -73,7 +73,7 @@
 //! | `Lambda` | a unit of its own: its parameters' frame | lowered (the closure; its body a unit) |
 //! | `If` `While` | children | lowered (jumps, the condition checked `Boolean`) |
 //! | `Block` | a frame when a statement declares; local defs (units) bound first | lowered; the tuple-match shape (`tuple_match_shape`) as `eval_tuple_match` runs it: the components without the tuple, each case over them (`tuple_match_fits` admits the shape only where every case is a tuple pattern of the components' arity) |
-//! | `Assign` | a local target by address or symbol | lowered (a static's file first, the value before a field's receiver); declined: any other target |
+//! | `Assign` | a local target by address or symbol | lowered (a static's file first, a field's receiver before the value); declined: any other target |
 //! | `Match` | per binding case a frame | lowered (cases as tests and jumps over `quick_reject`, `match_pat`, the guard) |
 //! | `Prim` `Unary` | operands | lowered (`&&`, `||` as jumps) |
 //! | `StrConcat` | operands, a chain head's block frame | lowered (the operands in order, each `ToStr` rendering with its own step, rendered as `concat` renders them: a value at once, an object kept to render once every operand ran, `render_late`; a head that goes on in a chain or a block, as `concat_head` and `Program::chain_head` say, into the same text) |
@@ -92,10 +92,11 @@
 //! walker, after `quick_reject`'s literal tests; their binders are the case frame's layout.
 //!
 //! Folded instructions, each two of the above with nothing between them (no jump lands on the
-//! second, no node starts there): `this.f` (`ThisField`), `this.f = v` (`StoreThisField`), a primitive
-//! comparison and its branch (`PrimJumpIfFalse`), and a pure value nobody reads, which vanishes with
-//! its `Pop` (its steps charged by the next instruction). A widening of a value whose operation
-//! makes the kind already (an `Int` addition typed `Int`) is left out.
+//! second, no node starts there): `this.f` (`ThisField`), a primitive comparison and its branch
+//! (`PrimJumpIfFalse`), and a pure value nobody reads, which vanishes with its `Pop` (its steps
+//! charged by the next instruction). `this.f = v` is emitted as `StoreThisField` directly: the
+//! receiver, `this`, comes before the value and is pure, so nothing is pushed for it. A widening
+//! of a value whose operation makes the kind already (an `Int` addition typed `Int`) is left out.
 
 use super::value::*;
 use super::*;
@@ -436,11 +437,12 @@ impl<'a, 't> Interp<'a, 't> {
                 self.expr_layout(w, b);
             }
             TExpr::Assign(target, value) => {
+                if let TExpr::Field(r, _) = self.prog().expr(target) {
+                    self.expr_layout(w, r);
+                }
                 self.expr_layout(w, value);
-                match self.prog().expr(target) {
-                    TExpr::Local(s) => w.note(target, s),
-                    TExpr::Field(r, _) => self.expr_layout(w, r),
-                    _ => {}
+                if let TExpr::Local(s) = self.prog().expr(target) {
+                    w.note(target, s);
                 }
             }
             TExpr::Block(stmts, res) => self.block_layout(w, e, stmts, res),
@@ -1063,7 +1065,7 @@ enum Op {
     /// An assignment of a local outside the unit's frames, at its hint checked as `LocalSym`'s.
     StoreSym { e: TExprId, sym: SymId },
     StoreField { e: TExprId, sym: SymId },
-    /// `this.f = v`: `This` then `StoreField`.
+    /// `this.f = v`: the value on the stack, the receiver `this` read where it stores.
     StoreThisField { e: TExprId, sym: SymId },
     StoreStatic { e: TExprId, sym: SymId },
     Prim(PrimOp),
@@ -1306,13 +1308,12 @@ impl Lowering {
     }
 
     /// Emits `op`, folded with the instruction before it where a superinstruction does both:
-    /// `This` and `Field` (`ThisField`), `This` and `StoreField`, `Prim` and `JumpIfFalse`, and
+    /// `This` and `Field` (`ThisField`), `Prim` and `JumpIfFalse`, and
     /// a value nothing reads (a pure push and `Pop`, which vanish).
     fn emit_folding(&mut self, op: Op) -> usize {
         if let Some(last) = self.foldable() {
             let folded = match (last, op) {
                 (Op::This, Op::Field { e, sym }) => Some(Op::ThisField { e, sym }),
-                (Op::This, Op::StoreField { e, sym }) => Some(Op::StoreThisField { e, sym }),
                 (Op::Prim(p), Op::JumpIfFalse(t)) => Some(Op::PrimJumpIfFalse(p, t)),
                 (Op::Unit | Op::Null | Op::This | Op::Int(_) | Op::Long(_) | Op::Double(_) | Op::Float(_) | Op::Byte(_) | Op::Short(_) | Op::Char(_) | Op::Bool(_) | Op::Str(_), Op::Pop) => {
                     self.unemit();
@@ -1585,10 +1586,14 @@ impl<'a, 't> Interp<'a, 't> {
                             None => b.emit(Op::StoreSym { e: target, sym: s }),
                         };
                     }
-                    TExpr::Field(r, s) => {
+                    TExpr::Field(r, s) if matches!(self.prog().expr(r), TExpr::This) => {
                         self.lower(b, value);
+                        b.emit(Op::StoreThisField { e, sym: s });
+                    }
+                    TExpr::Field(r, s) => {
                         self.lower(b, r);
-                        b.emit_folding(Op::StoreField { e, sym: s });
+                        self.lower(b, value);
+                        b.emit(Op::StoreField { e, sym: s });
                     }
                     TExpr::Static(s) => {
                         b.emit(Op::InitFile(s));
@@ -2372,8 +2377,8 @@ impl<'a, 't> Interp<'a, 't> {
                     }
                 }
                 Op::StoreField { e, sym } => {
-                    let recv = st.pop().expect("an operand");
                     let v = st.pop().expect("an operand");
+                    let recv = st.pop().expect("an operand");
                     self.set_field(recv, sym, v).map_err(|c| self.place_op(c, e))?;
                 }
                 Op::StoreThisField { e, sym } => {

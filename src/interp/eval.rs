@@ -282,6 +282,13 @@ impl<'a, 't> Interp<'a, 't> {
                     let (owner, file) = (info.owner, info.file);
                     self.init_file_of(s, owner, file)?;
                 }
+                // A field's receiver is evaluated before the value, as the tree orders them.
+                if let TExpr::Field(r, s) = self.prog().expr(target) {
+                    let recv = self.eval(r, fr, cx)?;
+                    let v = self.eval(value, fr, cx)?;
+                    self.set_field(recv, s, v)?;
+                    return Ok(Value::Unit);
+                }
                 let v = self.eval(value, fr, cx)?;
                 self.assign(target, v, fr, cx)?;
                 Ok(Value::Unit)
