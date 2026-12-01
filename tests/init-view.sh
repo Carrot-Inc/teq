@@ -18,6 +18,7 @@ cd "$(dirname "$0")/.."
 TEQ=${TEQ:-./target/release/teq}
 TEQ=$(cd "$(dirname "$TEQ")" && pwd)/$(basename "$TEQ")
 . tests/support/pending.sh
+. tests/init-view/digest.sh
 work=out/init-view
 mkdir -p "$work/oracle" "$work/teq"
 pending_begin init-view "$work" "$@"
@@ -43,7 +44,7 @@ for dir in tests/init-view/programs/*/; do
   # A program's members.txt names the library classes whose trees both dumps print (INITDUMP_MEMBERS,
   # TEQ_INIT_VIEW_MEMBERS); it is part of the digest.
   members=; [ -f "$dir/members.txt" ] && members=$(cd "$dir" && pwd)/members.txt
-  digest=$( { cat "${files[@]}" ${members:+"$members"} tests/init-view/InitDump.scala tests/init-view/initdump.py; echo "$env_key"; } | sha256sum | cut -c1-16)
+  digest=$(init_view_digest "$dir" "$env_key")
   oracle="$work/oracle/$name-$digest"
   if [ ! -f "$oracle/exit" ] && [ $runnable = 0 ]; then
     pending_skip "$name" "scalac 3.8.4 not available: no coursier (${COURSIER:-cs}) or java"
@@ -115,5 +116,5 @@ if [ -s "$work/view-failures" ]; then
   status=1
 fi
 # The judgments' own self-test: the mutations they must refuse (tests/init-view/selftest.sh).
-TEQ=$TEQ bash tests/init-view/selftest.sh || status=1
+TEQ=$TEQ INIT_VIEW_KEY=$env_key bash tests/init-view/selftest.sh || status=1
 exit $status
