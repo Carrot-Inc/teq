@@ -38,9 +38,10 @@
 # the pool's shards and the project lines have ended, since those machines share the comparison's host, its memory
 # bandwidth and its scheduler, and a pair's band widens with their load (a named kind's machines are another host's:
 # their shards go on, dealt the comparison's seconds more than the pool's); the comparison's claim, syncs, builds and
-# the head's binary come beside the suites, on one machine a line, the first free ones of the pool, claimed before the shards
-# are dealt the others, one of them at least left to the shards (`prepare`). When the suites have ended, the lines go to as few of those as end the gate within
-# thirty minutes by the time it has taken and the lines' recorded times, one machine and its lines one after another
+# the head's binary come beside the suites, on one machine a line (at most GATE_COMPARE_MACHINES), the first free ones
+# of the pool, claimed before the shards are dealt the others, one of them at least left to the shards (`prepare`).
+# When the suites have ended, the lines go to as few of those as end the gate within GATE_COMPARE_TARGET seconds
+# (default 1800) by the time it has taken and the lines' recorded times, one machine and its lines one after another
 # when that fits (`deal_lines`); the shards take the other free machines but those the projects hold. Every side is a
 # plain release build stamped with its revision: master's (the revision --master-rev names, by default the head's
 # merge base with master) and the reference's are kept on each machine under ~/teq-bin by the hash of their sources
@@ -145,6 +146,11 @@ gate_started=$(date +%s)
 # The interval of the polls of the machines and of the claims' retries, the comparison's polls half of it.
 poll=${GATE_POLL_SECONDS:-30}
 cpoll=$(( ${GATE_POLL_SECONDS:-30} / 2 > 0 ? ${GATE_POLL_SECONDS:-30} / 2 : 1 ))
+# The gate's end the comparison's deal aims at, in seconds, and the most machines it prepares (deal_lines, prepare)
+compare_target=${GATE_COMPARE_TARGET:-1800}
+compare_most=${GATE_COMPARE_MACHINES:-}
+[[ $compare_target =~ ^[0123456789]{1,6}$ && $compare_most =~ ^([123456789][0123456789]{0,2})?$ ]] ||
+  { echo "gate: GATE_COMPARE_TARGET is seconds (six digits at most), GATE_COMPARE_MACHINES a count of 1 to 999" >&2; exit 2; }
 cd "$(dirname "$0")/.."
 root=$PWD
 ra=${REMOTE_AGENT:-}
@@ -864,22 +870,24 @@ ship() {
   "$ra/sync.sh" "$1" "$tmp/teq-head" > "$2" 2>&1 &&
     "$ra/run.sh" "$1" teq -t 60 "echo $(cat "$tmp/head.from") $(cat "$tmp/head.digest") > ../teq-head/ready" >> "$2" 2>&1
 }
-# prepare <free machines> <lines>: how many of the free machines the comparison prepares: one a line, leaving the
-# shards one when there are suites, and one at least, whatever the shards' end (the suites in pieces end later with
-# every machine taken from them, which kept one machine and the lines one after another). Which of them measure is
-# decided when the suites have ended (deal_lines), side by side when the gate is late.
+# prepare <free machines> <lines>: how many of the free machines the comparison prepares: one a line (at most
+# GATE_COMPARE_MACHINES, the others left to the shards), leaving the shards one when there are suites, and one at
+# least, whatever the shards' end (the suites in pieces end later with every machine taken from them, which kept one
+# machine and the lines one after another). Which of them measure is decided when the suites have ended (deal_lines),
+# side by side when the gate is late.
 prepare() {
   local most=$(($1 - ($(grep -c . "$tmp/want") > 0 ? 1 : 0)))
   local lines=$(echo $2 | wc -w)
   [ $lines -lt $most ] && most=$lines
+  [ -z "$compare_most" ] || [ $compare_most -ge $most ] || most=$compare_most
   echo $((most > 0 ? most : 1))
 }
 # deal_lines <seconds so far> <machines ready> <lines>: the lines dealt to the fewest of the machines, in their order,
-# with which the gate ends within thirty minutes (the time so far, the lines' recorded times dealt longest first to
-# the machine with the least, and two minutes for the measure's variance and the collection), all of them when none
-# fits; a line "<machine> <lines>" each, "none" for one that measures nothing, and a line "# <the decision>".
+# with which the gate ends within GATE_COMPARE_TARGET seconds (the time so far, the lines' recorded times dealt longest
+# first to the machine with the least, and two minutes for the measure's variance and the collection), all of them
+# when none fits; a line "<machine> <lines>" each, "none" for one that measures nothing, and a line "# <the decision>".
 deal_lines() {
-  python3 - tests/gate-times.txt "$1" "$2" "$3" <<'PY'
+  python3 - tests/gate-times.txt "$1" "$2" "$3" "$compare_target" <<'PY'
 import sys
 times = {}
 for l in open(sys.argv[1]):
@@ -887,6 +895,7 @@ for l in open(sys.argv[1]):
         name, secs = l.split()
         times[name] = int(secs)
 so_far, hosts, lines = int(sys.argv[2]), sys.argv[3].split(), sys.argv[4].split()
+target = int(sys.argv[5])
 def deal(k):
     load, dealt = [0] * k, [[] for _ in range(k)]
     for name in sorted(lines, key=lambda n: -times.get(n, 120)):
@@ -896,7 +905,7 @@ def deal(k):
     return max(load, default=0), dealt
 k = len(hosts)
 for n in range(1, len(hosts) + 1):
-    if so_far + deal(n)[0] + 120 <= 1800:
+    if so_far + deal(n)[0] + 120 <= target:
         k = n
         break
 end, dealt = deal(k) if hosts else (0, [])

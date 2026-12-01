@@ -78,7 +78,10 @@
 #            leaves tests/gate-times.txt as it was after a failing run and records the suites' times after a passing
 #            one; the last line is the gate's total; and with five machines the comparison (bench/pairs.py a stand-in
 #            in the landing) prepares three, each over the builder's binary, and measures its lines after the shards'
-#            suites end on one of them, on three when the recorded times put one machine's end past thirty minutes; a
+#            suites end on one of them, on three when the recorded times put one machine's end past thirty minutes,
+#            on two of the two that GATE_COMPARE_MACHINES leaves it (the third free machine a shard's) when they put it
+#            past GATE_COMPARE_TARGET, either setting past its digits or holding one other than ASCII's stopping the
+#            gate before a claim; a
 #            run whose only line not passed is a timing line inconclusive records the times; and with tests/lsp.sh a
 #            stand-in of six units, its four pieces dealt as lines of their own under the suite's merged row, their
 #            times recorded and the suite's left, then read again by the dealer and the comparison's planner beside a
@@ -1112,7 +1115,8 @@ gate() {
   (cd "$landing" && for v in $(compgen -e | grep -E '^(GATE_|LILA_|APP_|CHAIN_KNOWN$|SCALAC_KNOWN$|NODE$)' | grep -v '^GATE_AGENT_'); do unset "$v"; done &&
     env -u JOBS TMPDIR="$agent/tmp" REMOTE_AGENT="$scripts" GATE_AGENT_ROOT="$agent" GATE_AGENT_TEQ="$TEQ" GATE_POLL_SECONDS=2 \
     GATE_CLAIM_WAIT=6 GATE_CLAIM_SECONDS=6 GATE_HEAD_WAIT=120 ${suite_seconds:+GATE_SUITE_SECONDS=$suite_seconds} \
-    ${compare_stall:+GATE_COMPARE_STALL=$compare_stall} timeout 300 "${driver:-.}/tests/gate.sh" "$landing" "$@") > "$log" 2>&1
+    ${compare_stall:+GATE_COMPARE_STALL=$compare_stall} ${compare_target:+GATE_COMPARE_TARGET=$compare_target} \
+    ${compare_machines:+GATE_COMPARE_MACHINES=$compare_machines} timeout 300 "${driver:-.}/tests/gate.sh" "$landing" "$@") > "$log" 2>&1
 }
 row() { grep -E "^$1 +$2 " "$3"; }
 if piece_has driver-ship; then
@@ -1630,6 +1634,45 @@ check "driver: the lines on three machines when one would end the gate past thir
   [ "$(grep -E "^(budget|runtime|sentinel) " "$log" | awk "{print \$2}" | sort -u | wc -l)" = 3 ] && grep -q -E "^compare .* ok +measure: the lines on 3 of 3 machines ready" "$log" &&
   grep -q -E "^budget .* INCONCLUSIVE " "$log" && grep -q "^gate: the times recorded" "$log" &&
   [ "$recorded" = "$({ echo "budget $(row budget "m[0-9]" "$log" | awk "{print \$3}")"; echo "fold $(row fold "m[0-9]" "$log" | awk "{print \$3}")"; echo "parser $(row parser "m[0-9]" "$log" | awk "{print \$3}")"; echo "runtime $(row runtime "m[0-9]" "$log" | awk "{print \$3}")"; echo "sentinel $(row sentinel "m[0-9]" "$log" | awk "{print \$3}")"; } | sort | tr "\n" " ")" ]'
+# The comparison's cap and target: GATE_COMPARE_MACHINES 2 prepares two machines and leaves the third free one to the
+# three suites' shards; times whose one machine would end past GATE_COMPARE_TARGET (1200 s, where the default thirty
+# minutes would take one) measure on both.
+sed -i -E 's/^budget [0-9]+$/budget 600/; s/^(runtime|sentinel) [0-9]+$/\1 300/' "$landing/tests/gate-times.txt"
+git -C "$landing" -c user.name=gate-scripts -c user.email=gate-scripts@localhost commit -q -a -m "times past the target on one machine"
+compare_target=1200 compare_machines=2 gate "$work/driver-target.log" "$(printf 'm1 free\nm2 free\nm3 free\nm4 free\nm5 free')" --only parser,fold,planted,budget,runtime,sentinel --master-rev HEAD
+code=$?
+log=$work/driver-target.log
+git -C "$landing" reset -q --hard HEAD~1
+check "driver: GATE_COMPARE_MACHINES 2 prepares two machines, the third free one a shard's" "$log" eval '[ $code = 0 ] &&
+  grep -q -E "^[0-9:]+ comparison: m[1-5] m[1-5] prepared for budget runtime sentinel$" "$log" &&
+  [ "$(grep -c -E "^compare +m[1-5] .* ok +claim: waited " "$log")" = 2 ] && grep -q -E "^[0-9:]+ machines: m[1-5] m[1-5] m[1-5]( |$)" "$log"'
+check "driver: times ending one machine past GATE_COMPARE_TARGET, within thirty minutes, measure on two" "$log" eval '[ $code = 0 ] &&
+  s=$(sed -n -E "s/^compare .* ok +measure: the lines on 2 of 2 machines ready, ([0-9]+) s into the gate.*/\1/p" "$log") &&
+  [ -n "$s" ] && [ $((s + 1200 + 120)) -le 1800 ] && [ "$(grep -E "^(budget|runtime|sentinel) " "$log" | awk "{print \$2}" | sort -u | wc -l)" = 2 ]'
+# The two settings past their bounds stop the gate before a claim, exit 2: a target of seven digits, and a cap of four
+# digits or of twenty (past the shell's integer range, where a test of it would wrap).
+compare_target=1000000 gate "$work/driver-target-bound.log" "$(printf 'm1 free\nm2 free')" --only parser,budget
+code=$?
+check "driver: a GATE_COMPARE_TARGET of seven digits stops the gate before a claim, exit 2" "$work/driver-target-bound.log" eval '[ $code = 2 ] &&
+  grep -q "^gate: GATE_COMPARE_TARGET is seconds (six digits at most)" "$work/driver-target-bound.log" && ! grep -q -E "^(compare|claim) " "$work/driver-target-bound.log"'
+compare_machines=1000 gate "$work/driver-cap-bound.log" "$(printf 'm1 free\nm2 free')" --only parser,budget
+code=$?
+compare_machines=99999999999999999999 gate "$work/driver-cap-wrap.log" "$(printf 'm1 free\nm2 free')" --only parser,budget
+code2=$?
+check "driver: a GATE_COMPARE_MACHINES of four digits, or of twenty past the shell's integers, stops the gate before a claim, exit 2" "$work/driver-cap-wrap.log" eval '[ $code = 2 ] && [ $code2 = 2 ] &&
+  grep -q "GATE_COMPARE_MACHINES a count of 1 to 999" "$work/driver-cap-bound.log" && grep -q "GATE_COMPARE_MACHINES a count of 1 to 999" "$work/driver-cap-wrap.log" &&
+  ! grep -q -E "^(compare|claim) " "$work/driver-cap-bound.log" "$work/driver-cap-wrap.log"'
+# Digits are ASCII digits: under en_US.UTF-8, where a range's class takes the superscript two, a target of it and a
+# cap of one and it each stop the gate the same way.
+two=$(printf '\302\262')
+LC_ALL=en_US.UTF-8 compare_target=$two gate "$work/driver-target-digit.log" "$(printf 'm1 free\nm2 free')" --only parser,budget
+code=$?
+LC_ALL=en_US.UTF-8 compare_machines=1$two gate "$work/driver-cap-digit.log" "$(printf 'm1 free\nm2 free')" --only parser,budget
+code2=$?
+check "driver: a setting holding a digit other than ASCII's, under en_US.UTF-8, stops the gate before a claim, exit 2" "$work/driver-cap-digit.log" eval '[ $code = 2 ] && [ $code2 = 2 ] &&
+  grep -q "^gate: GATE_COMPARE_TARGET is seconds (six digits at most)" "$work/driver-target-digit.log" &&
+  grep -q "^gate: GATE_COMPARE_TARGET is seconds (six digits at most)" "$work/driver-cap-digit.log" &&
+  ! grep -q -E "^(compare|claim) " "$work/driver-target-digit.log" "$work/driver-cap-digit.log"'
 
 fi
 if piece_has driver-pieces; then

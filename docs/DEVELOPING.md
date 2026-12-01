@@ -617,10 +617,11 @@ not isolate, and a pair's band widens with the suites' load (the first sharded g
 host load of 59 to 62, had a budget row inconclusive and a sentinel row over). A machine whose look names a kind
 (`GATE_KIND`, a guest) is another host's: its shard goes on while they measure, and the deal charges it from the
 comparison's seconds (its lines' rows over the machines it holds) before the pool's, so that the pool ends first. Their claims, syncs, builds and the
-head's binary come beside the suites, on one machine a line, the first free ones of the pool, claimed before the
-shards are dealt the others (one at least left to them); when the suites have ended, the lines go to as few of those
-as end the gate within thirty minutes by the time it has taken and the lines' recorded times, one machine and its
-lines one after another when that fits; each pair on a machine is one build configuration (`tests/support/build-manifest.sh`), the head's binary the builder's where its
+head's binary come beside the suites, on one machine a line (at most `GATE_COMPARE_MACHINES`), the first free ones
+of the pool, claimed before the shards are dealt the others (one at least left to them); when the suites have ended,
+the lines go to as few of those as end the gate within `GATE_COMPARE_TARGET` seconds (default 1800, the thirty
+minutes) by the time it has taken and the lines' recorded times, one machine and its lines one after another when
+that fits; each pair on a machine is one build configuration (`tests/support/build-manifest.sh`), the head's binary the builder's where its
 manifest is master's build, else built there. The runtime line runs the node
 and java `bench/runtime-machine.txt` records, by their paths, whatever a machine's PATH leads to; and
 `tests/asymptotics.sh`, whose bounds are met on node 22 (the GitHub workflow's), runs the node `NODE` names, so
