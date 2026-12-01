@@ -195,7 +195,7 @@ extension-specificity2.scala	pass	lean:pass
 extmethod-overload.scala	pass	lean:pass	
 extmethods2.scala	pass	lean:pass	
 extra-implicits.scala	pass	lean:pass	
-final-fields.scala	fail	lean:fail	output: line 5: the .check has '3 2 3 -4', the program printed '-1 -2 -3 -4'
+final-fields.scala	pass	lean:pass	
 final-var.scala	pass	lean:pass	
 finally.scala	pass	lean:pass	
 flat-flat-flat.scala	pass	lean:pass	
@@ -238,7 +238,7 @@ i10062.scala	pass	lean:pass
 i10068a.scala	pass	lean:pass	
 i10068b.scala	pass	lean:pass	
 i10068c.scala	pass	lean:pass	
-i10068d.scala	fail	lean:fail	i10068d.scala:26:20: Found:    () => it
+i10068d.scala	fail	lean:fail	i10068d.scala:26:20: Found:    () => it.type
 i10082.scala	pass	lean:pass	
 i10178.scala	pass	lean:pass	
 i10285.scala	pass	lean:pass	
@@ -251,7 +251,7 @@ i10889.scala	pass	lean:fail
 i10905.scala	pass	lean:pass	
 i10930.scala	pass	lean:fail	
 i1099.scala	pass	lean:pass	
-i10997.scala	fail	lean:fail	i10997.scala:13:60: No given instance of type Of[(ClassWrapper.this.Qux : Qux)] was found for parameter x of method summon in object Predef
+i10997.scala	fail	lean:fail	i10997.scala:13:60: No given instance of type Of[ClassWrapper.this.Qux.type] was found for parameter x of method summon in object Predef
 i11008.scala	pass	lean:pass	
 i11008b.scala	fail	lean:fail	i11008b.scala:7:17: a sequence wildcard can only end a sequence pattern
 i11045.scala	pass	lean:pass	
@@ -825,7 +825,7 @@ optimizer-array-load.scala	fail	lean:fail	run: exit 1: AssertionError [java.lang
 option-extract.scala	fail	lean:fail	option-extract.scala:20:11: value orElse is not a member of ExtractResult[B]
 option-fold.scala	pass	lean:pass	
 ordered.scala	pass	lean:pass	
-ordinal-innerclass.scala	fail	lean:fail	ordinal-innerclass.scala:18:65: value asInstanceOf is not a member of Test.o.T
+ordinal-innerclass.scala	fail	lean:fail	ordinal-innerclass.scala:18:65: value asInstanceOf is not a member of Test.b.O.T
 outer-accessors.scala	pass	lean:pass	
 outerPatternMatch	pass	lean:pass	
 overload_directly_applicable.scala	pass	lean:pass	
@@ -1114,7 +1114,7 @@ t4656.scala	pass	lean:fail
 t4660.scala	pass	lean:pass	
 t4697.scala	pass	lean:pass	
 t4709.scala	pass	lean:pass	
-t4742.scala	fail	lean:fail	run: exit 1: AssertionError [java.lang.AssertionError]: assertion failed
+t4742.scala	pass	lean:pass	
 t4750.scala	pass	lean:pass	
 t4753.scala	pass	lean:pass	
 t4770.scala	pass	lean:pass	
@@ -1317,7 +1317,7 @@ targetName.scala	fail	lean:fail	output: line 1: the .check has 'strings: Wrapped
 targetName1.scala	pass	lean:pass	
 tcpoly_monads.scala	pass	lean:pass	
 tcpoly_overriding.scala	pass	lean:pass	
-tcpoly_parseridioms.scala	fail	lean:fail	tcpoly_parseridioms.scala:94:5: type argument (ParserIdioms.this.ParserIdiom : ParserIdiom) does not conform to upper bound Idiom[[t] =>> ParserIdioms.this.Parser[t]]
+tcpoly_parseridioms.scala	fail	lean:fail	tcpoly_parseridioms.scala:94:5: type argument ParserIdioms.this.ParserIdiom.type does not conform to upper bound Idiom[[t] =>> ParserIdioms.this.Parser[t]]
 test-implicits.scala	pass	lean:pass	
 toList.scala	pass	lean:pass	
 toplevel-defs	pass	lean:pass	

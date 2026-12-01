@@ -875,7 +875,7 @@ i22671.scala	fail	-	check: diagnostic 1 of 11: scalac's is error i22671.scala:41
 i22721	fail	-	check: diagnostic 1 of 1: scalac's is error test2.scala:3:1 foobar is already defined as method foobar in tests/neg/i22721/test1.scala; teq's is error test2.scala:3:13 foobar is already defined as method foobar in tests/neg/i22721/test1.sca
 i22752.scala	fail	-	marks: no error where 1 are marked
 i22792.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i22792.scala:8:18 missing argument for parameter ev of method run in class Foo: (implicit ev: Permit): Unit; teq's is error i22792.scala:8:18 missing argument for parameter ev
-i22851.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i22851.scala:8:20 MirroredElemTypes mismatch, expected: EmptyTuple.type, found:  <: NonEmptyTuple.; teq's is error i22851.scala:8:20 No given instance of type ProductOf[EmptyTuple]{type MirroredEl
+i22851.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i22851.scala:8:20 MirroredElemTypes mismatch, expected: EmptyTuple.type, found:  <: NonEmptyTuple.; teq's is error i22851.scala:8:20 No given instance of type ProductOf[EmptyTuple.type]{type Mirro
 i22890	fail	-	marks: no error where 1 are marked
 i22903.scala	fail	-	marks: 3 errors where 1 are marked: i22903.scala:1:7: class CustomProduct needs to be abstract, since it has 2 unimplemented members: productArity, productElement
 i22906.scala	fail	-	option: -rewrite (teq has no flag for it)
@@ -931,7 +931,7 @@ i24789.scala	fail	-	check: diagnostic 1 of 2: scalac's is warning i24789.scala:1
 i24825.scala	fail	-	check: diagnostic 4 of 4: scalac's is warning without a place: there were 3 deprecation warnings; re-run with -deprecation for details; teq's is nothing
 i24825b.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i24825b.scala:5:3 modifier(s) `abstract override` incompatible with type definition; teq's is error i24825b.scala:5:27 class Blah overrides nothing
 i24825c.scala	fail	-	marks: 7 errors where 3 are marked: i24825c.scala:17:3: modifier override is not allowed for this definition
-i24871.scala	fail	-	check: diagnostic 1 of 1: error i24871.scala:10:3, line 3 of the message: scalac's is (xs: Int*)(d: Double): scala.collection.immutable.Nil.type; teq's is (xs: Int*)(d: Double): Nil
+i24871.scala	fail	-	check: diagnostic 1 of 1: error i24871.scala:10:3, line 4 of the message: scalac's is both match arguments ()((3.14d : Double)); teq's is both match arguments ()
 i24879.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i24879.scala:8:18 (Baz#c : C) is not a valid class prefix, since it is not an immutable path; teq's is error i24879.scala:8:18 value D is not a member of Baz
 i24891.scala	fail	-	check: diagnostic 1 of 1: scalac's is error i24891.scala:4:36 Found:    (x2 : Int => String); teq's is error i24891.scala:4:36 Found:    Int => String
 i24917.scala	fail	-	marks: no error where 1 are marked
@@ -1444,7 +1444,7 @@ kinds2.scala	fail	-	check: diagnostic 1 of 1: scalac's is error kinds2.scala:14:
 labelNotFound.scala	fail	-	check: diagnostic 1 of 1: scalac's is error labelNotFound.scala:4:31 No given instance of type scala.util.boundary.Label[Int] was found for parameter label of method break in object boundary; teq's is error labelNotFound.scala:4:31 No given
 lambda-infer.scala	fail	-	marks: 7 errors where 4 are marked: lambda-infer.scala:3:26: expected ',' or ')', found identifier
 lambda-rename.scala	fail	-	marks: 5 errors where 4 are marked: lambda-rename.scala:4:34: Found:    (x: Int) => Foo[(x : Int)]
-language-import.scala	fail	-	check: diagnostic 4 of 5: scalac's is error language-import.scala:6:25 value noAutoTupling is not a member of object b; teq's is error language-import.scala:6:25 value noAutoTupling is not a member of b
+language-import.scala	fail	-	marks: 4 errors where 5 are marked
 leading-infix-miss.scala	fail	-	marks: error on an unmarked line leading-infix-miss.scala:2: Found:    Unit
 leak-type.scala	fail	-	marks: no error where 1 are marked
 leaks.scala	fail	-	marks: no error where 2 are marked
@@ -1495,7 +1495,7 @@ mixin-forwarder-clash1.scala	fail	-	check: diagnostic 1 of 1: scalac's is error 
 mixin-forwarder-clash2	fail	-	marks: no error where 1 are marked (the JVM build)
 modifier-not-allowed.scala	fail	-	marks: 4 errors where 3 are marked: modifier-not-allowed.scala:2:3: modifier opaque is not allowed for this definition
 module-class-name.scala	fail	-	check: diagnostic 1 of 5: scalac's is error module-class-name.scala:7:14 Found:    Test.C.type; teq's is error module-class-name.scala:7:14 Found:    Test.C
-moduleSubtyping.scala	fail	-	check: diagnostic 1 of 4: scalac's is error moduleSubtyping.scala:11:9 Found:    (C.this.o.c : Test.o.type); teq's is error moduleSubtyping.scala:11:9 Found:    (Test.o : o)
+moduleSubtyping.scala	fail	-	check: diagnostic 1 of 4: scalac's is error moduleSubtyping.scala:11:9 Found:    (C.this.o.c : Test.o.type); teq's is error moduleSubtyping.scala:11:9 Found:    Test.o.type
 mt-deskolemize-2.scala	fail	-	marks: error on an unmarked line mt-deskolemize-2.scala:5: Recursion limit exceeded.
 mt-deskolemize.scala	fail	-	marks: 2 errors where 1 are marked: mt-deskolemize.scala:5:8: Recursion limit exceeded.
 mt-recur.cov.scala	fail	-	marks: error on an unmarked line mt-recur.cov.scala:4: Recursion limit exceeded.

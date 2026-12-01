@@ -1,0 +1,4 @@
+object constant
+library constant
+show constant
+trait constant

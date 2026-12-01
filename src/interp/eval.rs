@@ -147,16 +147,23 @@ impl<'a, 't> Interp<'a, 't> {
         }
     }
 
+    pub(super) fn literal_node(&mut self, e: TExprId) -> Value {
+        match self.prog().expr(e) {
+            TExpr::Int(v) => self.int_literal(e, v),
+            TExpr::Long(v) => Value::Long(v),
+            TExpr::Double(v) => if self.prog().type_of(e).is_some_and(|t| self.typer.types.canonical(self.typer.widen_lit(t)) == self.typer.b.t_float) { Value::Float(v as f32) } else { Value::Double(v) },
+            TExpr::Bool(v) => Value::Bool(v),
+            TExpr::Char(c) => Value::Char(c),
+            TExpr::Str(s) => Value::Str(self.string_lit(s)),
+            TExpr::Unit => Value::Unit,
+            TExpr::Null => Value::Null,
+            _ => unreachable!("constant getter without a literal"),
+        }
+    }
+
     fn eval_node(&mut self, e: TExprId, fr: &Rc<Frame>, cx: &Ctx) -> R {
         match self.prog().expr(e) {
-            TExpr::Int(v) => Ok(self.int_literal(e, v)),
-            TExpr::Long(v) => Ok(Value::Long(v)),
-            TExpr::Double(v) => Ok(if self.prog().type_of(e).is_some_and(|t| self.typer.types.canonical(self.typer.widen_lit(t)) == self.typer.b.t_float) { Value::Float(v as f32) } else { Value::Double(v) }),
-            TExpr::Bool(v) => Ok(Value::Bool(v)),
-            TExpr::Char(c) => Ok(Value::Char(c)),
-            TExpr::Str(s) => Ok(Value::Str(self.string_lit(s))),
-            TExpr::Unit => Ok(Value::Unit),
-            TExpr::Null => Ok(Value::Null),
+            TExpr::Int(_) | TExpr::Long(_) | TExpr::Double(_) | TExpr::Bool(_) | TExpr::Char(_) | TExpr::Str(_) | TExpr::Unit | TExpr::Null => Ok(self.literal_node(e)),
             TExpr::Local(s) => self.local(e, s, fr, cx),
             TExpr::This | TExpr::Super(_) => Ok(cx.this.clone()),
             TExpr::Static(s) => self.static_value(s),
@@ -367,8 +374,10 @@ impl<'a, 't> Interp<'a, 't> {
                 }
             } else {
                 let key = self.field_key(s);
-                if let Some(slot) = self.slot_if_known(o.class, key) {
-                    self.field_slots[e.idx()] = (o.class.0, slot);
+                if self.constant_getter(o.class, key).is_none() {
+                    if let Some(slot) = self.slot_if_known(o.class, key) {
+                        self.field_slots[e.idx()] = (o.class.0, slot);
+                    }
                 }
             }
         }

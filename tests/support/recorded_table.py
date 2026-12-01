@@ -18,9 +18,12 @@ def check_names(found, expected, label):
         raise ValueError(f"{label}: missing {sorted(missing)}, stray {sorted(stray)}, duplicate {sorted(duplicates)}")
 
 
-def load(path, columns):
+def load(path, columns, header=None):
     records = {}
-    for line in path.read_text().splitlines():
+    lines = path.read_text().splitlines()
+    if header is not None and lines[:1] != ["# cell\tleg\t" + header + "\toutput"]:
+        raise ValueError(f"{path}: expected oracle header {header!r}")
+    for line in lines:
         if line.startswith("#"):
             continue
         cell, leg, *fields = line.split("\t")
@@ -39,7 +42,7 @@ def save(path, header, records):
     Path(stream.name).replace(path)
 
 
-def differences(expected, pending, actual, update=False):
+def differences(expected, pending, actual, update=False, binding=tuple):
     errors = []
     fixed = set()
     for key in sorted(expected.keys() | pending.keys() | actual.keys()):
@@ -56,7 +59,7 @@ def differences(expected, pending, actual, update=False):
             problem = "now matches scalac"
         elif key not in pending:
             problem = "unlisted difference"
-        elif actual[key] != pending[key][1:]:
+        elif binding(actual[key]) != binding(pending[key][1:]):
             problem = "changed difference"
         else:
             continue
@@ -101,17 +104,18 @@ def judge(table, mode, root):
                 print(f"skip {table} {cell.name} ({', '.join(cell.legs())}): no javap")
                 skipped.update((cell.name, leg) for leg in cell.legs())
 
-    expected = {} if recording else load(oracle_path, 2)
+    expected = {} if recording else load(oracle_path, 2, getattr(module, "ORACLE_HEADER", None))
     pending = {} if recording else load(pending_path, 3)
     if not recording and hasattr(module, "validate_pending"):
         module.validate_pending(expected, pending)
+    binding = getattr(module, "pending_binding", tuple)
     actual = {}
     for cell, leg, oracle, observed, row in module.recorded(root, recording, expected, skipped):
         key = cell, leg
         if key in actual:
             raise ValueError(f"duplicate leg {key}")
         actual[key] = tuple(s.replace(str(root), "$OUT") for s in observed)
-        if not recording and key in pending and actual[key] == pending[key][1:] and pending[key][0] != row:
+        if not recording and key in pending and binding(actual[key]) == binding(pending[key][1:]) and pending[key][0] != row:
             raise ValueError(f"{cell} {leg}: expected pending row {row!r}, found {pending[key][0]!r}")
         if recording:
             expected[key] = tuple(s.replace(str(root), "$OUT") for s in oracle)
@@ -124,7 +128,7 @@ def judge(table, mode, root):
             if path.exists():
                 keep.update({k: v for k, v in load(path, columns).items() if k in skipped})
     errors, fixed = differences({k: v for k, v in expected.items() if k not in skipped},
-                                {k: v for k, v in pending.items() if k not in skipped}, actual, mode == "update")
+                                {k: v for k, v in pending.items() if k not in skipped}, actual, mode == "update", binding)
     for key, problem in errors:
         print(*key, problem, "scalac", expected.get(key), "pending", pending.get(key), "observed", actual.get(key), sep="\t")
     if not errors:

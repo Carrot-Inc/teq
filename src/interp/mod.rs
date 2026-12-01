@@ -254,6 +254,7 @@ pub enum Member {
     /// A templated member without a body: the builtin under its qualified name, and the name.
     Builtin(Builtin, Rc<str>),
     Field(FieldKey),
+    Constant(Value),
     /// A lazy member (a library object's val among them) whose initialiser this run does not hold: read as a field,
     /// but given up by a compile-time fold's run, where the field was never set.
     Unheld(FieldKey),
@@ -1165,9 +1166,10 @@ pub struct InterpCaches {
     lazy_inits: FxMap<SymId, (ClassId, TExprId)>,
     lazy_seen: (usize, usize),
     shapes: crate::arena::Dense<Option<Shape>>,
-    /// Per class: its and its bases' constant vals (`tir::constant_val`) with their constants,
-    /// which a new instance holds before any constructor runs (`Interp::construct`).
-    constant_slots: crate::arena::Dense<Option<Rc<[(FieldKey, Value)]>>>,
+    /// The effective getters of the class's constant val families.
+    constant_getters: crate::arena::Dense<Option<Box<[(FieldKey, SymId)]>>>,
+    /// The classes whose bases a first construction has checked (`Interp::construct`).
+    bases_checked: crate::arena::Dense<bool>,
     /// Per class: which members of `Product` and `Equals` the rule reads it defines
     /// (`Interp::product_defs`), its bits once known.
     product_defs: crate::arena::Dense<u16>,
@@ -1264,7 +1266,8 @@ impl InterpCaches {
             lazy_inits: _,
             lazy_seen: _,
             shapes: _,
-            constant_slots: _,
+            constant_getters: _,
+            bases_checked: _,
             product_defs: _,
             has_body: _,
             tail_of: _,
@@ -1377,9 +1380,10 @@ pub struct Interp<'a, 't> {
     lazy_inits: FxMap<SymId, (ClassId, TExprId)>,
     lazy_seen: (usize, usize),
     shapes: crate::arena::Dense<Option<Shape>>,
-    /// Per class: its and its bases' constant vals (`tir::constant_val`) with their constants,
-    /// which a new instance holds before any constructor runs (`Interp::construct`).
-    constant_slots: crate::arena::Dense<Option<Rc<[(FieldKey, Value)]>>>,
+    /// The effective getters of the class's constant val families.
+    constant_getters: crate::arena::Dense<Option<Box<[(FieldKey, SymId)]>>>,
+    /// The classes whose bases a first construction has checked (`Interp::construct`).
+    bases_checked: crate::arena::Dense<bool>,
     /// Per class: which members of `Product` and `Equals` the rule reads it defines
     /// (`Interp::product_defs`), its bits once known.
     product_defs: crate::arena::Dense<u16>,
@@ -1548,7 +1552,8 @@ impl<'a, 't> Interp<'a, 't> {
             lazy_inits: FxMap::default(),
             lazy_seen: (0, 0),
             shapes: crate::arena::Dense::new(None),
-            constant_slots: crate::arena::Dense::new(None),
+            constant_getters: crate::arena::Dense::new(None),
+            bases_checked: crate::arena::Dense::new(false),
             product_defs: crate::arena::Dense::new(0),
             enum_values: FxMap::default(),
             has_body: crate::arena::Dense::new(None),
@@ -1647,7 +1652,8 @@ impl<'a, 't> Interp<'a, 't> {
             lazy_inits: self.lazy_inits,
             lazy_seen: self.lazy_seen,
             shapes: self.shapes,
-            constant_slots: self.constant_slots,
+            constant_getters: self.constant_getters,
+            bases_checked: self.bases_checked,
             product_defs: self.product_defs,
             has_body: self.has_body,
             tail_of: self.tail_of,
@@ -1722,7 +1728,8 @@ impl<'a, 't> Interp<'a, 't> {
         self.lazy_inits = c.lazy_inits;
         self.lazy_seen = c.lazy_seen;
         self.shapes = c.shapes;
-        self.constant_slots = c.constant_slots;
+        self.constant_getters = c.constant_getters;
+        self.bases_checked = c.bases_checked;
         self.product_defs = c.product_defs;
         self.has_body = c.has_body;
         self.tail_of = c.tail_of;

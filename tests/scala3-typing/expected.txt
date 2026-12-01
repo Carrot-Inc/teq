@@ -2476,7 +2476,7 @@ pos/i10129.scala	accepts
 pos/i10161.scala	accepts	
 pos/i10174.scala	accepts	
 pos/i10217.scala	accepts	
-pos/i10242.scala	rejects	Cannot prove that NumElements[HCons[1, HCons[2, HNil]]] =:= NumElements[HCons[2, HCons[1, HNil]]].	--source 3.3
+pos/i10242.scala	rejects	Cannot prove that NumElements[HCons[1, HCons[2, HNil.type]]] =:= NumElements[HCons[2, HCons[1, HNil.type]]].	--source 3.3
 pos/i10247.scala	accepts	
 pos/i10253.scala	accepts	
 pos/i10256.scala	accepts		--source future
@@ -3442,7 +3442,7 @@ pos/i2201a.scala	accepts
 pos/i2201c.scala	accepts	
 pos/i22036.scala	std	From
 pos/i22061.scala	accepts	
-pos/i22062.scala	rejects	object creation impossible
+pos/i22062.scala	rejects	type mismatch
 pos/i22068.less-min.scala	accepts	
 pos/i22068.orig.scala	accepts	
 pos/i22068.scala	accepts	

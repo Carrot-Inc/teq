@@ -970,6 +970,18 @@ same_output macro_reflects_block_lazy 4 run tests/workers/macro_reflects_block_l
 # with a default argument (above one worker the build was refused, `value apply is not a member of Crate`).
 same_output macro_runs_export_forwarders 4 run tests/workers/macro_runs_export_forwarders
 same_output macro_runs_secondary_constructors 4 run tests/workers/macro_runs_secondary_constructors
+# A macro's run that constructs classes of no body that mix in traits holding constants, and reads through a
+# parent's type what a trait gives them, the traits in a file the check reaches after the macro's: a trait's
+# field-less constant, and one a superclass's trait-taken concrete member wins over (the superclass chain's getter
+# answers, as scalac's mixin forwarder does); a second run of the macro, later in the compilation, reads them again.
+# Such a class is not built by the plain constructor path (the trait's body is its initialiser), so its first
+# construction checks its bases before any read. Every worker count answers scalac's.
+same_output macro_reads_mixed_constant 4 run tests/workers/macro_reads_mixed_constant
+if cmp -s "$work/macro_reads_mixed_constant.one" tests/workers/macro_reads_mixed_constant.expected; then
+  ok
+else
+  bad "macro_reads_mixed_constant: one worker's output is not scalac's: $(diff tests/workers/macro_reads_mixed_constant.expected "$work/macro_reads_mixed_constant.one" | grep '^[<>]' | head -2 | tr '\n' ' ' | cut -c1-200)"
+fi
 for name in phase_macro_local_trait phase_macro_summoned; do
   TEQ_PHASE_FORK=1 same_output $name 3 run tests/workers/$name
 done

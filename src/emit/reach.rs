@@ -1976,6 +1976,16 @@ impl Walker {
         self.work.push(Work::Class(c));
     }
 
+    fn wrapper_reads_property(&mut self, cx: Cx, s: SymId) {
+        if self.jvm.is_none() && !cx.syms.sym(s).needs_accessor {
+            if let Owner::Class(c) = cx.syms.sym(s).owner {
+                if index(self.tclass_of[c.idx()]).is_some_and(|i| cx.prog.classes[i].constant_getter(s).is_some()) {
+                    self.reach.fields_read[s.idx()] = true;
+                }
+            }
+        }
+    }
+
     /// The proxy of the reflective signature `i` in the class `c`, where `c` declares a member of
     /// its name whose parameters erase to its classes: the member is kept, called by its name in
     /// the output, and a value class it takes or gives reached for the proxy's adaptation.
@@ -2016,6 +2026,7 @@ impl Walker {
             for v in boxes.iter().flatten().chain(result.iter()) {
                 self.reach_class(cx, *v);
             }
+            self.wrapper_reads_property(cx, m);
             self.reach.js_names.push(proxy.clone());
             self.reach.reflective_proxies.entry(c).or_default().push(ReflectiveProxy { name: proxy, member: m, boxes, unbox });
             let out = self.output_name(cx, m);
@@ -2727,6 +2738,7 @@ impl Walker {
             let b = info.base_types[i].0;
             if syms.class(b).js_exports {
                 for a in js_exported_members(syms, b) {
+                    self.wrapper_reads_property(cx, a);
                     let n = syms.dispatch_name(a);
                     self.mark_dispatch(cx, c, n);
                 }
@@ -2861,14 +2873,12 @@ impl Walker {
                 self.walk(cx, e);
             }
         }
-        for init in &tc.init {
-            if let TInit::Field(s, e) = *init {
-                if constant_val(cx.prog, syms, &cx.typer.types, &cx.typer.asts, s, e).is_some() {
-                    if let Err(at) = self.reach.constant_vals.binary_search(&s) {
-                        self.reach.constant_vals.insert(at, s);
-                    }
-                }
+        for &(s, _) in tc.constants() {
+            if let Err(at) = self.reach.constant_vals.binary_search(&s) {
+                self.reach.constant_vals.insert(at, s);
             }
+        }
+        for init in &tc.init {
             // On JavaScript the companion the typer made for a case class nested here is reached
             // where its val is read (`field`); the JVM writes it as scalac does.
             if let TInit::Field(s, e) = *init {

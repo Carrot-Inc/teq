@@ -450,7 +450,7 @@ i10129.scala	pass	check:pass
 i10161.scala	pass	check:pass	
 i10174.scala	pass	check:pass	
 i10217.scala	pass	check:pass	
-i10242.scala	fail	check:fail	i10242.scala:34:60: Cannot prove that NumElements[HCons[1, HCons[2, HNil]]] =:= NumElements[HCons[2, HCons[1, HNil]]].
+i10242.scala	fail	check:fail	i10242.scala:34:60: Cannot prove that NumElements[HCons[1, HCons[2, HNil.type]]] =:= NumElements[HCons[2, HCons[1, HNil.type]]].
 i10247.scala	fail	check:fail	option: -Wsafe-init with -Werror (teq has no flag for it)
 i10253.scala	pass	check:pass	
 i10256.scala	pass	check:pass	
@@ -1406,7 +1406,7 @@ i2201a.scala	pass	check:pass
 i2201c.scala	pass	check:pass	
 i22036.scala	fail	check:fail	i22036.scala:3:11: value _1 is not a member of AnyNamedTuple
 i22061.scala	pass	check:pass	
-i22062.scala	fail	check:fail	i22062.scala:26:33: object creation impossible, since def componentFor(cellInfo: CellRenderer.this.companion.CellInfo): Component in trait CellRenderer is not defined
+i22062.scala	fail	check:fail	i22062.scala:26:33: Found:    DefaultRenderer[A] & Renderer.this.LabelRenderer[A]
 i22068.less-min.scala	pass	check:pass	
 i22068.orig.scala	pass	check:pass	
 i22068.scala	pass	check:pass	

@@ -234,7 +234,7 @@ extension-specificity2.scala	pass	interp:pass
 extmethod-overload.scala	pass	interp:pass	
 extmethods2.scala	pass	interp:pass	
 extra-implicits.scala	pass	interp:pass	
-final-fields.scala	pass	interp:fail	
+final-fields.scala	pass	interp:pass	
 final-var.scala	pass	interp:pass	
 finally.scala	pass	interp:pass	
 flat-flat-flat.scala	pass	interp:pass	
@@ -283,7 +283,7 @@ i10062.scala	pass	interp:pass
 i10068a.scala	pass	interp:pass	
 i10068b.scala	pass	interp:pass	
 i10068c.scala	pass	interp:pass	
-i10068d.scala	fail	interp:fail	i10068d.scala:26:20: Found:    () => it
+i10068d.scala	fail	interp:fail	i10068d.scala:26:20: Found:    () => it.type
 i10082.scala	pass	interp:pass	
 i10178.scala	pass	interp:pass	
 i10285.scala	pass	interp:pass	
@@ -298,7 +298,7 @@ i10889.scala	fail	interp:fail	run: exit 1: Exception in thread "main" java.lang.
 i10905.scala	pass	interp:pass	
 i10930.scala	pass	interp:fail	
 i1099.scala	pass	interp:pass	
-i10997.scala	fail	interp:fail	i10997.scala:13:60: No given instance of type Of[(ClassWrapper.this.Qux : Qux)] was found for parameter x of method summon in object Predef
+i10997.scala	fail	interp:fail	i10997.scala:13:60: No given instance of type Of[ClassWrapper.this.Qux.type] was found for parameter x of method summon in object Predef
 i11008.scala	pass	interp:pass	
 i11008b.scala	fail	interp:fail	i11008b.scala:7:17: a sequence wildcard can only end a sequence pattern
 i11045.scala	pass	interp:pass	
@@ -980,7 +980,7 @@ optimizer-array-load.scala	pass	interp:pass
 option-extract.scala	fail	interp:fail	option-extract.scala:20:11: value orElse is not a member of ExtractResult[B]
 option-fold.scala	pass	interp:pass	
 ordered.scala	pass	interp:pass	
-ordinal-innerclass.scala	fail	interp:fail	ordinal-innerclass.scala:18:65: value asInstanceOf is not a member of Test.o.T
+ordinal-innerclass.scala	fail	interp:fail	ordinal-innerclass.scala:18:65: value asInstanceOf is not a member of Test.b.O.T
 outer-accessors.scala	pass	interp:pass	
 outerPatternMatch	pass	interp:pass	
 overload_directly_applicable.scala	pass	interp:pass	
@@ -1550,7 +1550,7 @@ targetName.scala	pass	interp:pass
 targetName1.scala	pass	interp:pass	
 tcpoly_monads.scala	pass	interp:pass	
 tcpoly_overriding.scala	pass	interp:pass	
-tcpoly_parseridioms.scala	fail	interp:fail	tcpoly_parseridioms.scala:94:5: type argument (ParserIdioms.this.ParserIdiom : ParserIdiom) does not conform to upper bound Idiom[[t] =>> ParserIdioms.this.Parser[t]]
+tcpoly_parseridioms.scala	fail	interp:fail	tcpoly_parseridioms.scala:94:5: type argument ParserIdioms.this.ParserIdiom.type does not conform to upper bound Idiom[[t] =>> ParserIdioms.this.Parser[t]]
 test-implicits.scala	pass	interp:pass	
 throws-annot.scala	fail	interp:fail	throws-annot.scala:33:34: value getExceptionTypes is not a member of Method
 toList.scala	pass	interp:pass	

@@ -1983,11 +1983,12 @@ fn finish_build(
     };
     let t_emit = Instant::now();
     let array_seq = crate::typer::thread::run(|| t.array_seq_class());
+    let getters = emit::trait_getters(t, &admitted);
     let split = emit::Split { files: sources.as_slice(), file_pkgs: t.file_pkgs.own(), module_per_file: &opts.module_per_file, hot: opts.hot };
     let options = emit::Options { release: opts.release, size_report: None, outline: !opts.no_outline };
     // The writers' match plans, made from the patterns once reach and every other typing are done (`tir::matcher::prepare`).
     crate::tir::matcher::prepare(&mut t.prog);
-    let (output, _) = emit::emit(&t.prog, &t.syms, &t.types, t.interner, array_seq, admitted, Some(split), options, Some(cache));
+    let (output, _) = emit::emit(&t.prog, &t.syms, &t.types, t.interner, array_seq, admitted, Some(split), getters, options, Some(cache));
     // The table released: the next build's pass makes it again, so a resident session holds no plan between builds.
     crate::tir::matcher::release(&mut t.prog);
     report.ms.emit = t_emit.elapsed();
@@ -2044,7 +2045,8 @@ fn finish_file(t: &mut Worker, sources: &Sources, file: &str, opts: &Options, re
     let options = emit::Options { release: opts.release, size_report: None, outline: !opts.no_outline };
     // The writers' match plans, made from the patterns once reach and every other typing are done (`tir::matcher::prepare`).
     crate::tir::matcher::prepare(&mut t.prog);
-    let (output, _) = emit::emit(&t.prog, &t.syms, &t.types, t.interner, array_seq, admitted, None, options, None);
+    let getters = emit::trait_getters(t, &admitted);
+    let (output, _) = emit::emit(&t.prog, &t.syms, &t.types, t.interner, array_seq, admitted, None, getters, options, None);
     // The table released: the next build's pass makes it again, so a resident session holds no plan between builds.
     crate::tir::matcher::release(&mut t.prog);
     report.ms.emit = t_emit.elapsed();

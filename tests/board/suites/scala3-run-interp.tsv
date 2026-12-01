@@ -245,7 +245,7 @@ extension-specificity2	pass	-
 extmethod-overload	pass	-	
 extmethods2	pass	-	
 extra-implicits	pass	-	
-final-fields	fail	-	wrong-output
+final-fields	pass	-	
 final-var	pass	-	
 finally	pass	-	
 flat-flat-flat	pass	-	
@@ -293,7 +293,7 @@ i10062	pass	-
 i10068a	pass	-	
 i10068b	pass	-	
 i10068c	pass	-	
-i10068d	fail	-	compile-error: type mismatch: found () => it, required SAM_B2
+i10068d	fail	-	compile-error: type mismatch: found () => it.type, required SAM_B2
 i10082	pass	-	
 i10178	pass	-	
 i10285	pass	-	
@@ -307,7 +307,7 @@ i10889	fail	-	compile-error: value tap is not a member of Int
 i10905	pass	-	
 i10930	fail	-	compile-error: asMatchable is not a member of the package
 i1099	pass	-	
-i10997	fail	-	compile-error: no given instance of type Of[(ClassWrapper.this.Qux : Qux)] was found for parameter x
+i10997	fail	-	compile-error: no given instance of type Of[ClassWrapper.this.Qux.type] was found for parameter x
 i11008	pass	-	
 i11008b	fail	-	compile-error: a sequence wildcard can only end a sequence pattern
 i11043	pass	-	
@@ -1049,7 +1049,7 @@ optimizer-array-load	pass	-
 option-extract	fail	-	compile-error: value orElse is not a member of ExtractResult[B]
 option-fold	pass	-	
 ordered	pass	-	
-ordinal-innerclass	fail	-	compile-error: value asInstanceOf is not a member of Test.o.T
+ordinal-innerclass	fail	-	compile-error: value asInstanceOf is not a member of Test.b.O.T
 outer-accessors	pass	-	
 outer-synchronized	fail	-	compile-error: value getDeclaredMethods is not a member of Class[_]
 outerPatternMatch	pass	-	
@@ -1668,7 +1668,7 @@ targetName-separate	pass	-
 targetName1	pass	-	
 tcpoly_monads	pass	-	
 tcpoly_overriding	pass	-	
-tcpoly_parseridioms	fail	-	compile-error: type argument (ParserIdioms.this.ParserIdiom : ParserIdiom) does not conform to upper bound Idiom[[t] =>> ParserIdioms.this.Parser[t]]
+tcpoly_parseridioms	fail	-	compile-error: type argument ParserIdioms.this.ParserIdiom.type does not conform to upper bound Idiom[[t] =>> ParserIdioms.this.Parser[t]]
 test-implicits	pass	-	
 throws-annot	fail	-	compile-error: expected 'extends' or a template body, found '@'
 toList	pass	-	

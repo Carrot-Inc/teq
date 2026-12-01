@@ -107,6 +107,7 @@ pub const STD_MODULE: &str = "std";
 pub const UNNUMBERED: u32 = u32::MAX;
 
 pub struct Layout {
+    pub trait_getters: super::TraitGetters,
     /// Top-level vals whose initializer is a literal are plain consts.
     pub const_vals: Vec<bool>,
     /// The top-level vals of each file in source order, the files in their order; compiler-made
@@ -178,6 +179,7 @@ impl Layout {
             vals.sort_by(|a, b| compare_syms(syms, interner, a.0, b.0));
         }
         let mut layout = Layout {
+            trait_getters: Default::default(),
             const_vals,
             file_groups,
             file_inits,

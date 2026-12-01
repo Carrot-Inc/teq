@@ -57,7 +57,6 @@ errorhandling	Result.scala:45:35: type mismatch: found Err[Any], required Result
 exceptions-2.scala	exceptions-2.scala:233:79: expected an expression, found ';'
 exceptions-nest.scala	output: line 7: the .check has 'OK', the program printed '1000'
 export-in-extension.scala	run: exit 1: AssertionError [java.lang.AssertionError]: assertion failed
-final-fields.scala	output: line 5: the .check has '3 2 3 -4', the program printed '-1 -2 -3 -4'
 fors.scala	<jdk>:1:1: not supported on JavaScript: class ReentrantReadWriteLock java.util.concurrent.locks.ReentrantReadWriteLock (a Java definition without an implementation in the std's platform layer)
 fragables-extension.scala	fragables-extension.scala:11:3: missing parameter type
 fully-abstract-interface.scala	run: exit 1: RangeError: Maximum call stack size exceeded
@@ -287,7 +286,6 @@ t4122.scala	run: exit 1: AssertionError [java.lang.AssertionError]: assertion fa
 t4300.scala	t4300.scala:9:17: expected an identifier, found 'super'
 t4570.scala	t4570.scala:2:13: not found: Value
 t4601.scala	<jdk>:1:1: not supported on JavaScript: class ReentrantReadWriteLock java.util.concurrent.locks.ReentrantReadWriteLock (a Java definition without an implementation in the std's platform layer)
-t4742.scala	run: exit 1: AssertionError [java.lang.AssertionError]: assertion failed
 t4859.scala	output: line 8: the .check has 'About to reference O.N.apply()', the program printed nothing
 t4871.scala	output: line 1: the .check has 'class Test$C', the program printed 'null'
 t5588.scala	t5588.scala:3:15: not found: Value
