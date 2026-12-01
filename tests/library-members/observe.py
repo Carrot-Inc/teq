@@ -166,6 +166,12 @@ class Scope:
         if owner not in self.headers:
             if owner in self.client:
                 cls = ClassFile(self.client[owner].read_bytes())
+                for kind, members in (("field", cls.fields), ("method", cls.methods)):
+                    seen = set()
+                    for _, name, desc, _ in members:
+                        if (name, desc) in seen:
+                            raise ValueError(f"duplicate client {kind} {owner}.{name}:{desc}")
+                        seen.add((name, desc))
             elif owner in self.libraries.owners:
                 return self.libraries.header(owner)
             elif owner in self.parents:

@@ -1,5 +1,6 @@
 """The gate over complete and deliberately damaged measurement files."""
 from argparse import Namespace
+from collections import Counter
 from contextlib import redirect_stdout
 from copy import deepcopy
 from io import StringIO
@@ -10,6 +11,48 @@ import struct
 from unittest.mock import patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+from named_plants import KINDS as NAMED_KINDS, plants as named_plants
+from observation_plants import (KINDS as OBSERVATION_KINDS, WHOLE_ONLY as OBSERVATION_WHOLE_ONLY,
+                                plants as observation_plants)
+
+
+REQUIRED = (
+    *OBSERVATION_KINDS,
+    *NAMED_KINDS,
+    "option drops", "empty plant kind", "unlocated error on success", "listed multiline stdout", "changed stdout tail", "source probe method order",
+    "unlisted no oracle", "duplicate method teq", "duplicate method scalac", "listed duplicate method", "source probe ACC_SYNTHETIC",
+    "empty generated set", "empty selected set", "matching control", "descriptor", "ACC_BRIDGE", "message",
+    "column", "unlisted classification", "matching run errors", "absent method", "missing row", "malformed row",
+    "duplicate row", "unknown cell", "oracle timeout", "oracle process failure", "unlisted timeout",
+    "listed timeout", "listed timeout answered", "changed listed oracle", "matrix JVM", "row JVM",
+    "row check", "row JS", "split JS client", "scalac",
+    *(f"{cell} {ending}" for cell in ("s48-29", "s48-29-collision", "cal-14-more")
+      for ending in ("panic", "signal", "timeout", "missing binary")),
+    *(f"{side} {ending}" for side in ("teq", "scalac")
+      for ending in ("refusal without diagnostic", "diagnostic with exit zero")),
+)
+
+
+# The plants of scalac's reader of pickles compile that reader: they run in the whole form, and the gate's line
+# compiles no reader. The observation plants of its WHOLE_ONLY run there too: the waiting plants but one, the
+# plants of the recorded stream's forms.
+WHOLE_ONLY = (*(kind for kind in OBSERVATION_KINDS if kind.startswith("pickle ")), *OBSERVATION_WHOLE_ONLY)
+
+
+def line_kinds(sample):
+    return sorted(kind for kind in REQUIRED if not (sample and kind in WHOLE_ONLY))
+
+
+def checked_selftest(run, version, sample=False):
+    output = StringIO()
+    try:
+        with redirect_stdout(output):
+            selftest(run, version, sample)
+    finally:
+        print(output.getvalue(), end="")
+    from plant_counts import check_summary
+    check_summary("erasure", output.getvalue(), line_kinds(sample))
 
 
 def product_plants(root):
@@ -66,14 +109,19 @@ def product_plants(root):
     ref = members(dest, marker)
     path = dest / (ref["owner"].replace(".", "/") + ".class")
     raw = bytearray(path.read_bytes())
-    offset, = [a for (name, _), a, _ in Located(raw).locations if name == ref["member"]]
+    cls = Located(raw)
+    (_, start, middle), (_, adjacent, end) = cls.locations[-2:]
+    assert len(cls.methods) >= 2 and middle == adjacent
+    path.write_bytes(raw[:start] + raw[middle:end] + raw[start:middle] + raw[end:])
+    yield ("source probe method order", script, "GREEN"), dict(cell=probe, reference=ref, status=0)
+    offset, = [a for (name, _), a, _ in cls.locations if name == ref["member"]]
     flags, = struct.unpack_from(">H", raw, offset)
     struct.pack_into(">H", raw, offset, flags ^ 0x1000)
     path.write_bytes(raw)
     yield ("source probe ACC_SYNTHETIC", script, "members[0].flags"), dict(cell=probe, reference=ref)
 
 
-def selftest(run, version):
+def selftest(run, version, sample=False):
     from matrix_records import write_table
     from observe import LIMITS
     from generate import cases
@@ -90,12 +138,20 @@ def selftest(run, version):
             refused: {"build": d}}
     oracle = rows | {refused: {"build": d | {"id": "E076"}}}
 
-    def verdict(args, cells, suite, work, status, reason):
+    from plant_counts import empty_kind_plant, summary
+    completed = Counter()
+    ran = 0
+
+    def verdict(args, cells, suite, work, status, reason, kind):
+        nonlocal ran
+        ran += 1
         trace = StringIO()
         with redirect_stdout(trace):
             got = run(args, cells, suite, work)
         if got != status or reason not in trace.getvalue():
             raise ValueError(f"self-test: expected exit {status} and {reason!r}, got {got}: {trace.getvalue()}")
+
+        completed[kind] += 1
 
     def case(root, plant, reason):
         write_table(root / "scalac.jsonl", version, oracle)
@@ -104,6 +160,8 @@ def selftest(run, version):
         if plant == "matching run errors":
             actual[refused] = {"no_oracle": "scalac crashed in erasure"}
             write_table(root / "scalac.jsonl", version, oracle | {refused: actual[refused]})
+        elif plant == "unlisted no oracle":
+            write_table(root / "scalac.jsonl", version, oracle | {key: {"no_oracle": "scalac crashed in erasure"}})
         elif plant == "descriptor":
             actual[key]["implementation"][0]["descriptor"] = "(J)I"
         elif plant == "missing row":
@@ -141,7 +199,7 @@ def selftest(run, version):
             changed = deepcopy(oracle)
             changed[key]["implementation"][0]["descriptor"] = "(D)I"
             write_table(root / "scalac.jsonl", version, changed)
-        verdict(args, group, root, root, int(bool(plant)), reason)
+        verdict(args, group, root, root, int(bool(plant)), reason, plant or "matching control")
         print(f"plant {plant}: refused" if plant else "matching descriptor and refusal control passed")
 
     def process(root, name, script, reason, *, oracle_side=False, cell=None, reference=None, listed=None,
@@ -167,12 +225,23 @@ def selftest(run, version):
         args = Namespace(check=None, measure=None, oracle=oracle_side, tenth=False, write_known=None, write_oracle=None)
         with patch.dict(os.environ, TEQ=str(fake), PATH=str(path) + os.pathsep + os.environ["PATH"], SL=str(fake)), \
                 patch.dict(LIMITS, build=LIMITS["build"] if build_limit is None else build_limit):
-            verdict(args, [cell], path, path, status, reason)
+            verdict(args, [cell], path, path, status, reason, name)
         print(f"plant {name}: refused" if status else f"{name} control passed")
 
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         (root / "rows.tsv").write_text("row\tcell\tsecond cell\n")
+        for kind in observation_plants(root / "observations", run, sample=sample, pickles=not sample):
+            completed[kind] += 1
+            ran += 1
+        for kind in named_plants(root / "named"):
+            completed[kind] += 1
+            ran += 1
+        from option_plants import plants as option_plants
+        for reason in option_plants(root / "options"):
+            print("option drop: " + reason)
+            completed["option drops"] += 1
+            ran += 1
         for arguments, options in product_plants(root):
             process(root, *arguments, **options)
         cell = next(c for c in cases() if c[0] == "e000a0p1")
@@ -182,13 +251,14 @@ def selftest(run, version):
             write_table(root / "scalac.jsonl", version, reference)
             write_table(args.check, version | {"side": "teq", "sample": "tenth" if tenth else "whole"}, {})
             (root / "known.tsv").write_text("")
-            verdict(args, cells, root, root, 1, reason)
+            verdict(args, cells, root, root, 1, reason, reason)
             print(f"plant {reason}: refused")
         case(root, None, "GREEN")
         plants = [("descriptor", "implementation[0].descriptor"), ("ACC_BRIDGE", "bridge[0].flags"),
                   ("message", "unexpected ['build']"), ("column", "unexpected ['build']"),
                   ("unlisted classification", "inconsistent known fields, classification"),
-                  ("matching run errors", "invalid no-oracle record"), ("absent method", "invalid implementation")]
+                  ("matching run errors", "invalid no-oracle record"), ("absent method", "invalid implementation"),
+                  ("unlisted no oracle", "no-oracle roster differs")]
         for plant, reason in plants:
             case(root, plant, reason)
         closed = [("missing row", "missing"), ("malformed row", "missing ['owner']"),
@@ -201,6 +271,14 @@ def selftest(run, version):
         process(root, "listed timeout", "exec sleep 20", "GREEN", listed={"compiler_failure": "timed out"}, status=0, build_limit=1)
         process(root, "listed timeout answered", "exit 0", "became equal while listed", listed={"compiler_failure": "timed out"})
         case(root, "changed listed oracle", f"scalac's record of {key} changed since the cell was listed")
+
+        printed = ("printed", ("row", "js Main", 0, "row"), 'object Main { def main(args: Array[String]) = println("right") }')
+        reference = {"build": "built", "status": 0, "output": "right\n"}
+        listed = reference | {"output": "first\nsecond\n"}
+        emit = """for opt do if [ "$prev" = -o ]; then echo 'console.log("first"); console.log("second");' > "$opt"; fi; prev=$opt; done"""
+        process(root, "listed multiline stdout", emit, "GREEN", cell=printed, reference=reference, listed=listed, status=0)
+        process(root, "changed stdout tail", emit.replace("second", "third"), "first\\nthird\\n",
+                cell=printed, reference=reference, listed=listed)
 
         probes = {c[0]: c for c in row_cases()}
         panic = "echo \"thread 'main' panicked at src/main.rs:1:1:\"; exit 101"
@@ -225,6 +303,8 @@ def selftest(run, version):
                 process(root, k + " " + ending, script, reason, cell=cell, reference=reference,
                         listed=listed, build_limit=build_limit)
 
+        process(root, "unlocated error on success", "echo 'error: planted' >&2; exit 0",
+                "compiler exit 0 with an error diagnostic")
         for oracle_side in (False, True):
             side = "scalac" if oracle_side else "teq"
             # A real --diagnostics file with no errors, followed by an unsuccessful exit.
@@ -244,7 +324,7 @@ def selftest(run, version):
             ("row check", probes["s48-29-collision"], ("compiler check", "--std scala-library"), False),
             ("row JS", probes["s49-43"], ("compiler build", "-o", "--std scala-library"), False),
             ("split JS client", probes["s43-21"], ("compiler build", "-o", "--std scala-library"), False),
-            ("scalac", probes["s48-29-collision"], ("compile", "-S 3.8.4", "--server=false", "--jvm system"), True),
+            ("scalac", probes["s48-29-collision"], ("compile", "-S 3.8.4", "--server=false", "--offline", "-q", "--jvm system"), True),
         ]
         for name, cell, options, oracle_side in legs:
             checks = [f'case " $* " in *" {option} "*) ;; *) exit 0;; esac' for option in options]
@@ -254,9 +334,17 @@ def selftest(run, version):
           "a duplicated record, a record of an unknown cell, a timed-out process, a failed process")
     print("fails closed: listed compiler endings, refusal status and diagnostic, "
           "listed scalac record and compiler options checked")
+    # Each form's last line is refused with any one of its kinds at zero: the gate's line every kind but those of
+    # WHOLE_ONLY, the whole those as well.
+    for kinds in (line_kinds(True), line_kinds(False)):
+        for kind in kinds:
+            empty_kind_plant("erasure", kinds, kind)
+    ran += 1
+    completed["empty plant kind"] += 1
+    print(summary("erasure", ran, completed, line_kinds(sample)))
 
 
 if __name__ == "__main__":
     from run import run, VERSION
 
-    selftest(run, VERSION)
+    checked_selftest(run, VERSION)

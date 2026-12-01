@@ -2,13 +2,15 @@
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 from time import monotonic
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "support"))
-from compiler_failure import LIMITS, CompilerFailure, command, compiler
+from compiler_failure import LIMITS, command, compiler, failure_kind
 from classdiff import ClassFile
-from refusals import diagnose
+from program_observation import located, own, portable, run_stage
+from refusals import check_success, diagnose
 
 HERE = Path(__file__).resolve().parent
 SCALA = "3.8.4"
@@ -123,8 +125,51 @@ def checked(args, *, scala=False):
 
 
 def scalac(work, dest):
-    return ["scala-cli", "--power", "compile", "-S", SCALA, "--server=false", "--jvm", "system",
+    # Offline and quiet, Scala CLI prints nothing of its own: a recorded stream is the compiler's.
+    return ["scala-cli", "--power", "compile", "-S", SCALA, "--server=false", "--offline", "-q", "--jvm", "system",
             "--workspace", work, "-d", dest]
+
+
+# Scala CLI names its project's directory after the workspace's path.
+SCALA_BUILD = re.compile(r"\.scala-build/[^/\s]*_[0-9a-f]{10}-[0-9a-f]{10}")
+
+
+def roots(src, build, library):
+    """The tokens of the builds made in `build` from the sources in `src`. `build` is a directory of the run's
+    own directory, which also holds the jars every build of the run reads; the library's jar names the cache the
+    compiler's own jars come from."""
+    jars, found, _ = str(library).partition("/https/")
+    return {"$SRC": src, "$BUILD": build, "$WORK": build.parent, "$SUITE": HERE,
+            "$JARS": Path(jars) if found else Path(library).parent}
+
+
+def program_stages(builds, runs, files, abnormal, tokens):
+    return portable(own(builds, runs, files, abnormal), tokens["$WORK"], Path.home())
+
+
+def build_stage(args, oracle, diagnostics, tokens):
+    """One build as a stage, with its report and how it failed (None for a build that ended in a verdict).
+    scalac failing is the harness's failure."""
+    stage, text, _ = run_stage("build", args, LIMITS["build"], tokens)
+    if oracle:
+        for stream in ("stdout", "stderr"):
+            stage[stream] = SCALA_BUILD.sub(".scala-build/<project>", stage[stream])
+    status = stage["exit"]
+    if stage["timed_out"]:
+        if oracle:
+            raise subprocess.TimeoutExpired(args, LIMITS["build"])
+        failure = "timed out"
+    else:
+        failure = failure_kind(status, text)
+        if failure and oracle:
+            raise ValueError(f"compiler exit {status} ({failure}): {text}")
+        if not failure and status not in (0, 1):
+            raise ValueError(f"compiler exit {status}: {text}")
+        if status == 0:
+            check_success(text, diagnostics)
+    if oracle or diagnostics.exists():
+        stage["diagnostics"] = located(text, diagnostics, tokens)
+    return stage, text, failure
 
 
 def producer(root):
@@ -148,9 +193,12 @@ def unlocated_message(text):
     return None
 
 
-def compile_cells(root, src, pending, oracle, build, read, times):
-    """Bisect a failed batch until a source accounts for its failure."""
+def compile_cells(root, src, pending, oracle, build, read, times, tokens):
+    """Bisect a failed batch until a source accounts for its failure. A row carries its own program's stages:
+    the builds it took part in, as `own` reads them, and the run that `read` may leave under "stages"."""
     result = {}
+    attempts = {key: [] for key in pending}
+    abnormal = set()
     step = 0
 
     def compile_group(inputs):
@@ -161,12 +209,14 @@ def compile_cells(root, src, pending, oracle, build, read, times):
             dest.mkdir()
             diag = None if oracle else root / f"errors-{step}.jsonl"
             start = monotonic()
-            try:
-                status, text = compiler(build(dest, diag, inputs), oracle, LIMITS["build"], diag)
-            except CompilerFailure as failure:
-                (dest / "compiler.log").write_text(str(failure))
-                isolate(inputs, {"compiler_failure": failure.kind})
+            stage, text, failure = build_stage(build(dest, diag, inputs), oracle, diag, tokens)
+            for key in inputs:
+                attempts[key].append(stage)
+            if failure:
+                (dest / "compiler.log").write_text(text)
+                isolate(inputs, {"compiler_failure": failure})
                 return
+            status = stage["exit"]
             elapsed = monotonic() - start
             if status == 0:
                 for key, meta in inputs.items():
@@ -189,6 +239,7 @@ def compile_cells(root, src, pending, oracle, build, read, times):
                 failure = {"no_oracle": "scalac crashed in " + crash[1]}
                 if len(inputs) == 1:
                     result[key] = failure
+                    abnormal.add(key)
                 else:
                     compile_group({key: inputs[key]})
                     if result[key] != failure:
@@ -206,6 +257,7 @@ def compile_cells(root, src, pending, oracle, build, read, times):
                     if message is None:
                         raise
                     result[key] = {"no_oracle": "unlocated scalac error", "message": message}
+                    abnormal.add(key)
                 else:
                     isolate(inputs, None)
                 return
@@ -218,6 +270,7 @@ def compile_cells(root, src, pending, oracle, build, read, times):
         if len(inputs) == 1:
             key, = inputs
             result[key] = failure
+            abnormal.add(key)
             return
         entries = list(inputs.items())
         middle = len(entries) // 2
@@ -231,6 +284,9 @@ def compile_cells(root, src, pending, oracle, build, read, times):
             raise ValueError(f"compiler failure confined to a batch: {list(inputs)}")
 
     compile_group(dict(pending))
+    for key, row in result.items():
+        result[key] = row | {"stages": program_stages(attempts[key], row.get("stages", []), {key + ".scala"},
+                                                      key in abnormal, tokens)}
     return result
 
 
@@ -252,4 +308,4 @@ def measure(root, group, oracle, binary, library, jar, times):
         return [*args, "--classpath", cp, *files]
 
     return compile_cells(root, src, pending, oracle, build,
-                         lambda dest, key, meta: observation(dest, key, meta[3]), times)
+                         lambda dest, key, meta: observation(dest, key, meta[3]), times, roots(src, root, library))

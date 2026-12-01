@@ -5,6 +5,9 @@ The default measures the whole matrix and the source probes. --tenth samples bot
 A whole saved measurement can write scalac.jsonl (--oracle --write-oracle PATH) or
 known.tsv (--write-known PATH). A scalac crash or an isolated, unlocated diagnostic
 is recorded by cell as no oracle. Harness failures fail the run. --work DIR keeps class files and failure transcripts.
+
+A row holds the fields the comparison reads and `stages`, what the compiler and the JVM did for that one
+program. A line of known.tsv carries the digests of scalac's row and of this compiler's, stages included.
 """
 import argparse
 from collections import Counter
@@ -19,26 +22,50 @@ from tempfile import TemporaryDirectory
 from time import monotonic
 
 from generate import cases
+import named
 import row_cases
+import option_probe
 from observe import HERE, LIMITS, SCALA, measure, producer
 from compiler_failure import valid_failure
 from matrix_records import exact_ids, parse, read_table, record_digest, write_table
+from program_observation import sha256 as digest, verify_stages
 from refusals import same_build, validate_error
-from selftest import selftest
+from selftest import checked_selftest as selftest
 
-VERSION = {"format": 2, "scalac": SCALA,
+VERSION = {"format": 3, "scalac": SCALA,
            "generator": hashlib.sha256((HERE / "generate.py").read_bytes()).hexdigest(),
            "row_sources": hashlib.sha256(b"".join(p.name.encode() + b"\0" + p.read_bytes() + b"\0"
                                                 for p in sorted((HERE / "rows").glob("*.scala")))).hexdigest(),
            "fixtures": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((HERE / "fixtures").iterdir())}}
 
+LIST_HEADER = "# id\tkind\tfields\tscalac code\tscalac record digest\tscalac sha256\tteq sha256\tobserved record\trows"
 
-def sample(group):
-    # Rotate the position across triples of array depths so the tenth covers every
-    # position as well as every type form and depth.
+NO_ORACLE = {
+    "e017a0p4": "scalac crashed in erasure",
+    "e017a1p4": "scalac crashed in erasure",
+    "e017a2p4": "scalac crashed in erasure",
+    "e021a0p4": "scalac crashed in erasure",
+    "e021a1p4": "scalac crashed in erasure",
+    "e021a2p4": "scalac crashed in erasure",
+    "e060a0p0": "unlocated scalac error",
+    "e060a0p3": "unlocated scalac error",
+    "e060a0p4": "unlocated scalac error",
+    "e060a0p5": "unlocated scalac error",
+    "e060a0p6": "unlocated scalac error",
+}
+
+
+def sample(group, always=frozenset()):
+    """Rotate the position across triples of array depths so the tenth covers every position as well as every
+    type form and depth; every tenth source probe in order, the probes written for a named cell (`named-*`) apart
+    from that count; and every cell in `always`, which a table of the suite names."""
     matrix = [case for case in group if case[1][0] != "row"]
-    probes = [case for case in group if case[1][0] == "row"]
-    return [case for case in matrix if int(case[0][-1]) == (int(case[0][1:4]) * 3 + case[1][2]) % 10] + probes[::10]
+    # A probe whose pickles scalac's reader reads has that reader compiled for it: it is left to the whole form.
+    probes = [case for case in group if case[1][0] == "row" and case[1][1].split()[0] != "fromtasty"]
+    tenth = {case[0] for case in [case for case in probes if not case[0].startswith("named-")][::10]}
+    return ([case for case in matrix
+             if int(case[0][-1]) == (int(case[0][1:4]) * 3 + case[1][2]) % 10 or case[0] in always]
+            + [case for case in probes if case[0] in tenth or case[0] in always])
 
 
 def validate_members(key, members):
@@ -60,7 +87,16 @@ def failed(row):
     return "compiler_failure" in row or "duplicate_member" in row
 
 
+def payload(row):
+    return {field: value for field, value in row.items() if field != "stages"}
+
+
 def validate(key, row, oracle, meta):
+    if "stages" in row:
+        verify_stages(row["stages"])
+        row = payload(row)
+    if oracle and row.get("no_oracle") != NO_ORACLE.get(key):
+        raise ValueError(f"{key}: no-oracle roster differs")
     if "no_oracle" in row:
         reason = row["no_oracle"]
         if not oracle or not isinstance(reason, str):
@@ -106,6 +142,14 @@ def validate(key, row, oracle, meta):
             exact_ids(key, {"build", "status", "output"}, row)
             if type(row["status"]) != int or row["status"] < 0 or not isinstance(row["output"], str):
                 raise ValueError(f"{key}: invalid program output")
+        elif mode == "fromtasty":
+            exact_ids(key, {"build", "package", "pickles"}, row)
+            read = row["pickles"]
+            if [row["package"]] != args or not (read == "read" or (
+                    isinstance(read, list) and read and all(isinstance(line, str) and line for line in read))):
+                raise ValueError(f"{key}: invalid pickle observation")
+            if oracle and read != "read":
+                raise ValueError(f"{key}: scalac refuses its own pickle: {read}")
         else:
             exact_ids(key, {"build", "owner", "member", mode}, row)
             if [row["owner"], row["member"]] != args or not isinstance(row[mode], list):
@@ -168,18 +212,31 @@ def code(row):
     return (row["build"].get("id") or "-") if isinstance(row.get("build"), dict) else "-"
 
 
-def known_line(key, ref, row, audit):
+def known_line(key, ref, row, audit, digests=()):
+    """`digests`: of scalac's whole row and of this compiler's, in a list that binds its lines to them."""
     fields = differences(ref, row)
     return "\t".join((key, classification(ref, row, fields), ",".join(sorted(fields)), code(ref), record_digest(ref),
-                      json.dumps(row, ensure_ascii=False, separators=(",", ":")), audit.get(key, "-")))
+                      *digests, json.dumps(row, ensure_ascii=False, separators=(",", ":")), audit.get(key, "-")))
 
 
-def read_known(path, oracle, meta, audit):
+def read_known(path, oracle, meta, audit, bindings=None, digests=None):
+    """With `bindings`, the digests of scalac's whole rows, a line's own scalac digest must be the record's, and
+    `digests` receives the line's digest of this compiler's row for the judge to compare."""
     known = {}
     for line in path.read_text().splitlines():
         if line.startswith("#"):
             continue
-        key, kind, fields, scalac_code, listed_against, text, audit_ids = line.split("\t")
+        parts = line.split("\t")
+        if bindings is not None:
+            if len(parts) != 9:
+                raise ValueError(f"{path}: the line of {parts[0]} lacks its observation digests")
+            if parts[5] != bindings.get(parts[0]):
+                raise ValueError(f"{path}: stale listed scalac observation for {parts[0]}")
+            if not re.fullmatch("[0-9a-f]{64}", parts[6]):
+                raise ValueError(f"{path}: invalid listed teq observation digest for {parts[0]}")
+            digests[parts[0]] = parts[6]
+            del parts[5:7]
+        key, kind, fields, scalac_code, listed_against, text, audit_ids = parts
         if audit_ids != audit.get(key, "-"):
             raise ValueError(f"{key}: wrong audit rows")
         if key in known or key not in oracle:
@@ -228,7 +285,8 @@ def judge(oracle, rows, known, scalac=False):
     return tally, issues
 
 
-def compare(args, group, suite, work, check_runner=False):
+def compare(args, group, suite, work, check_runner=False, tables=None):
+    """`tables`: the directory of named.tsv and port-cells.tsv, which the suite's own runs read closed."""
     meta = {k: m for k, m, _ in group}
     if len(group) != len(meta):
         raise ValueError("duplicate generated cell")
@@ -237,11 +295,13 @@ def compare(args, group, suite, work, check_runner=False):
     family = getattr(args, "family", "all")
     selected = [c for c in group if family == "all" or (c[1][0] == "row") == (family == "rows")]
     if args.tenth:
-        selected = sample(selected)
+        selected = sample(selected, named.cells(tables) if tables else frozenset())
     if not selected:
         raise ValueError("empty selected set")
-    if check_runner:
-        selftest(run, VERSION)
+    # A run that judges tests the judge first; one that measures or writes a record has nothing to judge with yet.
+    if check_runner and not (args.measure or args.write_oracle or args.write_known):
+        option_probe.SAMPLE = args.tenth
+        selftest(run, VERSION, args.tenth)
     start = monotonic()
     ids = [k for k, _, _ in selected]
     side = "scalac" if args.oracle else "teq"
@@ -284,14 +344,26 @@ def compare(args, group, suite, work, check_runner=False):
         return 0
 
     capturing = not args.check and args.measure
-    oracle = rows if capturing and args.oracle else read(suite / "scalac.jsonl", VERSION, meta, True)
+    # A run of the suite binds each listed line to both whole rows; a self-test's scratch table has no stages.
+    bound = getattr(args, "bound", False)
+    record = rows if capturing and args.oracle else read(suite / "scalac.jsonl", VERSION, meta, True)
+    if bound and not all("stages" in row for table in (record, rows) for row in table.values()):
+        raise ValueError("a row lacks its program's stages")
+    whole = rows
+    # scalac's record names every cell but in a capture of one family, which is never written as the record.
+    names = named.Named(tables, meta, {key: payload(row) for key, row in record.items()}) \
+        if tables and not (capturing and args.oracle and family != "all") else None
+    if args.oracle:
+        oracle = record
+    else:
+        oracle, rows = ({key: payload(row) for key, row in table.items()} for table in (record, rows))
     if not args.check:
         right = [t for k, t in times.items() if "no_oracle" not in oracle[k] and
                  (rows[k] == oracle[k] if args.oracle else not differences(oracle[k], rows[k]))]
         print(f"bounds: {LIMITS['build']} s a build, {LIMITS['cell']} s a program; "
               f"slowest right cell (including its batch build) {max(right, default=0):.3f} s")
     if capturing:
-        write_table(args.measure, version, rows)
+        write_table(args.measure, version, whole)
         print(f"erasure: {len(rows)} of {len(ids)} cells recorded with {side}, "
               f"{sum('no_oracle' in oracle[k] for k in rows)} no oracle, {monotonic() - start:.1f} s")
         return 0
@@ -299,12 +371,19 @@ def compare(args, group, suite, work, check_runner=False):
     audit = {} if args.oracle else row_cases.audit_rows(suite / "rows.tsv")
     if args.write_known:
         valid = {k: r for k, r in rows.items() if "no_oracle" not in oracle[k] or failed(r)}
-        lines = [known_line(k, oracle[k], row, audit) for k, row in sorted(valid.items()) if differences(oracle[k], row)]
-        args.write_known.write_text("# id\tkind\tfields\tscalac code\tscalac record digest\tobserved record\trows\n" + "\n".join(lines) + "\n")
+        lines = [known_line(k, oracle[k], row, audit, (digest(record[k]), digest(whole[k])))
+                 for k, row in sorted(valid.items()) if differences(oracle[k], row)]
+        args.write_known.write_text(LIST_HEADER + "\n" + "\n".join(lines) + "\n")
         print(f"erasure: recorded {len(lines)} known differences, {sum('no_oracle' in oracle[k] for k in rows)} no oracle")
         return 0
-    known = {} if args.oracle else read_known(suite / "known.tsv", oracle, meta, audit)
+    listed = {}
+    known = {} if args.oracle else read_known(
+        suite / "known.tsv", oracle, meta, audit, {k: digest(row) for k, row in record.items()} if bound else None, listed)
     tally, issues = judge(oracle, rows, known, args.oracle)
+    for key in sorted(listed.keys() & rows.keys()):
+        observed = digest(whole[key])
+        if observed != listed[key]:
+            issues.append(f"{key}: stale teq observation: expected {listed[key]}, observed {observed}")
     reasons = Counter(oracle[k]["no_oracle"] for k in rows if "no_oracle" in oracle[k])
     if reasons:
         print("no oracle: " + ", ".join(f"{reason} ({count})" for reason, count in sorted(reasons.items())))
@@ -313,6 +392,8 @@ def compare(args, group, suite, work, check_runner=False):
             print(f"{key}: {actual['compiler_failure']} ({'listed' if key in known else 'unlisted'})")
     for issue in issues:
         print("FAIL " + issue)
+    if names and not args.oracle:
+        print("\n".join(names.report(oracle, rows)))
     if args.oracle:
         summary = f"scalac {SCALA}, {len(rows) - len(issues)} of {len(rows)} cells match the record"
     else:
@@ -323,9 +404,9 @@ def compare(args, group, suite, work, check_runner=False):
     return int(bool(issues))
 
 
-def run(args, group, suite, work, check_runner=False):
+def run(args, group, suite, work, check_runner=False, tables=None):
     try:
-        return compare(args, group, suite, work, check_runner)
+        return compare(args, group, suite, work, check_runner, tables)
     except (ValueError, KeyError, OSError, subprocess.TimeoutExpired) as error:
         print(f"FAIL erasure: {error}")
         return 1
@@ -351,14 +432,16 @@ def main():
         if not args.check or args.tenth or args.family != "all" or args.oracle != bool(args.write_oracle):
             parser.error("writing requires a complete checked measurement of the corresponding compiler")
     if args.self_test:
-        selftest(run, VERSION)
+        option_probe.SAMPLE = args.tenth
+        selftest(run, VERSION, args.tenth)
         return 0
+    args.bound = True
     group = [*cases(), *row_cases.cases()]
     if args.work:
         args.work.mkdir(parents=True)
-        return run(args, group, HERE, args.work.resolve(), check_runner=True)
+        return run(args, group, HERE, args.work.resolve(), check_runner=True, tables=HERE)
     with TemporaryDirectory(prefix="teq-erasure.") as root:
-        return run(args, group, HERE, Path(root), check_runner=True)
+        return run(args, group, HERE, Path(root), check_runner=True, tables=HERE)
 
 
 if __name__ == "__main__":

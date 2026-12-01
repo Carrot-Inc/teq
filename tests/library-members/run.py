@@ -11,7 +11,6 @@ The whole check also runs every planted failure, the default the first of each o
 import argparse
 import gzip
 import os
-import re
 import subprocess
 import sys
 import tempfile
@@ -20,6 +19,10 @@ from pathlib import Path
 
 from capture import compile_all
 from fixtures import HERE, ROOT, fixtures
+
+
+GROUP_NAMES = ("resolution", "operands", "records", "compiler", "endings", "status", "bindings",
+               "options", "cache", "cross-cache", "polymorphic")
 
 
 def main():
@@ -59,11 +62,11 @@ def main():
             planted = subprocess.run([sys.executable, HERE / "selftest.py", *([] if args.whole else ["--sample"]),
                                       "--work", work / "selftest"], stdout=subprocess.PIPE, text=True, timeout=1200)
             sys.stdout.write(planted.stdout)
-            ran = re.fullmatch(r"library-members self-test: (\d+) of (\d+) plants passed.*",
-                               (planted.stdout.splitlines() or [""])[-1])
-            if planted.returncode or not ran or ran[1] != ran[2] or ran[1] == "0":
+            from plant_counts import check_summary
+            if planted.returncode:
                 raise ValueError("library-members: the planted failures did not all fail the run")
-            summary += f"; {ran[1]} planted failures each failed its run"
+            passed = check_summary("library-members", planted.stdout, (*GROUP_NAMES, "option drops"))
+            summary += f"; {passed} planted failures each failed its run"
     print(f"library-members: {summary} ({time.monotonic() - start:.2f} s)")
     return 0
 

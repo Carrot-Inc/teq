@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# The gate runs `run.sh`: a sample fixed by the fixtures' names (the named and audit fixtures, every 256th module
+# in sorted order, no random draw), the first plant of each group and the first option drop of each leg. The
+# whole is `tests/all.sh library-members` (every fixture, plant and option drop): run it before a change to this
+# suite's tools or to the helpers it reads under tests/support is handed over.
 set -eo pipefail
 cd "$(dirname "$0")/../.."
 . tests/support/jars.sh

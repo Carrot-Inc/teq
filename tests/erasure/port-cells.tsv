@@ -1,0 +1,142 @@
+cell	role	member	component	scalac	family	dotty	extent
+e058a0p0	method	focus	param[0]	Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a0p1	method	focus	result	Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a0p2	getter	focus	result	Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a0p2	storage	focus	field	Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a0p3	method	<init>	param[0]	Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a0p5	implementation	focus	param[0]	Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a0p8	getter	focus$default$1	result	Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a0p8	method	focus	param[0]	Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a0p9	method	focus	param[0]	Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a1p0	method	focus	param[0]	[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a1p1	method	focus	result	[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a1p2	getter	focus	result	[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a1p2	storage	focus	field	[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a1p3	method	<init>	param[0]	[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a1p5	implementation	focus	param[0]	[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a1p8	getter	focus$default$1	result	[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a1p8	method	focus	param[0]	[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a1p9	method	focus	param[0]	[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a2p0	method	focus	param[0]	[[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a2p1	method	focus	result	[[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a2p2	getter	focus	result	[[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a2p2	storage	focus	field	[[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a2p3	method	<init>	param[0]	[[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a2p5	implementation	focus	param[0]	[[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a2p8	getter	focus$default$1	result	[[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a2p8	method	focus	param[0]	[[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e058a2p9	method	focus	param[0]	[[Lscala/Tuple2;	a tuple with an alias tail, Int *: scala.Tuple99[Int]	TypeErasure.scala 95-111 tupleArity, 940-945 erasePair	positions 0,1,2,3,5,8,9
+e062a0p1	method	focus	result	I	a context function as a result, (Int) ?=> Int	TypeErasure.scala 952-954 eraseInfo (the method's info with its context results joined)	cell
+e062a0p8	getter	focus$default$1	result	I	a context function as a result, (Int) ?=> Int	TypeErasure.scala 952-954 eraseInfo (the method's info with its context results joined)	cell
+e069a0p1	method	focus	result	Ljava/lang/Object;	a dependent context function as a result, (x: H) ?=> x.E	TypeErasure.scala 952-954 eraseInfo (the method's info with its context results joined)	cell
+e069a0p8	getter	focus$default$1	result	Ljava/lang/Object;	a dependent context function as a result, (x: H) ?=> x.E	TypeErasure.scala 952-954 eraseInfo (the method's info with its context results joined)	cell
+e089a0p8	getter	focus$default$1	result	V	Unit as a default getter's result	TypeErasure.scala 1016-1025 eraseResult	cell
+e125a0p0	method	focus	param[0]	B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a0p1	method	focus	result	B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a0p2	getter	focus	result	B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a0p2	storage	focus	field	B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a0p3	method	<init>	param[0]	B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a0p5	implementation	focus	param[0]	B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a0p8	getter	focus$default$1	result	B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a0p8	method	focus	param[0]	B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a0p9	method	focus	param[0]	B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a1p0	method	focus	param[0]	[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a1p1	method	focus	result	[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a1p2	getter	focus	result	[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a1p2	storage	focus	field	[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a1p3	method	<init>	param[0]	[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a1p5	implementation	focus	param[0]	[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a1p8	getter	focus$default$1	result	[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a1p8	method	focus	param[0]	[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a1p9	method	focus	param[0]	[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a2p0	method	focus	param[0]	[[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a2p1	method	focus	result	[[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a2p2	getter	focus	result	[[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a2p2	storage	focus	field	[[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a2p3	method	<init>	param[0]	[[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a2p5	implementation	focus	param[0]	[[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a2p8	getter	focus$default$1	result	[[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a2p8	method	focus	param[0]	[[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e125a2p9	method	focus	param[0]	[[B	an imported Byte constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a0p0	method	focus	param[0]	S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a0p1	method	focus	result	S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a0p2	getter	focus	result	S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a0p2	storage	focus	field	S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a0p3	method	<init>	param[0]	S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a0p5	implementation	focus	param[0]	S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a0p8	getter	focus$default$1	result	S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a0p8	method	focus	param[0]	S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a0p9	method	focus	param[0]	S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a1p0	method	focus	param[0]	[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a1p1	method	focus	result	[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a1p2	getter	focus	result	[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a1p2	storage	focus	field	[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a1p3	method	<init>	param[0]	[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a1p5	implementation	focus	param[0]	[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a1p8	getter	focus$default$1	result	[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a1p8	method	focus	param[0]	[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a1p9	method	focus	param[0]	[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a2p0	method	focus	param[0]	[[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a2p1	method	focus	result	[[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a2p2	getter	focus	result	[[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a2p2	storage	focus	field	[[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a2p3	method	<init>	param[0]	[[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a2p5	implementation	focus	param[0]	[[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a2p8	getter	focus$default$1	result	[[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a2p8	method	focus	param[0]	[[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e126a2p9	method	focus	param[0]	[[S	an imported Short constant type	none: no rule of the eraser (the constant's type as the import gives it)	positions 0,1,2,3,5,8,9
+e147a0p0	method	focus	param[0]	Le147a0p0/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a0p1	method	focus	result	Le147a0p1/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a0p2	getter	focus	result	Le147a0p2/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a0p2	storage	focus	field	Le147a0p2/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a0p3	method	<init>	param[0]	Le147a0p3/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a0p5	implementation	focus	param[0]	Le147a0p5/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a0p8	getter	focus$default$1	result	Le147a0p8/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a0p8	method	focus	param[0]	Le147a0p8/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a0p9	method	focus	param[0]	Le147a0p9/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a1p0	method	focus	param[0]	[Le147a1p0/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a1p1	method	focus	result	[Le147a1p1/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a1p2	getter	focus	result	[Le147a1p2/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a1p2	storage	focus	field	[Le147a1p2/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a1p3	method	<init>	param[0]	[Le147a1p3/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a1p5	implementation	focus	param[0]	[Le147a1p5/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a1p8	getter	focus$default$1	result	[Le147a1p8/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a1p8	method	focus	param[0]	[Le147a1p8/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a1p9	method	focus	param[0]	[Le147a1p9/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a2p0	method	focus	param[0]	[[Le147a2p0/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a2p1	method	focus	result	[[Le147a2p1/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a2p2	getter	focus	result	[[Le147a2p2/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a2p2	storage	focus	field	[[Le147a2p2/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a2p3	method	<init>	param[0]	[[Le147a2p3/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a2p5	implementation	focus	param[0]	[[Le147a2p5/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a2p8	getter	focus$default$1	result	[[Le147a2p8/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a2p8	method	focus	param[0]	[[Le147a2p8/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e147a2p9	method	focus	param[0]	[[Le147a2p9/A;	A | Null, A a universal trait with a reference ancestor	TypeErasure.scala 815-823 OrType and isNullStripped, 411-430 erasedLub	positions 0,1,2,3,5,8,9
+e150a0p0	method	focus	param[0]	Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a0p1	method	focus	result	Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a0p2	getter	focus	result	Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a0p2	storage	focus	field	Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a0p3	method	<init>	param[0]	Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a0p5	implementation	focus	param[0]	Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a0p8	getter	focus$default$1	result	Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a0p8	method	focus	param[0]	Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a0p9	method	focus	param[0]	Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a1p0	method	focus	param[0]	[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a1p1	method	focus	result	[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a1p2	getter	focus	result	[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a1p2	storage	focus	field	[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a1p3	method	<init>	param[0]	[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a1p5	implementation	focus	param[0]	[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a1p8	getter	focus$default$1	result	[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a1p8	method	focus	param[0]	[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a1p9	method	focus	param[0]	[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a2p0	method	focus	param[0]	[[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a2p1	method	focus	result	[[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a2p2	getter	focus	result	[[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a2p2	storage	focus	field	[[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a2p3	method	<init>	param[0]	[[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a2p5	implementation	focus	param[0]	[[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a2p8	getter	focus$default$1	result	[[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a2p8	method	focus	param[0]	[[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+e150a2p9	method	focus	param[0]	[[Lscala/Function1;	a polymorphic function type with an intersection parent	TypeErasure.scala 791-792 PolyFunctionOf, 579-588 eraseRefinedFunctionApply, 285-301 transformInfo	positions 0,1,2,3,5,8,9
+j2-28	members	$lessinit$greater$default$2	result	V	a constructor's default getter returning the Unit parameter of a second clause	TypeErasure.scala 1016-1025 eraseResult	cell

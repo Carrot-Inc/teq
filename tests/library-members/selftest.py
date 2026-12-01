@@ -8,11 +8,15 @@ import gzip
 import hashlib
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from functools import cache
 from pathlib import Path
+from types import SimpleNamespace
+from run import GROUP_NAMES
 
 import capture
 import profile_members
@@ -24,6 +28,7 @@ from observe import RECORD, ClassFile, Libraries, Scope, json_text, write_record
 from product_cache import ProductCache
 from profile_members import check_method_keys, table_lines
 from resolve import Resolver, check_pool
+from plant_counts import empty_kind_plant, summary
 
 PLANTS = {
     "overload": "unlisted overload",
@@ -36,8 +41,10 @@ PLANTS = {
     "column": "unlisted refusal",
     "code": "corrupt scalac record",
     "duplicate": "duplicate record",
+    "duplicate unreferenced field": "duplicate client field Probe.unused:I",
     "missing": "missing fixture",
     "stale": "listed difference no longer observed",
+    "changed reader family": "unlisted overload",
 }
 
 
@@ -46,6 +53,8 @@ CLOSED = {
     "malformed operand": "malformed reference",
     "repeated method": "duplicate record",
     "unknown method": "unknown oracle method",
+    "empty option group": "zero option count refused",
+    "unlisted no oracle": "calibration/teq: no-oracle roster differs",
     "oracle timed out": "scalac process timeout",
     "oracle failed": "scalac process exit 2",
 }
@@ -58,6 +67,7 @@ RESOLUTION = {
     "oracle repaired": "stale oracle defect",
     "oracle descriptor": "unlisted oracle defect",
     "product unresolved": "unlisted unresolved reference",
+    "moved constant-pool entries": "symbolic resolution inventory unchanged",
 }
 
 
@@ -123,6 +133,7 @@ REFUSALS = {
 }
 STATUS_PLANTS = {f"{side} {name}": (side, name)
                  for side in ("teq", "scalac") for name in REFUSALS}
+STATUS_PLANTS["teq text error on success"] = ("teq", "success with diagnostic")
 BINDINGS = {"listed oracle operand": "known cell oracle digest differs: accessors/",
             "listed oracle diagnostic": "known cell oracle digest differs: caseapplyrefused/"}
 
@@ -156,11 +167,7 @@ def process_probe(plant, work):
                         + "".join("    |" + line + "\n" for line in diag["message"]))
             if not has_location:
                 rendered = "-- Error: ---\n" + "".join("    |" + line + "\n" for line in diag["message"])
-            raw = {"group": 0, "level": 2, "id": diag["id"], "rendered": rendered}
-            (work / f"{name}.jsonl").write_text(json_text(raw) + "\n")
-            status = f"exit {code}" if code else "ok"
-            (work / f"{name}.status").write_text(f"0\tscalac\t{status}\t\n")
-            capture.batch_outcome(work, name, [module])
+            batch_option_probe(plant, work, f"print({rendered!r})\nsys.exit({code})")
             return
         _, (level, file, line, col, message) = json.loads(fields[6])
         reply = {"severity": level, "file": file, "line": line, "col": col, "message": "\n".join(message)}
@@ -171,6 +178,8 @@ def process_probe(plant, work):
         body = ('while [ "$1" != --diagnostics ]; do shift; done\ncat reply > "$2" || exit 2\n'
                 'mkdir -p client\necho "{}" > client/teq-products.json\n'
                 f'exit {code}')
+    if plant == "teq text error on success":
+        body = body.replace('cat reply > "$2" || exit 2', 'echo "Main.scala:1:1: error: planted" >&2')
     if body is not None:
         compiler.write_text("#!/bin/sh\n" + body + "\n")
         compiler.chmod(0o755)
@@ -205,6 +214,7 @@ def binding_probe(plant):
 
 
 OPTIONS = {
+    "source root in producer pickle": "source-root drop: calibration.H source expected a/H.scala",
     "batch scalac classpath": "calibration.status/b: scalac process exit 79",
     "batch scalac worker count": "calibration.status/a: scalac process exit 79",
     "teq on scalac classpath": "unlisted compiler failure: calibration\tscalac",
@@ -214,7 +224,7 @@ OPTIONS = {
 }
 
 
-def batch_option_probe(plant, work):
+def batch_option_probe(plant, work, reply=None):
     name = "calibration"
     library = Path(os.environ["LIBRARY_MEMBERS_SL"]).resolve()
     os.environ["PLANT_OPTION"] = plant
@@ -224,31 +234,49 @@ def batch_option_probe(plant, work):
         path = work / tool
         path.write_text("#!/bin/sh\nexit 0\n")
         path.chmod(0o755)
+    if reply is not None:
+        compiler = work / "scalac-answer"
+        compiler.write_text("#!/usr/bin/env python3\nimport sys, time\n" + reply + "\n")
+        compiler.chmod(0o755)
     launcher = work / "java"
     launcher.write_text("""#!/usr/bin/env python3
 import os
 import shutil
 from pathlib import Path
-import sys
+import sys, subprocess, json
 
 if "OracleCapture" in sys.argv:
     plan, raw, workers, *_ = sys.argv[sys.argv.index("OracleCapture") + 1:]
     name, commands = Path(plan).read_text().rstrip("\\n").split("\\t")
-    statuses = []
+    statuses, errors = [], []
     for group, command in enumerate(commands.split("\\x1e")):
         args = command.split("\\x1f")
         cp = args[args.index("-classpath") + 1] if "-classpath" in args else None
         selected = cp == os.environ["PLANT_CLASSPATH"] if os.environ["PLANT_OPTION"] == "batch scalac classpath" else workers == "3"
         status = "exit 79" if selected else "ok"
+        reply = Path(__file__).with_name("scalac-answer")
+        if reply.is_file():
+            bound = 0.5 if os.environ["PLANT_OPTION"] == "oracle timed out" else 30
+            try:
+                run = subprocess.run([reply, *args], capture_output=True, text=True, timeout=bound)
+                status = f"exit {run.returncode}" if run.returncode else "ok"
+                if run.stdout:
+                    errors.append(json.dumps(dict(group=group, level=2, id=None, rendered=run.stdout)))
+            except subprocess.TimeoutExpired:
+                status = "timeout"
         statuses.append(f"{group}\\tscalac\\t{status}\\t\\n")
     (Path(raw) / (name + ".status")).write_text("".join(statuses))
-    (Path(raw) / (name + ".jsonl")).write_text("")
+    (Path(raw) / (name + ".jsonl")).write_text("\\n".join(errors))
 """)
     launcher.chmod(0o755)
     capture.compile_all({name: fixtures()[name]}, work, library, 3)
 
 
 def option_probe(plant, work):
+    if plant == "source root in producer pickle":
+        from option_plants import sourceroot_plant
+        sourceroot_plant(work, Path(os.environ["LIBRARY_MEMBERS_SL"]).resolve(), *baseline())
+        return
     if plant in {"batch scalac classpath", "batch scalac worker count"}:
         batch_option_probe(plant, work)
         return
@@ -532,6 +560,24 @@ os.execv(real, [real, *args])
     print(CROSS_PLANTS[plant][1])
 
 
+def shifted_pool(work):
+    defects = table_lines(HERE / "oracle-defects.tsv", profile_members.DEFECT_HEADER)
+    observed = []
+    for line in defects:
+        fixture, owner, index, tag, target, name, desc, *_ = line.split("\t")
+        observed.append("\t".join((fixture, "scalac", "scalac", owner, index, tag, target, name, desc,
+                                   "member missing", "no indexed difference", "unplaced")))
+    observed.extend(table_lines(HERE / "unresolved.tsv", profile_members.POOL_HEADER))
+    moved = []
+    for line in observed:
+        row = line.split("\t")
+        row[4] = str(int(row[4]) + 1)
+        moved.append("\t".join(row))
+    cases = fixtures()
+    profile_members.check_resolution(moved, set(cases), cases, False, work)
+    print("symbolic resolution inventory unchanged")
+
+
 POLYMORPHIC = {
     "signature-polymorphic descriptor's class missing":
         (1, "unresolved Main java/lang/invoke/MethodHandle.invokeExact:(LMissing;)V: class missing: Missing"),
@@ -576,7 +622,62 @@ def polymorphic_probe(plant, work):
     print("signature-polymorphic call: 0 unresolved")
 
 
+def duplicate_field(work):
+    from observe import binary_methods
+
+    source = work / "Probe.java"
+    source.write_text("public class Probe { public static int unused; public int f() { return 1; } }")
+    subprocess.run(["javac", "-d", work, source], check=True, timeout=PROBE_SECONDS)
+    path = work / "Probe.class"
+    raw = bytearray(path.read_bytes())
+
+    class Located(ClassFile):
+        def member(self, reader):
+            start = reader.at
+            member = super().member(reader)
+            if member[1:3] == ("unused", "I"):
+                self.field = start, reader.at
+            return member
+
+    cls = Located(raw)
+    assert len(cls.fields) == 1
+    start, end = cls.field
+    struct.pack_into(">H", raw, start - 2, 2)
+    raw[end:end] = raw[start:end]
+    path.write_bytes(raw)
+    library = Libraries(Path(os.environ["LIBRARY_MEMBERS_SL"]))
+    try:
+        binary_methods(Scope([], work, library))
+    finally:
+        library.close()
+
+
 def probe(plant, work):
+    if plant == "empty option group":
+        empty_kind_plant("library-members", GROUP_NAMES, "options")
+        print("zero option count refused")
+        return []
+    if plant == "duplicate unreferenced field":
+        duplicate_field(work)
+        return []
+    if plant == "changed reader family":
+        method = ["Client", "use", "()V"]
+        old = ["invokevirtual", "Producer", "f", "()I", False, "a"]
+        want = [{"method": method, "refs": [old]}]
+        got = [{"method": method, "refs": [[*old[:3], "()J", *old[4:]]]}]
+        diffs, _ = compare(want, got)
+        evidence = work / "families"
+        evidence.write_text("Producer\tf\t()I\tplain method\n")
+        scope = SimpleNamespace(client={}, runtime={}, libraries=SimpleNamespace(owners={}))
+        def observed(flags):
+            families = profile_members.Families(scope, [], evidence)
+            families.resolver.lookup = lambda *args: [("Producer", flags)]
+            return profile_members.Profile("cell").comparison("scalac", want, got, diffs, families)
+        judge_known(observed(1), observed(1 | 0x0040))
+        return []
+    if plant == "moved constant-pool entries":
+        shifted_pool(work)
+        return []
     if plant in POLYMORPHIC:
         polymorphic_probe(plant, work)
         return []
@@ -598,10 +699,12 @@ def probe(plant, work):
     if plant in RESOLUTION:
         resolution_probe(plant, work)
         return []
-    if plant in {"oracle timed out", "oracle failed", "control"}:
+    if plant in {"oracle timed out", "oracle failed"}:
+        batch_option_probe(plant, work, "time.sleep(5)" if plant == "oracle timed out" else "sys.exit(2)")
+        return []
+    if plant == "control":
         path = work / "module.status"
-        status = {"oracle timed out": "timeout", "oracle failed": "exit 2"}.get(plant, "ok")
-        path.write_text(f"0\tscalac\t{status}\t\n")
+        path.write_text("0\tscalac\tok\t\n")
         capture.read_status(path, ["b"])
     if plant in COMPILER:
         cases = fixtures()
@@ -646,6 +749,16 @@ def probe(plant, work):
         return []
     cases = fixtures()
     path = HERE / RECORD
+    if plant == "unlisted no oracle":
+        header, *lines = gzip.decompress(path.read_bytes()).splitlines(keepends=True)
+        rows = [json.loads(line) for line in lines]
+        rows = [r for r in rows if (r["fixture"], r.get("over")) != ("calibration", "teq")]
+        rows.append(dict(fixture="calibration", over="teq", producer_refused={"failed": "a", "kind": "panic"}))
+        payload = "".join(json_text(r) + "\n" for r in rows)
+        meta = json.loads(header) | {"records": hashlib.sha256(payload.encode()).hexdigest()}
+        write_record(work / RECORD, json_text(meta) + "\n" + payload)
+        read_record(work / RECORD, cases)
+        return []
     if plant in {"absent method", "malformed operand", "repeated method", "unknown method"}:
         header, *lines = gzip.decompress(path.read_bytes()).splitlines(keepends=True)
         i = next(i for i, line in enumerate(lines) if b'"fixture":"calibration","method":' in line
@@ -795,7 +908,8 @@ def main():
     base.mkdir(parents=True, exist_ok=True)
     work = args.work or Path(tempfile.mkdtemp(dir=base))
     work.mkdir(parents=True, exist_ok=True)
-    passed = 0
+    completed = Counter()
+    group_of = {plant: label for label, group in zip(GROUP_NAMES, GROUPS, strict=True) for plant in group}
     plants = {**RESOLUTION, **PLANTS, **CLOSED, **COMPILER}
     plants.update({name: "unlisted compiler failure: caseapplyrefused" for name in PROCESS_PLANTS})
     plants.update({name: ("unlisted compiler failure: caseapplyrefused" if side == "teq"
@@ -804,6 +918,9 @@ def main():
     plants.update(BINDINGS)
     plants.update(OPTIONS)
     with_exit = {**CACHE_PLANTS, **CROSS_PLANTS, **POLYMORPHIC}
+    with_exit["source root in producer pickle"] = (0, OPTIONS["source root in producer pickle"])
+    with_exit["empty option group"] = (0, CLOSED["empty option group"])
+    with_exit["moved constant-pool entries"] = (0, RESOLUTION["moved constant-pool entries"])
     plants.update({name: reason for name, (_, reason) in with_exit.items()})
     grouped = [name for group in GROUPS for name in group]
     if sorted(grouped) != sorted(plants) or not all(GROUPS):
@@ -833,12 +950,19 @@ def main():
                     print(f"{name}: the wrong diagnostic component changed: {failure}")
                     return 1
             print(f"{name}: {reason} (exit {run.returncode})")
-            passed += 1
+            completed[group_of[name]] += 1
         else:
             print(f"{name}: unexpected exit {run.returncode}\n{run.stdout}{run.stderr}")
             return 1
-    scope = f", the first of each of {len(GROUPS)} groups" if args.sample else ""
-    print(f"library-members self-test: {passed} of {len(selected)} plants passed{scope}")
+    from option_plants import plants as option_plants
+    import option_probe as delivery
+    delivery.SAMPLE = args.sample
+    dropped = 0
+    for reason in option_plants(work / "option delivery", Path(os.environ["LIBRARY_MEMBERS_SL"]).resolve()):
+        print("option drop: " + reason)
+        completed["option drops"] += 1
+        dropped += 1
+    print(summary("library-members", len(selected) + dropped, completed, (*GROUP_NAMES, "option drops")))
     return 0
 
 

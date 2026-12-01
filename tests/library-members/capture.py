@@ -213,7 +213,9 @@ def build(module, path, dest, parents, library):
     if p.returncode in (0, 1) and diagnostic.is_file():
         errors = [d for line in diagnostic.read_text().splitlines() if (d := json.loads(line)).get("severity") == "error"]
     if p.returncode == 0:
-        if errors:
+        from observe import COLOUR
+        from harness import teq_diagnostics
+        if errors or any(d[0] == "error" for d in teq_diagnostics(COLOUR.sub("", p.stdout))):
             return {"failed": module, "kind": "exit 0 with error diagnostic"}
         if not (dest / "teq-products.json").is_file():
             raise ValueError(f"{path.name}/{module}: successful build missing product manifest")

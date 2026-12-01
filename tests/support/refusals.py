@@ -6,7 +6,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "board"))
 from dotty import comparable, read_teq_diagnostics
 from matrix_records import exact_ids, parse
-from harness import SCALAC_BARE, SCALAC_BOX, scalac_diagnostics
+from harness import SCALAC_BARE, SCALAC_BOX, scalac_diagnostics, teq_diagnostics
 
 
 def scalac_errors(text, src):
@@ -40,6 +40,8 @@ def teq_errors(path, src):
 
 def check_success(text, diagnostics):
     if re.search(r"^\d+ errors? found$|^-- .*Error:|\.scala:\d+:\d+: error: ", text, re.M):
+        raise ValueError(f"compiler exit 0 with an error diagnostic: {text}")
+    if diagnostics is not None and any(d[0] == "error" for d in teq_diagnostics(text)):
         raise ValueError(f"compiler exit 0 with an error diagnostic: {text}")
     if diagnostics is not None and diagnostics.exists():
         for diag in read_teq_diagnostics(diagnostics, reader=parse):

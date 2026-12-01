@@ -254,14 +254,18 @@ def check_resolution(unresolved, names, cases, measure, work):
             actual_defects.add((fixture, owner, index, tag, target, member, desc))
         else:
             actual.add(row)
-    expected_defects = {row[:7] for row in defects.values() if row[0] in names}
-    for label, rows in (("unlisted oracle defect", actual_defects - expected_defects),
-                        ("stale oracle defect", expected_defects - actual_defects)):
+    def symbolic(rows, index):
+        return Counter(row[:index] + row[index + 1:] for row in rows)
+
+    expected_defects = symbolic((row[:7] for row in defects.values() if row[0] in names), 2)
+    observed_defects = symbolic(actual_defects, 2)
+    for label, rows in (("unlisted oracle defect", observed_defects - expected_defects),
+                        ("stale oracle defect", expected_defects - observed_defects)):
         if rows:
             raise ValueError(f"{label}: {sorted(rows)}")
 
     write_lines(work / "oracle-defects.tsv", DEFECT_HEADER,
-                ("\t".join((*key, *defects[key[:3]][7:])) for key in actual_defects))
+                ("\t".join(row) for row in defects.values() if row[0] in names))
     write_lines(work / "unresolved.tsv", POOL_HEADER, actual)
     if not measure:
         saved = table_lines(HERE / "unresolved.tsv", POOL_HEADER)
@@ -278,9 +282,10 @@ def check_resolution(unresolved, names, cases, measure, work):
                     or not all((owner, target, member, desc, why))
                     or comparison not in {"no indexed difference", "indexed difference", "some uses indexed", "unused constant"}):
                 raise ValueError(f"unknown resolution cell {row}")
-        expected = {row for row in saved if row.split("\t", 1)[0] in names}
-        for label, rows in (("unlisted unresolved reference", actual - expected),
-                            ("stale unresolved reference", expected - actual)):
+        expected = symbolic((tuple(row.split("\t")) for row in saved if row.split("\t", 1)[0] in names), 4)
+        observed = symbolic((tuple(row.split("\t")) for row in actual), 4)
+        for label, rows in (("unlisted unresolved reference", observed - expected),
+                            ("stale unresolved reference", expected - observed)):
             if rows:
                 raise ValueError(f"{label}: {sorted(rows)}")
     counts = ", ".join(f"{c} over {p} {pairs[c, p]}" for c in ("teq", "scalac") for p in ("scalac", "teq"))

@@ -1,12 +1,16 @@
 """Source probes for erasure decisions outside the generated type-by-position matrix."""
+import atexit
 import csv
 import os
 from pathlib import Path
+import shutil
 import subprocess
+from tempfile import mkdtemp
 from time import monotonic
 
-from observe import (HERE, LIMITS, CompilerFailure, checked, compile_cells, compiler, diagnose, instructions,
-                     jvm_text, member_records, read_class, scalac)
+from observe import (HERE, LIMITS, build_stage, checked, compile_cells, diagnose, instructions, jvm_text,
+                     member_records, portable, program_stages, read_class, roots, run_stage, scalac)
+from program_observation import bounded
 
 
 def cases():
@@ -47,11 +51,27 @@ def java_main(name, classpath):
     return ["java", "-cp", os.pathsep.join(map(str, classpath)), name]
 
 
-def output(cmd):
-    proc = subprocess.run(cmd, text=True, capture_output=True, timeout=LIMITS["cell"])
-    if proc.returncode < 0 or "Could not find or load main class" in proc.stderr:
-        raise ValueError(f"{cmd[0]} exit {proc.returncode}: {proc.stderr}")
-    return {"build": "built", "status": proc.returncode, "output": proc.stdout}
+def output(cmd, tokens):
+    """A program's row, with its run under "stages"."""
+    stage, _, stderr = run_stage("program", cmd, LIMITS["cell"], tokens, program=True)
+    if stage["timed_out"]:
+        raise subprocess.TimeoutExpired(cmd, LIMITS["cell"])
+    if stage["exit"] < 0 or "Could not find or load main class" in stderr:
+        raise ValueError(f"{cmd[0]} exit {stage['exit']}: {stderr}")
+    return {"build": "built", "status": stage["exit"], "output": stage["stdout"], "stages": [stage]}
+
+
+def alone(built, key, source, diag, tokens, row):
+    """The row of a program that was built by itself: `row` makes it once the build has succeeded."""
+    stage, text, failure = built
+    files = {source.name}
+    if failure:
+        return {"compiler_failure": failure, "stages": program_stages([stage], [], files, True, tokens)}
+    if stage["exit"] == 1:
+        return {"build": diagnose(text, source.parent, {key}, diag)[key],
+                "stages": program_stages([stage], [], files, False, tokens)}
+    made = row()
+    return made | {"stages": program_stages([stage], made["stages"], files, False, tokens)}
 
 
 def members(dest, marker):
@@ -81,23 +101,71 @@ def members(dest, marker):
     return row | {"class-constants": classes}
 
 
-def js_main(root, key, source, binary, classpath):
+# The class path of the tree's reader of pickles: compiled once a process, into a directory of its own.
+READER = []
+# Past the bound of 300 s gate_reader sets on its compilation.
+READER_SECONDS = 330
+
+
+def reader():
+    """scalac reading pickles as its own compilation units (tests/tasty/fromtasty/Gate.scala), compiled as every
+    suite of the tree compiles it."""
+    if not READER:
+        work = mkdtemp(prefix="teq-erasure-reader.")
+        atexit.register(shutil.rmtree, work, True)
+        status, timed_out, stdout, stderr = bounded(
+            ["bash", "-c", '. tests/support/gate-reader.sh && gate_reader "$1"', "reader", work], READER_SECONDS,
+            cwd=HERE.parents[1])
+        if status or timed_out or not stdout.strip():
+            raise ValueError(f"the pickle reader was not compiled (exit {status}"
+                             f"{', timed out' if timed_out else ''}): {stderr.decode()}")
+        READER.append(stdout.decode().strip())
+    return READER[0]
+
+
+def pickles(directory, dest, key, source, marker, classpath, tokens):
+    """`fromtasty <package>`: scalac reads the pickles the build wrote for the package, each as a compilation
+    unit of its own: "read", or the lines of its refusal. The reader ends well with nothing on its error stream
+    and one of two verdicts, so the field holds all it did."""
+    _, package = marker.split()
+    files = sorted((dest / package).glob("*.tasty"))
+    if not files:
+        raise ValueError(f"{key}: the product holds no pickle of {package}")
+    jobs = directory / (key + ".jobs")
+    jobs.write_text("\t".join(["read", key, os.pathsep.join(map(str, [dest, *classpath])), *map(str, files)]) + "\n")
+    proc = subprocess.run(["java", "-cp", reader(), "gate", jobs], capture_output=True, text=True,
+                          timeout=LIMITS["build"])
+    verdict, *lines = proc.stdout.splitlines() or [""]
+    verdicts = ((f"ok {key}", False), (f"FAIL {key}", True))
+    if proc.returncode or proc.stderr or (verdict, bool(lines)) not in verdicts:
+        raise ValueError(f"{key}: the pickle reader ended {proc.returncode} outside its two verdicts: "
+                         f"{proc.stdout}{proc.stderr}")
+    # The reader names a unit by the path its pickle holds: the source as the compiler was given it, or as seen
+    # from the directory the compiler ran in.
+    for written in (str(source), os.path.relpath(source)):
+        lines = [line.replace(written, source.name) for line in lines]
+    return {"build": "built", "package": package, "pickles": portable(lines, tokens["$WORK"], Path.home()) or "read"}
+
+
+def js_main(root, key, source, binary, classpath, tokens):
     script = root / (key + ".js")
     diag = root / (key + ".jsonl")
     args = [binary, "compiler", "build", "--diagnostics", diag, "-o", script, "--std", "scala-library",
             "--classpath", os.pathsep.join(map(str, classpath)), source]
-    status, text = compiler(args, False, LIMITS["build"], diag)
-    if status == 1:
-        return {"build": diagnose(text, source.parent, {key}, diag)[key]}
-    if not script.is_file():
-        raise ValueError(f"{key}: missing emitted program")
-    return output(["node", script])
+
+    def run():
+        if not script.is_file():
+            raise ValueError(f"{key}: missing emitted program")
+        return output(["node", script], tokens)
+
+    return alone(build_stage(args, False, diag, tokens), key, source, diag, tokens, run)
 
 
 def split_client(root, key, source, main, oracle, library, binary):
     # The client loads the retained bodies from the same scalac product.
     directory = root / key
     directory.mkdir()
+    tokens = roots(directory, root, library)
     lib_text, client_text = source.split("// client\n")
     lib = directory / "Library.scala"
     lib.write_text(lib_text)
@@ -109,14 +177,11 @@ def split_client(root, key, source, main, oracle, library, binary):
     jar = directory / "library.jar"
     checked(["jar", "--create", "--file", jar, "-C", products, "."])
     if not oracle:
-        return js_main(directory, key, client, binary, [library, jar])
+        return js_main(directory, key, client, binary, [library, jar], tokens)
     dest = directory / "client"
     dest.mkdir()
-    status, text = compiler([*scalac(directory / "client-work", dest), "--classpath", jar, client],
-                            True, LIMITS["build"])
-    if status == 1:
-        return {"build": diagnose(text, directory, {key})[key]}
-    return output(java_main(main, [dest, library, jar]))
+    built = build_stage([*scalac(directory / "client-work", dest), "--classpath", jar, client], True, None, tokens)
+    return alone(built, key, client, None, tokens, lambda: output(java_main(main, [dest, library, jar]), tokens))
 
 
 def collect(root, group, oracle, library, binary, times):
@@ -126,10 +191,7 @@ def collect(root, group, oracle, library, binary, times):
 
     def read(key, action, *args):
         start = monotonic()
-        try:
-            records[key] = action(*args)
-        except CompilerFailure as failure:
-            records[key] = {"compiler_failure": failure.kind}
+        records[key] = action(*args)
         times[key] = monotonic() - start
 
     classpath = [library]
@@ -149,16 +211,18 @@ def collect(root, group, oracle, library, binary, times):
         if mode == "split-js":
             read(key, split_client, root, key, source, args[0], oracle, library, binary)
         elif mode == "js" and not oracle:
-            read(key, js_main, root, key, path, binary, [library])
+            read(key, js_main, root, key, path, binary, [library], roots(src, root, library))
         else:
             batches["check" if mode == "check" else "jvm"][key] = (path, marker)
     def read_program(dest, key, data):
-        _, marker = data
+        source, marker = data
         mode, *args = marker.split()
         if mode in ("jvm", "js"):
-            return output(java_main(args[0], [dest, *classpath]))
+            return output(java_main(args[0], [dest, *classpath]), tokens)
         if mode == "check":
             return {"build": "built"}
+        if mode == "fromtasty":
+            return pickles(directory, dest, key, source, marker, classpath, tokens)
         return members(dest, marker)
 
     for batch, pending in batches.items():
@@ -177,6 +241,7 @@ def collect(root, group, oracle, library, binary, times):
                         "--diagnostics", diag]
             return [*args, "--classpath", os.pathsep.join(map(str, classpath)), *(p for p, _ in inputs.values())]
 
-        part = compile_cells(directory, src, pending, oracle, build, read_program, times)
+        tokens = roots(src, directory, library)
+        part = compile_cells(directory, src, pending, oracle, build, read_program, times, tokens)
         records.update(part)
     return records

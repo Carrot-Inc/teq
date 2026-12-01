@@ -33,6 +33,7 @@ shapes = [
     Shape("Array[Int] Java overload control", "Array[Int]", "Int", "1", "java"),
     Shape("Array[Object] Java overload control", "Array[Object]", "Object", '"one"', "java"),
     Shape("Explicit class producers", "", "", "", "literal"),
+    Shape("Array[Cut.M], M opaque over Meter", "Array[Cut.M]", "Cut.M", "Cut.make(26)", "a"),
 ]
 common = """package arrmap
 import scala.reflect.ClassTag
@@ -126,6 +127,8 @@ def makers(shape):
     if "|" in typ:
         upper = typ[len("Array[? <: "):-1]
         arrays.append(("Array.apply at union", f"Array[{upper}]({value}, {value})"))
+    if element == "Cut.M":
+        arrays.append(("new Array[E], E opaque outside its scope", f"new Array[{element}](2)"))
     return [(name, expr, typ, "array") for name, expr in arrays] + [
         ("new Array[S]", f"new Array[{typ}](2)", f"Array[{typ}]", "array"),
         ("Array.ofDim[S]", f"Array.ofDim[{typ}](2)", f"Array[{typ}]", "array"),
@@ -167,6 +170,10 @@ atom = """object Atom:
   def id[A](x: A): Id[A] = x
   def pack[A](xs: Array[A]): Array[Id[A]] = xs
 """
+cut = """object Cut:
+  opaque type M = Meter
+  def make(n: Int): M = new Meter(n)
+"""
 imports = "package arrmap\nimport scala.reflect.ClassTag\n"
 
 
@@ -185,7 +192,8 @@ def literal_makers():
 
 def generate(shape):
     literal = shape.family == "literal"
-    sources = {"Common": common + (atom if literal or shape.elem == "Atom.Id[Meter]" else "")}
+    sources = {"Common": common + (atom if literal or shape.elem == "Atom.Id[Meter]" else "")
+               + (cut if literal or shape.elem == "Cut.M" else "")}
     cells = {}
     entries = literal_makers() if literal else (
         (shape, maker, expr, typ, kind, "0" if typ == shape.typ else "1" if kind == "array" else "2")

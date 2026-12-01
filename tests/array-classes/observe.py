@@ -4,13 +4,15 @@ from pathlib import Path
 import sys
 import os
 import re
+import shutil
 import subprocess
 from time import monotonic
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "support"))
-from compiler_failure import LIMITS, CompilerFailure, command, compiler
-from refusals import diagnose
+from compiler_failure import LIMITS, CompilerFailure, command, failure_kind
+from refusals import check_success, diagnose
+from transcript import build_diagnostics, observed, payload, stage
 
 
 SCALA = "3.8.4"
@@ -20,6 +22,18 @@ LAUNCH = """public class Launch {
     Class<?> c = Class.forName("arrmap." + args[0] + "$");
     try { c.getMethod("entry").invoke(c.getField("MODULE$").get(null)); }
     catch (java.lang.reflect.InvocationTargetException ex) { throw ex.getCause(); }
+  }
+}
+
+class ListUses {
+  public static void main(String[] args) throws Exception {
+    var javap = java.util.spi.ToolProvider.findFirst("javap").orElseThrow();
+    try (var listing = new java.io.PrintWriter("marked.txt", java.nio.charset.StandardCharsets.UTF_8)) {
+      int status = javap.run(listing, new java.io.PrintWriter(System.err, true), args);
+      listing.flush();
+      if (listing.checkError()) throw new java.io.IOException("cannot write marked.txt");
+      if (status != 0) System.exit(status);
+    }
   }
 }
 """
@@ -48,15 +62,34 @@ def marked_use(block, consumer):
                   or re.search(r"Predef\$\.\w+ArrayOps:", ref)
                   or (consumer == "Arrays.toString" and ("toString:" in ref or "arraysToString" in ref))):
                 selected.append(f"{op} {ref}")
+        if operand.startswith("#") and "//" in operand:
+            operand = re.sub(r"^#\d+\s*", "", operand)
+            if op == "ldc_w":
+                op = "ldc"
         previous = (op + " " + operand).strip()
     return focus[1], " + ".join(selected)
 
 
+@lru_cache(maxsize=1024)
+def marked_call(block):
+    """The reference by which a program calls its consumer: the declaration's descriptor as the call site names it."""
+    method = re.search(r"^  public [^\n]* program\([^\n]*\);\n", block, re.M)
+    if not method:
+        raise ValueError("missing program method")
+    code = re.split(r"^  (?:public|private|protected) ", block[method.end():], maxsplit=1, flags=re.M)[0]
+    calls = [f"{op} {ref}" for op, ref in
+             re.findall(r"^\s*\d+:\s+(invoke\w+)[^\n]*//\s*\w+ (arrmap/C\d+\$?\.focus:\S+)$", code, re.M)]
+    if len(calls) != 1:
+        raise ValueError(f"expected one call of the consumer, found {calls}")
+    return calls[0]
+
+
 def refusal(error):
-    return {"build": error, "status": 1, "class": None, "descriptor": None, "operation": None, "output": ""}
+    return {"build": error, "status": 1, "class": None, "descriptor": None, "call": None, "operation": None,
+            "output": ""}
 
 
-def observation(code, output, cell, listing, stderr=""):
+def observation(code, output, cell, listing, caller, stderr=""):
     if code < 0 or any(s in stderr for s in ("ClassNotFoundException: arrmap.", "NoSuchMethodException: arrmap.P",
                                              "Could not find or load main class Launch")):
         raise ValueError(f"JVM could not run entry (exit {code}): {stderr}")
@@ -71,10 +104,17 @@ def observation(code, output, cell, listing, stderr=""):
     if code:
         stderr = "".join(line for line in stderr.splitlines(keepends=True) if not line.startswith("\tat "))
     return {"build": BUILT, "status": code, "class": classes[0][6:].rstrip("\n") if classes else None,
-            "descriptor": desc, "operation": op, "output": "".join(lines) + stderr}
+            "descriptor": desc, "call": marked_call(caller), "operation": op, "output": "".join(lines) + stderr}
+
+
+def scalac_command(workspace, library, dest):
+    return ["scala-cli", "--power", "compile", "-S", SCALA, "--server=false", "--offline", "-q", "--jvm", "system",
+            "--workspace", workspace, "--classpath", library, "-d", dest]
 
 
 SLOWEST = {"build": 0.0, "cell": 0.0}
+# The launcher's class files by the javac that compiled them: one compilation serves a process's batches.
+LAUNCHER = {}
 
 
 def timed(kind, start):
@@ -88,34 +128,55 @@ def checked(args):
     return output
 
 
-def measure(root, sources, cells, scalac, binary, library, cell_times):
+def sources_of(name, cell):
+    return {"Common.scala", cell.maker_id + ".scala", cell.use_id + ".scala", name + ".scala"}
+
+
+def measure(root, sources, cells, scalac, binary, library, cell_times, *, complete=False):
+    stages = []
     try:
-        return measure_batch(root, sources, cells, scalac, binary, library, cell_times)
+        rows = measure_batch(root, sources, cells, scalac, binary, library, cell_times, stages)
     except CompilerFailure as failure:
         if len(cells) == 1:
-            key, = cells
-            return {key: refusal(failure.kind)}
-        # Each program needs Common, its maker and its consumer. Attribute a
-        # batch failure only if an individual program reproduces that failure.
-        entries = list(cells.items())
-        middle = len(entries) // 2
-        rows = {}
-        for i, part in enumerate((entries[:middle], entries[middle:])):
-            directory = root / str(i)
-            directory.mkdir()
-            rows.update(measure(directory, sources, dict(part), scalac, binary, library, cell_times))
-        if not any(row["build"] == failure.kind for row in rows.values()):
-            raise ValueError(f"compiler failure in batch only: {failure}") from failure
-        return rows
+            rows = {key: observed(refusal(failure.kind), stages, sources_of(key, cell), root, abnormal=True)
+                    for key, cell in cells.items()}
+        else:
+            # Each program needs Common, its maker and its consumer. Attribute a
+            # batch failure only if an individual program reproduces that failure.
+            entries = list(cells.items())
+            middle = len(entries) // 2
+            rows = {}
+            for i, part in enumerate((entries[:middle], entries[middle:])):
+                directory = root / str(i)
+                directory.mkdir()
+                rows.update(measure(directory, sources, dict(part), scalac, binary, library, cell_times, complete=True))
+            if not any(row["build"] == failure.kind for row in rows.values()):
+                raise ValueError(f"compiler failure in batch only: {failure}") from failure
+    return rows if complete else {key: payload(row) for key, row in rows.items()}
 
 
-def measure_batch(root, sources, cells, scalac, binary, library, cell_times):
+def measure_batch(root, sources, cells, scalac, binary, library, cell_times, stages=None):
+    if stages is None:
+        stages = []
+
+    def checked_stage(name, args):
+        result, output, _ = stage(name, args, 90, root)
+        stages.append(result)
+        if result["exit"] or result["timed_out"]:
+            raise ValueError(f"{name} exit {result['exit']}: {output}")
+        return output
+
     src = root / "src"
     src.mkdir()
     for name, content in sources.items():
         (src / (name + ".scala")).write_text(content)
-    (root / "Launch.java").write_text(LAUNCH)
-    checked(["javac", "-d", root, root / "Launch.java"])
+    javac = shutil.which("javac")
+    if javac not in LAUNCHER:
+        (root / "Launch.java").write_text(LAUNCH)
+        checked_stage("launcher", ["javac", "-d", root, root / "Launch.java"])
+        LAUNCHER[javac] = {path.name: path.read_bytes() for path in root.glob("*.class")}
+    for name, content in LAUNCHER[javac].items():
+        (root / name).write_bytes(content)
 
     pieces = sorted({n for cell in cells.values() for n in (cell.maker_id, cell.use_id)})
     rejected = {}
@@ -133,27 +194,41 @@ def measure_batch(root, sources, cells, scalac, binary, library, cell_times):
             dest.mkdir()
             diagnostics = None if scalac else root / f"diagnostics{step}.jsonl"
             if scalac:
-                args = ["scala-cli", "--power", "compile", "-S", SCALA, "--server=false", "--jvm", "system",
-                        "--workspace", root / "ws", "--classpath", library, "-d", dest]
+                args = scalac_command(root / "ws", library, dest)
             else:
                 args = [binary, "compiler", "build", "--target", "jvm", "--classpath", library, "--products", dest,
                         "--diagnostics", diagnostics]
             start = monotonic()
-            rc, out = compiler([*args, src / "Common.scala", *(src / (n + ".scala") for n in names)],
-                               scalac, LIMITS["build"], diagnostics)
+            result, out, _ = stage("entries" if with_entries else "pieces",
+                                [*args, src / "Common.scala", *(src / (n + ".scala") for n in names)],
+                                LIMITS["build"], root)
             timed("build", start)
+            stages.append(result)
+            rc = result["exit"]
+            failure = "timed out" if result["timed_out"] else failure_kind(rc, out)
+            if scalac or diagnostics.exists() or (not failure and rc in (0, 1)):
+                result["diagnostics"] = build_diagnostics(out, diagnostics, root)
+            if failure:
+                raise CompilerFailure(failure, out)
+            if rc not in (0, 1):
+                raise ValueError(f"compiler exit {rc}: {out}")
             if rc == 0:
+                check_success(out, diagnostics)
                 return dest
             rejected.update(diagnose(out, src, names, diagnostics))
 
     compile_until_clean(False)
     dest = compile_until_clean(True)
+    builds = stages.copy()
     uses = sorted({cell.use_id for cell in cells.values()} - rejected.keys())
+    uses += sorted(n for n, cell in cells.items() if not rejected.keys() & {cell.maker_id, cell.use_id, n})
     listings = {}
     if uses:
-        text = checked(["javap", "-c", "-s", "-p", "-classpath", dest, *("arrmap." + n + "$" for n in uses)])
+        checked_stage("marked use", ["java", "-cp", root, "ListUses", "-c", "-s", "-p", "-classpath", dest,
+                                     *("arrmap." + n + "$" for n in uses)])
+        text = (root / "marked.txt").read_text()
         for block in re.split(r"^Compiled from ", text, flags=re.M)[1:]:
-            name = re.match(r'"(C\d+)\.scala"', block)
+            name = re.match(r'"(C\d+|P\d+_\d+)\.scala"', block)
             if not name or name[1] in listings:
                 raise ValueError("unexpected javap listing: " + block[:100])
             listings[name[1]] = block
@@ -165,13 +240,16 @@ def measure_batch(root, sources, cells, scalac, binary, library, cell_times):
         # An invalid maker prevents construction before its value can reach the consumer.
         for component in (cell.maker_id, cell.use_id, n):
             if component in rejected:
-                return n, refusal(rejected[component])
+                return n, observed(refusal(rejected[component]), builds, sources_of(n, cell), root)
         cp = os.pathsep.join(map(str, (dest, library, root)))
         start = monotonic()
-        vm = subprocess.run(["java", "-XX:TieredStopAtLevel=1", "-cp", cp, "Launch", n],
-                            capture_output=True, text=True, timeout=LIMITS["cell"])
+        args = ["java", "-XX:TieredStopAtLevel=1", "-cp", cp, "Launch", n]
+        vm, _, stderr = stage("program", args, LIMITS["cell"], root)
+        if vm["timed_out"]:
+            raise subprocess.TimeoutExpired(args, LIMITS["cell"])
         cell_times[n] = monotonic() - start
         timed("cell", start)
-        return n, observation(vm.returncode, vm.stdout, cell, listings[cell.use_id], vm.stderr)
+        row = observation(vm["exit"], vm["stdout"], cell, listings[cell.use_id], listings[n], stderr)
+        return n, observed(row, [*builds, vm], sources_of(n, cell), root)
 
     return dict(map(run, cells.items()))

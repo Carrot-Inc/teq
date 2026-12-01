@@ -1,5 +1,6 @@
 """Exercise the same file readers, comparisons, verdict and exit status as --check."""
 from argparse import Namespace
+from collections import Counter
 from contextlib import redirect_stdout
 import hashlib
 from io import StringIO
@@ -9,29 +10,91 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from check import VERSION, delta, record_digest
+from hybrid_plant import KINDS as HYBRID_KINDS, plants as hybrid_plants
+from observation_plants import (KINDS as OBSERVATION_KINDS, WHOLE_ONLY as OBSERVATION_WHOLE_ONLY,
+                                plants as observation_plants)
+from plant_counts import check_summary, empty_kind_plant, summary
 from refusals import same_build
 from generate import Cell
 from observe import LIMITS, diagnose, observation, refusal
 
 
-def selftest(run):
+KINDS = (
+    "empty set", "dispatch", "rank", "matching", "listed timeout", "recovery", "option drops", "JVM tier",
+    "empty plant kind", "refusal line", "new refusal", "lost refusal", "allocation class", "descriptor",
+    "call reference", "operation", "output", "program exit", "stale listing", "listing kind", "listed allocation",
+    "missing shard", "missing cell", "record version", "claim", "refusal message", "refusal column",
+    "record digest", "oracle refusal", "a missing record", "a malformed record", "a duplicated record",
+    "a record of an unknown cell", "a timed-out process", "a failed process", "a panic on a listed cell",
+    "a signal on a listed cell", "a late signal on a listed cell", "a timeout on a listed cell",
+    "a missing binary on a listed cell",
+    "a refusal without its diagnostic", "a diagnostic without its exit status", "an unlocated error on success",
+    "scalac refusing without its diagnostic", "scalac's diagnostic without its exit status",
+    "a changed scalac record under a listed cell", "a compiler failing only under --target jvm",
+    *OBSERVATION_KINDS,
+    *HYBRID_KINDS,
+)
+
+
+# The hybrid's plants need scalac's own product, the one launch of scalac in this self-test: they run in the whole
+# form, as do the observation plants of its WHOLE_ONLY (the waiting plants but one, the plants of the recorded
+# stream's forms); the gate's line runs every other kind.
+WHOLE_ONLY = (*HYBRID_KINDS, *OBSERVATION_WHOLE_ONLY)
+
+
+def line_kinds(sample):
+    return tuple(kind for kind in KINDS if not (sample and kind in WHOLE_ONLY))
+
+
+def checked_selftest(run, sample=False):
+    output = StringIO()
+    try:
+        with redirect_stdout(output):
+            selftest(run, sample)
+    finally:
+        print(output.getvalue(), end="")
+    check_summary("array-classes", output.getvalue(), line_kinds(sample))
+
+
+# A planted compiler that never answers: its build alone is bounded at a second. Every other planted compiler ends
+# by itself and keeps the suite's bound, so that a machine slow to end a process cannot turn its ending into a
+# timeout: LATE ends past that second.
+NEVER = "exec sleep 20"
+LATE = "sleep 1.2; kill -SEGV $$"
+
+
+def selftest(run, sample=False):
+    ran = 0
+    completed = Counter()
     parameter = Cell("M00", "C000", "Array.apply", "method parameter", "Array[Int]", "array")
     length = Cell("M00", "C002", "Array.apply", "xs.length", "Array[Int]", "array")
     matrix = {"s00": ({}, {"P00_00": parameter, "P00_02": length})}
     listing = "  public void focus(int[]);\n    descriptor: ([I)V\n    Code:\n       0: return\n"
-    passed = observation(0, "class=[I\npassed\n", parameter, listing)
-    different_class = observation(0, "class=[Ljava.lang.Object;\npassed\n", parameter, listing)
+    caller = ("  public void program();\n    descriptor: ()V\n    Code:\n"
+              "       0: invokevirtual #7                  // Method arrmap/C000$.focus:([I)V\n       3: return\n")
+    passed = observation(0, "class=[I\npassed\n", parameter, listing, caller)
+    parameter_listing = listing
+    different_class = observation(0, "class=[Ljava.lang.Object;\npassed\n", parameter, listing, caller)
     listing = listing.replace("return", "arraylength")
-    size = observation(0, "class=[I\n1\n", length, listing)
-    different_desc = observation(0, "class=[I\n1\n", length, listing.replace("([I)V", "(Ljava/lang/Object;)V"))
+    length_caller = caller.replace("C000$", "C002$")
+    size = observation(0, "class=[I\n1\n", length, listing, length_caller)
+    different_desc = observation(0, "class=[I\n1\n", length, listing.replace("([I)V", "(Ljava/lang/Object;)V"),
+                                 length_caller)
     if size["operation"] != different_desc["operation"] or size["operation"] != "arraylength":
         raise ValueError("self-test: missing arraylength in the descriptor plant")
 
-    def case(root, expected, first=passed, second=size, known=False, missing_shard=False,
+    def case(kind, root, expected, first=passed, second=size, known=False, missing_shard=False,
              missing_cell=False, version=VERSION, claim=None, reference=passed, oracle=False, corrupt_code=False,
-             extra=None, shard=None, twice=False, compiler=None, listed_timeout=False):
+             extra=None, shard=None, twice=False, compiler=None, listed_timeout=False, classification=None,
+             single=False):
+        nonlocal ran
+        ran += 1
         root.mkdir()
         records = [{"id": "s00/P00_00", **reference}, {"id": "s00/P00_02", **size}]
+        selected = matrix
+        if listed_timeout or single:
+            records = records[:1]
+            selected = {"s00": ({}, {"P00_00": parameter})}
         if twice:
             records.append(records[0])
         body = "".join(json.dumps(r) + "\n" for r in records)
@@ -41,9 +104,12 @@ def selftest(run):
         (root / "scalac.jsonl").write_text(json.dumps(head) + "\n" + body)
         listed = f's00/P00_00\tproducer\t\t-\t{record_digest(passed)}\t{{"class":"[Ljava.lang.Object;"}}\n'
         if listed_timeout:
-            patch = json.dumps(delta(passed, refusal("timed out")))
-            listed = f"s00/P00_00\ttimed out\t\t-\t{record_digest(passed)}\t{patch}\n"
-        (root / "known.tsv").write_text(listed if known or listed_timeout else "")
+            patch = json.dumps(delta(reference, refusal("timed out")))
+            listed = f"s00/P00_00\ttimed out\t\t{reference['build']['id']}\t{record_digest(reference)}\t{patch}\n"
+        if classification is not None:
+            label, title = classification
+            listed = f"s00/P00_00\t{label}\t{title}\t-\t{record_digest(reference)}\t{json.dumps(delta(reference, first))}\n"
+        (root / "known.tsv").write_text(listed if known or listed_timeout or classification is not None else "")
         header = {"record": VERSION, "sample": "whole", "oracle": oracle, "binary": "test"}
         if compiler is None:
             (root / "run.json").write_text(json.dumps(header))
@@ -77,9 +143,10 @@ def selftest(run):
         try:
             if compiler is not None:
                 os.environ.update(TEQ=str(fake), SL=str(library), PATH=f"{root / 'bin'}{os.pathsep}{kept['PATH']}")
+            if compiler == NEVER:
                 LIMITS["build"] = 1
             with redirect_stdout(output):
-                status = run(args, results, root, matrix)
+                status = run(args, results, root, selected)
         finally:
             LIMITS["build"] = bound
             for k, v in kept.items():
@@ -89,9 +156,10 @@ def selftest(run):
                     os.environ[k] = v
         if expected is None:
             if status != 0:
-                raise ValueError(f"self-test: control failed: {output.getvalue()}")
+                raise ValueError(f"self-test: {kind}: control failed: {output.getvalue()}")
         elif status != 1 or expected not in output.getvalue():
-            raise ValueError(f"self-test: expected exit 1 and '{expected}'; got {status}: {output.getvalue()}")
+            raise ValueError(f"self-test: {kind}: expected exit 1 and '{expected}'; got {status}: {output.getvalue()}")
+        completed[kind] += 1
 
     src = Path("src")
     scalac = ("-- [E007] Type Mismatch Error: src/M00.scala:5:4 ---\n"
@@ -109,29 +177,31 @@ def selftest(run):
         return refusal(same["build"] | fields)
 
     plants = [
-        ("P00_00 build: expected", dict(reference=refused, first=altered(line=6))),
-        ("P00_00 build: expected", dict(first=same)),
-        ("P00_00 build: expected", dict(reference=refused)),
-        ("P00_00 class: expected", dict(first=different_class)),
-        ("P00_02 descriptor: expected", dict(second=different_desc)),
-        ("P00_02 operation: expected", dict(second=size | {"operation": "aaload"})),
-        ("P00_02 output: expected", dict(second=size | {"output": "2\n"})),
-        ("P00_00: jointly successful cell now fails", dict(first=passed | {"status": 1})),
-        ("P00_00: became equal, take it out", dict(known=True)),
-        ("P00_00: unexpected classification consumer, listed producer",
+        ("refusal line", "P00_00 build: expected", dict(reference=refused, first=altered(line=6))),
+        ("new refusal", "P00_00 build: expected", dict(first=same)),
+        ("lost refusal", "P00_00 build: expected", dict(reference=refused)),
+        ("allocation class", "P00_00 class: expected", dict(first=different_class)),
+        ("descriptor", "P00_02 descriptor: expected", dict(second=different_desc)),
+        ("call reference", "P00_02 call: expected",
+         dict(second=size | {"call": "invokevirtual arrmap/C002$.focus:(Ljava/lang/Object;)V"})),
+        ("operation", "P00_02 operation: expected", dict(second=size | {"operation": "aaload"})),
+        ("output", "P00_02 output: expected", dict(second=size | {"output": "2\n"})),
+        ("program exit", "P00_00: jointly successful cell now fails", dict(first=passed | {"status": 1})),
+        ("stale listing", "P00_00: became equal, take it out", dict(known=True)),
+        ("listing kind", "P00_00: unexpected classification consumer, listed producer",
          dict(known=True, first=passed | {"descriptor": "(Ljava/lang/Object;)V"})),
-        ("P00_00 class: expected", dict(known=True, first=passed | {"class": "[J"})),
-        ("missing shard s00.json", dict(missing_shard=True)),
-        ("missing ['P00_02']", dict(missing_cell=True)),
-        ("record version differs from generator", dict(version=VERSION | {"generator": "old"})),
-        ("claim jointly successful: expected 1, observed 2", dict(claim={
+        ("listed allocation", "P00_00 class: expected", dict(known=True, first=passed | {"class": "[J"})),
+        ("missing shard", "missing shard s00.json", dict(missing_shard=True)),
+        ("missing cell", "missing ['P00_02']", dict(missing_cell=True)),
+        ("record version", "record version differs from generator", dict(version=VERSION | {"generator": "old"})),
+        ("claim", "claim jointly successful: expected 1, observed 2", dict(claim={
             "wrong allocation classes": 0, "consumer-only at marked use": 0, "class-value controls": 0,
             "equal at marked use": 2, "jointly successful": 1, "newly unequal at marked use": 0, "newly failing": 0,
         })),
-        ("P00_00 build: expected", dict(reference=refused, first=altered(message=["different"]))),
-        ("P00_00 build: expected", dict(reference=refused, first=altered(column=6))),
-        ("corrupt record", dict(reference=refused, first=same, corrupt_code=True)),
-        ("oracle build: expected", dict(reference=refused, first=passed, oracle=True)),
+        ("refusal message", "P00_00 build: expected", dict(reference=refused, first=altered(message=["different"]))),
+        ("refusal column", "P00_00 build: expected", dict(reference=refused, first=altered(column=6))),
+        ("record digest", "corrupt record", dict(reference=refused, first=same, corrupt_code=True)),
+        ("oracle refusal", "oracle build: expected", dict(reference=refused, first=passed, oracle=True)),
     ]
     # A table fails closed: each of these, on either side, fails the run whatever the cells hold.
     row = json.dumps(passed)
@@ -147,17 +217,22 @@ def selftest(run):
          dict(shard='{"P00_00": %s, "P00_00": %s, "P00_02": %s}' % (row, row, json.dumps(size)))),
         ("a duplicated record", "duplicate s00/P00_00", dict(twice=True)),
         ("a record of an unknown cell", "unexpected ['P00_99']", dict(extra="P00_99")),
-        ("a timed-out process", "expected 'built', observed 'timed out'", dict(compiler="exec sleep 20")),
+        # A planted compiler that waits is given one cell, so that it waits once; the ones that end at once keep both
+        # cells, and with them the division of a failed batch down to its cell.
+        ("a timed-out process", "expected 'built', observed 'timed out'", dict(compiler=NEVER, single=True)),
         ("a failed process", "compiler exit 3", dict(compiler="exit 3")),
         # The compiler ending abnormally where the cell is listed: the list admits fields, never an ending.
         ("a panic on a listed cell", "unexpected classification panic, listed producer", dict(known=True, compiler=panic + "exit 101")),
         ("a panic on a listed cell", "unexpected classification panic, listed producer", dict(known=True, compiler=located + panic + "exit 1")),
         ("a signal on a listed cell", "unexpected classification signal 11, listed producer", dict(known=True, compiler="kill -SEGV $$")),
-        ("a timeout on a listed cell", "unexpected classification timed out, listed producer", dict(known=True, compiler="exec sleep 20")),
+        ("a late signal on a listed cell", "unexpected classification signal 11, listed producer", dict(known=True, compiler=LATE, single=True)),
+        ("a timeout on a listed cell", "unexpected classification timed out, listed producer", dict(known=True, compiler=NEVER, single=True)),
         ("a missing binary on a listed cell", "No such file or directory", dict(known=True, compiler="missing")),
         # A refusal is the exit status and the located diagnostic both, from either compiler.
         ("a refusal without its diagnostic", unlocated, dict(compiler="echo '1 error found'; exit 1")),
         ("a diagnostic without its exit status", "compiler exit 0 with an error diagnostic", dict(compiler=located + "exit 0")),
+        ("an unlocated error on success", "compiler exit 0 with an error diagnostic",
+         dict(compiler="echo 'error: planted' >&2; exit 0")),
         ("scalac refusing without its diagnostic", unlocated, dict(oracle=True, compiler="echo '1 error found'; exit 1")),
         ("scalac's diagnostic without its exit status", "compiler exit 0 with an error diagnostic",
          dict(oracle=True, compiler="echo '-- [E007] Type Mismatch Error: M00.scala:5:9'; exit 0")),
@@ -168,6 +243,21 @@ def selftest(run):
     ]
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
+        for kind in observation_plants(root / "observations", run, sample):
+            completed[kind] += 1
+            ran += 1
+        for kind in () if sample else hybrid_plants(root / "hybrid", run):
+            completed[kind] += 1
+            ran += 1
+        from option_plants import plants as option_plants
+        for reason in option_plants(root / "options", parameter, parameter_listing, caller):
+            print("option drop: " + reason)
+            ran += 1
+            completed["option drops"] += 1
+        from option_plants import tier_plant
+        tier_plant(root / "tier", parameter, parameter_listing, caller)
+        completed["JVM tier"] += 1
+        ran += 1
         from matrix_records import write_table
         write_table(root / "scalac.jsonl", VERSION, {})
         (root / "known.tsv").write_text("")
@@ -180,24 +270,62 @@ def selftest(run):
                 status = run(args, root, root, {})
             if status != 1 or "empty generated set" not in output.getvalue():
                 raise ValueError(f"self-test: empty {header['sample']}, expected refusal, got {status}: {output.getvalue()}")
+            ran += 1
+            completed["empty set"] += 1
             print(f"plant empty {header['sample']}: refused")
-        case(root / "equal", None)
-        case(root / "known", None, first=different_class, known=True)
-        case(root / "refusal", None, reference=refused, first=same)
-        case(root / "listed-timeout", None, listed_timeout=True, first=refusal("timed out"))
-        case(root / "answered", "became equal, take it out", listed_timeout=True)
-        for i, (expected, options) in enumerate(plants):
-            case(root / str(i), expected, **options)
+        java = passed | {"operation": "invokestatic java/util/Arrays.toString:([I)Ljava/lang/String;"}
+        helper = passed | {"operation": "invokevirtual scala/runtime/jvm$package$.arraysToString:(Ljava/lang/Object;)Ljava/lang/String;"}
+        factory = "invokevirtual scala/IArray$package$IArray$.apply:(Lscala/collection/immutable/Seq;Lscala/reflect/ClassTag;)Ljava/lang/Object;"
+        indexed = passed | {"operation": "invokevirtual scala/IArray$package$IArray$.apply:(Ljava/lang/Object;I)Ljava/lang/Object;"}
+        allocated = indexed | {"operation": factory + " + " + indexed["operation"]}
+        case("dispatch", root / "factory-dispatch", None, reference=indexed, first=allocated, classification=("other", "dispatch"))
+        case("dispatch", root / "dispatch", None, reference=java, first=helper, classification=("other", "dispatch"))
+        case("dispatch", root / "false-consumer", "inconsistent known fields or classification", reference=java,
+             first=helper, classification=("consumer", ""))
+        rank = listing.replace("arraylength", "ldc #10 // int 1\n       2: invokevirtual #31 "
+                               "// Method scala/runtime/ScalaRunTime$.isArray:(Ljava/lang/Object;I)Z")
+        test = Cell("M00", "C000", "Array.apply", "type test", "Array[Int]", "array")
+        def ranked(block):
+            return observation(0, "class=[I\ntrue\n", test, block, caller)
+        reference = ranked(rank)
+        case("rank", root / "moved-rank", None, reference=reference, first=ranked(rank.replace("#10", "#20")))
+        case("rank", root / "wrong-rank", "operation: expected", reference=reference, first=ranked(rank.replace("int 1", "int 2")))
+        case("matching", root / "equal", None)
+        case("matching", root / "known", None, first=different_class, known=True)
+        case("matching", root / "refusal", None, reference=refused, first=same)
+        reference = refusal(refused["build"] | {"file": "C000.scala"})
+        reply = json.dumps(teq | {"file": "C000.scala"})
+        answer = ("""for opt do
+    if [ "$prev" = --diagnostics ]; then diag=$opt; fi
+    case "$opt" in */C000.scala) refuse=yes;; esac
+    prev=$opt
+done
+""" + f"""if [ "$refuse" = yes ]; then echo '{reply}' > "$diag"; echo '1 error found'; exit 1; fi
+exit 0""")
+        case("listed timeout", root / "listed-timeout", None, listed_timeout=True, reference=reference,
+             compiler=NEVER)
+        case("recovery", root / "answered", "became equal, take it out", listed_timeout=True, reference=reference,
+             compiler=answer)
+        for i, (kind, expected, options) in enumerate(plants):
+            case(kind, root / str(i), expected, **options)
             reason = ("same place, different message", "same message, one column off",
-                      "corrupt scalac code", "oracle refusal changed to built")[i - 15] if i >= 15 else expected
+                      "corrupt scalac code", "oracle refusal changed to built")[i - 16] if i >= 16 else expected
             print(f"plant {i + 1}: refused ({reason})")
-        for i, (_, expected, options) in enumerate(closed):
-            case(root / f"closed{i}", expected, **options)
+        for i, (kind, expected, options) in enumerate(closed):
+            case(kind, root / f"closed{i}", expected, **options)
     print(f"{len(plants)} of {len(plants)} planted bad records failed", flush=True)
     kinds = list(dict.fromkeys(name for name, _, _ in closed))
     print(f"fails closed: {len(closed)} of {len(closed)} plants failed the run: " + ", ".join(kinds), flush=True)
     print("listed timeout control passed; a listed timeout that answered failed the run", flush=True)
     print("matching refusal control passed", flush=True)
+    # Each form's last line is refused with any one of its kinds at zero: the gate's line every kind but those of
+    # WHOLE_ONLY, the whole those as well.
+    for kinds in (line_kinds(True), KINDS):
+        for kind in kinds:
+            empty_kind_plant("array-classes", kinds, kind)
+    ran += 1
+    completed["empty plant kind"] += 1
+    print(summary("array-classes", ran, completed, line_kinds(sample)))
 
 
 if __name__ == "__main__":
@@ -205,4 +333,4 @@ if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from run import run
 
-    selftest(run)
+    checked_selftest(run)

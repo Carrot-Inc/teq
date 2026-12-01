@@ -26,6 +26,9 @@ from observe import RECORD, HANDLE, OP, Libraries, Scope, binary_methods, head, 
 KNOWN_HEADER = "fixture\tproduct\tmethod\tindices\tdifference\tscalac\tteq\tfamily\trows\toracle sha256"
 
 
+NO_CROSS_ORACLE = frozenset()
+
+
 def read_record(path, cases):
     with gzip.open(path, "rb") as compressed:
         header, *body = compressed.readlines()
@@ -108,6 +111,8 @@ def read_record(path, cases):
             states = {k for r in part for k in ("method", "empty", "refused", "producer_refused") if k in r}
             if len(states) != 1 or any("empty" in r and r["empty"] is not True for r in part):
                 raise ValueError(f"{name}/{side}: missing or conflicting oracle result")
+            if ("producer_refused" in states) != ((name, side) in NO_CROSS_ORACLE):
+                raise ValueError(f"{name}/{side}: no-oracle roster differs")
             with_producer = name in CROSS_PRODUCTS and not states.intersection({"refused", "producer_refused"})
             if with_producer and not any("producer" in r for r in part):
                 raise ValueError(f"{name}/{side}: missing producer record")

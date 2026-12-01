@@ -1,11 +1,14 @@
 """The JVM array-class matrix. --whole (default) builds every program. --tenth builds
 every tenth program of each maker/family set (the concrete Java overloads are distinct).
---oracle builds with scalac 3.8.4 and compares with scalac.jsonl. --results DIR keeps
-the shards; --check reads them. --measure FIRST:END writes just those numbered shapes
-into DIR, for a subsequent complete --check. TEQ names the compiler and SL the library.
+run.sh --oracle captures scalac 3.8.4 (capture.py). --list FILE writes the list of
+differences, each with both observation digests, to FILE from a whole teq measurement.
+--results DIR keeps the shards; --check reads them. --measure FIRST:END writes just those
+numbered shapes into DIR, for a subsequent complete --check. TEQ names the compiler and SL
+the library.
 
 Each known.tsv line names one cell, its kind, the row title for an independent difference,
-scalac's code and record digest, and just the fields in which its record departs from scalac.
+scalac's code and record digest, the digests of scalac's observation and of this compiler's,
+and just the fields in which its record departs from scalac.
 The class= instrumentation is compared separately from program output. A descriptor is read on every marked method.
 
 --claim FILE additionally checks the whole run's numerical fences against a JSON object
@@ -21,11 +24,14 @@ import sys
 from tempfile import TemporaryDirectory, mkdtemp
 from time import monotonic
 
-from check import (FIELDS, HERE, KINDS, VERSION, baseline_counts, check_cell, delta, exact_ids, parse, read_known,
-                   oracle_code, read_oracle, read_shard)
+from check import (FIELDS, HERE, KINDS, VERSION, baseline_counts, check_cell, delta, exact_ids, kind, parse, read_known,
+                   oracle_code, read_oracle, read_shard, write_list)
 from generate import generate, shapes
+import named_cells
+import option_probe
 from observe import LIMITS, SLOWEST, SCALA, checked, measure
-from selftest import selftest
+from selftest import checked_selftest as selftest
+from transcript import digest
 
 
 BASE = ("wrong allocation classes", "consumer-only at marked use", "class-value controls", "equal at marked use",
@@ -49,6 +55,8 @@ def collect(args, results, matrix, selected, cell_times):
     results.mkdir(exist_ok=True, parents=True)
     identity = results / "run.json"
     mode = {"record": VERSION, "sample": "tenth" if args.tenth else "whole", "oracle": args.oracle}
+    if getattr(args, "bound", False):
+        mode["observation"] = 1
     if args.check:
         header = parse(identity.read_text())
         if not header.get("binary") or header != mode | {"binary": header["binary"]}:
@@ -56,6 +64,8 @@ def collect(args, results, matrix, selected, cell_times):
         return header
 
     binary = os.environ.get("TEQ", str(HERE.parents[1] / "target/release/teq"))
+    if os.sep in binary:
+        binary = str(Path(binary).resolve())
     library = Path(os.environ["SL"]).resolve()
     if not library.is_file():
         raise ValueError(f"missing scala-library jar {library}")
@@ -78,7 +88,7 @@ def collect(args, results, matrix, selected, cell_times):
         sources, part = matrix[sh]
         chosen = {n: c for n, c in part.items() if f"{sh}/{n}" in selected}
         elapsed = {}
-        rows = measure(build, sources, chosen, args.oracle, binary, library, elapsed)
+        rows = measure(build, sources, chosen, args.oracle, binary, library, elapsed, complete="observation" in mode)
         cell_times.update({f"{sh}/{n}": t for n, t in elapsed.items()})
         record = build / "record.json"
         record.write_text(json.dumps(header) + "\n" + json.dumps(rows))
@@ -95,15 +105,17 @@ def bounds(slowest_right):
           f"slowest right cell JVM {slowest_right:.3f} s")
 
 
-def compare(args, results, suite, matrix, check_runner=False):
+def compare(args, results, suite, matrix, check_runner=False, tables=None):
+    """`tables`: the directory of named.tsv, which the suite's own runs read closed."""
     cells = {f"{sh}/{n}": c for sh, (_, part) in matrix.items() for n, c in part.items()}
     if not cells:
         raise ValueError("empty generated set")
-    selected = sample(cells) if args.tenth else set(cells)
+    selected = sample(cells) | set(named_cells.lines(tables).values() if tables else ()) if args.tenth else set(cells)
     if not selected:
         raise ValueError("empty selected set")
     if check_runner:
-        selftest(run)
+        option_probe.SAMPLE = args.tenth
+        selftest(run, args.tenth)
     SLOWEST.update(build=0.0, cell=0.0)
     start = monotonic()
     cell_times = {}
@@ -120,8 +132,15 @@ def compare(args, results, suite, matrix, check_runner=False):
                     right.append(cell_times[key])
         bounds(max(right, default=0))
         return 0
-    oracle = read_oracle(suite / "scalac.jsonl", cells)
-    known = {} if args.oracle else read_known(suite / "known.tsv", cells, oracle)
+    # A run of the suite binds each listed line to both observations; a self-test's scratch table has no stages.
+    bound = getattr(args, "bound", False)
+    listing = getattr(args, "list", None)
+    scalac_digests = {} if bound else None
+    listed_digests = {}
+    oracle = read_oracle(suite / "scalac.jsonl", cells, scalac_digests)
+    named = named_cells.read(tables, cells, oracle) if tables else {}
+    known = {} if args.oracle or listing else read_known(suite / "known.tsv", cells, oracle, scalac_digests,
+                                                         listed_digests)
     baseline = {k: known.get(k, ("equal", row)) for k, row in oracle.items()}
     full = baseline_counts(cells, oracle, baseline)
     if not args.oracle:
@@ -141,6 +160,7 @@ def compare(args, results, suite, matrix, check_runner=False):
     problems = []
     counts = Counter()
     fields = {field: Counter() for field in FIELDS}
+    measured = {}
     matches = 0
     slowest_right = 0.0
     for sh, (_, part) in matrix.items():
@@ -151,6 +171,13 @@ def compare(args, results, suite, matrix, check_runner=False):
             _, base = baseline[key]
             actual = rows[n]
             reference = oracle[key]
+            if listing:
+                measured[key] = actual
+                continue
+            if key in listed_digests:
+                sha = digest(actual)
+                if sha != listed_digests[key]:
+                    problems.append(f"{key}: stale teq observation: expected {listed_digests[key]}, observed {sha}")
             changes = delta(reference, actual) if not args.oracle else {
                 k: actual[k] for k in FIELDS if reference[k] != actual[k]}
             matches += not changes
@@ -173,6 +200,14 @@ def compare(args, results, suite, matrix, check_runner=False):
                 problems.extend(f"{p} (scalac code {oracle_code(reference) or '-'})"
                                 for p in check_cell(key, cells[key], reference, base, actual, counts))
     exact_ids("shards", set(matrix), {p.stem for p in results.glob("s*.json")})
+    if listing:
+        if problems:
+            for problem in problems:
+                print("FAIL " + problem)
+            return 1
+        listed = write_list(listing, cells, oracle, scalac_digests, measured)
+        print(f"array listing: {len(measured)} measured cells, {listed} listed")
+        return 0
     for field, tally in fields.items():
         print(f"{field}: {tally['equal']} equal, {tally['known']} known, {tally['unexpected']} unexpected")
     if not args.oracle:
@@ -195,13 +230,17 @@ def compare(args, results, suite, matrix, check_runner=False):
                   f"{counts['became equal']} became equal and still listed")
     if not args.check:
         bounds(slowest_right)
+    if named and not args.oracle:
+        equal = sorted(f"{name} {cell}" for name, cell in named.items() if cell in selected and cell not in known)
+        print(f"named cells {len(set(named.values()) & selected)} of {len(named)}: as scalac today {len(equal)}"
+              + (f" ({', '.join(equal)})" if equal else ""))
     print(f"array-classes: {result}; {monotonic() - start:.1f} s {verdict}")
     return int(bool(problems))
 
 
-def run(args, results, suite, matrix, check_runner=False):
+def run(args, results, suite, matrix, check_runner=False, tables=None):
     try:
-        return compare(args, results, suite, matrix, check_runner)
+        return compare(args, results, suite, matrix, check_runner, tables)
     except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
         print(f"FAIL array-classes: {error}")
         return 1
@@ -218,20 +257,26 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true")
     mode.add_argument("--measure", metavar="FIRST:END")
+    parser.add_argument("--list", type=Path, metavar="FILE",
+                        help="write the list of differences, each with both observation digests, to FILE")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
+    args.bound = not args.oracle
+    if args.list and (args.tenth or args.check or args.measure or args.oracle or args.claim or args.self_test):
+        parser.error("--list requires a whole teq measurement")
     if (args.check or args.measure) and not args.results:
         parser.error("--check and --measure need --results")
     if args.claim and (args.tenth or args.measure or args.oracle):
         parser.error("--claim requires a whole teq comparison")
     if args.self_test:
-        selftest(run)
+        option_probe.SAMPLE = args.tenth
+        selftest(run, args.tenth)
         return 0
     matrix = {f"s{i:02d}": generate(shape) for i, shape in enumerate(shapes)}
     if args.results:
-        return run(args, args.results.resolve(), HERE, matrix, check_runner=True)
+        return run(args, args.results.resolve(), HERE, matrix, check_runner=True, tables=HERE)
     with TemporaryDirectory(prefix="teq-array-classes.") as work:
-        return run(args, Path(work).resolve(), HERE, matrix, check_runner=True)
+        return run(args, Path(work).resolve(), HERE, matrix, check_runner=True, tables=HERE)
 
 
 if __name__ == "__main__":
