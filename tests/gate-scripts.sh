@@ -1702,7 +1702,10 @@ check "driver: a GATE_COMPARE_MACHINES of four digits, or of twenty past the she
   grep -q "GATE_COMPARE_MACHINES a count of 1 to 999" "$work/driver-cap-bound.log" && grep -q "GATE_COMPARE_MACHINES a count of 1 to 999" "$work/driver-cap-wrap.log" &&
   ! grep -q -E "^(compare|claim) " "$work/driver-cap-bound.log" "$work/driver-cap-wrap.log"'
 # Digits are ASCII digits: under en_US.UTF-8, where a range's class takes the superscript two, a target of it and a
-# cap of one and it each stop the gate the same way.
+# cap of one and it each stop the gate the same way. C.UTF-8 and POSIX refuse the digit with any class, so without
+# that locale the cell would pass having tested nothing: its absence fails, named.
+utf8=$(locale -a 2> /dev/null | grep -i -x -E 'en_US\.utf-?8' | head -1)
+check "driver: the locale en_US.UTF-8 is on this machine (locale -a), which the next cell needs to test the classes" "$work/driver-cap-wrap.log" eval '[ -n "$utf8" ]'
 two=$(printf '\302\262')
 LC_ALL=en_US.UTF-8 compare_target=$two gate "$work/driver-target-digit.log" "$(printf 'm1 free\nm2 free')" --only parser,budget
 code=$?
