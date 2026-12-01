@@ -9,6 +9,8 @@ claimed "$m" "$1" || { echo "run: $1 holds no claim" >&2; exit 1; }
 [ "$3" = -t ] || { echo "run: -t <seconds> expected" >&2; exit 2; }
 home=$GATE_AGENT_ROOT/machines/$m
 mkdir -p "$home/rw/$2"
+# each read of a shard's status stamped, in the order made (tests/gate-scripts.sh reads their spacing)
+[ "$5" != 'cat out/gate/status 2> /dev/null' ] || date +%s >> "$home/polls"
 if [ -n "$GATE_AGENT_STALE_DONE" ]; then
   dir=$home/rw/$2/out/compare
   if [ "$5" = 'cat out/compare/status 2> /dev/null' ]; then

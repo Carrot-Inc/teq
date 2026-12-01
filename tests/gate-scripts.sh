@@ -82,6 +82,7 @@
 #            on two of the two that GATE_COMPARE_MACHINES leaves it (the third free machine a shard's) when they put it
 #            past GATE_COMPARE_TARGET, either setting past its digits or holding one other than ASCII's stopping the
 #            gate before a claim; a
+#            suites end on one of them (the shards' status read every GATE_POLL_SECONDS throughout), on three when the recorded times put one machine's end past thirty minutes; a
 #            run whose only line not passed is a timing line inconclusive records the times; and with tests/lsp.sh a
 #            stand-in of six units, its four pieces dealt as lines of their own under the suite's merged row, their
 #            times recorded and the suite's left, then read again by the dealer and the comparison's planner beside a
@@ -1601,6 +1602,44 @@ check "driver: the comparison prepared on three machines, measuring on one after
   [ "$(grep -c -E "^compare .* ok +head: copied from " "$log")" = 3 ] && grep -q -E "^compare .* ok +measure: the lines on 1 of 3 machines ready" "$log" &&
   [ "$(grep -c -E "^compare .* ok +quiet: measured after the suites on the other machines.*here: *$" "$log")" = 2 ] &&
   [ "$(grep -n "shard done after" "$log" | tail -1 | cut -d: -f1)" -lt "$(grep -n -E "^[0-9:]+ m[0-9] +quiet " "$log" | head -1 | cut -d: -f1)" ]'
+# The same run's machines' half reads each running shard's status every GATE_POLL_SECONDS (2) however long it has
+# run, the parser suite's half-minute among it: the widest spacing of one machine's reads, as the stand-in's run.sh
+# stamps them, is 4 s at most. poll_spacing <log> <machines' directory>: every machine the run's table names a shard's
+# has its stamps, each a number, in order, two at least; it prints "<the widest spacing> <the reads in all>", else the
+# machine and what fails, and returns 1.
+poll_spacing() {
+  local m out widest=0 reads=0 machines
+  machines=$(awk '$1 == "shard" && $2 ~ /^m[0-9]+$/ {print $2}' "$1" | sort -u)
+  [ -n "$machines" ] || { echo "no shard in the run's table"; return 1; }
+  for m in $machines; do
+    [ -f "$2/$m/polls" ] || { echo "$m: no stamps"; return 1; }
+    out=$(awk 'NF != 1 || $1 !~ /^[0-9]+$/ {print "line " NR " is no stamp"; bad = 1; exit 1}
+      NR > 1 && $1 < p {print "line " NR " is before the one above it"; bad = 1; exit 1}
+      NR > 1 && $1 - p > w {w = $1 - p} {p = $1}
+      END {if (bad) exit 1; if (NR < 2) {print NR " reads, two at least"; exit 1}; print w + 0, NR}' "$2/$m/polls") ||
+      { echo "$m: $out"; return 1; }
+    [ "${out% *}" -le $widest ] || widest=${out% *}
+    reads=$((reads + ${out#* }))
+  done
+  echo "$widest $reads"
+}
+spacing=$(poll_spacing "$log" "$agent/machines")
+spacing_code=$?
+echo "gate-scripts: the machines' half's status reads: ${spacing:-none} (one machine's widest spacing in seconds, the reads in all)"
+check "driver: the machines' half reads each shard's status every GATE_POLL_SECONDS, one machine's reads 4 s apart at most" "$log" eval '[ $spacing_code = 0 ] && [ "${spacing#* }" -ge 10 ] && [ "${spacing% *}" -le 4 ]'
+# The check's own refusals, beside a run of two shards (m1, m2): stamps of text, a machine of one read beside one of
+# twelve, an empty file and stamps out of order are each refused; twelve stamps two seconds apart on each pass.
+plants=$work/poll-plants
+mkdir -p "$plants" && printf 'shard              m1        5  ok\nshard              m2        5  ok\n' > "$plants/table"
+for p in text one empty order good; do mkdir -p "$plants/$p/m1" "$plants/$p/m2"; done
+for m in m1 m2; do printf 'a stamp\n%.0s' $(seq 8) > "$plants/text/$m/polls"; seq 100 2 122 > "$plants/good/$m/polls"; done
+seq 100 2 122 > "$plants/one/m1/polls" && echo 100 > "$plants/one/m2/polls"
+seq 100 2 122 > "$plants/empty/m1/polls" && : > "$plants/empty/m2/polls"
+printf '%s\n' 100 102 101 103 > "$plants/order/m1/polls" && seq 100 2 122 > "$plants/order/m2/polls"
+for p in text one empty order; do
+  check "driver: the status reads' check refuses stamps that prove nothing ($p)" "$plants/table" eval "! poll_spacing \"\$plants/table\" \"\$plants/$p\" > /dev/null"
+done
+check "driver: the status reads' check passes twelve stamps two seconds apart on each shard's machine" "$plants/table" eval '[ "$(poll_spacing "$plants/table" "$plants/good")" = "2 24" ]'
 # A comparison job killed before its line answers (bench/pairs-stand-in.txt's `die:budget`: the stand-in kills the
 # job, as a kill for memory would): its status stills and its process is gone, and its line fails within the stall
 # bound, not GATE_COMPARE_SECONDS' hour, naming its machine, its process gone and its last status line.

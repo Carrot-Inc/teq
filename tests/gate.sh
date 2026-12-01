@@ -1638,7 +1638,7 @@ PY
   }
   pool_check
   deadline=$(($(now) + ${GATE_MACHINE_SECONDS:-2700}))
-  for poll in $(seq 1 100000); do
+  for round in $(seq 1 100000); do
     for i in $running; do
       left=$((deadline - $(now)))
       [ $left -gt 0 ] || break 2
@@ -1729,8 +1729,8 @@ done
 # without a result of its half).
 for name in $names; do
   selected "$name" || continue
-  n=$(cut -f1 "$results" | grep -c -x -F -- "$name")
-  [ "$n" -le 1 ] || result "$name" - 0 1 "$n results: a line ends once"
+  ends=$(cut -f1 "$results" | grep -c -x -F -- "$name")
+  [ "$ends" -le 1 ] || result "$name" - 0 1 "$ends results: a line ends once"
 done
 
 # The table: the claims and builds, the suites in tests/all.sh's order, each run as pieces with its pieces under it,
