@@ -134,6 +134,7 @@ jobs:
             suites: super-accessors
             minutes: 25
             jars: true
+            warm: true
           - group: root-members
             suites: root-members
             minutes: 10
@@ -233,6 +234,7 @@ jobs:
             suites: jvm-watch watch-unchanged
             minutes: 30
             jars: true
+            warm: true
           - group: lsp
             suites: lsp
             minutes: 30
@@ -313,7 +315,10 @@ jobs:
           export COURSIER_CACHE="$HOME/.cache/coursier/v1"
           timeout 900 bench/actions/jars.sh fetch
           timeout 300 bench/actions/jars.sh restore out/actions/built-jars.tgz
-      - if: matrix.group == 'super-accessors'
+      # Scala CLI's compilers for 2.13.18 and 3.8.4 in the coursier cache, which the jars job's cache (every job's)
+      # does not hold for 2.13.18: super-accessors' cells compile with both, and watch-unchanged's Scala 2 alias
+      # library with 2.13.18 offline (tests/watch-unchanged/run.py).
+      - if: matrix.warm
         run: |
           export COURSIER_CACHE="$HOME/.cache/coursier/v1"
           for version in 2.13.18 3.8.4; do
