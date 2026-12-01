@@ -40,6 +40,13 @@ def selftest(run, teq, records, scratch):
     refused("record", "unknown record", read, rows + [dict(rows[0], case="elsewhere")])
     for code, diag in [(0, rows[0]["comparable"]), (1, None)]:
         refused("record", "inconsistent scalac refusal", read, [dict(rows[0], exit=code, comparable=diag), *rows[1:]])
+    refused("record", "a record without its inputs' digest", read, [{k: v for k, v in rows[0].items() if k != "inputs"}, *rows[1:]])
+    # The same cell, its program's source changed, its scalac record kept: the run refuses before it judges.
+    with patch.object(run, "edit_a", lambda src: (src / "A.scala").write_text("object A { val x: Int = 2 }\n")):
+        refused("record", "a scalac record kept for a changed program", run.verify_records, records, scratch / "changed")
+    # The same case, the library's rewrite after javac changed, its scalac record kept: refused the same way.
+    with patch.object(run, "RACY_REWRITE", ("()I", "()J")):
+        refused("record", "a scalac record kept for a changed library rewrite", run.verify_records, records, scratch / "rewrite")
 
     cell = "deleted-plain/js"
     known = run.read_known(run.HERE / "known.tsv", records)

@@ -84,7 +84,7 @@ def cells():
             out.append(f"removed-class/{t}")
     return out + ["unchanged/daemon", "class-dir/daemon", "export-restored/daemon",
                   "unchanged/lsp", "export-restored/lsp", "export-new/lsp", "unchanged/check", "named-request/check", "racy-semantic/check", "class-dir/check",
-                  "manifest-dir/check", "root-module/split",
+                  "manifest-dir/check", "root-module/split", "scala2-alias/jvm1",
                   "unchanged/products1", "overwritten/products1", "unchanged/products8", "overwritten/products8"]
 
 
@@ -125,6 +125,8 @@ def write_program(src, change):
         (src / "B.scala").write_text("object B {}\n")
     elif change.startswith("jar"):
         (src / "Main.scala").write_text("@main def main(): Unit = println(dep.Dep.value)\n")
+    elif change == "scala2-alias":
+        (src / "Main.scala").write_text(SCALA2_ALIAS_CLIENT.format(touch="1"))
     else:
         (src / "Main.scala").write_text("@main def main(): Unit = println(Lib.value)\n")
         (src / "Lib.scala").write_text("object Lib:\n  def value: Int = 1\n")
@@ -149,20 +151,48 @@ def dep_jar(work, value):
     return (d / "dep.jar").read_bytes()
 
 
-def java_library(base, result):
+# A Scala 2.13 library's value class whose parent is an alias of AnyVal: scalac 3.8.4 erases a client's V to Int; a
+# client built at one go and one a kept session rebuilt after an edit must agree, whichever they emit.
+SCALA2_ALIAS_LIB = "package lib\nobject A { type AV = AnyVal }\nclass V(val x: Int) extends A.AV\n"
+SCALA2_ALIAS_CLIENT = ("import lib.V\nobject Probe:\n  def id(v: V): V = v\n  def touch(v: V): Int = {touch}\n"
+                       "@main def main(): Unit = println(\"ok\")\n")
+
+
+def scala2_alias_jar(work):
+    """The jar of SCALA2_ALIAS_LIB, compiled by scalac 2.13.18."""
+    d = work / "scala2-alias"
+    if not (d / "lib.jar").exists():
+        (d / "src").mkdir(parents=True, exist_ok=True)
+        (d / "src" / "V.scala").write_text(SCALA2_ALIAS_LIB)
+        p = call(["scala-cli", "--power", "compile", "-S", "2.13.18", "--server=false", "--offline", "-q",
+                  "--workspace", str(d / "ws"), "-d", str(d / "classes"), str(d / "src" / "V.scala")])
+        if p.returncode:
+            raise Harness(f"scalac 2.13: the library did not compile: {p.stderr.decode()[:300]}")
+        p = call(["jar", "--create", "--no-compress", "--date=2026-01-01T00:00:02Z", "--file", str(d / "lib.jar"),
+                  "-C", str(d / "classes"), "."])
+        if p.returncode:
+            raise Harness("jar failed")
+    return d / "lib.jar"
+
+
+def java_library(base, result, compile=True):
     src = base / "Lib.java"
     src.parent.mkdir(parents=True, exist_ok=True)
     value = {"int": "1", "String": '"x"'}[result]
     src.write_text(f"package p; public class Lib {{ public static {result} value() {{ return {value}; }} }}\n")
     classes = base / "classes"
+    if not compile:
+        return classes
     p = call(["javac", "-d", classes, src])
     if p.returncode:
         raise Harness(f"javac exited {p.returncode}: {p.stderr.decode()}")
     return classes
 
 
-def classpath_fixture(w, change):
-    classes = java_library(w, "int")
+def classpath_fixture(w, change, compile=True):
+    classes = java_library(w, "int", compile)
+    if not compile:
+        return w / "lib.jar" if change == "racy-semantic" else classes
     if change == "manifest-dir":
         abi = re.search(r"pub const PRODUCTS_ABI: u32 = (\d+);", (ROOT / "src/products.rs").read_text())
         manifest = {"identity": "0123456789abcdef", "abi": int(abi[1]), "teq": "0.1.11", "target": "jvm",
@@ -175,18 +205,25 @@ def classpath_fixture(w, change):
     return classes
 
 
+# What run.py does to a library after javac, one definition each for the code that does it and for the records'
+# inputs (classpath_transforms): the jar's one entry, and the racy library's descriptor rewrite, int's to boolean's.
+LIB_CLASS = "p/Lib.class"
+RACY_REWRITE = ("()I", "()Z")
+
+
 def pack_class(data):
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as jar:
-        jar.writestr(zipfile.ZipInfo("p/Lib.class"), data)
+        jar.writestr(zipfile.ZipInfo(LIB_CLASS), data)
     return buf.getvalue()
 
 
 def replacement_jar(w):
-    raw = (w / "classes/p/Lib.class").read_bytes()
-    if raw.count(b"()I") != 1:
+    raw = (w / "classes" / LIB_CLASS).read_bytes()
+    old, new = (d.encode() for d in RACY_REWRITE)
+    if raw.count(old) != 1:
         raise Harness("expected one int method descriptor")
-    return pack_class(raw.replace(b"()I", b"()Z"))
+    return pack_class(raw.replace(old, new))
 
 
 def jar_stamp(jar):
@@ -197,9 +234,11 @@ def jar_stamp(jar):
     return st.st_size, st.st_mtime_ns, st.st_ino, st.st_ctime_ns
 
 
-def change_classpath(w, change, initial=None, replacement=None):
+def change_classpath(w, change, initial=None, replacement=None, compile=True):
     if change != "racy-semantic":
-        java_library(w, "String")
+        java_library(w, "String", compile)
+        return
+    if not compile:
         return
     jar = w / "lib.jar"
     try:
@@ -383,6 +422,8 @@ def observe(teq, cell, scratch, records, observation):
         cp_extra = [str(jar)]
     elif change in CLASS_CHANGES:
         cp_extra = [str(classpath_fixture(w, change))]
+    elif change == "scala2-alias":
+        cp_extra = [str(scala2_alias_jar(scratch))]
     sl = [scalac_library_jar()] if target.startswith("jvm") else []
     cp_args = ["--classpath", os.pathsep.join(sl + cp_extra)] if sl or cp_extra else []
     named = change in ("deleted-named", "deleted-plain", "unreadable")
@@ -421,6 +462,8 @@ def observe(teq, cell, scratch, records, observation):
             os.chmod(src / "Lib.scala", 0)
         elif change in CLASS_CHANGES:
             change_classpath(w, change, first_stamp, replacement)
+        elif change == "scala2-alias":
+            (src / "Main.scala").write_text(SCALA2_ALIAS_CLIENT.format(touch="v.x"))
         elif change == "root-module":
             module = w / "out/_root_.mjs"
             if not module.is_file():
@@ -461,6 +504,12 @@ def observe(teq, cell, scratch, records, observation):
         if first_stamp is not None:
             check_stamp(cell, first_stamp, jar_stamp(w / "lib.jar"))
         got = observation.answer(s.send(command))
+        if change == "scala2-alias":
+            # B selected V's member; back to A's body: the kept session's A against a fresh build of A
+            if compare_answer(got, w, None):
+                raise Harness(f"{cell}: the edit's build failed: {got}")
+            (src / "Main.scala").write_text(SCALA2_ALIAS_CLIENT.format(touch="1"))
+            got = observation.answer(s.send("build"))
     fw, error = fresh(teq, target, inputs, cp_args, scratch, observation, unreadable_source=named)
     kind = None
     if change in REFUSALS:
@@ -723,7 +772,9 @@ def read_records(path):
     for n, line in enumerate(body.decode().splitlines(), 2):
         try:
             r = json.loads(line)
-            key, code, diag = r["case"], r["exit"], r["comparable"]
+            key, code, diag, inputs = r["case"], r["exit"], r["comparable"], r["inputs"]
+            if not (isinstance(inputs, str) and re.fullmatch(r"[0-9a-f]{64}", inputs)):
+                raise ValueError("no inputs' digest")
             if (type(code) is not int or code != 1 or not isinstance(diag, list) or len(diag) != 5
                     or diag[0] != "error" or not isinstance(key, str)
                     or not (diag[1] is None or isinstance(diag[1], str))
@@ -757,35 +808,80 @@ def scalac_first_error(text, base):
     return list(r[0]) if r else None
 
 
+def prepare_record(base, case, compile=True):
+    """The program scalac's record of `case` refuses, written under base; its scalac arguments."""
+    src = base / "src"
+    write_program(src, case)
+    args = [str(src)]
+    lib = src / "Lib.scala"
+    if case == "missing":
+        lib.unlink()
+        # Pass the required missing input through the launcher's own source discovery to dotc.
+        args = [str(src / "Main.scala"), f"--scalac-option={lib}"]
+    elif case == "unreadable":
+        lib.chmod(0)
+        args = [str(src / "Main.scala"), f"--scalac-option={lib}"]
+    elif case == "dir-dependent":
+        lib.unlink()
+    elif case == "named-request":
+        edit_a(src)
+    elif case in CLASS_CHANGES:
+        cp = classpath_fixture(base, case, compile)
+        change_classpath(base, case, compile=compile)
+        args += ["--classpath", str(cp)]
+    return args
+
+
+def classpath_transforms(case):
+    """What run.py does to scalac's classpath after javac, by name: for the racy library, its jar's entry and its
+    descriptor's rewrite. Nothing else made for scalac besides the sources can move its answer: javac's classes are
+    the Java sources' (digested); the manifest written into manifest-dir's classes is read by no scalac; a source's
+    mode (unreadable) and its absence (missing, dir-dependent) show in the sources' map."""
+    return {"jar": [LIB_CLASS], "rewrite": list(RACY_REWRITE)} if case == "racy-semantic" else {}
+
+
+def record_inputs(base, args, case):
+    """The digest of what a record judged: every Scala and Java source under base by path and bytes (an unreadable
+    one as such), scalac's arguments, base's own path left out, and the classpath's transformations."""
+    files = {}
+    for f in sorted(base.rglob("*")):
+        rel = f.relative_to(base)
+        if f.is_file() and f.suffix in (".scala", ".java") and rel.parts[0] != "ws":
+            try:
+                files[str(rel)] = hashlib.sha256(f.read_bytes()).hexdigest()
+            except PermissionError:
+                files[str(rel)] = "unreadable"
+    inputs = {"files": files, "args": [a.replace(str(base), "<base>") for a in args]}
+    if transforms := classpath_transforms(case):
+        inputs["classpath"] = transforms
+    return digest(inputs)
+
+
+def scalac_answer(r):
+    """A record as a judge: scalac's answer, not the inputs' digest that binds it to its program."""
+    return {k: v for k, v in r.items() if k != "inputs"}
+
+
+def verify_records(records, scratch):
+    """Each record judges only the program it was taken from: its inputs' digest is this tree's, else no run."""
+    for case, r in sorted(records.items()):
+        base = scratch / "inputs" / case
+        if r["inputs"] != record_inputs(base, prepare_record(base, case, compile=False), case):
+            raise Harness(f"the scalac record of {case} is not of its program as this tree writes it: run.sh --record")
+
+
 def record(scratch):
     out = [HEADER]
     for case in sorted(set(REFUSALS.values())):
         base = scratch / case
-        src = base / "src"
-        write_program(src, case)
-        args = [str(src)]
-        lib = src / "Lib.scala"
-        if case == "missing":
-            lib.unlink()
-            # Pass the required missing input through the launcher's own source discovery to dotc.
-            args = [str(src / "Main.scala"), f"--scalac-option={lib}"]
-        elif case == "unreadable":
-            lib.chmod(0)
-            args = [str(src / "Main.scala"), f"--scalac-option={lib}"]
-        elif case == "dir-dependent":
-            lib.unlink()
-        elif case == "named-request":
-            edit_a(src)
-        elif case in CLASS_CHANGES:
-            cp = classpath_fixture(base, case)
-            change_classpath(base, case)
-            args += ["--classpath", str(cp)]
+        args = prepare_record(base, case)
+        inputs = record_inputs(base, args, case)
         p = call(["scala-cli", "--power", "compile", "-S", SCALA, "--server=false", "--offline", "-q",
                   "--workspace", str(base / "ws"), "--scalac-option=-color:never", *args], cwd=base)
         diag = scalac_first_error((p.stdout + p.stderr).decode(), base)
         if p.returncode != 1 or diag is None:
             raise Harness(f"scalac did not refuse {case}: {(p.stdout + p.stderr).decode()[:300]}")
-        out.append(json.dumps({"case": case, "exit": p.returncode, "comparable": diag}))
+        out.append(json.dumps({"case": case, "exit": p.returncode, "comparable": diag, "inputs": inputs}))
     return "\n".join(out) + "\n"
 
 
@@ -811,7 +907,7 @@ def read_known(path, records):
         if cell not in cells() or cell in known or kind not in KINDS:
             raise Harness(f"unknown or duplicate cell or unknown difference kind: {line}")
         case = REFUSALS.get(cell.split("/")[0])
-        if case and judge != digest(records[case]):
+        if case and judge != digest(scalac_answer(records[case])):
             raise Harness(f"{cell}: listed scalac record changed")
         known[cell] = Result(kind, judge, resident)
     if list(known) != sorted(known):
@@ -829,7 +925,7 @@ def difference(teq, cell, scratch, records):
         status = e.status
         observation.resident["process"] = (kind, status)
     case = REFUSALS.get(cell.split("/")[0])
-    judge = records[case] if case else observation.fresh
+    judge = scalac_answer(records[case]) if case else observation.fresh
     return Result(kind, digest(judge), digest(observation.resident), status)
 
 
@@ -868,6 +964,8 @@ def main():
             records_path = HERE / "scalac.jsonl"
             known_path = HERE / "known.tsv"
             records = read_records(records_path)
+            if "--record" not in sys.argv:
+                verify_records(records, scratch)
             known = read_known(known_path, records)
             if "--self-test" in sys.argv:
                 from selftest import selftest
