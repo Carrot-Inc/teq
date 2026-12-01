@@ -45,6 +45,17 @@ def main_class(files):
     return 'Main'
 
 
+FAILED = 'FAILED'
+
+
+def refused_or_failed(key, code, text):
+    """A refusal is scalac's exit 1 with an error box. Any other end (a scalac that cannot start, a crash, its bound)
+    is a failure of the capture, which then writes nothing."""
+    if code == 1 and lines.error_box(text):
+        return lines.refused_line(key, text)
+    return f'{FAILED}\t{key}\tscalac ended {code} without an error box: ' + (text.strip().splitlines() or [''])[0][:160]
+
+
 def capture(sc, sl, work, key, files):
     d = os.path.join(work, key.replace('~', '_'))
     shutil.rmtree(d, ignore_errors=True)
@@ -55,7 +66,7 @@ def capture(sc, sl, work, key, files):
     code, out, err = bounded(['java', '-XX:-UsePerfData', '-cp', sc, 'dotty.tools.dotc.Main', '-color:never', '-classpath', sl, '-d', d]
                              + [os.path.basename(f) for f in files], 300, cwd)
     if code != 0:
-        return lines.refused_line(key, out + err)
+        return refused_or_failed(key, code, out + err)
     code, out, err = bounded(['java', '-XX:-UsePerfData', '-cp', d + ':' + sl, main_class(files)], 60)
     return lines.run_line(key, out, code)
 
@@ -67,11 +78,22 @@ def capture_desc(sc, sl, work, key, lib):
     os.makedirs(d)
     code, out, err = bounded(['java', '-XX:-UsePerfData', '-cp', sc, 'dotty.tools.dotc.Main', '-color:never', '-classpath', sl, '-d', d, lib], 300)
     if code != 0:
-        return f'{key}\trefused\t'
+        r = refused_or_failed(key, code, out + err)
+        return r if r.startswith(FAILED) else f'{key}\trefused\t'
     classes = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(d) for f in fs if f.endswith('.class'))
     _, jout, _ = bounded(['javap', '-s', '-p'] + classes, 120) if classes else (0, '', '')
     r = subprocess.run([sys.executable, os.path.join(HERE, 'desc.py')], input=jout, capture_output=True, text=True)
     return f'{key}\tdesc\t{r.stdout.strip()}'
+
+
+def unwritten(keys, got):
+    """The keys whose capture returned no line: a worker that returns nothing fails the capture (one that raises ends
+    it with its traceback before anything is written)."""
+    return [k for k, g in zip(keys, got) if not g]
+
+
+assert unwritten(['a', 'b'], ['a\trun\t1', None]) == ['b'], 'a worker that returned nothing passed'
+assert unwritten(['a'], ['a\trun\t1']) == []
 
 
 def main():
@@ -108,6 +130,14 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
         got = list(ex.map(lambda kv: capture(sc, sl, work, kv[0], kv[1]), jobs_list))
         got += list(ex.map(lambda kv: capture_desc(sc, sl, work, kv[0], kv[1]), descs))
+    empty = unwritten([k for k, _ in jobs_list] + [k for k, _ in descs], got)
+    if empty:
+        sys.exit(f'default-getters capture: {len(empty)} cells\' workers returned no line ({", ".join(empty[:10])}); nothing written')
+    failed = [g for g in got if g.startswith(FAILED)]
+    if failed:
+        for g in failed[:20]:
+            print(g.split('\t', 1)[1])
+        sys.exit(f'default-getters capture: {len(failed)} builds of scalac did not end as a build or a refusal; nothing written')
     if only:
         # The cells the prefixes leave out keep their lines.
         keys = {g.split('\t')[0] for g in got}

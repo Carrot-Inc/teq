@@ -54,6 +54,15 @@ def refused_line(cell, text):
     return f'{cell}\trefused\t?: ' + (lines[0].strip() if lines else '')
 
 
+BOX = re.compile(r'^-- (?:\[E\d+\] )?.*Error: ', re.M)
+
+
+def error_box(text):
+    """Whether a compiler's output holds an error box (scalac's refusal): the one predicate the captures use, read
+    from the output's bytes as they are (a NUL byte in a header is a character like any other)."""
+    return BOX.search(text) is not None
+
+
 def lib(text):
     i = text.find('@main def run')
     return text[:i] if i > 0 else ''
@@ -115,18 +124,23 @@ def self_test():
     assert refused_line('c', sel) == 'c\trefused\t20:13: value pick is not a member of R.', refused_line('c', sel)
     blind = '-- Error: /w/Test.scala:3:4 ------------\n  |  a message with no caret\n1 error found\n'
     assert refused_line('c', blind) == 'c\trefused\t3:5: a message with no caret', refused_line('c', blind)
-    return 10
+    # The one error-box predicate: a header holding a NUL byte is still a box; a scalac that cannot start is none.
+    assert error_box('-- [E006] Not Found Error: /w/T\x00est.scala:4:18 ---\n')
+    assert not error_box('Error: Unable to initialize main class dotty.tools.dotc.Main\n')
+    return 12
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['--self-test']:
-        print(f'lines: self-test: {self_test()} of 10 planted inputs read as planted')
+        print(f'lines: self-test: {self_test()} of 12 planted inputs read as planted')
     elif a[0] == 'run':
         code = a[2] if len(a) > 2 else '0'
         print(run_line(a[1], sys.stdin.read(), code if code == 'timeout' else int(code)))
     elif a[0] == 'refused':
         print(refused_line(a[1], sys.stdin.read()))
+    elif a[0] == 'error-box':
+        sys.exit(0 if error_box(sys.stdin.buffer.read().decode('utf-8', 'surrogateescape')) else 1)
     elif a[0] == 'lib':
         sys.stdout.write(lib(sys.stdin.read()))
     elif a[0] == 'descriptors':
