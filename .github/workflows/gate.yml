@@ -194,17 +194,20 @@ jobs:
             suites: gate-scripts.1/3
             minutes: 40
             jars: true
+            locale: true
             # The members suite's self-test, dealt to one of the three pieces, reads dotty's sources at the tag.
             board: true
           - group: gate-scripts-2
             suites: gate-scripts.2/3
             minutes: 40
             jars: true
+            locale: true
             board: true
           - group: gate-scripts-3
             suites: gate-scripts.3/3
             minutes: 40
             jars: true
+            locale: true
             board: true
           - group: array-classes
             suites: array-classes
@@ -275,6 +278,16 @@ jobs:
           name: teq
           path: target/release
       - run: chmod +x target/release/teq
+      # The driver's self-test needs en_US.UTF-8 among the locales (tests/gate-scripts.sh tests the settings' digit
+      # classes under it, and fails naming the locale where `locale -a` lacks it): the image's own locale-gen makes it
+      # where it is absent, and the step fails if it is still absent after.
+      - if: matrix.locale
+        run: |
+          utf8() { locale -a 2> /dev/null | grep -i -x -E 'en_US\.utf-?8' | head -1; }
+          [ -n "$(utf8)" ] || timeout 300 sudo locale-gen en_US.UTF-8
+          line=$(utf8)
+          [ -n "$line" ] || { echo "::error::en_US.UTF-8 is not among the locales after locale-gen"; exit 1; }
+          echo "locale -a: $line"
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 22
