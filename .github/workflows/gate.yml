@@ -109,6 +109,8 @@ jobs:
             suites: jvm jvm-21 pairs-twin java-sources java-reader constants
             minutes: 40
             jars: true
+            # java-reader's progress check reads dotty's Java tests at the tag: the board's tagged checkout.
+            board: true
           - group: libraries
             suites: init-view classfile nir native-link classpath stdlib std-kinds right-assoc right-assoc-readers using-second-try
             minutes: 35
