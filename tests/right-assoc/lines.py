@@ -4,7 +4,9 @@
                       `<cell>\tcrash <exit>\t` for any other exit and `<cell>\ttimeout\t` for one cut at its bound,
                       whatever it printed, which no leg is judged against
   refused <cell>      stdin: a compiler's diagnostics (scalac's boxes or teq's `file:line:col: error: msg`) ->
-                      `<cell>\trefused\t<line>:<column from 1>: <first line of the first error's message>`
+                      `<cell>\trefused\t<line>:<column from 1>: <first line of the first error's message>`, scalac's
+                      place read as the board's judge reads it (tests/scala3-typing/harness.py's scalac_diagnostics,
+                      through `comparable`): the caret's start, not the header's point (a selection's name)
   lib                 stdin: a cell's Test.scala -> the definitions above `@main def run` (empty for a cell with none)
   descriptors <cell>  stdin: javap -s -p -> `<cell>\t<name descriptor> ; ...` for the methods whose names hold the
                       operators' encoded names
@@ -12,6 +14,9 @@
                       lines of the cells the prefixes leave out
   --self-test         the parsers on planted inputs"""
 import os, re, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scala3-typing'))
+import harness  # noqa: E402
 
 OPS = ('$plus$colon', '$colon$colon', 'x_$colon', '$hash$colon', '$times$colon', '$plus$eq$colon', '$div$colon')
 
@@ -25,13 +30,17 @@ def run_line(cell, text, code=0):
 
 
 def refused_line(cell, text):
-    """scalac's first `-- ... Error: f:L:C ---` box (its column from 0) and the box's first message line, or teq's
-    first `f:L:C: error: msg` (its column from 1)."""
+    """scalac's first `-- ... Error: f:L:C ---` box and the box's first message line, its place the caret's start as
+    the board's reader takes it (harness.scalac_diagnostics), the header's point (its column from 0) only where the
+    box has no caret; or teq's first `f:L:C: error: msg` (its column from 1)."""
     lines = text.splitlines()
+    boxes = [d for d in harness.scalac_diagnostics(text) if d[0] == 'error' and d[1]]
     for i, l in enumerate(lines):
         m = re.match(r'^-- (?:\[E\d+\] )?.*Error: .*?:(\d+):(\d+)(?: -+)?\s*$', l)
         if m:
             line, col = int(m.group(1)), int(m.group(2)) + 1
+            if boxes and boxes[0][2] == line and boxes[0][3]:
+                col = boxes[0][3]
             for b in lines[i + 1:]:
                 if b.startswith('-- '):
                     break
@@ -99,13 +108,20 @@ def self_test():
     jp = '  public java.lang.String $plus$colon(java.lang.String, Num);\n    descriptor: (Ljava/lang/String;LNum;)Ljava/lang/String;\n  public int other();\n    descriptor: ()I\n'
     assert descriptors('c', jp) == 'c\t$plus$colon (Ljava/lang/String;LNum;)Ljava/lang/String;'
     assert lib('object A\n@main def run(): Unit = ()\n') == 'object A\n'
-    return 8
+    # A selection: the header's point is the name (20:20 from 0), the caret's start the qualifier (20:13), which the
+    # board's judge reads; and a box with no caret keeps the header's point.
+    sel = ('-- [E008] Not Found Error: /w/Test.scala:20:20 ------------\n20 |    println((new R).pick(1))\n'
+           '   |            ^^^^^^^^^^^^\n   |            value pick is not a member of R.\n1 error found\n')
+    assert refused_line('c', sel) == 'c\trefused\t20:13: value pick is not a member of R.', refused_line('c', sel)
+    blind = '-- Error: /w/Test.scala:3:4 ------------\n  |  a message with no caret\n1 error found\n'
+    assert refused_line('c', blind) == 'c\trefused\t3:5: a message with no caret', refused_line('c', blind)
+    return 10
 
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['--self-test']:
-        print(f'lines: self-test: {self_test()} of 8 planted inputs read as planted')
+        print(f'lines: self-test: {self_test()} of 10 planted inputs read as planted')
     elif a[0] == 'run':
         code = a[2] if len(a) > 2 else '0'
         print(run_line(a[1], sys.stdin.read(), code if code == 'timeout' else int(code)))

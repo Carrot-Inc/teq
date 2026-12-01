@@ -26,7 +26,7 @@ its member twin where the twin runs, a class of its own too ("scalac's lifted ge
 A leg is `<cell>.<leg>` in tests/pending/default-getters.txt (tests/support/pending.py): the run fails where a leg that
 is not its oracle's is unlisted, or a listed one now is. The oracle's and the judge's self-tests of planted records run
 first. Writes under <out dir> alone; the last line gives the counts."""
-import concurrent.futures, hashlib, os, shutil, subprocess, sys
+import concurrent.futures, hashlib, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -35,6 +35,9 @@ import lines  # noqa: E402
 
 TWIN_CLASS = "scalac's lifted getters lose the override: judged by the member twin"
 TWIN2_CLASS = "scalac's lifted getters get no forwarder: judged by the member twin"
+
+
+PENDING = os.path.join(REPO, 'tests', 'pending', 'default-getters.txt')
 
 
 def bounded(cmd, cwd, timeout, env=None):
@@ -76,8 +79,30 @@ def judge_leg(leg, exp, got):
     return got == exp
 
 
+def digest(exp):
+    """The scalac record a listed leg was listed against: the first 8 hex digits of its expected record's sha1, as
+    tests/using-second-try's lists carry it."""
+    return hashlib.sha1(exp.encode()).hexdigest()[:8]
+
+
+def stale_listed(listed, failing, digests):
+    """The listed legs whose note names another scalac record than expected.tsv's now: a record changed under a
+    listed leg (a writing run lists it again)."""
+    out = []
+    for leg in sorted(set(listed) & set(failing)):
+        m = re.match(r'\[scalac ([0-9a-f]{8})\]', listed[leg])
+        if digests.get(leg) and (not m or m.group(1) != digests[leg]):
+            out.append(f'{leg}: listed against another scalac record than expected.tsv\'s (list it again)')
+    return out
+
+
 def self_test():
     bad = []
+    d = digest('refused\t5:48: m')
+    if stale_listed({'c.js': f'[scalac {d}] refused 5:48'}, {'c.js'}, {'c.js': d}) != []:
+        bad.append('a listed leg bound to its record faulted')
+    if not stale_listed({'c.js': f'[scalac {d}] refused 5:48'}, {'c.js'}, {'c.js': digest('refused\t5:51: m')}):
+        bad.append("a record moved under a listed leg (the review's 5:48 to 5:51) passed")
     run12, run11 = 'run\t1 | 2', 'run\t1 | 1'
     planted = [
         ('lifted, twin differs', ('twin,lifted', 'run\t1103', 'run\t3103'), ('run\t3103', 'twin')),
@@ -105,7 +130,7 @@ def self_test():
             bad.append(f'judge: {leg} {e!r} {g!r}')
     if bad:
         sys.exit('default-getters: SELF-TEST FAILED: ' + '; '.join(bad))
-    return len(planted) + len(legs)
+    return len(planted) + len(legs) + 2
 
 
 def legs_of(teq, sl, cell, src, work, split):
@@ -223,7 +248,7 @@ def main():
         return c, legs_of(teq, sl, c, os.path.join(table, 'cells', c), os.path.join(out, 'work', c), 'split' in marks), k
     with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
         results = list(ex.map(one, cells))
-    lines_out, passed, failed, by_class = [], 0, 0, {}
+    lines_out, passed, failed, by_class, digests = [], 0, 0, {}, {}
     for c, res, k in results:
         if res is None:
             lines_out.append(f'skip {c}\t{k}')
@@ -243,15 +268,21 @@ def main():
                 passed += 1
                 by_class[k] = by_class.get(k, 0) + 1
             else:
-                lines_out.append(f'fail {c}.{leg}\t' + got.replace('\t', ' ').replace('\n', ' ')[:200])
+                want_rec = exp.get(c + '~desc') if leg == 'desc' else e
+                digests[f'{c}.{leg}'] = digest(want_rec)
+                lines_out.append(f'fail {c}.{leg}\t[scalac {digests[f"{c}.{leg}"]}] ' + got.replace('\t', ' ').replace('\n', ' ')[:200])
                 failed += 1
     rp = os.path.join(out, 'results.txt')
     open(rp, 'w').write(''.join(l + '\n' for l in lines_out))
+    listed = dict(l.rstrip('\n').split('\t', 1) for l in open(PENDING) if '\t' in l and not l.startswith('#')) if os.path.exists(PENDING) else {}
+    stale = [] if mode else stale_listed(listed, {l.split('\t')[0][5:] for l in lines_out if l.startswith('fail ')}, digests)
+    for f in stale:
+        print(f'default-getters: FAULT {f}')
     r = subprocess.run([sys.executable, os.path.join(REPO, 'tests', 'support', 'pending.py'), 'default-getters', rp] + mode + (['--partial'] if only else []))
     twins, twins2 = by_class.get('twin', 0), by_class.get('twin2', 0)
     print(f'default-getters: {len(cells)} cells, {passed} legs pass ({twins} of them {TWIN_CLASS}; {twins2} {TWIN2_CLASS}), {failed} fail'
           + (' as tests/pending/default-getters.txt lists' if r.returncode == 0 else ', NOT as listed'))
-    sys.exit(r.returncode)
+    sys.exit(1 if stale else r.returncode)
 
 
 if __name__ == '__main__':

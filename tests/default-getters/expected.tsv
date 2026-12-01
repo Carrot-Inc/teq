@@ -1348,9 +1348,9 @@ WITNESS-prior-member	run	10
 WITNESS-repeat-local	run	1 | 1
 WITNESS-repeat-local~twin	run	1 | 2
 WITNESS-repeat-member	run	1 | 2
-WITNESS-structural-local	refused	5:51: missing argument for parameter a of method m: (a: Int): Int
-WITNESS-structural-local~twin	refused	4:71: missing argument for parameter a of method m: (a: Int): Int
-WITNESS-structural-member	refused	4:71: missing argument for parameter a of method m: (a: Int): Int
+WITNESS-structural-local	refused	5:48: missing argument for parameter a of method m: (a: Int): Int
+WITNESS-structural-local~twin	refused	4:68: missing argument for parameter a of method m: (a: Int): Int
+WITNESS-structural-member	refused	4:68: missing argument for parameter a of method m: (a: Int): Int
 WITNESS-super-local	run	120 | 120 | 230
 WITNESS-super-local~twin	run	120 | 120 | 230
 WITNESS-super-member	run	120 | 120 | 230

@@ -11,10 +11,10 @@ b-deep-ordinary.check	fail	-	[scalac 85b30dc9] refused 6:33: ambiguous given ins
 b-deep-ordinary.interp	fail	-	[scalac 85b30dc9] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 b-deep-ordinary.js	fail	-	[scalac 85b30dc9] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 b-deep-ordinary.jvm	fail	-	[scalac 85b30dc9] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-b-deep-sel.check	fail	-	[scalac 614f0861] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-b-deep-sel.interp	fail	-	[scalac 614f0861] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-b-deep-sel.js	fail	-	[scalac 614f0861] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-b-deep-sel.jvm	fail	-	[scalac 614f0861] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+b-deep-sel.check	fail	-	[scalac a702a461] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+b-deep-sel.interp	fail	-	[scalac a702a461] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+b-deep-sel.js	fail	-	[scalac a702a461] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+b-deep-sel.jvm	fail	-	[scalac a702a461] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 b-own-between.check	pass	-	
 b-own-between.interp	pass	-	
 b-own-between.js	pass	-	
@@ -59,10 +59,10 @@ b-zip-ordinary.check	fail	-	[scalac 31750b71] refused 6:33: ambiguous given inst
 b-zip-ordinary.interp	fail	-	[scalac 31750b71] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 b-zip-ordinary.js	fail	-	[scalac 31750b71] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 b-zip-ordinary.jvm	fail	-	[scalac 31750b71] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-b-zip-sel.check	fail	-	[scalac 5e465900] run
-b-zip-sel.interp	fail	-	[scalac 5e465900] run int1|int2
-b-zip-sel.js	fail	-	[scalac 5e465900] run int1|int2
-b-zip-sel.jvm	fail	-	[scalac 5e465900] run int1|int2
+b-zip-sel.check	fail	-	[scalac 05ce4b5c] run
+b-zip-sel.interp	fail	-	[scalac 05ce4b5c] run int1|int2
+b-zip-sel.js	fail	-	[scalac 05ce4b5c] run int1|int2
+b-zip-sel.jvm	fail	-	[scalac 05ce4b5c] run int1|int2
 e-any-amb-none-between.check	pass	-	
 e-any-amb-none-between.interp	pass	-	
 e-any-amb-none-between.js	pass	-	
@@ -75,10 +75,10 @@ e-any-amb-none-ordinary.check	fail	-	[scalac 3fbb11ff] refused 6:41: ambiguous g
 e-any-amb-none-ordinary.interp	fail	-	[scalac 3fbb11ff] refused 6:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-any-amb-none-ordinary.js	fail	-	[scalac 3fbb11ff] refused 6:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-any-amb-none-ordinary.jvm	fail	-	[scalac 3fbb11ff] refused 6:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-any-amb-none-sel.check	fail	-	[scalac 9f34440e] run
-e-any-amb-none-sel.interp	fail	-	[scalac 9f34440e] run int1
-e-any-amb-none-sel.js	fail	-	[scalac 9f34440e] run int1
-e-any-amb-none-sel.jvm	fail	-	[scalac 9f34440e] run int1
+e-any-amb-none-sel.check	fail	-	[scalac 872551de] run
+e-any-amb-none-sel.interp	fail	-	[scalac 872551de] run int1
+e-any-amb-none-sel.js	fail	-	[scalac 872551de] run int1
+e-any-amb-none-sel.jvm	fail	-	[scalac 872551de] run int1
 e-any-amb-other-between.check	fail	-	[scalac 37b10a24] refused 6:46: Found: "-"
 e-any-amb-other-between.interp	fail	-	[scalac 37b10a24] refused 6:46: Found: "-"
 e-any-amb-other-between.js	fail	-	[scalac 37b10a24] refused 6:46: Found: "-"
@@ -91,10 +91,10 @@ e-any-amb-other-ordinary.check	fail	-	[scalac b247ed22] refused 6:43: Found: 1
 e-any-amb-other-ordinary.interp	fail	-	[scalac b247ed22] refused 6:43: Found: 1
 e-any-amb-other-ordinary.js	fail	-	[scalac b247ed22] refused 6:43: Found: 1
 e-any-amb-other-ordinary.jvm	fail	-	[scalac b247ed22] refused 6:43: Found: 1
-e-any-amb-other-sel.check	fail	-	[scalac b63806d0] refused 6:45: Found: "-"
-e-any-amb-other-sel.interp	fail	-	[scalac b63806d0] refused 6:45: Found: "-"
-e-any-amb-other-sel.js	fail	-	[scalac b63806d0] refused 6:45: Found: "-"
-e-any-amb-other-sel.jvm	fail	-	[scalac b63806d0] refused 6:45: Found: "-"
+e-any-amb-other-sel.check	fail	-	[scalac 55929c87] refused 6:45: Found: "-"
+e-any-amb-other-sel.interp	fail	-	[scalac 55929c87] refused 6:45: Found: "-"
+e-any-amb-other-sel.js	fail	-	[scalac 55929c87] refused 6:45: Found: "-"
+e-any-amb-other-sel.jvm	fail	-	[scalac 55929c87] refused 6:45: Found: "-"
 e-any-amb-right-between.check	pass	-	
 e-any-amb-right-between.interp	pass	-	
 e-any-amb-right-between.js	pass	-	
@@ -139,10 +139,10 @@ e-any-dflt-none-ordinary.check	fail	-	[scalac c12afe81] refused 7:41: ambiguous 
 e-any-dflt-none-ordinary.interp	fail	-	[scalac c12afe81] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-any-dflt-none-ordinary.js	fail	-	[scalac c12afe81] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-any-dflt-none-ordinary.jvm	fail	-	[scalac c12afe81] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-any-dflt-none-sel.check	fail	-	[scalac 786360f5] run
-e-any-dflt-none-sel.interp	fail	-	[scalac 786360f5] run int1
-e-any-dflt-none-sel.js	fail	-	[scalac 786360f5] run int1
-e-any-dflt-none-sel.jvm	fail	-	[scalac 786360f5] run int1
+e-any-dflt-none-sel.check	fail	-	[scalac 0d4b54e9] run
+e-any-dflt-none-sel.interp	fail	-	[scalac 0d4b54e9] run int1
+e-any-dflt-none-sel.js	fail	-	[scalac 0d4b54e9] run int1
+e-any-dflt-none-sel.jvm	fail	-	[scalac 0d4b54e9] run int1
 e-any-dflt-other-between.check	fail	-	[scalac efb84f08] refused 7:46: Found: "-"
 e-any-dflt-other-between.interp	fail	-	[scalac efb84f08] refused 7:46: Found: "-"
 e-any-dflt-other-between.js	fail	-	[scalac efb84f08] refused 7:46: Found: "-"
@@ -155,10 +155,10 @@ e-any-dflt-other-ordinary.check	fail	-	[scalac d5d94e80] refused 7:43: Found: 1
 e-any-dflt-other-ordinary.interp	fail	-	[scalac d5d94e80] refused 7:43: Found: 1
 e-any-dflt-other-ordinary.js	fail	-	[scalac d5d94e80] refused 7:43: Found: 1
 e-any-dflt-other-ordinary.jvm	fail	-	[scalac d5d94e80] refused 7:43: Found: 1
-e-any-dflt-other-sel.check	fail	-	[scalac 608f9f11] refused 7:45: Found: "-"
-e-any-dflt-other-sel.interp	fail	-	[scalac 608f9f11] refused 7:45: Found: "-"
-e-any-dflt-other-sel.js	fail	-	[scalac 608f9f11] refused 7:45: Found: "-"
-e-any-dflt-other-sel.jvm	fail	-	[scalac 608f9f11] refused 7:45: Found: "-"
+e-any-dflt-other-sel.check	fail	-	[scalac c0c3f979] refused 7:45: Found: "-"
+e-any-dflt-other-sel.interp	fail	-	[scalac c0c3f979] refused 7:45: Found: "-"
+e-any-dflt-other-sel.js	fail	-	[scalac c0c3f979] refused 7:45: Found: "-"
+e-any-dflt-other-sel.jvm	fail	-	[scalac c0c3f979] refused 7:45: Found: "-"
 e-any-dflt-right-between.check	pass	-	
 e-any-dflt-right-between.interp	pass	-	
 e-any-dflt-right-between.js	pass	-	
@@ -267,10 +267,10 @@ e-any-undef-none-ordinary.check	fail	-	[scalac e99a4451] refused 5:41: No given 
 e-any-undef-none-ordinary.interp	fail	-	[scalac e99a4451] refused 5:41: No given instance of type Sh[T] was found for parameter s of method f0
 e-any-undef-none-ordinary.js	fail	-	[scalac e99a4451] refused 5:41: No given instance of type Sh[T] was found for parameter s of method f0
 e-any-undef-none-ordinary.jvm	fail	-	[scalac e99a4451] refused 5:41: No given instance of type Sh[T] was found for parameter s of method f0
-e-any-undef-none-sel.check	fail	-	[scalac 71282392] run
-e-any-undef-none-sel.interp	fail	-	[scalac 71282392] run b1
-e-any-undef-none-sel.js	fail	-	[scalac 71282392] run b1
-e-any-undef-none-sel.jvm	fail	-	[scalac 71282392] run b1
+e-any-undef-none-sel.check	fail	-	[scalac dddd6c06] run
+e-any-undef-none-sel.interp	fail	-	[scalac dddd6c06] run b1
+e-any-undef-none-sel.js	fail	-	[scalac dddd6c06] run b1
+e-any-undef-none-sel.jvm	fail	-	[scalac dddd6c06] run b1
 e-any-undef-other-between.check	fail	-	[scalac b0cd5835] refused 5:49: Found: 3
 e-any-undef-other-between.interp	fail	-	[scalac b0cd5835] refused 5:49: Found: 3
 e-any-undef-other-between.js	fail	-	[scalac b0cd5835] refused 5:49: Found: 3
@@ -283,10 +283,10 @@ e-any-undef-other-ordinary.check	fail	-	[scalac aa973ad7] refused 5:41: No given
 e-any-undef-other-ordinary.interp	fail	-	[scalac aa973ad7] refused 5:41: No given instance of type Sh[T] was found for parameter s of method f
 e-any-undef-other-ordinary.js	fail	-	[scalac aa973ad7] refused 5:41: No given instance of type Sh[T] was found for parameter s of method f
 e-any-undef-other-ordinary.jvm	fail	-	[scalac aa973ad7] refused 5:41: No given instance of type Sh[T] was found for parameter s of method f
-e-any-undef-other-sel.check	fail	-	[scalac cbe08150] refused 5:48: Found: 3
-e-any-undef-other-sel.interp	fail	-	[scalac cbe08150] refused 5:48: Found: 3
-e-any-undef-other-sel.js	fail	-	[scalac cbe08150] refused 5:48: Found: 3
-e-any-undef-other-sel.jvm	fail	-	[scalac cbe08150] refused 5:48: Found: 3
+e-any-undef-other-sel.check	fail	-	[scalac 67d4c81b] refused 5:48: Found: 3
+e-any-undef-other-sel.interp	fail	-	[scalac 67d4c81b] refused 5:48: Found: 3
+e-any-undef-other-sel.js	fail	-	[scalac 67d4c81b] refused 5:48: Found: 3
+e-any-undef-other-sel.jvm	fail	-	[scalac 67d4c81b] refused 5:48: Found: 3
 e-any-undef-right-between.check	pass	-	
 e-any-undef-right-between.interp	pass	-	
 e-any-undef-right-between.js	pass	-	
@@ -299,10 +299,10 @@ e-any-undef-right-ordinary.check	pass	-
 e-any-undef-right-ordinary.interp	pass	-	
 e-any-undef-right-ordinary.js	pass	-	
 e-any-undef-right-ordinary.jvm	pass	-	
-e-any-undef-right-sel.check	fail	-	[scalac 6eb606f8] run
-e-any-undef-right-sel.interp	fail	-	[scalac 6eb606f8] run b1|b2
-e-any-undef-right-sel.js	fail	-	[scalac 6eb606f8] run b1|b2
-e-any-undef-right-sel.jvm	fail	-	[scalac 6eb606f8] run b1|b2
+e-any-undef-right-sel.check	fail	-	[scalac a00b8ed0] run
+e-any-undef-right-sel.interp	fail	-	[scalac a00b8ed0] run b1|b2
+e-any-undef-right-sel.js	fail	-	[scalac a00b8ed0] run b1|b2
+e-any-undef-right-sel.jvm	fail	-	[scalac a00b8ed0] run b1|b2
 e-param-amb-none-between.check	pass	-	
 e-param-amb-none-between.interp	pass	-	
 e-param-amb-none-between.js	pass	-	
@@ -315,10 +315,10 @@ e-param-amb-none-ordinary.check	fail	-	[scalac dd166ade] refused 7:41: ambiguous
 e-param-amb-none-ordinary.interp	fail	-	[scalac dd166ade] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-amb-none-ordinary.js	fail	-	[scalac dd166ade] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-amb-none-ordinary.jvm	fail	-	[scalac dd166ade] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-param-amb-none-sel.check	fail	-	[scalac 5fa26691] run
-e-param-amb-none-sel.interp	fail	-	[scalac 5fa26691] run int1
-e-param-amb-none-sel.js	fail	-	[scalac 5fa26691] run int1
-e-param-amb-none-sel.jvm	fail	-	[scalac 5fa26691] run int1
+e-param-amb-none-sel.check	fail	-	[scalac f15bcee9] run
+e-param-amb-none-sel.interp	fail	-	[scalac f15bcee9] run int1
+e-param-amb-none-sel.js	fail	-	[scalac f15bcee9] run int1
+e-param-amb-none-sel.jvm	fail	-	[scalac f15bcee9] run int1
 e-param-amb-other-between.check	fail	-	[scalac 56cc9f41] refused 7:46: Found: "-"
 e-param-amb-other-between.interp	fail	-	[scalac 56cc9f41] refused 7:46: Found: "-"
 e-param-amb-other-between.js	fail	-	[scalac 56cc9f41] refused 7:46: Found: "-"
@@ -331,10 +331,10 @@ e-param-amb-other-ordinary.check	fail	-	[scalac 6797f5bd] refused 7:41: ambiguou
 e-param-amb-other-ordinary.interp	fail	-	[scalac 6797f5bd] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-amb-other-ordinary.js	fail	-	[scalac 6797f5bd] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-amb-other-ordinary.jvm	fail	-	[scalac 6797f5bd] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-param-amb-other-sel.check	fail	-	[scalac 91d28e25] refused 7:45: Found: "-"
-e-param-amb-other-sel.interp	fail	-	[scalac 91d28e25] refused 7:45: Found: "-"
-e-param-amb-other-sel.js	fail	-	[scalac 91d28e25] refused 7:45: Found: "-"
-e-param-amb-other-sel.jvm	fail	-	[scalac 91d28e25] refused 7:45: Found: "-"
+e-param-amb-other-sel.check	fail	-	[scalac 6b3a07a0] refused 7:45: Found: "-"
+e-param-amb-other-sel.interp	fail	-	[scalac 6b3a07a0] refused 7:45: Found: "-"
+e-param-amb-other-sel.js	fail	-	[scalac 6b3a07a0] refused 7:45: Found: "-"
+e-param-amb-other-sel.jvm	fail	-	[scalac 6b3a07a0] refused 7:45: Found: "-"
 e-param-amb-right-between.check	pass	-	
 e-param-amb-right-between.interp	pass	-	
 e-param-amb-right-between.js	pass	-	
@@ -347,10 +347,10 @@ e-param-amb-right-ordinary.check	fail	-	[scalac b02e95a6] refused 7:41: ambiguou
 e-param-amb-right-ordinary.interp	fail	-	[scalac b02e95a6] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-amb-right-ordinary.js	fail	-	[scalac b02e95a6] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-amb-right-ordinary.jvm	fail	-	[scalac b02e95a6] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-param-amb-right-sel.check	fail	-	[scalac 178932e4] run
-e-param-amb-right-sel.interp	fail	-	[scalac 178932e4] run int1|int2
-e-param-amb-right-sel.js	fail	-	[scalac 178932e4] run int1|int2
-e-param-amb-right-sel.jvm	fail	-	[scalac 178932e4] run int1|int2
+e-param-amb-right-sel.check	fail	-	[scalac 724cb0db] run
+e-param-amb-right-sel.interp	fail	-	[scalac 724cb0db] run int1|int2
+e-param-amb-right-sel.js	fail	-	[scalac 724cb0db] run int1|int2
+e-param-amb-right-sel.jvm	fail	-	[scalac 724cb0db] run int1|int2
 e-param-amb-wider-between.check	fail	-	[scalac f0c67e7f] refused 7:46: Found: 2L
 e-param-amb-wider-between.interp	fail	-	[scalac f0c67e7f] refused 7:46: Found: 2L
 e-param-amb-wider-between.js	fail	-	[scalac f0c67e7f] refused 7:46: Found: 2L
@@ -363,10 +363,10 @@ e-param-amb-wider-ordinary.check	fail	-	[scalac 65757e68] refused 7:41: ambiguou
 e-param-amb-wider-ordinary.interp	fail	-	[scalac 65757e68] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-amb-wider-ordinary.js	fail	-	[scalac 65757e68] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-amb-wider-ordinary.jvm	fail	-	[scalac 65757e68] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-param-amb-wider-sel.check	fail	-	[scalac eb849127] refused 7:45: Found: 2L
-e-param-amb-wider-sel.interp	fail	-	[scalac eb849127] refused 7:45: Found: 2L
-e-param-amb-wider-sel.js	fail	-	[scalac eb849127] refused 7:45: Found: 2L
-e-param-amb-wider-sel.jvm	fail	-	[scalac eb849127] refused 7:45: Found: 2L
+e-param-amb-wider-sel.check	fail	-	[scalac 6349b596] refused 7:45: Found: 2L
+e-param-amb-wider-sel.interp	fail	-	[scalac 6349b596] refused 7:45: Found: 2L
+e-param-amb-wider-sel.js	fail	-	[scalac 6349b596] refused 7:45: Found: 2L
+e-param-amb-wider-sel.jvm	fail	-	[scalac 6349b596] refused 7:45: Found: 2L
 e-param-dflt-none-between.check	pass	-	
 e-param-dflt-none-between.interp	pass	-	
 e-param-dflt-none-between.js	pass	-	
@@ -379,10 +379,10 @@ e-param-dflt-none-ordinary.check	fail	-	[scalac a8625f5c] refused 8:41: ambiguou
 e-param-dflt-none-ordinary.interp	fail	-	[scalac a8625f5c] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-dflt-none-ordinary.js	fail	-	[scalac a8625f5c] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-dflt-none-ordinary.jvm	fail	-	[scalac a8625f5c] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-param-dflt-none-sel.check	fail	-	[scalac 8b8e9a97] run
-e-param-dflt-none-sel.interp	fail	-	[scalac 8b8e9a97] run int1
-e-param-dflt-none-sel.js	fail	-	[scalac 8b8e9a97] run int1
-e-param-dflt-none-sel.jvm	fail	-	[scalac 8b8e9a97] run int1
+e-param-dflt-none-sel.check	fail	-	[scalac 16f9ad4d] run
+e-param-dflt-none-sel.interp	fail	-	[scalac 16f9ad4d] run int1
+e-param-dflt-none-sel.js	fail	-	[scalac 16f9ad4d] run int1
+e-param-dflt-none-sel.jvm	fail	-	[scalac 16f9ad4d] run int1
 e-param-dflt-other-between.check	fail	-	[scalac c845a77e] refused 8:46: Found: "-"
 e-param-dflt-other-between.interp	fail	-	[scalac c845a77e] refused 8:46: Found: "-"
 e-param-dflt-other-between.js	fail	-	[scalac c845a77e] refused 8:46: Found: "-"
@@ -395,10 +395,10 @@ e-param-dflt-other-ordinary.check	fail	-	[scalac 669fcf15] refused 8:41: ambiguo
 e-param-dflt-other-ordinary.interp	fail	-	[scalac 669fcf15] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-dflt-other-ordinary.js	fail	-	[scalac 669fcf15] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-dflt-other-ordinary.jvm	fail	-	[scalac 669fcf15] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-param-dflt-other-sel.check	fail	-	[scalac c3f24593] refused 8:45: Found: "-"
-e-param-dflt-other-sel.interp	fail	-	[scalac c3f24593] refused 8:45: Found: "-"
-e-param-dflt-other-sel.js	fail	-	[scalac c3f24593] refused 8:45: Found: "-"
-e-param-dflt-other-sel.jvm	fail	-	[scalac c3f24593] refused 8:45: Found: "-"
+e-param-dflt-other-sel.check	fail	-	[scalac 23a44e0e] refused 8:45: Found: "-"
+e-param-dflt-other-sel.interp	fail	-	[scalac 23a44e0e] refused 8:45: Found: "-"
+e-param-dflt-other-sel.js	fail	-	[scalac 23a44e0e] refused 8:45: Found: "-"
+e-param-dflt-other-sel.jvm	fail	-	[scalac 23a44e0e] refused 8:45: Found: "-"
 e-param-dflt-right-between.check	pass	-	
 e-param-dflt-right-between.interp	pass	-	
 e-param-dflt-right-between.js	pass	-	
@@ -411,10 +411,10 @@ e-param-dflt-right-ordinary.check	fail	-	[scalac 8da6a603] refused 8:41: ambiguo
 e-param-dflt-right-ordinary.interp	fail	-	[scalac 8da6a603] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-dflt-right-ordinary.js	fail	-	[scalac 8da6a603] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-dflt-right-ordinary.jvm	fail	-	[scalac 8da6a603] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-param-dflt-right-sel.check	fail	-	[scalac 8294515c] run
-e-param-dflt-right-sel.interp	fail	-	[scalac 8294515c] run int1|int2
-e-param-dflt-right-sel.js	fail	-	[scalac 8294515c] run int1|int2
-e-param-dflt-right-sel.jvm	fail	-	[scalac 8294515c] run int1|int2
+e-param-dflt-right-sel.check	fail	-	[scalac 55826672] run
+e-param-dflt-right-sel.interp	fail	-	[scalac 55826672] run int1|int2
+e-param-dflt-right-sel.js	fail	-	[scalac 55826672] run int1|int2
+e-param-dflt-right-sel.jvm	fail	-	[scalac 55826672] run int1|int2
 e-param-dflt-wider-between.check	fail	-	[scalac 43c65f14] refused 8:46: Found: 2L
 e-param-dflt-wider-between.interp	fail	-	[scalac 43c65f14] refused 8:46: Found: 2L
 e-param-dflt-wider-between.js	fail	-	[scalac 43c65f14] refused 8:46: Found: 2L
@@ -427,10 +427,10 @@ e-param-dflt-wider-ordinary.check	fail	-	[scalac f6fe962e] refused 8:41: ambiguo
 e-param-dflt-wider-ordinary.interp	fail	-	[scalac f6fe962e] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-dflt-wider-ordinary.js	fail	-	[scalac f6fe962e] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-param-dflt-wider-ordinary.jvm	fail	-	[scalac f6fe962e] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-param-dflt-wider-sel.check	fail	-	[scalac a66211cf] refused 8:45: Found: 2L
-e-param-dflt-wider-sel.interp	fail	-	[scalac a66211cf] refused 8:45: Found: 2L
-e-param-dflt-wider-sel.js	fail	-	[scalac a66211cf] refused 8:45: Found: 2L
-e-param-dflt-wider-sel.jvm	fail	-	[scalac a66211cf] refused 8:45: Found: 2L
+e-param-dflt-wider-sel.check	fail	-	[scalac 68f2dbce] refused 8:45: Found: 2L
+e-param-dflt-wider-sel.interp	fail	-	[scalac 68f2dbce] refused 8:45: Found: 2L
+e-param-dflt-wider-sel.js	fail	-	[scalac 68f2dbce] refused 8:45: Found: 2L
+e-param-dflt-wider-sel.jvm	fail	-	[scalac 68f2dbce] refused 8:45: Found: 2L
 e-param-found-none-between.check	pass	-	
 e-param-found-none-between.interp	pass	-	
 e-param-found-none-between.js	pass	-	
@@ -507,10 +507,10 @@ e-param-undef-none-ordinary.check	fail	-	[scalac 49abe25a] refused 6:41: No give
 e-param-undef-none-ordinary.interp	fail	-	[scalac 49abe25a] refused 6:41: No given instance of type Sh[T] was found for parameter s of method f0
 e-param-undef-none-ordinary.js	fail	-	[scalac 49abe25a] refused 6:41: No given instance of type Sh[T] was found for parameter s of method f0
 e-param-undef-none-ordinary.jvm	fail	-	[scalac 49abe25a] refused 6:41: No given instance of type Sh[T] was found for parameter s of method f0
-e-param-undef-none-sel.check	fail	-	[scalac e7467637] run
-e-param-undef-none-sel.interp	fail	-	[scalac e7467637] run b1
-e-param-undef-none-sel.js	fail	-	[scalac e7467637] run b1
-e-param-undef-none-sel.jvm	fail	-	[scalac e7467637] run b1
+e-param-undef-none-sel.check	fail	-	[scalac 4192360f] run
+e-param-undef-none-sel.interp	fail	-	[scalac 4192360f] run b1
+e-param-undef-none-sel.js	fail	-	[scalac 4192360f] run b1
+e-param-undef-none-sel.jvm	fail	-	[scalac 4192360f] run b1
 e-param-undef-other-between.check	fail	-	[scalac 01c126a0] refused 6:49: Found: 3
 e-param-undef-other-between.interp	fail	-	[scalac 01c126a0] refused 6:49: Found: 3
 e-param-undef-other-between.js	fail	-	[scalac 01c126a0] refused 6:49: Found: 3
@@ -523,10 +523,10 @@ e-param-undef-other-ordinary.check	fail	-	[scalac dfff3fdd] refused 6:41: No giv
 e-param-undef-other-ordinary.interp	fail	-	[scalac dfff3fdd] refused 6:41: No given instance of type Sh[T] was found for parameter s of method f
 e-param-undef-other-ordinary.js	fail	-	[scalac dfff3fdd] refused 6:41: No given instance of type Sh[T] was found for parameter s of method f
 e-param-undef-other-ordinary.jvm	fail	-	[scalac dfff3fdd] refused 6:41: No given instance of type Sh[T] was found for parameter s of method f
-e-param-undef-other-sel.check	fail	-	[scalac 8c424a55] refused 6:48: Found: 3
-e-param-undef-other-sel.interp	fail	-	[scalac 8c424a55] refused 6:48: Found: 3
-e-param-undef-other-sel.js	fail	-	[scalac 8c424a55] refused 6:48: Found: 3
-e-param-undef-other-sel.jvm	fail	-	[scalac 8c424a55] refused 6:48: Found: 3
+e-param-undef-other-sel.check	fail	-	[scalac c6e953c5] refused 6:48: Found: 3
+e-param-undef-other-sel.interp	fail	-	[scalac c6e953c5] refused 6:48: Found: 3
+e-param-undef-other-sel.js	fail	-	[scalac c6e953c5] refused 6:48: Found: 3
+e-param-undef-other-sel.jvm	fail	-	[scalac c6e953c5] refused 6:48: Found: 3
 e-param-undef-right-between.check	pass	-	
 e-param-undef-right-between.interp	pass	-	
 e-param-undef-right-between.js	pass	-	
@@ -539,10 +539,10 @@ e-param-undef-right-ordinary.check	fail	-	[scalac a7b1b2d6] refused 6:41: No giv
 e-param-undef-right-ordinary.interp	fail	-	[scalac a7b1b2d6] refused 6:41: No given instance of type Sh[T] was found for parameter s of method f
 e-param-undef-right-ordinary.js	fail	-	[scalac a7b1b2d6] refused 6:41: No given instance of type Sh[T] was found for parameter s of method f
 e-param-undef-right-ordinary.jvm	fail	-	[scalac a7b1b2d6] refused 6:41: No given instance of type Sh[T] was found for parameter s of method f
-e-param-undef-right-sel.check	fail	-	[scalac c5e30415] run
-e-param-undef-right-sel.interp	fail	-	[scalac c5e30415] run b1|b2
-e-param-undef-right-sel.js	fail	-	[scalac c5e30415] run b1|b2
-e-param-undef-right-sel.jvm	fail	-	[scalac c5e30415] run b1|b2
+e-param-undef-right-sel.check	fail	-	[scalac 301e91db] run
+e-param-undef-right-sel.interp	fail	-	[scalac 301e91db] run b1|b2
+e-param-undef-right-sel.js	fail	-	[scalac 301e91db] run b1|b2
+e-param-undef-right-sel.jvm	fail	-	[scalac 301e91db] run b1|b2
 e-string-amb-none-between.check	pass	-	
 e-string-amb-none-between.interp	pass	-	
 e-string-amb-none-between.js	pass	-	
@@ -555,10 +555,10 @@ e-string-amb-none-ordinary.check	fail	-	[scalac a71f2f2b] refused 6:44: ambiguou
 e-string-amb-none-ordinary.interp	fail	-	[scalac a71f2f2b] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-amb-none-ordinary.js	fail	-	[scalac a71f2f2b] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-amb-none-ordinary.jvm	fail	-	[scalac a71f2f2b] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-string-amb-none-sel.check	fail	-	[scalac 5bb8f216] run
-e-string-amb-none-sel.interp	fail	-	[scalac 5bb8f216] run int1
-e-string-amb-none-sel.js	fail	-	[scalac 5bb8f216] run int1
-e-string-amb-none-sel.jvm	fail	-	[scalac 5bb8f216] run int1
+e-string-amb-none-sel.check	fail	-	[scalac 7be04fbc] run
+e-string-amb-none-sel.interp	fail	-	[scalac 7be04fbc] run int1
+e-string-amb-none-sel.js	fail	-	[scalac 7be04fbc] run int1
+e-string-amb-none-sel.jvm	fail	-	[scalac 7be04fbc] run int1
 e-string-amb-other-between.check	fail	-	[scalac e3776154] refused 6:49: Found: "-"
 e-string-amb-other-between.interp	fail	-	[scalac e3776154] refused 6:49: Found: "-"
 e-string-amb-other-between.js	fail	-	[scalac e3776154] refused 6:49: Found: "-"
@@ -571,10 +571,10 @@ e-string-amb-other-ordinary.check	fail	-	[scalac e735dcc7] refused 6:44: ambiguo
 e-string-amb-other-ordinary.interp	fail	-	[scalac e735dcc7] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-amb-other-ordinary.js	fail	-	[scalac e735dcc7] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-amb-other-ordinary.jvm	fail	-	[scalac e735dcc7] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-string-amb-other-sel.check	fail	-	[scalac 4cd4abc0] refused 6:48: Found: "-"
-e-string-amb-other-sel.interp	fail	-	[scalac 4cd4abc0] refused 6:48: Found: "-"
-e-string-amb-other-sel.js	fail	-	[scalac 4cd4abc0] refused 6:48: Found: "-"
-e-string-amb-other-sel.jvm	fail	-	[scalac 4cd4abc0] refused 6:48: Found: "-"
+e-string-amb-other-sel.check	fail	-	[scalac 6ebaacfe] refused 6:48: Found: "-"
+e-string-amb-other-sel.interp	fail	-	[scalac 6ebaacfe] refused 6:48: Found: "-"
+e-string-amb-other-sel.js	fail	-	[scalac 6ebaacfe] refused 6:48: Found: "-"
+e-string-amb-other-sel.jvm	fail	-	[scalac 6ebaacfe] refused 6:48: Found: "-"
 e-string-amb-right-between.check	pass	-	
 e-string-amb-right-between.interp	pass	-	
 e-string-amb-right-between.js	pass	-	
@@ -587,10 +587,10 @@ e-string-amb-right-ordinary.check	fail	-	[scalac 59e3609d] refused 6:44: ambiguo
 e-string-amb-right-ordinary.interp	fail	-	[scalac 59e3609d] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-amb-right-ordinary.js	fail	-	[scalac 59e3609d] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-amb-right-ordinary.jvm	fail	-	[scalac 59e3609d] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-string-amb-right-sel.check	fail	-	[scalac f1776d11] run
-e-string-amb-right-sel.interp	fail	-	[scalac f1776d11] run int1|int2
-e-string-amb-right-sel.js	fail	-	[scalac f1776d11] run int1|int2
-e-string-amb-right-sel.jvm	fail	-	[scalac f1776d11] run int1|int2
+e-string-amb-right-sel.check	fail	-	[scalac 94eb9769] run
+e-string-amb-right-sel.interp	fail	-	[scalac 94eb9769] run int1|int2
+e-string-amb-right-sel.js	fail	-	[scalac 94eb9769] run int1|int2
+e-string-amb-right-sel.jvm	fail	-	[scalac 94eb9769] run int1|int2
 e-string-amb-wider-between.check	fail	-	[scalac 3a1f43a1] refused 6:49: Found: 2L
 e-string-amb-wider-between.interp	fail	-	[scalac 3a1f43a1] refused 6:49: Found: 2L
 e-string-amb-wider-between.js	fail	-	[scalac 3a1f43a1] refused 6:49: Found: 2L
@@ -603,10 +603,10 @@ e-string-amb-wider-ordinary.check	fail	-	[scalac baf40468] refused 6:44: ambiguo
 e-string-amb-wider-ordinary.interp	fail	-	[scalac baf40468] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-amb-wider-ordinary.js	fail	-	[scalac baf40468] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-amb-wider-ordinary.jvm	fail	-	[scalac baf40468] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-string-amb-wider-sel.check	fail	-	[scalac b9cbd657] refused 6:48: Found: 2L
-e-string-amb-wider-sel.interp	fail	-	[scalac b9cbd657] refused 6:48: Found: 2L
-e-string-amb-wider-sel.js	fail	-	[scalac b9cbd657] refused 6:48: Found: 2L
-e-string-amb-wider-sel.jvm	fail	-	[scalac b9cbd657] refused 6:48: Found: 2L
+e-string-amb-wider-sel.check	fail	-	[scalac d8398345] refused 6:48: Found: 2L
+e-string-amb-wider-sel.interp	fail	-	[scalac d8398345] refused 6:48: Found: 2L
+e-string-amb-wider-sel.js	fail	-	[scalac d8398345] refused 6:48: Found: 2L
+e-string-amb-wider-sel.jvm	fail	-	[scalac d8398345] refused 6:48: Found: 2L
 e-string-dflt-none-between.check	pass	-	
 e-string-dflt-none-between.interp	pass	-	
 e-string-dflt-none-between.js	pass	-	
@@ -619,10 +619,10 @@ e-string-dflt-none-ordinary.check	fail	-	[scalac e74f24aa] refused 7:44: ambiguo
 e-string-dflt-none-ordinary.interp	fail	-	[scalac e74f24aa] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-dflt-none-ordinary.js	fail	-	[scalac e74f24aa] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-dflt-none-ordinary.jvm	fail	-	[scalac e74f24aa] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-string-dflt-none-sel.check	fail	-	[scalac 3e023db3] run
-e-string-dflt-none-sel.interp	fail	-	[scalac 3e023db3] run int1
-e-string-dflt-none-sel.js	fail	-	[scalac 3e023db3] run int1
-e-string-dflt-none-sel.jvm	fail	-	[scalac 3e023db3] run int1
+e-string-dflt-none-sel.check	fail	-	[scalac 9a3ff265] run
+e-string-dflt-none-sel.interp	fail	-	[scalac 9a3ff265] run int1
+e-string-dflt-none-sel.js	fail	-	[scalac 9a3ff265] run int1
+e-string-dflt-none-sel.jvm	fail	-	[scalac 9a3ff265] run int1
 e-string-dflt-other-between.check	fail	-	[scalac bc0ab806] refused 7:49: Found: "-"
 e-string-dflt-other-between.interp	fail	-	[scalac bc0ab806] refused 7:49: Found: "-"
 e-string-dflt-other-between.js	fail	-	[scalac bc0ab806] refused 7:49: Found: "-"
@@ -635,10 +635,10 @@ e-string-dflt-other-ordinary.check	fail	-	[scalac 81865cf3] refused 7:44: ambigu
 e-string-dflt-other-ordinary.interp	fail	-	[scalac 81865cf3] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-dflt-other-ordinary.js	fail	-	[scalac 81865cf3] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-dflt-other-ordinary.jvm	fail	-	[scalac 81865cf3] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-string-dflt-other-sel.check	fail	-	[scalac 04a1e38f] refused 7:48: Found: "-"
-e-string-dflt-other-sel.interp	fail	-	[scalac 04a1e38f] refused 7:48: Found: "-"
-e-string-dflt-other-sel.js	fail	-	[scalac 04a1e38f] refused 7:48: Found: "-"
-e-string-dflt-other-sel.jvm	fail	-	[scalac 04a1e38f] refused 7:48: Found: "-"
+e-string-dflt-other-sel.check	fail	-	[scalac 7075c24b] refused 7:48: Found: "-"
+e-string-dflt-other-sel.interp	fail	-	[scalac 7075c24b] refused 7:48: Found: "-"
+e-string-dflt-other-sel.js	fail	-	[scalac 7075c24b] refused 7:48: Found: "-"
+e-string-dflt-other-sel.jvm	fail	-	[scalac 7075c24b] refused 7:48: Found: "-"
 e-string-dflt-right-between.check	pass	-	
 e-string-dflt-right-between.interp	pass	-	
 e-string-dflt-right-between.js	pass	-	
@@ -651,10 +651,10 @@ e-string-dflt-right-ordinary.check	fail	-	[scalac e67830a4] refused 7:44: ambigu
 e-string-dflt-right-ordinary.interp	fail	-	[scalac e67830a4] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-dflt-right-ordinary.js	fail	-	[scalac e67830a4] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-dflt-right-ordinary.jvm	fail	-	[scalac e67830a4] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-string-dflt-right-sel.check	fail	-	[scalac af155d6f] run
-e-string-dflt-right-sel.interp	fail	-	[scalac af155d6f] run int1|int2
-e-string-dflt-right-sel.js	fail	-	[scalac af155d6f] run int1|int2
-e-string-dflt-right-sel.jvm	fail	-	[scalac af155d6f] run int1|int2
+e-string-dflt-right-sel.check	fail	-	[scalac 45add846] run
+e-string-dflt-right-sel.interp	fail	-	[scalac 45add846] run int1|int2
+e-string-dflt-right-sel.js	fail	-	[scalac 45add846] run int1|int2
+e-string-dflt-right-sel.jvm	fail	-	[scalac 45add846] run int1|int2
 e-string-dflt-wider-between.check	fail	-	[scalac 3607d67a] refused 7:49: Found: 2L
 e-string-dflt-wider-between.interp	fail	-	[scalac 3607d67a] refused 7:49: Found: 2L
 e-string-dflt-wider-between.js	fail	-	[scalac 3607d67a] refused 7:49: Found: 2L
@@ -667,10 +667,10 @@ e-string-dflt-wider-ordinary.check	fail	-	[scalac cd8a1772] refused 7:44: ambigu
 e-string-dflt-wider-ordinary.interp	fail	-	[scalac cd8a1772] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-dflt-wider-ordinary.js	fail	-	[scalac cd8a1772] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-string-dflt-wider-ordinary.jvm	fail	-	[scalac cd8a1772] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-string-dflt-wider-sel.check	fail	-	[scalac 1ada89a1] refused 7:48: Found: 2L
-e-string-dflt-wider-sel.interp	fail	-	[scalac 1ada89a1] refused 7:48: Found: 2L
-e-string-dflt-wider-sel.js	fail	-	[scalac 1ada89a1] refused 7:48: Found: 2L
-e-string-dflt-wider-sel.jvm	fail	-	[scalac 1ada89a1] refused 7:48: Found: 2L
+e-string-dflt-wider-sel.check	fail	-	[scalac b018ebd3] refused 7:48: Found: 2L
+e-string-dflt-wider-sel.interp	fail	-	[scalac b018ebd3] refused 7:48: Found: 2L
+e-string-dflt-wider-sel.js	fail	-	[scalac b018ebd3] refused 7:48: Found: 2L
+e-string-dflt-wider-sel.jvm	fail	-	[scalac b018ebd3] refused 7:48: Found: 2L
 e-string-found-none-between.check	pass	-	
 e-string-found-none-between.interp	pass	-	
 e-string-found-none-between.js	pass	-	
@@ -747,10 +747,10 @@ e-string-undef-none-ordinary.check	fail	-	[scalac 15eede35] refused 5:44: No giv
 e-string-undef-none-ordinary.interp	fail	-	[scalac 15eede35] refused 5:44: No given instance of type Sh[T] was found for parameter s of method f0
 e-string-undef-none-ordinary.js	fail	-	[scalac 15eede35] refused 5:44: No given instance of type Sh[T] was found for parameter s of method f0
 e-string-undef-none-ordinary.jvm	fail	-	[scalac 15eede35] refused 5:44: No given instance of type Sh[T] was found for parameter s of method f0
-e-string-undef-none-sel.check	fail	-	[scalac 96e51a5d] run
-e-string-undef-none-sel.interp	fail	-	[scalac 96e51a5d] run b1
-e-string-undef-none-sel.js	fail	-	[scalac 96e51a5d] run b1
-e-string-undef-none-sel.jvm	fail	-	[scalac 96e51a5d] run b1
+e-string-undef-none-sel.check	fail	-	[scalac c6f06d61] run
+e-string-undef-none-sel.interp	fail	-	[scalac c6f06d61] run b1
+e-string-undef-none-sel.js	fail	-	[scalac c6f06d61] run b1
+e-string-undef-none-sel.jvm	fail	-	[scalac c6f06d61] run b1
 e-string-undef-other-between.check	fail	-	[scalac 989151c7] refused 5:52: Found: 3
 e-string-undef-other-between.interp	fail	-	[scalac 989151c7] refused 5:52: Found: 3
 e-string-undef-other-between.js	fail	-	[scalac 989151c7] refused 5:52: Found: 3
@@ -763,10 +763,10 @@ e-string-undef-other-ordinary.check	fail	-	[scalac 867b8e40] refused 5:44: No gi
 e-string-undef-other-ordinary.interp	fail	-	[scalac 867b8e40] refused 5:44: No given instance of type Sh[T] was found for parameter s of method f
 e-string-undef-other-ordinary.js	fail	-	[scalac 867b8e40] refused 5:44: No given instance of type Sh[T] was found for parameter s of method f
 e-string-undef-other-ordinary.jvm	fail	-	[scalac 867b8e40] refused 5:44: No given instance of type Sh[T] was found for parameter s of method f
-e-string-undef-other-sel.check	fail	-	[scalac 887f2b76] refused 5:51: Found: 3
-e-string-undef-other-sel.interp	fail	-	[scalac 887f2b76] refused 5:51: Found: 3
-e-string-undef-other-sel.js	fail	-	[scalac 887f2b76] refused 5:51: Found: 3
-e-string-undef-other-sel.jvm	fail	-	[scalac 887f2b76] refused 5:51: Found: 3
+e-string-undef-other-sel.check	fail	-	[scalac a1c9f12c] refused 5:51: Found: 3
+e-string-undef-other-sel.interp	fail	-	[scalac a1c9f12c] refused 5:51: Found: 3
+e-string-undef-other-sel.js	fail	-	[scalac a1c9f12c] refused 5:51: Found: 3
+e-string-undef-other-sel.jvm	fail	-	[scalac a1c9f12c] refused 5:51: Found: 3
 e-string-undef-right-between.check	pass	-	
 e-string-undef-right-between.interp	pass	-	
 e-string-undef-right-between.js	pass	-	
@@ -779,10 +779,10 @@ e-string-undef-right-ordinary.check	fail	-	[scalac e05e56e1] refused 5:44: No gi
 e-string-undef-right-ordinary.interp	fail	-	[scalac e05e56e1] refused 5:44: No given instance of type Sh[T] was found for parameter s of method f
 e-string-undef-right-ordinary.js	fail	-	[scalac e05e56e1] refused 5:44: No given instance of type Sh[T] was found for parameter s of method f
 e-string-undef-right-ordinary.jvm	fail	-	[scalac e05e56e1] refused 5:44: No given instance of type Sh[T] was found for parameter s of method f
-e-string-undef-right-sel.check	fail	-	[scalac 11375250] run
-e-string-undef-right-sel.interp	fail	-	[scalac 11375250] run b1|b2
-e-string-undef-right-sel.js	fail	-	[scalac 11375250] run b1|b2
-e-string-undef-right-sel.jvm	fail	-	[scalac 11375250] run b1|b2
+e-string-undef-right-sel.check	fail	-	[scalac 3169af8b] run
+e-string-undef-right-sel.interp	fail	-	[scalac 3169af8b] run b1|b2
+e-string-undef-right-sel.js	fail	-	[scalac 3169af8b] run b1|b2
+e-string-undef-right-sel.jvm	fail	-	[scalac 3169af8b] run b1|b2
 e-tvar-amb-none-between.check	pass	-	
 e-tvar-amb-none-between.interp	pass	-	
 e-tvar-amb-none-between.js	pass	-	
@@ -795,10 +795,10 @@ e-tvar-amb-none-ordinary.check	fail	-	[scalac a4d54ec1] refused 7:48: ambiguous 
 e-tvar-amb-none-ordinary.interp	fail	-	[scalac a4d54ec1] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-amb-none-ordinary.js	fail	-	[scalac a4d54ec1] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-amb-none-ordinary.jvm	fail	-	[scalac a4d54ec1] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-tvar-amb-none-sel.check	fail	-	[scalac 244a4dbb] run
-e-tvar-amb-none-sel.interp	fail	-	[scalac 244a4dbb] run int1
-e-tvar-amb-none-sel.js	fail	-	[scalac 244a4dbb] run int1
-e-tvar-amb-none-sel.jvm	fail	-	[scalac 244a4dbb] run int1
+e-tvar-amb-none-sel.check	fail	-	[scalac 893a50a4] run
+e-tvar-amb-none-sel.interp	fail	-	[scalac 893a50a4] run int1
+e-tvar-amb-none-sel.js	fail	-	[scalac 893a50a4] run int1
+e-tvar-amb-none-sel.jvm	fail	-	[scalac 893a50a4] run int1
 e-tvar-amb-other-between.check	fail	-	[scalac bb4ef85a] refused 7:53: Found: "-"
 e-tvar-amb-other-between.interp	fail	-	[scalac bb4ef85a] refused 7:53: Found: "-"
 e-tvar-amb-other-between.js	fail	-	[scalac bb4ef85a] refused 7:53: Found: "-"
@@ -811,10 +811,10 @@ e-tvar-amb-other-ordinary.check	fail	-	[scalac 4f4f5603] refused 7:48: ambiguous
 e-tvar-amb-other-ordinary.interp	fail	-	[scalac 4f4f5603] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-amb-other-ordinary.js	fail	-	[scalac 4f4f5603] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-amb-other-ordinary.jvm	fail	-	[scalac 4f4f5603] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-tvar-amb-other-sel.check	fail	-	[scalac 47bda4d4] refused 7:52: Found: "-"
-e-tvar-amb-other-sel.interp	fail	-	[scalac 47bda4d4] refused 7:52: Found: "-"
-e-tvar-amb-other-sel.js	fail	-	[scalac 47bda4d4] refused 7:52: Found: "-"
-e-tvar-amb-other-sel.jvm	fail	-	[scalac 47bda4d4] refused 7:52: Found: "-"
+e-tvar-amb-other-sel.check	fail	-	[scalac 7f4d0f31] refused 7:52: Found: "-"
+e-tvar-amb-other-sel.interp	fail	-	[scalac 7f4d0f31] refused 7:52: Found: "-"
+e-tvar-amb-other-sel.js	fail	-	[scalac 7f4d0f31] refused 7:52: Found: "-"
+e-tvar-amb-other-sel.jvm	fail	-	[scalac 7f4d0f31] refused 7:52: Found: "-"
 e-tvar-amb-right-between.check	pass	-	
 e-tvar-amb-right-between.interp	pass	-	
 e-tvar-amb-right-between.js	pass	-	
@@ -827,10 +827,10 @@ e-tvar-amb-right-ordinary.check	fail	-	[scalac ec3bdfbf] refused 7:48: ambiguous
 e-tvar-amb-right-ordinary.interp	fail	-	[scalac ec3bdfbf] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-amb-right-ordinary.js	fail	-	[scalac ec3bdfbf] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-amb-right-ordinary.jvm	fail	-	[scalac ec3bdfbf] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-tvar-amb-right-sel.check	fail	-	[scalac 9b1c6ccf] run
-e-tvar-amb-right-sel.interp	fail	-	[scalac 9b1c6ccf] run int1|int2
-e-tvar-amb-right-sel.js	fail	-	[scalac 9b1c6ccf] run int1|int2
-e-tvar-amb-right-sel.jvm	fail	-	[scalac 9b1c6ccf] run int1|int2
+e-tvar-amb-right-sel.check	fail	-	[scalac bfc06bb0] run
+e-tvar-amb-right-sel.interp	fail	-	[scalac bfc06bb0] run int1|int2
+e-tvar-amb-right-sel.js	fail	-	[scalac bfc06bb0] run int1|int2
+e-tvar-amb-right-sel.jvm	fail	-	[scalac bfc06bb0] run int1|int2
 e-tvar-amb-wider-between.check	fail	-	[scalac 9d1786c3] refused 7:53: Found: 2L
 e-tvar-amb-wider-between.interp	fail	-	[scalac 9d1786c3] refused 7:53: Found: 2L
 e-tvar-amb-wider-between.js	fail	-	[scalac 9d1786c3] refused 7:53: Found: 2L
@@ -843,10 +843,10 @@ e-tvar-amb-wider-ordinary.check	fail	-	[scalac ef79f94d] refused 7:48: ambiguous
 e-tvar-amb-wider-ordinary.interp	fail	-	[scalac ef79f94d] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-amb-wider-ordinary.js	fail	-	[scalac ef79f94d] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-amb-wider-ordinary.jvm	fail	-	[scalac ef79f94d] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-tvar-amb-wider-sel.check	fail	-	[scalac efa5f24f] refused 7:52: Found: 2L
-e-tvar-amb-wider-sel.interp	fail	-	[scalac efa5f24f] refused 7:52: Found: 2L
-e-tvar-amb-wider-sel.js	fail	-	[scalac efa5f24f] refused 7:52: Found: 2L
-e-tvar-amb-wider-sel.jvm	fail	-	[scalac efa5f24f] refused 7:52: Found: 2L
+e-tvar-amb-wider-sel.check	fail	-	[scalac 16db91b8] refused 7:52: Found: 2L
+e-tvar-amb-wider-sel.interp	fail	-	[scalac 16db91b8] refused 7:52: Found: 2L
+e-tvar-amb-wider-sel.js	fail	-	[scalac 16db91b8] refused 7:52: Found: 2L
+e-tvar-amb-wider-sel.jvm	fail	-	[scalac 16db91b8] refused 7:52: Found: 2L
 e-tvar-dflt-none-between.check	pass	-	
 e-tvar-dflt-none-between.interp	pass	-	
 e-tvar-dflt-none-between.js	pass	-	
@@ -859,10 +859,10 @@ e-tvar-dflt-none-ordinary.check	fail	-	[scalac 24419dd1] refused 8:48: ambiguous
 e-tvar-dflt-none-ordinary.interp	fail	-	[scalac 24419dd1] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-dflt-none-ordinary.js	fail	-	[scalac 24419dd1] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-dflt-none-ordinary.jvm	fail	-	[scalac 24419dd1] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-tvar-dflt-none-sel.check	fail	-	[scalac c44eae0f] run
-e-tvar-dflt-none-sel.interp	fail	-	[scalac c44eae0f] run int1
-e-tvar-dflt-none-sel.js	fail	-	[scalac c44eae0f] run int1
-e-tvar-dflt-none-sel.jvm	fail	-	[scalac c44eae0f] run int1
+e-tvar-dflt-none-sel.check	fail	-	[scalac 51b17dc3] run
+e-tvar-dflt-none-sel.interp	fail	-	[scalac 51b17dc3] run int1
+e-tvar-dflt-none-sel.js	fail	-	[scalac 51b17dc3] run int1
+e-tvar-dflt-none-sel.jvm	fail	-	[scalac 51b17dc3] run int1
 e-tvar-dflt-other-between.check	fail	-	[scalac 7a300967] refused 8:53: Found: "-"
 e-tvar-dflt-other-between.interp	fail	-	[scalac 7a300967] refused 8:53: Found: "-"
 e-tvar-dflt-other-between.js	fail	-	[scalac 7a300967] refused 8:53: Found: "-"
@@ -875,10 +875,10 @@ e-tvar-dflt-other-ordinary.check	fail	-	[scalac f4255f84] refused 8:48: ambiguou
 e-tvar-dflt-other-ordinary.interp	fail	-	[scalac f4255f84] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-dflt-other-ordinary.js	fail	-	[scalac f4255f84] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-dflt-other-ordinary.jvm	fail	-	[scalac f4255f84] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-tvar-dflt-other-sel.check	fail	-	[scalac bfe470b0] refused 8:52: Found: "-"
-e-tvar-dflt-other-sel.interp	fail	-	[scalac bfe470b0] refused 8:52: Found: "-"
-e-tvar-dflt-other-sel.js	fail	-	[scalac bfe470b0] refused 8:52: Found: "-"
-e-tvar-dflt-other-sel.jvm	fail	-	[scalac bfe470b0] refused 8:52: Found: "-"
+e-tvar-dflt-other-sel.check	fail	-	[scalac 77f8b1b5] refused 8:52: Found: "-"
+e-tvar-dflt-other-sel.interp	fail	-	[scalac 77f8b1b5] refused 8:52: Found: "-"
+e-tvar-dflt-other-sel.js	fail	-	[scalac 77f8b1b5] refused 8:52: Found: "-"
+e-tvar-dflt-other-sel.jvm	fail	-	[scalac 77f8b1b5] refused 8:52: Found: "-"
 e-tvar-dflt-right-between.check	pass	-	
 e-tvar-dflt-right-between.interp	pass	-	
 e-tvar-dflt-right-between.js	pass	-	
@@ -891,10 +891,10 @@ e-tvar-dflt-right-ordinary.check	fail	-	[scalac f96bb4a8] refused 8:48: ambiguou
 e-tvar-dflt-right-ordinary.interp	fail	-	[scalac f96bb4a8] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-dflt-right-ordinary.js	fail	-	[scalac f96bb4a8] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-dflt-right-ordinary.jvm	fail	-	[scalac f96bb4a8] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-tvar-dflt-right-sel.check	fail	-	[scalac eeb0319e] run
-e-tvar-dflt-right-sel.interp	fail	-	[scalac eeb0319e] run int1|int2
-e-tvar-dflt-right-sel.js	fail	-	[scalac eeb0319e] run int1|int2
-e-tvar-dflt-right-sel.jvm	fail	-	[scalac eeb0319e] run int1|int2
+e-tvar-dflt-right-sel.check	fail	-	[scalac 8d73ed63] run
+e-tvar-dflt-right-sel.interp	fail	-	[scalac 8d73ed63] run int1|int2
+e-tvar-dflt-right-sel.js	fail	-	[scalac 8d73ed63] run int1|int2
+e-tvar-dflt-right-sel.jvm	fail	-	[scalac 8d73ed63] run int1|int2
 e-tvar-dflt-wider-between.check	fail	-	[scalac 391b0e77] refused 8:53: Found: 2L
 e-tvar-dflt-wider-between.interp	fail	-	[scalac 391b0e77] refused 8:53: Found: 2L
 e-tvar-dflt-wider-between.js	fail	-	[scalac 391b0e77] refused 8:53: Found: 2L
@@ -907,10 +907,10 @@ e-tvar-dflt-wider-ordinary.check	fail	-	[scalac c53f9daa] refused 8:48: ambiguou
 e-tvar-dflt-wider-ordinary.interp	fail	-	[scalac c53f9daa] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-dflt-wider-ordinary.js	fail	-	[scalac c53f9daa] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-dflt-wider-ordinary.jvm	fail	-	[scalac c53f9daa] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-tvar-dflt-wider-sel.check	fail	-	[scalac 4a099571] refused 8:52: Found: 2L
-e-tvar-dflt-wider-sel.interp	fail	-	[scalac 4a099571] refused 8:52: Found: 2L
-e-tvar-dflt-wider-sel.js	fail	-	[scalac 4a099571] refused 8:52: Found: 2L
-e-tvar-dflt-wider-sel.jvm	fail	-	[scalac 4a099571] refused 8:52: Found: 2L
+e-tvar-dflt-wider-sel.check	fail	-	[scalac a18fe7f7] refused 8:52: Found: 2L
+e-tvar-dflt-wider-sel.interp	fail	-	[scalac a18fe7f7] refused 8:52: Found: 2L
+e-tvar-dflt-wider-sel.js	fail	-	[scalac a18fe7f7] refused 8:52: Found: 2L
+e-tvar-dflt-wider-sel.jvm	fail	-	[scalac a18fe7f7] refused 8:52: Found: 2L
 e-tvar-found-none-between.check	pass	-	
 e-tvar-found-none-between.interp	pass	-	
 e-tvar-found-none-between.js	pass	-	
@@ -987,10 +987,10 @@ e-tvar-later-amb-none-ordinary.check	fail	-	[scalac 4e40e406] refused 7:40: ambi
 e-tvar-later-amb-none-ordinary.interp	fail	-	[scalac 4e40e406] refused 7:40: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-later-amb-none-ordinary.js	fail	-	[scalac 4e40e406] refused 7:40: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-later-amb-none-ordinary.jvm	fail	-	[scalac 4e40e406] refused 7:40: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-tvar-later-amb-none-sel.check	fail	-	[scalac 4ee9544f] run
-e-tvar-later-amb-none-sel.interp	fail	-	[scalac 4ee9544f] run int1
-e-tvar-later-amb-none-sel.js	fail	-	[scalac 4ee9544f] run int1
-e-tvar-later-amb-none-sel.jvm	fail	-	[scalac 4ee9544f] run int1
+e-tvar-later-amb-none-sel.check	fail	-	[scalac 07c9a098] run
+e-tvar-later-amb-none-sel.interp	fail	-	[scalac 07c9a098] run int1
+e-tvar-later-amb-none-sel.js	fail	-	[scalac 07c9a098] run int1
+e-tvar-later-amb-none-sel.jvm	fail	-	[scalac 07c9a098] run int1
 e-tvar-later-amb-other-between.check	fail	-	[scalac c99ce9e0] refused 7:45: Found: "-"
 e-tvar-later-amb-other-between.interp	fail	-	[scalac c99ce9e0] refused 7:45: Found: "-"
 e-tvar-later-amb-other-between.js	fail	-	[scalac c99ce9e0] refused 7:45: Found: "-"
@@ -1003,10 +1003,10 @@ e-tvar-later-amb-other-ordinary.check	fail	-	[scalac 3930efe0] refused 7:42: Fou
 e-tvar-later-amb-other-ordinary.interp	fail	-	[scalac 3930efe0] refused 7:42: Found: 1
 e-tvar-later-amb-other-ordinary.js	fail	-	[scalac 3930efe0] refused 7:42: Found: 1
 e-tvar-later-amb-other-ordinary.jvm	fail	-	[scalac 3930efe0] refused 7:42: Found: 1
-e-tvar-later-amb-other-sel.check	fail	-	[scalac 60f49142] refused 7:44: Found: "-"
-e-tvar-later-amb-other-sel.interp	fail	-	[scalac 60f49142] refused 7:44: Found: "-"
-e-tvar-later-amb-other-sel.js	fail	-	[scalac 60f49142] refused 7:44: Found: "-"
-e-tvar-later-amb-other-sel.jvm	fail	-	[scalac 60f49142] refused 7:44: Found: "-"
+e-tvar-later-amb-other-sel.check	fail	-	[scalac 6acf2543] refused 7:44: Found: "-"
+e-tvar-later-amb-other-sel.interp	fail	-	[scalac 6acf2543] refused 7:44: Found: "-"
+e-tvar-later-amb-other-sel.js	fail	-	[scalac 6acf2543] refused 7:44: Found: "-"
+e-tvar-later-amb-other-sel.jvm	fail	-	[scalac 6acf2543] refused 7:44: Found: "-"
 e-tvar-later-amb-right-between.check	pass	-	
 e-tvar-later-amb-right-between.interp	pass	-	
 e-tvar-later-amb-right-between.js	pass	-	
@@ -1051,10 +1051,10 @@ e-tvar-later-dflt-none-ordinary.check	fail	-	[scalac 8840f748] refused 8:40: amb
 e-tvar-later-dflt-none-ordinary.interp	fail	-	[scalac 8840f748] refused 8:40: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-later-dflt-none-ordinary.js	fail	-	[scalac 8840f748] refused 8:40: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-tvar-later-dflt-none-ordinary.jvm	fail	-	[scalac 8840f748] refused 8:40: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-tvar-later-dflt-none-sel.check	fail	-	[scalac 17fe4622] run
-e-tvar-later-dflt-none-sel.interp	fail	-	[scalac 17fe4622] run int1
-e-tvar-later-dflt-none-sel.js	fail	-	[scalac 17fe4622] run int1
-e-tvar-later-dflt-none-sel.jvm	fail	-	[scalac 17fe4622] run int1
+e-tvar-later-dflt-none-sel.check	fail	-	[scalac 3c69d9a0] run
+e-tvar-later-dflt-none-sel.interp	fail	-	[scalac 3c69d9a0] run int1
+e-tvar-later-dflt-none-sel.js	fail	-	[scalac 3c69d9a0] run int1
+e-tvar-later-dflt-none-sel.jvm	fail	-	[scalac 3c69d9a0] run int1
 e-tvar-later-dflt-other-between.check	fail	-	[scalac 45a97cbc] refused 8:45: Found: "-"
 e-tvar-later-dflt-other-between.interp	fail	-	[scalac 45a97cbc] refused 8:45: Found: "-"
 e-tvar-later-dflt-other-between.js	fail	-	[scalac 45a97cbc] refused 8:45: Found: "-"
@@ -1067,10 +1067,10 @@ e-tvar-later-dflt-other-ordinary.check	fail	-	[scalac 642d415b] refused 8:42: Fo
 e-tvar-later-dflt-other-ordinary.interp	fail	-	[scalac 642d415b] refused 8:42: Found: 1
 e-tvar-later-dflt-other-ordinary.js	fail	-	[scalac 642d415b] refused 8:42: Found: 1
 e-tvar-later-dflt-other-ordinary.jvm	fail	-	[scalac 642d415b] refused 8:42: Found: 1
-e-tvar-later-dflt-other-sel.check	fail	-	[scalac 8fb13cba] refused 8:44: Found: "-"
-e-tvar-later-dflt-other-sel.interp	fail	-	[scalac 8fb13cba] refused 8:44: Found: "-"
-e-tvar-later-dflt-other-sel.js	fail	-	[scalac 8fb13cba] refused 8:44: Found: "-"
-e-tvar-later-dflt-other-sel.jvm	fail	-	[scalac 8fb13cba] refused 8:44: Found: "-"
+e-tvar-later-dflt-other-sel.check	fail	-	[scalac bbbbcd30] refused 8:44: Found: "-"
+e-tvar-later-dflt-other-sel.interp	fail	-	[scalac bbbbcd30] refused 8:44: Found: "-"
+e-tvar-later-dflt-other-sel.js	fail	-	[scalac bbbbcd30] refused 8:44: Found: "-"
+e-tvar-later-dflt-other-sel.jvm	fail	-	[scalac bbbbcd30] refused 8:44: Found: "-"
 e-tvar-later-dflt-right-between.check	pass	-	
 e-tvar-later-dflt-right-between.interp	pass	-	
 e-tvar-later-dflt-right-between.js	pass	-	
@@ -1179,10 +1179,10 @@ e-tvar-later-undef-none-ordinary.check	fail	-	[scalac 3d41e5df] refused 6:40: No
 e-tvar-later-undef-none-ordinary.interp	fail	-	[scalac 3d41e5df] refused 6:40: No given instance of type Sh[T] was found for parameter s of method f0
 e-tvar-later-undef-none-ordinary.js	fail	-	[scalac 3d41e5df] refused 6:40: No given instance of type Sh[T] was found for parameter s of method f0
 e-tvar-later-undef-none-ordinary.jvm	fail	-	[scalac 3d41e5df] refused 6:40: No given instance of type Sh[T] was found for parameter s of method f0
-e-tvar-later-undef-none-sel.check	fail	-	[scalac 0e31fac4] run
-e-tvar-later-undef-none-sel.interp	fail	-	[scalac 0e31fac4] run b1
-e-tvar-later-undef-none-sel.js	fail	-	[scalac 0e31fac4] run b1
-e-tvar-later-undef-none-sel.jvm	fail	-	[scalac 0e31fac4] run b1
+e-tvar-later-undef-none-sel.check	fail	-	[scalac 63210178] run
+e-tvar-later-undef-none-sel.interp	fail	-	[scalac 63210178] run b1
+e-tvar-later-undef-none-sel.js	fail	-	[scalac 63210178] run b1
+e-tvar-later-undef-none-sel.jvm	fail	-	[scalac 63210178] run b1
 e-tvar-later-undef-other-between.check	fail	-	[scalac 3a699070] refused 6:48: Found: 3
 e-tvar-later-undef-other-between.interp	fail	-	[scalac 3a699070] refused 6:48: Found: 3
 e-tvar-later-undef-other-between.js	fail	-	[scalac 3a699070] refused 6:48: Found: 3
@@ -1195,10 +1195,10 @@ e-tvar-later-undef-other-ordinary.check	fail	-	[scalac 820cc417] refused 6:40: N
 e-tvar-later-undef-other-ordinary.interp	fail	-	[scalac 820cc417] refused 6:40: No given instance of type Sh[T] was found for parameter s of method f
 e-tvar-later-undef-other-ordinary.js	fail	-	[scalac 820cc417] refused 6:40: No given instance of type Sh[T] was found for parameter s of method f
 e-tvar-later-undef-other-ordinary.jvm	fail	-	[scalac 820cc417] refused 6:40: No given instance of type Sh[T] was found for parameter s of method f
-e-tvar-later-undef-other-sel.check	fail	-	[scalac 868ce10e] refused 6:47: Found: 3
-e-tvar-later-undef-other-sel.interp	fail	-	[scalac 868ce10e] refused 6:47: Found: 3
-e-tvar-later-undef-other-sel.js	fail	-	[scalac 868ce10e] refused 6:47: Found: 3
-e-tvar-later-undef-other-sel.jvm	fail	-	[scalac 868ce10e] refused 6:47: Found: 3
+e-tvar-later-undef-other-sel.check	fail	-	[scalac 04bdd14d] refused 6:47: Found: 3
+e-tvar-later-undef-other-sel.interp	fail	-	[scalac 04bdd14d] refused 6:47: Found: 3
+e-tvar-later-undef-other-sel.js	fail	-	[scalac 04bdd14d] refused 6:47: Found: 3
+e-tvar-later-undef-other-sel.jvm	fail	-	[scalac 04bdd14d] refused 6:47: Found: 3
 e-tvar-later-undef-right-between.check	pass	-	
 e-tvar-later-undef-right-between.interp	pass	-	
 e-tvar-later-undef-right-between.js	pass	-	
@@ -1211,10 +1211,10 @@ e-tvar-later-undef-right-ordinary.check	fail	-	[scalac 1b693be5] refused 6:73: F
 e-tvar-later-undef-right-ordinary.interp	fail	-	[scalac 1b693be5] refused 6:73: Found: B => String | String
 e-tvar-later-undef-right-ordinary.js	fail	-	[scalac 1b693be5] refused 6:73: Found: B => String | String
 e-tvar-later-undef-right-ordinary.jvm	fail	-	[scalac 1b693be5] refused 6:73: Found: B => String | String
-e-tvar-later-undef-right-sel.check	fail	-	[scalac be96f0a0] run
-e-tvar-later-undef-right-sel.interp	fail	-	[scalac be96f0a0] run b1|b2
-e-tvar-later-undef-right-sel.js	fail	-	[scalac be96f0a0] run b1|b2
-e-tvar-later-undef-right-sel.jvm	fail	-	[scalac be96f0a0] run b1|b2
+e-tvar-later-undef-right-sel.check	fail	-	[scalac 60a4e88e] run
+e-tvar-later-undef-right-sel.interp	fail	-	[scalac 60a4e88e] run b1|b2
+e-tvar-later-undef-right-sel.js	fail	-	[scalac 60a4e88e] run b1|b2
+e-tvar-later-undef-right-sel.jvm	fail	-	[scalac 60a4e88e] run b1|b2
 e-tvar-undef-none-between.check	pass	-	
 e-tvar-undef-none-between.interp	pass	-	
 e-tvar-undef-none-between.js	pass	-	
@@ -1227,10 +1227,10 @@ e-tvar-undef-none-ordinary.check	fail	-	[scalac c994db7e] refused 6:48: No given
 e-tvar-undef-none-ordinary.interp	fail	-	[scalac c994db7e] refused 6:48: No given instance of type Sh[T] was found for parameter s of method f0
 e-tvar-undef-none-ordinary.js	fail	-	[scalac c994db7e] refused 6:48: No given instance of type Sh[T] was found for parameter s of method f0
 e-tvar-undef-none-ordinary.jvm	fail	-	[scalac c994db7e] refused 6:48: No given instance of type Sh[T] was found for parameter s of method f0
-e-tvar-undef-none-sel.check	fail	-	[scalac ebb3097c] run
-e-tvar-undef-none-sel.interp	fail	-	[scalac ebb3097c] run b1
-e-tvar-undef-none-sel.js	fail	-	[scalac ebb3097c] run b1
-e-tvar-undef-none-sel.jvm	fail	-	[scalac ebb3097c] run b1
+e-tvar-undef-none-sel.check	fail	-	[scalac b8e413b6] run
+e-tvar-undef-none-sel.interp	fail	-	[scalac b8e413b6] run b1
+e-tvar-undef-none-sel.js	fail	-	[scalac b8e413b6] run b1
+e-tvar-undef-none-sel.jvm	fail	-	[scalac b8e413b6] run b1
 e-tvar-undef-other-between.check	fail	-	[scalac 6b4786fa] refused 6:56: Found: 3
 e-tvar-undef-other-between.interp	fail	-	[scalac 6b4786fa] refused 6:56: Found: 3
 e-tvar-undef-other-between.js	fail	-	[scalac 6b4786fa] refused 6:56: Found: 3
@@ -1243,10 +1243,10 @@ e-tvar-undef-other-ordinary.check	fail	-	[scalac fd26e03e] refused 6:48: No give
 e-tvar-undef-other-ordinary.interp	fail	-	[scalac fd26e03e] refused 6:48: No given instance of type Sh[T] was found for parameter s of method f
 e-tvar-undef-other-ordinary.js	fail	-	[scalac fd26e03e] refused 6:48: No given instance of type Sh[T] was found for parameter s of method f
 e-tvar-undef-other-ordinary.jvm	fail	-	[scalac fd26e03e] refused 6:48: No given instance of type Sh[T] was found for parameter s of method f
-e-tvar-undef-other-sel.check	fail	-	[scalac 63ec5590] refused 6:55: Found: 3
-e-tvar-undef-other-sel.interp	fail	-	[scalac 63ec5590] refused 6:55: Found: 3
-e-tvar-undef-other-sel.js	fail	-	[scalac 63ec5590] refused 6:55: Found: 3
-e-tvar-undef-other-sel.jvm	fail	-	[scalac 63ec5590] refused 6:55: Found: 3
+e-tvar-undef-other-sel.check	fail	-	[scalac 3f1d66e3] refused 6:55: Found: 3
+e-tvar-undef-other-sel.interp	fail	-	[scalac 3f1d66e3] refused 6:55: Found: 3
+e-tvar-undef-other-sel.js	fail	-	[scalac 3f1d66e3] refused 6:55: Found: 3
+e-tvar-undef-other-sel.jvm	fail	-	[scalac 3f1d66e3] refused 6:55: Found: 3
 e-tvar-undef-right-between.check	pass	-	
 e-tvar-undef-right-between.interp	pass	-	
 e-tvar-undef-right-between.js	pass	-	
@@ -1259,10 +1259,10 @@ e-tvar-undef-right-ordinary.check	fail	-	[scalac 41d82bcf] refused 6:48: No give
 e-tvar-undef-right-ordinary.interp	fail	-	[scalac 41d82bcf] refused 6:48: No given instance of type Sh[T] was found for parameter s of method f
 e-tvar-undef-right-ordinary.js	fail	-	[scalac 41d82bcf] refused 6:48: No given instance of type Sh[T] was found for parameter s of method f
 e-tvar-undef-right-ordinary.jvm	fail	-	[scalac 41d82bcf] refused 6:48: No given instance of type Sh[T] was found for parameter s of method f
-e-tvar-undef-right-sel.check	fail	-	[scalac 66f6639d] run
-e-tvar-undef-right-sel.interp	fail	-	[scalac 66f6639d] run b1|b2
-e-tvar-undef-right-sel.js	fail	-	[scalac 66f6639d] run b1|b2
-e-tvar-undef-right-sel.jvm	fail	-	[scalac 66f6639d] run b1|b2
+e-tvar-undef-right-sel.check	fail	-	[scalac 7132913f] run
+e-tvar-undef-right-sel.interp	fail	-	[scalac 7132913f] run b1|b2
+e-tvar-undef-right-sel.js	fail	-	[scalac 7132913f] run b1|b2
+e-tvar-undef-right-sel.jvm	fail	-	[scalac 7132913f] run b1|b2
 e-unit-amb-none-between.check	pass	-	
 e-unit-amb-none-between.interp	pass	-	
 e-unit-amb-none-between.js	pass	-	
@@ -1275,10 +1275,10 @@ e-unit-amb-none-ordinary.check	fail	-	[scalac a83fb1ae] refused 6:42: ambiguous 
 e-unit-amb-none-ordinary.interp	fail	-	[scalac a83fb1ae] refused 6:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-unit-amb-none-ordinary.js	fail	-	[scalac a83fb1ae] refused 6:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-unit-amb-none-ordinary.jvm	fail	-	[scalac a83fb1ae] refused 6:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-unit-amb-none-sel.check	fail	-	[scalac a3e68f31] run
-e-unit-amb-none-sel.interp	fail	-	[scalac a3e68f31] run unit
-e-unit-amb-none-sel.js	fail	-	[scalac a3e68f31] run unit
-e-unit-amb-none-sel.jvm	fail	-	[scalac a3e68f31] run unit
+e-unit-amb-none-sel.check	fail	-	[scalac 71649452] run
+e-unit-amb-none-sel.interp	fail	-	[scalac 71649452] run unit
+e-unit-amb-none-sel.js	fail	-	[scalac 71649452] run unit
+e-unit-amb-none-sel.jvm	fail	-	[scalac 71649452] run unit
 e-unit-amb-other-between.check	fail	-	[scalac 684b4e88] refused 6:47: Found: "-"
 e-unit-amb-other-between.interp	fail	-	[scalac 684b4e88] refused 6:47: Found: "-"
 e-unit-amb-other-between.js	fail	-	[scalac 684b4e88] refused 6:47: Found: "-"
@@ -1291,10 +1291,10 @@ e-unit-amb-other-ordinary.check	fail	-	[scalac 2dd0a3ed] refused 6:44: Found: 1
 e-unit-amb-other-ordinary.interp	fail	-	[scalac 2dd0a3ed] refused 6:44: Found: 1
 e-unit-amb-other-ordinary.js	fail	-	[scalac 2dd0a3ed] refused 6:44: Found: 1
 e-unit-amb-other-ordinary.jvm	fail	-	[scalac 2dd0a3ed] refused 6:44: Found: 1
-e-unit-amb-other-sel.check	fail	-	[scalac a41e41d5] refused 6:46: Found: "-"
-e-unit-amb-other-sel.interp	fail	-	[scalac a41e41d5] refused 6:46: Found: "-"
-e-unit-amb-other-sel.js	fail	-	[scalac a41e41d5] refused 6:46: Found: "-"
-e-unit-amb-other-sel.jvm	fail	-	[scalac a41e41d5] refused 6:46: Found: "-"
+e-unit-amb-other-sel.check	fail	-	[scalac aaf59f16] refused 6:46: Found: "-"
+e-unit-amb-other-sel.interp	fail	-	[scalac aaf59f16] refused 6:46: Found: "-"
+e-unit-amb-other-sel.js	fail	-	[scalac aaf59f16] refused 6:46: Found: "-"
+e-unit-amb-other-sel.jvm	fail	-	[scalac aaf59f16] refused 6:46: Found: "-"
 e-unit-amb-right-between.check	pass	-	
 e-unit-amb-right-between.interp	pass	-	
 e-unit-amb-right-between.js	pass	-	
@@ -1339,10 +1339,10 @@ e-unit-dflt-none-ordinary.check	fail	-	[scalac 001df46f] refused 7:42: ambiguous
 e-unit-dflt-none-ordinary.interp	fail	-	[scalac 001df46f] refused 7:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-unit-dflt-none-ordinary.js	fail	-	[scalac 001df46f] refused 7:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 e-unit-dflt-none-ordinary.jvm	fail	-	[scalac 001df46f] refused 7:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-e-unit-dflt-none-sel.check	fail	-	[scalac 452838f6] run
-e-unit-dflt-none-sel.interp	fail	-	[scalac 452838f6] run unit
-e-unit-dflt-none-sel.js	fail	-	[scalac 452838f6] run unit
-e-unit-dflt-none-sel.jvm	fail	-	[scalac 452838f6] run unit
+e-unit-dflt-none-sel.check	fail	-	[scalac 7781208f] run
+e-unit-dflt-none-sel.interp	fail	-	[scalac 7781208f] run unit
+e-unit-dflt-none-sel.js	fail	-	[scalac 7781208f] run unit
+e-unit-dflt-none-sel.jvm	fail	-	[scalac 7781208f] run unit
 e-unit-dflt-other-between.check	fail	-	[scalac 5ee72228] refused 7:47: Found: "-"
 e-unit-dflt-other-between.interp	fail	-	[scalac 5ee72228] refused 7:47: Found: "-"
 e-unit-dflt-other-between.js	fail	-	[scalac 5ee72228] refused 7:47: Found: "-"
@@ -1355,10 +1355,10 @@ e-unit-dflt-other-ordinary.check	fail	-	[scalac f6db0ba5] refused 7:44: Found: 1
 e-unit-dflt-other-ordinary.interp	fail	-	[scalac f6db0ba5] refused 7:44: Found: 1
 e-unit-dflt-other-ordinary.js	fail	-	[scalac f6db0ba5] refused 7:44: Found: 1
 e-unit-dflt-other-ordinary.jvm	fail	-	[scalac f6db0ba5] refused 7:44: Found: 1
-e-unit-dflt-other-sel.check	fail	-	[scalac 1b9c4717] refused 7:46: Found: "-"
-e-unit-dflt-other-sel.interp	fail	-	[scalac 1b9c4717] refused 7:46: Found: "-"
-e-unit-dflt-other-sel.js	fail	-	[scalac 1b9c4717] refused 7:46: Found: "-"
-e-unit-dflt-other-sel.jvm	fail	-	[scalac 1b9c4717] refused 7:46: Found: "-"
+e-unit-dflt-other-sel.check	fail	-	[scalac 510982dd] refused 7:46: Found: "-"
+e-unit-dflt-other-sel.interp	fail	-	[scalac 510982dd] refused 7:46: Found: "-"
+e-unit-dflt-other-sel.js	fail	-	[scalac 510982dd] refused 7:46: Found: "-"
+e-unit-dflt-other-sel.jvm	fail	-	[scalac 510982dd] refused 7:46: Found: "-"
 e-unit-dflt-right-between.check	pass	-	
 e-unit-dflt-right-between.interp	pass	-	
 e-unit-dflt-right-between.js	pass	-	
@@ -1467,10 +1467,10 @@ e-unit-undef-none-ordinary.check	fail	-	[scalac 33ddd962] refused 5:42: No given
 e-unit-undef-none-ordinary.interp	fail	-	[scalac 33ddd962] refused 5:42: No given instance of type Sh[T] was found for parameter s of method f0
 e-unit-undef-none-ordinary.js	fail	-	[scalac 33ddd962] refused 5:42: No given instance of type Sh[T] was found for parameter s of method f0
 e-unit-undef-none-ordinary.jvm	fail	-	[scalac 33ddd962] refused 5:42: No given instance of type Sh[T] was found for parameter s of method f0
-e-unit-undef-none-sel.check	fail	-	[scalac 7e123de0] run
-e-unit-undef-none-sel.interp	fail	-	[scalac 7e123de0] run unit
-e-unit-undef-none-sel.js	fail	-	[scalac 7e123de0] run unit
-e-unit-undef-none-sel.jvm	fail	-	[scalac 7e123de0] run unit
+e-unit-undef-none-sel.check	fail	-	[scalac 88cc7ae8] run
+e-unit-undef-none-sel.interp	fail	-	[scalac 88cc7ae8] run unit
+e-unit-undef-none-sel.js	fail	-	[scalac 88cc7ae8] run unit
+e-unit-undef-none-sel.jvm	fail	-	[scalac 88cc7ae8] run unit
 e-unit-undef-other-between.check	fail	-	[scalac fc354b67] refused 5:50: Found: 3
 e-unit-undef-other-between.interp	fail	-	[scalac fc354b67] refused 5:50: Found: 3
 e-unit-undef-other-between.js	fail	-	[scalac fc354b67] refused 5:50: Found: 3
@@ -1483,10 +1483,10 @@ e-unit-undef-other-ordinary.check	fail	-	[scalac 16395943] refused 5:42: No give
 e-unit-undef-other-ordinary.interp	fail	-	[scalac 16395943] refused 5:42: No given instance of type Sh[T] was found for parameter s of method f
 e-unit-undef-other-ordinary.js	fail	-	[scalac 16395943] refused 5:42: No given instance of type Sh[T] was found for parameter s of method f
 e-unit-undef-other-ordinary.jvm	fail	-	[scalac 16395943] refused 5:42: No given instance of type Sh[T] was found for parameter s of method f
-e-unit-undef-other-sel.check	fail	-	[scalac 241020ab] refused 5:49: Found: 3
-e-unit-undef-other-sel.interp	fail	-	[scalac 241020ab] refused 5:49: Found: 3
-e-unit-undef-other-sel.js	fail	-	[scalac 241020ab] refused 5:49: Found: 3
-e-unit-undef-other-sel.jvm	fail	-	[scalac 241020ab] refused 5:49: Found: 3
+e-unit-undef-other-sel.check	fail	-	[scalac f31eb322] refused 5:49: Found: 3
+e-unit-undef-other-sel.interp	fail	-	[scalac f31eb322] refused 5:49: Found: 3
+e-unit-undef-other-sel.js	fail	-	[scalac f31eb322] refused 5:49: Found: 3
+e-unit-undef-other-sel.jvm	fail	-	[scalac f31eb322] refused 5:49: Found: 3
 e-unit-undef-right-between.check	pass	-	
 e-unit-undef-right-between.interp	pass	-	
 e-unit-undef-right-between.js	pass	-	
@@ -1499,10 +1499,10 @@ e-unit-undef-right-ordinary.check	pass	-
 e-unit-undef-right-ordinary.interp	pass	-	
 e-unit-undef-right-ordinary.js	pass	-	
 e-unit-undef-right-ordinary.jvm	pass	-	
-e-unit-undef-right-sel.check	fail	-	[scalac 7336f8a0] run
-e-unit-undef-right-sel.interp	fail	-	[scalac 7336f8a0] run unit
-e-unit-undef-right-sel.js	fail	-	[scalac 7336f8a0] run unit
-e-unit-undef-right-sel.jvm	fail	-	[scalac 7336f8a0] run unit
+e-unit-undef-right-sel.check	fail	-	[scalac a722c348] run
+e-unit-undef-right-sel.interp	fail	-	[scalac a722c348] run unit
+e-unit-undef-right-sel.js	fail	-	[scalac a722c348] run unit
+e-unit-undef-right-sel.jvm	fail	-	[scalac a722c348] run unit
 n-amb-bound-fixes-between.check	pass	-	
 n-amb-bound-fixes-between.interp	pass	-	
 n-amb-bound-fixes-between.js	pass	-	
@@ -1531,10 +1531,10 @@ n-amb-bound-open-ordinary.check	fail	-	[scalac 103d8596] refused 7:33: ambiguous
 n-amb-bound-open-ordinary.interp	fail	-	[scalac 103d8596] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-amb-bound-open-ordinary.js	fail	-	[scalac 103d8596] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-amb-bound-open-ordinary.jvm	fail	-	[scalac 103d8596] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-amb-bound-open-sel.check	fail	-	[scalac 04b64787] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-amb-bound-open-sel.interp	fail	-	[scalac 04b64787] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-amb-bound-open-sel.js	fail	-	[scalac 04b64787] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-amb-bound-open-sel.jvm	fail	-	[scalac 04b64787] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-amb-bound-open-sel.check	fail	-	[scalac 5108df44] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-amb-bound-open-sel.interp	fail	-	[scalac 5108df44] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-amb-bound-open-sel.js	fail	-	[scalac 5108df44] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-amb-bound-open-sel.jvm	fail	-	[scalac 5108df44] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-amb-summon-fixes-between.check	pass	-	
 n-amb-summon-fixes-between.interp	pass	-	
 n-amb-summon-fixes-between.js	pass	-	
@@ -1563,10 +1563,10 @@ n-amb-summon-open-ordinary.check	fail	-	[scalac 2088a844] refused 7:33: ambiguou
 n-amb-summon-open-ordinary.interp	fail	-	[scalac 2088a844] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-amb-summon-open-ordinary.js	fail	-	[scalac 2088a844] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-amb-summon-open-ordinary.jvm	fail	-	[scalac 2088a844] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-amb-summon-open-sel.check	fail	-	[scalac 8f71dc3c] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-amb-summon-open-sel.interp	fail	-	[scalac 8f71dc3c] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-amb-summon-open-sel.js	fail	-	[scalac 8f71dc3c] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-amb-summon-open-sel.jvm	fail	-	[scalac 8f71dc3c] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-amb-summon-open-sel.check	fail	-	[scalac c4622e1e] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-amb-summon-open-sel.interp	fail	-	[scalac c4622e1e] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-amb-summon-open-sel.js	fail	-	[scalac c4622e1e] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-amb-summon-open-sel.jvm	fail	-	[scalac c4622e1e] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-amb-using-fixes-between.check	pass	-	
 n-amb-using-fixes-between.interp	pass	-	
 n-amb-using-fixes-between.js	pass	-	
@@ -1595,10 +1595,10 @@ n-amb-using-open-ordinary.check	fail	-	[scalac 1c431dc7] refused 8:33: ambiguous
 n-amb-using-open-ordinary.interp	fail	-	[scalac 1c431dc7] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-amb-using-open-ordinary.js	fail	-	[scalac 1c431dc7] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-amb-using-open-ordinary.jvm	fail	-	[scalac 1c431dc7] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-amb-using-open-sel.check	fail	-	[scalac bbffd866] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-amb-using-open-sel.interp	fail	-	[scalac bbffd866] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-amb-using-open-sel.js	fail	-	[scalac bbffd866] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-amb-using-open-sel.jvm	fail	-	[scalac bbffd866] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-amb-using-open-sel.check	fail	-	[scalac c7e62aae] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-amb-using-open-sel.interp	fail	-	[scalac c7e62aae] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-amb-using-open-sel.js	fail	-	[scalac c7e62aae] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-amb-using-open-sel.jvm	fail	-	[scalac c7e62aae] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-dflt-bound-fixes-between.check	pass	-	
 n-dflt-bound-fixes-between.interp	pass	-	
 n-dflt-bound-fixes-between.js	pass	-	
@@ -1627,10 +1627,10 @@ n-dflt-bound-open-ordinary.check	fail	-	[scalac ce97f080] refused 8:33: ambiguou
 n-dflt-bound-open-ordinary.interp	fail	-	[scalac ce97f080] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-dflt-bound-open-ordinary.js	fail	-	[scalac ce97f080] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-dflt-bound-open-ordinary.jvm	fail	-	[scalac ce97f080] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-dflt-bound-open-sel.check	fail	-	[scalac a93e6ecc] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-dflt-bound-open-sel.interp	fail	-	[scalac a93e6ecc] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-dflt-bound-open-sel.js	fail	-	[scalac a93e6ecc] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-dflt-bound-open-sel.jvm	fail	-	[scalac a93e6ecc] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-dflt-bound-open-sel.check	fail	-	[scalac a06de24e] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-dflt-bound-open-sel.interp	fail	-	[scalac a06de24e] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-dflt-bound-open-sel.js	fail	-	[scalac a06de24e] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-dflt-bound-open-sel.jvm	fail	-	[scalac a06de24e] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-dflt-summon-fixes-between.check	pass	-	
 n-dflt-summon-fixes-between.interp	pass	-	
 n-dflt-summon-fixes-between.js	pass	-	
@@ -1659,10 +1659,10 @@ n-dflt-summon-open-ordinary.check	fail	-	[scalac 973803b4] refused 8:33: ambiguo
 n-dflt-summon-open-ordinary.interp	fail	-	[scalac 973803b4] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-dflt-summon-open-ordinary.js	fail	-	[scalac 973803b4] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-dflt-summon-open-ordinary.jvm	fail	-	[scalac 973803b4] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-dflt-summon-open-sel.check	fail	-	[scalac 02438598] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-dflt-summon-open-sel.interp	fail	-	[scalac 02438598] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-dflt-summon-open-sel.js	fail	-	[scalac 02438598] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-dflt-summon-open-sel.jvm	fail	-	[scalac 02438598] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-dflt-summon-open-sel.check	fail	-	[scalac b2d520de] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-dflt-summon-open-sel.interp	fail	-	[scalac b2d520de] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-dflt-summon-open-sel.js	fail	-	[scalac b2d520de] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-dflt-summon-open-sel.jvm	fail	-	[scalac b2d520de] refused 8:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-dflt-using-fixes-between.check	pass	-	
 n-dflt-using-fixes-between.interp	pass	-	
 n-dflt-using-fixes-between.js	pass	-	
@@ -1691,10 +1691,10 @@ n-dflt-using-open-ordinary.check	fail	-	[scalac ca973561] refused 9:33: ambiguou
 n-dflt-using-open-ordinary.interp	fail	-	[scalac ca973561] refused 9:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-dflt-using-open-ordinary.js	fail	-	[scalac ca973561] refused 9:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-dflt-using-open-ordinary.jvm	fail	-	[scalac ca973561] refused 9:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-dflt-using-open-sel.check	fail	-	[scalac 85296ee8] refused 9:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-dflt-using-open-sel.interp	fail	-	[scalac 85296ee8] refused 9:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-dflt-using-open-sel.js	fail	-	[scalac 85296ee8] refused 9:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-n-dflt-using-open-sel.jvm	fail	-	[scalac 85296ee8] refused 9:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-dflt-using-open-sel.check	fail	-	[scalac 647ae3f2] refused 9:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-dflt-using-open-sel.interp	fail	-	[scalac 647ae3f2] refused 9:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-dflt-using-open-sel.js	fail	-	[scalac 647ae3f2] refused 9:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+n-dflt-using-open-sel.jvm	fail	-	[scalac 647ae3f2] refused 9:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 n-undef-bound-fixes-between.check	pass	-	
 n-undef-bound-fixes-between.interp	pass	-	
 n-undef-bound-fixes-between.js	pass	-	
@@ -1707,10 +1707,10 @@ n-undef-bound-fixes-ordinary.check	fail	-	[scalac 9ba9cd82] refused 6:33: No giv
 n-undef-bound-fixes-ordinary.interp	fail	-	[scalac 9ba9cd82] refused 6:33: No given instance of type Sh[T] was found for parameter s of method f
 n-undef-bound-fixes-ordinary.js	fail	-	[scalac 9ba9cd82] refused 6:33: No given instance of type Sh[T] was found for parameter s of method f
 n-undef-bound-fixes-ordinary.jvm	fail	-	[scalac 9ba9cd82] refused 6:33: No given instance of type Sh[T] was found for parameter s of method f
-n-undef-bound-fixes-sel.check	fail	-	[scalac cd63694f] run
-n-undef-bound-fixes-sel.interp	fail	-	[scalac cd63694f] run b12
-n-undef-bound-fixes-sel.js	fail	-	[scalac cd63694f] run b12
-n-undef-bound-fixes-sel.jvm	fail	-	[scalac cd63694f] run b12
+n-undef-bound-fixes-sel.check	fail	-	[scalac 67bb8029] run
+n-undef-bound-fixes-sel.interp	fail	-	[scalac 67bb8029] run b12
+n-undef-bound-fixes-sel.js	fail	-	[scalac 67bb8029] run b12
+n-undef-bound-fixes-sel.jvm	fail	-	[scalac 67bb8029] run b12
 n-undef-bound-open-between.check	fail	-	[scalac be52a1e4] refused 6:37: No given instance of type Sh[T] was found for parameter s of method g
 n-undef-bound-open-between.interp	fail	-	[scalac be52a1e4] refused 6:37: No given instance of type Sh[T] was found for parameter s of method g
 n-undef-bound-open-between.js	fail	-	[scalac be52a1e4] refused 6:37: No given instance of type Sh[T] was found for parameter s of method g
@@ -1723,10 +1723,10 @@ n-undef-bound-open-ordinary.check	fail	-	[scalac e3f4e178] refused 6:33: No give
 n-undef-bound-open-ordinary.interp	fail	-	[scalac e3f4e178] refused 6:33: No given instance of type Sh[T] was found for parameter s of method f
 n-undef-bound-open-ordinary.js	fail	-	[scalac e3f4e178] refused 6:33: No given instance of type Sh[T] was found for parameter s of method f
 n-undef-bound-open-ordinary.jvm	fail	-	[scalac e3f4e178] refused 6:33: No given instance of type Sh[T] was found for parameter s of method f
-n-undef-bound-open-sel.check	fail	-	[scalac 9ee5e583] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
-n-undef-bound-open-sel.interp	fail	-	[scalac 9ee5e583] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
-n-undef-bound-open-sel.js	fail	-	[scalac 9ee5e583] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
-n-undef-bound-open-sel.jvm	fail	-	[scalac 9ee5e583] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-bound-open-sel.check	fail	-	[scalac 5663d4bd] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-bound-open-sel.interp	fail	-	[scalac 5663d4bd] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-bound-open-sel.js	fail	-	[scalac 5663d4bd] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-bound-open-sel.jvm	fail	-	[scalac 5663d4bd] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
 n-undef-summon-fixes-between.check	pass	-	
 n-undef-summon-fixes-between.interp	pass	-	
 n-undef-summon-fixes-between.js	pass	-	
@@ -1739,10 +1739,10 @@ n-undef-summon-fixes-ordinary.check	fail	-	[scalac 67884723] refused 6:33: No gi
 n-undef-summon-fixes-ordinary.interp	fail	-	[scalac 67884723] refused 6:33: No given instance of type Sh[T] was found for parameter s of method f
 n-undef-summon-fixes-ordinary.js	fail	-	[scalac 67884723] refused 6:33: No given instance of type Sh[T] was found for parameter s of method f
 n-undef-summon-fixes-ordinary.jvm	fail	-	[scalac 67884723] refused 6:33: No given instance of type Sh[T] was found for parameter s of method f
-n-undef-summon-fixes-sel.check	fail	-	[scalac e0e07b0d] run
-n-undef-summon-fixes-sel.interp	fail	-	[scalac e0e07b0d] run b12
-n-undef-summon-fixes-sel.js	fail	-	[scalac e0e07b0d] run b12
-n-undef-summon-fixes-sel.jvm	fail	-	[scalac e0e07b0d] run b12
+n-undef-summon-fixes-sel.check	fail	-	[scalac 69e2f9e8] run
+n-undef-summon-fixes-sel.interp	fail	-	[scalac 69e2f9e8] run b12
+n-undef-summon-fixes-sel.js	fail	-	[scalac 69e2f9e8] run b12
+n-undef-summon-fixes-sel.jvm	fail	-	[scalac 69e2f9e8] run b12
 n-undef-summon-open-between.check	fail	-	[scalac e9d6e87d] refused 6:37: No given instance of type Sh[T] was found for parameter s of method g
 n-undef-summon-open-between.interp	fail	-	[scalac e9d6e87d] refused 6:37: No given instance of type Sh[T] was found for parameter s of method g
 n-undef-summon-open-between.js	fail	-	[scalac e9d6e87d] refused 6:37: No given instance of type Sh[T] was found for parameter s of method g
@@ -1755,10 +1755,10 @@ n-undef-summon-open-ordinary.check	fail	-	[scalac 08ffcc96] refused 6:33: No giv
 n-undef-summon-open-ordinary.interp	fail	-	[scalac 08ffcc96] refused 6:33: No given instance of type Sh[T] was found for parameter s of method f
 n-undef-summon-open-ordinary.js	fail	-	[scalac 08ffcc96] refused 6:33: No given instance of type Sh[T] was found for parameter s of method f
 n-undef-summon-open-ordinary.jvm	fail	-	[scalac 08ffcc96] refused 6:33: No given instance of type Sh[T] was found for parameter s of method f
-n-undef-summon-open-sel.check	fail	-	[scalac d3f45685] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
-n-undef-summon-open-sel.interp	fail	-	[scalac d3f45685] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
-n-undef-summon-open-sel.js	fail	-	[scalac d3f45685] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
-n-undef-summon-open-sel.jvm	fail	-	[scalac d3f45685] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-summon-open-sel.check	fail	-	[scalac e4d9bdcd] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-summon-open-sel.interp	fail	-	[scalac e4d9bdcd] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-summon-open-sel.js	fail	-	[scalac e4d9bdcd] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-summon-open-sel.jvm	fail	-	[scalac e4d9bdcd] refused 6:33: No given instance of type Sh[T] was found for parameter s of method m
 n-undef-using-fixes-between.check	pass	-	
 n-undef-using-fixes-between.interp	pass	-	
 n-undef-using-fixes-between.js	pass	-	
@@ -1771,10 +1771,10 @@ n-undef-using-fixes-ordinary.check	fail	-	[scalac ca0a1666] refused 7:33: No giv
 n-undef-using-fixes-ordinary.interp	fail	-	[scalac ca0a1666] refused 7:33: No given instance of type Sh[T] was found for parameter s of method f
 n-undef-using-fixes-ordinary.js	fail	-	[scalac ca0a1666] refused 7:33: No given instance of type Sh[T] was found for parameter s of method f
 n-undef-using-fixes-ordinary.jvm	fail	-	[scalac ca0a1666] refused 7:33: No given instance of type Sh[T] was found for parameter s of method f
-n-undef-using-fixes-sel.check	fail	-	[scalac 6fe774f6] run
-n-undef-using-fixes-sel.interp	fail	-	[scalac 6fe774f6] run b12
-n-undef-using-fixes-sel.js	fail	-	[scalac 6fe774f6] run b12
-n-undef-using-fixes-sel.jvm	fail	-	[scalac 6fe774f6] run b12
+n-undef-using-fixes-sel.check	fail	-	[scalac bd1e37be] run
+n-undef-using-fixes-sel.interp	fail	-	[scalac bd1e37be] run b12
+n-undef-using-fixes-sel.js	fail	-	[scalac bd1e37be] run b12
+n-undef-using-fixes-sel.jvm	fail	-	[scalac bd1e37be] run b12
 n-undef-using-open-between.check	fail	-	[scalac 5a33d692] refused 7:37: No given instance of type Sh[T] was found for parameter s of method g
 n-undef-using-open-between.interp	fail	-	[scalac 5a33d692] refused 7:37: No given instance of type Sh[T] was found for parameter s of method g
 n-undef-using-open-between.js	fail	-	[scalac 5a33d692] refused 7:37: No given instance of type Sh[T] was found for parameter s of method g
@@ -1787,10 +1787,10 @@ n-undef-using-open-ordinary.check	fail	-	[scalac c2b7968b] refused 7:33: No give
 n-undef-using-open-ordinary.interp	fail	-	[scalac c2b7968b] refused 7:33: No given instance of type Sh[T] was found for parameter s of method f
 n-undef-using-open-ordinary.js	fail	-	[scalac c2b7968b] refused 7:33: No given instance of type Sh[T] was found for parameter s of method f
 n-undef-using-open-ordinary.jvm	fail	-	[scalac c2b7968b] refused 7:33: No given instance of type Sh[T] was found for parameter s of method f
-n-undef-using-open-sel.check	fail	-	[scalac 3076ab28] refused 7:33: No given instance of type Sh[T] was found for parameter s of method m
-n-undef-using-open-sel.interp	fail	-	[scalac 3076ab28] refused 7:33: No given instance of type Sh[T] was found for parameter s of method m
-n-undef-using-open-sel.js	fail	-	[scalac 3076ab28] refused 7:33: No given instance of type Sh[T] was found for parameter s of method m
-n-undef-using-open-sel.jvm	fail	-	[scalac 3076ab28] refused 7:33: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-using-open-sel.check	fail	-	[scalac ac44a812] refused 7:33: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-using-open-sel.interp	fail	-	[scalac ac44a812] refused 7:33: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-using-open-sel.js	fail	-	[scalac ac44a812] refused 7:33: No given instance of type Sh[T] was found for parameter s of method m
+n-undef-using-open-sel.jvm	fail	-	[scalac ac44a812] refused 7:33: No given instance of type Sh[T] was found for parameter s of method m
 probe-anon-bottom-anon.check	fail	-	[scalac ce2db04b] refused 6:43: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String
 probe-anon-bottom-anon.interp	fail	-	[scalac ce2db04b] refused 6:43: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String
 probe-anon-bottom-anon.js	fail	-	[scalac ce2db04b] refused 6:43: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String
@@ -1827,18 +1827,18 @@ probe-anon-direct-local.check	fail	-	[scalac dd3f78ae] refused 6:65: Found: "s"
 probe-anon-direct-local.interp	fail	-	[scalac dd3f78ae] refused 6:65: Found: "s"
 probe-anon-direct-local.js	fail	-	[scalac dd3f78ae] refused 6:65: Found: "s"
 probe-anon-direct-local.jvm	fail	-	[scalac dd3f78ae] refused 6:65: Found: "s"
-probe-anon-sel-anon.check	fail	-	[scalac 1f65065a] refused 6:63: Found: "s"
-probe-anon-sel-anon.interp	fail	-	[scalac 1f65065a] refused 6:63: Found: "s"
-probe-anon-sel-anon.js	fail	-	[scalac 1f65065a] refused 6:63: Found: "s"
-probe-anon-sel-anon.jvm	fail	-	[scalac 1f65065a] refused 6:63: Found: "s"
-probe-anon-sel-lambda.check	fail	-	[scalac c644b31c] refused 6:67: Found: "s"
-probe-anon-sel-lambda.interp	fail	-	[scalac c644b31c] refused 6:67: Found: "s"
-probe-anon-sel-lambda.js	fail	-	[scalac c644b31c] refused 6:67: Found: "s"
-probe-anon-sel-lambda.jvm	fail	-	[scalac c644b31c] refused 6:67: Found: "s"
-probe-anon-sel-local.check	fail	-	[scalac aea333ca] refused 6:64: Found: "s"
-probe-anon-sel-local.interp	fail	-	[scalac aea333ca] refused 6:64: Found: "s"
-probe-anon-sel-local.js	fail	-	[scalac aea333ca] refused 6:64: Found: "s"
-probe-anon-sel-local.jvm	fail	-	[scalac aea333ca] refused 6:64: Found: "s"
+probe-anon-sel-anon.check	fail	-	[scalac b2afd285] refused 6:63: Found: "s"
+probe-anon-sel-anon.interp	fail	-	[scalac b2afd285] refused 6:63: Found: "s"
+probe-anon-sel-anon.js	fail	-	[scalac b2afd285] refused 6:63: Found: "s"
+probe-anon-sel-anon.jvm	fail	-	[scalac b2afd285] refused 6:63: Found: "s"
+probe-anon-sel-lambda.check	fail	-	[scalac 4056f5b2] refused 6:67: Found: "s"
+probe-anon-sel-lambda.interp	fail	-	[scalac 4056f5b2] refused 6:67: Found: "s"
+probe-anon-sel-lambda.js	fail	-	[scalac 4056f5b2] refused 6:67: Found: "s"
+probe-anon-sel-lambda.jvm	fail	-	[scalac 4056f5b2] refused 6:67: Found: "s"
+probe-anon-sel-local.check	fail	-	[scalac f46fcd41] refused 6:64: Found: "s"
+probe-anon-sel-local.interp	fail	-	[scalac f46fcd41] refused 6:64: Found: "s"
+probe-anon-sel-local.js	fail	-	[scalac f46fcd41] refused 6:64: Found: "s"
+probe-anon-sel-local.jvm	fail	-	[scalac f46fcd41] refused 6:64: Found: "s"
 probe-anon-using-anon.check	fail	-	[scalac ac269b5e] refused 6:73: Found: "s"
 probe-anon-using-anon.interp	fail	-	[scalac ac269b5e] refused 6:73: Found: "s"
 probe-anon-using-anon.js	fail	-	[scalac ac269b5e] refused 6:73: Found: "s"
@@ -1883,14 +1883,14 @@ probe-dep-tvar.check	fail	-	[scalac da775c69] refused 7:38: ambiguous given inst
 probe-dep-tvar.interp	fail	-	[scalac da775c69] refused 7:38: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String
 probe-dep-tvar.js	fail	-	[scalac da775c69] refused 7:38: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String
 probe-dep-tvar.jvm	fail	-	[scalac da775c69] refused 7:38: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String
-probe-expected-t1.check	fail	-	[scalac 9133fbd9] run
-probe-expected-t1.interp	fail	-	[scalac 9133fbd9] run int1|int2
-probe-expected-t1.js	fail	-	[scalac 9133fbd9] run int1|int2
-probe-expected-t1.jvm	fail	-	[scalac 9133fbd9] run int1|int2
-probe-expected-t13.check	fail	-	[scalac 15c4a070] run
-probe-expected-t13.interp	fail	-	[scalac 15c4a070] run 2
-probe-expected-t13.js	fail	-	[scalac 15c4a070] run 2
-probe-expected-t13.jvm	fail	-	[scalac 15c4a070] run 2
+probe-expected-t1.check	fail	-	[scalac 6ec2e265] run
+probe-expected-t1.interp	fail	-	[scalac 6ec2e265] run int1|int2
+probe-expected-t1.js	fail	-	[scalac 6ec2e265] run int1|int2
+probe-expected-t1.jvm	fail	-	[scalac 6ec2e265] run int1|int2
+probe-expected-t13.check	fail	-	[scalac c4c7a5f4] run
+probe-expected-t13.interp	fail	-	[scalac c4c7a5f4] run 2
+probe-expected-t13.js	fail	-	[scalac c4c7a5f4] run 2
+probe-expected-t13.jvm	fail	-	[scalac c4c7a5f4] run 2
 probe-expected-t14.check	fail	-	[scalac e586d551] refused 12:19: Found: Int => String | String
 probe-expected-t14.interp	fail	-	[scalac e586d551] refused 12:19: Found: Int => String | String
 probe-expected-t14.js	fail	-	[scalac e586d551] refused 12:19: Found: Int => String | String
@@ -1919,14 +1919,14 @@ probe-expected-t5.check	pass	-
 probe-expected-t5.interp	pass	-	
 probe-expected-t5.js	pass	-	
 probe-expected-t5.jvm	pass	-	
-probe-expected-t6.check	fail	-	[scalac c41d7bf7] run
-probe-expected-t6.interp	fail	-	[scalac c41d7bf7] run int1|int2
-probe-expected-t6.js	fail	-	[scalac c41d7bf7] run int1|int2
-probe-expected-t6.jvm	fail	-	[scalac c41d7bf7] run int1|int2
-probe-expected-t7.check	fail	-	[scalac 1a7e6a86] run
-probe-expected-t7.interp	fail	-	[scalac 1a7e6a86] run int1|int2
-probe-expected-t7.js	fail	-	[scalac 1a7e6a86] run int1|int2
-probe-expected-t7.jvm	fail	-	[scalac 1a7e6a86] run int1|int2
+probe-expected-t6.check	fail	-	[scalac bbc97c53] run
+probe-expected-t6.interp	fail	-	[scalac bbc97c53] run int1|int2
+probe-expected-t6.js	fail	-	[scalac bbc97c53] run int1|int2
+probe-expected-t6.jvm	fail	-	[scalac bbc97c53] run int1|int2
+probe-expected-t7.check	fail	-	[scalac 9d5825aa] run
+probe-expected-t7.interp	fail	-	[scalac 9d5825aa] run int1|int2
+probe-expected-t7.js	fail	-	[scalac 9d5825aa] run int1|int2
+probe-expected-t7.jvm	fail	-	[scalac 9d5825aa] run int1|int2
 probe-expected-t8.check	pass	-	
 probe-expected-t8.interp	fail	-	[scalac 474898bb] run undefined
 probe-expected-t8.js	fail	-	[scalac 474898bb] run undefined
@@ -1935,22 +1935,22 @@ probe-level-after-tparams-deep-e-any.check	pass	-
 probe-level-after-tparams-deep-e-any.interp	pass	-	
 probe-level-after-tparams-deep-e-any.js	pass	-	
 probe-level-after-tparams-deep-e-any.jvm	pass	-	
-probe-level-after-tparams-deep-e-param.check	fail	-	[scalac 83f6eb7a] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-deep-e-param.interp	fail	-	[scalac 83f6eb7a] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-deep-e-param.js	fail	-	[scalac 83f6eb7a] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-deep-e-param.jvm	fail	-	[scalac 83f6eb7a] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-deep-e-string.check	fail	-	[scalac 5a28116f] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-deep-e-string.interp	fail	-	[scalac 5a28116f] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-deep-e-string.js	fail	-	[scalac 5a28116f] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-deep-e-string.jvm	fail	-	[scalac 5a28116f] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-deep-e-param.check	fail	-	[scalac 58687ece] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-deep-e-param.interp	fail	-	[scalac 58687ece] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-deep-e-param.js	fail	-	[scalac 58687ece] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-deep-e-param.jvm	fail	-	[scalac 58687ece] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-deep-e-string.check	fail	-	[scalac b84630f4] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-deep-e-string.interp	fail	-	[scalac b84630f4] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-deep-e-string.js	fail	-	[scalac b84630f4] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-deep-e-string.jvm	fail	-	[scalac b84630f4] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-after-tparams-deep-e-tvar-later.check	fail	-	[scalac 7cc8a05a] refused 7:72: Found: Int => String | String
 probe-level-after-tparams-deep-e-tvar-later.interp	fail	-	[scalac 7cc8a05a] refused 7:72: Found: Int => String | String
 probe-level-after-tparams-deep-e-tvar-later.js	fail	-	[scalac 7cc8a05a] refused 7:72: Found: Int => String | String
 probe-level-after-tparams-deep-e-tvar-later.jvm	fail	-	[scalac 7cc8a05a] refused 7:72: Found: Int => String | String
-probe-level-after-tparams-deep-e-tvar.check	fail	-	[scalac c7953cf1] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-deep-e-tvar.interp	fail	-	[scalac c7953cf1] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-deep-e-tvar.js	fail	-	[scalac c7953cf1] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-deep-e-tvar.jvm	fail	-	[scalac c7953cf1] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-deep-e-tvar.check	fail	-	[scalac fcaa4488] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-deep-e-tvar.interp	fail	-	[scalac fcaa4488] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-deep-e-tvar.js	fail	-	[scalac fcaa4488] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-deep-e-tvar.jvm	fail	-	[scalac fcaa4488] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-after-tparams-deep-e-unit.check	pass	-	
 probe-level-after-tparams-deep-e-unit.interp	pass	-	
 probe-level-after-tparams-deep-e-unit.js	pass	-	
@@ -1991,22 +1991,22 @@ probe-level-after-tparams-sel-e-any.check	pass	-
 probe-level-after-tparams-sel-e-any.interp	pass	-	
 probe-level-after-tparams-sel-e-any.js	pass	-	
 probe-level-after-tparams-sel-e-any.jvm	pass	-	
-probe-level-after-tparams-sel-e-param.check	fail	-	[scalac ee0b24bd] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-sel-e-param.interp	fail	-	[scalac ee0b24bd] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-sel-e-param.js	fail	-	[scalac ee0b24bd] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-sel-e-param.jvm	fail	-	[scalac ee0b24bd] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-sel-e-string.check	fail	-	[scalac 224ed845] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-sel-e-string.interp	fail	-	[scalac 224ed845] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-sel-e-string.js	fail	-	[scalac 224ed845] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-sel-e-string.jvm	fail	-	[scalac 224ed845] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-sel-e-param.check	fail	-	[scalac 3d988113] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-sel-e-param.interp	fail	-	[scalac 3d988113] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-sel-e-param.js	fail	-	[scalac 3d988113] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-sel-e-param.jvm	fail	-	[scalac 3d988113] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-sel-e-string.check	fail	-	[scalac 4e311182] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-sel-e-string.interp	fail	-	[scalac 4e311182] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-sel-e-string.js	fail	-	[scalac 4e311182] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-sel-e-string.jvm	fail	-	[scalac 4e311182] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-after-tparams-sel-e-tvar-later.check	fail	-	[scalac d49bc797] refused 7:69: Found: Int => String | String
 probe-level-after-tparams-sel-e-tvar-later.interp	fail	-	[scalac d49bc797] refused 7:69: Found: Int => String | String
 probe-level-after-tparams-sel-e-tvar-later.js	fail	-	[scalac d49bc797] refused 7:69: Found: Int => String | String
 probe-level-after-tparams-sel-e-tvar-later.jvm	fail	-	[scalac d49bc797] refused 7:69: Found: Int => String | String
-probe-level-after-tparams-sel-e-tvar.check	fail	-	[scalac 5ca97ec0] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-sel-e-tvar.interp	fail	-	[scalac 5ca97ec0] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-sel-e-tvar.js	fail	-	[scalac 5ca97ec0] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-after-tparams-sel-e-tvar.jvm	fail	-	[scalac 5ca97ec0] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-sel-e-tvar.check	fail	-	[scalac 07f9cba8] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-sel-e-tvar.interp	fail	-	[scalac 07f9cba8] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-sel-e-tvar.js	fail	-	[scalac 07f9cba8] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-after-tparams-sel-e-tvar.jvm	fail	-	[scalac 07f9cba8] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-after-tparams-sel-e-unit.check	pass	-	
 probe-level-after-tparams-sel-e-unit.interp	pass	-	
 probe-level-after-tparams-sel-e-unit.js	pass	-	
@@ -2063,22 +2063,22 @@ probe-level-deep-fun-e-any.check	pass	-
 probe-level-deep-fun-e-any.interp	pass	-	
 probe-level-deep-fun-e-any.js	pass	-	
 probe-level-deep-fun-e-any.jvm	pass	-	
-probe-level-deep-fun-e-param.check	fail	-	[scalac 0adba3e0] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-fun-e-param.interp	fail	-	[scalac 0adba3e0] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-fun-e-param.js	fail	-	[scalac 0adba3e0] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-fun-e-param.jvm	fail	-	[scalac 0adba3e0] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-fun-e-string.check	fail	-	[scalac a2e4ec70] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-fun-e-string.interp	fail	-	[scalac a2e4ec70] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-fun-e-string.js	fail	-	[scalac a2e4ec70] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-fun-e-string.jvm	fail	-	[scalac a2e4ec70] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-fun-e-param.check	fail	-	[scalac dc79a121] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-fun-e-param.interp	fail	-	[scalac dc79a121] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-fun-e-param.js	fail	-	[scalac dc79a121] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-fun-e-param.jvm	fail	-	[scalac dc79a121] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-fun-e-string.check	fail	-	[scalac 14825baa] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-fun-e-string.interp	fail	-	[scalac 14825baa] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-fun-e-string.js	fail	-	[scalac 14825baa] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-fun-e-string.jvm	fail	-	[scalac 14825baa] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-deep-fun-e-tvar-later.check	fail	-	[scalac 7cc578b2] refused 7:72: Found: Int => String | String
 probe-level-deep-fun-e-tvar-later.interp	fail	-	[scalac 7cc578b2] refused 7:72: Found: Int => String | String
 probe-level-deep-fun-e-tvar-later.js	fail	-	[scalac 7cc578b2] refused 7:72: Found: Int => String | String
 probe-level-deep-fun-e-tvar-later.jvm	fail	-	[scalac 7cc578b2] refused 7:72: Found: Int => String | String
-probe-level-deep-fun-e-tvar.check	fail	-	[scalac d005927a] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-fun-e-tvar.interp	fail	-	[scalac d005927a] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-fun-e-tvar.js	fail	-	[scalac d005927a] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-fun-e-tvar.jvm	fail	-	[scalac d005927a] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-fun-e-tvar.check	fail	-	[scalac 26ba8a63] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-fun-e-tvar.interp	fail	-	[scalac 26ba8a63] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-fun-e-tvar.js	fail	-	[scalac 26ba8a63] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-fun-e-tvar.jvm	fail	-	[scalac 26ba8a63] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-deep-fun-e-unit.check	pass	-	
 probe-level-deep-fun-e-unit.interp	pass	-	
 probe-level-deep-fun-e-unit.js	pass	-	
@@ -2091,22 +2091,22 @@ probe-level-deep-sel-e-any.check	pass	-
 probe-level-deep-sel-e-any.interp	pass	-	
 probe-level-deep-sel-e-any.js	pass	-	
 probe-level-deep-sel-e-any.jvm	pass	-	
-probe-level-deep-sel-e-param.check	fail	-	[scalac ce31d4b2] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-sel-e-param.interp	fail	-	[scalac ce31d4b2] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-sel-e-param.js	fail	-	[scalac ce31d4b2] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-sel-e-param.jvm	fail	-	[scalac ce31d4b2] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-sel-e-string.check	fail	-	[scalac cb4ac6d2] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-sel-e-string.interp	fail	-	[scalac cb4ac6d2] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-sel-e-string.js	fail	-	[scalac cb4ac6d2] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-sel-e-string.jvm	fail	-	[scalac cb4ac6d2] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-sel-e-param.check	fail	-	[scalac bd3a4b45] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-sel-e-param.interp	fail	-	[scalac bd3a4b45] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-sel-e-param.js	fail	-	[scalac bd3a4b45] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-sel-e-param.jvm	fail	-	[scalac bd3a4b45] refused 7:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-sel-e-string.check	fail	-	[scalac 6f6d5f71] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-sel-e-string.interp	fail	-	[scalac 6f6d5f71] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-sel-e-string.js	fail	-	[scalac 6f6d5f71] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-sel-e-string.jvm	fail	-	[scalac 6f6d5f71] refused 6:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-deep-sel-e-tvar-later.check	fail	-	[scalac 40bafa88] refused 7:69: Found: Int => String | String
 probe-level-deep-sel-e-tvar-later.interp	fail	-	[scalac 40bafa88] refused 7:69: Found: Int => String | String
 probe-level-deep-sel-e-tvar-later.js	fail	-	[scalac 40bafa88] refused 7:69: Found: Int => String | String
 probe-level-deep-sel-e-tvar-later.jvm	fail	-	[scalac 40bafa88] refused 7:69: Found: Int => String | String
-probe-level-deep-sel-e-tvar.check	fail	-	[scalac 600284c4] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-sel-e-tvar.interp	fail	-	[scalac 600284c4] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-sel-e-tvar.js	fail	-	[scalac 600284c4] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-deep-sel-e-tvar.jvm	fail	-	[scalac 600284c4] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-sel-e-tvar.check	fail	-	[scalac 2dfe4b32] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-sel-e-tvar.interp	fail	-	[scalac 2dfe4b32] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-sel-e-tvar.js	fail	-	[scalac 2dfe4b32] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-deep-sel-e-tvar.jvm	fail	-	[scalac 2dfe4b32] refused 7:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-deep-sel-e-unit.check	pass	-	
 probe-level-deep-sel-e-unit.interp	pass	-	
 probe-level-deep-sel-e-unit.js	pass	-	
@@ -2179,22 +2179,22 @@ probe-level-infix-deep-e-any.check	pass	-
 probe-level-infix-deep-e-any.interp	pass	-	
 probe-level-infix-deep-e-any.js	pass	-	
 probe-level-infix-deep-e-any.jvm	pass	-	
-probe-level-infix-deep-e-param.check	fail	-	[scalac ef61453e] refused 7:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-infix-deep-e-param.interp	fail	-	[scalac ef61453e] refused 7:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-infix-deep-e-param.js	fail	-	[scalac ef61453e] refused 7:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-infix-deep-e-param.jvm	fail	-	[scalac ef61453e] refused 7:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-infix-deep-e-string.check	fail	-	[scalac dec32aad] refused 6:45: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-infix-deep-e-string.interp	fail	-	[scalac dec32aad] refused 6:45: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-infix-deep-e-string.js	fail	-	[scalac dec32aad] refused 6:45: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-infix-deep-e-string.jvm	fail	-	[scalac dec32aad] refused 6:45: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-infix-deep-e-param.check	fail	-	[scalac a5eb4102] refused 7:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-infix-deep-e-param.interp	fail	-	[scalac a5eb4102] refused 7:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-infix-deep-e-param.js	fail	-	[scalac a5eb4102] refused 7:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-infix-deep-e-param.jvm	fail	-	[scalac a5eb4102] refused 7:42: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-infix-deep-e-string.check	fail	-	[scalac 9c483bd7] refused 6:45: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-infix-deep-e-string.interp	fail	-	[scalac 9c483bd7] refused 6:45: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-infix-deep-e-string.js	fail	-	[scalac 9c483bd7] refused 6:45: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-infix-deep-e-string.jvm	fail	-	[scalac 9c483bd7] refused 6:45: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-infix-deep-e-tvar-later.check	fail	-	[scalac bf30cd72] refused 7:71: Found: Int => String | String
 probe-level-infix-deep-e-tvar-later.interp	fail	-	[scalac bf30cd72] refused 7:71: Found: Int => String | String
 probe-level-infix-deep-e-tvar-later.js	fail	-	[scalac bf30cd72] refused 7:71: Found: Int => String | String
 probe-level-infix-deep-e-tvar-later.jvm	fail	-	[scalac bf30cd72] refused 7:71: Found: Int => String | String
-probe-level-infix-deep-e-tvar.check	fail	-	[scalac 87334442] refused 7:49: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-infix-deep-e-tvar.interp	fail	-	[scalac 87334442] refused 7:49: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-infix-deep-e-tvar.js	fail	-	[scalac 87334442] refused 7:49: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-infix-deep-e-tvar.jvm	fail	-	[scalac 87334442] refused 7:49: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-infix-deep-e-tvar.check	fail	-	[scalac 425b3b5d] refused 7:49: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-infix-deep-e-tvar.interp	fail	-	[scalac 425b3b5d] refused 7:49: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-infix-deep-e-tvar.js	fail	-	[scalac 425b3b5d] refused 7:49: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-infix-deep-e-tvar.jvm	fail	-	[scalac 425b3b5d] refused 7:49: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-infix-deep-e-unit.check	pass	-	
 probe-level-infix-deep-e-unit.interp	pass	-	
 probe-level-infix-deep-e-unit.js	pass	-	
@@ -2211,30 +2211,30 @@ probe-level-open-long.check	fail	-	[scalac 3a3780bf] refused 6:33: ambiguous giv
 probe-level-open-long.interp	fail	-	[scalac 3a3780bf] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-open-long.js	fail	-	[scalac 3a3780bf] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-open-long.jvm	fail	-	[scalac 3a3780bf] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-open-sel.check	fail	-	[scalac b8ef7443] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-open-sel.interp	fail	-	[scalac b8ef7443] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-open-sel.js	fail	-	[scalac b8ef7443] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-open-sel.jvm	fail	-	[scalac b8ef7443] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-open-sel.check	fail	-	[scalac 1d959973] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-open-sel.interp	fail	-	[scalac 1d959973] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-open-sel.js	fail	-	[scalac 1d959973] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-open-sel.jvm	fail	-	[scalac 1d959973] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-overloaded-sel-e-any.check	pass	-	
 probe-level-overloaded-sel-e-any.interp	pass	-	
 probe-level-overloaded-sel-e-any.js	pass	-	
 probe-level-overloaded-sel-e-any.jvm	pass	-	
-probe-level-overloaded-sel-e-param.check	fail	-	[scalac 14f91080] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-overloaded-sel-e-param.interp	fail	-	[scalac 14f91080] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-overloaded-sel-e-param.js	fail	-	[scalac 14f91080] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-overloaded-sel-e-param.jvm	fail	-	[scalac 14f91080] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-overloaded-sel-e-string.check	fail	-	[scalac b8669320] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-overloaded-sel-e-string.interp	fail	-	[scalac b8669320] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-overloaded-sel-e-string.js	fail	-	[scalac b8669320] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-overloaded-sel-e-string.jvm	fail	-	[scalac b8669320] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-overloaded-sel-e-param.check	fail	-	[scalac 40c103c1] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-overloaded-sel-e-param.interp	fail	-	[scalac 40c103c1] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-overloaded-sel-e-param.js	fail	-	[scalac 40c103c1] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-overloaded-sel-e-param.jvm	fail	-	[scalac 40c103c1] refused 8:41: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-overloaded-sel-e-string.check	fail	-	[scalac 57c07087] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-overloaded-sel-e-string.interp	fail	-	[scalac 57c07087] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-overloaded-sel-e-string.js	fail	-	[scalac 57c07087] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-overloaded-sel-e-string.jvm	fail	-	[scalac 57c07087] refused 7:44: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-overloaded-sel-e-tvar-later.check	fail	-	[scalac 647a46a7] refused 8:69: Found: Int => String | String
 probe-level-overloaded-sel-e-tvar-later.interp	fail	-	[scalac 647a46a7] refused 8:69: Found: Int => String | String
 probe-level-overloaded-sel-e-tvar-later.js	fail	-	[scalac 647a46a7] refused 8:69: Found: Int => String | String
 probe-level-overloaded-sel-e-tvar-later.jvm	fail	-	[scalac 647a46a7] refused 8:69: Found: Int => String | String
-probe-level-overloaded-sel-e-tvar.check	fail	-	[scalac 245a8f4f] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-overloaded-sel-e-tvar.interp	fail	-	[scalac 245a8f4f] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-overloaded-sel-e-tvar.js	fail	-	[scalac 245a8f4f] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-overloaded-sel-e-tvar.jvm	fail	-	[scalac 245a8f4f] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-overloaded-sel-e-tvar.check	fail	-	[scalac 2a43a53c] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-overloaded-sel-e-tvar.interp	fail	-	[scalac 2a43a53c] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-overloaded-sel-e-tvar.js	fail	-	[scalac 2a43a53c] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-overloaded-sel-e-tvar.jvm	fail	-	[scalac 2a43a53c] refused 8:48: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-overloaded-sel-e-unit.check	pass	-	
 probe-level-overloaded-sel-e-unit.interp	pass	-	
 probe-level-overloaded-sel-e-unit.js	pass	-	
@@ -2243,10 +2243,10 @@ probe-level-overloaded-sel.check	pass	-
 probe-level-overloaded-sel.interp	pass	-	
 probe-level-overloaded-sel.js	pass	-	
 probe-level-overloaded-sel.jvm	pass	-	
-probe-level-own-tparams.check	fail	-	[scalac 46bebfb8] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-own-tparams.interp	fail	-	[scalac 46bebfb8] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-own-tparams.js	fail	-	[scalac 46bebfb8] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-probe-level-own-tparams.jvm	fail	-	[scalac 46bebfb8] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-own-tparams.check	fail	-	[scalac 9d4ffeba] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-own-tparams.interp	fail	-	[scalac 9d4ffeba] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-own-tparams.js	fail	-	[scalac 9d4ffeba] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
+probe-level-own-tparams.jvm	fail	-	[scalac 9d4ffeba] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-repeated-later.check	fail	-	[scalac 56c572e3] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-repeated-later.interp	fail	-	[scalac 56c572e3] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 probe-level-repeated-later.js	fail	-	[scalac 56c572e3] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
@@ -2331,22 +2331,22 @@ probe-p07-ordering.check	pass	-
 probe-p07-ordering.interp	pass	-	
 probe-p07-ordering.js	pass	-	
 probe-p07-ordering.jvm	pass	-	
-probe-q01-mirror.check	fail	-	[scalac 4ca34d47] run
-probe-q01-mirror.interp	fail	-	[scalac 4ca34d47] run 1
-probe-q01-mirror.js	fail	-	[scalac 4ca34d47] run 1
-probe-q01-mirror.jvm	fail	-	[scalac 4ca34d47] run 1
-probe-q03-no-later.check	fail	-	[scalac c43b1695] run
-probe-q03-no-later.interp	fail	-	[scalac c43b1695] run int1
-probe-q03-no-later.js	fail	-	[scalac c43b1695] run int1
-probe-q03-no-later.jvm	fail	-	[scalac c43b1695] run int1
+probe-q01-mirror.check	fail	-	[scalac 91bde68d] run
+probe-q01-mirror.interp	fail	-	[scalac 91bde68d] run 1
+probe-q01-mirror.js	fail	-	[scalac 91bde68d] run 1
+probe-q01-mirror.jvm	fail	-	[scalac 91bde68d] run 1
+probe-q03-no-later.check	fail	-	[scalac ae659372] run
+probe-q03-no-later.interp	fail	-	[scalac ae659372] run int1
+probe-q03-no-later.js	fail	-	[scalac ae659372] run int1
+probe-q03-no-later.jvm	fail	-	[scalac ae659372] run int1
 probe-q13-direct.check	pass	-	
 probe-q13-direct.interp	pass	-	
 probe-q13-direct.js	pass	-	
 probe-q13-direct.jvm	pass	-	
-probe-r01-notdefined.check	fail	-	[scalac 6f706518] run
-probe-r01-notdefined.interp	fail	-	[scalac 6f706518] run b1-
-probe-r01-notdefined.js	fail	-	[scalac 6f706518] run b1-
-probe-r01-notdefined.jvm	fail	-	[scalac 6f706518] run b1-
+probe-r01-notdefined.check	fail	-	[scalac 11f832df] run
+probe-r01-notdefined.interp	fail	-	[scalac 11f832df] run b1-
+probe-r01-notdefined.js	fail	-	[scalac 11f832df] run b1-
+probe-r01-notdefined.jvm	fail	-	[scalac 11f832df] run b1-
 probe-r02-two-lists.check	pass	-	
 probe-r02-two-lists.interp	pass	-	
 probe-r02-two-lists.js	pass	-	
@@ -2363,10 +2363,10 @@ probe-review-default-nested-given.check	fail	-	[scalac bd020802] refused 8:35: a
 probe-review-default-nested-given.interp	fail	-	[scalac bd020802] refused 8:35: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String
 probe-review-default-nested-given.js	fail	-	[scalac bd020802] refused 8:35: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String
 probe-review-default-nested-given.jvm	fail	-	[scalac bd020802] refused 8:35: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String
-probe-shsep.check	fail	-	[scalac e43d794e] run
-probe-shsep.interp	fail	-	[scalac e43d794e] run int1-
-probe-shsep.js	fail	-	[scalac e43d794e] run int1-
-probe-shsep.jvm	fail	-	[scalac e43d794e] run int1-
+probe-shsep.check	fail	-	[scalac 8e2ce028] run
+probe-shsep.interp	fail	-	[scalac 8e2ce028] run int1-
+probe-shsep.js	fail	-	[scalac 8e2ce028] run int1-
+probe-shsep.jvm	fail	-	[scalac 8e2ce028] run int1-
 u-amb-none-between.check	pass	-	
 u-amb-none-between.interp	pass	-	
 u-amb-none-between.js	pass	-	
@@ -2379,10 +2379,10 @@ u-amb-none-ordinary.check	fail	-	[scalac 498a04f8] refused 6:33: ambiguous given
 u-amb-none-ordinary.interp	fail	-	[scalac 498a04f8] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 u-amb-none-ordinary.js	fail	-	[scalac 498a04f8] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 u-amb-none-ordinary.jvm	fail	-	[scalac 498a04f8] refused 6:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-u-amb-none-sel.check	fail	-	[scalac 45a7b5e6] run
-u-amb-none-sel.interp	fail	-	[scalac 45a7b5e6] run int1
-u-amb-none-sel.js	fail	-	[scalac 45a7b5e6] run int1
-u-amb-none-sel.jvm	fail	-	[scalac 45a7b5e6] run int1
+u-amb-none-sel.check	fail	-	[scalac 55a9a685] run
+u-amb-none-sel.interp	fail	-	[scalac 55a9a685] run int1
+u-amb-none-sel.js	fail	-	[scalac 55a9a685] run int1
+u-amb-none-sel.jvm	fail	-	[scalac 55a9a685] run int1
 u-amb-other-between.check	fail	-	[scalac b98687a7] refused 6:38: Found: "-"
 u-amb-other-between.interp	fail	-	[scalac b98687a7] refused 6:38: Found: "-"
 u-amb-other-between.js	fail	-	[scalac b98687a7] refused 6:38: Found: "-"
@@ -2395,10 +2395,10 @@ u-amb-other-ordinary.check	fail	-	[scalac 2cea98bd] refused 6:35: Found: 1
 u-amb-other-ordinary.interp	fail	-	[scalac 2cea98bd] refused 6:35: Found: 1
 u-amb-other-ordinary.js	fail	-	[scalac 2cea98bd] refused 6:35: Found: 1
 u-amb-other-ordinary.jvm	fail	-	[scalac 2cea98bd] refused 6:35: Found: 1
-u-amb-other-sel.check	fail	-	[scalac 5599239f] refused 6:37: Found: "-"
-u-amb-other-sel.interp	fail	-	[scalac 5599239f] refused 6:37: Found: "-"
-u-amb-other-sel.js	fail	-	[scalac 5599239f] refused 6:37: Found: "-"
-u-amb-other-sel.jvm	fail	-	[scalac 5599239f] refused 6:37: Found: "-"
+u-amb-other-sel.check	fail	-	[scalac 3ff3ce3d] refused 6:37: Found: "-"
+u-amb-other-sel.interp	fail	-	[scalac 3ff3ce3d] refused 6:37: Found: "-"
+u-amb-other-sel.js	fail	-	[scalac 3ff3ce3d] refused 6:37: Found: "-"
+u-amb-other-sel.jvm	fail	-	[scalac 3ff3ce3d] refused 6:37: Found: "-"
 u-amb-right-between.check	pass	-	
 u-amb-right-between.interp	pass	-	
 u-amb-right-between.js	pass	-	
@@ -2443,10 +2443,10 @@ u-dflt-none-ordinary.check	fail	-	[scalac 678f5dcf] refused 7:33: ambiguous give
 u-dflt-none-ordinary.interp	fail	-	[scalac 678f5dcf] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 u-dflt-none-ordinary.js	fail	-	[scalac 678f5dcf] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
 u-dflt-none-ordinary.jvm	fail	-	[scalac 678f5dcf] refused 7:33: ambiguous given instances for Sh[<error>]: given_Sh_Int, given_Sh_String, given_Sh_Long
-u-dflt-none-sel.check	fail	-	[scalac 640352fb] run
-u-dflt-none-sel.interp	fail	-	[scalac 640352fb] run int1
-u-dflt-none-sel.js	fail	-	[scalac 640352fb] run int1
-u-dflt-none-sel.jvm	fail	-	[scalac 640352fb] run int1
+u-dflt-none-sel.check	fail	-	[scalac 6d723806] run
+u-dflt-none-sel.interp	fail	-	[scalac 6d723806] run int1
+u-dflt-none-sel.js	fail	-	[scalac 6d723806] run int1
+u-dflt-none-sel.jvm	fail	-	[scalac 6d723806] run int1
 u-dflt-other-between.check	fail	-	[scalac 704bcd27] refused 7:38: Found: "-"
 u-dflt-other-between.interp	fail	-	[scalac 704bcd27] refused 7:38: Found: "-"
 u-dflt-other-between.js	fail	-	[scalac 704bcd27] refused 7:38: Found: "-"
@@ -2459,10 +2459,10 @@ u-dflt-other-ordinary.check	fail	-	[scalac a73e0596] refused 7:35: Found: 1
 u-dflt-other-ordinary.interp	fail	-	[scalac a73e0596] refused 7:35: Found: 1
 u-dflt-other-ordinary.js	fail	-	[scalac a73e0596] refused 7:35: Found: 1
 u-dflt-other-ordinary.jvm	fail	-	[scalac a73e0596] refused 7:35: Found: 1
-u-dflt-other-sel.check	fail	-	[scalac b690eb30] refused 7:37: Found: "-"
-u-dflt-other-sel.interp	fail	-	[scalac b690eb30] refused 7:37: Found: "-"
-u-dflt-other-sel.js	fail	-	[scalac b690eb30] refused 7:37: Found: "-"
-u-dflt-other-sel.jvm	fail	-	[scalac b690eb30] refused 7:37: Found: "-"
+u-dflt-other-sel.check	fail	-	[scalac 10e73b45] refused 7:37: Found: "-"
+u-dflt-other-sel.interp	fail	-	[scalac 10e73b45] refused 7:37: Found: "-"
+u-dflt-other-sel.js	fail	-	[scalac 10e73b45] refused 7:37: Found: "-"
+u-dflt-other-sel.jvm	fail	-	[scalac 10e73b45] refused 7:37: Found: "-"
 u-dflt-right-between.check	pass	-	
 u-dflt-right-between.interp	pass	-	
 u-dflt-right-between.js	pass	-	
@@ -2571,10 +2571,10 @@ u-undef-none-ordinary.check	fail	-	[scalac dd01bcb8] refused 5:33: No given inst
 u-undef-none-ordinary.interp	fail	-	[scalac dd01bcb8] refused 5:33: No given instance of type Sh[T] was found for parameter s of method f0
 u-undef-none-ordinary.js	fail	-	[scalac dd01bcb8] refused 5:33: No given instance of type Sh[T] was found for parameter s of method f0
 u-undef-none-ordinary.jvm	fail	-	[scalac dd01bcb8] refused 5:33: No given instance of type Sh[T] was found for parameter s of method f0
-u-undef-none-sel.check	fail	-	[scalac a8866608] run
-u-undef-none-sel.interp	fail	-	[scalac a8866608] run b1
-u-undef-none-sel.js	fail	-	[scalac a8866608] run b1
-u-undef-none-sel.jvm	fail	-	[scalac a8866608] run b1
+u-undef-none-sel.check	fail	-	[scalac 038141d4] run
+u-undef-none-sel.interp	fail	-	[scalac 038141d4] run b1
+u-undef-none-sel.js	fail	-	[scalac 038141d4] run b1
+u-undef-none-sel.jvm	fail	-	[scalac 038141d4] run b1
 u-undef-other-between.check	fail	-	[scalac 396746b5] refused 5:41: Found: 3
 u-undef-other-between.interp	fail	-	[scalac 396746b5] refused 5:41: Found: 3
 u-undef-other-between.js	fail	-	[scalac 396746b5] refused 5:41: Found: 3
@@ -2587,10 +2587,10 @@ u-undef-other-ordinary.check	fail	-	[scalac cb0f24ac] refused 5:33: No given ins
 u-undef-other-ordinary.interp	fail	-	[scalac cb0f24ac] refused 5:33: No given instance of type Sh[T] was found for parameter s of method f
 u-undef-other-ordinary.js	fail	-	[scalac cb0f24ac] refused 5:33: No given instance of type Sh[T] was found for parameter s of method f
 u-undef-other-ordinary.jvm	fail	-	[scalac cb0f24ac] refused 5:33: No given instance of type Sh[T] was found for parameter s of method f
-u-undef-other-sel.check	fail	-	[scalac 24bb1935] refused 5:40: Found: 3
-u-undef-other-sel.interp	fail	-	[scalac 24bb1935] refused 5:40: Found: 3
-u-undef-other-sel.js	fail	-	[scalac 24bb1935] refused 5:40: Found: 3
-u-undef-other-sel.jvm	fail	-	[scalac 24bb1935] refused 5:40: Found: 3
+u-undef-other-sel.check	fail	-	[scalac 47f8ddae] refused 5:40: Found: 3
+u-undef-other-sel.interp	fail	-	[scalac 47f8ddae] refused 5:40: Found: 3
+u-undef-other-sel.js	fail	-	[scalac 47f8ddae] refused 5:40: Found: 3
+u-undef-other-sel.jvm	fail	-	[scalac 47f8ddae] refused 5:40: Found: 3
 u-undef-right-between.check	pass	-	
 u-undef-right-between.interp	pass	-	
 u-undef-right-between.js	pass	-	
@@ -2603,7 +2603,7 @@ u-undef-right-ordinary.check	pass	-
 u-undef-right-ordinary.interp	pass	-	
 u-undef-right-ordinary.js	pass	-	
 u-undef-right-ordinary.jvm	pass	-	
-u-undef-right-sel.check	fail	-	[scalac c1450d01] run
-u-undef-right-sel.interp	fail	-	[scalac c1450d01] run b1|b2
-u-undef-right-sel.js	fail	-	[scalac c1450d01] run b1|b2
-u-undef-right-sel.jvm	fail	-	[scalac c1450d01] run b1|b2
+u-undef-right-sel.check	fail	-	[scalac 31053174] run
+u-undef-right-sel.interp	fail	-	[scalac 31053174] run b1|b2
+u-undef-right-sel.js	fail	-	[scalac 31053174] run b1|b2
+u-undef-right-sel.jvm	fail	-	[scalac 31053174] run b1|b2
