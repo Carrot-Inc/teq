@@ -54,8 +54,13 @@ check ".github/workflows/gate.yml: cs and scala-cli by bench/actions/tools.sh in
 check "bench/actions/tools.sh: scala-cli at the image's version and digest (bench/actions/toolchain.sh)" \
   "$(sed -n 's/^scala_cli_version=//p; s/^scala_cli_sha256=//p' bench/actions/tools.sh | tr '\n' ' ')" \
   "$(sed -n 's/^scala_cli_version=//p' bench/actions/toolchain.sh) $(sed -n 's/^ *scala_cli_arch=x86_64 scala_cli_sha256=\([0-9a-f]\{64\}\).*/\1/p' bench/actions/toolchain.sh) "
+# actionlint over the workflows. On a hosted run (GITHUB_ACTIONS) the group installs it (.github/workflows/gate.yml, its
+# archive held to a pinned digest), so there a missing actionlint fails by name: the one place it must not be skipped
+# is where the workflows themselves run; elsewhere a machine without it says so.
 if command -v actionlint > /dev/null; then
   check "actionlint" "$(timeout 120 actionlint .github/workflows/release.yml .github/workflows/ship-image.yml .github/workflows/gate.yml .github/workflows/native-assets.yml 2>&1)" ""
+elif [ -n "${GITHUB_ACTIONS:-}" ]; then
+  check "actionlint: installed on a hosted run, where the workflows run" "not installed" "installed"
 else
   echo "skip actionlint: not installed"
 fi
@@ -1655,8 +1660,10 @@ chmod +x "$work/teq-standin"
 cache=$work/cache-identity
 mkdir -p "$cache/https/repo1.maven.org/maven2/org/scala-lang/scala-library/3.8.4"
 python3 -c 'import zipfile, sys; zipfile.ZipFile(sys.argv[1], "w").writestr("scala/Predef.class", "p")' "$cache/https/repo1.maven.org/maven2/org/scala-lang/scala-library/3.8.4/scala-library-3.8.4.jar"
-plain=$(cd tests/cases && for f in *.scala; do grep -q '^// jars:' "$f" || echo "${f%.scala}"; done | head -3 | tr '\n' '|')
-err=$(ls tests/errors/*.scala | head -2 | sed 's|.*/||; s|\.scala$||; s|^|errors-|' | tr '\n' '|')
+# the first lines taken by a reader that reads to the end (sed -n), never by one that closes the pipe on its writer: a
+# runner that ignores SIGPIPE reports every write after the close
+plain=$(cd tests/cases && for f in *.scala; do grep -q '^// jars:' "$f" || echo "${f%.scala}"; done | sed -n '1,3p' | tr '\n' '|')
+err=$(ls tests/errors/*.scala | sed -n '1,2p' | sed 's|.*/||; s|\.scala$||; s|^|errors-|' | tr '\n' '|')
 export IDENTITY_PROGRAMS="${plain}${err%|}"
 identity() { COURSIER_CACHE=$cache JOBS=4 timeout 300 tests/support/identity.sh "$@" > "$work/identity.out" 2>&1; }
 identity --produce "$work/teq-standin" "$work/bundle"
@@ -1680,7 +1687,7 @@ sed -i 's/^commit .*/commit 0000000000000000000000000000000000000000/' "$work/bu
 identity --compare "$work/bundle-bad" "$work/teq-standin" "$work/cmp5"
 check "identity --compare of another commit's bundle" "$?" 1
 rm -rf -- "$work/bundle-bad" && cp -a "$work/bundle" "$work/bundle-bad"
-echo tampered >> "$work/bundle-bad/$(sed -n 's/^jar \([^ ]*\) .*/\1/p' "$work/bundle-bad/identity.txt" | head -1)"
+echo tampered >> "$work/bundle-bad/$(sed -n 's/^jar \([^ ]*\) .*/\1/p' "$work/bundle-bad/identity.txt" | sed -n '1p')"
 identity --compare "$work/bundle-bad" "$work/teq-standin" "$work/cmp6"
 check "identity --compare with a jar not the bundle's" "$?" 1
 rm -rf -- "$work/bundle-bad" && cp -a "$work/bundle" "$work/bundle-bad"
@@ -1696,7 +1703,9 @@ check "identity --produce with a run that died" "$?" 1
 # The canaries and the lists across machines: the canary, the first plain program the JavaScript suite's passing list
 # passes, built into the bundle; a reference failing every build, or the canary alone, makes no bundle; one failing a
 # program the list passes makes none, naming it.
-canary=$(awk -F'\t' '$2 == "pass" { print $1 }' tests/board/suites/cases.tsv | LC_ALL=C sort | while read -r n; do [ -f "tests/cases/$n.scala" ] && ! grep -q -E '^// (jars|os):' "tests/cases/$n.scala" && { echo "$n"; break; }; done)
+# the passing cases sorted into a file first: a loop that stops at its first find closes the pipe on its writer
+awk -F'\t' '$2 == "pass" { print $1 }' tests/board/suites/cases.tsv | LC_ALL=C sort > "$work/passing-cases.txt"
+canary=$(while read -r n; do [ -f "tests/cases/$n.scala" ] && ! grep -q -E '^// (jars|os):' "tests/cases/$n.scala" && { echo "$n"; break; }; done < "$work/passing-cases.txt")
 passing=$(tr '|' '\n' <<< "$plain" | while read -r n; do [ "$n" != "$canary" ] && grep -q -x "$(printf '%s\tpass\t.*' "$n")" tests/board/suites/cases.tsv && { echo "$n"; break; }; done)
 check "identity: a plain program the list passes beside the canary" "$([ -n "$canary" ] && [ -n "$passing" ] && echo yes)" yes
 check "identity --produce: the canary's record in the bundle" "$(tail -1 "$work/bundle/canary/js/$canary/log.cmp" 2> /dev/null)" "exit 0"
@@ -1733,7 +1742,7 @@ has "identity --produce: says so" "$work/identity.out" "not built from this chec
 STANDIN_KILL_WORKER=$(cut -d'|' -f2 <<< "$plain") identity --compare "$work/bundle" "$work/teq-standin" "$work/cmp10"
 check "identity --compare with a worker lost" "$?" 1
 has "identity --compare: the program left without a result" "$work/identity.out" "no result"
-withjars=$(cd tests/cases && grep -l '^// jars: ' ./*.scala | head -1 | sed 's|^\./||; s|\.scala$||')
+withjars=$(cd tests/cases && grep -l '^// jars: ' ./*.scala | sed -n '1p' | sed 's|^\./||; s|\.scala$||')
 IDENTITY_PROGRAMS=$withjars identity --produce "$work/teq-standin" "$work/bundle-jars"
 check "identity --produce without a program's jars" "$?" 1
 has "identity --produce: the missing jars named" "$work/identity.out" "missing js $withjars:"
@@ -2073,7 +2082,10 @@ check "ship-profiles take: the products in the carry, each record naming its sou
 # The profiles job, in a tree of the scripts whose bench/pgo.sh stands in for the stale build (STUB_STALE its exit).
 pj=$work/pjob
 mkdir -p "$pj/bench/actions"
-cp bench/actions/profiles.sh "$pj/bench/actions/" && cp bench/ship-profiles.sh bench/ship-manifest.sh bench/ship-release.sh "$pj/bench/"
+# The tree's toolchain pin with them: profiles.sh reads the toolchain from rustc where it stands, and outside a pinned
+# tree rustup answers with the machine's default, which on a hosted runner is not the pin.
+cp bench/actions/profiles.sh "$pj/bench/actions/" && cp bench/ship-profiles.sh bench/ship-manifest.sh bench/ship-release.sh "$pj/bench/" &&
+  cp rust-toolchain.toml "$pj/"
 printf '#!/bin/bash\ncd "$(dirname "$0")/.." && mkdir -p target/pgo/ship && echo "stale 3 of the 200 hottest functions changed, 10 allowed" > target/pgo/ship/stale.txt\nexit ${STUB_STALE:-0}\n' > "$pj/bench/pgo.sh"
 chmod +x "$pj/bench/pgo.sh"
 # The stand-in gh alone before the real tools: the image's rustc names the compiler.

@@ -285,6 +285,7 @@ jobs:
             suites: release-actions
             minutes: 25
             git: true
+            actionlint: true
           - group: release-scripts
             suites: release-scripts
             minutes: 25
@@ -322,6 +323,17 @@ jobs:
           line=$(utf8)
           [ -n "$line" ] || { echo "::error::en_US.UTF-8 is not among the locales after locale-gen"; exit 1; }
           echo "locale -a: $line"
+      # actionlint for the release workflows' checks, the version the pool's machines run, its archive held to its pinned
+      # digest before it is unpacked: the suite fails by name where a hosted run lacks it.
+      - if: matrix.actionlint
+        run: |
+          v=1.7.12 sha=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+          f=actionlint_${v}_linux_amd64.tar.gz
+          timeout 300 curl -fsSL --retry 3 -o "$RUNNER_TEMP/$f" "https://github.com/rhysd/actionlint/releases/download/v$v/$f"
+          echo "$sha  $RUNNER_TEMP/$f" | sha256sum -c - || { echo "::error::actionlint $v's archive is not its pinned digest"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/actionlint" && tar -xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP/actionlint" actionlint
+          echo "$RUNNER_TEMP/actionlint" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/actionlint/actionlint" -version | sed -n 1p
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 22
