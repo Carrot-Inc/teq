@@ -265,6 +265,7 @@ machine=(
   "members ./tests/members/run.sh"
   "ref-form ./tests/ref-form.sh --workers 8"
   "constant-val-reads ./tests/support/constant-val-reads.sh --check"
+  "reporter-contract ./tests/support/reporter-contract.sh --check"
   "super-accessors ./tests/super-accessors/run.sh --sample"
   "library-vals ./tests/library-vals/run.sh"
   "box-ancestry ./tests/support/box-ancestry.sh --check"

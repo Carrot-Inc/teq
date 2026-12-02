@@ -137,6 +137,12 @@ numeric-operators 2
 constant-val-reads 77
 constant-val-reads@16 16
 constant-val-reads@guest -1
+# measured: reporter-contract's --check on this host's sixteen CPUs, two runs at a load of 18 to 20 (8.1 and 7.1 s),
+# rounded up; the eight row by the kinds' ratio qualified-super's row uses (1.63), rounded up, until a gate measures
+# it; off the guest kind until measured there
+reporter-contract 15
+reporter-contract@16 9
+reporter-contract@guest -1
 inline-placeholder@16 10
 # measured: java-enum-table's --check on a sixteen-CPU host at a load of about 103, two runs, 47 and 30 s; the eight
 # row by the kinds' ratio qualified-super's row uses (1.63 over the agent host), rounded up, until a gate measures it

@@ -1,0 +1,6 @@
+# file	function	what (a decider, reader or consumer no callee of deciders.tsv catches)
+src/main.rs	answer_diagnostics	the analysis answer re-decides and sorts by file and offset
+src/watch.rs	render_check_one	the session's answer sorted by file and offset again
+src/main.rs	run_interp	the interpreter's path reads raw records
+src/typer/resolve.rs	set_deferred_mirror_parent	a count delta over raw records
+src/typer/loader/mod.rs	load_everything	a count delta over raw records

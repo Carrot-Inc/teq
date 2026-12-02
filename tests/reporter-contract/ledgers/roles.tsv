@@ -1,0 +1,25 @@
+# callee (deciders.tsv)	role	deleted or contracted in
+report_from	the decision at the build's end (sorts, flags, places, policy)	step 4 for adopted records; the outside-domain path's parts with each moved check (step 5)
+report_diags	the one-shot answer's call of report_from	step 4
+report_new_diags	later reports seeded from raw earlier records	step 4
+render_shown	presentation sorted by file and offset	step 4
+render_ranked	presentation by file rank	step 4
+presented_from	flag filters and the hole	step 5, per moved check
+hidden_inlined	inlined errors hidden by inlined place	step 4, with step 2's span facts
+typer_failed	the raw gate of the inlining phase and later reports	step 5, with PostTyper's and Inlining's moves
+typing_failed	inlining.rs's own raw gate	step 5
+attempt_told_error	a fork's hasErrors, with filters	C0 (step 3); its late and later-group filters with step 5
+failed_since	a fork's failure since a mark	C0 (step 3)
+has_errors	the raw error test of the exit and others	step 4
+error_count	raw records counted	step 4
+fails	the raw failure of the session's answer	step 4
+errors_found	the count line and the outcome record	step 4 (the issued count)
+flush_infos	a macro's info printed apart, sorted	step 4 (Info through the machine)
+yielding	the opt-in position rule	step 4
+error_yielding_by	the opt-in position rule's producer	step 4
+error_covers	a producer's own position rule (infix)	step 4, with the adoption of its records
+report_at_class	a producer's own position rule (deferred givens)	NOT step 4: the deferred givens' records are not adopted until the synthesized members' row lands, so that no record has two deciders; deleted with that row
+history_mismatch	the merge's check of a history read (Boolean over raw records)	step 3 (the exact-prefix replay)
+history	a read of the build's history (a macro's errorsReported gate, a secondary constructor's check, a case class reported once): a Boolean over raw records	step 3 (the read at its event point over the issued prefix); its Reported and Covers forms with the adoption of their records (step 4)
+diags.items.len	the records' length as a mark or a count delta (raw)	C0 and step 3 (a fork's counters; a delta over issued records)
+(its definition)	a decider's own definition (its role is its name's row)	as its name's row

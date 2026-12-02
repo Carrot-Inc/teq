@@ -1,0 +1,222 @@
+# file	function	callee	calls
+src/arena.rs	merge_own	history	1
+src/emit/admit.rs	admit	diags.items.len	1
+src/emit/admit.rs	admit	has_errors	1
+src/emit/reach.rs	compute_now	diags.items.len	2
+src/fix/engine.rs	attempt	has_errors	1
+src/fix/engine.rs	attempt	render_shown	1
+src/fix/engine.rs	attempt	report_diags	2
+src/fix/engine.rs	print_lints	render_shown	1
+src/fix/engine.rs	refusal	render_shown	1
+src/fix/engine.rs	rule_thread	has_errors	1
+src/fix/engine.rs	rule_thread	report_diags	1
+src/interp/quoted.rs	annotation_trees	diags.items.len	2
+src/interp/quoted.rs	apply_pending	diags.items.len	2
+src/interp/quoted.rs	install_context	diags.items.len	1
+src/jvm/analysis.rs	resolve_annotations	diags.items.len	1
+src/jvm/runtime.rs	runtime_calls_resolve_in_the_runtime_file	has_errors	1
+src/main.rs	build_jvm	errors_found	3
+src/main.rs	compile	error_count	1
+src/main.rs	compile	errors_found	4
+src/main.rs	compile	flush_infos	1
+src/main.rs	compile	has_errors	1
+src/main.rs	compile	report_diags	2
+src/main.rs	compile	report_new_diags	1
+src/main.rs	drop	has_errors	1
+src/main.rs	run_interp	has_errors	1
+src/main.rs	run_interp	report_new_diags	1
+src/source.rs	error_count	(its definition)	1
+src/source.rs	errors_found	(its definition)	1
+src/source.rs	fails	(its definition)	2
+src/source.rs	fails	has_errors	1
+src/source.rs	has_errors	(its definition)	1
+src/source.rs	hidden_inlined	(its definition)	1
+src/source.rs	presented_from	(its definition)	1
+src/source.rs	presented_from	hidden_inlined	1
+src/source.rs	presented_from	typer_failed	1
+src/source.rs	render	render_ranked	1
+src/source.rs	render_ranked	(its definition)	1
+src/source.rs	render_ranked	render_shown	1
+src/source.rs	render_shown	(its definition)	1
+src/source.rs	report	report_from	1
+src/source.rs	report_from	(its definition)	1
+src/source.rs	report_from	presented_from	1
+src/source.rs	trace_unpresented	hidden_inlined	1
+src/source.rs	trace_unpresented	typer_failed	1
+src/source.rs	typer_failed	(its definition)	1
+src/source.rs	yielding	(its definition)	1
+src/typer/anon.rs	anonymous_parents_keep_the_java_constructor_through_an_alias	has_errors	1
+src/typer/anon.rs	type_new_anon	diags.items.len	1
+src/typer/apply.rs	apply_member_of_class	diags.items.len	1
+src/typer/apply.rs	apply_method_in_now	diags.items.len	3
+src/typer/apply.rs	boundary_attempt	diags.items.len	1
+src/typer/apply.rs	companion_apply_sig	diags.items.len	1
+src/typer/apply.rs	has_public_in_binary	diags.items.len	1
+src/typer/apply.rs	note_error_arg	diags.items.len	1
+src/typer/apply.rs	retry_taken	diags.items.len	1
+src/typer/apply.rs	type_arg_cached	diags.items.len	1
+src/typer/apply.rs	type_clause_args_planned	diags.items.len	1
+src/typer/apply.rs	type_clause_args_planned	fails	1
+src/typer/apply.rs	type_named_arg_cached	diags.items.len	1
+src/typer/apply.rs	type_spliced_cached	diags.items.len	1
+src/typer/apply.rs	type_tupled_dual	diags.items.len	1
+src/typer/apply.rs	type_with_inferred_args	diags.items.len	1
+src/typer/arity.rs	tuple_member	diags.items.len	1
+src/typer/capture.rs	capture_annotations	diags.items.len	1
+src/typer/capture.rs	capture_type_annotations	diags.items.len	1
+src/typer/capture.rs	java_annotation_elements	fails	1
+src/typer/capture.rs	type_java_annotation	diags.items.len	1
+src/typer/check.rs	annot_argument_type	diags.items.len	1
+src/typer/check.rs	annotated_scala_main	diags.items.len	1
+src/typer/check.rs	check_copy_overrides	diags.items.len	2
+src/typer/check.rs	check_member	diags.items.len	2
+src/typer/check.rs	complete_binder	diags.items.len	1
+src/typer/check.rs	complete_binder_annotation	diags.items.len	1
+src/typer/check.rs	complete_sig	failed_since	1
+src/typer/check.rs	complete_sig_inner	diags.items.len	2
+src/typer/check.rs	diag_marks	diags.items.len	1
+src/typer/check.rs	history	(its definition)	1
+src/typer/check.rs	history	diags.items.len	2
+src/typer/check.rs	note_private_selection_of	diags.items.len	1
+src/typer/check.rs	override_refused	diags.items.len	2
+src/typer/check.rs	parent_ahead_refused	diags.items.len	1
+src/typer/check.rs	rebind_super	yielding	1
+src/typer/check.rs	type_inline_getters	diags.items.len	1
+src/typer/check.rs	type_local_inline_getters	diags.items.len	1
+src/typer/check.rs	type_secondary_ctor	history	1
+src/typer/complete.rs	lookup_reporting	diags.items.len	2
+src/typer/complete.rs	muted	diags.items.len	1
+src/typer/complete.rs	quietly	diags.items.len	2
+src/typer/conversions.rs	conversion_fits	fails	1
+src/typer/deferred.rs	check_mixins_over_implementations	report_at_class	1
+src/typer/deferred.rs	check_shared_implementation	report_at_class	1
+src/typer/deferred.rs	implement_deferred_given	report_at_class	2
+src/typer/deferred.rs	implement_deferred_givens	diags.items.len	1
+src/typer/deferred.rs	report_at_class	(its definition)	1
+src/typer/deprecation.rs	check_deprecated_annotations_of	diags.items.len	1
+src/typer/deps.rs	render	diags.items.len	2
+src/typer/exceptions.rs	extractor_pattern	diags.items.len	1
+src/typer/exceptions.rs	interp_pattern	diags.items.len	2
+src/typer/expr.rs	adapt_typed	diags.items.len	2
+src/typer/expr.rs	annotation_class	diags.items.len	1
+src/typer/expr.rs	callee_formal	diags.items.len	2
+src/typer/expr.rs	check_assignment_syntax	diags.items.len	1
+src/typer/expr.rs	check_case_class_in_inline	history	1
+src/typer/expr.rs	check_tuple_components	diags.items.len	1
+src/typer/expr.rs	warn_pure_statement	failed_since	2
+src/typer/forward.rs	forward_references	typer_failed	1
+src/typer/forward.rs	forward_tell_accessor	yielding	1
+src/typer/getters.rs	complete_getter	diags.items.len	2
+src/typer/implicits.rs	memo_keep	diags.items.len	1
+src/typer/implicits.rs	resolve_given_search_only	diags.items.len	1
+src/typer/implicits.rs	resolve_given_searching	fails	1
+src/typer/implicits.rs	tree_marks	diags.items.len	1
+src/typer/implicits.rs	try_given	diags.items.len	1
+src/typer/incremental.rs	retype	flush_infos	1
+src/typer/index.rs	demand_std_document	diags.items.len	1
+src/typer/infix.rs	check_valid_infix	error_covers	1
+src/typer/infix.rs	error_covers	(its definition)	1
+src/typer/infix.rs	error_covers	history	1
+src/typer/inline.rs	check_dropped_unusable	diags.items.len	1
+src/typer/inline.rs	expand_inline_call	diags.items.len	1
+src/typer/inline.rs	fold_by_eval	diags.items.len	2
+src/typer/inline.rs	inline_pattern	diags.items.len	1
+src/typer/inline.rs	relocate_diagnostics	diags.items.len	1
+src/typer/inline_definition.rs	check_definition_in_body	diags.items.len	1
+src/typer/inline_definition.rs	check_definition_where_made	diags.items.len	3
+src/typer/inline_definition.rs	inferred_macro_result	diags.items.len	1
+src/typer/inline_definition.rs	record_std_inline_body	diags.items.len	1
+src/typer/inlining.rs	enter_owner	diags.items.len	1
+src/typer/inlining.rs	expand_in_parallel	diags.items.len	1
+src/typer/inlining.rs	expand_in_parallel	history_mismatch	1
+src/typer/inlining.rs	expand_round	diags.items.len	1
+src/typer/inlining.rs	hit_suspension	diags.items.len	1
+src/typer/inlining.rs	inlining_phase	typer_failed	2
+src/typer/inlining.rs	inlining_phase	typing_failed	1
+src/typer/inlining.rs	keep_suspension_prefix	diags.items.len	1
+src/typer/inlining.rs	keep_typing_reports	diags.items.len	1
+src/typer/inlining.rs	leave_owner	diags.items.len	1
+src/typer/inlining.rs	open_checkpoint	diags.items.len	1
+src/typer/inlining.rs	phase_work	diags.items.len	1
+src/typer/inlining.rs	typing_failed	(its definition)	1
+src/typer/loader/bodies.rs	inline_bodies_report	diags.items.len	1
+src/typer/loader/mod.rs	load_everything	error_count	1
+src/typer/merge.rs	diagnostics_unplaced	diags.items.len	1
+src/typer/merge.rs	first	diags.items.len	1
+src/typer/merge.rs	history_mismatch	(its definition)	1
+src/typer/merge.rs	history_mismatch	diags.items.len	1
+src/typer/merge.rs	merge_diagnostics	diags.items.len	1
+src/typer/mod.rs	error_yielding_by	(its definition)	1
+src/typer/mod.rs	error_yielding_by	yielding	1
+src/typer/mod.rs	failed_since	(its definition)	1
+src/typer/mod.rs	failure_mark	diags.items.len	1
+src/typer/mod.rs	flush_infos	(its definition)	1
+src/typer/mod.rs	not_found_error	diags.items.len	1
+src/typer/mod.rs	note_missing	diags.items.len	1
+src/typer/mod.rs	report_diags	(its definition)	1
+src/typer/mod.rs	report_diags	diags.items.len	2
+src/typer/mod.rs	report_diags	render_shown	1
+src/typer/mod.rs	report_new_diags	(its definition)	1
+src/typer/mod.rs	report_new_diags	diags.items.len	1
+src/typer/mod.rs	report_new_diags	render_shown	1
+src/typer/mod.rs	report_new_diags	report_from	1
+src/typer/mod.rs	reports_anything	diags.items.len	1
+src/typer/mod.rs	run	diags.items.len	1
+src/typer/mod.rs	run	history_mismatch	1
+src/typer/overload.rs	construct_overloaded	diags.items.len	1
+src/typer/overload.rs	select_unapply	diags.items.len	1
+src/typer/overload.rs	source_marks	diags.items.len	1
+src/typer/overload.rs	target_name_among	diags.items.len	1
+src/typer/overload.rs	try_overloaded	diags.items.len	1
+src/typer/pat.rs	resolve_type_quiet	diags.items.len	1
+src/typer/pat.rs	tag_call	diags.items.len	2
+src/typer/prims.rs	type_assign_op	attempt_told_error	2
+src/typer/quoted.rs	captured_quotes	diags.items.len	1
+src/typer/quoted.rs	expand_macro_now	diags.items.len	1
+src/typer/quoted.rs	heal_path_members	diags.items.len	1
+src/typer/quoted.rs	quoted_type_value_with	diags.items.len	1
+src/typer/quoted.rs	require_quotes	diags.items.len	1
+src/typer/quoted.rs	run_macro_settling	diags.items.len	1
+src/typer/quoted.rs	run_macro_settling	history	1
+src/typer/quoted.rs	type_values_for	diags.items.len	1
+src/typer/quoted.rs	typing_suspends	diags.items.len	1
+src/typer/quoted.rs	typing_suspends	history	1
+src/typer/reflective.rs	source_class_annotated	diags.items.len	1
+src/typer/resolve.rs	complete_alias_now	diags.items.len	2
+src/typer/resolve.rs	complete_class_inner	diags.items.len	2
+src/typer/resolve.rs	given_bounds	diags.items.len	1
+src/typer/resolve.rs	import_head_step	failed_since	1
+src/typer/resolve.rs	reach_file_imports_to	diags.items.len	2
+src/typer/resolve.rs	self_type_refused	error_yielding_by	1
+src/typer/resolve.rs	set_deferred_mirror_parent	error_count	2
+src/typer/space.rs	run_deferred_matches	diags.items.len	1
+src/typer/state.rs	attempt	diags.items.len	1
+src/typer/state.rs	attempt_failed_before	diags.items.len	1
+src/typer/state.rs	attempt_told_error	(its definition)	1
+src/typer/state.rs	drop_diagnostics_from	diags.items.len	1
+src/typer/state.rs	expand_pending_in_keeping	diags.items.len	3
+src/typer/state.rs	note_late	diags.items.len	1
+src/typer/state.rs	promote_end	diags.items.len	1
+src/typer/state.rs	promote_mark	diags.items.len	1
+src/typer/state.rs	release_held	diags.items.len	1
+src/typer/state.rs	restore	diags.items.len	1
+src/typer/state.rs	retract	diags.items.len	1
+src/typer/state.rs	retract_keeping_promoted	diags.items.len	1
+src/typer/substitution.rs	demand_local_definition	diags.items.len	1
+src/typer/substitution.rs	env_at_definition	diags.items.len	3
+src/typer/substitution.rs	reduce_pattern	diags.items.len	1
+src/typer/substitution.rs	reset_walk	diags.items.len	1
+src/typer/substitution.rs	run_stored_splice	diags.items.len	1
+src/typer/suppress.rs	constant_string	diags.items.len	1
+src/typer/unused.rs	annotation_is_instance_of	diags.items.len	2
+src/typer/unused.rs	attribution_imports	diags.items.len	1
+src/typer/unused.rs	type_annotation	diags.items.len	1
+src/typer/value_exports.rs	file_forward_names	diags.items.len	1
+src/watch.rs	check_report	fails	1
+src/watch.rs	finish	diags.items.len	1
+src/watch.rs	finish_build	fails	1
+src/watch.rs	finish_file	fails	1
+src/watch.rs	finish_jvm	diags.items.len	1
+src/watch.rs	finish_jvm	fails	1
+src/watch.rs	run	fails	1
+src/watch.rs	run	flush_infos	1

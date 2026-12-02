@@ -1,0 +1,8 @@
+# case	want (pending until the oracle's capture holds it)
+43_attempt_completion	the reporter's events are the oracle's capture
+44_feature_completion	the reporter's events are the oracle's capture
+45_feature_in_unit	the reporter's events are the oracle's capture
+62_suspended_other_unit_warning	the reporter's events are the oracle's capture
+63_suspended_other_unit_promoted	the reporter's events are the oracle's capture
+65_warning_tryEither	the reporter's events are the oracle's capture
+69_warning_tryEither_enabled	the reporter's events are the oracle's capture

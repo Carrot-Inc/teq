@@ -1,0 +1,17 @@
+# PREDICTIONS, NOT RECORDS: the event each printed diagnostic of seven cases belongs to, read from dotty's lines
+# before the oracle's event capture existed. The suite never holds this compiler to them. When the capture lands, each
+# is compared with it and named confirmed or refuted (reporter_ledgers.py, `predictions`); a refuted one is a finding
+# about this reading of the reporter. Nothing is built on a predicted event.
+# case	diagnostic (as scalac prints it, in order)	event, BY HAND	dotty's lines that make it	held BY HAND against the oracle's capture of 2 Dec (not in the tree: the check above stays pending)
+43_attempt_completion	B's missing name	report from the completion's CREATION context, outside the forcing overload attempt	typer/Namer.scala 813-825, 1006-1018	confirmed: issued first, in A's unit with B's context source (the creation context), not dropped with the attempt
+43_attempt_completion	A's mismatch	report in A's typing, after the attempt	typer/Typer.scala 134-155	confirmed: A's unit, issued second
+43_attempt_completion	B's mismatch	report in B's typing	typer/TyperPhase.scala 43-51	confirmed: B's unit, issued third
+44_feature_completion	the completed unit's feature warning	suspended at its report; flushed at that unit's UNIT END	Run.scala 81-160; typer/TyperPhase.scala 51	confirmed: arrives during B's typing, issued after B's error (its unit's end)
+45_feature_in_unit	A's type error	report in A's typing	typer/TyperPhase.scala 43-51	confirmed: issued first
+45_feature_in_unit	A's feature warning	suspended; flushed at A's UNIT END, before B's typing	Run.scala 81-160; typer/TyperPhase.scala 51	confirmed: arrives first, issued after A's error and before B's
+45_feature_in_unit	B's type error	report in B's typing	typer/TyperPhase.scala 43-51	confirmed: issued third
+62_suspended_other_unit_warning	B's deprecation warning	report in run 1 (group 13); the run's END prints its count	Run.scala 423-424, 533-540; Driver.scala 53-64	confirmed: epoch 1, crossVersionChecks' group; the run's count line is not an event of the capture (not observable)
+62_suspended_other_unit_warning	the macro's refusal	report in RUN 2 (the suspended unit compiled again); the counts cumulative	Run.scala 442-446; Driver.scala 53-64	confirmed: epoch 2, the inlining phase
+63_suspended_other_unit_promoted	the promoted warning	report in run 1 as an error; NO RUN 2 (errorsReported)	Driver.scala 53-64	confirmed: arrives as a warning, issued as an error; no second epoch
+65_warning_tryEither	the feature summary	the conditional warning aggregated IN THE FORK, carried at its flush, summarised at the RUN END	reporting/Reporter.scala 165-170, 300-301; Run.scala 533-540	confirmed: one event, the summary at the run's end; the aggregation in the fork is not observable there
+69_warning_tryEither_enabled	the feature error	the warning BUFFERED in the fork, FLUSHED at the commit, promoted by the outer configuration	core/TyperState.scala 179; reporting/Reporter.scala 197-229	confirmed: arrives as a warning, issued as an error by the configuration; the buffering and the flush are not observable there

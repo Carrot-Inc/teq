@@ -1,0 +1,70 @@
+# case	target	scalac flags	teq flags	library	source	shape	claim
+01_completion	jvm	-	-	no	-	brief	diagnostics
+02_completion_three	jvm	-	-	no	-	brief	diagnostics
+03_completion_own_first	jvm	-	-	no	-	brief	diagnostics
+04_alias	jvm	-	-	no	-	alias	diagnostics
+05_alias_overlap	jvm	-	-	no	-	alias	diagnostics
+06_type_parameter	jvm	-	-	no	-	type parameter	diagnostics
+07_type_parameter_bounds	jvm	-	-	no	-	type parameter	diagnostics
+08_nested	jvm	-	-	no	-	nested	diagnostics
+09_local	jvm	-	-	no	-	local	diagnostics
+10_override	jvm	-	-	no	-	override	diagnostics
+11_override_group	jvm	-	-	no	-	override	diagnostics
+12_js_alias	js	-	-	no	-	another target	diagnostics
+13_parser_later	jvm	-	-	no	-	parser order	diagnostics
+14_inline_later	jvm	-	-	no	-	inline	diagnostics
+15_feature_units	jvm	-feature	--feature	no	-	per-unit suspension	diagnostics
+16_feature_promoted	jvm	-Wconf:cat=feature:error	--wconf cat=feature:error	no	-	configuration	diagnostics
+17_feature_silent	jvm	-Wconf:cat=feature:silent -Werror	--wconf cat=feature:silent --werror	no	-	configuration	none
+18_summary_werror	jvm	-Werror	--werror	no	-	summary	diagnostics
+19_nowarn_unused	jvm	-Wunused:nowarn	--wunused nowarn	no	-	nowarn	diagnostics
+20_nowarn_with_error	jvm	-Wunused:nowarn	--wunused nowarn	no	-	nowarn	diagnostics
+21_phase_mix	jvm	-deprecation -Wunused:privates	--deprecation --wunused privates	no	-	mixed phases	diagnostics
+22_deprecation_error	jvm	-	-	no	-	phase gate	diagnostics
+23_overlapping	jvm	-	-	no	-	raw spans	diagnostics
+24_local_unapply	jvm	-	-	no	-	local extractor	diagnostics
+25_overload	jvm	-	-	no	-	attempt	diagnostics
+26_nested_alias	jvm	-	-	no	-	nested alias	diagnostics
+27_feature_info	jvm	-Wconf:cat=feature:info -Werror	--wconf cat=feature:info --werror	no	-	configuration	diagnostics
+28_endspan	jvm	-	-	no	-	raw spans	diagnostics
+53_arity_class_names	jvm	-	-	no	tests/errors/arity_class_names.scala	existing brief/neighbour	diagnostics
+54_block_unbound_placeholder	jvm	-	-	no	tests/errors/block_unbound_placeholder.scala	existing brief/neighbour	diagnostics
+55_infix_after_hidden_overload	jvm	-source:future	--source future	no	tests/errors/infix_after_hidden_overload.scala	existing brief/neighbour	diagnostics
+56_nonsensical_hidden	jvm	-	-	no	tests/errors/nonsensical_hidden.scala	existing brief/neighbour	diagnostics
+57_nonsensical_mismatch_hidden	jvm	-	-	no	tests/errors/nonsensical_mismatch_hidden.scala	existing brief/neighbour	diagnostics
+58_wrong_number_of_type_args_hides_its_arguments	jvm	-	-	no	tests/errors/wrong_number_of_type_args_hides_its_arguments.scala	existing brief/neighbour	diagnostics
+59_overload_unknown_function_diagnostics	jvm	-	-	no	tests/errors/overload_unknown_function_diagnostics.scala	existing brief/neighbour	diagnostics
+60_recovered_discard_warnings	jvm	-	-	no	tests/errors/recovered_discard_warnings.scala	existing brief/neighbour	diagnostics
+61_completion_exact_shape	jvm	-	-	no	-	brief completion reconstruction	diagnostics
+62_suspended_other_unit_warning	jvm	-deprecation	--deprecation	no	-	brief suspended reconstruction	diagnostics
+63_suspended_other_unit_promoted	jvm	-Wconf:cat=deprecation:error	--wconf cat=deprecation:error	no	-	brief suspended reconstruction	diagnostics
+69_warning_tryEither_enabled	jvm	-feature -Wconf:cat=feature:error	--feature --wconf cat=feature:error	no	-	tryEither warning configured at flush	diagnostics
+29_macro_sequence	jvm	-	-	yes	-	separate library	diagnostics
+30_macro_duplicate	jvm	-	-	yes	-	separate library	diagnostics
+31_macro_warning_error	jvm	-	-	yes	-	separate library	diagnostics
+32_macro_warning_promoted	jvm	-Wconf:any:error	--wconf any:error	yes	-	separate library	diagnostics
+33_library_deprecated	jvm	-deprecation	--deprecation	yes	-	separate library	diagnostics
+34_library_inline	jvm	-	-	yes	-	separate library	diagnostics
+35_anon_spans	jvm	-	-	no	-	anonymous spans	diagnostics
+36_class_spans	jvm	-	-	no	-	class spans	diagnostics
+37_override_spans	jvm	-	-	no	-	override spans	diagnostics
+38_final_spans	jvm	-	-	no	-	class spans	diagnostics
+39_app_spans	jvm	-	-	no	-	application spans	diagnostics
+40_named_spans	jvm	-	-	no	-	named arguments	diagnostics
+41_nested_spans	jvm	-	-	no	-	nested application	diagnostics
+42_assignment_attempt	jvm	-	-	no	-	tryEither	diagnostics
+43_attempt_completion	jvm	-	-	no	-	completion inside attempt	diagnostics
+44_feature_completion	jvm	-feature	--feature	no	-	completion warning	diagnostics
+45_feature_in_unit	jvm	-feature	--feature	no	-	unit end	diagnostics
+46_suspended	jvm	-deprecation	--deprecation	no	-	second run	diagnostics
+47_suspended_error	jvm	-deprecation	--deprecation	no	-	second run	diagnostics
+48_suspended_promoted	jvm	-Wconf:cat=deprecation:error	--wconf cat=deprecation:error	no	-	second run	diagnostics
+49_macro_nowarn	jvm	-Wunused:nowarn	--wunused nowarn	yes	-	separate library	none
+50_wconf_verbose_summary	jvm	-Wconf:cat=feature:verbose	--wconf cat=feature:verbose	no	-	configuration	diagnostics
+51_wconf_invalid	jvm	-feature -Wconf:bad:error	--feature --wconf bad:error	no	-	configuration	diagnostics
+52_java	jvm	-deprecation	--deprecation	no	-	Java definition	diagnostics
+64_inline_two_errors	jvm	-	-	no	-	hidden inline error	diagnostics
+65_warning_tryEither	jvm	-Wconf:cat=feature:error	--wconf cat=feature:error	no	-	tryEither warning promotion	diagnostics
+66_promotion_stops_macro	jvm	-Wconf:cat=feature:error	--wconf cat=feature:error	yes	-	issued error gate	diagnostics
+67_promotion_transparent	jvm	-Wconf:cat=feature:error	--wconf cat=feature:error	no	-	global errorsReported	diagnostics
+68_deferred_givens	jvm	-	-	no	-	brief deferred reconstruction	diagnostics

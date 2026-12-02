@@ -129,6 +129,7 @@ suite numeric-operators ./tests/support/numeric-operators.sh --check
 suite library-vals ./tests/library-vals/run.sh
 suite members ./tests/members/run.sh
 suite constant-val-reads ./tests/support/constant-val-reads.sh --check
+suite reporter-contract ./tests/support/reporter-contract.sh --check
 suite super-accessors ./tests/super-accessors/run.sh
 suite box-ancestry ./tests/support/box-ancestry.sh --check
 suite getclass-receiver ./tests/support/getclass-receiver.sh --check

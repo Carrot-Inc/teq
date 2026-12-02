@@ -1,0 +1,21 @@
+# dotty 3.8.4 place (compiler/src/dotty/tools/dotc/)	receiver	what it reads	this compiler's counterpart	contract
+typer/Typer.scala 134-155 (tryEither, tryAlternatively); 1036, 1944, 3768, 4294, 4323-4326	a typer state's StoreReporter	its local historical error count; sticky errors; 4326 the error list	state.rs attempt_told_error, failed_since	C0 (the constraint programme's interface): the commit decision's observables
+typer/Typer.scala 2623, 3895, 5081; typer/Applications.scala 1575; typer/Checking.scala 1379; core/Types.scala 2605	the current reporter	errorsReported, the outer chain included	merge.rs HistoryQuery::AnyError	step 3: the read at its event point over the issued prefix
+typer/Typer.scala 4821-4823; inlines/Inliner.scala 666, 1064; inlines/PrepareInlineable.scala 265-268; typer/Checking.scala 1692 (reportsErrorsFor, reporting/Reporter.scala 139-144)	the current reporter	a count DELTA	resolve.rs and loader.rs count deltas	step 3: a numeric read, not a Boolean
+typer/Applications.scala 1710 (saysNotFound)	a failed state's reporter	the FIRST pending diagnostic and its message class	none named	step 3
+typer/Applications.scala 1736, 1758, 1812	local failed and nested states	their counts	none named	C0 and step 3
+typer/Applications.scala 1190, 1400, 1423	a failed state's buffer	mapBufferedMessages (rewrites)	none	the reporter's alone (C0's sentence)
+typer/Applications.scala 1744; core/TyperState.scala 179	a fork's buffer	flush (without commit at 1744; before the constraint's transfer at 179)	state.rs retract, restore	C0 rows: commit, drop with a flush
+typer/Implicits.scala 1226, 1236, 1238, 1249, 1262-1266	a candidate's reporter	its count; allErrors reversed into MacroErrorsFailure; removeBufferedMessages	implicits.rs candidate states	C0: removal keeps the counters
+typer/Inferencing.scala 705; typer/ProtoTypes.scala 488	the current buffer	unreported errors (not the historical count)	none named	step 3
+typer/Checking.scala 1645; typer/Nullables.scala 607	a test or nested reporter	its count	none named	step 3
+core/Contexts.scala 832, 996; reporting/ExploringReporter.scala 12-24	the exploring reporter	reset of its buffer, inherited counters kept	the trail's snapshot	C0 row: the exploring fork
+inlines/Inlines.scala 430, 433, 455	compiletime.testing's fresh state	its error list, turned into typed results	none named	step 3
+inlines/Inliner.scala 1204	the current reporter	errorsReported gating a macro's suspension	quoted.rs 1613, 1896	step 3 (the trigger of today's one-worker fallback)
+quoted/Splicer.scala 72; transform/MacroAnnotations.scala 133	the current reporter	hasErrors after StopMacroExpansion	none named	step 3
+quoted/PickledQuotes.scala 32	the current reporter	hasErrors (an unpickling result becomes Nil)	none named	step 3
+core/TyperState.scala 68, 169, 176, 259	a typer state	errorsReported's consistency; hasUnreportedMessages (with the summary aggregates)	none	C0 observables
+Run.scala 143, 147, 177, 425, 537; Driver.scala 55	the run's reporter	the run-finish snapshot; the next run's gate; rewrites and profiling	main.rs 2192-2212	step 4 (the run's end)
+core/Phases.scala 355; transform/PostTyper.scala 286; transform/ElimRepeated.scala 174; transform/MainProxies.scala 119	the phase's reporter	hasErrors (a phase's or a check's gate)	source.rs typer_failed; inlining.rs typing_failed	step 5 (with each moved phase)
+transform/init/Objects.scala 441, 458; transform/init/Semantic.scala 457-470; cc/CheckCaptures.scala 2194, 2426	their own reporters	buffer iteration, count deltas, errorsReported	none (mechanisms not here)	named boundary: their owners'
+parsing/ParserPhase.scala 39; parsing/Scanners.scala 1585	the parser's reporter	the historical count (checks, recovery)	source.rs syntax_errors	step 4 (the initial prefix)

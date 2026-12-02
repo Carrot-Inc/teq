@@ -149,7 +149,7 @@ jobs:
             minutes: 15
             jars: true
           - group: numeric-operators
-            suites: numeric-operators constant-val-reads
+            suites: numeric-operators constant-val-reads reporter-contract
             minutes: 15
             jars: true
           - group: worker-count
