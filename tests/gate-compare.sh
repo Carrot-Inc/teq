@@ -9,7 +9,9 @@
 # announces with out/compare/head-ready ("<builder> <digest>"; built here instead when the binary is not that build of
 # the head with that digest, `received`, or its manifest is not master's build); checks every pair it is about to
 # compare for one build configuration, refusing a line whose pair differs; then runs the lines of GATE_LINES the gate
-# deals it one after another (bench/pairs.py: budget and runtime against master, sentinel against the reference),
+# deals it one after another (bench/pairs.py: budget, budget8 and runtime against master, sentinel against the
+# reference; budget on one thread of each core, `--affinity cores`, budget8 its aggregate row as given, `--affinity
+# given --aggregate`, and the sentinel as given, its ceilings measured that way),
 # once the gate says the suites on the other machines have ended (GATE_MEASURE_AFTER). Each step appends "<name> <exit> <seconds>
 # <its last line>" to out/compare/status, "head-wanted" says it waits for the head, "measure-wanted" for the other
 # machines' suites, and "done" ends it; the logs, the raw runs and the manifests go to out/compare/logs. Its process
@@ -33,7 +35,7 @@ step() {
 # its own there
 finish() { echo done >> $status; [ "$(cat $out/pid 2> /dev/null)" != "$$" ] || rm -f $out/pid; exit "${1:-0}"; }
 tail_key=$(toolchain_key .)
-lines=" ${GATE_LINES:-budget runtime sentinel} "
+lines=" ${GATE_LINES:-budget budget8 runtime sentinel} "
 
 # artifact <name> <revision> <source> <tree>: the binary of <revision>'s sources in ~/teq-bin, built when missing;
 # its directory on stdout, and a step either way.
@@ -76,7 +78,7 @@ if [ "$GATE_HEAD_FROM" = here ]; then
 fi
 master=
 reference=
-( [[ "$lines" == *" budget "* || "$lines" == *" runtime "* ]] || exit 0
+( [[ "$lines" == *" budget "* || "$lines" == *" budget8 "* || "$lines" == *" runtime "* ]] || exit 0
   artifact master "$GATE_MASTER" "$GATE_MASTER_SOURCE" "$GATE_MASTER_TREE" > $out/master.dir ) &
 mpid=$!
 if [[ "$lines" == *" sentinel "* ]]; then
@@ -162,7 +164,7 @@ if [ "$GATE_MEASURE_AFTER" = 1 ]; then
     sleep 5
   done
   if [ ! -e $out/measure ]; then
-    for line in budget runtime sentinel; do
+    for line in budget budget8 runtime sentinel; do
       [[ "$lines" == *" $line "* ]] && step "$line" 1 $s "not run: the suites on the other machines had not ended after ${GATE_MEASURE_WAIT:-3000}s"
     done
     finish 1
@@ -175,10 +177,11 @@ if [ "$GATE_MEASURE_AFTER" = 1 ]; then
   step quiet 0 $s "measured after the suites on the other machines: waited $(($(now) - s))s, host load $(cut -d' ' -f1 /proc/loadavg 2> /dev/null); here:${lines% }"
 fi
 rm -rf out/compare-runs
-for line in budget runtime sentinel; do
+for line in budget budget8 runtime sentinel; do
   [[ "$lines" == *" $line "* ]] || continue
   case $line in
-    budget) run_line budget "$master" budget ;;
+    budget) run_line budget "$master" budget --affinity cores ;;
+    budget8) run_line budget8 "$master" budget --affinity given --aggregate ;;
     runtime) run_line runtime "$master" runtime ;;
     sentinel) run_line sentinel "$reference" budget --programs "$(sed -n 's/^rows //p' bench/reference.txt)" --ceilings bench/reference.txt ;;
   esac

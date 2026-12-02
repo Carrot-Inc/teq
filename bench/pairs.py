@@ -30,6 +30,9 @@ on a remote machine (tests/gate.sh, docs/DEVELOPING.md "The timing lines on a ma
       for N of 3, 5 and 7 cycles, over every window of N consecutive cycles of runs of one binary
       against itself: the dispersion of the cycles' means and how often a row fails or is
       inconclusive
+  --self-test
+      the affinity's readings on planted topologies, the CPUs' records, the control and the aggregate on
+      planted runs and a child launched under kept CPUs, no binary run (a cell of tests/gate-scripts.sh runs it)
 
 The schedule: each program (a cell of the runtime line, one program on one runtime) starts with an
 unmeasured run of each binary, then runs in cycles, a cycle being a master-head pair followed by a
@@ -46,6 +49,20 @@ Options: --out <dir> (default out/pairs/<line>), --cycles N, --tolerance <pct>, 
 --start master|head, --reverse, --head-env NAME=VALUE (the head's runs and builds only),
 --no-rerun, --label <name>, --unpinned (the runtime line on a machine bench/runtime-machine.txt
 does not name, for runs by hand), --threads N (the api line's workers).
+
+The budget line's own options:
+  --affinity cores|given (default given): under `cores` every child (master's and the head's, warm-up and measured)
+      starts on one thread of each core of the CPUs the process is given, the lowest of each group of siblings
+      (affinity_of); the line sets no --threads and no TEQ_WORKERS, so teq's workers follow those CPUs. Where nothing
+      can be changed (a topology file missing, unreadable or not parsing, every CPU a core of its own already, the
+      call refused or not there) the line says why in its header and measures as given. The header prints the CPUs,
+      cgroup's cpu.max and TEQ_WORKERS, every run's record carries the CPUs it ran on (a row whose runs mix two sets
+      is refused, as two binaries would be), and the verdict line ends with the shape, `(cores: 4)` or `(as given: 8)`.
+  --aggregate: the line judges one row, the sum over its cells of the head's faster run over master's per cycle, on
+      the median of the cycles at a tolerance of 3 points (AGGREGATE_TOLERANCE); no rerun, no control.
+A budget line against master (no --ceilings, no --aggregate) whose row ends over or inconclusive after its rerun runs
+master against a byte copy of itself on those cells, the same shape, cycles and machine (out/control), and prints
+under the row `control, master against a copy: <median> band <low>..<high>`; the row's verdict stays the head's.
 """
 import datetime
 import json
@@ -102,13 +119,15 @@ def fail_setup(message):
 
 def parse_options(argv):
     opts = {"out": None, "cycles": None, "tolerance": None, "ceilings": None, "limit": None, "programs": None, "trim": None, "band": None,
-            "start": "master", "reverse": False, "head_env": {}, "rerun": True, "label": None, "unpinned": False, "threads": 8}
+            "start": "master", "reverse": False, "head_env": {}, "rerun": True, "label": None, "unpinned": False, "threads": 8,
+            "affinity": "given", "aggregate": False}
     rest = []
     i = 0
     while i < len(argv):
         a = argv[i]
         value = argv[i + 1] if i + 1 < len(argv) else None
-        if a in ("--out", "--cycles", "--tolerance", "--ceilings", "--limit", "--programs", "--start", "--head-env", "--label", "--trim", "--band", "--threads"):
+        if a in ("--out", "--cycles", "--tolerance", "--ceilings", "--limit", "--programs", "--start", "--head-env", "--label", "--trim", "--band", "--threads",
+                 "--affinity"):
             if value is None:
                 fail_setup(f"pairs: {a} takes a value")
             if a == "--head-env":
@@ -132,6 +151,8 @@ def parse_options(argv):
             opts["rerun"] = False
         elif a == "--unpinned":
             opts["unpinned"] = True
+        elif a == "--aggregate":
+            opts["aggregate"] = True
         elif a.startswith("--"):
             fail_setup(f"pairs: no option {a}")
         else:
@@ -139,6 +160,8 @@ def parse_options(argv):
         i += 1
     if opts["start"] not in SIDES:
         fail_setup("pairs: --start is master or head")
+    if opts["affinity"] not in ("cores", "given"):
+        fail_setup("pairs: --affinity is cores or given")
     return opts, rest
 
 
@@ -175,8 +198,137 @@ def version_of(teq):
     return out.stdout.strip() or f"(no version: exit {out.returncode})"
 
 
-# Runs: one JSON object a line, {attempt, cycle, pair, side, cell, at, values} where cycle -1 is the
-# warm-up and pair is 1 or 2.
+# The budget line's CPUs (owner-shared PAGE of 1 Dec, section 2): under `--affinity given` the children run on the
+# CPUs the process was given; under `--affinity cores` on one thread of each core of them, the lowest allowed CPU of
+# each group of siblings, every child (master's and the head's, warm-up and measured) started under that set and
+# pairs.py's own process left as it is. Where nothing can be changed the line says why and measures as given.
+SYSFS_CPU = "/sys/devices/system/cpu"
+CGROUP = "/sys/fs/cgroup"
+
+
+def parse_cpu_list(text):
+    """The CPUs of a list such as `0-3,16-19`; ValueError where it is not one."""
+    cpus = set()
+    for part in text.strip().split(","):
+        low, dash, high = part.partition("-")
+        if not low.isdigit() or (dash and not high.isdigit()):
+            raise ValueError(text)
+        first, last = int(low), int(high) if dash else int(low)
+        if last < first:
+            raise ValueError(text)
+        cpus.update(range(first, last + 1))
+    return cpus
+
+
+def cpu_text(cpus):
+    """A set of CPUs as a list of ranges, `0-3,16-19`."""
+    spans = []
+    for cpu in sorted(cpus):
+        if spans and cpu == spans[-1][1] + 1:
+            spans[-1][1] = cpu
+        else:
+            spans.append([cpu, cpu])
+    return ",".join(f"{a}-{b}" if b > a else f"{a}" for a, b in spans)
+
+
+def cpu_max(cgroup=CGROUP):
+    """The cgroup's CPU quota in CPUs (None for none or unread) and its words for the header."""
+    try:
+        text = open(os.path.join(cgroup, "cpu.max")).read().strip()
+    except OSError as e:
+        return None, f"cpu.max unread ({e.strerror or e})"
+    parts = text.split()
+    if len(parts) != 2 or not parts[1].isdigit() or not (parts[0] == "max" or parts[0].isdigit()) or int(parts[1]) == 0:
+        return None, f"cpu.max unread ('{text}')"
+    if parts[0] == "max":
+        return None, "cpu.max max"
+    quota = int(parts[0]) / int(parts[1])
+    return quota, f"cpu.max {parts[0]}/{parts[1]} ({quota:g} CPUs)"
+
+
+def try_affinity(cpus):
+    """Why a child cannot be started under these CPUs, or nothing: tried once on a child that does nothing."""
+    try:
+        subprocess.run(["true"], preexec_fn=lambda: os.sched_setaffinity(0, cpus), check=True, timeout=30)
+    except (OSError, subprocess.SubprocessError) as e:
+        return str(e)
+    return None
+
+
+def child_cpus(pid):
+    """The CPUs a child process runs on, by its own status (Cpus_allowed_list), as a list `0-3,16-19`; None where the
+    system keeps no such record (no /proc)."""
+    try:
+        for line in open(f"/proc/{pid}/status"):
+            if line.startswith("Cpus_allowed_list:"):
+                return cpu_text(parse_cpu_list(line.split(":", 1)[1]))
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+def launch(cmd, kept, timeout, **kw):
+    """A child started under the kept CPUs (as given where none are kept), and the CPUs it got, read from its own status
+    before it is reaped: (its CompletedProcess, those CPUs or None); TimeoutExpired past the bound, the child killed."""
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                         preexec_fn=(lambda: os.sched_setaffinity(0, kept)) if kept else None, **kw)
+    got = child_cpus(p.pid)
+    try:
+        out, err = p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        p.kill()
+        p.communicate()
+        raise
+    return subprocess.CompletedProcess(cmd, p.returncode, out, err), got
+
+
+def affinity_of(mode, allowed=None, sysfs=SYSFS_CPU, cgroup=CGROUP, setter=None, env=None):
+    """(the CPUs every child starts under, None for as given; the header's words; the verdict line's shape; the CPUs
+    the runs ran on, as each record carries them)."""
+    env = os.environ if env is None else env
+    workers = f"TEQ_WORKERS {env['TEQ_WORKERS']}" if env.get("TEQ_WORKERS") is not None else "TEQ_WORKERS unset"
+    if allowed is None and hasattr(os, "sched_getaffinity"):
+        allowed = set(os.sched_getaffinity(0))
+    quota, quota_text = cpu_max(cgroup)
+    count = len(allowed) if allowed else os.cpu_count()
+    given = cpu_text(allowed) if allowed else "-"
+
+    def as_given(why):
+        return None, f"affinity as given ({why}), {quota_text}, {workers}", f"as given: {count}", given
+
+    if mode == "given":
+        return as_given(f"{count} CPUs" + (f": {given}" if allowed else ""))
+    if allowed is None:
+        return as_given("not settable here")
+    if not allowed:
+        return as_given("no CPUs allowed read")
+    lowest = {}
+    for cpu in sorted(allowed):
+        path = os.path.join(sysfs, f"cpu{cpu}", "topology", "thread_siblings_list")
+        try:
+            text = open(path).read()
+        except OSError as e:
+            return as_given(f"cpu{cpu}: {e.strerror or e}")
+        try:
+            siblings = parse_cpu_list(text)
+        except ValueError:
+            siblings = set()
+        if cpu not in siblings:
+            return as_given(f"cpu{cpu}: siblings '{text.strip()}' do not parse")
+        lowest.setdefault(frozenset(siblings & allowed), cpu)
+    kept = set(lowest.values())
+    if len(kept) == len(allowed):
+        return None, f"affinity: one thread of each core already ({len(kept)}), {quota_text}, {workers}", f"cores: {len(kept)}", given
+    why = (setter or try_affinity)(kept)
+    if why:
+        return as_given(f"not settable: {why}")
+    if quota is not None and quota < len(kept):
+        quota_text += f", below the {len(kept)} kept"
+    return kept, f"affinity cores: {cpu_text(kept)} of {given} ({len(kept)} cores), {quota_text}, {workers}", f"cores: {len(kept)}", cpu_text(kept)
+
+
+# Runs: one JSON object a line, {attempt, cycle, pair, side, cell, at, t, load, cpus, values} where cycle -1 is the
+# warm-up, pair is 1 or 2 and cpus the CPUs the run was started under (affinity_of).
 
 def schedule(cells, cycles, start, reverse):
     order = list(reversed(cells)) if reverse else list(cells)
@@ -203,8 +355,13 @@ def measure_attempt(attempt, cells, opts, run_one, runs_file, started):
             if error:
                 errors.append(f"{cell} {side}: {error}")
                 return errors
+            # the CPUs the child reported, where its line reads them (the budget line), else the line's own
+            got = values.pop("_cpus", None) if "_cpus" in values else opts.get("cpus")
+            if got is not None and opts.get("cpus") is not None and got != opts["cpus"]:
+                errors.append(f"{cell} {side}: the child ran on CPUs {got}, not the line's {opts['cpus']}")
+                return errors
             out.write(json.dumps({"attempt": attempt, "cycle": cycle, "pair": pair, "side": side, "cell": cell,
-                                  "at": at, "t": round(time.time(), 3), "load": load1(), "values": values}) + "\n")
+                                  "at": at, "t": round(time.time(), 3), "load": load1(), "cpus": got, "values": values}) + "\n")
     return errors
 
 
@@ -282,9 +439,20 @@ def rows_of(runs):
     return rows
 
 
+def cpu_sets(runs, cell):
+    """The sets of CPUs a cell's runs carry (records before the CPUs were recorded carry none)."""
+    return sorted({r["cpus"] for r in runs if r["cell"] == cell and r.get("cpus") is not None})
+
+
 def judge_rows(runs, rows, tolerances, limit):
+    """Per row (verdict, median, spread, means); a row whose runs ran on two sets of CPUs is refused (`mixed`, the
+    sets in place of the spread), as two binaries would be."""
     judged = {}
     for cell, metric in rows:
+        sets = cpu_sets(runs, cell)
+        if len(sets) > 1:
+            judged[(cell, metric)] = ("mixed", None, sets, [])
+            continue
         means = cycle_means(runs, cell, metric)
         judged[(cell, metric)] = verdict(means, tolerances(cell, metric), limit, floor=FLOOR.get(floor_class(cell, metric), 0.0)) + (means,)
     return judged
@@ -292,9 +460,11 @@ def judge_rows(runs, rows, tolerances, limit):
 
 def report_row(cell, metric, judged, tolerance, attempt):
     v, med, spread, means = judged
-    mark = {"within": "ok", "over": "FAIL", "inconclusive": "INCONCLUSIVE", "missing": "FAIL"}[v]
+    mark = {"within": "ok", "over": "FAIL", "inconclusive": "INCONCLUSIVE", "missing": "FAIL", "mixed": "FAIL"}[v]
     if v == "missing":
         return f"{mark} {cell} {metric}: not measured"
+    if v == "mixed":
+        return f"{mark} {cell} {metric}: its runs ran on two sets of CPUs, {' and '.join(spread)}"
     cycles = " ".join(f"{(m - 1) * 100:+.1f}" for m in means)
     if RULE == "band":
         low, high = (med * math.exp(-BAND * spread) - 1) * 100, (med * math.exp(BAND * spread) - 1) * 100
@@ -397,13 +567,13 @@ def budget_line(teqs, opts):
         fail_setup("pairs: the rows and the programs differ:" + "".join(f" {p} (no program)" for p in missing)
                    + "".join(f" {p} (no row in bench/budgets.txt)" for p in unbudgeted))
     cells = [p for p, _ in rows]
-    out_dir = opts["out"]
 
-    def run_one(side, cell):
-        cmd = [teqs[side], *compiler_words(teqs[side]), "check"] + programs[cell].split() + ["--time"]
+    def run_one(side, cell, binaries=None, out_dir=None):
+        """One run of a side; `binaries` and `out_dir` in place of the line's for the control."""
+        binary = (binaries or teqs)[side]
+        cmd = [binary, *compiler_words(binary), "check"] + programs[cell].split() + ["--time"]
         try:
-            p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=CHECK_TIMEOUT,
-                               env=side_env(side, opts, out_dir))
+            p, got = launch(cmd, opts.get("kept"), CHECK_TIMEOUT, cwd=ROOT, env=side_env(side, opts, out_dir or opts["out"]))
         except subprocess.TimeoutExpired:
             return None, f"teq compiler check timed out after {CHECK_TIMEOUT} s"
         if p.returncode != 0:
@@ -411,7 +581,7 @@ def budget_line(teqs, opts):
         values = phases_of(p.stdout + p.stderr)
         if values is None:
             return None, "no phases in the output of teq compiler check --time"
-        return {"type": values["type"]}, None
+        return {"type": values["type"], "_cpus": got}, None
 
     return cells, [(c, "type") for c in cells], run_one
 
@@ -459,12 +629,19 @@ def api_line(teqs, opts):
     return ["app-api"], [("app-api", "type")], run_one
 
 
-def java_flags():
-    text = open(os.path.join(ROOT, "bench/runtime.sh")).read()
+# Every JVM the runtime line starts runs without perf data and with its unified logging on stderr, so that no JVM
+# warning reaches the stdout compared with tests/cases (the suites' seventh rule); never by JAVA_TOOL_OPTIONS.
+JVM_FLAGS = ["-XX:-UsePerfData", "-Xlog:disable", "-Xlog:all=warning:stderr"]
+
+
+def java_flags(text=None):
+    """bench/runtime.sh's flags for teq-jvm's programs (or those of `text`, its planted line), after JVM_FLAGS."""
+    if text is None:
+        text = open(os.path.join(ROOT, "bench/runtime.sh")).read()
     m = re.search(r'^teq_java_flags="([^"]*)"$', text, re.M)
     if not m:
         fail_setup("pairs: no teq_java_flags line in bench/runtime.sh")
-    return m.group(1).split()
+    return JVM_FLAGS + m.group(1).split()
 
 
 def scala_library_jar():
@@ -631,7 +808,11 @@ def run_line(kind, master, head, opts):
     opts["out"] = opts["out"] or os.path.join(ROOT, "out", "pairs", label)
     opts["cycles"] = opts["cycles"] or CYCLES
     limit = opts["limit"] or LIMIT[kind]
-    base_tolerance = opts["tolerance"] if opts["tolerance"] is not None else TOLERANCE[kind]
+    if kind != "budget" and (opts["affinity"] != "given" or opts["aggregate"]):
+        fail_setup("pairs: --affinity cores and --aggregate are the budget line's alone")
+    if opts["aggregate"] and opts["ceilings"]:
+        fail_setup("pairs: --aggregate judges the head against master, not under --ceilings")
+    base_tolerance = opts["tolerance"] if opts["tolerance"] is not None else AGGREGATE_TOLERANCE if opts["aggregate"] else TOLERANCE[kind]
     ceilings = read_ceilings(opts["ceilings"]) if opts["ceilings"] else None
 
     def tolerances(cell, metric):
@@ -647,6 +828,9 @@ def run_line(kind, master, head, opts):
     runs_file = os.path.join(opts["out"], "runs.jsonl")
     if os.path.exists(runs_file):
         os.remove(runs_file)
+    shape = None
+    if kind == "budget":
+        opts["kept"], affinity, shape, opts["cpus"] = affinity_of(opts["affinity"])
     tools = None
     if kind == "budget":
         cells, rows, run_one = budget_line(teqs, opts)
@@ -657,11 +841,38 @@ def run_line(kind, master, head, opts):
     header = {"line": label, "kind": kind, "master": version_of(teqs["master"]), "head": version_of(teqs["head"]),
               "machine": machine_identity(), "cycles": opts["cycles"], "limit": limit, "tolerance": base_tolerance,
               "ceilings": opts["ceilings"], "start": opts["start"], "reverse": opts["reverse"], "rule": RULE, "band": BAND, "trim": TRIM,
-              "head_env": opts["head_env"], "tools": tools, "when": datetime.datetime.now().isoformat(timespec="seconds")}
+              "head_env": opts["head_env"], "tools": tools, "when": datetime.datetime.now().isoformat(timespec="seconds"),
+              "affinity": affinity if kind == "budget" else None, "shape": shape, "aggregate": opts["aggregate"]}
     with open(os.path.join(opts["out"], "line.json"), "w") as f:
         json.dump(header, f, indent=1)
+    what = f"the aggregate of {len(cells)} cells' type phase" if opts["aggregate"] else f"{len(rows)} rows"
     print(f"{label}: head {header['head']} against master {header['master']} on {header['machine']}; "
-          f"{len(rows)} rows, {opts['cycles']} cycles, {rule_text(limit)}" + (f", head env {opts['head_env']}" if opts["head_env"] else ""))
+          f"{what}, {opts['cycles']} cycles, {rule_text(limit) if not opts['aggregate'] else 'the median at ' + format(base_tolerance, 'g') + ' points'}"
+          + (f", head env {opts['head_env']}" if opts["head_env"] else ""))
+    if kind == "budget":
+        print(f"{label}: {affinity}")
+    control = None
+    if kind == "budget" and ceilings is None and not opts["aggregate"]:
+        def control():
+            """Master against a byte copy of itself, the same shape and cycles, in out/control."""
+            out_dir = os.path.join(opts["out"], "control")
+            os.makedirs(out_dir, exist_ok=True)
+            copy = os.path.join(out_dir, "teq-master-copy")
+            shutil.copyfile(teqs["master"], copy)
+            os.chmod(copy, 0o755)
+            binaries = {"master": teqs["master"], "head": copy}
+            return (lambda side, cell: run_one(side, cell, binaries, out_dir)), out_dir
+    tol = "the reference's ceilings" if ceilings else f"{base_tolerance:.0f}%"
+    return measure_and_judge(label, cells, rows, run_one, opts, tolerances, limit, tol, shape, control)
+
+
+AGGREGATE_TOLERANCE = 3.0
+
+
+def measure_and_judge(label, cells, rows, run_one, opts, tolerances, limit, tol, shape, control=None):
+    """A line's runs into opts["out"]/runs.jsonl, judged, the inconclusive cells measured again, each row printed
+    (under a red row of a line with a control, the control's reading), and the verdict line; its exit status."""
+    runs_file = os.path.join(opts["out"], "runs.jsonl")
     started = time.monotonic()
     load_start, cpu_start = load1(), own_cpu()
     errors = measure_attempt(1, cells, opts, run_one, runs_file, started)
@@ -670,6 +881,10 @@ def run_line(kind, master, head, opts):
         print(f"{label}: a run failed, nothing judged")
         return 1
     runs = [json.loads(l) for l in open(runs_file)]
+    ending = (f"host load {load_start} at the start and {{load}} at the end, the machine's own CPU {cpu_start}% and {{cpu}}%"
+              + (f" ({shape})" if shape else ""))
+    if opts["aggregate"]:
+        return aggregate_report(label, cells, runs, opts, tolerances(None, "type"), started, ending)
     judged = judge_rows(runs, rows, tolerances, limit)
     attempt_of = {row: 1 for row in rows}
     again = sorted({cell for (cell, metric), j in judged.items() if j[0] == "inconclusive"}, key=cells.index)
@@ -684,23 +899,111 @@ def run_line(kind, master, head, opts):
         for row, j in judge_rows(second, [r for r in rows if r[0] in again and judged[r][0] == "inconclusive"], tolerances, limit).items():
             judged[row] = j
             attempt_of[row] = 2
+    red = [row for row in rows if judged[row][0] in ("over", "inconclusive")]
+    controls = run_control(red, control, opts, tolerances, limit, started) if red and control else {}
     for row in rows:
         print(report_row(row[0], row[1], judged[row], tolerances(*row), attempt_of[row]))
-    counts = {v: sum(1 for j in judged.values() if j[0] == v) for v in ("within", "over", "inconclusive", "missing")}
+        if row in controls:
+            print(controls[row])
+    counts = {v: sum(1 for j in judged.values() if j[0] == v) for v in ("within", "over", "inconclusive", "missing", "mixed")}
     seconds = time.monotonic() - started
-    tol = "the reference's ceilings" if ceilings else f"{base_tolerance:.0f}%"
-    print(f"{label}: {counts['within']} of {len(rows)} rows within {tol}, {counts['over'] + counts['missing']} over, "
+    failed = counts["over"] + counts["missing"] + counts["mixed"]
+    print(f"{label}: {counts['within']} of {len(rows)} rows within {tol}, {failed} over, "
           f"{counts['inconclusive']} inconclusive; {opts['cycles']} cycles, {rule_text(limit)}, {seconds:.0f} s, "
-          f"host load {load_start} at the start and {load1()} at the end, the machine's own CPU {cpu_start}% and {own_cpu()}%")
-    if counts["over"] or counts["missing"]:
+          + ending.format(load=load1(), cpu=own_cpu()))
+    if failed:
         return 1
     return 3 if counts["inconclusive"] else 0
+
+
+def run_control(red, control, opts, tolerances, limit, started):
+    """Master against a byte copy of itself on the red rows' cells, the same shape, cycles and machine: per red row
+    the line printed under it. The rows' verdicts stay the head's."""
+    run_one, out_dir = control()
+    copts = dict(opts, out=out_dir)
+    cells = list(dict.fromkeys(cell for cell, _ in red))
+    path = os.path.join(out_dir, "control.jsonl")
+    if os.path.exists(path):
+        os.remove(path)
+    errors = measure_attempt(1, cells, copts, run_one, path, started)
+    if errors:
+        return {row: f"  control, master against a copy: not measured ({errors[0]})" for row in red}
+    judged = judge_rows([json.loads(l) for l in open(path)], red, tolerances, limit)
+    lines = {}
+    for row in red:
+        v, med, spread, means = judged[row]
+        if v in ("missing", "mixed"):
+            lines[row] = f"  control, master against a copy: {v}"
+        elif RULE == "band":
+            low, high = (med * math.exp(-BAND * spread) - 1) * 100, (med * math.exp(BAND * spread) - 1) * 100
+            lines[row] = f"  control, master against a copy: {(med - 1) * 100:+.1f}% band {low:+.1f}..{high:+.1f}%"
+        else:
+            lines[row] = f"  control, master against a copy: {(med - 1) * 100:+.1f}% dispersion {spread:.3f}"
+    return lines
+
+
+def aggregate_means(runs, cells):
+    """Per complete cycle of the first attempt, the sum over the cells of the head's faster run over the sum of
+    master's (owner-shared budget-affinity/aggregate.py's rule)."""
+    by = {}
+    for r in runs:
+        if r["cycle"] >= 0 and r.get("attempt", 1) == 1 and "type" in r["values"]:
+            by.setdefault(r["cycle"], {}).setdefault((r["cell"], r["side"]), []).append(r["values"]["type"])
+    means = []
+    for c in sorted(by):
+        d = by[c]
+        if all((cell, side) in d for cell in cells for side in SIDES):
+            master = sum(min(d[(cell, "master")]) for cell in cells)
+            means.append(sum(min(d[(cell, "head")]) for cell in cells) / master if master > 0 else math.inf)
+    return means
+
+
+def aggregate_report(label, cells, runs, opts, tolerance, started, ending):
+    """`--aggregate`'s one row: the median of the cycles' sums, over when it passes the tolerance in points."""
+    sets = sorted({r["cpus"] for r in runs if r.get("cpus") is not None})
+    means = aggregate_means(runs, cells)
+    if len(sets) > 1:
+        verdict_word, line = "over", f"FAIL aggregate type: its runs ran on two sets of CPUs, {' and '.join(sets)}"
+    elif not means:
+        verdict_word, line = "over", "FAIL aggregate type: no complete cycle"
+    else:
+        med = statistics.median(means)
+        verdict_word = "over" if (med - 1) * 100 > tolerance else "within"
+        cycles = " ".join(f"{(m - 1) * 100:+.2f}" for m in means)
+        line = (f"{'FAIL' if verdict_word == 'over' else 'ok'} aggregate type: {(med - 1) * 100:+.2f} points (tolerance {tolerance:g} "
+                f"points), the median of {len(means)} cycles {cycles}")
+    print(line)
+    seconds = time.monotonic() - started
+    print(f"{label}: the aggregate of {len(cells)} cells' type phase {verdict_word} {tolerance:g} points; {opts['cycles']} cycles, "
+          f"{seconds:.0f} s, " + ending.format(load=load1(), cpu=own_cpu()))
+    return 1 if verdict_word == "over" else 0
 
 
 def header_of(path):
     """The line.json beside a runs.jsonl, or the gate's copy of it, <line>.line.json beside <line>.runs.jsonl."""
     beside = os.path.join(os.path.dirname(path), "line.json")
     return json.load(open(beside if path.endswith("/runs.jsonl") or not path.endswith(".runs.jsonl") else path[:-len(".runs.jsonl")] + ".line.json"))
+
+
+def record_problems(runs, cycles):
+    """Why recorded runs are not a whole record of `cycles` cycles, one a named line, or none: a cell or a metric whose
+    measured cycles are fewer (a pair or a side missing), and a timing that is not a finite number above zero."""
+    problems = []
+    by = {}
+    for r in runs:
+        if r.get("cycle", -1) < 0:
+            continue
+        for metric, value in (r.get("values") or {}).items():
+            if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value) or value <= 0:
+                problems.append(f"{r.get('cell')} {metric}: cycle {r.get('cycle')} pair {r.get('pair')} {r.get('side')}: a timing of {value!r}")
+            by.setdefault((r.get("cell"), metric), set()).add((r.get("cycle"), r.get("pair"), r.get("side")))
+    for (cell, metric), seen in sorted(by.items()):
+        whole = sum(1 for c in range(cycles) if all((c, pair, side) in seen for pair in (1, 2) for side in SIDES))
+        if whole < cycles:
+            problems.append(f"{cell} {metric}: {whole} whole cycles of {cycles} (a pair or a side missing)")
+    if not by:
+        problems.append("no measured run")
+    return problems
 
 
 def judge_file(path, opts):
@@ -711,14 +1014,26 @@ def judge_file(path, opts):
     first = [r for r in runs if r["attempt"] == 1 and (cycles is None or r["cycle"] < cycles)]
     limit = opts["limit"] or header["limit"]
     tolerance = opts["tolerance"] if opts["tolerance"] is not None else header["tolerance"]
+    shape = f" ({header['shape']})" if header.get("shape") else ""
+    # recorded runs judged again only where they are a whole record: never "within" over data that is not
+    problems = record_problems(first, cycles or header["cycles"])
+    if problems:
+        for problem in problems[:20]:
+            print(f"FAIL {problem}")
+        print(f"{header['line']} ({kind}): the record is not whole ({len(problems)} problems): nothing judged{shape}")
+        return 1
+    if header.get("aggregate"):
+        cells = list(dict.fromkeys(r["cell"] for r in first))
+        return aggregate_report(header["line"], cells, first, {"cycles": cycles or header["cycles"]}, tolerance, time.monotonic(),
+                                "judged again from " + path.replace("{", "{{").replace("}", "}}") + shape)
     rows = rows_of(first)
     judged = judge_rows(first, rows, lambda c, m: tolerance, limit)
     for row in rows:
         print(report_row(row[0], row[1], judged[row], tolerance, 1))
-    counts = {v: sum(1 for j in judged.values() if j[0] == v) for v in ("within", "over", "inconclusive")}
-    print(f"{header['line']} ({kind}): {counts['within']} within {tolerance}%, {counts['over']} over, "
-          f"{counts['inconclusive']} inconclusive, {rule_text(limit)}")
-    return 0
+    counts = {v: sum(1 for j in judged.values() if j[0] == v) for v in ("within", "over", "inconclusive", "mixed")}
+    print(f"{header['line']} ({kind}): {counts['within']} within {tolerance}%, {counts['over'] + counts['mixed']} over, "
+          f"{counts['inconclusive']} inconclusive, {rule_text(limit)}{shape}")
+    return 1 if counts["mixed"] else 0
 
 
 def row_class(kind, runs, row):
@@ -826,7 +1141,166 @@ def advance_line(path):
     return 0
 
 
+def self_test():
+    """The affinity, the CPUs' records, the control and the aggregate on planted topologies and planted runs, no binary
+    run: each red plant held to its own line. Exits 1 on a failure."""
+    import contextlib
+    import io
+    import tempfile
+    fails, total = [], 0
+
+    def check(what, ok, got=""):
+        nonlocal total
+        total += 1
+        if not ok:
+            fails.append(f"{what}: {got}")
+
+    with tempfile.TemporaryDirectory() as d:
+        def topology(name, siblings):
+            """A planted sysfs: per CPU its thread_siblings_list's text, None for a file missing, 0 for one unreadable."""
+            root = os.path.join(d, name)
+            for cpu, text in siblings.items():
+                os.makedirs(os.path.join(root, f"cpu{cpu}", "topology"))
+                if text is not None:
+                    path = os.path.join(root, f"cpu{cpu}", "topology", "thread_siblings_list")
+                    open(path, "w").write(f"{text if text != 0 else cpu}\n")
+                    if text == 0:
+                        os.chmod(path, 0)
+            return root
+
+        def cgroup(name, text):
+            root = os.path.join(d, name)
+            os.makedirs(root)
+            open(os.path.join(root, "cpu.max"), "w").write(text + "\n")
+            return root
+
+        free, settable = cgroup("cg-free", "max 100000"), (lambda cpus: None)
+        allowed = {0, 1, 2, 3, 16, 17, 18, 19}
+        gate = {c: f"{c % 16},{c % 16 + 16}" for c in allowed}
+        kept, text, shape, cpus = affinity_of("cores", allowed, topology("gate", gate), free, settable, {})
+        check("a planted topology keeps 0-3 of 0-3,16-19", kept == {0, 1, 2, 3} and shape == "cores: 4" and cpus == "0-3" and
+              text == "affinity cores: 0-3 of 0-3,16-19 (4 cores), cpu.max max, TEQ_WORKERS unset", text)
+        kept, text, shape, cpus = affinity_of("given", allowed, topology("given", gate), free, settable, {"TEQ_WORKERS": "3"})
+        check("as given by the option: the given set, said", kept is None and shape == "as given: 8" and cpus == "0-3,16-19" and
+              text == "affinity as given (8 CPUs: 0-3,16-19), cpu.max max, TEQ_WORKERS 3", text)
+        kept, text, shape, _ = affinity_of("cores", allowed, topology("missing", {**gate, 17: None}), free, settable, {})
+        check("a topology file missing: as given, said", kept is None and shape == "as given: 8" and
+              text.startswith("affinity as given (cpu17: No such file or directory)"), text)
+        kept, text, _, _ = affinity_of("cores", allowed, topology("malformed", {**gate, 2: "two,eighteen"}), free, settable, {})
+        check("a topology that does not parse: as given, said", kept is None and text.startswith("affinity as given (cpu2: siblings 'two,eighteen' do not parse)"), text)
+        if os.geteuid() != 0:
+            kept, text, _, _ = affinity_of("cores", allowed, topology("unreadable", {**gate, 3: 0}), free, settable, {})
+            check("a topology unreadable: as given, said", kept is None and text.startswith("affinity as given (cpu3: Permission denied)"), text)
+        else:
+            print("skipped (root reads any file): a topology unreadable")
+        kept, text, shape, _ = affinity_of("cores", {0, 1, 2, 3}, topology("own", {c: f"{c}" for c in range(4)}), free, settable, {})
+        check("one thread of each core already: said", kept is None and shape == "cores: 4" and
+              text.startswith("affinity: one thread of each core already (4)"), text)
+        kept, text, _, _ = affinity_of("cores", allowed, topology("refused", gate), free, lambda cpus: "[Errno 22] Invalid argument", {})
+        check("a set the call refuses: as given, said", kept is None and text.startswith("affinity as given (not settable: [Errno 22] Invalid argument)"), text)
+        kept, text, _, _ = affinity_of("cores", allowed, topology("quota", gate), cgroup("cg-quota", "200000 100000"), settable, {})
+        flags = java_flags('teq_java_flags="-Xss512m -Xshare:auto"\n')
+        check("the runtime line's JVM runs without perf data, its logging on stderr, before bench/runtime.sh's flags",
+              flags == JVM_FLAGS + ["-Xss512m", "-Xshare:auto"], flags)
+        check("a quota below the kept CPUs: said", kept == {0, 1, 2, 3} and "cpu.max 200000/100000 (2 CPUs), below the 4 kept" in text, text)
+        here = sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else []
+        if len(here) > 1 and child_cpus(os.getpid()) is not None:
+            want = {here[0]}
+            p, got = launch(["sleep", "0.05"], want, 30)
+            check("a child launched under kept CPUs runs on them, as its own status says", p.returncode == 0 and got == cpu_text(want), got)
+            p, got = launch(["sleep", "0.05"], None, 30)
+            check("a child launched as given runs on the process's CPUs", got == cpu_text(set(here)), got)
+            # the record is the CPUs the child reported: a run on other CPUs than the line's fails the line
+            rec = os.path.join(d, "rec.jsonl")
+            opts = {"cycles": 1, "start": "master", "reverse": False, "cpus": cpu_text(want)}
+            ok = measure_attempt(1, ["c"], opts, lambda side, cell: ({"type": 1.0, "_cpus": cpu_text(want)}, None), rec, time.monotonic())
+            cpus = {json.loads(l)["cpus"] for l in open(rec)}
+            check("a record carries the CPUs the child reported", ok == [] and cpus == {cpu_text(want)}, cpus)
+            os.remove(rec)
+            bad = measure_attempt(1, ["c"], opts, lambda side, cell: ({"type": 1.0, "_cpus": cpu_text(set(here))}, None), rec, time.monotonic())
+            check("a child that ran on other CPUs than the line's fails the line", bad == [f"c master: the child ran on CPUs {cpu_text(set(here))}, not the line's {cpu_text(want)}"], bad)
+        else:
+            print("skipped (one CPU, or no /proc): a child's CPUs read from its own status")
+        kept, text, _, _ = affinity_of("cores", allowed, topology("nocg", gate), os.path.join(d, "none"), settable, {})
+        check("no cpu.max: said unread", kept == {0, 1, 2, 3} and "cpu.max unread (No such file or directory)" in text, text)
+
+        # The records: a row whose runs ran on two sets of CPUs refused, as two binaries would be.
+        mixed = [{"attempt": 1, "cycle": c, "pair": p, "side": s, "cell": "giv_2", "cpus": "0-3" if c else "0-3,16-19",
+                  "values": {"type": 10.0}} for c in range(7) for p in (1, 2) for s in SIDES]
+        judged = judge_rows(mixed, [("giv_2", "type")], lambda c, m: 10.0, 1.3)[("giv_2", "type")]
+        line = report_row("giv_2", "type", judged, 10.0, 1)
+        check("a row over runs of two sets of CPUs, refused", line == "FAIL giv_2 type: its runs ran on two sets of CPUs, 0-3 and 0-3,16-19", line)
+
+        def line_of(name, factors, aggregate=False, control=True, control_factors=None):
+            """A planted line: per cell the head's time over master's (`factors`), master's 100 and 50 ms; the control's
+            copy of master over master by `control_factors` (1.0 each by default)."""
+            values = {"giv_2": 100.0, "ovl_4": 50.0}
+
+            def planted(factor_of):
+                return lambda side, cell: ({"type": values[cell] * (factor_of[cell] if side == "head" else 1.0)}, None)
+            out_dir = os.path.join(d, name)
+            os.makedirs(out_dir)
+            opts = {"out": out_dir, "cycles": 7, "start": "master", "reverse": False, "rerun": True, "aggregate": aggregate, "cpus": "0-3"}
+            made = []
+
+            def make_control():
+                made.append(1)
+                cdir = os.path.join(out_dir, "control")
+                os.makedirs(cdir, exist_ok=True)
+                return planted(control_factors or {c: 1.0 for c in values}), cdir
+            buf = io.StringIO()
+            tolerance = AGGREGATE_TOLERANCE if aggregate else 10.0
+            with contextlib.redirect_stdout(buf):
+                code = measure_and_judge(name, list(values), [(c, "type") for c in values], planted(factors), opts,
+                                         lambda c, m: tolerance, 1.3, f"{tolerance:g}%", "cores: 4", make_control if control else None)
+            return code, buf.getvalue().splitlines(), made
+
+        code, out, made = line_of("over", {"giv_2": 1.30, "ovl_4": 1.0})
+        at = next((i for i, l in enumerate(out) if l.startswith("FAIL giv_2 type: +30.0%")), None)
+        check("a planted over row: a control printed under it", code == 1 and at is not None and made == [1] and
+              out[at + 1] == "  control, master against a copy: +0.0% band -1.9..+1.9%" and
+              sum("control, master against a copy" in l for l in out) == 1, out)
+        check("the verdict line ends with the shape", out[-1].endswith("(cores: 4)"), out[-1:])
+        # a control that is not quiet reads its own number, the row's red verdict kept: a control that always reported
+        # quiet would print +0.0% here
+        code, out, made = line_of("loud", {"giv_2": 1.30, "ovl_4": 1.0}, control_factors={"giv_2": 1.40, "ovl_4": 1.0})
+        at = next((i for i, l in enumerate(out) if l.startswith("FAIL giv_2 type: +30.0%")), None)
+        check("a control that is not quiet: its own reading under the row, the row still red", code == 1 and at is not None and
+              out[at + 1].startswith("  control, master against a copy: +40.0% band +3") and "+0.0%" not in out[at + 1], out)
+        code, out, made = line_of("green", {"giv_2": 1.0, "ovl_4": 1.0})
+        check("a green line: no control", code == 0 and made == [] and not any("control" in l for l in out), out)
+        for name, aggregate, pairs, bad in (("missing-pair", True, (1,), None), ("nan", True, (1, 2), float("nan")),
+                                            ("missing-pair-rows", False, (1,), None), ("zero", False, (1, 2), 0.0)):
+            rd = os.path.join(d, "record-" + name)
+            os.makedirs(rd)
+            json.dump({"kind": "budget", "line": "budget8" if aggregate else "budget", "cycles": 7, "limit": 1.3, "tolerance": 3 if aggregate else 10,
+                       "aggregate": aggregate}, open(os.path.join(rd, "line.json"), "w"))
+            with open(os.path.join(rd, "runs.jsonl"), "w") as f:
+                for c in range(7):
+                    for q in pairs:
+                        for s in SIDES:
+                            v = bad if bad is not None and s == "head" else 100.0
+                            f.write(json.dumps({"attempt": 1, "cycle": c, "pair": q, "side": s, "cell": "a", "cpus": "0-3", "values": {"type": v}}) + "\n")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                code = judge_file(os.path.join(rd, "runs.jsonl"), {"cycles": None, "limit": None, "tolerance": None})
+            said = buf.getvalue()
+            check(f"a record not whole ({name}) judged again: refused by name, never within", code == 1 and "the record is not whole" in said
+                  and "within" not in said.splitlines()[-1], said.splitlines()[-2:])
+        code, out, _ = line_of("shift4", {"giv_2": 1.04, "ovl_4": 1.04}, aggregate=True, control=False)
+        check("the aggregate over a planted 4-point shift: over", code == 1 and
+              out[0] == "FAIL aggregate type: +4.00 points (tolerance 3 points), the median of 7 cycles " + " ".join(["+4.00"] * 7), out)
+        code, out, _ = line_of("shift1", {"giv_2": 1.01, "ovl_4": 1.01}, aggregate=True, control=False)
+        check("the aggregate over a planted 1-point shift: within", code == 0 and out[0].startswith("ok aggregate type: +1.00 points (tolerance 3 points)"), out)
+    for f in fails:
+        print(f"FAIL the pairs self-test on {f}")
+    print(f"pairs self-test: {total - len(fails)} passed, {len(fails)} failed")
+    return 1 if fails else 0
+
+
 def main():
+    if sys.argv[1:] == ["--self-test"]:
+        return self_test()
     if len(sys.argv) < 2 or sys.argv[1] not in ("budget", "runtime", "api", "judge", "calibrate", "advance", "floors"):
         print(__doc__)
         return 2

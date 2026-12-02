@@ -33,7 +33,10 @@
 #
 # The timing lines: compare the head with master on a machine of their own (tests/gate-compare.sh, bench/pairs.py;
 # docs/DEVELOPING.md, "The timing lines on a machine"): budget, the type phase of every program of the compile
-# budget; runtime, the generated programs' wall and steady-state time; and sentinel, the rows of
+# budget, on one thread of each core of the machine's CPUs (`--affinity cores`, with master against a copy of itself
+# beside a red row); budget8, the same programs' type phase summed per cycle on the CPUs as given, judged at 3 points
+# (`--affinity given --aggregate`: the time at the machine's whole worker count that the budget line no longer
+# sees); runtime, the generated programs' wall and steady-state time; and sentinel, the rows of
 # bench/reference.txt against its reference revision under their cumulative ceilings. They measure once the suites on
 # the pool's shards and the project lines have ended, since those machines share the comparison's host, its memory
 # bandwidth and its scheduler, and a pair's band widens with their load (a named kind's machines are another host's:
@@ -313,7 +316,7 @@ pieced="lsp:4 jvm-watch:2 modules:2 split:2 gate-scripts:3 analysis:3"
 pieces_of() { local spec; for spec in $pieced; do [ "${spec%%:*}" != "$1" ] || echo "${spec#*:}"; done; }
 # scripts-run: runs tests/gate-shard.sh on each shard's machine, shipped there in base64 and started as out/gate/shard.sh
 # scripts-run: runs tests/gate-compare.sh on each comparison machine, shipped there in base64 and started as out/compare/gate-compare.sh
-compare="budget runtime sentinel"
+compare="budget budget8 runtime sentinel"
 local_lines="records no-caps tree-paths size instructions instructions-derive app-api-time memory asymptotics app-export app-export-accept app-api app-api-test app-workers app-chain app-cypress app-fix app-scalac"
 # The application's first commit with its rules under teq fix, which the app-fix line waits for in the pinned snapshot;
 # empty until the application has merged them.

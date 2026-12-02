@@ -296,6 +296,9 @@ scala3-typing@16 17
 cargo-test 9
 cargo-test@16 6
 budget 180
+# estimated: budget8, the budget's programs once more as given and judged as one row, from its 268 s beside the budget
+# line's 285 s on one machine of 16 CPUs (2 Dec) by the budget's row of 180: the gate's --record replaces it
+budget8 169
 runtime 88
 sentinel 111
 rust-warnings 81

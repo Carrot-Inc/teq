@@ -13,6 +13,10 @@
 #   parts    tests/tasty-exec.scala over six programs of its closure with a java whose first part of the
 #            regenerations is killed at once: the suite fails, naming the part, its status and its stderr, and keeps
 #            its work directory.
+#   pairs    bench/pairs.py --self-test: the budget line's CPUs on planted topologies (one thread of each core kept, and
+#            as given, said why, for a file missing, unreadable or not parsing, a set of one thread per core already
+#            and a call refused), a row over runs of two sets of CPUs refused, a planted over row with the control
+#            under it and a green line without one, the aggregate over at a 4-point shift and within at 1.
 #   nodes    the runtime line's node and java are bench/runtime-machine.txt's by their recorded paths: with another
 #            node first on the PATH, bench/pairs.py's preflight takes the pinned one; a pinned path with nothing
 #            there refuses the line (exit 2), and --unpinned takes the PATH's; tests/asymptotics.sh runs the node
@@ -397,6 +401,14 @@ assert words[-8:] == ["--std", "scala-library", "--target", "jvm", "--all-mains"
 print("api: ok")
 PY
 check "api: the API's type phase is judged in pairs and fails closed" "$work/api.log" grep -q "^api: ok$" "$work/api.log"
+# The budget line's shape, its records, its control and budget8's aggregate (bench/pairs.py --self-test): planted
+# topologies and planted runs, no binary run.
+timeout 120 python3 bench/pairs.py --self-test > "$work/pairs-self-test.log" 2>&1
+pairs_code=$?
+# the self-test exited 0 and its last line counts more than none passed and none failed: a tool that cannot start,
+# fails, or checks nothing is never a pass
+check "pairs: the budget line's affinity, records, control and aggregate on their plants" "$work/pairs-self-test.log" eval \
+  '[ "$pairs_code" = 0 ] && [[ $(tail -1 "$work/pairs-self-test.log") =~ ^pairs\ self-test:\ ([0-9]+)\ passed,\ 0\ failed$ ]] && [ "${BASH_REMATCH[1]}" -gt 0 ]'
 
 # The gate's want-of rule: what is skipped by design passes, what is skipped for want of something fails.
 : > "$work/skips.log"

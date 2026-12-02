@@ -608,10 +608,17 @@ They run as lila's, held to their records; the run lines hold the smoke's named 
 
 ## The timing lines on a machine
 
-The gate's `budget`, `runtime` and `sentinel` lines compare the head's plain release build with
+The gate's `budget`, `budget8`, `runtime` and `sentinel` lines compare the head's plain release build with
 master's on remote machines of their own, over the budgets of `bench/budgets.txt`, `bench/runtime-budgets.txt`
 and the sentinel's `bench/reference.txt`; `bench/pairs.py` is the estimator (its docstring has the
-statistic, the schedule and the verdicts). They measure once the suites on the pool's shards and the project lines
+statistic, the schedule and the verdicts). The budget line runs every program on one thread of each core of the
+machine's CPUs (`--affinity cores`: four on a machine of four cores and their siblings), where master against
+itself gave its cells a standard error of 0.26% at the median and 0.81% at worst, against 0.34% and 4.46% at eight
+(three sessions of each on a comparison machine, 1 Dec); where a row ends over or inconclusive, it runs master
+against a copy of itself on those cells and prints that reading under the row. `budget8` runs the same programs
+on the CPUs as given and judges one row, their type phase summed per cycle, at 3 points (`--affinity given
+--aggregate`), the time at the machine's whole worker count; the sentinel stays as given, as its ceilings were
+measured. They measure once the suites on the pool's shards and the project lines
 have ended: the machines share one host, its memory bandwidth and its scheduler, which a container's processors do
 not isolate, and a pair's band widens with the suites' load (the first sharded gate, beside seven shards at a
 host load of 59 to 62, had a budget row inconclusive and a sentinel row over). A machine whose look names a kind

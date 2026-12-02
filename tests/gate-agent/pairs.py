@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The stand-in of bench/pairs.py tests/gate-scripts.sh puts in its landing: a line's comparison that measures
 nothing, its runs and line files written where bench/pairs.py writes them, and a line naming the two binaries;
-inconclusive (exit 3) for a line bench/pairs-stand-in.txt names; for a line it names as `die:<line>`, the comparison's
+inconclusive (exit 3) for a line bench/pairs-stand-in.txt names (budget8 among them: the options the real one takes,
+--affinity and --aggregate, pass through, the two binaries read before --out); for a line it names as `die:<line>`, the comparison's
 job killed (the process out/compare/pid names), as a job killed for memory is, before the line answers."""
 import json, os, sys
 
