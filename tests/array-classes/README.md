@@ -106,14 +106,19 @@ stdout is kept byte for byte. A stage that still names the batch directory or
 the home directory fails the run: a record is the same on every machine and
 under every JDK that the suite runs on.
 
-Each process of a stage runs in a process group of its own, started by the
-one launcher of the tables (`bounded` in tests/support/program_observation.py).
-At the stage's bound the group is killed, the process reaped and its streams
-read for half a second more at the most, so a descendant that holds a stream
-cannot hold the cell; a program's run that reaches its bound fails the run.
-A runner that is ended (TERM, INT or HUP, as an outer bound on the gate's line
-ends it, or an exception) kills its running stages' groups first, which the
-signal to its own group no longer reaches.
+Each stage leads a session of its own, started by the one launcher of the
+tables (`bounded` in tests/support/program_observation.py). At the stage's
+bound every process of the session is killed (a descendant in a process group
+of its own among them; one that left the session by `setsid` is not reached),
+the stage reaped and its streams read for half a second more at the most, so
+a descendant that holds a stream cannot hold the cell; a program's run that
+reaches its bound fails the run, and so does a session that is not empty ten
+seconds after its kill, by the processes left. A runner that is ended (TERM,
+INT or HUP, as an outer bound on the gate's line ends it, or an exception)
+ends its running stages' sessions first, which the signal to its own group
+does not reach. The launcher reads a session from `/proc` and signals each
+member through a descriptor of the process: it loads on Linux alone and says
+so elsewhere.
 
 A cell is an entry with its declared pieces: `Common`, its maker and its consumer. The generator checks over every
 shape it emits (`closed` in generate.py) that every file opens `package arrmap` and declares nothing outside it, that

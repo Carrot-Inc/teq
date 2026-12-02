@@ -20,6 +20,7 @@ from observe import LIMITS, diagnose, observation, refusal
 import binding_plants
 import core_plant
 import jvm_plants
+import session_plants
 import plant_counts
 import witness_plants
 
@@ -47,7 +48,7 @@ BATCH = ("batch check: a neighbour declaring in arrmap", "batch check control")
 
 KINDS = (
     *BINDING, binding_plants.CONTROL, binding_plants.COPY, *binding_plants.DECLARATION_KINDS, *witness_plants.KINDS,
-    *core_plant.KINDS, *jvm_plants.KINDS, *GENERATOR, *BATCH,
+    *core_plant.KINDS, *jvm_plants.KINDS, *session_plants.KINDS, *GENERATOR, *BATCH,
     "empty set", "dispatch", "rank", "matching", "listed timeout", "recovery", "option drops", "JVM tier",
     "empty plant kind", "refusal line", "new refusal", "lost refusal", "allocation class", "descriptor",
     "call reference", "operation", "output", "program exit", "stale listing", "listing kind", "listed allocation",
@@ -66,10 +67,12 @@ KINDS = (
 
 # The hybrid's plants need scalac's own product, the one launch of scalac in this self-test: they run in the whole
 # form, as do the observation plants of its WHOLE_ONLY (the waiting plants but one, the plants of the recorded
-# stream's forms) and the binding plants but the line's one; the gate's line runs every other kind.
+# stream's forms), the binding plants but the line's one and the plants of a stage's session; the gate's line runs
+# every other kind.
 WHOLE_ONLY = (*HYBRID_KINDS, *OBSERVATION_WHOLE_ONLY, *(kind for kind in BINDING if kind != BINDING_LINE),
               binding_plants.COPY, *binding_plants.DECLARATION_KINDS,
-              *(kind for kind in witness_plants.KINDS if kind not in witness_plants.LINE), *GENERATOR, *BATCH)
+              *(kind for kind in witness_plants.KINDS if kind not in witness_plants.LINE), *GENERATOR, *BATCH,
+              *session_plants.KINDS)
 
 
 def line_kinds(sample):
@@ -338,7 +341,8 @@ def selftest(run, sample=False):
         for kind in (*witness_plants.plants("array-classes", VERSION, sample), *core_plant.plants(),
                      *jvm_plants.plants(root / "jvm", lambda work, dest, source: [
                          *scalac_command(work, os.environ["SL"], dest), source]),
-                     *(() if sample else (*generator_plants(), *batch_plants(root / "batch")))):
+                     *(() if sample else (*generator_plants(), *batch_plants(root / "batch"),
+                                          *session_plants.plants(root / "session")))):
             completed[kind] += 1
             ran += 1
         from option_plants import plants as option_plants

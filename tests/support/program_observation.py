@@ -1,4 +1,10 @@
-"""What a compiler and a JVM did for one program of a batch: the stages a table binds a listed line to."""
+"""What a compiler and a JVM did for one program of a batch: the stages a table binds a listed line to.
+
+A stage leads a session of its own, and where it is ended (at its bound, or with its runner) every process of that
+session is ended, a descendant that made a process group of its own among them; a session that is not empty after
+its kill is an error naming what is left (`SessionLeft`). The limit: a descendant that leaves the session by `setsid`
+is not reached, and no stage of the tables does so. Sessions are read from `/proc` and their members signalled
+through descriptors of the processes: the module loads on Linux alone and says so elsewhere."""
 import atexit
 import hashlib
 import json
@@ -8,6 +14,7 @@ import signal
 import subprocess
 import sys
 import threading
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "board"))
@@ -24,18 +31,20 @@ def named(text, roots):
     return text
 
 
-# Seconds a stage's streams are read once its process group has been killed at its bound: what the pipes still
-# hold is read at once, and a descendant that left the group may hold them open for as long as it lives.
+# Seconds a stage's streams are read once its session has been killed at its bound: what the pipes still hold is
+# read at once, and a descendant that left the session may hold them open for as long as it lives.
 DRAIN = 0.5
-# The processes of the stages running now. Each leads a group of its own, which an outer bound on the runner (a
+# The processes of the stages running now. Each leads a session of its own, which an outer bound on the runner (a
 # signal to the runner's group) does not reach: the runner ends them as it is ended.
 LIVE = set()
 
 
 def bounded(args, limit, cwd=None):
-    """The tables' one launcher: one process in a process group of its own, with the runner's soft core limit of
-    zero (`no_core`), its streams read until both end or `limit` seconds pass. At the bound the group is killed and
-    the process reaped; the result is the exit, whether the bound fell, and the streams as far as they were read."""
+    """The tables' one launcher: one process in a session of its own, with the runner's soft core limit of zero
+    (`no_core`), its streams read until both end or `limit` seconds pass. At the bound every process of the session
+    is killed and the process reaped (`SessionLeft` where one could not be); the result is the exit, whether the
+    bound fell, and the streams as far as they were read. A stage that ends by itself is reaped as its streams end:
+    a descendant holding them keeps the stage running until its bound, and one that let them go is left as it is."""
     with subprocess.Popen(args, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                           start_new_session=True) as proc:
         LIVE.add(proc)
@@ -43,47 +52,157 @@ def bounded(args, limit, cwd=None):
             stdout, stderr = proc.communicate(timeout=limit)
             return proc.returncode, False, stdout, stderr
         except subprocess.TimeoutExpired:
-            end_group(proc)
+            end_stage(proc)
             try:
                 stdout, stderr = proc.communicate(timeout=DRAIN)
             except subprocess.TimeoutExpired as held:
                 stdout, stderr = held.stdout or b"", held.stderr or b""
             return proc.returncode, True, stdout, stderr
         except BaseException:
-            end_group(proc)
+            end_stage(proc)
             raise
         finally:
             LIVE.discard(proc)
 
 
-def end_group(proc):
-    kill_group(proc)
+def end_stage(proc):
+    """The stage's session ended, then its process reaped."""
+    kill_session(proc)
     proc.wait()
 
 
-def kill_group(proc):
-    # Until the process is reaped its id names its group and no other. A stage reaped between the check and the
-    # signal (its own thread's wait, while `end_live` runs from a signal's handler or at exit) has no group left,
-    # which is the state this reaches.
-    if proc.returncode is None:
+class SessionLeft(RuntimeError):
+    """Processes of a stage's session that the launcher's kill did not end."""
+
+
+# A session's sweep: the seconds a killed session has to be empty (the kernel tears a killed process down in its own
+# time, a JVM's heap under load in more than a moment), and the pause between two readings, doubled up to its most.
+SWEEP_SECONDS = 10
+SWEEP_PAUSE = 0.01
+SWEEP_PAUSE_MOST = 0.1
+
+
+def kill_session(proc):
+    """SIGKILL to the stage's group and to every other process of its session, until none is left; `SessionLeft`,
+    naming them, where some are after `SWEEP_SECONDS`."""
+    # Until the stage's process is reaped its id names its group and its session and no other: each is signalled
+    # only while it is not. A stage reaped between the check and the signal (its own thread's wait, while `end_live`
+    # runs from a signal's handler or at exit) has no group left, which is the state this reaches; the members of
+    # its session that it leaves keep its id from being any other session's.
+    if proc.returncode is not None:
+        return
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    pause = SWEEP_PAUSE
+    deadline = time.monotonic() + SWEEP_SECONDS
+    while proc.returncode is None:
+        left = members(proc.pid)
+        if not left:
+            return
+        if time.monotonic() > deadline:
+            raise SessionLeft(f"program_observation: the processes {', '.join(map(str, left))} of a stage's session "
+                              f"were left {SWEEP_SECONDS} s after its kill")
+        for pid in left:
+            end_member(pid, proc.pid)
+        time.sleep(pause)
+        pause = min(2 * pause, SWEEP_PAUSE_MOST)
+
+
+def end_member(pid, session):
+    """SIGKILL to the process `pid` while it is of `session`, through a descriptor of the process: a member's id is
+    read a moment before the signal, and one that the system gave to another process since is not signalled."""
+    try:
+        held = os.pidfd_open(pid)
+    except ProcessLookupError:
+        return
+    try:
+        if int(stat_fields(pid)[3]) == session:
+            signal.pidfd_send_signal(held, signal.SIGKILL)
+    except (FileNotFoundError, ProcessLookupError):
+        pass
+    finally:
+        os.close(held)
+
+
+def stat_fields(pid):
+    """The fields of `/proc/<pid>/stat` after the process's name: its state, parent, group and session first."""
+    with open(f"/proc/{pid}/stat", "rb") as stat:
+        return stat.read().rpartition(b")")[2].split()
+
+
+def members(session):
+    """The processes of `session` that have not ended, but its leader, by one pass over `/proc`."""
+    found = []
+    for entry in os.scandir("/proc"):
+        if not entry.name.isdigit() or int(entry.name) == session:
+            continue
         try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
+            fields = stat_fields(entry.name)
+        # A process torn down while its entry is read: the entry is gone, or no process stands behind it.
+        except (FileNotFoundError, ProcessLookupError):
+            continue
+        if int(fields[3]) == session and fields[0] != b"Z":
+            found.append(int(entry.name))
+    return found
+
+
+def session_reachable():
+    """Ends the import where `/proc` does not give a process's session or the system no descriptor of a process:
+    the launcher reaches a stage's descendants by the one and signals each through the other, on Linux alone."""
+    try:
+        read = int(stat_fields("self")[3]) == os.getsid(0)
+    except (OSError, IndexError, ValueError):
+        read = False
+    if not read:
+        sys.exit("program_observation: /proc/self/stat gives no session of this process: a stage's descendants are "
+                 "reached by their session, read from /proc, on Linux alone")
+    try:
+        os.close(os.pidfd_open(os.getpid()))
+        held = hasattr(signal, "pidfd_send_signal")
+    except (AttributeError, OSError):
+        held = False
+    if not held:
+        sys.exit("program_observation: the system gives no descriptor of a process (os.pidfd_open and "
+                 "signal.pidfd_send_signal: Linux 5.3, Python 3.9): a stage's descendant is signalled through one")
+
+
+session_reachable()
 
 
 def end_live():
+    """Every live stage's session ended; each stage is reaped by its own thread, after this. A session that could
+    not be emptied is said on stderr, once every other is ended: the runner is ending, by a signal or at its exit.
+    Any other error of a session's sweep (the system refusing a reading of `/proc` or a descriptor of a process, a
+    process that may not be signalled, a status line that does not read) is kept until every stage has had its
+    kill, and the first one is raised then."""
+    left, failed = [], None
     for proc in list(LIVE):
-        kill_group(proc)
+        try:
+            kill_session(proc)
+        except SessionLeft as session:
+            left.append(f"{session}\n")
+        except Exception as error:
+            failed = failed or error
+    if left:
+        os.write(2, "".join(left).encode())
+    if failed is not None:
+        raise failed
 
 
 PREVIOUS = {}
 
 
 def ended(signum, frame):
-    """The runner is ended: its stages' groups first, then what the signal did before (its handler, or the end of
-    the process by the signal)."""
-    end_live()
+    """The runner is ended: its stages' sessions first, then what the signal did before (its handler, or the end
+    of the process by the signal). An error of the sweep is said on stderr and the signal ends the runner all the
+    same: raised from here it would land in whatever the main thread is doing, where a handler of the system's
+    errors takes it as its own operation's failure and the runner runs on."""
+    try:
+        end_live()
+    except Exception as error:
+        os.write(2, f"{type(error).__name__}: {error}\n".encode())
     previous = PREVIOUS[signum]
     if callable(previous):
         return previous(signum, frame)

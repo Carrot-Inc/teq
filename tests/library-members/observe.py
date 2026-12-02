@@ -100,12 +100,12 @@ class Libraries:
 
     @contextmanager
     def bound(self, what, limit):
-        """The reads inside end by `limit` seconds: at the bound the reader's group is killed."""
+        """The reads inside end by `limit` seconds: at the bound the reader's session is killed."""
         fell = threading.Event()
 
         def at_bound():
             fell.set()
-            program_observation.kill_group(self.jdk)
+            program_observation.kill_session(self.jdk)
 
         timer = threading.Timer(limit, at_bound)
         timer.daemon = True
@@ -133,7 +133,7 @@ class Libraries:
         try:
             status = self.jdk.wait(timeout=10)
         except subprocess.TimeoutExpired:
-            program_observation.end_group(self.jdk)
+            program_observation.end_stage(self.jdk)
             raise ValueError("JDK reader still running 10 s after its input ended") from None
         finally:
             program_observation.LIVE.discard(self.jdk)

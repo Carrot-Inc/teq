@@ -74,7 +74,7 @@ def plants():
     proc = subprocess.Popen([sys.executable, "-c", ""], start_new_session=True)
     os.waitpid(proc.pid, 0)
     try:
-        program_observation.end_group(proc)
+        program_observation.end_stage(proc)
     except ProcessLookupError as error:
         raise ValueError(f"reaped plant: a stage reaped behind the launcher's back was not ended: {error}") from error
     print(f"plant {REAPED}: ended without an error, its group gone")

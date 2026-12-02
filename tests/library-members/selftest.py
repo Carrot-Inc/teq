@@ -1019,7 +1019,7 @@ def probe_status(plant, work):
 
 ENDING = {signal.SIGTERM, signal.SIGINT, signal.SIGHUP}
 # A forked plant leads a group of its own and its stages each another, which the end of its group does not reach: it
-# is asked to end first, and its guard (program_observation's, which the fork inherits) ends its stages' groups. Its
+# is asked to end first, and its guard (program_observation's, which the fork inherits) ends its stages' sessions. Its
 # group is killed when it has not ended this many seconds later.
 ASKED = 0.5
 FORKED = set()

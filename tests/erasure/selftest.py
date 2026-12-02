@@ -18,6 +18,7 @@ from observation_plants import (KINDS as OBSERVATION_KINDS, WHOLE_ONLY as OBSERV
 import binding_plants
 import core_plant
 import jvm_plants
+import session_plants
 import plant_counts
 import witness_plants
 
@@ -47,7 +48,7 @@ REQUIRED = (
     *OBSERVATION_KINDS,
     *NAMED_KINDS,
     *BINDING, binding_plants.CONTROL, binding_plants.COPY, *binding_plants.DECLARATION_KINDS, *witness_plants.KINDS,
-    *core_plant.KINDS, *jvm_plants.KINDS, *(GENERATOR, *BATCH),
+    *core_plant.KINDS, *jvm_plants.KINDS, *session_plants.KINDS, *(GENERATOR, *BATCH),
     "option drops", "empty plant kind", "unlocated error on success", "listed multiline stdout", "changed stdout tail", "source probe method order",
     "unlisted no oracle", "duplicate method teq", "duplicate method scalac", "listed duplicate method", "source probe ACC_SYNTHETIC",
     "empty generated set", "empty selected set", "matching control", "descriptor", "ACC_BRIDGE", "message",
@@ -64,11 +65,12 @@ REQUIRED = (
 
 # The plants of scalac's reader of pickles compile that reader: they run in the whole form, and the gate's line
 # compiles no reader. The observation plants of its WHOLE_ONLY run there too: the waiting plants but one, the
-# plants of the recorded stream's forms, the binding plants but the line's one.
+# plants of the recorded stream's forms, the binding plants but the line's one, the plants of a stage's session.
 WHOLE_ONLY = (*(kind for kind in OBSERVATION_KINDS if kind.startswith("pickle ")), *OBSERVATION_WHOLE_ONLY,
               *(kind for kind in BINDING if kind != BINDING_LINE), binding_plants.COPY,
               *binding_plants.DECLARATION_KINDS,
-              *(kind for kind in witness_plants.KINDS if kind not in witness_plants.LINE), GENERATOR, *BATCH)
+              *(kind for kind in witness_plants.KINDS if kind not in witness_plants.LINE), GENERATOR, *BATCH,
+              *session_plants.KINDS)
 
 
 def line_kinds(sample):
@@ -316,7 +318,8 @@ def selftest(run, version, sample=False):
         from observe import scalac
         for kind in (*witness_plants.plants("erasure", version, sample), *core_plant.plants(),
                      *jvm_plants.plants(root / "jvm", lambda work, dest, source: [*scalac(work, dest), source]),
-                     *(() if sample else (*generator_plants(), *batch_plants(root / "batch")))):
+                     *(() if sample else (*generator_plants(), *batch_plants(root / "batch"),
+                                          *session_plants.plants(root / "session")))):
             completed[kind] += 1
             ran += 1
         from option_plants import plants as option_plants
