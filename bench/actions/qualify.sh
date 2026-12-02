@@ -14,6 +14,10 @@
 #   - tests/run.sh on the binary: every case passes and none is skipped for missing jars (the jars fetched by their
 #     coordinates and the built ones restored from the reference's, bench/actions/jars.sh); the cases of the JVM's
 #     platform, which the suite skips on every machine, are counted in the record;
+#   - the signals, by tests/support/inherited_signals.py on the binary, its self-test's plants first: a program
+#     reading, asleep, waiting for a child or accepting ends on SIGHUP, SIGINT and SIGTERM with its status, as the JVM's
+#     does (the platform's own signal numbers and waits, which no Linux job reaches); its record written and read back
+#     as a success of every check of the platform, its listed departures named;
 #   - the POSIX launcher (tools/launcher/teq) with a lock pinning the binary at a local URL: a cold cache fetches it
 #     and runs it, a warm one runs it with the server gone, a lock pinning another sha1 is refused and places nothing;
 #   - Windows aside, tests/support/identity.sh --compare against the bundle when one is given (the reference of the
@@ -95,6 +99,24 @@ platform=$(grep -c "^skip .*the JVM's platform" <<< "$suite")
 [ $status -eq 0 ] || { grep -E '^(FAIL|REF FAIL)' <<< "$suite" | head -20 | tee -a "$report"; fail "tests/run.sh failed (exit $status): $(tail -1 <<< "$suite")"; }
 [ "$skips" -eq 0 ] || { grep '^skip .*not in the coursier cache' <<< "$suite" | tee -a "$report"; fail "tests/run.sh skipped $skips cases for missing jars"; }
 say "tests/run.sh passed: $(tail -1 <<< "$suite"), none skipped for jars, $platform of the JVM's platform"
+
+# The signals: a program ended by each, against the JVM's answer; its plants first, each beside its control.
+plants=$(timeout 600 python3 -B tests/support/inherited_signals.py --self-test 2>&1)
+status=$?
+[ $status -eq 0 ] || fail "tests/support/inherited_signals.py --self-test failed (exit $status): $(tail -3 <<< "$plants" | tr '\n' ' ')"
+signals=$(timeout 900 python3 -B tests/support/inherited_signals.py "$binary" 2>&1)
+status=$?
+printf '%s\n' "$signals" > "out/qualify/$classifier.signals" || fail "the signals' record could not be written to out/qualify/$classifier.signals"
+[ $status -ne 124 ] || fail "tests/support/inherited_signals.py did not end within 900 s: $(tail -3 <<< "$signals" | tr '\n' ' ')"
+[ $status -eq 0 ] || { grep '^SIGNALS' <<< "$signals" | head -20 | tee -a "$report"; fail "tests/support/inherited_signals.py failed (exit $status): $(tail -1 <<< "$signals")"; }
+# A success names every check of the platform (the after-join check on Linux alone), none failed.
+expected=18
+[ "$(uname -s)" = Linux ] && expected=19
+last=$(tail -1 <<< "$signals")
+if ! [[ $last =~ ^inherited\ signals:\ ([0-9]+)\ checks,\ 0\ failed,\ ([0-9]+)\ listed$ ]] || [ "${BASH_REMATCH[1]}" -ne "$expected" ]; then
+  fail "tests/support/inherited_signals.py's record is not a success of $expected checks: $last"
+fi
+say "the signals: $last"
 
 # The launcher, against a local server of the binary.
 work=$(mktemp -d) || exit 1

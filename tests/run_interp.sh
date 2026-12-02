@@ -255,6 +255,13 @@ signalled() {
 if [ $HERE_OS = unix ]; then
   signalled socket_write_signal pid 'hook'
   signalled script_owned_signal child 'cleanup-second\ncleanup-first'
+  # A signal ends a program that reads, sleeps, waits for a child or accepts, as the JVM's do; one teq's parent left
+  # blocked ends the JVM's too, where teq keeps the mask (a listed departure); a SIGTERM still ends a process down to
+  # its first thread (tests/support/inherited_signals.py, its plants first).
+  if ! { timeout -k 10 600 python3 -B tests/support/inherited_signals.py --self-test && timeout -k 10 600 python3 -B tests/support/inherited_signals.py "$TEQ"; } > "$out/inherited_signals.out" 2>&1; then
+    cat "$out/inherited_signals.out"
+    status=1
+  fi
 fi
 # The sources a script's header includes (`//> using file`, `//> using files`; tests/using/), which
 # tests/cases cannot hold, every other suite building a case alone: each main's output, its exit
