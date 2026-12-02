@@ -321,9 +321,10 @@ mill-test-verb@16 27
 std-entered 0
 # estimated: std-entered on sixteen CPUs, from its 0 s on eight by its family std's ratio 1.14 (1 lines)
 std-entered@16 0
-gate-coverage 0
-# estimated: gate-coverage on sixteen CPUs, from its 0 s on eight by its family gate's ratio 0.63 (1 lines)
-gate-coverage@16 0
+# measured: gate-coverage with the scripts check, its self-test and the started-locals check, 2.0 s three times
+# over at the stack's head on the agent host's sixteen CPUs (2 Dec), on every kind until a gate measures it
+gate-coverage 2
+gate-coverage@16 2
 gate-scripts 854
 gate-scripts@16 537
 # measured: gate-scripts' three pieces, one row a kind for all three, since tests/support/piece-weights.txt deals them
@@ -476,7 +477,7 @@ jvm-21@guest 100
 scala3-interp@guest 46
 kept-body-cut@guest 8
 board-pos@guest 59
-gate-coverage@guest 0
+gate-coverage@guest 2
 # measured: lines with no row of their machine's kind before, in the gates of 25 Nov that preceded these rows: the
 # latest gate's guests, and the products twin's pieces on eight CPUs in the gate that ran them
 errors@guest 382
