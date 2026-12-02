@@ -7,8 +7,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 files = [Path(f) for f in sys.argv[1:]] or [HERE / "run.py", HERE / "special.py"]
-HEADS = {"java", "javap", "scala-cli"}
-SHELL = re.compile(r"(^|[\s;(|&])(java|javap|scala-cli)(\s|$)")
+HEADS = {"java", "javap", "javac", "scala-cli"}
+SHELL = re.compile(r"(^|[\s;(|&])(java|javap|javac|scala-cli)(\s|$)")
 found = []
 for f in files:
     tree = ast.parse(f.read_text())

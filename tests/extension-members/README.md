@@ -19,6 +19,10 @@ where the program came from:
 - the design read of the plan (`design/own/`);
 - prs's own cells, written for the plan's conditions (`prs/`). These are the red cells of rows that had none, the
   plain-method twins, and the green cell of a NO CHANGE row.
+- the overriding relation's cells (owner-shared/prs/overriding-relation/step0-plan.md): `programs/prs_ov_*`, made by
+  `gen_overriding.py` (28 pairs of a parent's member and a child's, each written with `override` and without), and
+  `programs/prs_ovr_*`, the outside review's programs; their diagnostics cells under `special/diag/ov_*` and `ovr_*`,
+  their two-module, reflection and Java-library cells under `special/mod/ovr_*` and `special/javalib/`.
 
 The programs are deduplicated by shape. `gen.py` makes them into cells under `out/extension-members/cells`. A program
 that is not a macro and lies in one package also gets a macro twin. In the twin, the program's `println` writes into a
@@ -39,6 +43,16 @@ Each leg is judged against scalac's run by its exit status (zero or not) and its
 one word. A leg is right, a wrong value, or refused. A cell scalac refuses is judged too: teq refuses it as scalac
 does, or it is a wrong acceptance.
 
+A program with a `descriptors` file has one more leg, `descriptors`: the descriptors (javap `-p -s`) of EVERY method
+of every class scalac writes for the program, by its JVM name (a target name, an operator's encoded name, an accessor
+such as a setter's `x_$eq`, a constructor, a bridge, a forwarder), against the same classes of teq's JVM jar. A lambda's
+body and deserializer (`$anonfun$`, `$deserializeLambda$`) are each compiler's plumbing and are left out. A class of
+scalac's the jar lacks is a `<missing class>` member of it; an observation of scalac's with no member fails closed. The
+leg sees what the run cannot: a bridge or a forwarder one side writes and the other does not, an erased signature that
+differs, a member renamed or missing. Its records are bound
+to run.py's bytes as well, since it reads javap's text by run.py's own functions; a javap that cannot answer keeps no
+record and is VOID.
+
 **`special.py`** runs the cells that need legs of their own:
 - `special/sjs/`: the JavaScript export cells. The oracle is Scala.js's own run (scala-cli `--js --js-mode dev
   --js-no-opt`, then node). teq's development and release builds are each run by node.
@@ -46,7 +60,14 @@ does, or it is a wrong acceptance.
   JavaScript and JVM legs run over a library scalac built, and over one teq built. scalac's use is also run over teq's
   library.
 - `special/classfile/`: whether teq's JVM classes declare each probed method, against scalac's classes (javap).
-- `special/diag/`: the set of (line, level, message) teq's check reports, against scalac's diagnostics.
+- `special/diag/`: the ORDERED list of (line, column, level, the WHOLE message, its lines joined) teq's check reports,
+  against scalac's diagnostics (`diagnostics`); teq's quoted source line and caret line are left out, its message's
+  continuation kept: it says which error was chosen (a final member's before an incompatible type's); beside it `pair`, the same order of (line, column, level, the members the
+  message names as `<kind> <name> in <owner kind> <owner>`): the place and the pair's identity whatever the wording. A
+  compiler that reports one diagnostic twice, only the first of three, or another order is wrong on both.
+- `special/javalib/`: a Scala program over a Java library (`lib/*.java`, `use/*.scala`, `entry.txt`). javac builds the
+  library; the oracle is scalac's use over it, run on the JVM. teq's legs over the same classes: the JVM and the
+  interpreter. A library javac cannot build is NOT RUN, its legs VOID. The `.java` files are sources of the records.
 - `special/watch/`: a kept JavaScript session (`compiler watch -o`) after an edit in another file, against a fresh
   build of the same files. The bytes must be equal, and so must node's runs.
   A wrong value's digest is of the bytes' equality and the two runs alone; `b.after` is a source of the record. The
@@ -69,7 +90,9 @@ does, or it is a wrong acceptance.
   - A build that could not start, was killed or timed out, and a run that could not start, are no verdict: VOID.
   - scalac refuses only where it reported errors. An oracle that could not build otherwise (say, a dependency it could
     not fetch offline) is NOT RUN: VOID, never a refusal or a wrong acceptance.
-- **JVMs.** Every JVM the runners start (`java`, `javap`, scala-cli) goes through `jvm.py`. `-XX:-UsePerfData` means no
+- **JVMs.** Every JVM the runners start (`java`, `javap`, `javac`, scala-cli) goes through `jvm.py`. scala-cli's
+  `compile` and `package` take the flags as `--javac-opt -J<flag>`, one by one; scala-cli's own `java -version` takes
+  no option of its command line. `-XX:-UsePerfData` means no
   hsperfdata file, so no warning when two JVMs of one pid meet over one /tmp. The JVM's unified logging goes to
   stderr, so nothing a JVM writes of its own enters a recorded output. `launches.py` fails the suite on any launch
   outside the helper. jvm.py's bytes are in every record's key.
@@ -90,7 +113,7 @@ does, or it is a wrong acceptance.
 `run.sh` runs both plant scripts on its own run's records. Each script's last line counts the plants of each kind that
 went as they must. The suite requires every kind above zero.
 
-`plant.sh` copies three cells and their kept records into a temporary tree. `PLANT_REMAKE=1` makes the records again
+`plant.sh` copies four cells and their kept records into a temporary tree. `PLANT_REMAKE=1` makes the records again
 with the harness under test, so the plants can run against an older harness: their own control.
 - control: the copy unchanged passes;
 - binding: a source changed, a stale record of a cell teq refuses, scalac's flags changed: red;
@@ -100,6 +123,9 @@ with the harness under test, so the plants can run against an older harness: the
   in special.py: launches.py red;
 - membership: a new cell on no list without its one entry: red, named; a program naming a decoy entry in a comment and
   a string: its one entry found.
+- descriptors: a descriptor changed in a kept record: red; run.py's bytes changed: the descriptors record stale; a
+  javap that cannot start: VOID, no record kept; a JVM name renamed in teq's jar (a target name's, a setter's, an
+  operator's): red.
 
 `plant-special.sh` does the same for special.py:
 - control: an export cell and a watch cell with their records unchanged pass; the watch cell made again passes;
@@ -107,7 +133,11 @@ with the harness under test, so the plants can run against an older harness: the
 - digest: a wrong watch row, made wrong in the copy alone, its records made twice: its digest holds;
 - protocol: the watch leg without the empty line after its `build`: red;
 - tool: a teq that cannot start: VOID, no refusal;
-- oracle: a scala-cli that cannot fetch: VOID, no wrong acceptance.
+- oracle: a scala-cli that cannot fetch: VOID, no wrong acceptance;
+- javalib: the Java-library cell unchanged passes; its `.java` changed: stale; a Java compiler that cannot build: VOID,
+  NOT RUN named, no wrong acceptance;
+- order: two diagnostics swapped in teq's kept record: red on both legs; a diagnostic reported twice: red on both legs;
+  a diagnostic's reason replaced (a final member's by an incompatible type's): red.
 
 ## abi.sh
 

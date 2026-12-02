@@ -2,7 +2,8 @@
 # tests/extension-members/plant.sh [<teq>]: run.py's plants, each on a fresh copy of the table holding three cells and
 # their kept records (a run of run.py first: out/extension-members): p1_01_abstract_overload with its twin (scalac
 # accepts it), p1_03_abstract_plain_impl (scalac refuses it) and design_own_05_plain_overload with its twin (scalac
-# accepts it, teq refuses it), with expected.tsv cut to them. With PLANT_REMAKE=1 the copy's records are made again by
+# accepts it, teq refuses it), with expected.tsv cut to them, and prs_ov_same_override with its twin (a `descriptors`
+# cell: its JVM classes' descriptors against scalac's, right on master). With PLANT_REMAKE=1 the copy's records are made again by
 # the harness under test first (`--redo-stale`), so that the plants can run against another harness's run.py and gen.py
 # (their own control: the harness before a fix must fail the fix's plant).
 #   control:    0 unchanged: green (exit 0)
@@ -21,25 +22,37 @@
 #              13 a shell line launching scala-cli planted in special.py: launches.py red, the line named
 #   membership: 9 a new cell, on no list, whose one entry was not found: red, VOID, the cell named
 #              10 a program whose comment names a decoy entry, made into cells by gen.py: it has its one entry
+#   descriptors: 14 a descriptor changed in the kept descriptors record: red, a wrong value other than the listed one
+#               15 run.py's bytes changed (a comment appended), the records kept: red, the descriptors record stale
+#                  named (it reads javap's text by run.py's own functions)
+#               16 a javap that cannot start (a launcher exiting 1 first on PATH), the descriptors record removed: red,
+#                  VOID, no record kept
+#               17 the JVM name under a target name renamed in teq's jar (prs_ov_target_name_override: C's `g` made `h`,
+#                  the code review's mutate-target-jar.py), the descriptors record removed: red, a wrong value
+#               18 a setter's JVM name renamed in teq's jar (prs_ovr_11_setter: C's `x_$eq` made `y_$eq`): red
+#               19 an operator's encoded name renamed in teq's jar (prs_ov_operator_name_override: C's `$plus` made
+#                  `$plvs`): red
 # The last line counts the plants of each kind that went as they must: "plants: control 1 green; binding 4 red; oracle
-# 1 red; judging 3 red; tool 3 red; membership 2 red"; exits 1 when any went otherwise.
+# 1 red; judging 3 red; tool 3 red; membership 2 red; descriptors 6 red"; exits 1 when any went otherwise.
 cd "$(dirname "$0")/../.." || exit 2
 ROOT=$PWD T=$PWD/tests/extension-members O=$PWD/out/extension-members
 M=${1:-${TEQ:-$PWD/target/release/teq}}
-a=p1_01_abstract_overload; n=p1_03_abstract_plain_impl; r=design_own_05_plain_overload
-for c in $a $n $r; do [ -d "$O/work-tree/$c" ] || { echo "plant: no records of $c in $O (run tests/extension-members/run.sh first)"; exit 1; }; done
+a=p1_01_abstract_overload; n=p1_03_abstract_plain_impl; r=design_own_05_plain_overload; d=prs_ov_same_override
+tn=prs_ov_target_name_override; st=prs_ovr_11_setter; op=prs_ov_operator_name_override
+for c in $a $n $r $d $tn $st $op; do [ -d "$O/work-tree/$c" ] || { echo "plant: no records of $c in $O (run tests/extension-members/run.sh first)"; exit 1; }; done
 BASE=$(mktemp -d)
 mkdir -p $BASE/tests/extension-members/scalac $BASE/out/extension-members/cells $BASE/out/extension-members/work-tree $BASE/out/extension-members/scalac
 cp $T/run.py $T/gen.py $T/jvm.py $T/launches.py $T/special.py $BASE/tests/extension-members/ && cp $T/scalac/Multi.scala $BASE/tests/extension-members/scalac/
-for c in $a ${a}__twin $n $r ${r}__twin; do cp -r $O/cells/$c $BASE/out/extension-members/cells/ && cp -r $O/work-tree/$c $BASE/out/extension-members/work-tree/; done
-python3 - "$O" "$T" "$BASE" "$a" "$n" "$r" <<'PY'
+for c in $a ${a}__twin $n $r ${r}__twin $d ${d}__twin $tn ${tn}__twin $st ${st}__twin $op ${op}__twin; do cp -r $O/cells/$c $BASE/out/extension-members/cells/ && cp -r $O/work-tree/$c $BASE/out/extension-members/work-tree/; done
+python3 - "$O" "$T" "$BASE" "$a" "$n" "$r" "$d" "$tn" "$st" "$op" <<'PY'
 import json, sys
 from pathlib import Path
-O, T, W, a, n, r = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4], sys.argv[5], sys.argv[6]
-keep = (a, a + "__twin", n, r, r + "__twin")
+O, T, W, a, n, r, d = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4], sys.argv[5], sys.argv[6], sys.argv[7]
+more = sys.argv[8:]
+keep = (a, a + "__twin", n, r, r + "__twin", d, d + "__twin") + tuple(x + t for x in more for t in ("", "__twin"))
 WO = W / "out" / "extension-members"
 m = json.loads((O / "cells" / "manifest.json").read_text())
-(WO / "cells" / "manifest.json").write_text(json.dumps({c: m[c] for c in (a, n, r)}))
+(WO / "cells" / "manifest.json").write_text(json.dumps({c: m[c] for c in (a, n, r, d, *more)}))
 (WO / "cells" / "cells.tsv").write_text("".join(l.replace(str(O / "cells"), str(WO / "cells")) + "\n"
                                                for l in (O / "cells" / "cells.tsv").read_text().splitlines() if l.split("\t")[0] in keep))
 lines, digests = [], {}
@@ -64,7 +77,7 @@ run() { (cd $W && python3 tests/extension-members/run.py ${1:-$M} tree > out.txt
 done_copy() { case "$W" in */tmp.??????????) rm -rf -- "$W" ;; esac; }
 rec() { echo "$W/out/extension-members/work-tree/$1/$2.json"; }
 declare -A good
-good[control]=0; good[binding]=0; good[oracle]=0; good[judging]=0; good[tool]=0; good[membership]=0
+good[control]=0; good[binding]=0; good[oracle]=0; good[judging]=0; good[tool]=0; good[membership]=0; good[descriptors]=0
 tally() { if [ "$2" = 1 ]; then good[$1]=$((good[$1] + 1)); else bad=1; echo "  ^ plant went otherwise"; fi; }
 bad=0
 copy; run; x=$(cat $W/rc); echo "0 control: exit $x: $(grep -E 'deviations|^  VOID|stale' $W/out.txt | tr -s ' ' | tr '\n' ' ')"
@@ -161,6 +174,41 @@ copy; printf '\nsh(["bash", "-c", "scala-cli --power compile Main.scala"], HERE,
 python3 tests/extension-members/launches.py $W/tests/extension-members/run.py $W/tests/extension-members/special.py > $W/l1.txt 2>&1; x1=$?
 echo "13 a shell scala-cli launch planted in special.py: exit $x1: $(grep -E 'outside' $W/l1.txt | tr '\n' ' ' | cut -c1-160)"
 [ "$x1" = 1 ] && grep -q "special.py:.*scala-cli" $W/l1.txt && tally tool 1 || tally tool 0; done_copy
+copy; python3 - "$(rec $d descriptors)" <<'PY'
+import json, sys
+from pathlib import Path
+f = Path(sys.argv[1]); j = json.loads(f.read_text()); o = json.loads(j["out"])
+o[0][2] = o[0][2].replace(")", ")[", 1); j["out"] = json.dumps(o); f.write_text(json.dumps(j))
+PY
+run; x=$(cat $W/rc); echo "14 a descriptor changed in a kept record: exit $x: $(grep -E "$d descriptors" $W/out.txt | tr -s ' ' | tr '\n' ' ')"
+[ "$x" = 1 ] && grep -q "$d descriptors: wrong value [0-9a-f]*, the list says " $W/out.txt && tally descriptors 1 || tally descriptors 0; done_copy
+copy; printf '\n# planted\n' >> $W/tests/extension-members/run.py; run; x=$(cat $W/rc)
+echo "15 run.py changed, records kept: exit $x: $(grep -E 'stale' $W/out.txt | tr -s ' ' | tr '\n' ' ' | cut -c1-200)"
+[ "$x" = 1 ] && grep -q "stale.*$d descriptors" $W/out.txt && ! grep -q "stale.*$d interp" $W/out.txt && tally descriptors 1 || tally descriptors 0; done_copy
+copy; rm -f "$(rec $d descriptors)"; mkdir -p $W/fakebin; printf '#!/bin/sh\necho "planted: javap cannot start" >&2\nexit 1\n' > $W/fakebin/javap; chmod +x $W/fakebin/javap
+(cd $W && env PATH="$W/fakebin:$PATH" python3 tests/extension-members/run.py $M tree > out.txt 2>&1; echo $? > rc); x=$(cat $W/rc)
+echo "16 a javap that cannot start: exit $x: $(grep -E "$d descriptors|^  descriptors" $W/out.txt | tr -s ' ' | tr '\n' ' ')"
+[ "$x" = 1 ] && grep -q "$d descriptors: VOID, the list says " $W/out.txt && [ ! -e "$(rec $d descriptors)" ] && tally descriptors 1 || tally descriptors 0; done_copy
+# 17-19: one JVM name of teq's jar renamed (the code review's mutation, as mutate-target-jar.py makes it), the
+# descriptors record removed: the leg reads the jar's actual members, so the renamed member is missing and red.
+for p in "17 $tn g h" "18 $st x_\$eq y_\$eq" "19 $op \$plus \$plvs"; do
+  set -- $p
+  copy; python3 - "$W/out/extension-members/work-tree/$2/out.jar" "$3" "$4" <<'PY' || echo "plant $1 did not apply"
+import sys, zipfile
+jar, old, new = sys.argv[1], sys.argv[2].encode(), sys.argv[3].encode()
+with zipfile.ZipFile(jar) as z:
+    entries = {e: z.read(e) for e in z.namelist()}
+o, n = bytes([1, 0, len(old)]) + old, bytes([1, 0, len(new)]) + new
+assert entries["C.class"].count(o) == 1, "the name is not one constant of C.class"
+entries["C.class"] = entries["C.class"].replace(o, n)
+with zipfile.ZipFile(jar, "w") as z:
+    for e, b in entries.items():
+        z.writestr(e, b)
+PY
+  rm -f "$(rec $2 descriptors)"; run; x=$(cat $W/rc)
+  echo "$1 a JVM name renamed in teq's jar ($2: $3 to $4): exit $x: $(grep -E "$2 descriptors" $W/out.txt | tr -s ' ' | tr '\n' ' ')"
+  [ "$x" = 1 ] && grep -q "$2 descriptors: wrong value [0-9a-f]*, the list says " $W/out.txt && tally descriptors 1 || tally descriptors 0; done_copy
+done
 case "$BASE" in */tmp.??????????) rm -rf -- "$BASE" ;; esac
-echo "plants: control ${good[control]} green; binding ${good[binding]} red; oracle ${good[oracle]} red; judging ${good[judging]} red; tool ${good[tool]} red; membership ${good[membership]} red"
+echo "plants: control ${good[control]} green; binding ${good[binding]} red; oracle ${good[oracle]} red; judging ${good[judging]} red; tool ${good[tool]} red; membership ${good[membership]} red; descriptors ${good[descriptors]} red"
 [ $bad = 0 ] || { echo "plants: FAILED"; exit 1; }

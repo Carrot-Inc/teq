@@ -83,7 +83,10 @@ cells, tsv = {}, []
 for d in sorted(x for x in (HERE / "programs").iterdir() if x.is_dir()):
     cid = d.name
     names = sorted(f.name for f in d.glob("*.scala"))
-    c = {"sources": (d / "sources.txt").read_text().split(), "files": names}
+    c = {"sources": (d / "sources.txt").read_text().split(), "files": names,
+         # a `descriptors` marker: the JVM classes' descriptors of the members the program declares, by javap, against
+         # scalac's (run.py's leg `descriptors`)
+         "descriptors": (d / "descriptors").exists()}
     cells[cid] = c
     cd = out / cid
     cd.mkdir()

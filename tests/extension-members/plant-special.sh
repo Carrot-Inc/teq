@@ -16,23 +16,37 @@
 #               no refusal
 #   oracle:   6 a scala-cli that cannot fetch (it exits 1 without a compiler's errors), export_extension with no records:
 #               red, VOID (the oracle NOT RUN), no wrong acceptance
+#   javalib:  8c the Java-library cell javalib_ovr_30_java_array and its records, unchanged: green (a control)
+#             8 its library's Java source changed (a comment appended), its records kept: red, stale
+#             9 a Java compiler that cannot build (a launcher exiting 1 first on PATH), the cell with no records: red,
+#               VOID, NOT RUN named, no wrong acceptance
+#   order:    10 a diagnostics cell with three diagnostics (diag_ovr_39_many_errors), the first two swapped in teq's kept
+#               record: red on both legs (`diagnostics` and `pair`), a wrong value other than the listed one
+#             11 the one diagnostic of a cell teq gets right (diag_ovr_36_private_child; DIAG_ONE names another) reported
+#               twice in teq's kept record: red on both legs, a wrong value where the list says right (a set would call
+#               it right)
+#             12 the reason of a diagnostic replaced in teq's kept record (diag_ovr_39_many_errors: "cannot override final
+#               member method guard in trait P" made "has incompatible type", the code review's plant-diags.py): red on
+#               `diagnostics`, a wrong value other than the listed one
 # The last line counts the plants of each kind that went as they must: "special plants: control 3 green; binding 3 red;
-# digest 1 held; protocol 1 red; tool 1 red; oracle 1 red"; exits 1 when any went otherwise.
+# digest 1 held; protocol 1 red; tool 1 red; oracle 1 red; javalib 1 green 2 red; order 3 red"; exits 1 when any
+# went otherwise.
 cd "$(dirname "$0")/../.." || exit 2
 T=$PWD/tests/extension-members O=$PWD/out/extension-members
 M=${1:-${TEQ:-$PWD/target/release/teq}}
 c=export_extension; wc=export_added
 [ -d "$O/work-special-tree/sjs_$c" ] && [ -d "$O/work-special-tree/watch_$wc" ] || { echo "plant-special: no records of a run (run tests/extension-members/run.sh first)"; exit 1; }
 declare -A good
-good[control]=0; good[binding]=0; good[digest]=0; good[protocol]=0; good[tool]=0; good[oracle]=0
+good[control]=0; good[binding]=0; good[digest]=0; good[protocol]=0; good[tool]=0; good[oracle]=0; good[javalib]=0; good[jcontrol]=0; good[order]=0
+jc=ovr_30_java_array; dm=ovr_39_many_errors; d1=${DIAG_ONE:-ovr_36_private_child}
 bad=0
 tally() { if [ "$2" = 1 ]; then good[$1]=$((good[$1] + 1)); else bad=1; echo "  ^ plant went otherwise"; fi; }
 # a copy holding one cell (<kind> <id>) and, with "records", its kept records
 copy() {
   W=$(mktemp -d)
-  mkdir -p $W/tests/extension-members/special/sjs $W/tests/extension-members/special/mod $W/tests/extension-members/special/watch $W/out/extension-members/work-special-tree
+  mkdir -p $W/tests/extension-members/special/sjs $W/tests/extension-members/special/mod $W/tests/extension-members/special/watch $W/tests/extension-members/special/$1 $W/out/extension-members/work-special-tree
   cp $T/special.py $T/jvm.py $W/tests/extension-members/ && cp -r $T/scalac $W/tests/extension-members/ && cp -r $T/special/$1/$2 $W/tests/extension-members/special/$1/
-  local p; p=$([ $1 = sjs ] && echo sjs || echo watch)
+  local p=$1
   [ "$3" = records ] && cp -r $O/work-special-tree/${p}_$2 $W/out/extension-members/work-special-tree/
   grep "^${p}_$2	" $T/expected-special.tsv > $W/tests/extension-members/expected-special.tsv
 }
@@ -86,5 +100,40 @@ run $W/teq-cannot-start --redo-stale; say 5 "^sjs_$c|^special"
 copy sjs $c; mkdir -p $W/fakebin; printf '#!/bin/sh\necho "planted: could not fetch org.scala-js:scalajs-library" >&2\nexit 1\n' > $W/fakebin/scala-cli; chmod +x $W/fakebin/scala-cli
 PATH_PREFIX=$W/fakebin run; say 6 "^sjs_$c|^special"
 [ "$(cat $W/rc)" = 1 ] && grep -qP "^sjs_${c}\tjs-dev\tVOID" $W/out.txt && ! grep -qP "^sjs_${c}\tjs-dev\twrong acceptance" $W/out.txt && tally oracle 1 || tally oracle 0; done_copy
-echo "special plants: control ${good[control]} green; binding ${good[binding]} red; digest ${good[digest]} held; protocol ${good[protocol]} red; tool ${good[tool]} red; oracle ${good[oracle]} red"
+for c0 in javalib_$jc diag_$dm diag_$d1; do [ -d "$O/work-special-tree/$c0" ] || { echo "plant-special: no records of $c0"; bad=1; }; done
+copy javalib $jc records; run; say 8c "^javalib_$jc|^special"; [ "$(cat $W/rc)" = 0 ] && tally jcontrol 1 || tally jcontrol 0; done_copy
+copy javalib $jc records; f=$(ls $W/tests/extension-members/special/javalib/$jc/lib/*.java | head -n 1); echo "// planted" >> "$f"; run; say 8 "^javalib_$jc|^special"
+[ "$(cat $W/rc)" = 1 ] && grep -q "stale [1-9]" $W/out.txt && tally javalib 1 || tally javalib 0; done_copy
+copy javalib $jc; mkdir -p $W/fakebin; printf '#!/bin/sh\necho "planted: javac cannot build" >&2\nexit 1\n' > $W/fakebin/javac; chmod +x $W/fakebin/javac
+PATH_PREFIX=$W/fakebin run; say 9 "^javalib_$jc|^special|NOT RUN"
+[ "$(cat $W/rc)" = 1 ] && grep -qP "^javalib_${jc}\tjvm\tVOID" $W/out.txt && grep -q "NOT RUN: javalib_$jc: the Java compiler could not build" $W/out.txt && ! grep -q "wrong acceptance" $W/out.txt && tally javalib 1 || tally javalib 0; done_copy
+copy diag $dm records; python3 - "$W/out/extension-members/work-special-tree/diag_$dm/teq-diags.json" <<'PY' || echo "plant 10 did not apply"
+import json, sys
+from pathlib import Path
+f = Path(sys.argv[1]); j = json.loads(f.read_text()); o = json.loads(j["out"])
+assert len(o) >= 2 and o[0] != o[1]
+o[0], o[1] = o[1], o[0]; j["out"] = json.dumps(o); f.write_text(json.dumps(j))
+PY
+run; say 10 "^diag_$dm|^special"
+[ "$(cat $W/rc)" = 1 ] && grep -qP "^  diag_$dm diagnostics: wrong value \S+, the list says wrong value" $W/out.txt && grep -qP "^  diag_$dm pair: wrong value \S+, the list says" $W/out.txt && tally order 1 || tally order 0; done_copy
+copy diag $d1 records; python3 - "$W/out/extension-members/work-special-tree/diag_$d1/teq-diags.json" <<'PY' || echo "plant 11 did not apply"
+import json, sys
+from pathlib import Path
+f = Path(sys.argv[1]); j = json.loads(f.read_text()); o = json.loads(j["out"])
+assert len(o) == 1
+o = o + o; j["out"] = json.dumps(o); f.write_text(json.dumps(j))
+PY
+run; say 11 "^diag_$d1|^special"
+[ "$(cat $W/rc)" = 1 ] && grep -qP "^  diag_$d1 diagnostics: wrong value \S+, the list says " $W/out.txt && grep -qP "^  diag_$d1 pair: wrong value \S+, the list says " $W/out.txt && tally order 1 || tally order 0; done_copy
+copy diag $dm records; python3 - "$W/out/extension-members/work-special-tree/diag_$dm/teq-diags.json" <<'PY' || echo "plant 12 did not apply"
+import json, sys
+from pathlib import Path
+f = Path(sys.argv[1]); j = json.loads(f.read_text())
+old, new = "cannot override final member method guard in trait P", "has incompatible type"
+assert j["out"].count(old) == 1, "the reason is not in the record"
+j["out"] = j["out"].replace(old, new); f.write_text(json.dumps(j))
+PY
+run; say 12 "^diag_$dm|^special"
+[ "$(cat $W/rc)" = 1 ] && grep -qP "^  diag_$dm diagnostics: wrong value \S+, the list says " $W/out.txt && tally order 1 || tally order 0; done_copy
+echo "special plants: control ${good[control]} green; binding ${good[binding]} red; digest ${good[digest]} held; protocol ${good[protocol]} red; tool ${good[tool]} red; oracle ${good[oracle]} red; javalib ${good[jcontrol]} green ${good[javalib]} red; order ${good[order]} red"
 [ $bad = 0 ] || { echo "special plants: FAILED"; exit 1; }

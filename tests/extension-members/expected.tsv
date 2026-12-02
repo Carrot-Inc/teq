@@ -1122,6 +1122,411 @@ p3_p70_default_equal_generic	js	wrong value 1b6c1d0fb801
 p3_p70_default_equal_generic	jvm	right
 p3_p70_default_equal_generic	twin_js	right
 p3_p70_default_equal_generic	twin_jvm	right
+prs_ov_bound_in_param_erase_alike_override	interp	refused as scalac
+prs_ov_bound_in_param_erase_alike_override	js	refused as scalac
+prs_ov_bound_in_param_erase_alike_override	jvm	refused as scalac
+prs_ov_bound_in_param_erase_alike_plain	interp	refused as scalac
+prs_ov_bound_in_param_erase_alike_plain	js	refused as scalac
+prs_ov_bound_in_param_erase_alike_plain	jvm	refused as scalac
+prs_ov_bound_in_param_widened_override	interp	refused as scalac
+prs_ov_bound_in_param_widened_override	js	refused as scalac
+prs_ov_bound_in_param_widened_override	jvm	refused as scalac
+prs_ov_bound_in_param_widened_plain	interp	refused as scalac
+prs_ov_bound_in_param_widened_plain	js	refused as scalac
+prs_ov_bound_in_param_widened_plain	jvm	refused as scalac
+prs_ov_bound_narrowed_override	interp	refused as scalac
+prs_ov_bound_narrowed_override	js	refused as scalac
+prs_ov_bound_narrowed_override	jvm	refused as scalac
+prs_ov_bound_narrowed_plain	interp	wrong acceptance
+prs_ov_bound_narrowed_plain	js	wrong acceptance
+prs_ov_bound_narrowed_plain	jvm	wrong acceptance
+prs_ov_bound_widened_override	descriptors	refused
+prs_ov_bound_widened_override	interp	refused
+prs_ov_bound_widened_override	js	refused
+prs_ov_bound_widened_override	jvm	refused
+prs_ov_bound_widened_override	twin_js	refused
+prs_ov_bound_widened_override	twin_jvm	refused
+prs_ov_bound_widened_plain	interp	wrong acceptance
+prs_ov_bound_widened_plain	js	wrong acceptance
+prs_ov_bound_widened_plain	jvm	wrong acceptance
+prs_ov_by_name_over_value_override	interp	refused as scalac
+prs_ov_by_name_over_value_override	js	refused as scalac
+prs_ov_by_name_over_value_override	jvm	refused as scalac
+prs_ov_by_name_over_value_plain	descriptors	wrong value 6a02023cbf59
+prs_ov_by_name_over_value_plain	interp	wrong value 67747af8678f
+prs_ov_by_name_over_value_plain	js	right
+prs_ov_by_name_over_value_plain	jvm	right
+prs_ov_by_name_over_value_plain	twin_js	wrong value 67747af8678f
+prs_ov_by_name_over_value_plain	twin_jvm	wrong value 67747af8678f
+prs_ov_def_over_val_override	interp	refused as scalac
+prs_ov_def_over_val_override	js	refused as scalac
+prs_ov_def_over_val_override	jvm	refused as scalac
+prs_ov_def_over_val_plain	interp	refused as scalac
+prs_ov_def_over_val_plain	js	refused as scalac
+prs_ov_def_over_val_plain	jvm	refused as scalac
+prs_ov_dependent_param_override	descriptors	wrong value 8ee01b85c14e
+prs_ov_dependent_param_override	interp	right
+prs_ov_dependent_param_override	js	right
+prs_ov_dependent_param_override	jvm	right
+prs_ov_dependent_param_override	twin_js	right
+prs_ov_dependent_param_override	twin_jvm	right
+prs_ov_dependent_param_plain	interp	refused as scalac
+prs_ov_dependent_param_plain	js	refused as scalac
+prs_ov_dependent_param_plain	jvm	refused as scalac
+prs_ov_empty_over_nullary_override	interp	refused as scalac
+prs_ov_empty_over_nullary_override	js	refused as scalac
+prs_ov_empty_over_nullary_override	jvm	refused as scalac
+prs_ov_empty_over_nullary_plain	interp	refused as scalac
+prs_ov_empty_over_nullary_plain	js	refused as scalac
+prs_ov_empty_over_nullary_plain	jvm	refused as scalac
+prs_ov_explicit_over_using_override	interp	refused as scalac
+prs_ov_explicit_over_using_override	js	refused as scalac
+prs_ov_explicit_over_using_override	jvm	refused as scalac
+prs_ov_explicit_over_using_plain	interp	wrong acceptance
+prs_ov_explicit_over_using_plain	js	wrong acceptance
+prs_ov_explicit_over_using_plain	jvm	wrong acceptance
+prs_ov_implicit_over_using_override	descriptors	wrong value 0a2926a52b0b
+prs_ov_implicit_over_using_override	interp	right
+prs_ov_implicit_over_using_override	js	right
+prs_ov_implicit_over_using_override	jvm	right
+prs_ov_implicit_over_using_override	twin_js	right
+prs_ov_implicit_over_using_override	twin_jvm	right
+prs_ov_implicit_over_using_plain	interp	refused as scalac
+prs_ov_implicit_over_using_plain	js	refused as scalac
+prs_ov_implicit_over_using_plain	jvm	refused as scalac
+prs_ov_nullary_over_empty_override	interp	refused as scalac
+prs_ov_nullary_over_empty_override	js	refused as scalac
+prs_ov_nullary_over_empty_override	jvm	refused as scalac
+prs_ov_nullary_over_empty_plain	interp	refused as scalac
+prs_ov_nullary_over_empty_plain	js	refused as scalac
+prs_ov_nullary_over_empty_plain	jvm	refused as scalac
+prs_ov_operator_name_override	descriptors	wrong value 77820f6c909d
+prs_ov_operator_name_override	interp	right
+prs_ov_operator_name_override	js	right
+prs_ov_operator_name_override	jvm	right
+prs_ov_operator_name_override	twin_js	right
+prs_ov_operator_name_override	twin_jvm	right
+prs_ov_operator_name_plain	interp	refused as scalac
+prs_ov_operator_name_plain	js	refused as scalac
+prs_ov_operator_name_plain	jvm	refused as scalac
+prs_ov_param_alias_override	descriptors	wrong value 6ffc424534f3
+prs_ov_param_alias_override	interp	right
+prs_ov_param_alias_override	js	right
+prs_ov_param_alias_override	jvm	right
+prs_ov_param_alias_override	twin_js	right
+prs_ov_param_alias_override	twin_jvm	right
+prs_ov_param_alias_plain	interp	refused as scalac
+prs_ov_param_alias_plain	js	refused as scalac
+prs_ov_param_alias_plain	jvm	refused as scalac
+prs_ov_param_differs_override	interp	refused as scalac
+prs_ov_param_differs_override	js	refused as scalac
+prs_ov_param_differs_override	jvm	refused as scalac
+prs_ov_param_differs_plain	descriptors	wrong value a54a4a207019
+prs_ov_param_differs_plain	interp	right
+prs_ov_param_differs_plain	js	right
+prs_ov_param_differs_plain	jvm	right
+prs_ov_param_differs_plain	twin_js	right
+prs_ov_param_differs_plain	twin_jvm	right
+prs_ov_poly_count_override	interp	refused as scalac
+prs_ov_poly_count_override	js	refused as scalac
+prs_ov_poly_count_override	jvm	refused as scalac
+prs_ov_poly_count_plain	interp	wrong acceptance
+prs_ov_poly_count_plain	js	wrong acceptance
+prs_ov_poly_count_plain	jvm	wrong acceptance
+prs_ov_poly_same_override	descriptors	wrong value 4c40f8df3d88
+prs_ov_poly_same_override	interp	right
+prs_ov_poly_same_override	js	right
+prs_ov_poly_same_override	jvm	right
+prs_ov_poly_same_override	twin_js	right
+prs_ov_poly_same_override	twin_jvm	right
+prs_ov_poly_same_plain	interp	refused as scalac
+prs_ov_poly_same_plain	js	refused as scalac
+prs_ov_poly_same_plain	jvm	refused as scalac
+prs_ov_poly_vs_mono_override	interp	refused as scalac
+prs_ov_poly_vs_mono_override	js	refused as scalac
+prs_ov_poly_vs_mono_override	jvm	refused as scalac
+prs_ov_poly_vs_mono_plain	interp	wrong acceptance
+prs_ov_poly_vs_mono_plain	js	wrong acceptance
+prs_ov_poly_vs_mono_plain	jvm	wrong acceptance
+prs_ov_private_parent_override	interp	refused as scalac
+prs_ov_private_parent_override	js	refused as scalac
+prs_ov_private_parent_override	jvm	refused as scalac
+prs_ov_private_parent_plain	descriptors	wrong value 85f4cff97c66
+prs_ov_private_parent_plain	interp	right
+prs_ov_private_parent_plain	js	right
+prs_ov_private_parent_plain	jvm	right
+prs_ov_private_parent_plain	twin_js	right
+prs_ov_private_parent_plain	twin_jvm	right
+prs_ov_repeated_over_seq_override	interp	refused as scalac
+prs_ov_repeated_over_seq_override	js	refused as scalac
+prs_ov_repeated_over_seq_override	jvm	refused as scalac
+prs_ov_repeated_over_seq_plain	interp	wrong acceptance
+prs_ov_repeated_over_seq_plain	js	wrong acceptance
+prs_ov_repeated_over_seq_plain	jvm	wrong acceptance
+prs_ov_result_covariant_override	descriptors	wrong value d22e476cead6
+prs_ov_result_covariant_override	interp	right
+prs_ov_result_covariant_override	js	right
+prs_ov_result_covariant_override	jvm	right
+prs_ov_result_covariant_override	twin_js	right
+prs_ov_result_covariant_override	twin_jvm	right
+prs_ov_result_covariant_plain	interp	refused as scalac
+prs_ov_result_covariant_plain	js	refused as scalac
+prs_ov_result_covariant_plain	jvm	refused as scalac
+prs_ov_result_unrelated_override	interp	refused as scalac
+prs_ov_result_unrelated_override	js	refused as scalac
+prs_ov_result_unrelated_override	jvm	refused as scalac
+prs_ov_result_unrelated_plain	interp	refused as scalac
+prs_ov_result_unrelated_plain	js	refused as scalac
+prs_ov_result_unrelated_plain	jvm	refused as scalac
+prs_ov_returns_own_class_override	descriptors	wrong value 140d34830fc4
+prs_ov_returns_own_class_override	interp	right
+prs_ov_returns_own_class_override	js	right
+prs_ov_returns_own_class_override	jvm	right
+prs_ov_returns_own_class_override	twin_js	right
+prs_ov_returns_own_class_override	twin_jvm	right
+prs_ov_returns_own_class_plain	interp	refused as scalac
+prs_ov_returns_own_class_plain	js	refused as scalac
+prs_ov_returns_own_class_plain	jvm	refused as scalac
+prs_ov_same_override	descriptors	wrong value 52ccf287928a
+prs_ov_same_override	interp	right
+prs_ov_same_override	js	right
+prs_ov_same_override	jvm	right
+prs_ov_same_override	twin_js	right
+prs_ov_same_override	twin_jvm	right
+prs_ov_same_plain	interp	refused as scalac
+prs_ov_same_plain	js	refused as scalac
+prs_ov_same_plain	jvm	refused as scalac
+prs_ov_target_name_differs_override	interp	refused as scalac
+prs_ov_target_name_differs_override	js	refused as scalac
+prs_ov_target_name_differs_override	jvm	refused as scalac
+prs_ov_target_name_differs_plain	interp	refused as scalac
+prs_ov_target_name_differs_plain	js	refused as scalac
+prs_ov_target_name_differs_plain	jvm	refused as scalac
+prs_ov_target_name_override	descriptors	wrong value 6047485c72bb
+prs_ov_target_name_override	interp	right
+prs_ov_target_name_override	js	right
+prs_ov_target_name_override	jvm	right
+prs_ov_target_name_override	twin_js	right
+prs_ov_target_name_override	twin_jvm	right
+prs_ov_target_name_plain	interp	refused as scalac
+prs_ov_target_name_plain	js	refused as scalac
+prs_ov_target_name_plain	jvm	refused as scalac
+prs_ov_two_clauses_split_override	interp	refused as scalac
+prs_ov_two_clauses_split_override	js	refused as scalac
+prs_ov_two_clauses_split_override	jvm	refused as scalac
+prs_ov_two_clauses_split_plain	interp	wrong acceptance
+prs_ov_two_clauses_split_plain	js	wrong acceptance
+prs_ov_two_clauses_split_plain	jvm	wrong acceptance
+prs_ov_using_over_explicit_override	descriptors	refused
+prs_ov_using_over_explicit_override	interp	refused
+prs_ov_using_over_explicit_override	js	refused
+prs_ov_using_over_explicit_override	jvm	refused
+prs_ov_using_over_explicit_override	twin_js	refused
+prs_ov_using_over_explicit_override	twin_jvm	refused
+prs_ov_using_over_explicit_plain	interp	wrong acceptance
+prs_ov_using_over_explicit_plain	js	wrong acceptance
+prs_ov_using_over_explicit_plain	jvm	wrong acceptance
+prs_ov_using_over_using_override	descriptors	wrong value 0a2926a52b0b
+prs_ov_using_over_using_override	interp	right
+prs_ov_using_over_using_override	js	right
+prs_ov_using_over_using_override	jvm	right
+prs_ov_using_over_using_override	twin_js	right
+prs_ov_using_over_using_override	twin_jvm	right
+prs_ov_using_over_using_plain	interp	refused as scalac
+prs_ov_using_over_using_plain	js	refused as scalac
+prs_ov_using_over_using_plain	jvm	refused as scalac
+prs_ov_val_over_def_override	descriptors	wrong value 004fe7ca9a0c
+prs_ov_val_over_def_override	interp	right
+prs_ov_val_over_def_override	js	right
+prs_ov_val_over_def_override	jvm	right
+prs_ov_val_over_def_override	twin_js	right
+prs_ov_val_over_def_override	twin_jvm	right
+prs_ov_val_over_def_plain	interp	refused as scalac
+prs_ov_val_over_def_plain	js	refused as scalac
+prs_ov_val_over_def_plain	jvm	refused as scalac
+prs_ovr_01_inherited_implementation	descriptors	wrong value 003a01dcc44c
+prs_ovr_01_inherited_implementation	interp	right
+prs_ovr_01_inherited_implementation	js	right
+prs_ovr_01_inherited_implementation	jvm	right
+prs_ovr_01_inherited_implementation	twin_js	right
+prs_ovr_01_inherited_implementation	twin_jvm	right
+prs_ovr_02_inherited_conflict	interp	refused as scalac
+prs_ovr_02_inherited_conflict	js	refused as scalac
+prs_ovr_02_inherited_conflict	jvm	refused as scalac
+prs_ovr_03_erased_only	interp	refused as scalac
+prs_ovr_03_erased_only	js	refused as scalac
+prs_ovr_03_erased_only	jvm	refused as scalac
+prs_ovr_04_inherited_type	interp	wrong acceptance
+prs_ovr_04_inherited_type	js	wrong acceptance
+prs_ovr_04_inherited_type	jvm	wrong acceptance
+prs_ovr_05_generic_bridge	descriptors	wrong value 6eef0f10647a
+prs_ovr_05_generic_bridge	interp	right
+prs_ovr_05_generic_bridge	js	right
+prs_ovr_05_generic_bridge	jvm	right
+prs_ovr_05_generic_bridge	twin_js	right
+prs_ovr_05_generic_bridge	twin_jvm	right
+prs_ovr_06_covariant_bridge	descriptors	wrong value ad4a91d7b3d3
+prs_ovr_06_covariant_bridge	interp	right
+prs_ovr_06_covariant_bridge	js	right
+prs_ovr_06_covariant_bridge	jvm	right
+prs_ovr_06_covariant_bridge	twin_js	right
+prs_ovr_06_covariant_bridge	twin_jvm	right
+prs_ovr_07_local	descriptors	wrong value 5b2b9c9a690e
+prs_ovr_07_local	interp	right
+prs_ovr_07_local	js	right
+prs_ovr_07_local	jvm	right
+prs_ovr_07_local	twin_js	right
+prs_ovr_07_local	twin_jvm	right
+prs_ovr_08_nested_alias	descriptors	wrong value 364ee35c37ea
+prs_ovr_08_nested_alias	interp	right
+prs_ovr_08_nested_alias	js	right
+prs_ovr_08_nested_alias	jvm	right
+prs_ovr_08_nested_alias	twin_js	right
+prs_ovr_08_nested_alias	twin_jvm	right
+prs_ovr_09_self_type	descriptors	refused
+prs_ovr_09_self_type	interp	refused
+prs_ovr_09_self_type	js	refused
+prs_ovr_09_self_type	jvm	refused
+prs_ovr_09_self_type	twin_js	refused
+prs_ovr_09_self_type	twin_jvm	refused
+prs_ovr_10_refinement	descriptors	wrong value e28f48f74f86
+prs_ovr_10_refinement	interp	right
+prs_ovr_10_refinement	js	right
+prs_ovr_10_refinement	jvm	right
+prs_ovr_10_refinement	twin_js	right
+prs_ovr_10_refinement	twin_jvm	right
+prs_ovr_11_setter	descriptors	wrong value 206bf2a02fa7
+prs_ovr_11_setter	interp	right
+prs_ovr_11_setter	js	right
+prs_ovr_11_setter	jvm	right
+prs_ovr_11_setter	twin_js	right
+prs_ovr_11_setter	twin_jvm	right
+prs_ovr_12_lazy	descriptors	wrong value cebacfc0e6f4
+prs_ovr_12_lazy	interp	right
+prs_ovr_12_lazy	js	right
+prs_ovr_12_lazy	jvm	right
+prs_ovr_12_lazy	twin_js	right
+prs_ovr_12_lazy	twin_jvm	right
+prs_ovr_13_private_this	descriptors	wrong value 9a8df80da313
+prs_ovr_13_private_this	interp	right
+prs_ovr_13_private_this	js	right
+prs_ovr_13_private_this	jvm	right
+prs_ovr_13_private_this	twin_js	right
+prs_ovr_13_private_this	twin_jvm	right
+prs_ovr_14_constructor	descriptors	wrong value df5a59dbbd90
+prs_ovr_14_constructor	interp	right
+prs_ovr_14_constructor	js	right
+prs_ovr_14_constructor	jvm	right
+prs_ovr_14_constructor	twin_js	right
+prs_ovr_14_constructor	twin_jvm	right
+prs_ovr_15_extension	descriptors	wrong value 6478085f3e90
+prs_ovr_15_extension	interp	wrong value 7436b8ea44a2
+prs_ovr_15_extension	js	right
+prs_ovr_15_extension	jvm	right
+prs_ovr_15_extension	twin_js	wrong value 7436b8ea44a2
+prs_ovr_15_extension	twin_jvm	wrong value 7436b8ea44a2
+prs_ovr_16_opaque	descriptors	wrong value da2504e30839
+prs_ovr_16_opaque	interp	right
+prs_ovr_16_opaque	js	right
+prs_ovr_16_opaque	jvm	right
+prs_ovr_16_opaque	twin_js	right
+prs_ovr_16_opaque	twin_jvm	right
+prs_ovr_17_context_result	descriptors	wrong value 872915408919
+prs_ovr_17_context_result	interp	right
+prs_ovr_17_context_result	js	right
+prs_ovr_17_context_result	jvm	right
+prs_ovr_17_context_result	twin_js	right
+prs_ovr_17_context_result	twin_jvm	right
+prs_ovr_18_intersection_sig	descriptors	wrong value 4b1dffc385d9
+prs_ovr_18_intersection_sig	interp	right
+prs_ovr_18_intersection_sig	js	right
+prs_ovr_18_intersection_sig	jvm	right
+prs_ovr_18_intersection_sig	twin_js	right
+prs_ovr_18_intersection_sig	twin_jvm	right
+prs_ovr_19_union_sig	descriptors	wrong value 4c40f8df3d88
+prs_ovr_19_union_sig	interp	right
+prs_ovr_19_union_sig	js	right
+prs_ovr_19_union_sig	jvm	right
+prs_ovr_19_union_sig	twin_js	right
+prs_ovr_19_union_sig	twin_jvm	right
+prs_ovr_20_array_generic	descriptors	wrong value 2102ec3295ef
+prs_ovr_20_array_generic	interp	right
+prs_ovr_20_array_generic	js	right
+prs_ovr_20_array_generic	jvm	wrong value 7436b8ea44a2
+prs_ovr_20_array_generic	twin_js	right
+prs_ovr_20_array_generic	twin_jvm	right
+prs_ovr_21_valueclass	descriptors	wrong value 8f5989b230a7
+prs_ovr_21_valueclass	interp	right
+prs_ovr_21_valueclass	js	right
+prs_ovr_21_valueclass	jvm	right
+prs_ovr_21_valueclass	twin_js	right
+prs_ovr_21_valueclass	twin_jvm	right
+prs_ovr_22_null_nothing	descriptors	wrong value 8508881e46a9
+prs_ovr_22_null_nothing	interp	right
+prs_ovr_22_null_nothing	js	right
+prs_ovr_22_null_nothing	jvm	right
+prs_ovr_22_null_nothing	twin_js	right
+prs_ovr_22_null_nothing	twin_jvm	right
+prs_ovr_23_higher_kind	descriptors	wrong value 4c40f8df3d88
+prs_ovr_23_higher_kind	interp	right
+prs_ovr_23_higher_kind	js	right
+prs_ovr_23_higher_kind	jvm	right
+prs_ovr_23_higher_kind	twin_js	right
+prs_ovr_23_higher_kind	twin_jvm	right
+prs_ovr_24_inferred_result	descriptors	wrong value d9cfd12af03e
+prs_ovr_24_inferred_result	interp	right
+prs_ovr_24_inferred_result	js	right
+prs_ovr_24_inferred_result	jvm	right
+prs_ovr_24_inferred_result	twin_js	right
+prs_ovr_24_inferred_result	twin_jvm	right
+prs_ovr_25_target_collision	interp	refused as scalac
+prs_ovr_25_target_collision	js	refused as scalac
+prs_ovr_25_target_collision	jvm	refused as scalac
+prs_ovr_26_defaults_super	descriptors	wrong value 2ee9af74fea7
+prs_ovr_26_defaults_super	interp	right
+prs_ovr_26_defaults_super	js	right
+prs_ovr_26_defaults_super	jvm	right
+prs_ovr_26_defaults_super	twin_js	right
+prs_ovr_26_defaults_super	twin_jvm	right
+prs_ovr_27_erased_parameter	interp	refused as scalac
+prs_ovr_27_erased_parameter	js	refused as scalac
+prs_ovr_27_erased_parameter	jvm	refused as scalac
+prs_ovr_28_type_parameter_site	descriptors	wrong value 30ec4cb41e45
+prs_ovr_28_type_parameter_site	interp	right
+prs_ovr_28_type_parameter_site	js	right
+prs_ovr_28_type_parameter_site	jvm	right
+prs_ovr_28_type_parameter_site	twin_js	right
+prs_ovr_28_type_parameter_site	twin_jvm	right
+prs_ovr_36_private_child	interp	refused as scalac
+prs_ovr_36_private_child	js	refused as scalac
+prs_ovr_36_private_child	jvm	refused as scalac
+prs_ovr_37_abstract_type_again	interp	refused as scalac
+prs_ovr_37_abstract_type_again	js	refused as scalac
+prs_ovr_37_abstract_type_again	jvm	refused as scalac
+prs_ovr_38_erased_incompatible	interp	wrong acceptance
+prs_ovr_38_erased_incompatible	js	wrong acceptance
+prs_ovr_38_erased_incompatible	jvm	wrong acceptance
+prs_ovr_39_many_errors	interp	refused as scalac
+prs_ovr_39_many_errors	js	refused as scalac
+prs_ovr_39_many_errors	jvm	refused as scalac
+prs_ovr_42_erased_pair_same	descriptors	refused
+prs_ovr_42_erased_pair_same	interp	refused
+prs_ovr_42_erased_pair_same	js	refused
+prs_ovr_42_erased_pair_same	jvm	refused
+prs_ovr_42_erased_pair_same	twin_js	refused as scalac
+prs_ovr_42_erased_pair_same	twin_jvm	refused as scalac
+prs_ovr_43_inherited_result_meet	descriptors	wrong value e04da955d758
+prs_ovr_43_inherited_result_meet	interp	right
+prs_ovr_43_inherited_result_meet	js	right
+prs_ovr_43_inherited_result_meet	jvm	right
+prs_ovr_43_inherited_result_meet	twin_js	right
+prs_ovr_43_inherited_result_meet	twin_jvm	right
+prs_ovr_44_bridge_suppressed	descriptors	wrong value 4fc824e1b876
+prs_ovr_44_bridge_suppressed	interp	wrong value 1ac973213227
+prs_ovr_44_bridge_suppressed	js	right
+prs_ovr_44_bridge_suppressed	jvm	right
+prs_ovr_44_bridge_suppressed	twin_js	wrong value 1ac973213227
+prs_ovr_44_bridge_suppressed	twin_jvm	wrong value 1ac973213227
 prs_r01_deferred_over_concrete	interp	wrong value 8a8cbded525e
 prs_r01_deferred_over_concrete	js	right
 prs_r01_deferred_over_concrete	jvm	right
@@ -1185,3 +1590,55 @@ prs_r19p_evidence_override_plain	js	right
 prs_r19p_evidence_override_plain	jvm	right
 prs_r19p_evidence_override_plain	twin_js	right
 prs_r19p_evidence_override_plain	twin_jvm	right
+prs_row5_ext_bound_narrowed	interp	refused as scalac
+prs_row5_ext_bound_narrowed	js	refused as scalac
+prs_row5_ext_bound_narrowed	jvm	refused as scalac
+prs_row5_ext_bound_unrelated	interp	refused as scalac
+prs_row5_ext_bound_unrelated	js	refused as scalac
+prs_row5_ext_bound_unrelated	jvm	refused as scalac
+prs_row5_ext_bound_widened	interp	refused
+prs_row5_ext_bound_widened	js	refused
+prs_row5_ext_bound_widened	jvm	refused
+prs_row5_ext_bound_widened	twin_js	refused
+prs_row5_ext_bound_widened	twin_jvm	refused
+prs_row5_ext_compose_pair	interp	wrong value 3df4ddfb2a76
+prs_row5_ext_compose_pair	js	wrong value 98c3512a5ac3
+prs_row5_ext_compose_pair	jvm	wrong value 3df4ddfb2a76
+prs_row5_ext_compose_pair	twin_js	wrong value 3df4ddfb2a76
+prs_row5_ext_compose_pair	twin_jvm	wrong value 3df4ddfb2a76
+prs_row5_ext_explicit_over_using	interp	refused as scalac
+prs_row5_ext_explicit_over_using	js	refused as scalac
+prs_row5_ext_explicit_over_using	jvm	refused as scalac
+prs_row5_ext_tparam_count	interp	refused as scalac
+prs_row5_ext_tparam_count	js	refused as scalac
+prs_row5_ext_tparam_count	jvm	refused as scalac
+prs_row5_ext_using_over_explicit	interp	refused
+prs_row5_ext_using_over_explicit	js	refused
+prs_row5_ext_using_over_explicit	jvm	refused
+prs_row5_ext_using_over_explicit	twin_js	refused
+prs_row5_ext_using_over_explicit	twin_jvm	refused
+prs_row5_plain_bound_narrowed	interp	refused as scalac
+prs_row5_plain_bound_narrowed	js	refused as scalac
+prs_row5_plain_bound_narrowed	jvm	refused as scalac
+prs_row5_plain_bound_unrelated	interp	refused as scalac
+prs_row5_plain_bound_unrelated	js	refused as scalac
+prs_row5_plain_bound_unrelated	jvm	refused as scalac
+prs_row5_plain_bound_widened	interp	refused
+prs_row5_plain_bound_widened	js	refused
+prs_row5_plain_bound_widened	jvm	refused
+prs_row5_plain_bound_widened	twin_js	refused
+prs_row5_plain_bound_widened	twin_jvm	refused
+prs_row5_plain_compose_pair	interp	refused as scalac
+prs_row5_plain_compose_pair	js	refused as scalac
+prs_row5_plain_compose_pair	jvm	refused as scalac
+prs_row5_plain_explicit_over_using	interp	refused as scalac
+prs_row5_plain_explicit_over_using	js	refused as scalac
+prs_row5_plain_explicit_over_using	jvm	refused as scalac
+prs_row5_plain_tparam_count	interp	refused as scalac
+prs_row5_plain_tparam_count	js	refused as scalac
+prs_row5_plain_tparam_count	jvm	refused as scalac
+prs_row5_plain_using_over_explicit	interp	refused
+prs_row5_plain_using_over_explicit	js	refused
+prs_row5_plain_using_over_explicit	jvm	refused
+prs_row5_plain_using_over_explicit	twin_js	refused
+prs_row5_plain_using_over_explicit	twin_jvm	refused

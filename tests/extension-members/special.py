@@ -13,7 +13,7 @@ record of other bytes is VOID unless --redo-stale; every verdict is held to expe
 with a digest of what it printed); any VOID or deviation fails the run."""
 import hashlib, json, os, re, subprocess, sys, time
 sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-from jvm import java, javap, scala_cli  # noqa: E402  every JVM the runner starts
+from jvm import java, javac, javap, scala_cli  # noqa: E402  every JVM the runner starts
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -61,7 +61,7 @@ SPECIAL_ID = hashlib.sha256((HERE / "scalac" / "Multi.scala").read_bytes() + b"\
 def digest(d):
     h = hashlib.sha256(SPECIAL_ID.encode() + b"\0")
     # A watch cell's edit (b.after) is a source of its record too.
-    for f in sorted(d.rglob("*.scala")) + sorted(d.glob("entry.txt")) + sorted(d.glob("*.after")):
+    for f in sorted(d.rglob("*.scala")) + sorted(d.glob("entry.txt")) + sorted(d.glob("*.after")) + sorted(d.rglob("*.java")):
         h.update(str(f.relative_to(d)).encode() + b"\0" + f.read_bytes() + b"\0")
     return h.hexdigest()[:20]
 
@@ -202,6 +202,35 @@ for d in sorted((HERE / "special" / "mod").iterdir()):
             java("-cp", f"{w / 'scteq'}:{w / 'teqlib'}:{SL}", entry), w))
     got[(cid, "teqlib.scalac")] = judge(oracle, r)
 
+# Java-library cells (special/javalib/<id>/lib/*.java, use/*.scala, entry in `entry.txt`): a Scala program over a Java
+# library (the overriding relation's: a Java parent, its varargs, arrays, raw types, a field beside a method). javac
+# builds the library; the oracle is scalac's use over it, run on the JVM. teq's legs over the same classes: the JVM, and
+# the interpreter. JavaScript cannot read a Java library: no leg.
+for d in sorted((HERE / "special" / "javalib").iterdir()) if (HERE / "special" / "javalib").is_dir() else []:
+    cid, src = "javalib_" + d.name, digest(d)
+    entry = (d / "entry.txt").read_text().strip()
+    javas, uses = sorted((d / "lib").glob("*.java")), sorted((d / "use").glob("*.scala"))
+    jlib = record(cid, "javac-lib", src, False, lambda w: sh(javac("-d", w / "jlib", *javas), w, 300))
+    cp = work / cid / "jlib"
+    if jlib is None:
+        oracle = None
+    elif jlib["rc"] != 0:
+        # the Java compiler could not build the library: no oracle, NOT RUN
+        oracle = None
+        not_run.add(f"{cid}: the Java compiler could not build the library (exit {jlib['rc']})")
+    else:
+        oracle = record(cid, "scalac-use", src, False, lambda w: built_then_run(
+            scala_cli("compile", "-S", "3.8.4", "--server=false", *OFFLINE, "-q", "-d", w / "scuse", "--classpath", cp, *uses),
+            java("-cp", f"{w / 'scuse'}:{cp}:{SL}", entry), w))
+    for name in ("interp", "jvm"):
+        if name == "interp":
+            mk = lambda w: built_then_run(["true"], [teq, "interp", "--classpath", f"{cp}:{SL}", *uses], w)
+        else:
+            mk = lambda w: built_then_run([teq, "compiler", "build", *uses, "--target", "jvm", "--classpath", f"{cp}:{SL}", "-o", w / "jvm.jar"],
+                                          java("-cp", f"{w / 'jvm.jar'}:{cp}:{SL}", entry), w)
+        r = None if jlib is None or jlib["rc"] != 0 else record(cid, name, src, True, mk)
+        got[(cid, name)] = judge(oracle, r)
+
 # Class-file cells (special/classfile/<id>/Main.scala, probes.txt: `<class> <TAB> <method as javap -p prints it>`): for
 # each probe, whether teq's JVM product declares that method, against whether scalac's classes do.
 def declares(classpath, cls, method, w):
@@ -239,11 +268,26 @@ for d in sorted((HERE / "special" / "classfile").iterdir()) if (HERE / "special"
             else:
                 got[(cid, leg)] = "right" if want == have else f"wrong value {'declared' if have else 'absent'}"
 
-# Diagnostics cells (special/diag/<id>/Main.scala): the set of (line, level, first line of the message) teq's check
-# reports, against scalac's (dotty-multi, one JVM for all of them). Rows 7 and 8 of the page's ledger: the rule-1.3
-# message both ways, E208 (a receiver's default) and E194 (an extension a member hides).
+# Diagnostics cells (special/diag/<id>/Main.scala): the ORDERED list of (line, column, level, the WHOLE message, its
+# lines joined by " | " and its spaces collapsed) teq's check reports, against scalac's (dotty-multi, one JVM for all of
+# them, every line of each message; both columns 1-based), as the leg `diagnostics`. teq's message is its header line and
+# the continuation lines under it; the source line it quotes and the caret line under it are the position, not the
+# message, and are left out. The continuation is what says which error was chosen (a final member's before an
+# incompatible type's: RefChecks 533-534 before 604-620). Beside it the leg `pair`: the same order of (line, column, level, the members the message names, as
+# "<kind> <name> in <owner kind> <owner>"), the place and the pair's identity whatever the wording. A compiler that
+# reports only the first of three diagnostics, or reports them in another order, is wrong on both. Rows 7 and 8 of the
+# page's ledger: the rule-1.3 message both ways, E208 (a receiver's default) and E194 (an extension a member hides); the
+# overriding relation's cells (diag/ov_*, diag/ovr_*).
 def norm(msg):
     return re.sub(r"\s+", " ", msg.strip())
+
+
+MEMBER = re.compile(r"\b(method|value|variable|lazy value|getter|setter|type|class|trait|object)\s+(`[^`]+`|[\w$]+)\s+in\s+(class|trait|object|package)\s+([\w$.]+)")
+
+
+def pair_of(diags):
+    """The pair's identity of each diagnostic, in order: its place, level and the members its message names."""
+    return [[d[0], d[1], d[2], sorted(" ".join(m) for m in MEMBER.findall(d[3]))] for d in diags]
 
 
 diag_dirs = sorted((HERE / "special" / "diag").iterdir()) if (HERE / "special" / "diag").is_dir() else []
@@ -263,36 +307,51 @@ if diag_dirs:
             diags = []
             if row and len(row) > 4 and row[4]:
                 for item in row[4].split(" || "):
-                    m = re.match(r"(\d+):\d+:(error|warning|info):E-?\d+:(.*)", item)
-                    if m and m.group(2) != "info" and not re.match(r"\d+ (errors?|warnings?) found", m.group(3)):
-                        diags.append([int(m.group(1)), m.group(2), norm(m.group(3))])
+                    m = re.match(r"(\d+):(\d+):(error|warning|info):E-?\d+:(.*)", item)
+                    if m and m.group(3) != "info" and not re.match(r"\d+ (errors?|warnings?) found", m.group(4)):
+                        diags.append([int(m.group(1)), int(m.group(2)), m.group(3), norm(m.group(4))])
             (work / ("diag_" + d.name)).mkdir(parents=True, exist_ok=True)
-            (work / ("diag_" + d.name) / "scalac-diags.json").write_text(json.dumps({"src": digest(d), "diags": sorted(diags) if row else None}))
+            (work / ("diag_" + d.name) / "scalac-diags.json").write_text(json.dumps({"src": digest(d), "diags": diags if row else None}))
     for d in diag_dirs:
         cid, src = "diag_" + d.name, digest(d)
         sc = json.loads((work / cid / "scalac-diags.json").read_text()) if (work / cid / "scalac-diags.json").exists() else None
         if sc is None or sc.get("src") != src or sc.get("diags") is None:
             stale.append(f"{cid} scalac diagnostics")
-            got[(cid, "diagnostics")] = "VOID"
+            got[(cid, "diagnostics")] = got[(cid, "pair")] = "VOID"
             continue
 
         def check(w, d=d):
             r = sh([teq, "compiler", "check", d / "Main.scala"], w, 120)
-            diags = []
+            source = (d / "Main.scala").read_text().splitlines()
+            diags, lines = [], None
             for l in (r["out"] + "\n" + r["err"]).splitlines():
-                m = re.match(r"^.*?:(\d+):\d+: (error|warning): (.*)$", l)
+                m = re.match(r"^.*?:(\d+):(\d+): (error|warning): (.*)$", l)
                 if m:
-                    diags.append([int(m.group(1)), m.group(2), norm(m.group(3))])
-            return {"rc": r["rc"], "out": json.dumps(sorted(diags)), "err": r["err"][-2000:]}
+                    lines = [m.group(4)]
+                    diags.append([int(m.group(1)), int(m.group(2)), m.group(3), lines])
+                elif lines is not None and re.match(r"^\d+ (errors?|warnings?) found", l):
+                    lines = None
+                elif lines is not None:
+                    at = diags[-1][0]
+                    quoted = 0 < at <= len(source) and l.strip() == source[at - 1].strip() and l.strip() != ""
+                    if not quoted and not re.match(r"^\s*\^+\s*$", l):
+                        lines.append(l)
+            for x in diags:
+                while len(x[3]) > 1 and not x[3][-1].strip():
+                    x[3].pop()
+                x[3] = norm(" | ".join(x[3]))
+            return {"rc": r["rc"], "out": json.dumps(diags), "err": r["err"][-2000:]}
         r = record(cid, "teq-diags", src, True, check)
         if r is None:
-            got[(cid, "diagnostics")] = "VOID"
+            got[(cid, "diagnostics")] = got[(cid, "pair")] = "VOID"
             continue
         if r["rc"] not in (0, 1) or (r["rc"] == 1 and not ERRORS_FOUND.search(r.get("err", ""))):
-            got[(cid, "diagnostics")] = failure_kind(r) or "VOID"
+            got[(cid, "diagnostics")] = got[(cid, "pair")] = failure_kind(r) or "VOID"
             continue
         mine, theirs = json.loads(r["out"]), sc["diags"]
         got[(cid, "diagnostics")] = "right" if mine == theirs else "wrong value " + hashlib.sha256(r["out"].encode()).hexdigest()[:12]
+        mp, tp = pair_of(mine), pair_of(theirs)
+        got[(cid, "pair")] = "right" if mp == tp else "wrong value " + hashlib.sha256(json.dumps(mp).encode()).hexdigest()[:12]
 
 # Watch cells (special/watch/<id>/a.scala, b.scala and b.after): a kept JavaScript session (`compiler watch -o`) over
 # a.scala and b.scala; b.scala replaced by b.after and `build` sent; the session's output then against a fresh build of

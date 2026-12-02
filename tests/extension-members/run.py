@@ -41,6 +41,8 @@ REDO = "--redo-stale" in sys.argv
 TEQ_ID = hashlib.sha256(Path(teq).read_bytes()).hexdigest()[:20]
 ORACLE_ID = hashlib.sha256((HERE / "scalac" / "Multi.scala").read_bytes() + b"\0" + (HERE / "jvm.py").read_bytes() + b"\0" + SL.encode() + b"\0"
                            + (Path(SL).read_bytes() if Path(SL).exists() else b"missing")).hexdigest()[:20]
+# The descriptors leg reads javap's text by this runner's own functions: its records are bound to this file's bytes too.
+RUNNER_ID = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:20]
 CELL_LINES = {l.split("\t")[0]: l.split("\t") for l in (CELLS / "cells.tsv").read_text().splitlines() if l}
 stale = []
 
@@ -165,7 +167,7 @@ def leg(cid, files, cwd, name, entry):
     w = work / cid
     w.mkdir(exist_ok=True)
     rec = w / f"{name}.json"
-    src = cell_digest(cid)
+    src = cell_digest(cid) + ("/" + RUNNER_ID if name == "descriptors" else "")
     if rec.exists():
         r = json.loads(rec.read_text())
         if r.get("src") == src and r.get("teq") == TEQ_ID:
@@ -176,7 +178,25 @@ def leg(cid, files, cwd, name, entry):
     paths = [str(cwd / f) for f in files]
     # a twin holds two entry points, the program's and the twin's: its build names the twin's
     main = ["--main", entry] if cid.endswith("__twin") else []
-    if name == "interp":
+    if name == "descriptors":
+        # Every method of every class scalac writes for the program (its JVM name: a target name, an encoded operator,
+        # an accessor, a constructor, a bridge, a forwarder), against the same classes of the JVM leg's jar (made
+        # first: `one` asks this leg after the JVM's). A class of scalac's the jar lacks is a member `<missing class>`
+        # of it; an observation of scalac's with no member at all fails closed (a program's classes have members).
+        s = scalac.get(cid)
+        jar = w / "out.jar"
+        theirs_classes = class_names_in(s["outdir"]) if s else []
+        in_jar = set(class_names_in(jar)) if jar.exists() else set()
+        theirs = descriptors_of(s["outdir"], theirs_classes, cwd) if s else None
+        mine = descriptors_of(str(jar), [c for c in theirs_classes if c in in_jar], cwd) if jar.exists() else None
+        if mine is not None:
+            mine = sorted(mine + [[c, "<missing class>", ""] for c in theirs_classes if c not in in_jar])
+        if mine is None or theirs is None or not theirs:
+            # no record kept: the next run asks again
+            return {"rc": "missing", "out": "", "err": "the descriptors could not be read, the jar is missing, or scalac's classes showed no member"}
+        else:
+            r = {"rc": 0, "out": json.dumps(mine), "err": "", "theirs": json.dumps(theirs)}
+    elif name == "interp":
         r = sh([teq, "interp", *paths], cwd, 120)
     elif name == "js":
         b = sh([teq, "compiler", "build", *paths, *main, "-o", str(w / "out.js")], cwd, 240)
@@ -187,6 +207,49 @@ def leg(cid, files, cwd, name, entry):
     r["src"], r["teq"] = src, TEQ_ID
     rec.write_text(json.dumps(r))
     return r
+
+
+# A lambda's body and its deserializer are each compiler's own plumbing, named by its own scheme, no member of the
+# program's: left out of the descriptors leg.
+LAMBDA_PLUMBING = re.compile(r"\$anonfun\$|^\$deserializeLambda\$$|^lambda\$")
+
+
+def descriptors_of(classpath, classes, cwd):
+    """(class, member, descriptor) of every method javap shows in `classes`, constructors, bridges, forwarders and
+    accessors included, lambda plumbing left out; None when javap could not answer."""
+    if not classes:
+        return []
+    r = sh(javap("-p", "-s", "-cp", classpath, *classes), cwd, 120)
+    if r["rc"] != 0:
+        return None
+    out, cls, member = [], None, None
+    for line in r["out"].splitlines():
+        h = re.match(r"^(?:[a-z ]*?)(?:class|interface|enum)\s+([\w$.]+)", line)
+        if h and not line.startswith(" "):
+            cls = h.group(1)
+            continue
+        m = re.match(r"^\s+[^(]*?([\w$.]+)\(", line)
+        if m:
+            member = m.group(1).rsplit(".", 1)[-1]
+            continue
+        d = re.match(r"^\s+descriptor: (\S+)", line)
+        if d and member is not None and d.group(1).startswith("(") and not LAMBDA_PLUMBING.search(member):
+            out.append([cls, member, d.group(1)])
+        if d:
+            member = None
+    return sorted(out)
+
+
+def class_names_in(path):
+    """The class names a directory of classes or a jar holds."""
+    import zipfile
+    p = Path(path)
+    if p.is_dir():
+        return sorted(str(c.relative_to(p))[:-len(".class")].replace("/", ".") for c in p.rglob("*.class"))
+    if p.exists():
+        with zipfile.ZipFile(p) as z:
+            return sorted(n[:-len(".class")].replace("/", ".") for n in z.namelist() if n.endswith(".class") and not n.startswith("META-INF"))
+    return []
 
 
 def stable(out):
@@ -267,6 +330,19 @@ def one(cid):
         if row[name] == "wrong value":
             row[name + "_out"] = (r["out"].strip().replace("\n", " | ") or r["err"].strip().splitlines()[-1:] and r["err"].strip().splitlines()[-1])[:120]
             row[name + "_digest"] = printed(r)
+    if c.get("descriptors"):
+        jr = leg(cid, c["files"], cwd, "jvm", c["entry"])
+        if jr.get("rc") in ("stale", "missing") or jr.get("build", {}).get("rc") != 0:
+            row["descriptors"] = "VOID" if jr.get("rc") in ("stale", "missing") else (failure_kind(jr.get("build", jr)) or "VOID")
+        else:
+            d = leg(cid, c["files"], cwd, "descriptors", c["entry"])
+            if d.get("rc") in ("stale", "missing"):
+                row["descriptors"] = "VOID"
+            else:
+                row["descriptors"] = "right" if d["out"] == d["theirs"] else "wrong value"
+                if row["descriptors"] == "wrong value":
+                    row["descriptors_digest"] = hashlib.sha256(d["out"].encode()).hexdigest()[:12]
+                    row["descriptors_out"] = d["out"][:120]
     t = c.get("twin")
     if t:
         tid = t["id"]
@@ -295,9 +371,9 @@ ids = list(manifest)
 with ThreadPoolExecutor(jobs) as pool:
     rows = list(pool.map(one, ids))
 
-LEGS = ("interp", "js", "jvm", "twin_js", "twin_jvm")
+LEGS = ("interp", "js", "jvm", "descriptors", "twin_js", "twin_jvm")
 KINDS = ("right", "wrong value", "refused", "crashed", "refused as scalac", "wrong acceptance", "VOID")
-cols = ["cell", "status", "scalac", "interp", "js", "jvm", "twin", "twin_js", "twin_jvm", "oracle", "interp_out", "js_out", "jvm_out",
+cols = ["cell", "status", "scalac", "interp", "js", "jvm", "descriptors", "twin", "twin_js", "twin_jvm", "oracle", "interp_out", "js_out", "jvm_out",
         "twin_js_out", "twin_jvm_out", "sources"]
 with open(OUT / f"{label}.tsv", "w") as f:
     f.write("\t".join(cols) + "\n")

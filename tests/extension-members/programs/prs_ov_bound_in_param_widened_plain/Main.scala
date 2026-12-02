@@ -1,0 +1,10 @@
+trait P:
+  def f[T <: String](x: T): Int = 1
+class C extends P:
+  def f[T <: AnyRef](x: T): Int = 2
+object Main:
+  def main(args: Array[String]): Unit =
+    val b = new C
+    val a: P = b
+    println(b.f("s"))
+    println(a.f("s"))

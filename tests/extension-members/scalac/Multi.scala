@@ -26,7 +26,9 @@ class Keep extends Reporter with UniqueMessagePositions with HideNonSensicalMess
     val lvl = if d.level == ERROR then { errors += 1; "error" } else if d.level == WARNING then { warnings += 1; "warning" } else "info"
     val idn = d.msg.errorId.errorNumber
     val msg = try d.msg.message catch case e: Throwable => s"<message failed: $e>"
-    val shown = if idn == 205 then msg.linesIterator.mkString(" | ") else msg.linesIterator.nextOption().getOrElse("")
+    // Every line of the message, the continuation that says which error was chosen among them (RefChecks' order: a
+    // final member's before an incompatible type's), joined as one field.
+    val shown = msg.linesIterator.mkString(" | ")
     texts += s"$pos:$lvl:E$idn:${shown.replace('\t', ' ')}"
 
 @main def multi(cells: String, outRoot: String, classpath: String): Unit =
