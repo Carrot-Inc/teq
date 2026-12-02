@@ -31,12 +31,15 @@ mkdir -p "$out"
 python3 tests/right-assoc/gen.py "$out/table" > "$out/gen.log" || { cat "$out/gen.log"; exit 1; }
 export SL SC out OPTS MAIN
 capture_one() {
+  # every JVM through tests/support/jvm.sh (no performance data, its own logging on stderr); sourced here, as an
+  # array does not reach the workers xargs starts
+  . tests/support/jvm.sh
   local cell=$1 d=$out/work/$1 dir=$out/table/cells/$1
   local src=$dir/Test.scala
   mkdir -p "$d/sc" "$d/lib"
   # Each status is taken inside a conditional, so that a worker under errexit is not ended by a refusal.
   local built=0
-  timeout 300 java -XX:-UsePerfData -cp "$SC" dotty.tools.dotc.Main $OPTS -classpath "$SL" -d "$d/sc" "$dir"/*.scala > "$d/build.log" 2>&1 || built=$?
+  timeout 300 "${JVM_JAVA[@]}" -cp "$SC" dotty.tools.dotc.Main $OPTS -classpath "$SL" -d "$d/sc" "$dir"/*.scala > "$d/build.log" 2>&1 || built=$?
   if [ "$built" != 0 ]; then
     # A refusal is scalac's exit 1 with an error box (lines.py error-box, the one predicate); any other end (a scalac
     # that cannot start, a crash, its bound) fails the capture, and nothing is recorded.
@@ -47,7 +50,7 @@ capture_one() {
     fi
   else
     local code=0
-    timeout 60 java -XX:-UsePerfData -cp "$d/sc:$SL" "$MAIN" > "$d/run.out" 2>&1 || code=$?
+    timeout 60 "${JVM_JAVA[@]}" -cp "$d/sc:$SL" "$MAIN" > "$d/run.out" 2>&1 || code=$?
     [ "$code" = 124 ] && code=timeout
     python3 tests/right-assoc/lines.py run "$cell" "$code" < "$d/run.out" > "$d/line"
     # The definitions alone, for their descriptors: the text above `run`.
@@ -55,8 +58,8 @@ capture_one() {
     if [ -s "$d/Lib.scala" ]; then
       # The definitions build where the whole cell built: any other end fails the capture, so that no descriptor row
       # is dropped silently.
-      if timeout 300 java -XX:-UsePerfData -cp "$SC" dotty.tools.dotc.Main $OPTS -classpath "$SL" -d "$d/lib" "$d/Lib.scala" > "$d/lib.log" 2>&1; then
-        find "$d/lib" -name '*.class' -print0 | sort -z | xargs -0 -r javap -s -p > "$d/javap.txt" 2> /dev/null
+      if timeout 300 "${JVM_JAVA[@]}" -cp "$SC" dotty.tools.dotc.Main $OPTS -classpath "$SL" -d "$d/lib" "$d/Lib.scala" > "$d/lib.log" 2>&1; then
+        find "$d/lib" -name '*.class' -print0 | sort -z | xargs -0 -r "${JVM_JAVAP[@]}" -s -p > "$d/javap.txt" 2> /dev/null
         python3 tests/right-assoc/lines.py descriptors "$cell" < "$d/javap.txt" > "$d/desc"
       else
         echo "$cell: the definitions' scalac build failed where the cell built: $(head -n 1 "$d/lib.log" | cut -c1-160)" > "$d/failed"

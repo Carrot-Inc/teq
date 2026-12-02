@@ -35,6 +35,7 @@ sys.path.insert(0, os.path.join(REPO, 'tests', 'right-assoc'))
 import lines  # noqa: E402
 sys.path.insert(0, os.path.join(REPO, 'tests', 'support'))
 import inputs  # noqa: E402
+import jvm  # noqa: E402
 sys.path.insert(0, HERE)
 from capture import ORACLE  # noqa: E402
 INPUTS = os.path.join(HERE, 'inputs.tsv')
@@ -237,7 +238,7 @@ def legs_of(teq, sl, cell, src, work, split):
     res['interp'] = line(c, o, e)
     c, o, e = bounded([teq, 'compiler', 'build'] + names + ['--target', 'jvm', '--classpath', sl, '-o', 'jv'], work, 120)
     if c == 0:
-        c, o, e = bounded(['java', '-XX:-UsePerfData', '-Xss512m', '-cp', os.path.join(work, 'jv') + ':' + sl, 'TeqMain'], work, 60)
+        c, o, e = bounded(jvm.java() + ['-Xss512m', '-cp', os.path.join(work, 'jv') + ':' + sl, 'TeqMain'], work, 60)
     res['jvm'] = line(c, o, e)
     if split:
         lib = [f for f in names if f == 'Lib.scala']
@@ -258,7 +259,7 @@ def legs_of(teq, sl, cell, src, work, split):
         else:
             c, o, e = bounded([teq, 'compiler', 'build'] + client + ['--target', 'jvm', '--sourceroot', work, '--classpath', 'jp:' + sl, '-o', 'cl'], work, 120)
             if c == 0:
-                c, o, e = bounded(['java', '-XX:-UsePerfData', '-Xss512m', '-cp', ':'.join([os.path.join(work, 'cl'), os.path.join(work, 'jp'), sl]), 'TeqMain'], work, 60)
+                c, o, e = bounded(jvm.java() + ['-Xss512m', '-cp', ':'.join([os.path.join(work, 'cl'), os.path.join(work, 'jp'), sl]), 'TeqMain'], work, 60)
             res['split-jvm'] = line(c, o, e)
         # The default getters' descriptors of the library's JVM products, scalac's (desc.py).
         jp = os.path.join(work, 'jp')
@@ -267,7 +268,7 @@ def legs_of(teq, sl, cell, src, work, split):
         classes = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(jp) for f in fs
                          if f.endswith('.class') and os.sep + 'scala' + os.sep not in dp + os.sep) if os.path.isdir(jp) else []
         if classes:
-            _, jout, _ = bounded(['javap', '-s', '-p'] + classes, work, 120)
+            _, jout, _ = bounded(jvm.javap('-s', '-p') + classes, work, 120)
             r = subprocess.run([sys.executable, os.path.join(HERE, 'desc.py')], input=jout, capture_output=True, text=True)
             res['desc'] = 'desc\t' + r.stdout.strip()
         else:
@@ -283,7 +284,8 @@ def main():
     only = [a[i + 1] for i, x in enumerate(a) if x == '--only']
     jobs = int(a[a.index('--jobs') + 1]) if '--jobs' in a else 8
     mode = [x for x in a[3:] if x in ('--update', '--add')]
-    n = self_test() + inputs.self_test()
+    # every JVM through tests/support/jvm.py: its planted launches, then this suite's files held to it
+    n = self_test() + inputs.self_test() + jvm.suite_self_test(HERE)
     print(f'default-getters: self-test: {n} of {n} planted records judged as planted')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)

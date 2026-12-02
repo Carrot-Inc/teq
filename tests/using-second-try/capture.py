@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.join(REPO, 'tests', 'right-assoc'))
 import lines  # noqa: E402
 sys.path.insert(0, os.path.join(REPO, 'tests', 'support'))
 import inputs  # noqa: E402
+import jvm  # noqa: E402
 INPUTS = os.path.join(HERE, 'inputs.tsv')
 
 # The oracle, defined once: scalac's version and the library's, the options the capture gives scalac, the main class it
@@ -82,7 +83,7 @@ def main():
             classes = os.path.join(work, 'o', cell)
             os.makedirs(classes)
             try:
-                c = subprocess.run(['java', '-XX:-UsePerfData', '-cp', sc, 'dotty.tools.dotc.Main'] + OPTIONS + ['-classpath', sl, '-d', classes, src],
+                c = subprocess.run(jvm.java() + ['-cp', sc, 'dotty.tools.dotc.Main'] + OPTIONS + ['-classpath', sl, '-d', classes, src],
                                    capture_output=True, text=True, timeout=300)
             except subprocess.TimeoutExpired:
                 return f'{cell}\ttimeout\t'
@@ -93,7 +94,7 @@ def main():
                     return lines.refused_line(cell, text)
                 return f'{cell}\tcrash {c.returncode}\t' + (text.strip().splitlines() or [''])[0][:160]
             try:
-                p = subprocess.run(['java', '-XX:-UsePerfData', '-cp', classes + ':' + sl, MAIN], capture_output=True, text=True, timeout=60)
+                p = subprocess.run(jvm.java() + ['-cp', classes + ':' + sl, MAIN], capture_output=True, text=True, timeout=60)
                 return lines.run_line(cell, p.stdout, p.returncode)
             except subprocess.TimeoutExpired:
                 return f'{cell}\ttimeout\t'

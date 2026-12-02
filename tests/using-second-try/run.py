@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.join(REPO, 'tests', 'board'))
 import dotty  # noqa: E402
 sys.path.insert(0, os.path.join(REPO, 'tests', 'support'))
 import inputs  # noqa: E402
+import jvm  # noqa: E402
 sys.path.insert(0, HERE)
 from capture import ORACLE  # noqa: E402
 
@@ -85,7 +86,7 @@ def legs_of(teq, sl, cell, src, work):
     res['interp'] = result_line(cell, c, o, e)
     c, o, e = bounded([teq, 'compiler', 'build', 'Test.scala', '--target', 'jvm', '--classpath', sl, '-o', 'jv'], work, 120)
     if c == 0:
-        c, o, e = bounded(['java', '-XX:-UsePerfData', '-cp', os.path.join(work, 'jv') + ':' + sl, 'TeqMain'], work, 60)
+        c, o, e = bounded(jvm.java() + ['-cp', os.path.join(work, 'jv') + ':' + sl, 'TeqMain'], work, 60)
     res['jvm'] = result_line(cell, c, o, e)
     return res
 
@@ -222,7 +223,8 @@ def main():
     teq, sl, out = os.path.abspath(a[0]), a[1], os.path.abspath(a[2])
     mode = [x for x in a[3:] if x in ('--update', '--add')]
     only = [a[i + 1] for i, x in enumerate(a) if x == '--only']
-    n = self_test() + inputs.self_test()
+    # every JVM through tests/support/jvm.py: its planted launches, then this suite's files held to it
+    n = self_test() + inputs.self_test() + jvm.suite_self_test(HERE)
     print(f'using-second-try: self-test: {n} of {n} planted results and records judged as planted')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)

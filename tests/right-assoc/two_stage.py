@@ -14,6 +14,8 @@ import concurrent.futures, os, shutil, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lines  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, '..', 'support'))
+import jvm  # noqa: E402
 from run import bounded, result_line, judged  # noqa: E402
 
 
@@ -39,7 +41,7 @@ def legs(teq, sl, sc, cell, cell_dir, work):
         return {}
     libs, clients = s
     res = {}
-    scalac = ['java', '-XX:-UsePerfData', '-cp', sc, 'dotty.tools.dotc.Main', '-color:never']
+    scalac = jvm.java() + ['-cp', sc, 'dotty.tools.dotc.Main', '-color:never']
     c, o, e = bounded([teq, 'compiler', 'build'] + libs + ['--target', 'jvm', '--classpath', sl, '--products', 'prod'], work, 120)
     if c == 0:
         shutil.copytree(os.path.join(work, 'prod'), os.path.join(work, 'prod-sc'),
@@ -47,14 +49,14 @@ def legs(teq, sl, sc, cell, cell_dir, work):
         os.makedirs(os.path.join(work, 'tc'))
         c, o, e = bounded(scalac + ['-classpath', os.path.join(work, 'prod-sc') + ':' + sl, '-d', 'tc'] + clients, work, 300)
         if c == 0:
-            c, o, e = bounded(['java', '-XX:-UsePerfData', '-cp', ':'.join([os.path.join(work, 'tc'), os.path.join(work, 'prod'), sl]), 'run'], work, 60)
+            c, o, e = bounded(jvm.java() + ['-cp', ':'.join([os.path.join(work, 'tc'), os.path.join(work, 'prod'), sl]), 'run'], work, 60)
     res['teq-scalac'] = result_line(cell, c, o, e)
     os.makedirs(os.path.join(work, 'sl'))
     c, o, e = bounded(scalac + ['-classpath', sl, '-d', 'sl'] + libs, work, 300)
     if c == 0:
         c, o, e = bounded([teq, 'compiler', 'build'] + clients + ['--target', 'jvm', '--classpath', os.path.join(work, 'sl') + ':' + sl, '-o', 'cl'], work, 120)
         if c == 0:
-            c, o, e = bounded(['java', '-XX:-UsePerfData', '-Xss512m', '-cp', ':'.join([os.path.join(work, 'cl'), os.path.join(work, 'sl'), sl]), 'TeqMain'], work, 60)
+            c, o, e = bounded(jvm.java() + ['-Xss512m', '-cp', ':'.join([os.path.join(work, 'cl'), os.path.join(work, 'sl'), sl]), 'TeqMain'], work, 60)
     res['scalac-teq'] = result_line(cell, c, o, e)
     return res
 

@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(REPO, 'tests', 'right-assoc'))
 import lines  # noqa: E402
 sys.path.insert(0, os.path.join(REPO, 'tests', 'support'))
 import inputs  # noqa: E402
+import jvm  # noqa: E402
 INPUTS = os.path.join(HERE, 'inputs.tsv')
 # The oracle, defined once: scalac's version and the library's, the options the capture gives scalac, the main classes
 # it runs (a cell's `run`, a split cell's `Main`). The capture's commands read these; inputs.tsv's header records them
@@ -74,11 +75,11 @@ def capture(sc, sl, work, key, files):
     # From the cell's own directory, its files by their names: scalac's error header names the file short, as teq's
     # legs do (a long path drops the header's dashes, which the line's parser reads).
     cwd = os.path.dirname(files[0])
-    code, out, err = bounded(['java', '-XX:-UsePerfData', '-cp', sc, 'dotty.tools.dotc.Main'] + OPTIONS + ['-classpath', sl, '-d', d]
+    code, out, err = bounded(jvm.java() + ['-cp', sc, 'dotty.tools.dotc.Main'] + OPTIONS + ['-classpath', sl, '-d', d]
                              + [os.path.basename(f) for f in files], 300, cwd)
     if code != 0:
         return refused_or_failed(key, code, out + err)
-    code, out, err = bounded(['java', '-XX:-UsePerfData', '-cp', d + ':' + sl, main_class(files)], 60)
+    code, out, err = bounded(jvm.java() + ['-cp', d + ':' + sl, main_class(files)], 60)
     return lines.run_line(key, out, code)
 
 
@@ -87,12 +88,12 @@ def capture_desc(sc, sl, work, key, lib):
     d = os.path.join(work, key.replace('~', '_'))
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
-    code, out, err = bounded(['java', '-XX:-UsePerfData', '-cp', sc, 'dotty.tools.dotc.Main'] + OPTIONS + ['-classpath', sl, '-d', d, lib], 300)
+    code, out, err = bounded(jvm.java() + ['-cp', sc, 'dotty.tools.dotc.Main'] + OPTIONS + ['-classpath', sl, '-d', d, lib], 300)
     if code != 0:
         r = refused_or_failed(key, code, out + err)
         return r if r.startswith(FAILED) else f'{key}\trefused\t'
     classes = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(d) for f in fs if f.endswith('.class'))
-    _, jout, _ = bounded(['javap', '-s', '-p'] + classes, 120) if classes else (0, '', '')
+    _, jout, _ = bounded(jvm.javap('-s', '-p') + classes, 120) if classes else (0, '', '')
     r = subprocess.run([sys.executable, os.path.join(HERE, 'desc.py')], input=jout, capture_output=True, text=True)
     return f'{key}\tdesc\t{r.stdout.strip()}'
 

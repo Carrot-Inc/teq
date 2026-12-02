@@ -5,8 +5,12 @@
 #   "${JVM_JAVAP[@]}" ARGS...   javap with them, each as -J (its output a record: the descriptors);
 #   jvm_java, jvm_javac         the same as functions, where nothing wraps the call;
 #   "${JVM_JAR[@]}" ARGS...     jar with them, each as -J;
-#   "${JVM_SCALA_CLI_RUN[@]}"      `scala-cli run`'s options for the program's JVM (--java-opt each);
-#   "${JVM_SCALA_CLI_COMPILE[@]}"  `scala-cli compile`'s for the compiler's JVM (--javac-opt -J<option> each, in order).
+#   "${JVM_SCALA_CLI_RUN[@]}"      `scala-cli run`'s options for the program's JVM: --java-opt -XX:-UsePerfData and
+#                                  --java-opt @jvm-log.opts, the two -Xlog options in an argument file (scala-cli
+#                                  keeps only the first -Xlog of those --java-opt gives; tests/support/jvm.py);
+#   "${JVM_SCALA_CLI_COMPILE[@]}"  `scala-cli compile`'s for the compiler's JVM: --server=false (under the default
+#                                  server the compiler is Bloop's JVM, which no option reaches), then --javac-opt
+#                                  -J<option> each, in order.
 # scala-cli's own `java -version` takes no option of its command line and is not flagged.
 # The environment's JVM options are cleared on sourcing: a JVM that reads one prints it first.
 JVM_FLAGS=(-XX:-UsePerfData -Xlog:disable -Xlog:all=warning:stderr)
@@ -16,7 +20,9 @@ JVM_JAVAP=(javap "${JVM_FLAGS[@]/#/-J}")
 JVM_JAR=(jar "${JVM_FLAGS[@]/#/-J}")
 JVM_SCALA_CLI_RUN=()
 JVM_SCALA_CLI_COMPILE=()
-for _f in "${JVM_FLAGS[@]}"; do JVM_SCALA_CLI_RUN+=(--java-opt "$_f"); JVM_SCALA_CLI_COMPILE+=(--javac-opt "-J$_f"); done
+JVM_SCALA_CLI_RUN=(--java-opt "${JVM_FLAGS[0]}" --java-opt "@$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/jvm-log.opts")
+JVM_SCALA_CLI_COMPILE=(--server=false)
+for _f in "${JVM_FLAGS[@]}"; do JVM_SCALA_CLI_COMPILE+=(--javac-opt "-J$_f"); done
 unset _f JAVA_TOOL_OPTIONS _JAVA_OPTIONS JDK_JAVA_OPTIONS
 jvm_java() { "${JVM_JAVA[@]}" "$@"; }
 jvm_javac() { "${JVM_JAVAC[@]}" "$@"; }

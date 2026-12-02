@@ -21,6 +21,7 @@ sys.path.insert(0, HERE)
 import lines  # noqa: E402
 sys.path.insert(0, os.path.join(REPO, 'tests', 'support'))
 import inputs  # noqa: E402
+import jvm  # noqa: E402
 INPUTS = os.path.join(HERE, 'inputs.tsv')
 
 LEGS = ('check', 'js', 'interp', 'jvm', 'split', 'workers', 'desc')
@@ -92,7 +93,7 @@ def legs_of(teq, sl, cell, src, work):
     res['interp'] = result_line(cell, c, o, e)
     c, o, e = bounded([teq, 'compiler', 'build'] + names + ['--target', 'jvm', '--classpath', sl, '-o', 'jv'], work, 120)
     if c == 0:
-        c, o, e = bounded(['java', '-XX:-UsePerfData', '-Xss512m', '-cp', os.path.join(work, 'jv') + ':' + sl, 'TeqMain'], work, 60)
+        c, o, e = bounded(jvm.java() + ['-Xss512m', '-cp', os.path.join(work, 'jv') + ':' + sl, 'TeqMain'], work, 60)
     res['jvm'] = result_line(cell, c, o, e)
     env = dict(os.environ, TEQ_TYPER_THRESHOLD='0')
     c, o, e = bounded([teq, 'interp'] + names + ['--threads', '8'], work, 120, env)
@@ -111,11 +112,11 @@ def legs_of(teq, sl, cell, src, work):
         if c == 0:
             classes = sorted(os.path.join(dp, f) for dp, _, fs in os.walk(os.path.join(work, 'prod')) for f in fs
                              if f.endswith('.class') and os.sep + 'scala' + os.sep not in dp + os.sep)
-            jc, jo, je = bounded(['javap', '-s', '-p'] + classes, work, 120) if classes else (0, '', '')
+            jc, jo, je = bounded(jvm.javap('-s', '-p') + classes, work, 120) if classes else (0, '', '')
             res['desc'] = lines.descriptors(cell, jo) or f'{cell}\t'
             c, o, e = bounded([teq, 'compiler', 'build'] + clients + ['--target', 'jvm', '--classpath', os.path.join(work, 'prod') + ':' + sl, '-o', 'cl'], work, 120)
             if c == 0:
-                c, o, e = bounded(['java', '-XX:-UsePerfData', '-Xss512m', '-cp', ':'.join([os.path.join(work, 'cl'), os.path.join(work, 'prod'), sl]), 'TeqMain'], work, 60)
+                c, o, e = bounded(jvm.java() + ['-Xss512m', '-cp', ':'.join([os.path.join(work, 'cl'), os.path.join(work, 'prod'), sl]), 'TeqMain'], work, 60)
             res['split'] = result_line(cell, c, o, e)
         else:
             res['split'] = result_line(cell, c, o, e)
@@ -152,7 +153,8 @@ def main():
     teq, sl, out = os.path.abspath(a[0]), a[1], os.path.abspath(a[2])
     mode = [x for x in a[3:] if x in ('--update', '--add')]
     only = [a[i + 1] for i, x in enumerate(a) if x == '--only']
-    n = self_test() + inputs.self_test()
+    # every JVM through tests/support/jvm.py: its planted launches, then this suite's files held to it
+    n = self_test() + inputs.self_test() + jvm.suite_self_test(HERE)
     print(f'right-assoc: self-test: {n} of {n} planted results judged as planted')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
