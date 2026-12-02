@@ -9,6 +9,10 @@
 # tests/all.sh's suites. Reads the three files alone. Then every tests/*.sh is run by something or says why it
 # is a tool (tests/support/scripts_run.py, its list tests/support/script-runners.txt): its line comes first, the
 # suites' summary last, and either failing fails the script.
+# No function tests/gate.sh starts in the background from inside another reads a variable a function above it
+# declares local, before giving it a value of its own (tests/support/started_locals.py), and the check finds the class:
+# a copy with such a read planted (compare_on reading compare_half's local `ready`, as a mode of the comparison once
+# sent every machine an empty command) must fail, exit 1, naming it; and its self-test's plants, each counted.
 cd "$(dirname "$0")/.." || exit 1
 python3 tests/support/scripts_run.py
 runs=$?
@@ -16,6 +20,23 @@ runs=$?
 selftest=$(python3 tests/support/scripts_run.py --self-test)
 [ $? = 0 ] && [[ $(echo "$selftest" | tail -1) =~ plants:\ red\ [1-9][0-9]*,\ green\ [1-9][0-9]*$ ]] ||
   { echo "$selftest"; echo "FAIL tests/support/scripts_run.py --self-test"; runs=1; }
+locals=0
+python3 tests/support/started_locals.py tests/gate.sh || locals=1
+plant=$(mktemp -d) || exit 1
+awk '1; /^compare_on\(\) \{$/ {print "  : \"$ready\""}' tests/gate.sh > "$plant/gate.sh"
+planted=$(python3 tests/support/started_locals.py "$plant/gate.sh")
+planted_code=$?
+# the checker failing (its exit 1) AND naming the read: a diagnostic printed beside an exit of 0 is no failure found
+if cmp -s tests/gate.sh "$plant/gate.sh" || [ $planted_code != 1 ] ||
+   ! grep -q "compare_on, started by compare_half, reads .ready." <<< "$planted"; then
+  echo "FAIL tests/support/started_locals.py: the planted shadow (compare_on reading compare_half's local ready) not found (exit $planted_code)"
+  locals=1
+fi
+rm -rf -- "$plant"
+# its own plants: the forms of giving a name a value before and after its read, each counted
+selftest=$(python3 tests/support/started_locals.py --self-test)
+[ $? = 0 ] && [[ $(tail -1 <<< "$selftest") =~ plants:\ red\ [1-9][0-9]*,\ green\ [1-9][0-9]*$ ]] ||
+  { echo "$selftest"; echo "FAIL tests/support/started_locals.py --self-test"; locals=1; }
 python3 - tests/all.sh .github/workflows/gate.yml tests/gate.sh <<'PY'
 import re, sys
 
@@ -92,4 +113,4 @@ print(f"gate-coverage: {len(suites)} suites of tests/all.sh, {len(set(selected) 
 sys.exit(1 if fails else 0)
 PY
 suites=$?
-[ $runs = 0 ] && [ $suites = 0 ]
+[ $runs = 0 ] && [ $locals = 0 ] && [ $suites = 0 ]

@@ -420,6 +420,19 @@ if [ $remote_selected = 1 ] && [ ! -x "$ra/run.sh" ]; then
   echo "gate: set REMOTE_AGENT to the directory of the remote machines' scripts (claim.sh, run.sh, sync.sh, get.sh, release.sh, pool.sh)" >&2
   exit 2
 fi
+# The remote agent's scripts' argument forms against tests/gate-agent/contract.txt, before any claim: each script's
+# usage line as it SAYS it, whatever quotes wrote it (tests/support/agent_usage.py: the script read, never run), and the
+# contract whole first (each script the gate calls named once, none other, none empty). This detects a changed FORM,
+# not changed parsing. It runs only where REMOTE_AGENT is the real agent: under the stand-in (its STAND-IN file) it is
+# skipped, by name, and passes nothing.
+if [ $remote_selected = 1 ]; then
+  if [ -e "$ra/STAND-IN" ]; then
+    echo "gate: the agent's argument forms not compared with tests/gate-agent/contract.txt: REMOTE_AGENT is the stand-in"
+  elif ! form=$(python3 tests/support/agent_usage.py tests/gate-agent/contract.txt "$ra" 2>&1); then
+    echo "${form:-gate: tests/support/agent_usage.py gave no reason}" >&2
+    exit 2
+  fi
+fi
 # The reference machine's binary of the head: built by the gate's local half when it is missing or not the head's.
 local_build=0
 version=
@@ -493,6 +506,10 @@ mark() { echo "${1//\//_}"; }
 release() {
   "$ra/release.sh" "$1" > "$tmp/release.$(mark "$1")" 2>&1 && touch "$tmp/released.$(mark "$1")"
 }
+# stop_scan: run on a claimed machine when a signal stops the gate (tests/support/stop_scan.sh, its text read here and
+# sent to the machine): ends the processes of the shard the gate's own claim started there, by the marker its runner
+# recorded, and touches nothing of another claim's.
+stop_scan=$(grep -v '^#' tests/support/stop_scan.sh) && [ -n "$stop_scan" ] || { echo "gate: tests/support/stop_scan.sh unread" >&2; exit 2; }
 finish() {
   local code=$? f h p i
   [ -z "$local_pid" ] || ! kill -0 "$local_pid" 2> /dev/null || kill_tree "$local_pid"
@@ -507,6 +524,30 @@ finish() {
   done
   [ ${#claimers[@]} = 0 ] || echo "gate: waiting for ${#claimers[@]} claims in flight before releasing" >&2
   for p in "${claimers[@]}"; do wait "$p" 2> /dev/null; done
+  # Stopped by a signal (INT or TERM, exit 130): before its claims are released, every claimed machine's shard is
+  # ended by its runner's marker (out/gate/remote-run, stop_scan), all the machines at once, each bounded; a release
+  # ends the claim, not the processes a shard's runner started. Each machine's account in the log.
+  if [ $code = 130 ]; then
+    local stops=()
+    for f in "$tmp"/claim.* "$tmp"/cclaim.* "$tmp"/pclaim.* "$tmp"/gclaim.*; do
+      [ -e "$f" ] || continue
+      read -r h _ < "$f"
+      [ -e "$tmp/released.$(mark "$h")" ] && continue
+      "$ra/run.sh" "$h" teq -t 60 "$stop_scan" > "$tmp/stop-scan.$(mark "$h")" 2>&1 &
+      stops+=($!)
+    done
+    for p in "${stops[@]}"; do wait "$p" 2> /dev/null; done
+    for f in "$tmp"/stop-scan.*; do
+      [ -e "$f" ] || continue
+      if grep -q -x 'no marker' "$f"; then
+        echo "gate: stopped: ${f#$tmp/stop-scan.}: no shard's runner there" >&2
+      elif grep -q '^not of this claim: ' "$f"; then
+        echo "gate: stopped: ${f#$tmp/stop-scan.}: its marker is another claim's ($(sed -n 's/^not of this claim: //p' "$f" | head -1)): nothing of it ended" >&2
+      else
+        echo "gate: stopped: ${f#$tmp/stop-scan.}: $(grep -c '^found ' "$f") process(es) of its shard ended, $(grep -c '^left ' "$f") left$(tail -1 "$f" | grep -q -x scanned || echo ", the scan not whole: $(tail -1 "$f" | cut -c1-120)")" >&2
+      fi
+    done
+  fi
   for f in "$tmp"/claim.* "$tmp"/cclaim.* "$tmp"/pclaim.* "$tmp"/gclaim.*; do
     [ -e "$f" ] || continue
     read -r h _ < "$f"

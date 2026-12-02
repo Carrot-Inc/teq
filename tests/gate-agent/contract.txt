@@ -1,0 +1,9 @@
+# The remote agent's scripts' argument forms: each script's usage line as the real script's own text states it
+# (`<script> <usage>`). tests/gate.sh's start compares the real scripts' lines with these where REMOTE_AGENT is the
+# real agent, and stops before a claim where one differs; the stand-ins here print the same lines on a refusal.
+# The comparison detects a changed FORM, not changed parsing. pool.sh takes no argument and has no usage line.
+run.sh usage: run.sh <agent>/<claim> <project> [-t seconds] '<command>'
+sync.sh usage: sync.sh <agent>/<claim> <local dir>
+get.sh usage: get.sh <agent>/<claim> <project> <remote path> <local path>
+claim.sh usage: claim.sh <task name> [agent|auto]
+release.sh usage: release.sh <agent>/<claim> | <agent> --force [--stop]

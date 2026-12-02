@@ -85,6 +85,8 @@ gate-scripts driver-two-holders 27
 gate-scripts driver-record-step 27
 gate-scripts driver-compare 197
 gate-scripts driver-pieces 35
+# measured: the agent's contract's unit alone, 36 s on a machine of 16 CPUs (2 Dec), its stop's and usage's cells in
+gate-scripts driver-contract 36
 gate-scripts board 2
 gate-scripts board-cap 71
 gate-scripts outcomes 39

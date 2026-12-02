@@ -363,6 +363,16 @@ row of `tests/gate-times.txt` of its own) and merges their summaries into the su
 fails or is missing; `tests/all.sh` and a suite run by hand run it whole, or one piece when it is named as
 `modules.1/4`, which the GitHub gate's four modules jobs do.
 `tests/gate-scripts.sh` checks the gate's own decisions against stand-in machines (`tests/gate-agent/`).
+The stand-ins hold the real agent's argument contract: `tests/gate-agent/contract.txt` states each script's usage
+line as the real script prints it, and the stand-ins refuse what the real scripts refuse with those lines (an empty
+command, a malformed `-t`, a directory not there), so that the gate cannot pass against a stand-in that accepts what
+the real agent refuses. Where `REMOTE_AGENT` is the real agent, the gate's start compares its scripts' usage lines
+with that file and stops before a claim where one differs; this detects a changed form, not changed parsing, and
+under the stand-in (its `STAND-IN` file) the start says by name that it compared nothing. A gate stopped by a
+signal ends, before releasing its claims, every process of each machine's shard by the marker its runner recorded
+(`REMOTE_RUN`, which the agent's `run.sh` exports), and says what it ended on each. `tests/gate-coverage.sh` holds
+the gate's functions to `tests/support/started_locals.py`: none started in the background from inside another reads
+a name a caller declares `local`, bash's locals being dynamic.
 Its application lines (`--app`) read lists that stay outside the repository with the application.
 `bench/app/app-lists.sh <checkout> <project> <dir>` writes them from the application's sbt build, through
 sbt-teq's `teqInputs` (the plugin added to that run alone; until a release has the task, a local SNAPSHOT

@@ -98,7 +98,11 @@
 #            the suite, nothing recorded; and a shard whose list holds jvm-assertions builds the assertion-enabled
 #            binary beside its suites (the cargo stand-in honours --profile and CARGO_TARGET_DIR) and hands it to the
 #            suite as TEQ_CHECKS with its build's log and seconds, cold on a fresh mirror and warm on one holding the
-#            binary, a failed build failing the row with the suite not run.
+#            binary, a failed build failing the row with the suite not run; and the agent's contract: the stand-ins
+#            refuse what the real scripts refuse (tests/gate-agent/contract.txt's usage lines), the gate's start
+#            compares a real agent's argument forms with that file (one changed stopping it before a claim, exit 2,
+#            naming both lines; the stand-in skipped by name), and a gate stopped by TERM while a shard runs ends that
+#            shard by its runner's marker before its claims go, and says so.
 #   outcomes the board counts no check that did not run (docs/DEVELOPING.md): tests/support/pending.py over a copy of
 #            its lists, a skipped listed check kept on the list, no pass and `cannot run`; one outcome a test (a
 #            failure, then not run, then a pass), a `known` one a failure on the board held by its own list; another
@@ -164,7 +168,7 @@ cd "$(dirname "$0")/.." || exit 1
 # The units, in the order this script runs them: a group of cells, or one run of the gate's driver that its cells read.
 # A piece of them (--piece <k>/<n>; --pieces <n> lists them) runs its units alone, each building the trees it reads
 # (need_stand, need_driver); the gate deals the pieces as lines of their own (tests/gate.sh's `pieced`).
-suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-pieces board board-cap outcomes tools members-self ref-form-self library-vals-self tail; }
+suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-pieces driver-contract board board-cap outcomes tools members-self ref-form-self library-vals-self tail; }
 ! pieces_option gate-scripts "$1" "$2" || shift 2
 pieces_refuse gate-scripts "$@"
 [ $# = 0 ] || { echo "tests/gate-scripts.sh: no argument $1" >&2; pieces_usage; }
@@ -1179,7 +1183,7 @@ gate() {
   # its checkout, a mirror's that no later run reuses) goes with the cell's work
   mkdir -p "$agent/tmp"
   (cd "$landing" && for v in $(compgen -e | grep -E '^(GATE_|LILA_|APP_|CHAIN_KNOWN$|SCALAC_KNOWN$|NODE$)' | grep -v '^GATE_AGENT_'); do unset "$v"; done &&
-    env -u JOBS TMPDIR="$agent/tmp" REMOTE_AGENT="$scripts" GATE_AGENT_ROOT="$agent" GATE_AGENT_TEQ="$TEQ" GATE_POLL_SECONDS=2 \
+    env -u JOBS TMPDIR="$agent/tmp" REMOTE_AGENT="${remote_agent:-$scripts}" GATE_AGENT_ROOT="$agent" GATE_AGENT_TEQ="$TEQ" GATE_POLL_SECONDS=2 \
     GATE_CLAIM_WAIT=6 GATE_CLAIM_SECONDS=6 GATE_HEAD_WAIT=120 ${suite_seconds:+GATE_SUITE_SECONDS=$suite_seconds} \
     ${compare_stall:+GATE_COMPARE_STALL=$compare_stall} ${compare_target:+GATE_COMPARE_TARGET=$compare_target} \
     ${compare_machines:+GATE_COMPARE_MACHINES=$compare_machines} timeout 300 "${driver:-.}/tests/gate.sh" "$landing" "$@") > "$log" 2>&1
@@ -1848,6 +1852,131 @@ check "driver: a failed, a killed, a timed-out and a skipping piece fail the sui
   [ "$(grep -E "^(budget|runtime|sentinel) " "$log" | grep -c " ok ")" = 3 ] &&
   grep -q "^gate: no times recorded" "$log" && [ "$times_before" = "$times_after" ]'
 
+fi
+if piece_has driver-contract; then
+piece_ran driver-contract
+need_driver
+base=$(git -C "$landing" rev-parse HEAD)
+# The agent's contract: a comparison of the gate once sent the real run.sh an EMPTY command (a function started in the
+# background reading its caller's local `ready`; tests/gate-coverage.sh holds that class), which the real script
+# refused and the stand-in ran as nothing. The stand-ins hold the real agent's argument contract
+# (tests/gate-agent/contract.txt): each refuses what the real script refuses, the usage lines the real ones, exit 2,
+# on a claim of a pool of their own.
+pool_dir=$work/contract-pool
+rm -rf "${pool_dir:?}" && mkdir -p "$pool_dir" && echo "m1 free" > "$pool_dir/pool"
+h=$(GATE_AGENT_ROOT=$pool_dir "$scripts/claim.sh" contract m1 2> /dev/null)
+: > "$work/contract.log"
+[ -n "$h" ] || echo "claim.sh: no handle" >> "$work/contract.log"
+contract_says() {  # contract_says <exit> <text on stderr, or ""> <script> <arguments...>
+  local want=$1 text=$2 script=$3 out code
+  shift 3
+  out=$(GATE_AGENT_ROOT=$pool_dir GATE_AGENT_TEQ=$TEQ "$scripts/$script" "$@" 2>&1 > /dev/null)
+  code=$?
+  [ $code = "$want" ] && { [ -z "$text" ] || [[ $out == *"$text"* ]]; } || echo "$script $*: exit $code, $out" >> "$work/contract.log"
+}
+contract_says 2 "usage: run.sh <agent>/<claim> <project> [-t seconds] '<command>'" run.sh "$h" teq -t 30 ""
+contract_says 2 "run (stand-in): -t wants whole seconds, 1 to 340, here '0'" run.sh "$h" teq -t 0 true
+contract_says 0 "" run.sh "$h" teq true
+contract_says 2 "usage: sync.sh <agent>/<claim> <local dir>" sync.sh "$h" "$work/no-such-directory"
+contract_says 2 "get (stand-in): a remote path with an empty, . or .. part" get.sh "$h" teq ../x "$work/x"
+contract_says 2 "claim (stand-in): a task name may hold letters, digits and . _ - alone" claim.sh "bad name" m1
+contract_says 2 "usage: release.sh <agent>/<claim> | <agent> --force [--stop]" release.sh ""
+GATE_AGENT_ROOT=$pool_dir "$scripts/release.sh" "$h" > /dev/null 2>&1
+check "contract: the stand-in agent refuses what the real one refuses (an empty command, -t 0, a directory not there, a path of .., a task name of a space, no handle), the usage lines contract.txt's and the rest in words of its own, and takes run.sh's -t as optional" "$work/contract.log" eval '[ ! -s "$work/contract.log" ]'
+# The stop's scan (tests/support/stop_scan.sh, the text tests/gate.sh sends) on a claimed machine of the stand-in pool,
+# its marker planted: this claim's own, a process under it alive (ended); another LIVE claim's (untouched, said so);
+# a DEAD claim's, no process under it (nothing ended, no failure, at once); none (said so).
+scan_text=$(grep -v '^#' tests/support/stop_scan.sh)
+rm -rf "${pool_dir:?}" && mkdir -p "$pool_dir" && echo "m1 free" > "$pool_dir/pool"
+h=$(GATE_AGENT_ROOT=$pool_dir "$scripts/claim.sh" contract m1 2> /dev/null)
+marker_dir=$pool_dir/machines/m1/rw/teq/out/gate
+: > "$work/stop-scan.log"
+# the processes whose environment holds a marker, by /proc (never by $!, which a setsid that forks would make another's)
+marked_by() { grep -l -s -z -x -F -e "REMOTE_RUN=$1" /proc/[0-9]*/environ 2> /dev/null | sed -n 's|^/proc/\([0-9]*\)/environ$|\1|p'; }
+stop_case() {  # stop_case <name> <marker or -> <a process under it: live or none> <its fate: ended or alive or -> <text>
+  local name=$1 marker=$2 proc=$3 fate=$4 text=$5 out code alive q
+  mkdir -p "$marker_dir"
+  if [ "$marker" = - ]; then rm -f "$marker_dir/remote-run"; else echo "$marker" > "$marker_dir/remote-run"; fi
+  if [ "$proc" = live ]; then
+    REMOTE_RUN=$marker setsid sleep 60 < /dev/null > /dev/null 2>&1 &
+    for q in 1 2 3 4 5 6 7 8 9 10; do [ -n "$(marked_by "$marker")" ] && break; sleep 0.5; done
+  fi
+  out=$(GATE_AGENT_ROOT=$pool_dir GATE_AGENT_TEQ=$TEQ timeout 60 "$scripts/run.sh" "$h" teq -t 60 "$scan_text" 2>&1)
+  code=$?
+  alive=-
+  if [ "$proc" = live ]; then
+    if [ -n "$(marked_by "$marker")" ]; then alive=alive; else alive=ended; fi
+    for q in $(marked_by "$marker"); do kill "$q" 2> /dev/null; done
+  fi
+  [ $code = 0 ] && [ "$alive" = "$fate" ] && [[ $out == *"$text"* ]] || echo "$name: exit $code, its process $alive, $fate wanted: $out" >> "$work/stop-scan.log"
+}
+stop_case "this claim's marker" "$h-77" live ended "scanned"
+stop_case "another live claim's marker" "m1/another-claim-5" live alive "not of this claim: m1/another-claim-5"
+stop_case "a dead claim's marker" "m1/an-earlier-claim-4" none - "not of this claim: m1/an-earlier-claim-4"
+stop_case "a marker of this claim's name and more" "$h-77x" live alive "not of this claim: $h-77x"
+stop_case "no marker" - none - "no marker"
+GATE_AGENT_ROOT=$pool_dir "$scripts/release.sh" "$h" > /dev/null 2>&1
+check "contract: a stopped gate ends its own claim's shard and nothing of another claim's, live or dead, nor a marker of none" "$work/stop-scan.log" eval '[ ! -s "$work/stop-scan.log" ]'
+# The gate's start against a planted "real" agent (the stand-ins without their STAND-IN file): run.sh stating another
+# form stops the gate before anything, exit 2, naming it; the same agent with its forms as contract.txt's is compared
+# and the gate runs.
+rm -rf "${work:?}/real-agent" && cp -R "$scripts" "$work/real-agent" && rm -f "$work/real-agent/STAND-IN"
+sed -i 's/\[-t seconds\]/[-t secs]/' "$work/real-agent/run.sh"
+remote_agent=$work/real-agent gate "$work/agent-form.log" "$(printf 'm%s free\n' 1 2)" --only fold --master-rev HEAD
+code=$?
+form_said="gate: $work/real-agent/run.sh's argument form is not tests/gate-agent/contract.txt's: 'usage: run.sh <agent>/<claim> <project> [-t secs] '<command>'' against 'usage: run.sh <agent>/<claim> <project> [-t seconds] '<command>''"
+check "contract: a real agent whose run.sh states another argument form stops the gate at its start, exit 2, naming both lines" "$work/agent-form.log" eval '[ $code = 2 ] && [ "$(cat "$work/agent-form.log")" = "$form_said" ]'
+cp "$scripts/run.sh" "$work/real-agent/run.sh"
+# A contract that states no usage line compares nothing, which stops the gate as a difference does, never a pass.
+grep -e '^#' -e '^$' "$landing/tests/gate-agent/contract.txt" > "$work/contract-empty" && cp "$work/contract-empty" "$landing/tests/gate-agent/contract.txt"
+git -C "$landing" -c user.name=gate-scripts -c user.email=gate-scripts@localhost commit -q -a -m "a contract of no line"
+remote_agent=$work/real-agent gate "$work/agent-none.log" "$(printf 'm%s free\n' 1 2)" --only fold --master-rev HEAD
+code=$?
+git -C "$landing" reset -q --hard "$base"
+check "contract: a contract that states no usage line stops the gate at its start, exit 2, never a pass" "$work/agent-none.log" eval '[ $code = 2 ] &&
+  [ "$(cat "$work/agent-none.log")" = "gate: tests/gate-agent/contract.txt states no usage line: the agent'"'"'s argument forms not compared" ]'
+remote_agent=$work/real-agent gate "$work/agent-same.log" "$(printf 'm%s free\n' 1 2)" --only fold --master-rev HEAD
+code=$?
+check "contract: a real agent whose forms are contract.txt's is compared and the gate runs" "$work/agent-same.log" eval '[ $code = 0 ] &&
+  ! grep -q -E "argument form|REMOTE_AGENT is the stand-in" "$work/agent-same.log" && row fold "m[12]" "$work/agent-same.log" | grep -q " ok "'
+# The same agent, its claim.sh saying its usage in single quotes: what it SAYS is compared, and the gate runs.
+sed -i "s#echo \"usage: claim.sh <task name> \[agent|auto\]\" >&2#echo 'usage: claim.sh <task name> [agent|auto]' >\&2#" "$work/real-agent/claim.sh"
+grep -q "echo 'usage: claim.sh <task name> \[agent|auto\]' >&2" "$work/real-agent/claim.sh" || echo "the planted claim.sh holds no single-quoted usage" > "$work/agent-quoted.log"
+remote_agent=$work/real-agent gate "$work/agent-quoted.log" "$(printf 'm%s free\n' 1 2)" --only fold --master-rev HEAD
+code=$?
+check "contract: a real agent saying its usage in other quotes is compared on what it says and the gate runs" "$work/agent-quoted.log" eval '[ $code = 0 ] &&
+  ! grep -q -E "argument form|REMOTE_AGENT is the stand-in|holds no single-quoted" "$work/agent-quoted.log" && row fold "m[12]" "$work/agent-quoted.log" | grep -q " ok "'
+timeout 60 python3 tests/support/agent_usage.py --self-test > "$work/agent-usage-self.log" 2>&1
+usage_code=$?
+check "contract: the usage reader's self-test exits 0, every quoting and every wrong contract counted" "$work/agent-usage-self.log" eval \
+  '[ "$usage_code" = 0 ] && [[ $(tail -1 "$work/agent-usage-self.log") =~ ^agent_usage\ self-test:\ ([0-9]+)\ passed,\ 0\ failed$ ]] && [ "${BASH_REMATCH[1]}" -gt 0 ]'
+# A gate stopped by TERM while a shard runs: before its claims go, each machine's shard is ended by its runner's
+# marker, and the log says so; no process holds the marker after the driver has exited. Under the stand-in agent the
+# start compares no argument form and says so by name.
+printf '#!/bin/bash\nsleep 120\necho "fold: a stand-in of 120 s, 1 passed, 0 failed"\n' > "$landing/tests/fold.sh"
+git -C "$landing" -c user.name=gate-scripts -c user.email=gate-scripts@localhost commit -q -a -m "a fold of 120 s"
+gate "$work/stopped.log" "$(printf 'm%s free\n' 1 2)" --only fold --master-rev HEAD &
+bg=$!
+marked=
+for i in $(seq 1 150); do
+  for m in m1 m2; do
+    mk=$(cat "$agent/machines/$m/rw/teq/out/gate/remote-run" 2> /dev/null)
+    [ -n "$mk" ] && grep -l -s -z -x -F -e "REMOTE_RUN=$mk" /proc/[0-9]*/environ 2> /dev/null | grep -q . &&
+      { marked=$mk; machine=$m; break 2; }
+  done
+  sleep 1
+done
+gate_pid=$(pgrep -f "tests/gat[e]\.sh $landing" | head -1)
+[ -z "$gate_pid" ] || kill -TERM "$gate_pid"
+wait "$bg"
+code=$?
+left=$([ -n "$marked" ] && grep -l -s -z -x -F -e "REMOTE_RUN=$marked" /proc/[0-9]*/environ 2> /dev/null | wc -l)
+for q in $([ -n "$marked" ] && grep -l -s -z -x -F -e "REMOTE_RUN=$marked" /proc/[0-9]*/environ 2> /dev/null | sed -n 's|^/proc/\([0-9]*\)/environ$|\1|p'); do kill "$q" 2> /dev/null; done
+git -C "$landing" reset -q --hard "$base"
+check "contract: a gate stopped by TERM while a shard runs ends that shard by its marker before releasing, and says so" "$work/stopped.log" eval '[ -n "$marked" ] && [ -n "$gate_pid" ] &&
+  [ "$left" = 0 ] && grep -q -E "^gate: stopped: ${machine}_[^:]*: [1-9][0-9]* process\(es\) of its shard ended, 0 left$" "$work/stopped.log"'
+check "contract: under the stand-in agent the gate's start compares no argument form, and says so by name" "$work/stopped.log" \
+  grep -q -x "gate: the agent's argument forms not compared with tests/gate-agent/contract.txt: REMOTE_AGENT is the stand-in" "$work/stopped.log"
 fi
 if piece_has board; then
 piece_ran board

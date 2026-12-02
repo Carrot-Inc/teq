@@ -6,6 +6,8 @@
 . "$(dirname "$0")/common.sh"
 m=$(machine_of "$1")
 claimed "$m" "$1" || { echo "sync: $1 holds no claim" >&2; exit 1; }
+# the real script's contract: the directory must exist
+[ -d "$2" ] || { echo "usage: sync.sh <agent>/<claim> <local dir>" >&2; exit 2; }
 # the landing is the project teq, master's and the reference's clones and the head's binary their own
 name=$(basename "$2")
 case $name in teq-*) ;; *) name=teq ;; esac

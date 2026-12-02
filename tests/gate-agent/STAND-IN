@@ -1,0 +1,2 @@
+The stand-in remote agent of tests/gate-scripts.sh. Where REMOTE_AGENT holds this file, tests/gate.sh's start does
+not compare the agent scripts' usages with tests/gate-agent/contract.txt: it says so by name, and passes nothing.

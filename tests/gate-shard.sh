@@ -21,10 +21,14 @@
 # (`received`); built here instead when the gate writes build-here there (the builder's build failed) or the
 # shipped binary fails a check, which the build step says. Where the list holds a native suite (native-build, idna,
 # native-fetch), the pinned zig is then fetched into target/cross unless the tree holds it (the step `zig`).
+# Its marker, the REMOTE_RUN the remote agent's run.sh exports to the command that started it and so to every process
+# of the shard, goes to out/gate/remote-run at its start: a gate stopped by a signal ends by it what the shard's runner
+# started (tests/gate.sh's `finish`, stop_scan).
 cd "$(dirname "$0")/../.."
 list=$1
 gate=out/gate
 status=$gate/status
+echo "${REMOTE_RUN:-}" > $gate/remote-run
 export TEQ=$PWD/target/release/teq
 now() { date +%s; }
 # step <name> <exit> <started> <log>
