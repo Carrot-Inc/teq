@@ -6,8 +6,16 @@
 # selected nor excluded fails, and so does a name either side lacks, a suite selected twice or selected and
 # excluded, and an exclusion without its reason. And the same of the landing gate, tests/gate.sh: its lines (the
 # machines' suites, the comparison's and the local ones) and its own `# excluded: <suite> <reason>` lines against
-# tests/all.sh's suites. Reads the three files alone.
+# tests/all.sh's suites. Reads the three files alone. Then every tests/*.sh is run by something or says why it
+# is a tool (tests/support/scripts_run.py, its list tests/support/script-runners.txt): its line comes first, the
+# suites' summary last, and either failing fails the script.
 cd "$(dirname "$0")/.." || exit 1
+python3 tests/support/scripts_run.py
+runs=$?
+# Its own plants, each kind counted above zero.
+selftest=$(python3 tests/support/scripts_run.py --self-test)
+[ $? = 0 ] && [[ $(echo "$selftest" | tail -1) =~ plants:\ red\ [1-9][0-9]*,\ green\ [1-9][0-9]*$ ]] ||
+  { echo "$selftest"; echo "FAIL tests/support/scripts_run.py --self-test"; runs=1; }
 python3 - tests/all.sh .github/workflows/gate.yml tests/gate.sh <<'PY'
 import re, sys
 
@@ -83,3 +91,5 @@ for f in fails:
 print(f"gate-coverage: {len(suites)} suites of tests/all.sh, {len(set(selected) & set(suites))} run by the workflow, {len(excluded)} excluded; {len(set(lines) & set(suites))} lines of tests/gate.sh, {len(gate_excluded)} excluded; {len(fails)} failed")
 sys.exit(1 if fails else 0)
 PY
+suites=$?
+[ $runs = 0 ] && [ $suites = 0 ]

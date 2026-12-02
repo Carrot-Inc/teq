@@ -270,6 +270,7 @@ machine=(
   "fix ./teq interp tests/fix.scala"
   "fold ./tests/fold.sh"
   "planted ./tests/planted.sh"
+  "prop-scripts ./tests/prop-scripts.sh"
   "workers ./tests/workers.sh"
   "split-determinism ./tests/split-determinism.sh"
   "scala3-run tests/scala3/run.sh \${JOBS:+--jobs \$JOBS}"
@@ -298,6 +299,8 @@ machine=(
 # excluded: extension-members  its run (the cells' scalac batch, three legs, the twins, Scala.js's export cells) takes about
 #   ten minutes on an eight, past what one gate line may take; a part that turns its cells runs it in its lists, and a line
 #   comes when its seconds fit
+# excluded: release-actions  about eleven minutes, more than a shard's share; the GitHub gate runs it, a job of its own
+# excluded: release-scripts  about eleven minutes, more than a shard's share; the GitHub gate runs it, a job of its own
 # The suites the machines run as pieces (tests/support/pieces.sh), `<suite>:<n>`: each piece is a line of the plan
 # of its own, `<suite>.<k>/<n>`, the suite's command with `--piece <k>/<n>`, dealt by its own time in
 # tests/gate-times.txt (else the suite's divided by n, else 120), and the suite's row of the table merges the pieces'
@@ -306,6 +309,8 @@ machine=(
 pieced="lsp:4 jvm-watch:2 modules:2 split:2 gate-scripts:3"
 # pieces_of <suite>: its number of pieces, nothing for a suite run whole.
 pieces_of() { local spec; for spec in $pieced; do [ "${spec%%:*}" != "$1" ] || echo "${spec#*:}"; done; }
+# scripts-run: runs tests/gate-shard.sh on each shard's machine, shipped there in base64 and started as out/gate/shard.sh
+# scripts-run: runs tests/gate-compare.sh on each comparison machine, shipped there in base64 and started as out/compare/gate-compare.sh
 compare="budget runtime sentinel"
 local_lines="records no-caps tree-paths size instructions instructions-derive app-api-time memory asymptotics app-export app-export-accept app-api app-api-test app-workers app-chain app-cypress app-fix app-scalac"
 # The application's first commit with its rules under teq fix, which the app-fix line waits for in the pinned snapshot;

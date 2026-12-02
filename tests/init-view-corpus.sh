@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# A tool, run by hand: the view over corpora outside tests/init-view/programs (dotty's init warn directories), a
+#   measurement a part of the init view runs.
 # tests/init-view-corpus.sh <dir of programs> <name>: the view against scalac's InitDump over a corpus outside
 # tests/init-view/programs (dotty's tests/init/warn, tests/init-global/warn): each unit (a file, or the files of one
 # stem `x_1.scala`, `x_2.scala` compiled together) through tests/init-view/initdump.py (scalac 3.8.4 first, under

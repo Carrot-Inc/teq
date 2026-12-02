@@ -236,6 +236,7 @@ fi
 
 steps=()
 staging=
+# scripts-run: runs bench/cross-ship.sh through step, which runs its arguments as a command
 # step <name> <bound in s> <command...>: in the tree, its output into out/ship/<name>.log and here.
 step() {
   local name=$1 bound=$2 start status

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# A tool, run by hand: whether one exclusion's defect is repaired, run by the part that repairs it.
 # tests/prop-known.sh <name>: whether the defect that an exclusion of proptests/src/known.rs keeps
 # out of the generators is repaired, and the case that retires the exclusion.
 #

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# A tool, run by hand: a measurement of the capture's completeness over the corpora, run by a part that changes the
+#   capture; tests/tasty.sh runs its two refusals.
 # The capture's completeness census over the test corpora: every
 # program of tests/cases and tests/split built in the product mode, a Scala.js module's check
 # build (`teq compiler check --products`) or, for a program that asks for the JVM target, the JVM

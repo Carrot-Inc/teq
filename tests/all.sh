@@ -197,6 +197,9 @@ suite tree-paths    ./tests/tree-paths.sh
 # Outside the groups the gate runs: it needs the crates of proptests/ fetched once, and skips
 # without them.
 suite prop          ./tests/prop.sh
+suite prop-scripts  ./tests/prop-scripts.sh
+suite release-actions ./tests/release-actions.sh
+suite release-scripts ./tests/release-scripts.sh
 for name in $only; do
   if [[ " ${seen[*]} " != *" $name "* ]]; then
     status=1

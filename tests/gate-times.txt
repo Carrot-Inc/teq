@@ -263,6 +263,11 @@ scala3-run 12
 # measured: scala3-run on sixteen CPUs, in the gates of 25 Nov that preceded these rows
 scala3-run@16 11
 planted 1
+# measured: prop-scripts (tests/prop-scripts.sh, the campaign's own decisions, no campaign) under a second on the agent
+# host's sixteen CPUs (1 Dec), rounded up on both kinds; kept off the kind guest (-1) until a gate measures it there
+prop-scripts 1
+prop-scripts@16 1
+prop-scripts@guest -1
 # estimated: planted on sixteen CPUs, from its 1 s on eight by every measured line's ratio 0.89 (17 lines)
 planted@16 1
 scala3-interp 52

@@ -97,7 +97,7 @@ jobs:
       matrix:
         include:
           - group: core
-            suites: cases cases-threads for-map-inline eval-order errors parser interop interop-jvm dce size split fold
+            suites: cases cases-threads for-map-inline eval-order errors parser interop interop-jvm dce size split fold prop-scripts
             minutes: 35
             jars: true
             scala3: true
@@ -272,6 +272,18 @@ jobs:
             minutes: 45
             jars: true
             rust: true
+          # The release workflows' checks and the release scripts' decisions, each about eleven minutes (one at a time
+          # on a quiet machine, 1 Dec): two jobs, neither the run's longest; each reads the repository's history, so
+          # its first step fails by name where the checkout holds no .git. Their minutes are read on the first run on
+          # dev after they join, and one that ends later than the run's longest is split or slimmed.
+          - group: release-actions
+            suites: release-actions
+            minutes: 25
+            git: true
+          - group: release-scripts
+            suites: release-scripts
+            minutes: 25
+            git: true
           # The native target's C compiled by the pinned zig and run: the IDNA library against GNU libidn2's answers,
           # and executables built from Scala Native's NIR against scalac's outputs.
           - group: native
@@ -289,6 +301,12 @@ jobs:
           name: teq
           path: target/release
       - run: chmod +x target/release/teq
+      # A suite that reads the repository's history (release-actions, release-scripts) fails here by name in a
+      # checkout without .git, rather than by its many checks of a tree it cannot read.
+      - if: matrix.git
+        run: |
+          git rev-parse --git-dir > /dev/null 2>&1 || { echo "::error::${{ matrix.group }} needs the repository's .git, and this checkout holds none"; exit 1; }
+          echo "git: $(git rev-parse --short HEAD), $(git rev-list --count HEAD) commits"
       # The driver's self-test needs en_US.UTF-8 among the locales (tests/gate-scripts.sh tests the settings' digit
       # classes under it, and fails naming the locale where `locale -a` lacks it): the image's own locale-gen makes it
       # where it is absent, and the step fails if it is still absent after.

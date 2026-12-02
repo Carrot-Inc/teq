@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# A tool, run by hand: it records scalac's own builds for tests/modules.sh's split-differs lists, run by the part that
+#   changes a case's; it tests nothing.
 # tests/modules-scalac-split.sh <case>...: scalac 3.8.4's own two builds of each tests/modules case, the whole build
 # (every module's sources at once) and the split one (each module over its upstream modules' classes, as a
 # multi-module build compiles it), on the JVM and on Scala.js 1.22.0, and what they differ in. A class the build over
