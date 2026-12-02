@@ -299,12 +299,15 @@ planted 1
 prop-scripts 0
 prop-scripts@16 1
 prop-scripts@guest -1
-# estimated: products-modules and products-cases (tests/products-unique.sh over tests/modules' 642 case directories
-# and tests/cases' 424, each built at 1 and 8 workers three times), their seconds on the agent host's sixteen CPUs at a
-# host load of 16 to 18 (2 Dec), taken for every kind until the next gate's --record
-products-modules 215
-products-modules@16 215
+# measured: products-modules (./tests/products-unique.sh --modules, the gate's own command), alone on a pool machine of
+# eight CPUs, stack ninety's head 481da857fc in a tree with no repository, master db20974a8's release as TEQ (2 Dec):
+# 115 s; on the kind guest, its run at eighty-nine's gate, alone on its guest
+products-modules 115
 products-modules@guest 549
+# estimated: products-modules on sixteen and products-cases (tests/products-unique.sh over tests/modules' 642 case
+# directories and tests/cases' 424, each built at 1 and 8 workers three times), their seconds on the agent host's
+# sixteen CPUs at a host load of 16 to 18 (2 Dec), taken for every kind until the next gate's --record
+products-modules@16 215
 products-cases 178
 products-cases@16 178
 products-cases@guest 191
