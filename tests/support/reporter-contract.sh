@@ -10,12 +10,15 @@ case ${1:-} in
 esac
 . "$(dirname "$0")/recorded-table.sh"
 cd "$here/../.."
-export TMPDIR=$out TEQ_CACHE_DIR=$out/cache LC_ALL=C
+# The jars before TMPDIR moves into the run directory: a built jar lives under TMPDIR's scratch of the checkout, where
+# the gate's jars job hands it on (bench/actions/jars.sh), so that --check runs no scalac and reaches no network.
 . tests/support/jars.sh
-export RC_TEQ=$base
 RC_LIBRARY=$(jar_of scala-library)
-export RC_LIBRARY
+RC_SEPARATE=$(jar_of reportercontract-lib)
 [[ -f $RC_LIBRARY ]] || { echo "reporter-contract: missing $RC_LIBRARY" >&2; exit 2; }
+[[ -f $RC_SEPARATE ]] || { echo "reporter-contract: the separate library was not built: $RC_SEPARATE" >&2; exit 2; }
+export RC_TEQ=$base RC_LIBRARY RC_SEPARATE
+export TMPDIR=$out TEQ_CACHE_DIR=$out/cache LC_ALL=C
 table_judge selftest
 python3 -B tests/support/reporter_ledgers.py --check
 table_judge "$table_mode"

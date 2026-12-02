@@ -13,7 +13,8 @@ of which the cells must turn red. dotty's lines below are `compiler/src/dotty/to
 flags, whether it builds over the separate library, its source (eight cases are programs of `tests/errors`, named by
 path and not copied) and its shape. `library/M.scala` is the separate library (a macro reporting a warning, two infos
 and an error at one place; a macro reporting two errors; a macro that aborts; a deprecated definition; an inline
-error), compiled by scalac 3.8.4 before its clients, as the read compiled it.
+error), compiled by scalac 3.8.4 before its clients, as the read compiled it: tests/support/jars.sh builds it into a jar
+(`reportercontract-lib`), which the gate's jars job builds and hands on, so that --check runs no scalac.
 
 ## The record and its key (tests/support/reporter_contract.py)
 
@@ -30,7 +31,7 @@ disagreement (a reporter that keeps the file and prints nothing) is red by that 
 and `teq-8` are this compiler's at one worker and at eight forced workers, judged against `scalac`. A scalac record names the
 digest of its whole REFERENCE INVOCATION (scalac's version, the mode, every option, the sources, the separate
 library's identity): --check refuses a record whose invocation changed. Before any record is published, --record
-builds the separate library and requires its classes and pickle, records two CONTROL programs (one scalac must
+requires the separate library's classes and pickle in its jar, records two CONTROL programs (one scalac must
 refuse, one it must warn of) and reads each back as such, requires a record for every case whose claim
 (`cases.tsv`) expects diagnostics to hold some, holds the RECORDER's control (case 29 with
 -Yshow-suppressed-errors: warning, info, error, info, as captures made another way show it), and runs the mutation

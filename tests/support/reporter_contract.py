@@ -27,6 +27,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -210,15 +211,13 @@ def run(args, cwd, env=None):
     return p.returncode, p.stdout, ""
 
 
-def scala_cli(work, files, flags, library, suppressed, out=None):
+def scala_cli(work, files, flags, library, suppressed):
     args = ["scala-cli", "compile", "-S", "3.8.4", "--server=false", "--jvm", "system", "-q", "--color", "never",
             "--workspace", str(work / "ws"), *map(str, files), *flags]
     if library:
         args += ["--classpath", str(library)]
     if suppressed:
         args += ["--scalac-option", "-Yshow-suppressed-errors"]
-    if out:
-        args += ["-d", str(out)]
     return run(args, work)
 
 
@@ -244,16 +243,16 @@ def without_sources(obs):
 
 
 def build_library(root):
-    """The separate library (library/M.scala), compiled by scalac 3.8.4 before its clients, as the reader's was."""
-    lib = root / "library" / "classes"
-    if not lib.is_dir():
-        work = root / "library"
-        work.mkdir(parents=True, exist_ok=True)
-        code, out, err = scala_cli(work, [FIXTURES / "library" / "M.scala"], [], None, False, out=lib)
-        if code != 0:
-            raise ValueError(f"library: scalac exit {code}: {(out + err)[-400:]}")
+    """The separate library (library/M.scala), compiled by scalac 3.8.4 before its clients, as the reader's was: the
+    jar tests/support/jars.sh builds of it (`reportercontract-lib`, RC_SEPARATE), which the gate's jars job builds
+    and hands on, so that --check runs no scalac."""
+    lib = Path(os.environ["RC_SEPARATE"])
     # The library is what its clients read: its classes and its pickles, or no record is made over it.
-    built = {p.name for p in (lib / "reporterprobe").glob("*")} if (lib / "reporterprobe").is_dir() else set()
+    try:
+        with zipfile.ZipFile(lib) as z:
+            built = {n.rsplit("/", 1)[-1] for n in z.namelist() if n.startswith("reporterprobe/")}
+    except (OSError, zipfile.BadZipFile) as e:
+        raise ValueError(f"library: no jar at {lib}: {e}")
     if not {"M.class", "M$.class", "M.tasty"} <= built:
         raise ValueError(f"library: scalac built no library (found {sorted(built)})")
     return lib
