@@ -33,14 +33,32 @@ kinds = collections.Counter(e["kind"] for e in edges)
 largest = sorted((int(c["size"]) for c in sccs), reverse=True)
 
 
-def git_lines(pattern):
-    out = subprocess.run(["git", "-C", teq, "grep", "-n", "-F", pattern, "--", "src/typer"], capture_output=True,
-                         text=True).stdout.split("\n")
-    return [re.sub(r":(\d+):.*", r":\1", l) for l in out if l]
+def typer_files():
+    """The tree's src/typer files: git's listing where the tree is a checkout, else the files themselves (a tree taken
+    out by `git archive` holds the tracked files alone)."""
+    r = subprocess.run(["git", "-C", teq, "ls-files", "--", "src/typer"], capture_output=True, text=True)
+    if r.returncode == 0 and r.stdout.strip():
+        return sorted(l for l in r.stdout.split("\n") if l.endswith(".rs"))
+    root = os.path.join(teq, "src/typer")
+    return sorted(os.path.relpath(os.path.join(dp, f), teq) for dp, _, fs in os.walk(root) for f in fs if f.endswith(".rs"))
 
 
-same = git_lines(".is_same(")
-same_type = git_lines(".is_same_type(")
+TYPER = typer_files()
+
+
+def call_lines(pattern):
+    out = []
+    for f in TYPER:
+        for i, line in enumerate(open(os.path.join(teq, f), encoding="utf-8"), 1):
+            if pattern in line:
+                out.append(f"{f}:{i}")
+    if not out:
+        sys.exit(f"units_md: no line of {teq}'s src/typer holds {pattern!r}: the tree's typer was not read")
+    return out
+
+
+same = call_lines(".is_same(")
+same_type = call_lines(".is_same_type(")
 o = []
 w = o.append
 w("# Landing units of dotty 3.8.4's constraint handling (computed)")
@@ -84,6 +102,28 @@ w("")
 w("So no group of the four separates the comparer from the insertion: ConstraintHandling's insertion asks the "
   "relation (`isSub` for satisfiability, CH 350; `legalBound`'s polarity, CH 277-295; the joins and meets of "
   "`addOneBound`, CH 322-333) and the relation inserts (`addConstraint` from the parameter arms, TC 463, 645).")
+w("")
+w("## U1's landing: what is prepared ahead and what is the switch (landing.tsv)")
+w("")
+w("U1 lands whole: what can be prepared lands ahead as parts that change no behaviour, each "
+  "proved by equality with master, and the switch of the core cycle is one landing with the suite's cells. "
+  "`landing.py` places each of U1's definitions by the map's facts alone (its docstring gives the rules): its position "
+  "against the core cycle (`cycle`, `reaches` it from outside, `below` it), the store class it belongs to, and the "
+  "programme rows its lines fall in with teq's implementation of each (rust-map.tsv). An abstract declaration takes its "
+  "implementations' position. A position is no claim of equality: a definition lands ahead only with its equality "
+  "proof, and `ahead by position` lands ahead only where teq has a counterpart for it to replace; where teq has none it "
+  "lands with its first caller. The status of each definition's counterpart (the same fact; another form, named; "
+  "absent) is owed per definition, in the same form as the boundary rows'.")
+w("")
+landing_log = open(os.path.join(d, "landing.log")).read() if os.path.exists(os.path.join(d, "landing.log")) else ""
+for line in landing_log.splitlines():
+    w(f"- {line.strip()}")
+w("")
+w("The controls the programme names: `TyperState.commit` and `TyperState.mergeConstraintWith` are in the cycle and land "
+  "`interface ahead` (the typer state's commit and merge as an interface, their merge's semantics at the switch), as "
+  "does `Contexts.withFreshTyperState`; the constraint's representation (`Constraint`, `OrderingConstraint`, "
+  "`GadtConstraint`) is `ahead by position` except where its definitions reach the cycle (`OrderingConstraint.replace` "
+  "through `validBoundsFor`'s `lub`, among others), which land `interface ahead`.")
 w("")
 w("## The read's stage table against the graph")
 w("")

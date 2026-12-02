@@ -18,8 +18,12 @@ It writes `nodes.tsv`, `edges.tsv`, `boundaries.tsv`, `ambiguous.tsv`, `closure.
   it, `}` `)` `end` `else` `catch` `.` and the like, belongs to it). A `def` nested in a `def` is its own node:
   `TypeComparer.recur.secondTry.compareTypeParamRef@455` is the node of `compareTypeParamRef` at line 455, nested in
   `secondTry`, nested in `recur`, a member of class `TypeComparer` (an object's name ends in `$`).
-- A def's parameters and its first value clause's arity come from its header; its local vals, lambda parameters and
-  case binders shadow a definition of the same name.
+- A def's parameters and its first value clause's arity come from its header, read whole: its clauses to their
+  closing brackets (a parameter's default value is inside them), then its result type to the `=` or `{` that begins
+  a body. A header that reaches, at the clauses' depth, a line beginning another definition or the end of the class
+  body has no body: the def is abstract (`nodes.tsv`'s `abstract`). Its local vals, lambda parameters and case
+  binders shadow a definition of the same name.
+- A class's self type (`this: ConstraintHandling =>`, its body's first statement) is read with the class.
 
 ## The universe (the nodes)
 
@@ -50,8 +54,11 @@ Each edge is `caller callee caller_file caller_line kind how`. A reference resol
    the same receiver, with the selection's receiver rules (TyperState 186, `targetState.constraint = constraint`, is
    `constraint_=`, 65-70); a var with no setter's definition is a field write and calls nothing.
 3. Lexical: the enclosing defs' nested definitions, then the enclosing classes' members and their parents' (the parsed
-   class headers with the hand-read parents of `extract.py`'s `PARENTS` merged: one hierarchy), then the members of
-   an object the file imports with `.*` or `.{...}`.
+   class headers with the hand-read parents of `extract.py`'s `PARENTS` merged: one hierarchy) together with the
+   members of the class's self type and its parents (dotty's `this.type & SelfType`: GadtState's body names
+   ConstraintHandling's members, GadtConstraint 169, 226, 265), then the members of an object the file imports with
+   `.*` or `.{...}`. The self type is no parent: a class's definitions override nothing of it, and dispatch never reads
+   it. `this.` selects through the self type the same way.
 4. Selection `r.f` and infix `a f b`, in order: `this.` (the class's lineage); a receiver read by its form (`ctx.` and
    `xCtx.` a Context, `typerState.` a TyperState, `constraint.` a Constraint, `gadt.` a GadtConstraint, `gadtState.`
    a GadtState, `comparing(_.` and `explained(_.` a TypeComparer, `TypeComparer.` its object, and the rest of
@@ -69,8 +76,12 @@ Each edge is `caller callee caller_file caller_line kind how`. A reference resol
 Overloads are told apart by the call's argument count where it fits on the line (`-overload`, "overload by arity").
 Dispatch: a definition reached reaches each override of it in a universe subclass (kind `dispatch-override`, or
 `dispatch-abstract` for an abstract member's implementations): an `override`, or any definition of an abstract
-member, with the same parameter type; an overload of another parameter type is no override (`TypeBounds.&(TypeBounds)`
-is reached only from the three sites where both operands are bounds).
+member, with the same count of parameters (a default an override drops does not change it: OrderingConstraint 669
+overrides Constraint 109) and the same parameter type; an overload of another parameter type is no override
+(`TypeBounds.&(TypeBounds)` is reached only from the three sites where both operands are bounds). The relation of
+every abstract declaration of the universe to its implementations is written whole, whether or not a call reaches it
+(`implementations.tsv`, `-` where none is found: an anonymous class's member, `new C { def m = ... }`, is not read as
+an implementation; such a declaration is counted in forms.tsv and placed unresolved).
 
 - N (nested): a definition nested in a node that no reference names (a method of a local or anonymous class the node
   makes, `new TypeMap { def apply ... }`) is reached from its encloser.
@@ -94,6 +105,18 @@ is reached only from the three sites where both operands are bounds).
   flag with the writers it governs; M2, components holding members of one store class land together (Constraint with
   OrderingConstraint; TyperState; GadtConstraint with GadtState and ProperGadtState), one representation; M3, units
   that call each other after M1 and M2 land together, until the graph of units is acyclic.
+
+## U1's landing and the map's check (landing.py, check.py)
+
+- landing.py places each of U1's definitions by its position against the core cycle (U1's largest component):
+  `cycle`, `reaches` it, `below` it, or `unresolved` (an abstract declaration with no implementation in
+  implementations.tsv, placed at the switch, never ahead). Its docstring states the landing classes. A member of the
+  core component placed anywhere but `cycle` fails the run.
+- check.py ends run.sh: a core member not `cycle`; an abstract declaration without an implementation placed ahead; a
+  call of an abstract declaration whose site does not reach each of its implementations; the calls through
+  GadtState's self type missing or their callers placed below the core. Its self-test, run first, plants one fault of
+  each class (Constraint.replace's dispatch edges deleted among them) on a copy and requires each red and the copy
+  unplanted green.
 
 ## The owners of the rest (units.py, rule O; owned-outside.tsv)
 
@@ -132,3 +155,8 @@ named, never guessed. Besides the counted forms, two are invisible to a reading 
 - A class-level `val`'s initialiser is a node only inside a named entry range (U2).
 - A def whose body begins on the next line at the def's own indentation keeps that line as its body (dotty's
   `def f(...) =` over `trace(...):`, Inferencing 713-714 and ProtoTypes 86-87, the two places in the universe's files).
+- A KNOWN LIMIT, COUNTED: a member of an anonymous class instance (`new C { def m = ... }`) is not read as an
+  implementation of C's abstract member. Three declarations have no other implementation and are written
+  `unresolved` (implementations.tsv `-`), placed at the switch, never ahead: OrderingConstraint's `ConstraintLens`
+  `entries`, `updateEntries` and `initial` (49-51), implemented by the instances `boundsLens`, `lowerLens` and
+  `upperLens` (101-122). forms.tsv counts them; check.py fails when any other declaration is unresolved.

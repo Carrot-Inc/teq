@@ -1,8 +1,8 @@
-127 definitions outside the closure owned by rule O; 125 neither enclosed nor called by the closure
-225 units from 506 components; merges: M1 GADTused x1, M1 addConstraintInvocations x1, M1 approx x1, M1 canWidenAbstract x1, M1 caseLambda x4, M1 comparedTypeLambdas x3, M1 errorNotes x1, M1 frozenConstraint x4, M1 myNecessaryConstraintsOnly x1, M1 myTrustBounds x1, M1 state x4, M1 trustBounds x1, M2 GADT constraint x39, M2 constraint x140, M2 typer state x26, M3 a cycle of units x53
-largest: U1 with 533 definitions; sizes [533, 16, 7, 4, 4, 3, 3, 2]
-  cut the type layer's forwarders and operations (rule P nodes and core/Types.scala, TypeOps, TypeApplications): 44 taken out, largest component left [160, 6, 5, 2, 2]
-  cut the prototypes' matching and argument typing (ProtoTypes' isMatchedBy, typedArgs, isCompatible): 5 taken out, largest component left [235, 2, 2, 2, 2]
-  cut match type reduction (MatchType.reduced, MatchReducer): 16 taken out, largest component left [184, 11, 6, 3, 2]
-  cut the typer state's commit and merge (TyperState.commit, mergeConstraintWith, Contexts.withFreshTyperState): 3 taken out, largest component left [244, 2, 2, 2, 2]
-  all four cuts together: 64 taken out, largest component left [148, 6, 5, 2, 2]
+135 definitions outside the closure owned by rule O; 115 neither enclosed nor called by the closure
+221 units from 506 components; merges: M1 GADTused x1, M1 addConstraintInvocations x1, M1 approx x1, M1 canWidenAbstract x1, M1 caseLambda x4, M1 comparedTypeLambdas x3, M1 errorNotes x1, M1 frozenConstraint x4, M1 myNecessaryConstraintsOnly x1, M1 myTrustBounds x1, M1 state x4, M1 trustBounds x1, M2 GADT constraint x40, M2 constraint x140, M2 typer state x26, M3 a cycle of units x56
+largest: U1 with 558 definitions; sizes [558, 7, 4, 4, 3, 3, 2, 2]
+  cut the type layer's forwarders and operations (rule P nodes and core/Types.scala, TypeOps, TypeApplications): 47 taken out, largest component left [191, 6, 2, 2, 2]
+  cut the prototypes' matching and argument typing (ProtoTypes' isMatchedBy, typedArgs, isCompatible): 8 taken out, largest component left [235, 5, 4, 4, 3]
+  cut match type reduction (MatchType.reduced, MatchReducer): 16 taken out, largest component left [239, 6, 2, 2, 2]
+  cut the typer state's commit and merge (TyperState.commit, mergeConstraintWith, Contexts.withFreshTyperState): 3 taken out, largest component left [266, 2, 2, 2, 2]
+  all four cuts together: 70 taken out, largest component left [146, 6, 5, 5, 4]

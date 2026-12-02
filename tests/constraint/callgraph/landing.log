@@ -1,0 +1,7 @@
+U1: 558 definitions; the core cycle K264 holds 269
+  by position: below 273, cycle 272, reaches 10, unresolved 3
+  by landing: ahead by position 273, switch 259, interface ahead 26
+  ahead by position: core/OrderingConstraint.scala 97; core/Constraint.scala 37; core/TypeComparer.scala 35; core/GadtConstraint.scala 34; core/TyperState.scala 26; core/ConstraintHandling.scala 17; core/Types.scala 14; typer/ProtoTypes.scala 5; core/Contexts.scala 4; core/Definitions.scala 1; core/TypeApplications.scala 1; core/TypeOps.scala 1; typer/Typer.scala 1
+  interface ahead: core/GadtConstraint.scala 15; core/OrderingConstraint.scala 5; core/Constraint.scala 3; core/TyperState.scala 2; core/Contexts.scala 1
+  switch: core/TypeComparer.scala 154; typer/ProtoTypes.scala 32; core/ConstraintHandling.scala 30; core/Types.scala 30; typer/Inferencing.scala 8; core/OrderingConstraint.scala 3; core/Denotations.scala 1; core/TypeOps.scala 1
+  with a programme row: 146; without: 412

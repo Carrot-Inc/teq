@@ -82,3 +82,6 @@ typer/Implicits.scala	347	ref	-	cand.ref: an ImplicitRef's field (TermRef), no c
 typer/Implicits.scala	349	ref	-	cand.ref: an ImplicitRef's field (TermRef), no call
 typer/Implicits.scala	353	ref	-	cand.ref: an ImplicitRef's field (TermRef), no call
 typer/Implicits.scala	357	ref	-	cand.ref: an ImplicitRef's field (TermRef), no call
+core/GadtConstraint.scala	145	foldOver	Types$.TypeAccumulator.foldOver@6947	the receiver is `theAcc` (declared `TypeAccumulator[Boolean] | Null`, 141) or a new `ContainsNoInternalTypesAccumulator`, which extends `TypeAccumulator[Boolean]` (148): a type accumulator, never a tree one
+core/GadtConstraint.scala	183	addToConstraint	GadtState.addToConstraint@184	the argument `sym :: Nil` is a `List[Symbol]`: the overload of 184 (`params: List[Symbol]`); 183 (`sym: Symbol`) and the self type's (`tl: TypeLambda, tvars: List[TypeVar]`, ConstraintHandling 789) are not called
+core/GadtConstraint.scala	265	approximation	ConstraintHandling.approximation@576	the argument `gadt.tvarOrError(sym).origin` is a `TypeParamRef` (`TypeVar.origin`): the self type's overload (`param: TypeParamRef`, ConstraintHandling 576), not the class's own (`sym: Symbol`, 264)

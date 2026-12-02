@@ -35,12 +35,12 @@ row	node	file	line	unit
 2	ConstraintHandling.addOneBound.sanitize@300	core/ConstraintHandling.scala	300	U14
 2	ConstraintHandling.addOneBound.tryReplace@337	core/ConstraintHandling.scala	337	U1
 3	ConstraintHandling.addLess@405	core/ConstraintHandling.scala	405	U1
-3	ConstraintHandling.addLess.description@406	core/ConstraintHandling.scala	406	U25
-3	ConstraintHandling.location@423	core/ConstraintHandling.scala	423	U80
+3	ConstraintHandling.addLess.description@406	core/ConstraintHandling.scala	406	U21
+3	ConstraintHandling.location@423	core/ConstraintHandling.scala	423	U76
 3	ConstraintHandling.unify@432	core/ConstraintHandling.scala	432	U1
 3	OrderingConstraint.order@588	core/OrderingConstraint.scala	588	U1
 4	Types$.TypeVar.setPermanentInst@5070	core/Types.scala	5070	U1
-4	Types$.TypeVar.resetInst@5078	core/Types.scala	5078	U34
+4	Types$.TypeVar.resetInst@5078	core/Types.scala	5078	U29
 4	Types$.TypeVar.nestingLevel@5107	core/Types.scala	5107	U1
 4	Types$.TypeVar.instanceOpt@5112	core/Types.scala	5112	U1
 4	Types$.TypeVar.isInstantiated@5116	core/Types.scala	5116	U1
@@ -55,7 +55,7 @@ row	node	file	line	unit
 6	MatchReducer.matchCases.matchLegacyPatMat.matches@3911	core/TypeComparer.scala	3911	U1
 6	MatchReducer.matchCases.matchLegacyPatMat.redux@3924	core/TypeComparer.scala	3924	U1
 7	ConstraintHandling.assumedTrue@818	core/ConstraintHandling.scala	818	U1
-7	Implicits$.ImplicitRefs.filterMatching.tryCandidate@256	typer/Implicits.scala	256	U99
+7	Implicits$.ImplicitRefs.filterMatching.tryCandidate@256	typer/Implicits.scala	256	U94
 8	TypeComparer.rollbackConstraintsUnless@2188	core/TypeComparer.scala	2188	U1
 8	TypeComparer.isSameType@2463	core/TypeComparer.scala	2463	U1
 9	TypeComparer.recur.secondTry.compareTypeParamRef@455	core/TypeComparer.scala	455	U1
@@ -134,17 +134,17 @@ guard	TypeComparer.recur.restore@1622	core/TypeComparer.scala	1622	U1
 c-dropTransparentTraits	ConstraintHandling.dropTransparentTraits@599	core/ConstraintHandling.scala	599	U1
 c-dropTransparentTraits	ConstraintHandling.dropTransparentTraits.dropOneTransparentTrait@603	core/ConstraintHandling.scala	603	U1
 c-dropTransparentTraits	ConstraintHandling.dropTransparentTraits.recur@618	core/ConstraintHandling.scala	618	U1
-c-dropTransparentTraits	Applications.widenEnumCase@1689	typer/Applications.scala	1689	U75
-c-interpolateTypeVars	Inferencing.interpolateTypeVars@664	typer/Inferencing.scala	664	U134
-c-interpolateTypeVars	Inferencing.instantiateTypeVars@713	typer/Inferencing.scala	713	U133
-c-interpolateTypeVars	Inferencing.instantiateTypeVars.constraint@716	typer/Inferencing.scala	716	U126
-c-interpolateTypeVars	Inferencing.instantiateTypeVars.typeVarsIn@751	typer/Inferencing.scala	751	U133 (rule O)
-c-interpolateTypeVars	Inferencing.instantiateTypeVars.filterByDeps@757	typer/Inferencing.scala	757	U132
-c-interpolateTypeVars	Inferencing.instantiateTypeVars.filterByDeps.step@760	typer/Inferencing.scala	760	U131
-c-interpolateTypeVars	Inferencing.instantiateTypeVars.filterByDeps.step.aboveOK@762	typer/Inferencing.scala	762	U129
-c-interpolateTypeVars	Inferencing.instantiateTypeVars.filterByDeps.step.belowOK@763	typer/Inferencing.scala	763	U130
-c-interpolateTypeVars	Inferencing.instantiateTypeVars.doInstantiate@810	typer/Inferencing.scala	810	U128
-c-interpolateTypeVars	Inferencing.instantiateTypeVars.doInstantiate.tryInstantiate@813	typer/Inferencing.scala	813	U127
+c-dropTransparentTraits	Applications.widenEnumCase@1689	typer/Applications.scala	1689	U71
+c-interpolateTypeVars	Inferencing.interpolateTypeVars@664	typer/Inferencing.scala	664	U129
+c-interpolateTypeVars	Inferencing.instantiateTypeVars@713	typer/Inferencing.scala	713	U128
+c-interpolateTypeVars	Inferencing.instantiateTypeVars.constraint@716	typer/Inferencing.scala	716	U121
+c-interpolateTypeVars	Inferencing.instantiateTypeVars.typeVarsIn@751	typer/Inferencing.scala	751	U128 (rule O)
+c-interpolateTypeVars	Inferencing.instantiateTypeVars.filterByDeps@757	typer/Inferencing.scala	757	U127
+c-interpolateTypeVars	Inferencing.instantiateTypeVars.filterByDeps.step@760	typer/Inferencing.scala	760	U126
+c-interpolateTypeVars	Inferencing.instantiateTypeVars.filterByDeps.step.aboveOK@762	typer/Inferencing.scala	762	U124
+c-interpolateTypeVars	Inferencing.instantiateTypeVars.filterByDeps.step.belowOK@763	typer/Inferencing.scala	763	U125
+c-interpolateTypeVars	Inferencing.instantiateTypeVars.doInstantiate@810	typer/Inferencing.scala	810	U123
+c-interpolateTypeVars	Inferencing.instantiateTypeVars.doInstantiate.tryInstantiate@813	typer/Inferencing.scala	813	U122
 c-isFullyDefined	Inferencing$.isFullyDefined@30	typer/Inferencing.scala	30	U1
 c-isFullyDefined	Inferencing$.IsFullyDefinedAccumulator.improve@175	typer/Inferencing.scala	175	U1 (rule O)
 c-isFullyDefined	Inferencing$.IsFullyDefinedAccumulator.improve.apply@176	typer/Inferencing.scala	176	U1 (rule O)
@@ -156,37 +156,37 @@ c-isFullyDefined	Inferencing$.IsFullyDefinedAccumulator.process@258	typer/Infere
 c-isFullyDefined	Inferencing$.IsFullyDefinedAccumulator.process.maximize@260	typer/Inferencing.scala	260	U1
 c-isFullyDefined	Inferencing$.instDirection@435	typer/Inferencing.scala	435	U1
 c-isFullyDefined	Inferencing$.instDecision@451	typer/Inferencing.scala	451	U1
-c-instantiateSelected	Inferencing$.instantiateSelected@61	typer/Inferencing.scala	61	U43
-c-instantiateSelected	Inferencing$.instantiateSelected.appliesTo@65	typer/Inferencing.scala	65	U43 (rule O)
-c-instantiateSelected	ProtoTypes$.FunProto.typedArgs@508	typer/ProtoTypes.scala	508	U2
-c-instantiateSelected	Typer.adapt1.adaptNoArgsImplicitMethod@4504	typer/Typer.scala	4504	U192
-c-constrainResult	ProtoTypes$.Compatibility.constrainResult@86	typer/ProtoTypes.scala	86	U47
+c-instantiateSelected	Inferencing$.instantiateSelected@61	typer/Inferencing.scala	61	U1
+c-instantiateSelected	Inferencing$.instantiateSelected.appliesTo@65	typer/Inferencing.scala	65	U1 (rule O)
+c-instantiateSelected	ProtoTypes$.FunProto.typedArgs@508	typer/ProtoTypes.scala	508	U1
+c-instantiateSelected	Typer.adapt1.adaptNoArgsImplicitMethod@4504	typer/Typer.scala	4504	U188
+c-constrainResult	ProtoTypes$.Compatibility.constrainResult@86	typer/ProtoTypes.scala	86	U43
 c-wildApprox	ProtoTypes$.resultTypeApprox@899	typer/ProtoTypes.scala	899	U1
 c-wildApprox	ProtoTypes$.resultTypeApprox.replacement@901	typer/ProtoTypes.scala	901	U1
-c-wildApprox	ProtoTypes$.wildApprox.wildApproxBounds@1001	typer/ProtoTypes.scala	1001	U3
-c-wildApprox	ProtoTypes$.wildApprox.unconstrainedApprox@1004	typer/ProtoTypes.scala	1004	U3
-c-wildApprox	ProtoTypes$.wildApprox.approxPoly@1005	typer/ProtoTypes.scala	1005	U3
-c-wildApprox	Implicits.ImplicitSearch.wildProto@1287	typer/Implicits.scala	1287	U105
+c-wildApprox	ProtoTypes$.wildApprox.wildApproxBounds@1001	typer/ProtoTypes.scala	1001	U2
+c-wildApprox	ProtoTypes$.wildApprox.unconstrainedApprox@1004	typer/ProtoTypes.scala	1004	U2
+c-wildApprox	ProtoTypes$.wildApprox.approxPoly@1005	typer/ProtoTypes.scala	1005	U2
+c-wildApprox	Implicits.ImplicitSearch.wildProto@1287	typer/Implicits.scala	1287	U100
 c-widenInferred	ConstraintHandling.approximation@576	core/ConstraintHandling.scala	576	U1
 c-widenInferred	ConstraintHandling.dropTransparentTraits@599	core/ConstraintHandling.scala	599	U1
 c-widenInferred	ConstraintHandling.dropTransparentTraits.dropOneTransparentTrait@603	core/ConstraintHandling.scala	603	U1
 c-widenInferred	ConstraintHandling.dropTransparentTraits.recur@618	core/ConstraintHandling.scala	618	U1
-c-widenInferred	ConstraintHandling.widenIrreducible@643	core/ConstraintHandling.scala	643	U36
+c-widenInferred	ConstraintHandling.widenIrreducible@643	core/ConstraintHandling.scala	643	U31
 c-widenInferred	ConstraintHandling.widenInferred@673	core/ConstraintHandling.scala	673	U1
 c-widenInferred	ConstraintHandling.widenInferred.widenOr@674	core/ConstraintHandling.scala	674	U1
 c-widenInferred	ConstraintHandling.widenInferred.widenSingle@689	core/ConstraintHandling.scala	689	U1
-c-widenInferred	ConstraintHandling.hardenUnions@709	core/ConstraintHandling.scala	709	U35
+c-widenInferred	ConstraintHandling.hardenUnions@709	core/ConstraintHandling.scala	709	U30
 c-widenInferred	ConstraintHandling.instanceType@735	core/ConstraintHandling.scala	735	U1
 c-widenInferred	Types$.TypeVar.isPrecise@5159	core/Types.scala	5159	U1
 c-widenInferred	Types$.TypeVar.hasPreciseUpperBound@5162	core/Types.scala	5162	U1
 c-widenInferred	Types$.TypeVar.widenPolicy@5172	core/Types.scala	5172	U1
 c-widenInferred	OrderingConstraint.hardenTypeVars@759	core/OrderingConstraint.scala	759	U1
 c-widenInferred	OrderingConstraint.isHard@812	core/OrderingConstraint.scala	812	U1
-c-necessaryGadtConstraint	TypeComparer.necessaryGadtConstraint@2175	core/TypeComparer.scala	2175	U174
+c-necessaryGadtConstraint	TypeComparer.necessaryGadtConstraint@2175	core/TypeComparer.scala	2175	U170
 mr13	ProtoTypes$.constrained@804	typer/ProtoTypes.scala	804	U1
 mr13	ProtoTypes$.constrained.preciseConstrainedRefs@817	typer/ProtoTypes.scala	817	U1
 mr13	ProtoTypes$.constrained.newTypeVars@830	typer/ProtoTypes.scala	830	U1
-mr13	ProtoTypes$.constrained@846	typer/ProtoTypes.scala	846	U1
+mr13	ProtoTypes$.constrained@846	typer/ProtoTypes.scala	846	U152
 mr13	ConstraintHandling.inFrozenConstraint@482	core/ConstraintHandling.scala	482	U1
 mr13	ConstraintHandling.canConstrain@811	core/ConstraintHandling.scala	811	U1
 mr13	ConstraintHandling.assumedTrue@818	core/ConstraintHandling.scala	818	U1

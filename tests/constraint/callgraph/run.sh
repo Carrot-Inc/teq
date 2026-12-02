@@ -11,6 +11,9 @@ python3 -I -B "$here/extract.py" "$SCALA3" "$out"
 python3 -I -B "$here/closure.py" "$out" "$here/entries-spec.tsv"
 python3 -I -B "$here/units.py" "$out" | tee "$out/units.log"
 python3 -I -B "$here/rows.py" "$out" > "$out/rows-summary.txt"
+python3 -I -B "$here/landing.py" "$out" > "$out/landing.log"
+python3 -I -B "$here/check.py" --self-test "$out"
+python3 -I -B "$here/check.py" "$out"
 [ -z "${TEQ_TREE:-}" ] || python3 -I -B "$here/units_md.py" "$out" "$TEQ_TREE"
 open=$(($(wc -l < "$out/open-ambiguous.tsv") - 1))
 [ "$open" -eq 0 ] || { echo "run.sh: $open ambiguous references could change the closure (open-ambiguous.tsv)"; exit 1; }

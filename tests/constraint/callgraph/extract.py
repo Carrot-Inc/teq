@@ -282,17 +282,17 @@ def split_top(s):
 
 
 def header(stripped_lines, start):
-    """A def header's parameter names, its first value clause's arity range, and whether it is abstract."""
-    text = ""
-    for k in range(start, min(start + 14, len(stripped_lines))):
-        text += stripped_lines[k] + "\n"
-        if re.search(r"(?<![=!<>:])=(?![=>])|\{\s*$", stripped_lines[k]):
-            break
+    """A def header's parameter names, its first value clause's arity range, and whether it is abstract. The header is
+    read whole: its clauses to their closing brackets (a parameter's default value is inside them), then its result
+    type, to the `=` or `{` that begins a body; a line at the clauses' depth that begins another definition, or the end
+    of the class body, ends a header without one (an abstract declaration)."""
+    text = "\n".join(stripped_lines[start:min(start + 40, len(stripped_lines))]) + "\n"
     m = re.search(DEF_NAME, text)
     if not m:
         return set(), None, False
     i = m.end()
     names, arity, depth, clause, clauses = set(), None, 0, "", []
+    abstract = True
     while i < len(text):
         c = text[i]
         if c in "([":
@@ -305,14 +305,18 @@ def header(stripped_lines, start):
                 clauses.append(clause)
         elif depth:
             clause += c
-        elif c == "=" and text[i + 1:i + 2] != ">":
+        elif c == "=" and text[i + 1:i + 2] not in (">", "=") and text[i - 1:i] not in ("=", "!", "<", ">"):
+            abstract = False
             break
         elif c == "{":
+            abstract = False
             break
-        elif c == "\n" and i + 1 < len(text) and not text[i + 1:].strip():
-            break
+        elif c == "\n":
+            rest = text[i + 1:]
+            nxt = rest.split("\n", 1)[0]
+            if not rest.strip() or re.match(NEXT_MEMBER, nxt):
+                break
         i += 1
-    abstract = not (text[i:i + 1] in ("=", "{"))
     for cl in clauses:
         if cl.startswith("("):
             inner = cl[1:-1]
@@ -323,6 +327,16 @@ def header(stripped_lines, start):
                 defaults = sum(1 for p in parts if re.search(r"[^=<>!]=[^=>]", p))
                 arity = (len(parts) - defaults, len(parts))
     return names, arity, abstract
+
+
+# A class body's self type: `this: T =>` or `self: T with U =>`, its first statement.
+SELF_TYPE = re.compile(r"\s*(?:this|[a-z_][\w$]*)\s*:\s*([A-Z][\w$.]*(?:\[[^\]]*\])?(?:\s+with\s+[A-Z][\w$.]*(?:\[[^\]]*\])?)*)"
+                       r"\s*=>\s*$")
+
+# A line that begins another member or ends the enclosing body: a def header without `=` before it is abstract.
+NEXT_MEMBER = re.compile(r"\s*(?:$|\}|@|end\b|(?:(?:override|private|protected|final|inline|transparent|implicit|lazy|"
+                         r"abstract|sealed|case|open|erased|infix)(?:\[[^\]]*\])?\s+)*(?:def|val|var|type|class|trait|"
+                         r"object|enum|given|import|export)\b)")
 
 
 def class_parents(stripped_lines, start):
@@ -603,10 +617,39 @@ def main():
                 supers[e.name].update(e.supers)
     for k, v in PARENTS.items():
         supers[k].update(v)
+    # A class's self type (`this: ConstraintHandling =>` as its body's first statement): its members are in scope in the
+    # class's body, as dotty types a bare name through the self type's members (GadtConstraint 169, 226, 265). It is no
+    # parent: the class's definitions override nothing of it, so it joins the lookup of a bare name alone, never the
+    # lineage that dispatch and overriding read.
+    selfs = collections.defaultdict(list)
+    for f, (ents, stripped) in parsed.items():
+        for e in ents:
+            if e.kind not in ("class", "trait", "object", "enum"):
+                continue
+            for j in range(e.line, min(e.line + 12, len(stripped))):
+                t = stripped[j]
+                sm = SELF_TYPE.match(t)
+                if sm:
+                    selfs[e.name].extend(re.split(r"\s+with\s+", sm.group(1).strip()))
+                    break
+                if t.strip() and not re.match(r"\s*$", t) and re.match(NEXT_MEMBER, t) and t.strip() not in ("", "}"):
+                    break
     subs = collections.defaultdict(set)
     for k, v in supers.items():
         for p_ in v:
             subs[p_].add(k)
+
+    def self_members(cls_name, name):
+        """The members named `name` of `cls_name`'s self types and their parents, nearest first."""
+        out = []
+        for st in selfs.get(cls_name, ()):
+            for cname in lineage(re.match(r"[\w$.]+", st).group(0).split(".")[-1]):
+                ms = [c for c in by_name.get(name, []) if c.is_member() and c.parent.name == cname
+                      and c.parent.kind != "object"]
+                if ms:
+                    out.extend(m for m in ms if m not in out)
+                    break
+        return out
 
     def class_simple(c):
         return c.name if c is not None else ""
@@ -649,9 +692,13 @@ def main():
         return res
 
     def same_params(a, b):
-        """An override keeps the parameter types; an overload of another parameter type is no override."""
+        """An override keeps the parameter types; an overload of another parameter type is no override. The count of
+        parameters decides, not of those without a default: an override may drop a default it inherits
+        (OrderingConstraint.addLess 669 overrides Constraint.addLess 109, whose `direction` has one)."""
         ta, tb = list(a.ptypes.values()), list(b.ptypes.values())
-        return a.arity == b.arity and (not ta or not tb or ta[0].split("[")[0] == tb[0].split("[")[0])
+        na = a.arity[1] if a.arity else None
+        nb = b.arity[1] if b.arity else None
+        return na == nb and (not ta or not tb or ta[0].split("[")[0] == tb[0].split("[")[0])
 
     RECEIVERS = [
         (r"(?<![.\w])(?:ctx|\w*Ctx|outer|ctx\.outer)\s*\.\s*$", ["Context"]),
@@ -802,11 +849,19 @@ def main():
                     if p is not e and (name in p.params or name in p.locals):
                         return None
                 else:
+                    # The members of `this` in the body: the class's own and inherited ones, and its self type's
+                    # (dotty's `this.type & SelfType`): one set, from which the arity rule below picks an overload.
+                    via_self = self_members(p.name, name)
                     for cname in lineage(p.name):
                         ms = [c for c in by_name.get(name, []) if c.is_member() and c.parent.name == cname
                               and (c.parent is p if cname == p.name else c.parent.kind != "object")]
                         if ms:
-                            return ms, "lexical", ("member" if cname == p.name else f"inherited from {cname}")
+                            how = "member" if cname == p.name else f"inherited from {cname}"
+                            if via_self:
+                                return ms + via_self, "lexical", how + "; with the self type's of the name"
+                            return ms, "lexical", how
+                    if via_self:
+                        return via_self, "lexical", "through the self type " + ",".join(selfs[p.name])
                     if any(c.name == name and c.kind in ("val", "var") for c in p.children):
                         return None
                 p = p.parent
@@ -824,6 +879,11 @@ def main():
                     ms = [c for c in cands if c.parent.name == cname]
                     if ms:
                         return ms, "selection", "this"
+                for st in selfs.get(e.owner_class().name, ()):
+                    for cname in lineage(re.match(r"[\w$.]+", st).group(0).split(".")[-1]):
+                        ms = [c for c in cands if c.parent.name == cname]
+                        if ms:
+                            return ms, "selection", f"this, through the self type {st}"
             for rx, classes, only in RECEIVERS:
                 if (only is None or only == e.path) and rx.search(before):
                     within = set()
@@ -1073,6 +1133,20 @@ def main():
         for i, e in sorted(universe.items(), key=lambda kv: (kv[1].path, kv[1].line)):
             fh.write(f"{i}\t{e.path}\t{e.line}\t{e.end}\t{e.rule}\t{''.join(sorted(e.touch)) or '-'}\t"
                      f"{'yes' if e.abstract else 'no'}\t{','.join(sorted(getattr(e, 'vars', ()))) or '-'}\n")
+    # Every abstract declaration of the universe with its implementations, whether or not a call reaches it: the
+    # relation dispatch reads (`overriders`), written whole so that a reader never infers it from the calls alone.
+    # `-`: none found in the universe (the reader places such a declaration as unresolved, never ahead).
+    with open(os.path.join(out, "implementations.tsv"), "w") as fh:
+        fh.write("declaration\tfile\tline\timplementations\n")
+        for i, e in sorted(universe.items(), key=lambda kv: (kv[1].path, kv[1].line)):
+            if not e.abstract:
+                continue
+            impl = sorted(c.ident() for c in overriders(e, by_name))
+            if not impl:
+                form("an abstract declaration with no implementation among the universe's classes (an anonymous "
+                     "class's member, `new C { def m = ... }`, is not read as one): written unresolved, placed at the "
+                     "switch, never ahead", e.path, e.line, e.ident(), "unresolved")
+            fh.write(f"{i}\t{e.path}\t{e.line}\t{','.join(impl) or '-'}\n")
     def contract_class(path):
         for prefix, label in BOUNDARY_CLASSES:
             if path.startswith(prefix):

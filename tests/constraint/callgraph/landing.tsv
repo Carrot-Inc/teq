@@ -1,0 +1,559 @@
+node	file	line	component	position	implementations	store	landing	rows	teq (rust-map.tsv)
+Constraint.contains@22	core/Constraint.scala	22	K22	below	OrderingConstraint.contains@194	constraint	ahead by position	-	-
+Constraint.contains@25	core/Constraint.scala	25	K23	below	OrderingConstraint.contains@196	constraint	ahead by position	-	-
+Constraint.contains@28	core/Constraint.scala	28	K24	below	OrderingConstraint.contains@201	constraint	ahead by position	-	-
+Constraint.entry@33	core/Constraint.scala	33	K47	below	OrderingConstraint.entry@186	constraint	ahead by position	-	-
+Constraint.typeVarOfParam@38	core/Constraint.scala	38	K2	below	OrderingConstraint.typeVarOfParam@248	constraint	ahead by position	-	-
+Constraint.isLess@41	core/Constraint.scala	41	K87	below	OrderingConstraint.isLess@242	constraint	ahead by position	-	-
+Constraint.lower@44	core/Constraint.scala	44	K48	below	OrderingConstraint.lower@210	constraint	ahead by position	-	-
+Constraint.upper@47	core/Constraint.scala	47	K15	below	OrderingConstraint.upper@211	constraint	ahead by position	-	-
+Constraint.minLower@53	core/Constraint.scala	53	K189	below	OrderingConstraint.minLower@213	constraint	ahead by position	-	-
+Constraint.minUpper@59	core/Constraint.scala	59	K166	below	OrderingConstraint.minUpper@218	constraint	ahead by position	-	-
+Constraint.exclusiveLower@62	core/Constraint.scala	62	K85	below	OrderingConstraint.exclusiveLower@223	constraint	ahead by position	-	-
+Constraint.exclusiveUpper@65	core/Constraint.scala	65	K86	below	OrderingConstraint.exclusiveUpper@226	constraint	ahead by position	-	-
+Constraint.nonParamBounds@72	core/Constraint.scala	72	K49	below	OrderingConstraint.nonParamBounds@245	constraint	ahead by position	-	-
+Constraint.bounds@75	core/Constraint.scala	75	K29	below	OrderingConstraint.bounds@229	constraint	ahead by position	-	-
+Constraint.add@84	core/Constraint.scala	84	K46	below	OrderingConstraint.add@508	constraint	ahead by position	-	-
+Constraint.updateEntry@97	core/Constraint.scala	97	K50	below	OrderingConstraint.updateEntry@666	constraint	ahead by position	-	-
+Constraint.addLess@109	core/Constraint.scala	109	K170	below	OrderingConstraint.addLess@669	constraint	ahead by position	-	-
+Constraint.replace@118	core/Constraint.scala	118	K52	cycle	OrderingConstraint.replace@678	constraint	interface ahead	-	-
+Constraint.isRemovable@124	core/Constraint.scala	124	K138	below	OrderingConstraint.isRemovable@779	constraint	ahead by position	-	-
+Constraint.remove@127	core/Constraint.scala	127	K97	below	OrderingConstraint.remove@765	constraint	ahead by position	-	-
+Constraint.subst@133	core/Constraint.scala	133	K146	below	OrderingConstraint.subst@798	constraint	ahead by position	-	-
+Constraint.isHard@136	core/Constraint.scala	136	K142	below	OrderingConstraint.isHard@812	constraint	ahead by position	-	-
+Constraint.withHard@139	core/Constraint.scala	139	K144	below	OrderingConstraint.withHard@814	constraint	ahead by position	-	-
+Constraint.hardenTypeVars@142	core/Constraint.scala	142	K96	below	OrderingConstraint.hardenTypeVars@759	constraint	ahead by position	-	-
+Constraint.instType@149	core/Constraint.scala	149	K10	below	OrderingConstraint.instType@817	constraint	ahead by position	-	-
+Constraint.ensureFresh@154	core/Constraint.scala	154	K40	below	OrderingConstraint.ensureFresh@822	constraint	ahead by position	-	-
+Constraint.domainLambdas@157	core/Constraint.scala	157	K54	below	OrderingConstraint.domainLambdas@864	constraint	ahead by position	-	-
+Constraint.domainParams@160	core/Constraint.scala	160	K246	below	OrderingConstraint.domainParams@866	constraint	ahead by position	-	-
+Constraint.forallParams@163	core/Constraint.scala	163	K153	below	OrderingConstraint.forallParams@874	constraint	ahead by position	-	-
+Constraint.foreachTypeVar@166	core/Constraint.scala	166	K309	below	OrderingConstraint.foreachTypeVar@884	constraint	ahead by position	-	-
+Constraint.uninstVars@170	core/Constraint.scala	170	K143	below	OrderingConstraint.uninstVars@898	constraint	ahead by position	-	-
+Constraint.hasConflictingTypeVarsFor@175	core/Constraint.scala	175	K127	below	OrderingConstraint.hasConflictingTypeVarsFor@792	constraint	ahead by position	-	-
+Constraint.occursAtToplevel@181	core/Constraint.scala	181	K183	below	OrderingConstraint.occursAtToplevel@842	constraint	ahead by position	-	-
+Constraint.validBoundFor@192	core/Constraint.scala	192	K259	cycle	OrderingConstraint.validBoundFor@543	constraint	interface ahead	-	-
+Constraint.validBoundsFor@198	core/Constraint.scala	198	K118	cycle	OrderingConstraint.validBoundsFor@580	constraint	interface ahead	-	-
+Constraint.depsToString@203	core/Constraint.scala	203	K308	below	OrderingConstraint.depsToString@443	constraint	ahead by position	-	-
+Constraint.dependsOn@210	core/Constraint.scala	210	K307	below	OrderingConstraint.dependsOn@281	constraint	ahead by position	-	-
+Constraint.checkWellFormed@218	core/Constraint.scala	218	K59	below	OrderingConstraint.checkWellFormed@914	constraint	ahead by position	-	-
+Constraint.checkClosed@221	core/Constraint.scala	221	K132	below	OrderingConstraint.checkClosed@981	constraint	ahead by position	-	-
+Constraint.checkConsistentVars@226	core/Constraint.scala	226	K133	below	OrderingConstraint.checkConsistentVars@835	constraint	ahead by position	-	-
+ConstraintHandling.necessaryConstraintsOnly@90	core/ConstraintHandling.scala	90	K224	below	-	-	ahead by position	-	-
+ConstraintHandling.withUntrustedBounds@123	core/ConstraintHandling.scala	123	K191	below	-	-	ahead by position	-	-
+ConstraintHandling.trustBounds@128	core/ConstraintHandling.scala	128	K226	below	-	-	ahead by position	-	-
+ConstraintHandling.checkReset@131	core/ConstraintHandling.scala	131	K311	below	-	-	ahead by position	-	-
+ConstraintHandling.nestingLevel@138	core/ConstraintHandling.scala	138	K168	below	-	-	ahead by position	2	row 2: src/typer/subtype.rs 5197 (fix_levels), 890 (bound_recorded); src/typer/mod.rs 2177 (lambda_levels: a per-lambda record, not the per-variable level); src/typer/subtype.rs 4631 (settle_param_vars: settles dependent paths in scope for want of the level)
+ConstraintHandling.levelOK@148	core/ConstraintHandling.scala	148	K179	below	-	-	ahead by position	2	row 2: src/typer/subtype.rs 5197 (fix_levels), 890 (bound_recorded); src/typer/mod.rs 2177 (lambda_levels: a per-lambda record, not the per-variable level); src/typer/subtype.rs 4631 (settle_param_vars: settles dependent paths in scope for want of the level)
+ConstraintHandling.atLevel@158	core/ConstraintHandling.scala	158	K264	cycle	-	-	switch	2	row 2: src/typer/subtype.rs 5197 (fix_levels), 890 (bound_recorded); src/typer/mod.rs 2177 (lambda_levels: a per-lambda record, not the per-variable level); src/typer/subtype.rs 4631 (settle_param_vars: settles dependent paths in scope for want of the level)
+ConstraintHandling.nonParamBounds@166	core/ConstraintHandling.scala	166	K180	below	-	-	ahead by position	-	-
+ConstraintHandling.fullLowerBound@174	core/ConstraintHandling.scala	174	K264	cycle	-	-	switch	mr14	-
+ConstraintHandling.fullUpperBound@182	core/ConstraintHandling.scala	182	K264	cycle	-	-	switch	mr14	-
+ConstraintHandling.fullBounds@194	core/ConstraintHandling.scala	194	K264	cycle	-	-	switch	mr14	-
+ConstraintHandling.LevelAvoidMap.legalVar@211	core/ConstraintHandling.scala	211	K264	cycle	-	-	switch	-	-
+ConstraintHandling.LevelAvoidMap.legalVar.findParam@221	core/ConstraintHandling.scala	221	K169	below	-	-	ahead by position	-	-
+ConstraintHandling.LevelAvoidMap.apply@248	core/ConstraintHandling.scala	248	K264	cycle	-	-	switch	-	-
+ConstraintHandling.LevelAvoidMap.mapWild@260	core/ConstraintHandling.scala	260	K264	cycle	-	-	switch	-	-
+ConstraintHandling.legalBound@277	core/ConstraintHandling.scala	277	K264	cycle	-	-	switch	2	row 2: src/typer/subtype.rs 5197 (fix_levels), 890 (bound_recorded); src/typer/mod.rs 2177 (lambda_levels: a per-lambda record, not the per-variable level); src/typer/subtype.rs 4631 (settle_param_vars: settles dependent paths in scope for want of the level)
+ConstraintHandling.legalBound.legalVar@285	core/ConstraintHandling.scala	285	K260	below	-	-	ahead by position	2	row 2: src/typer/subtype.rs 5197 (fix_levels), 890 (bound_recorded); src/typer/mod.rs 2177 (lambda_levels: a per-lambda record, not the per-variable level); src/typer/subtype.rs 4631 (settle_param_vars: settles dependent paths in scope for want of the level)
+ConstraintHandling.addOneBound@297	core/ConstraintHandling.scala	297	K264	cycle	-	-	switch	2	row 2: src/typer/subtype.rs 5197 (fix_levels), 890 (bound_recorded); src/typer/mod.rs 2177 (lambda_levels: a per-lambda record, not the per-variable level); src/typer/subtype.rs 4631 (settle_param_vars: settles dependent paths in scope for want of the level)
+ConstraintHandling.addOneBound.tryReplace@337	core/ConstraintHandling.scala	337	K264	cycle	-	-	switch	2	row 2: src/typer/subtype.rs 5197 (fix_levels), 890 (bound_recorded); src/typer/mod.rs 2177 (lambda_levels: a per-lambda record, not the per-variable level); src/typer/subtype.rs 4631 (settle_param_vars: settles dependent paths in scope for want of the level)
+ConstraintHandling.addBoundTransitively@358	core/ConstraintHandling.scala	358	K264	cycle	-	-	switch	-	-
+ConstraintHandling.addBoundTransitively.adjust@370	core/ConstraintHandling.scala	370	K229	below	-	-	ahead by position	-	-
+ConstraintHandling.addBoundTransitively.others@398	core/ConstraintHandling.scala	398	K232	below	-	-	ahead by position	-	-
+ConstraintHandling.addLess@405	core/ConstraintHandling.scala	405	K264	cycle	-	-	switch	3	row 3: src/typer/subtype.rs 1067 (unifiable), 1075 (unify_vars), 1115 (upper_bounds_through_vars), 1123 (bounds_through_vars), 180-265 (the dependency records)
+ConstraintHandling.unify@432	core/ConstraintHandling.scala	432	K264	cycle	-	-	switch	3	row 3: src/typer/subtype.rs 1067 (unifiable), 1075 (unify_vars), 1115 (upper_bounds_through_vars), 1123 (bounds_through_vars), 180-265 (the dependency records)
+ConstraintHandling.isSubType@476	core/ConstraintHandling.scala	476	K264	cycle	-	-	switch	-	-
+ConstraintHandling.inFrozenConstraint@482	core/ConstraintHandling.scala	482	K176	below	-	-	ahead by position	5,mr13	row 5: src/typer/subtype.rs 6773 (frozen_sub: the trail's length)
+ConstraintHandling.isSubTypeWhenFrozen@494	core/ConstraintHandling.scala	494	K264	cycle	-	-	switch	5	row 5: src/typer/subtype.rs 6773 (frozen_sub: the trail's length)
+ConstraintHandling.isSameTypeWhenFrozen@495	core/ConstraintHandling.scala	495	K264	cycle	-	-	switch	5	row 5: src/typer/subtype.rs 6773 (frozen_sub: the trail's length)
+ConstraintHandling.isSatisfiable@500	core/ConstraintHandling.scala	500	K264	cycle	-	-	switch	-	-
+ConstraintHandling.approximation@576	core/ConstraintHandling.scala	576	K264	cycle	-	-	switch	c-widenInferred,mr14	row c-widenInferred: src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+ConstraintHandling.dropTransparentTraits@599	core/ConstraintHandling.scala	599	K264	cycle	-	-	switch	c-dropTransparentTraits,c-widenInferred	row c-dropTransparentTraits: none at src/typer/subtype.rs 3532 (widen_inferred keeps every component); 3105 (is_transparent_trait_type) and 2998 (transparent_join) are another context (the join's transparent bases) | row c-widenInferred: src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+ConstraintHandling.dropTransparentTraits.dropOneTransparentTrait@603	core/ConstraintHandling.scala	603	K264	cycle	-	-	switch	c-dropTransparentTraits,c-widenInferred	row c-dropTransparentTraits: none at src/typer/subtype.rs 3532 (widen_inferred keeps every component); 3105 (is_transparent_trait_type) and 2998 (transparent_join) are another context (the join's transparent bases) | row c-widenInferred: src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+ConstraintHandling.dropTransparentTraits.recur@618	core/ConstraintHandling.scala	618	K264	cycle	-	-	switch	c-dropTransparentTraits,c-widenInferred	row c-dropTransparentTraits: none at src/typer/subtype.rs 3532 (widen_inferred keeps every component); 3105 (is_transparent_trait_type) and 2998 (transparent_join) are another context (the join's transparent bases) | row c-widenInferred: src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+ConstraintHandling.widenInferred@673	core/ConstraintHandling.scala	673	K264	cycle	-	-	switch	c-widenInferred	row c-widenInferred: src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+ConstraintHandling.widenInferred.widenOr@674	core/ConstraintHandling.scala	674	K264	cycle	-	-	switch	c-widenInferred	row c-widenInferred: src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+ConstraintHandling.widenInferred.widenSingle@689	core/ConstraintHandling.scala	689	K264	cycle	-	-	switch	c-widenInferred	row c-widenInferred: src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+ConstraintHandling.instanceType@735	core/ConstraintHandling.scala	735	K264	cycle	-	-	switch	c-widenInferred	row c-widenInferred: src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+ConstraintHandling.subsumes@763	core/ConstraintHandling.scala	763	K264	cycle	-	-	switch	12	row 12: src/typer/subtype.rs 2205 (is_sub_union_member: first-success selection), 2937 (is_sub_inter_necessary), 1385 (necessary_either's test); src/typer/mod.rs 1747 (necessary_either); src/typer/apply.rs 7172-7195 (sets necessary_either)
+ConstraintHandling.bounds@783	core/ConstraintHandling.scala	783	K36	below	-	-	ahead by position	-	-
+ConstraintHandling.addToConstraint@789	core/ConstraintHandling.scala	789	K264	cycle	-	-	switch	-	-
+ConstraintHandling.canConstrain@811	core/ConstraintHandling.scala	811	K225	below	-	-	ahead by position	6,mr13	row 6: none (the match reducer's binders in the shared constraint: src/typer/matchtypes.rs)
+ConstraintHandling.assumedTrue@818	core/ConstraintHandling.scala	818	K227	below	-	-	ahead by position	6,7,mr13	row 6: none (the match reducer's binders in the shared constraint: src/typer/matchtypes.rs) | row 7: src/typer/implicits.rs 4103 (fits_target: the candidate through ordinary comparison), 3524 (fits_target_in_pass)
+ConstraintHandling.addConstraint@828	core/ConstraintHandling.scala	828	K264	cycle	-	-	switch	-	-
+ConstraintHandling.addConstraint.avoidLambdaParams@843	core/ConstraintHandling.scala	843	K243	below	-	-	ahead by position	14	row 14: src/typer/subtype.rs 1570-1630 (the argument loop of is_sub), 2678 (capture_wildcards), 2436 (contained_args), 2449 (same_args)
+ConstraintHandling.addConstraint.avoidLambdaParams.apply@847	core/ConstraintHandling.scala	847	K242	below	-	-	ahead by position	14	row 14: src/typer/subtype.rs 1570-1630 (the argument loop of is_sub), 2678 (capture_wildcards), 2436 (contained_args), 2449 (same_args)
+ConstraintHandling.addConstraint.addParamBound@863	core/ConstraintHandling.scala	863	K264	cycle	-	-	switch	-	-
+ConstraintHandling.checkPropagated@900	core/ConstraintHandling.scala	900	K264	cycle	-	-	switch	-	-
+Contexts$.Context.gadt@148	core/Contexts.scala	148	K126	below	-	-	ahead by position	-	-
+Contexts$.Context.reporter@354	core/Contexts.scala	354	K8	below	-	-	ahead by position	-	-
+Contexts$.Context.withUncommittedTyperState@523	core/Contexts.scala	523	K131	below	-	-	ahead by position	-	-
+Contexts$.FreshContext.setNewTyperState@677	core/Contexts.scala	677	K216	below	-	-	ahead by position	-	-
+Contexts$.withFreshTyperState@838	core/Contexts.scala	838	K264	cycle	-	typer state (commit and merge)	interface ahead	-	-
+Definitions.asContextFunctionType@1961	core/Definitions.scala	1961	K39	below	-	-	ahead by position	-	-
+Denotations$.infoMeet@541	core/Denotations.scala	541	K264	cycle	-	-	switch	-	-
+GadtConstraint.constraint@26	core/GadtConstraint.scala	26	K31	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtConstraint.symbols@27	core/GadtConstraint.scala	27	K287	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtConstraint.withConstraint@28	core/GadtConstraint.scala	28	K57	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtConstraint.withWasConstrained@29	core/GadtConstraint.scala	29	K234	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtConstraint.add@31	core/GadtConstraint.scala	31	K261	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtConstraint.replace@36	core/GadtConstraint.scala	36	K95	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtConstraint.isLess@49	core/GadtConstraint.scala	49	K89	below	-	GADT constraint	ahead by position	-	-
+GadtConstraint.fullBounds@57	core/GadtConstraint.scala	57	K264	cycle	-	GADT constraint	interface ahead	-	-
+GadtConstraint.bounds@62	core/GadtConstraint.scala	62	K34	below	-	GADT constraint	ahead by position	-	-
+GadtConstraint.bounds.retrieveBounds@66	core/GadtConstraint.scala	66	K34	below	-	GADT constraint	ahead by position	-	-
+GadtConstraint.contains@75	core/GadtConstraint.scala	75	K25	below	-	GADT constraint	ahead by position	-	-
+GadtConstraint.isNarrowing@78	core/GadtConstraint.scala	78	K342	below	-	GADT constraint	ahead by position	-	-
+GadtConstraint.fullBounds@80	core/GadtConstraint.scala	80	K264	cycle	-	GADT constraint	interface ahead	-	-
+GadtConstraint.nonParamBounds@83	core/GadtConstraint.scala	83	K174	below	-	GADT constraint	ahead by position	-	-
+GadtConstraint.fullLowerBound@86	core/GadtConstraint.scala	86	K264	cycle	-	GADT constraint	interface ahead	-	-
+GadtConstraint.fullUpperBound@104	core/GadtConstraint.scala	104	K264	cycle	-	GADT constraint	interface ahead	-	-
+GadtConstraint.externalize@115	core/GadtConstraint.scala	115	K32	below	-	GADT constraint	ahead by position	-	-
+GadtConstraint.ExternalizeMap.apply@123	core/GadtConstraint.scala	123	K340	below	-	GADT constraint	ahead by position	-	-
+GadtConstraint.tvarOrError@125	core/GadtConstraint.scala	125	K88	below	-	GADT constraint	ahead by position	-	-
+GadtConstraint.internalize@134	core/GadtConstraint.scala	134	K233	below	-	GADT constraint	ahead by position	-	-
+GadtConstraint.containsNoInternalTypes@141	core/GadtConstraint.scala	141	K339	reaches	-	GADT constraint	interface ahead	-	-
+GadtConstraint.ContainsNoInternalTypesAccumulator.apply@149	core/GadtConstraint.scala	149	K339	reaches	-	GADT constraint	interface ahead	-	-
+GadtConstraint.toText@152	core/GadtConstraint.scala	152	K55	below	-	GADT constraint	ahead by position	-	-
+GadtConstraint.debugBoundsDescription@155	core/GadtConstraint.scala	155	K341	below	-	GADT constraint	ahead by position	-	-
+GadtConstraint.copy@157	core/GadtConstraint.scala	157	K56	below	-	GADT constraint	ahead by position	-	-
+GadtState$.apply@166	core/GadtConstraint.scala	166	K343	below	-	GADT constraint	ahead by position	-	-
+GadtState.gadt@171	core/GadtConstraint.scala	171	K124	below	ProperGadtState.gadt@306	GADT constraint	ahead by position	-	-
+GadtState.gadt_=@172	core/GadtConstraint.scala	172	K156	below	ProperGadtState.gadt_=@307	GADT constraint	ahead by position	-	-
+GadtState.legalBound@174	core/GadtConstraint.scala	174	K323	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.addToConstraint@183	core/GadtConstraint.scala	183	K290	reaches	-	GADT constraint	interface ahead	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.addToConstraint@184	core/GadtConstraint.scala	184	K289	reaches	-	GADT constraint	interface ahead	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.addToConstraint.substDependentSyms@192	core/GadtConstraint.scala	192	K288	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.addToConstraint.substDependentSyms.loop@193	core/GadtConstraint.scala	193	K288	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.addBound@231	core/GadtConstraint.scala	231	K264	cycle	-	GADT constraint	interface ahead	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.replace@260	core/GadtConstraint.scala	260	K291	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.approximation@264	core/GadtConstraint.scala	264	K344	reaches	-	GADT constraint	interface ahead	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.fresh@275	core/GadtConstraint.scala	275	K329	reaches	-	GADT constraint	interface ahead	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.restore@278	core/GadtConstraint.scala	278	K158	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.rollbackGadtUnless@280	core/GadtConstraint.scala	280	K159	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.constraint@289	core/GadtConstraint.scala	289	K235	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.constraint_=@290	core/GadtConstraint.scala	290	K319	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.isSub@292	core/GadtConstraint.scala	292	K264	cycle	-	GADT constraint	interface ahead	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.isSame@293	core/GadtConstraint.scala	293	K322	reaches	-	GADT constraint	interface ahead	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.nonParamBounds@295	core/GadtConstraint.scala	295	K324	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.fullLowerBound@296	core/GadtConstraint.scala	296	K320	reaches	-	GADT constraint	interface ahead	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.fullUpperBound@297	core/GadtConstraint.scala	297	K321	reaches	-	GADT constraint	interface ahead	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+GadtState.constr@301	core/GadtConstraint.scala	301	K318	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+ProperGadtState.gadt@306	core/GadtConstraint.scala	306	K125	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+ProperGadtState.gadt_=@307	core/GadtConstraint.scala	307	K157	below	-	GADT constraint	ahead by position	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+OrderingConstraint$.ConstraintLens.entries@49	core/OrderingConstraint.scala	49	K405	unresolved	-	constraint	switch	-	-
+OrderingConstraint$.ConstraintLens.updateEntries@50	core/OrderingConstraint.scala	50	K408	unresolved	-	constraint	switch	-	-
+OrderingConstraint$.ConstraintLens.initial@51	core/OrderingConstraint.scala	51	K406	unresolved	-	constraint	switch	-	-
+OrderingConstraint$.ConstraintLens.apply@53	core/OrderingConstraint.scala	53	K407	below	-	constraint	ahead by position	-	-
+OrderingConstraint$.ConstraintLens.update@63	core/OrderingConstraint.scala	63	K409	below	-	constraint	ahead by position	-	-
+OrderingConstraint$.ConstraintLens.update@88	core/OrderingConstraint.scala	88	K412	below	-	constraint	ahead by position	-	-
+OrderingConstraint$.ConstraintLens.map@92	core/OrderingConstraint.scala	92	K410	below	-	constraint	ahead by position	-	-
+OrderingConstraint$.ConstraintLens.map@96	core/OrderingConstraint.scala	96	K411	below	-	constraint	ahead by position	-	-
+OrderingConstraint$.boundsLens.entries@102	core/OrderingConstraint.scala	102	K413	below	-	constraint	ahead by position	-	-
+OrderingConstraint$.boundsLens.updateEntries@104	core/OrderingConstraint.scala	104	K415	below	-	constraint	ahead by position	-	-
+OrderingConstraint$.boundsLens.initial@106	core/OrderingConstraint.scala	106	K414	below	-	constraint	ahead by position	-	-
+OrderingConstraint$.lowerLens.entries@110	core/OrderingConstraint.scala	110	K416	below	-	constraint	ahead by position	-	-
+OrderingConstraint$.lowerLens.updateEntries@112	core/OrderingConstraint.scala	112	K418	below	-	constraint	ahead by position	-	-
+OrderingConstraint$.lowerLens.initial@114	core/OrderingConstraint.scala	114	K417	below	-	constraint	ahead by position	-	-
+OrderingConstraint$.upperLens.entries@118	core/OrderingConstraint.scala	118	K419	below	-	constraint	ahead by position	-	-
+OrderingConstraint$.upperLens.updateEntries@120	core/OrderingConstraint.scala	120	K421	below	-	constraint	ahead by position	-	-
+OrderingConstraint$.upperLens.initial@122	core/OrderingConstraint.scala	122	K420	below	-	constraint	ahead by position	-	-
+OrderingConstraint.newConstraint@162	core/OrderingConstraint.scala	162	K109	below	-	constraint	ahead by position	-	-
+OrderingConstraint.paramCount@179	core/OrderingConstraint.scala	179	K3	below	-	constraint	ahead by position	-	-
+OrderingConstraint.typeVar@182	core/OrderingConstraint.scala	182	K4	below	-	constraint	ahead by position	-	-
+OrderingConstraint.entry@186	core/OrderingConstraint.scala	186	K11	below	-	constraint	ahead by position	-	-
+OrderingConstraint.contains@194	core/OrderingConstraint.scala	194	K26	below	-	constraint	ahead by position	-	-
+OrderingConstraint.contains@196	core/OrderingConstraint.scala	196	K27	below	-	constraint	ahead by position	-	-
+OrderingConstraint.contains@201	core/OrderingConstraint.scala	201	K28	below	-	constraint	ahead by position	-	-
+OrderingConstraint.lower@210	core/OrderingConstraint.scala	210	K68	below	-	constraint	ahead by position	-	-
+OrderingConstraint.upper@211	core/OrderingConstraint.scala	211	K16	below	-	constraint	ahead by position	-	-
+OrderingConstraint.minLower@213	core/OrderingConstraint.scala	213	K190	below	-	constraint	ahead by position	-	-
+OrderingConstraint.minUpper@218	core/OrderingConstraint.scala	218	K181	below	-	constraint	ahead by position	-	-
+OrderingConstraint.exclusiveLower@223	core/OrderingConstraint.scala	223	K90	below	-	constraint	ahead by position	-	-
+OrderingConstraint.exclusiveUpper@226	core/OrderingConstraint.scala	226	K91	below	-	constraint	ahead by position	-	-
+OrderingConstraint.bounds@229	core/OrderingConstraint.scala	229	K33	below	-	constraint	ahead by position	-	-
+OrderingConstraint.isLess@242	core/OrderingConstraint.scala	242	K72	below	-	constraint	ahead by position	-	-
+OrderingConstraint.nonParamBounds@245	core/OrderingConstraint.scala	245	K173	below	-	constraint	ahead by position	-	-
+OrderingConstraint.typeVarOfParam@248	core/OrderingConstraint.scala	248	K5	below	-	constraint	ahead by position	-	-
+OrderingConstraint.at@275	core/OrderingConstraint.scala	275	K98	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.dependsOn@281	core/OrderingConstraint.scala	281	K105	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.dependsOn.origin@282	core/OrderingConstraint.scala	282	K103	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.dependsOn.test@288	core/OrderingConstraint.scala	288	K104	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.ConstraintAwareTraversal.hasBounds@314	core/OrderingConstraint.scala	314	K61	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.ConstraintAwareTraversal.tyconTypeParams@316	core/OrderingConstraint.scala	316	K64	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.ConstraintAwareTraversal.tyconTypeParams.tparams@317	core/OrderingConstraint.scala	317	K63	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.ConstraintAwareTraversal.applyToPrefix@326	core/OrderingConstraint.scala	326	K60	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.Adjuster.hasBounds@340	core/OrderingConstraint.scala	340	K62	below	-	constraint	ahead by position	-	-
+OrderingConstraint.Adjuster.update@343	core/OrderingConstraint.scala	343	K76	below	-	constraint	ahead by position	-	-
+OrderingConstraint.Adjuster.traverse@349	core/OrderingConstraint.scala	349	K77	below	-	constraint	ahead by position	-	-
+OrderingConstraint.adjustDeps@368	core/OrderingConstraint.scala	368	K82	below	-	constraint	ahead by position	-	-
+OrderingConstraint.adjustDeps.adjustReferenced@375	core/OrderingConstraint.scala	375	K78	below	-	constraint	ahead by position	-	-
+OrderingConstraint.adjustDeps.adjustDelta@388	core/OrderingConstraint.scala	388	K80	below	-	constraint	ahead by position	-	-
+OrderingConstraint.adjustDeps.adjustBounds@402	core/OrderingConstraint.scala	402	K79	below	-	constraint	ahead by position	-	-
+OrderingConstraint.adjustDeps@430	core/OrderingConstraint.scala	430	K83	below	-	constraint	ahead by position	-	-
+OrderingConstraint.dropDeps@438	core/OrderingConstraint.scala	438	K81	below	-	constraint	ahead by position	-	-
+OrderingConstraint.depsToString@443	core/OrderingConstraint.scala	443	K425	below	-	constraint	ahead by position	-	-
+OrderingConstraint.depsToString.depsStr@444	core/OrderingConstraint.scala	444	K424	below	-	constraint	ahead by position	-	-
+OrderingConstraint.depsToString.depsStr.depStr@445	core/OrderingConstraint.scala	445	K423	below	-	constraint	ahead by position	-	-
+OrderingConstraint.stripParams@479	core/OrderingConstraint.scala	479	K427	below	-	constraint	ahead by position	-	-
+OrderingConstraint.add@508	core/OrderingConstraint.scala	508	K262	below	-	constraint	ahead by position	-	-
+OrderingConstraint.init@522	core/OrderingConstraint.scala	522	K428	below	-	constraint	ahead by position	-	-
+OrderingConstraint.validBoundFor@543	core/OrderingConstraint.scala	543	K264	cycle	-	constraint	interface ahead	-	-
+OrderingConstraint.validBoundFor.recur@544	core/OrderingConstraint.scala	544	K264	cycle	-	constraint	interface ahead	-	-
+OrderingConstraint.validBoundsFor@580	core/OrderingConstraint.scala	580	K264	cycle	-	constraint	interface ahead	-	-
+OrderingConstraint.order@588	core/OrderingConstraint.scala	588	K92	below	-	constraint	ahead by position	1,3	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo) | row 3: src/typer/subtype.rs 1067 (unifiable), 1075 (unify_vars), 1115 (upper_bounds_through_vars), 1123 (bounds_through_vars), 180-265 (the dependency records)
+OrderingConstraint.dependentParams@638	core/OrderingConstraint.scala	638	K84	below	-	constraint	ahead by position	-	-
+OrderingConstraint.updateEntry@650	core/OrderingConstraint.scala	650	K93	below	-	constraint	ahead by position	-	-
+OrderingConstraint.updateEntry@666	core/OrderingConstraint.scala	666	K94	below	-	constraint	ahead by position	-	-
+OrderingConstraint.addLess@669	core/OrderingConstraint.scala	669	K175	below	-	constraint	ahead by position	-	-
+OrderingConstraint.replace@678	core/OrderingConstraint.scala	678	K264	cycle	-	constraint	interface ahead	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.replace.mapReplacedTypeVarTo@687	core/OrderingConstraint.scala	687	K120	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.replace.mapReplacedTypeVarTo.apply@688	core/OrderingConstraint.scala	688	K119	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.replace.removeParamFrom@700	core/OrderingConstraint.scala	700	K117	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.replace.replaceParamIn@708	core/OrderingConstraint.scala	708	K264	cycle	-	constraint	interface ahead	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.hardenTypeVars@759	core/OrderingConstraint.scala	759	K111	below	-	constraint	ahead by position	1,c-widenInferred	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo) | row c-widenInferred: src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+OrderingConstraint.remove@765	core/OrderingConstraint.scala	765	K116	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.remove.removeFromOrdering@766	core/OrderingConstraint.scala	766	K115	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.remove.removeFromOrdering.removeFromBoundss@767	core/OrderingConstraint.scala	767	K114	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.isRemovable@779	core/OrderingConstraint.scala	779	K113	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.hasConflictingTypeVarsFor@792	core/OrderingConstraint.scala	792	K147	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.subst@798	core/OrderingConstraint.scala	798	K150	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.subst.swapKey@799	core/OrderingConstraint.scala	799	K149	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.subst.subst@803	core/OrderingConstraint.scala	803	K148	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.isHard@812	core/OrderingConstraint.scala	812	K112	below	-	constraint	ahead by position	1,c-widenInferred	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo) | row c-widenInferred: src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+OrderingConstraint.withHard@814	core/OrderingConstraint.scala	814	K110	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.instType@817	core/OrderingConstraint.scala	817	K12	below	-	constraint	ahead by position	1	row 1: src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+OrderingConstraint.ensureFresh@822	core/OrderingConstraint.scala	822	K41	below	-	constraint	ahead by position	-	-
+OrderingConstraint.checkConsistentVars@835	core/OrderingConstraint.scala	835	K134	below	-	constraint	ahead by position	-	-
+OrderingConstraint.occursAtToplevel@842	core/OrderingConstraint.scala	842	K74	below	-	constraint	ahead by position	-	-
+OrderingConstraint.occursAtToplevel.occurs@843	core/OrderingConstraint.scala	843	K73	below	-	constraint	ahead by position	-	-
+OrderingConstraint.domainLambdas@864	core/OrderingConstraint.scala	864	K58	below	-	constraint	ahead by position	-	-
+OrderingConstraint.domainParams@866	core/OrderingConstraint.scala	866	K71	below	-	constraint	ahead by position	-	-
+OrderingConstraint.forallParams@874	core/OrderingConstraint.scala	874	K155	below	-	constraint	ahead by position	-	-
+OrderingConstraint.foreachParam@879	core/OrderingConstraint.scala	879	K99	below	-	constraint	ahead by position	-	-
+OrderingConstraint.foreachTypeVar@884	core/OrderingConstraint.scala	884	K426	below	-	constraint	ahead by position	-	-
+OrderingConstraint.uninstVars@898	core/OrderingConstraint.scala	898	K145	below	-	constraint	ahead by position	-	-
+OrderingConstraint.checkWellFormed@914	core/OrderingConstraint.scala	914	K75	below	-	constraint	ahead by position	-	-
+OrderingConstraint.checkWellFormed.checkBackward@919	core/OrderingConstraint.scala	919	K66	below	-	constraint	ahead by position	-	-
+OrderingConstraint.checkWellFormed.checkForward@929	core/OrderingConstraint.scala	929	K70	below	-	constraint	ahead by position	-	-
+OrderingConstraint.checkWellFormed.checkForward.traverse@932	core/OrderingConstraint.scala	932	K69	below	-	constraint	ahead by position	-	-
+OrderingConstraint.checkWellFormed.checkForward.traverse.check@934	core/OrderingConstraint.scala	934	K67	below	-	constraint	ahead by position	-	-
+OrderingConstraint.checkWellFormed.occursAtVariance@950	core/OrderingConstraint.scala	950	K65	below	-	constraint	ahead by position	-	-
+OrderingConstraint.checkWellFormed.occursAtVariance.apply@952	core/OrderingConstraint.scala	952	K422	below	-	constraint	ahead by position	-	-
+OrderingConstraint.checkClosed@981	core/OrderingConstraint.scala	981	K102	below	-	constraint	ahead by position	-	-
+OrderingConstraint.checkClosed.isFreeTypeParamRef@983	core/OrderingConstraint.scala	983	K100	below	-	constraint	ahead by position	-	-
+OrderingConstraint.checkClosed.checkClosedType@987	core/OrderingConstraint.scala	987	K101	below	-	constraint	ahead by position	-	-
+OrderingConstraint.toText@998	core/OrderingConstraint.scala	998	K108	below	-	constraint	ahead by position	-	-
+OrderingConstraint.toString@1001	core/OrderingConstraint.scala	1001	K107	below	-	constraint	ahead by position	-	-
+OrderingConstraint.toString.entryText@1002	core/OrderingConstraint.scala	1002	K106	below	-	constraint	ahead by position	-	-
+TypeApplications.functionArgInfos@560	core/TypeApplications.scala	560	K263	below	-	-	ahead by position	-	-
+TypeComparer.constraint@44	core/TypeComparer.scala	44	K35	below	-	-	ahead by position	-	-
+TypeComparer.constraint_=@45	core/TypeComparer.scala	45	K160	below	-	-	ahead by position	-	-
+TypeComparer.init@47	core/TypeComparer.scala	47	K454	below	-	-	ahead by position	-	-
+TypeComparer.checkReset@109	core/TypeComparer.scala	109	K453	below	-	-	ahead by position	-	-
+TypeComparer.isBottom@132	core/TypeComparer.scala	132	K121	below	-	-	ahead by position	-	-
+TypeComparer.gadtBounds@134	core/TypeComparer.scala	134	K198	below	-	-	ahead by position	-	-
+TypeComparer.gadtAddBound@135	core/TypeComparer.scala	135	K264	cycle	-	-	switch	-	-
+TypeComparer.topLevelSubType@141	core/TypeComparer.scala	141	K264	cycle	-	-	switch	-	-
+TypeComparer.necessarySubType@152	core/TypeComparer.scala	152	K264	cycle	-	-	switch	mr13	-
+TypeComparer.testSubType@158	core/TypeComparer.scala	158	K451	reaches	-	-	switch	-	-
+TypeComparer.inFrozenGadtAndConstraint@204	core/TypeComparer.scala	204	K254	below	-	-	ahead by position	11	row 11: src/typer/subtype.rs 2651 (dependent_underlying), 2678 (capture_wildcards), the path arms of is_sub
+TypeComparer.onGadtBounds@208	core/TypeComparer.scala	208	K220	below	-	-	ahead by position	11	row 11: src/typer/subtype.rs 2651 (dependent_underlying), 2678 (capture_wildcards), the path arms of is_sub
+TypeComparer.comparingTypeLambdas@212	core/TypeComparer.scala	212	K248	below	-	-	ahead by position	11	row 11: src/typer/subtype.rs 2651 (dependent_underlying), 2678 (capture_wildcards), the path arms of is_sub
+TypeComparer.isSubType@218	core/TypeComparer.scala	218	K264	cycle	-	-	switch	11	row 11: src/typer/subtype.rs 2651 (dependent_underlying), 2678 (capture_wildcards), the path arms of is_sub
+TypeComparer.isSubType@236	core/TypeComparer.scala	236	K264	cycle	-	-	switch	-	-
+TypeComparer.isSub@238	core/TypeComparer.scala	238	K264	cycle	-	-	switch	-	-
+TypeComparer.recur@255	core/TypeComparer.scala	255	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.monitoredIsSubType@257	core/TypeComparer.scala	257	K264	cycle	-	-	switch	guard,mr22	row guard: src/typer/matchtypes.rs 17 (MAX_DEPTH 512), the 16-step and 24-level caps (the match reducer's row 22 names them)
+TypeComparer.recur.monitoredIsSubType.apply@273	core/TypeComparer.scala	273	K256	below	-	-	ahead by position	guard,mr22	row guard: src/typer/matchtypes.rs 17 (MAX_DEPTH 512), the 16-step and 24-level caps (the match reducer's row 22 names them)
+TypeComparer.recur.firstTry@298	core/TypeComparer.scala	298	K264	cycle	-	-	switch	guard,mr22	row guard: src/typer/matchtypes.rs 17 (MAX_DEPTH 512), the 16-step and 24-level caps (the match reducer's row 22 names them)
+TypeComparer.recur.firstTry.compareNamed@300	core/TypeComparer.scala	300	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.firstTry.compareWild@363	core/TypeComparer.scala	363	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.firstTry.compareThis@376	core/TypeComparer.scala	376	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.firstTry.compareSuper@391	core/TypeComparer.scala	391	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.firstTry.compareErasedValueType@405	core/TypeComparer.scala	405	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.secondTry@432	core/TypeComparer.scala	432	K264	cycle	-	-	switch	13	row 13: src/typer/subtype.rs 2951 (lub), 3224 (soft_lub), 3206 (union_join), 3012 (join), 4248 (glb), 4201 (merged_lub), 4228 (drop_if_sub)
+TypeComparer.recur.secondTry.flagNothingBound@447	core/TypeComparer.scala	447	K253	below	-	-	ahead by position	-	-
+TypeComparer.recur.secondTry.flagNothingBound.msg@449	core/TypeComparer.scala	449	K252	below	-	-	ahead by position	-	-
+TypeComparer.recur.secondTry.compareTypeParamRef@455	core/TypeComparer.scala	455	K264	cycle	-	-	switch	9	row 9: src/typer/subtype.rs 1322-1336 (the Var arms of is_sub 1183), 905 (add_upper), 1085 (add_lower)
+TypeComparer.recur.secondTry.compareWild@485	core/TypeComparer.scala	485	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.secondTry.widenOK@504	core/TypeComparer.scala	504	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.secondTry.joinOK@509	core/TypeComparer.scala	509	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.secondTry.compareCapturing@547	core/TypeComparer.scala	547	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.secondTry.compareCapturing.remainsBoxed1@553	core/TypeComparer.scala	553	K223	below	-	-	ahead by position	-	-
+TypeComparer.recur.thirdTryNamed@578	core/TypeComparer.scala	578	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.thirdTryNamed.compareGADT@580	core/TypeComparer.scala	580	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.compareTypeParamRef@628	core/TypeComparer.scala	628	K264	cycle	-	-	switch	9	row 9: src/typer/subtype.rs 1322-1336 (the Var arms of is_sub 1183), 905 (add_upper), 1085 (add_lower)
+TypeComparer.recur.thirdTry@650	core/TypeComparer.scala	650	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.thirdTry.compareRefinedSlow@658	core/TypeComparer.scala	658	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.thirdTry.compareRefined@663	core/TypeComparer.scala	663	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.thirdTry.compareRefined.isSubInfo@673	core/TypeComparer.scala	673	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.thirdTry.compareRec@731	core/TypeComparer.scala	731	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.thirdTry.compareTypeLambda@742	core/TypeComparer.scala	742	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.thirdTry.compareTypeLambda.boundsOK@757	core/TypeComparer.scala	757	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.thirdTry.compareMethod@825	core/TypeComparer.scala	825	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.thirdTry.comparePoly@835	core/TypeComparer.scala	835	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.thirdTry.compareExpr@845	core/TypeComparer.scala	845	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.thirdTry.compareTypeBounds@858	core/TypeComparer.scala	858	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.thirdTry.compareCapturing@871	core/TypeComparer.scala	871	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.thirdTry.compareClassInfo@907	core/TypeComparer.scala	907	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.widenAbstractOKFor@930	core/TypeComparer.scala	930	K239	below	-	-	ahead by position	mr13	-
+TypeComparer.recur.widenAbstractOKFor.apply@932	core/TypeComparer.scala	932	K238	below	-	-	ahead by position	mr13	-
+TypeComparer.recur.tryBaseType@944	core/TypeComparer.scala	944	K264	cycle	-	-	switch	mr13	-
+TypeComparer.recur.tryBaseType.checkBase@958	core/TypeComparer.scala	958	K264	cycle	-	-	switch	mr13	-
+TypeComparer.recur.fourthTry@975	core/TypeComparer.scala	975	K264	cycle	-	-	switch	mr13	-
+TypeComparer.recur.fourthTry.compareGADT@979	core/TypeComparer.scala	979	K264	cycle	-	-	switch	mr13	-
+TypeComparer.recur.fourthTry.isNullable@990	core/TypeComparer.scala	990	K236	below	-	-	ahead by position	-	-
+TypeComparer.recur.fourthTry.checkJavaArrayCovariance@1018	core/TypeComparer.scala	1018	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.fourthTry.comparePaths@1031	core/TypeComparer.scala	1031	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.fourthTry.compareHKLambda@1064	core/TypeComparer.scala	1064	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.fourthTry.compareMatch@1099	core/TypeComparer.scala	1099	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.fourthTry.compareMatch.checkScrutinee@1107	core/TypeComparer.scala	1107	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.fourthTry.compareJavaArray@1120	core/TypeComparer.scala	1120	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.isSubPrefix@1162	core/TypeComparer.scala	1162	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.compareAppliedTypeParamRef@1244	core/TypeComparer.scala	1244	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.compareAppliedTypeParamRef.directionalIsSubType@1245	core/TypeComparer.scala	1245	K264	cycle	-	-	switch	10	row 10: src/typer/subtype.rs 5684 (app_var_instance), 2503 (app_param_upper), 2517 (app_param_lower), the AppVar arms of is_sub
+TypeComparer.recur.compareAppliedTypeParamRef.directionalRecur@1247	core/TypeComparer.scala	1247	K264	cycle	-	-	switch	10	row 10: src/typer/subtype.rs 5684 (app_var_instance), 2503 (app_param_upper), 2517 (app_param_lower), the AppVar arms of is_sub
+TypeComparer.recur.compareAppliedType2@1283	core/TypeComparer.scala	1283	K264	cycle	-	-	switch	10	row 10: src/typer/subtype.rs 5684 (app_var_instance), 2503 (app_param_upper), 2517 (app_param_lower), the AppVar arms of is_sub
+TypeComparer.recur.compareAppliedType2.isMatchingApply@1290	core/TypeComparer.scala	1290	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.compareAppliedType2.isMatchingApply.loop@1337	core/TypeComparer.scala	1337	K264	cycle	-	-	switch	10	row 10: src/typer/subtype.rs 5684 (app_var_instance), 2503 (app_param_upper), 2517 (app_param_lower), the AppVar arms of is_sub
+TypeComparer.recur.compareAppliedType2.isMatchingApply.loop.byGadtBounds@1352	core/TypeComparer.scala	1352	K240	below	-	-	ahead by position	-	-
+TypeComparer.recur.compareAppliedType2.isMatchingApply.loop.byGadtOrdering@1357	core/TypeComparer.scala	1357	K241	below	-	-	ahead by position	-	-
+TypeComparer.recur.compareAppliedType2.canInstantiate@1409	core/TypeComparer.scala	1409	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.compareAppliedType2.canInstantiate.appOK@1410	core/TypeComparer.scala	1410	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.compareAppliedType2.canInstantiate.liftToBase@1419	core/TypeComparer.scala	1419	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.compareAppliedType2.fallback@1434	core/TypeComparer.scala	1434	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.compareAppliedType2.compareLower@1446	core/TypeComparer.scala	1446	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.compareAppliedType2.byGadtBounds@1453	core/TypeComparer.scala	1453	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.compareAppliedType1@1502	core/TypeComparer.scala	1502	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.compareAppliedType1.canInstantiate@1505	core/TypeComparer.scala	1505	K264	cycle	-	-	switch	10	row 10: src/typer/subtype.rs 5684 (app_var_instance), 2503 (app_param_upper), 2517 (app_param_lower), the AppVar arms of is_sub
+TypeComparer.recur.compareAppliedType1.byGadtBounds@1516	core/TypeComparer.scala	1516	K264	cycle	-	-	switch	10	row 10: src/typer/subtype.rs 5684 (app_var_instance), 2503 (app_param_upper), 2517 (app_param_lower), the AppVar arms of is_sub
+TypeComparer.recur.compareS@1537	core/TypeComparer.scala	1537	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.compareCompiletimeAppliedType@1559	core/TypeComparer.scala	1559	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.isNewSubType@1577	core/TypeComparer.scala	1577	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.isNewSubType.isCovered@1578	core/TypeComparer.scala	1578	K237	below	-	-	ahead by position	-	-
+TypeComparer.recur.isSubApproxHi@1597	core/TypeComparer.scala	1597	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.tryLiftedToThis1@1600	core/TypeComparer.scala	1600	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.tryLiftedToThis2@1605	core/TypeComparer.scala	1605	K264	cycle	-	-	switch	-	-
+TypeComparer.recur.restore@1622	core/TypeComparer.scala	1622	K257	below	-	-	ahead by position	guard,mr22	row guard: src/typer/matchtypes.rs 17 (MAX_DEPTH 512), the 16-step and 24-level caps (the match reducer's row 22 names them)
+TypeComparer.liftToThis@1700	core/TypeComparer.scala	1700	K228	below	-	-	ahead by position	-	-
+TypeComparer.natValue@1731	core/TypeComparer.scala	1731	K264	cycle	-	-	switch	-	-
+TypeComparer.constValue@1737	core/TypeComparer.scala	1737	K264	cycle	-	-	switch	-	-
+TypeComparer.compareAtoms@1760	core/TypeComparer.scala	1760	K264	cycle	-	-	switch	-	-
+TypeComparer.compareAtoms.verified@1775	core/TypeComparer.scala	1775	K264	cycle	-	-	switch	-	-
+TypeComparer.isSubArgs@1807	core/TypeComparer.scala	1807	K264	cycle	-	-	switch	14	row 14: src/typer/subtype.rs 1570-1630 (the argument loop of is_sub), 2678 (capture_wildcards), 2436 (contained_args), 2449 (same_args)
+TypeComparer.isSubArgs.recurArgs@1819	core/TypeComparer.scala	1819	K264	cycle	-	-	switch	14	row 14: src/typer/subtype.rs 1570-1630 (the argument loop of is_sub), 2678 (capture_wildcards), 2436 (contained_args), 2449 (same_args)
+TypeComparer.isSubArgs.recurArgs.compareCaptured@1870	core/TypeComparer.scala	1870	K264	cycle	-	-	switch	14	row 14: src/typer/subtype.rs 1570-1630 (the argument loop of is_sub), 2678 (capture_wildcards), 2436 (contained_args), 2449 (same_args)
+TypeComparer.isSubArgs.recurArgs.isSubArg@1893	core/TypeComparer.scala	1893	K264	cycle	-	-	switch	14	row 14: src/typer/subtype.rs 1570-1630 (the argument loop of is_sub), 2678 (capture_wildcards), 2436 (contained_args), 2449 (same_args)
+TypeComparer.fixRecs@1975	core/TypeComparer.scala	1975	K251	below	-	-	ahead by position	-	-
+TypeComparer.fixRecs.fix@1976	core/TypeComparer.scala	1976	K250	below	-	-	ahead by position	-	-
+TypeComparer.fixRecs.fixOrElse@1985	core/TypeComparer.scala	1985	K250	below	-	-	ahead by position	-	-
+TypeComparer.either@2001	core/TypeComparer.scala	2001	K264	cycle	-	-	switch	-	-
+TypeComparer.sufficientEither@2043	core/TypeComparer.scala	2043	K264	cycle	-	-	switch	12	row 12: src/typer/subtype.rs 2205 (is_sub_union_member: first-success selection), 2937 (is_sub_inter_necessary), 1385 (necessary_either's test); src/typer/mod.rs 1747 (necessary_either); src/typer/apply.rs 7172-7195 (sets necessary_either)
+TypeComparer.tryAlso@2052	core/TypeComparer.scala	2052	K264	cycle	-	-	switch	12	row 12: src/typer/subtype.rs 2205 (is_sub_union_member: first-success selection), 2937 (is_sub_inter_necessary), 1385 (necessary_either's test); src/typer/mod.rs 1747 (necessary_either); src/typer/apply.rs 7172-7195 (sets necessary_either)
+TypeComparer.necessaryEither@2115	core/TypeComparer.scala	2115	K264	cycle	-	-	switch	12	row 12: src/typer/subtype.rs 2205 (is_sub_union_member: first-success selection), 2937 (is_sub_inter_necessary), 1385 (necessary_either's test); src/typer/mod.rs 1747 (necessary_either); src/typer/apply.rs 7172-7195 (sets necessary_either)
+TypeComparer.necessaryEither.allSubsumes@2119	core/TypeComparer.scala	2119	K264	cycle	-	-	switch	12	row 12: src/typer/subtype.rs 2205 (is_sub_union_member: first-success selection), 2937 (is_sub_inter_necessary), 1385 (necessary_either's test); src/typer/mod.rs 1747 (necessary_either); src/typer/apply.rs 7172-7195 (sets necessary_either)
+TypeComparer.rollbackConstraintsUnless@2188	core/TypeComparer.scala	2188	K161	below	-	-	ahead by position	8	row 8: src/typer/subtype.rs 764 (is_same: leaves state, 36 call lines); src/typer/expr.rs 7428 (is_same_type: restores, five call lines)
+TypeComparer.containsAnd@2207	core/TypeComparer.scala	2207	K221	below	-	-	ahead by position	-	-
+TypeComparer.hasMatchingMember@2220	core/TypeComparer.scala	2220	K264	cycle	-	-	switch	-	-
+TypeComparer.hasMatchingMember.matchAbstractTypeMember@2236	core/TypeComparer.scala	2236	K264	cycle	-	-	switch	-	-
+TypeComparer.hasMatchingMember.isSubInfo@2276	core/TypeComparer.scala	2276	K264	cycle	-	-	switch	-	-
+TypeComparer.hasMatchingMember.qualifies@2288	core/TypeComparer.scala	2288	K264	cycle	-	-	switch	-	-
+TypeComparer.ensureStableSingleton@2311	core/TypeComparer.scala	2311	K249	below	-	-	ahead by position	-	-
+TypeComparer.isSubRefinements@2342	core/TypeComparer.scala	2342	K264	cycle	-	-	switch	-	-
+TypeComparer.isMatchedByProto@2350	core/TypeComparer.scala	2350	K264	cycle	-	-	switch	-	-
+TypeComparer.narrowGADTBounds@2359	core/TypeComparer.scala	2359	K264	cycle	-	-	switch	15	row 15: src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+TypeComparer.matchingMethodParams@2409	core/TypeComparer.scala	2409	K264	cycle	-	-	switch	-	-
+TypeComparer.matchingMethodParams.loop@2410	core/TypeComparer.scala	2410	K264	cycle	-	-	switch	-	-
+TypeComparer.matchingPolyParams@2439	core/TypeComparer.scala	2439	K264	cycle	-	-	switch	-	-
+TypeComparer.matchingPolyParams.loop@2440	core/TypeComparer.scala	2440	K264	cycle	-	-	switch	-	-
+TypeComparer.isSameType@2463	core/TypeComparer.scala	2463	K264	cycle	-	-	switch	8	row 8: src/typer/subtype.rs 764 (is_same: leaves state, 36 call lines); src/typer/expr.rs 7428 (is_same_type: restores, five call lines)
+TypeComparer.isSame@2481	core/TypeComparer.scala	2481	K264	cycle	-	-	switch	-	-
+TypeComparer.singletonInterval@2513	core/TypeComparer.scala	2513	K264	cycle	-	-	switch	-	-
+TypeComparer.singletonInterval.isSingletonBounds@2514	core/TypeComparer.scala	2514	K264	cycle	-	-	switch	-	-
+TypeComparer.glb@2525	core/TypeComparer.scala	2525	K264	cycle	-	-	switch	-	-
+TypeComparer.glb.mergedGlb@2532	core/TypeComparer.scala	2532	K264	cycle	-	-	switch	-	-
+TypeComparer.lub@2572	core/TypeComparer.scala	2572	K264	cycle	-	-	switch	-	-
+TypeComparer.lub.mergedLub@2579	core/TypeComparer.scala	2579	K264	cycle	-	-	switch	-	-
+TypeComparer.glbArgs@2656	core/TypeComparer.scala	2656	K264	cycle	-	-	switch	13	row 13: src/typer/subtype.rs 2951 (lub), 3224 (soft_lub), 3206 (union_join), 3012 (join), 4248 (glb), 4201 (merged_lub), 4228 (drop_if_sub)
+TypeComparer.dropIfSuper@2687	core/TypeComparer.scala	2687	K264	cycle	-	-	switch	-	-
+TypeComparer.dropIfSub@2700	core/TypeComparer.scala	2700	K264	cycle	-	-	switch	-	-
+TypeComparer.andTypeGen@2725	core/TypeComparer.scala	2725	K264	cycle	-	-	switch	-	-
+TypeComparer.andType@2754	core/TypeComparer.scala	2754	K264	cycle	-	-	switch	-	-
+TypeComparer.trySimplify@2758	core/TypeComparer.scala	2758	K264	cycle	-	-	switch	-	-
+TypeComparer.orType@2771	core/TypeComparer.scala	2771	K264	cycle	-	-	switch	-	-
+TypeComparer.liftIfHK@2787	core/TypeComparer.scala	2787	K264	cycle	-	-	switch	-	-
+TypeComparer.distributeAnd@2816	core/TypeComparer.scala	2816	K264	cycle	-	-	switch	-	-
+TypeComparer.distributeOr@2871	core/TypeComparer.scala	2871	K264	cycle	-	-	switch	-	-
+TypeComparer.makeVarState@2926	core/TypeComparer.scala	2926	K217	below	-	-	ahead by position	cc	-
+TypeComparer.subCaptures@2929	core/TypeComparer.scala	2929	K218	below	-	-	ahead by position	cc	-
+TypeComparer.compareCaptures@2944	core/TypeComparer.scala	2944	K222	below	-	-	ahead by position	cc	-
+TypeComparer.traceInfo@2967	core/TypeComparer.scala	2967	K258	below	-	-	ahead by position	-	-
+TypeComparer.provablyDisjoint@3046	core/TypeComparer.scala	3046	K264	cycle	-	-	switch	-	-
+TypeComparer.provablyDisjoint@3049	core/TypeComparer.scala	3049	K264	cycle	-	-	switch	-	-
+TypeComparer.provablyDisjoint.disjointnessBoundary@3055	core/TypeComparer.scala	3055	K199	below	-	-	ahead by position	-	-
+TypeComparer.provablyDisjoint.isBaseTypeWithDisjointArguments@3195	core/TypeComparer.scala	3195	K264	cycle	-	-	switch	-	-
+TypeComparer.provablyDisjoint.existsCommonBaseTypeWithDisjointArguments@3213	core/TypeComparer.scala	3213	K264	cycle	-	-	switch	-	-
+TypeComparer.provablyDisjointTypeArgs@3304	core/TypeComparer.scala	3304	K264	cycle	-	-	switch	-	-
+TypeComparer.provablyDisjointTypeArgs.cannotBeNothing@3307	core/TypeComparer.scala	3307	K264	cycle	-	-	switch	-	-
+TypeComparer.provablyDisjointTypeArgs.covariantDisjoint@3317	core/TypeComparer.scala	3317	K264	cycle	-	-	switch	-	-
+TypeComparer.provablyDisjointTypeArgs.invariantDisjoint@3329	core/TypeComparer.scala	3329	K264	cycle	-	-	switch	-	-
+TypeComparer.explainingTypeComparer@3349	core/TypeComparer.scala	3349	K264	cycle	-	-	switch	-	-
+TypeComparer.explained@3359	core/TypeComparer.scala	3359	K264	cycle	-	-	switch	-	-
+TypeComparer.explaining@3362	core/TypeComparer.scala	3362	K264	cycle	-	-	switch	-	-
+TypeComparer$.topLevelSubType@3467	core/TypeComparer.scala	3467	K264	cycle	-	-	switch	-	-
+TypeComparer$.isSubType@3473	core/TypeComparer.scala	3473	K264	cycle	-	-	switch	-	-
+TypeComparer$.isSameType@3476	core/TypeComparer.scala	3476	K264	cycle	-	-	switch	-	-
+TypeComparer$.isSubTypeWhenFrozen@3479	core/TypeComparer.scala	3479	K264	cycle	-	-	switch	-	-
+TypeComparer$.matchingMethodParams@3497	core/TypeComparer.scala	3497	K264	cycle	-	-	switch	-	-
+TypeComparer$.lub@3500	core/TypeComparer.scala	3500	K264	cycle	-	-	switch	-	-
+TypeComparer$.lub@3504	core/TypeComparer.scala	3504	K264	cycle	-	-	switch	-	-
+TypeComparer$.glb@3510	core/TypeComparer.scala	3510	K264	cycle	-	-	switch	-	-
+TypeComparer$.liftIfHK@3526	core/TypeComparer.scala	3526	K264	cycle	-	-	switch	-	-
+TypeComparer$.instanceType@3537	core/TypeComparer.scala	3537	K264	cycle	-	-	switch	-	-
+TypeComparer$.bounds@3543	core/TypeComparer.scala	3543	K37	below	-	-	ahead by position	-	-
+TypeComparer$.fullBounds@3546	core/TypeComparer.scala	3546	K264	cycle	-	-	switch	-	-
+TypeComparer$.fullUpperBound@3552	core/TypeComparer.scala	3552	K264	cycle	-	-	switch	-	-
+TypeComparer$.addToConstraint@3555	core/TypeComparer.scala	3555	K264	cycle	-	-	switch	-	-
+MatchReducer.matchCases@3634	core/TypeComparer.scala	3634	K264	cycle	-	-	switch	mr13	-
+MatchReducer.matchCases.paramInstances@3639	core/TypeComparer.scala	3639	K264	cycle	-	-	switch	-	-
+MatchReducer.matchCases.paramInstances.apply@3640	core/TypeComparer.scala	3640	K264	cycle	-	-	switch	-	-
+MatchReducer.matchCases.matchCase@3685	core/TypeComparer.scala	3685	K264	cycle	-	-	switch	-	-
+MatchReducer.matchCases.matchSubTypeTest@3693	core/TypeComparer.scala	3693	K264	cycle	-	-	switch	-	-
+MatchReducer.matchCases.matchSpeccedPatMat@3707	core/TypeComparer.scala	3707	K264	cycle	-	-	switch	-	-
+MatchReducer.matchCases.matchSpeccedPatMat.rec@3711	core/TypeComparer.scala	3711	K264	cycle	-	-	switch	-	-
+MatchReducer.matchCases.matchSpeccedPatMat.matchArgs@3868	core/TypeComparer.scala	3868	K264	cycle	-	-	switch	-	-
+MatchReducer.matchCases.matchLegacyPatMat@3905	core/TypeComparer.scala	3905	K264	cycle	-	-	switch	6,mr13	row 6: none (the match reducer's binders in the shared constraint: src/typer/matchtypes.rs)
+MatchReducer.matchCases.matchLegacyPatMat.matches@3911	core/TypeComparer.scala	3911	K264	cycle	-	-	switch	6,mr13	row 6: none (the match reducer's binders in the shared constraint: src/typer/matchtypes.rs)
+MatchReducer.matchCases.matchLegacyPatMat.redux@3924	core/TypeComparer.scala	3924	K264	cycle	-	-	switch	6,mr13	row 6: none (the match reducer's binders in the shared constraint: src/typer/matchtypes.rs)
+MatchReducer.matchCases.recur@3954	core/TypeComparer.scala	3954	K264	cycle	-	-	switch	-	-
+ExplainingTypeComparer.explainingTypeComparer@4010	core/TypeComparer.scala	4010	K264	cycle	-	-	switch	-	-
+ExplainingTypeComparer.frozenNotice@4051	core/TypeComparer.scala	4051	K338	below	-	-	ahead by position	-	-
+ExplainingTypeComparer.recur@4054	core/TypeComparer.scala	4054	K264	cycle	-	-	switch	-	-
+ExplainingTypeComparer.hasMatchingMember@4065	core/TypeComparer.scala	4065	K264	cycle	-	-	switch	-	-
+ExplainingTypeComparer.lub@4070	core/TypeComparer.scala	4070	K264	cycle	-	-	switch	-	-
+ExplainingTypeComparer.glb@4075	core/TypeComparer.scala	4075	K264	cycle	-	-	switch	-	-
+ExplainingTypeComparer.addConstraint@4080	core/TypeComparer.scala	4080	K264	cycle	-	-	switch	-	-
+ExplainingTypeComparer.gadtAddBound@4085	core/TypeComparer.scala	4085	K264	cycle	-	-	switch	-	-
+ExplainingTypeComparer.subCaptures@4090	core/TypeComparer.scala	4090	K219	below	-	-	ahead by position	-	-
+TypeOps$.simplify@133	core/TypeOps.scala	133	K264	cycle	-	-	switch	-	-
+TypeOps$.simplify.apply@188	core/TypeOps.scala	188	K197	below	-	-	ahead by position	-	-
+TyperState$.initialState@21	core/TyperState.scala	21	K325	below	-	typer state	ahead by position	-	-
+TyperState$.snapshot@34	core/TyperState.scala	34	K194	below	-	typer state	ahead by position	-	-
+TyperState$.resetTo@37	core/TyperState.scala	37	K193	below	-	typer state	ahead by position	-	-
+TyperState.id@51	core/TyperState.scala	51	K212	below	-	typer state	ahead by position	-	-
+TyperState.reporter@57	core/TyperState.scala	57	K7	below	-	typer state	ahead by position	-	-
+TyperState.setReporter@60	core/TyperState.scala	60	K211	below	-	typer state	ahead by position	-	-
+TyperState.constraint@64	core/TyperState.scala	64	K6	below	-	typer state	ahead by position	-	-
+TyperState.constraint_=@65	core/TyperState.scala	65	K137	below	-	typer state	ahead by position	-	-
+TyperState.isCommittable@76	core/TyperState.scala	76	K135	below	-	typer state	ahead by position	-	-
+TyperState.setCommittable@78	core/TyperState.scala	78	K164	below	-	typer state	ahead by position	-	-
+TyperState.isGlobalCommittable@82	core/TyperState.scala	82	K136	below	-	typer state	ahead by position	-	-
+TyperState.ownedVars@94	core/TyperState.scala	94	K44	below	-	typer state	ahead by position	-	-
+TyperState.ownedVars_=@95	core/TyperState.scala	95	K163	below	-	typer state	ahead by position	-	-
+TyperState.init@102	core/TyperState.scala	102	K210	below	-	typer state	ahead by position	-	-
+TyperState.fresh@114	core/TyperState.scala	114	K215	below	-	typer state	ahead by position	-	-
+TyperState.uninstVars@124	core/TyperState.scala	124	K499	below	-	typer state	ahead by position	-	-
+TyperState.nestingLevel@127	core/TyperState.scala	127	K162	below	-	typer state	ahead by position	-	-
+TyperState.setNestingLevel@134	core/TyperState.scala	134	K165	below	-	typer state	ahead by position	-	-
+TyperState.uncommittedAncestor@141	core/TyperState.scala	141	K130	below	-	typer state	ahead by position	-	-
+TyperState.commit@163	core/TyperState.scala	163	K264	cycle	-	typer state	interface ahead	-	-
+TyperState.ensureNotConflicting@205	core/TyperState.scala	205	K151	below	-	typer state	ahead by position	-	-
+TyperState.mergeConstraintWith@222	core/TyperState.scala	222	K264	cycle	-	typer state	interface ahead	-	-
+TyperState.includeVar@272	core/TyperState.scala	272	K141	below	-	typer state	ahead by position	-	-
+TyperState.isOwnedAnywhere@281	core/TyperState.scala	281	K152	below	-	typer state	ahead by position	-	-
+TyperState.gc@288	core/TyperState.scala	288	K140	below	-	typer state	ahead by position	-	-
+TyperState.toString@304	core/TyperState.scala	304	K214	below	-	typer state	ahead by position	-	-
+TyperState.toString.ids@305	core/TyperState.scala	305	K213	below	-	typer state	ahead by position	-	-
+TyperState.stateChainStr@311	core/TyperState.scala	311	K498	below	-	typer state	ahead by position	-	-
+Types$.Type.isRef@200	core/Types.scala	200	K20	below	-	-	ahead by position	-	-
+Types$.Type.isSingletonBounded@356	core/Types.scala	356	K264	cycle	-	-	switch	-	-
+Types$.Type.<:<@1198	core/Types.scala	1198	K264	cycle	-	-	switch	-	-
+Types$.Type.frozen_<:<@1204	core/Types.scala	1204	K264	cycle	-	-	switch	-	-
+Types$.Type.=:=@1212	core/Types.scala	1212	K264	cycle	-	-	switch	-	-
+Types$.Type.relaxed_<:<@1231	core/Types.scala	1231	K264	cycle	-	-	switch	-	-
+Types$.Type.&@1297	core/Types.scala	1297	K264	cycle	-	-	switch	-	-
+Types$.Type.safe_&@1311	core/Types.scala	1311	K264	cycle	-	-	switch	-	-
+Types$.Type.|@1331	core/Types.scala	1331	K264	cycle	-	-	switch	-	-
+Types$.Type.widenUnion@1454	core/Types.scala	1454	K264	cycle	-	-	switch	-	-
+Types$.Type.widenUnionWithoutNull@1467	core/Types.scala	1467	K264	cycle	-	-	switch	-	-
+Types$.Type.widenSingletons@1485	core/Types.scala	1485	K264	cycle	-	-	switch	-	-
+Types$.Type.dealias@1546	core/Types.scala	1546	K14	below	-	-	ahead by position	-	-
+Types$.Type.tryNormalize@1630	core/Types.scala	1630	K264	cycle	-	-	switch	-	-
+Types$.Type.simplified@2125	core/Types.scala	2125	K264	cycle	-	-	switch	-	-
+Types$.LazyRef.ref@3223	core/Types.scala	3223	K9	below	-	-	ahead by position	-	-
+Types$.AndType$.makeHk@3629	core/Types.scala	3629	K264	cycle	-	-	switch	-	-
+Types$.OrType.widenUnionWithoutNull@3674	core/Types.scala	3674	K264	cycle	-	-	switch	-	-
+Types$.OrType.computeWidenSingletons@3696	core/Types.scala	3696	K264	cycle	-	-	switch	-	-
+Types$.OrType.widenSingletons@3707	core/Types.scala	3707	K264	cycle	-	-	switch	-	-
+Types$.OrType$.makeHk@3771	core/Types.scala	3771	K264	cycle	-	-	switch	-	-
+Types$.TypeVar.setPermanentInst@5070	core/Types.scala	5070	K139	below	-	-	ahead by position	4	row 4: src/typer/subtype.rs 272 (deref: one Var), 283 (deref_canonical), 153 (permanent_instance)
+Types$.TypeVar.nestingLevel@5107	core/Types.scala	5107	K167	below	-	-	ahead by position	4	row 4: src/typer/subtype.rs 272 (deref: one Var), 283 (deref_canonical), 153 (permanent_instance)
+Types$.TypeVar.instanceOpt@5112	core/Types.scala	5112	K13	below	-	-	ahead by position	4	row 4: src/typer/subtype.rs 272 (deref: one Var), 283 (deref_canonical), 153 (permanent_instance)
+Types$.TypeVar.isInstantiated@5116	core/Types.scala	5116	K178	below	-	-	ahead by position	4	row 4: src/typer/subtype.rs 272 (deref: one Var), 283 (deref_canonical), 153 (permanent_instance)
+Types$.TypeVar.instantiateWith@5124	core/Types.scala	5124	K264	cycle	-	-	switch	4	row 4: src/typer/subtype.rs 272 (deref: one Var), 283 (deref_canonical), 153 (permanent_instance)
+Types$.TypeVar.typeToInstantiateWith@5139	core/Types.scala	5139	K264	cycle	-	-	switch	-	-
+Types$.TypeVar.instantiate@5149	core/Types.scala	5149	K264	cycle	-	-	switch	-	-
+Types$.TypeVar.isPrecise@5159	core/Types.scala	5159	K18	below	-	-	ahead by position	13,c-widenInferred	row 13: src/typer/subtype.rs 2951 (lub), 3224 (soft_lub), 3206 (union_join), 3012 (join), 4248 (glb), 4201 (merged_lub), 4228 (drop_if_sub) | row c-widenInferred: src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+Types$.TypeVar.hasPreciseUpperBound@5162	core/Types.scala	5162	K17	below	-	-	ahead by position	13,c-widenInferred	row 13: src/typer/subtype.rs 2951 (lub), 3224 (soft_lub), 3206 (union_join), 3012 (join), 4248 (glb), 4201 (merged_lub), 4228 (drop_if_sub) | row c-widenInferred: src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+Types$.TypeVar.widenPolicy@5172	core/Types.scala	5172	K204	below	-	-	ahead by position	13,c-widenInferred	row 13: src/typer/subtype.rs 2951 (lub), 3224 (soft_lub), 3206 (union_join), 3012 (join), 4248 (glb), 4201 (merged_lub), 4228 (drop_if_sub) | row c-widenInferred: src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+Types$.TypeVar.currentEntry@5180	core/Types.scala	5180	K182	below	-	-	ahead by position	-	-
+Types$.TypeVar.hasLowerBound@5183	core/Types.scala	5183	K205	below	-	-	ahead by position	-	-
+Types$.TypeVar.hasUpperBound@5186	core/Types.scala	5186	K206	below	-	-	ahead by position	-	-
+Types$.TypeVar.stripTypeVar@5191	core/Types.scala	5191	K38	below	-	-	ahead by position	-	-
+Types$.MatchType.reduced@5259	core/Types.scala	5259	K264	cycle	-	-	switch	-	-
+Types$.MatchType.reduced.contextInfo@5261	core/Types.scala	5261	K264	cycle	-	-	switch	-	-
+Types$.MatchType.reduced.setReductionContext@5273	core/Types.scala	5273	K264	cycle	-	-	switch	-	-
+Types$.MatchType.reduced.changedReductionContext@5307	core/Types.scala	5307	K264	cycle	-	-	switch	-	-
+Types$.TypeBounds.contains@5737	core/Types.scala	5737	K264	cycle	-	-	switch	-	-
+Types$.TypeBounds.&@5750	core/Types.scala	5750	K264	cycle	-	-	switch	-	-
+Types$.TypeBounds.&@5776	core/Types.scala	5776	K264	cycle	-	-	switch	-	-
+Types$.TypeBounds.|@5781	core/Types.scala	5781	K264	cycle	-	-	switch	-	-
+Types$.TypeAccumulator.foldOver@6947	core/Types.scala	6947	K264	cycle	-	-	switch	-	-
+Inferencing$.isFullyDefined@30	typer/Inferencing.scala	30	K264	cycle	-	-	switch	c-isFullyDefined	row c-isFullyDefined: src/typer/subtype.rs 4337 (fully_defined), 4350 (inst_direction), 4374 (define_vars_in), 4405 (can_define_further), 4445 (fully_define)
+Inferencing$.instantiateSelected@61	typer/Inferencing.scala	61	K264	cycle	-	-	switch	c-instantiateSelected	row c-instantiateSelected: src/typer/subtype.rs 5394 (solve_selected_in), 5340 (solve_maximized_in)
+Inferencing$.IsFullyDefinedAccumulator.instantiate@214	typer/Inferencing.scala	214	K264	cycle	-	-	switch	c-isFullyDefined	row c-isFullyDefined: src/typer/subtype.rs 4337 (fully_defined), 4350 (inst_direction), 4374 (define_vars_in), 4405 (can_define_further), 4445 (fully_define)
+Inferencing$.IsFullyDefinedAccumulator.apply@231	typer/Inferencing.scala	231	K264	cycle	-	-	switch	c-isFullyDefined	row c-isFullyDefined: src/typer/subtype.rs 4337 (fully_defined), 4350 (inst_direction), 4374 (define_vars_in), 4405 (can_define_further), 4445 (fully_define)
+Inferencing$.IsFullyDefinedAccumulator.process@258	typer/Inferencing.scala	258	K264	cycle	-	-	switch	c-isFullyDefined	row c-isFullyDefined: src/typer/subtype.rs 4337 (fully_defined), 4350 (inst_direction), 4374 (define_vars_in), 4405 (can_define_further), 4445 (fully_define)
+Inferencing$.IsFullyDefinedAccumulator.process.maximize@260	typer/Inferencing.scala	260	K264	cycle	-	-	switch	c-isFullyDefined	row c-isFullyDefined: src/typer/subtype.rs 4337 (fully_defined), 4350 (inst_direction), 4374 (define_vars_in), 4405 (can_define_further), 4445 (fully_define)
+Inferencing$.instDirection@435	typer/Inferencing.scala	435	K264	cycle	-	-	switch	c-isFullyDefined	row c-isFullyDefined: src/typer/subtype.rs 4337 (fully_defined), 4350 (inst_direction), 4374 (define_vars_in), 4405 (can_define_further), 4445 (fully_define)
+Inferencing$.instDecision@451	typer/Inferencing.scala	451	K264	cycle	-	-	switch	c-isFullyDefined	row c-isFullyDefined: src/typer/subtype.rs 4337 (fully_defined), 4350 (inst_direction), 4374 (define_vars_in), 4405 (can_define_further), 4445 (fully_define)
+ProtoTypes$.Compatibility.isCompatible@44	typer/ProtoTypes.scala	44	K264	cycle	-	-	switch	-	-
+ProtoTypes$.Compatibility.normalizedCompatible@58	typer/ProtoTypes.scala	58	K264	cycle	-	-	switch	-	-
+ProtoTypes$.Compatibility.normalizedCompatible.testCompat@60	typer/ProtoTypes.scala	60	K264	cycle	-	-	switch	-	-
+ProtoTypes$.SelectionProto.hasUnknownMembers@235	typer/ProtoTypes.scala	235	K209	below	-	-	ahead by position	-	-
+ProtoTypes$.SelectionProto.isMatchedBy@257	typer/ProtoTypes.scala	257	K264	cycle	-	-	switch	-	-
+ProtoTypes$.SelectionProto.isMatchedBy.qualifies@263	typer/ProtoTypes.scala	263	K264	cycle	-	-	switch	-	-
+ProtoTypes$.SelectionProto.isErroneous@291	typer/ProtoTypes.scala	291	K264	cycle	-	-	switch	-	-
+ProtoTypes$.SelectionProto.unusableForInference@294	typer/ProtoTypes.scala	294	K264	cycle	-	-	switch	-	-
+ProtoTypes$.FunProto.isMatchedBy@407	typer/ProtoTypes.scala	407	K264	cycle	-	-	switch	-	-
+ProtoTypes$.FunProto.derivedFunProto@415	typer/ProtoTypes.scala	415	K264	cycle	-	-	switch	-	-
+ProtoTypes$.FunProto.isUndefined@432	typer/ProtoTypes.scala	432	K207	below	-	-	ahead by position	-	-
+ProtoTypes$.FunProto.cacheTypedArg@471	typer/ProtoTypes.scala	471	K264	cycle	-	-	switch	-	-
+ProtoTypes$.FunProto.typedArgs@508	typer/ProtoTypes.scala	508	K264	cycle	-	-	switch	c-instantiateSelected	row c-instantiateSelected: src/typer/subtype.rs 5394 (solve_selected_in), 5340 (solve_maximized_in)
+ProtoTypes$.FunProto.isErroneous@623	typer/ProtoTypes.scala	623	K264	cycle	-	-	switch	-	-
+ProtoTypes$.FunProto.unusableForInference@626	typer/ProtoTypes.scala	626	K264	cycle	-	-	switch	-	-
+ProtoTypes$.FunProto.map@631	typer/ProtoTypes.scala	631	K264	cycle	-	-	switch	-	-
+ProtoTypes$.FunProto.fold@634	typer/ProtoTypes.scala	634	K264	cycle	-	-	switch	-	-
+ProtoTypes$.FunProto.deepenProto@637	typer/ProtoTypes.scala	637	K264	cycle	-	-	switch	-	-
+ProtoTypes$.FunProto.deepenProtoTrans@640	typer/ProtoTypes.scala	640	K264	cycle	-	-	switch	-	-
+ProtoTypes$.FunProto.ignoreSelectionProto@643	typer/ProtoTypes.scala	643	K264	cycle	-	-	switch	-	-
+ProtoTypes$.FunProto.withContext@646	typer/ProtoTypes.scala	646	K264	cycle	-	-	switch	-	-
+ProtoTypes$.ViewProto.isErroneous@690	typer/ProtoTypes.scala	690	K264	cycle	-	-	switch	-	-
+ProtoTypes$.ViewProto.unusableForInference@693	typer/ProtoTypes.scala	693	K264	cycle	-	-	switch	-	-
+ProtoTypes$.PolyProto.isErroneous@743	typer/ProtoTypes.scala	743	K264	cycle	-	-	switch	-	-
+ProtoTypes$.PolyProto.unusableForInference@746	typer/ProtoTypes.scala	746	K264	cycle	-	-	switch	-	-
+ProtoTypes$.PolyProto.fold@752	typer/ProtoTypes.scala	752	K264	cycle	-	-	switch	-	-
+ProtoTypes$.PreciseConstrained$.unapply@788	typer/ProtoTypes.scala	788	K42	below	-	-	ahead by position	-	-
+ProtoTypes$.constrained@804	typer/ProtoTypes.scala	804	K264	cycle	-	-	switch	mr13	-
+ProtoTypes$.constrained.preciseConstrainedRefs@817	typer/ProtoTypes.scala	817	K43	below	-	-	ahead by position	mr13	-
+ProtoTypes$.constrained.newTypeVars@830	typer/ProtoTypes.scala	830	K45	below	-	-	ahead by position	mr13	-
+ProtoTypes$.constrained@851	typer/ProtoTypes.scala	851	K264	cycle	-	-	switch	-	-
+ProtoTypes$.instantiateWithTypeVars@855	typer/ProtoTypes.scala	855	K264	cycle	-	-	switch	-	-
+ProtoTypes$.newTypeVar@869	typer/ProtoTypes.scala	869	K264	cycle	-	-	switch	-	-
+ProtoTypes$.newDepTypeVar@891	typer/ProtoTypes.scala	891	K264	cycle	-	-	switch	-	-
+ProtoTypes$.resultTypeApprox@899	typer/ProtoTypes.scala	899	K264	cycle	-	-	switch	c-wildApprox	row c-wildApprox: src/typer/implicits.rs 5056 (wild_approx), 5143 (wild_approx_form); src/typer/conversions.rs 2230 (wild_approx_vars); burn-down line 11 (path_approx)
+ProtoTypes$.resultTypeApprox.replacement@901	typer/ProtoTypes.scala	901	K264	cycle	-	-	switch	c-wildApprox	row c-wildApprox: src/typer/implicits.rs 5056 (wild_approx), 5143 (wild_approx_form); src/typer/conversions.rs 2230 (wild_approx_vars); burn-down line 11 (path_approx)
+ProtoTypes$.normalize@928	typer/ProtoTypes.scala	928	K264	cycle	-	-	switch	-	-
+Typer.typed@4021	typer/Typer.scala	4021	K208	below	-	-	ahead by position	-	-

@@ -1,9 +1,9 @@
 node	file	line	unit	why
-PatternTypeConstrainer.constrainPatternType.classesMayBeCompatible@78	core/PatternTypeConstrainer.scala	78	U4	nested in PatternTypeConstrainer.constrainPatternType@76
-PatternTypeConstrainer.constrainPatternType.constrainUpcasted.buildAndType@101	core/PatternTypeConstrainer.scala	101	U4	nested in PatternTypeConstrainer.constrainPatternType.constrainUpcasted@99
-PatternTypeConstrainer.constrainPatternType.constrainUpcasted.allParentsSharedWithPat@121	core/PatternTypeConstrainer.scala	121	U4	nested in PatternTypeConstrainer.constrainPatternType.constrainUpcasted@99
-PatternTypeConstrainer.constrainSimplePatternType.refinementIsInvariant@230	core/PatternTypeConstrainer.scala	230	U68	nested in PatternTypeConstrainer.constrainSimplePatternType@229
-PatternTypeConstrainer.constrainSimplePatternType.widenVariantParams@237	core/PatternTypeConstrainer.scala	237	U68	nested in PatternTypeConstrainer.constrainSimplePatternType@229
+PatternTypeConstrainer.constrainPatternType.classesMayBeCompatible@78	core/PatternTypeConstrainer.scala	78	U3	nested in PatternTypeConstrainer.constrainPatternType@76
+PatternTypeConstrainer.constrainPatternType.constrainUpcasted.buildAndType@101	core/PatternTypeConstrainer.scala	101	U3	nested in PatternTypeConstrainer.constrainPatternType.constrainUpcasted@99
+PatternTypeConstrainer.constrainPatternType.constrainUpcasted.allParentsSharedWithPat@121	core/PatternTypeConstrainer.scala	121	U3	nested in PatternTypeConstrainer.constrainPatternType.constrainUpcasted@99
+PatternTypeConstrainer.constrainSimplePatternType.refinementIsInvariant@230	core/PatternTypeConstrainer.scala	230	U64	nested in PatternTypeConstrainer.constrainSimplePatternType@229
+PatternTypeConstrainer.constrainSimplePatternType.widenVariantParams@237	core/PatternTypeConstrainer.scala	237	U64	nested in PatternTypeConstrainer.constrainSimplePatternType@229
 TypeComparer.comparerContext@39	core/TypeComparer.scala	39	U1	its callers' unit
 TypeComparer.subtypeCheckInProgress@87	core/TypeComparer.scala	87	U1	its callers' unit
 TypeComparer.recordGadtUsageIf@126	core/TypeComparer.scala	126	U1	its callers' unit
@@ -68,61 +68,69 @@ ExplainingTypeComparer.traceIndented@4025	core/TypeComparer.scala	4025	U1	its ca
 ExplainingTypeComparer.traceIndentedIfNotShort@4048	core/TypeComparer.scala	4048	U1	its callers' unit
 ExplainingTypeComparer.recur.moreInfo@4055	core/TypeComparer.scala	4055	U1	nested in ExplainingTypeComparer.recur@4054
 ExplainingTypeComparer.recur.approxStr@4060	core/TypeComparer.scala	4060	U1	nested in ExplainingTypeComparer.recur@4054
-ExplainingTypeComparer.lastTrace@4095	core/TypeComparer.scala	4095	U1	called from several units: U1,U180; owned by the first
-Implicits$.ContextualImplicits.refs@307	typer/Implicits.scala	307	U101	its callers' unit
-Implicits$.ContextualImplicits.outerImplicits@308	typer/Implicits.scala	308	U101	called from several units: U101,U106; owned by the first
-Implicits$.ContextualImplicits.isImport@309	typer/Implicits.scala	309	U101	its callers' unit
-Implicits$.ContextualImplicits.level@316	typer/Implicits.scala	316	U101	its callers' unit
-Implicits$.ContextualImplicits.level.isSameOwner@317	typer/Implicits.scala	317	U101	nested in Implicits$.ContextualImplicits.level@316
-Implicits$.ContextualImplicits.level.isSameScope@318	typer/Implicits.scala	318	U101	nested in Implicits$.ContextualImplicits.level@316
-Implicits$.ContextualImplicits.level.isLazyImplicit@319	typer/Implicits.scala	319	U101	nested in Implicits$.ContextualImplicits.level@316
-Implicits$.ContextualImplicits.isOutermost@331	typer/Implicits.scala	331	U101	its callers' unit
-Implicits$.ContextualImplicits.bindingPrec@336	typer/Implicits.scala	336	U101	its callers' unit
-Implicits$.ContextualImplicits.combineEligibles@339	typer/Implicits.scala	339	U101	its callers' unit
-Inferencing$.instantiateSelected.appliesTo@65	typer/Inferencing.scala	65	U43	nested in Inferencing$.instantiateSelected@61
+ExplainingTypeComparer.lastTrace@4095	core/TypeComparer.scala	4095	U1	called from several units: U1,U176; owned by the first
+Types$.Type.hasAnyKind@371	core/Types.scala	371	U38	its callers' unit
+Types$.Type.isNotNull@385	core/Types.scala	385	U182	its callers' unit
+Implicits$.ContextualImplicits.refs@307	typer/Implicits.scala	307	U96	its callers' unit
+Implicits$.ContextualImplicits.outerImplicits@308	typer/Implicits.scala	308	U96	called from several units: U96,U101; owned by the first
+Implicits$.ContextualImplicits.isImport@309	typer/Implicits.scala	309	U96	its callers' unit
+Implicits$.ContextualImplicits.level@316	typer/Implicits.scala	316	U96	its callers' unit
+Implicits$.ContextualImplicits.level.isSameOwner@317	typer/Implicits.scala	317	U96	nested in Implicits$.ContextualImplicits.level@316
+Implicits$.ContextualImplicits.level.isSameScope@318	typer/Implicits.scala	318	U96	nested in Implicits$.ContextualImplicits.level@316
+Implicits$.ContextualImplicits.level.isLazyImplicit@319	typer/Implicits.scala	319	U96	nested in Implicits$.ContextualImplicits.level@316
+Implicits$.ContextualImplicits.isOutermost@331	typer/Implicits.scala	331	U96	its callers' unit
+Implicits$.ContextualImplicits.bindingPrec@336	typer/Implicits.scala	336	U96	its callers' unit
+Implicits$.ContextualImplicits.combineEligibles@339	typer/Implicits.scala	339	U96	its callers' unit
+Inferencing$.instantiateSelected.appliesTo@65	typer/Inferencing.scala	65	U1	nested in Inferencing$.instantiateSelected@61
 Inferencing$.IsFullyDefinedAccumulator.improve@175	typer/Inferencing.scala	175	U1	its callers' unit
 Inferencing$.IsFullyDefinedAccumulator.improve.apply@176	typer/Inferencing.scala	176	U1	nested in Inferencing$.IsFullyDefinedAccumulator.improve@175
 Inferencing$.IsFullyDefinedAccumulator.improve.apply.tryWidened@177	typer/Inferencing.scala	177	U1	nested in Inferencing$.IsFullyDefinedAccumulator.improve.apply@176
 Inferencing$.IsFullyDefinedAccumulator.improve.mapArg@205	typer/Inferencing.scala	205	U1	nested in Inferencing$.IsFullyDefinedAccumulator.improve@175
-Inferencing$.approximateGADT@276	typer/Inferencing.scala	276	U194	called from several units: U194,U216; owned by the first
-Inferencing$.tvarsInParams.occurring@408	typer/Inferencing.scala	408	U122	nested in Inferencing$.tvarsInParams@391
-Inferencing$.companionRef@475	typer/Inferencing.scala	475	U58	its callers' unit
-Inferencing$.variances.accu$.setVariance@560	typer/Inferencing.scala	560	U66	nested in Inferencing$.variances@555
-Inferencing$.variances.propagate.traverse@580	typer/Inferencing.scala	580	U65	nested in Inferencing$.variances.propagate@578
-Inferencing$.hasCaptureConversionArg@633	typer/Inferencing.scala	633	U46	its callers' unit
-Inferencing.instantiateTypeVars.typeVarsIn@751	typer/Inferencing.scala	751	U133	nested in Inferencing.instantiateTypeVars@713
-Inferencing.constrainIfDependentParamRef.findArg@847	typer/Inferencing.scala	847	U125	nested in Inferencing.constrainIfDependentParamRef@843
+Inferencing$.approximateGADT@276	typer/Inferencing.scala	276	U190	called from several units: U190,U212; owned by the first
+Inferencing$.tvarsInParams.occurring@408	typer/Inferencing.scala	408	U117	nested in Inferencing$.tvarsInParams@391
+Inferencing$.companionRef@475	typer/Inferencing.scala	475	U54	its callers' unit
+Inferencing$.variances.accu$.setVariance@560	typer/Inferencing.scala	560	U62	nested in Inferencing$.variances@555
+Inferencing$.variances.propagate.traverse@580	typer/Inferencing.scala	580	U61	nested in Inferencing$.variances.propagate@578
+Inferencing$.hasCaptureConversionArg@633	typer/Inferencing.scala	633	U42	its callers' unit
+Inferencing.instantiateTypeVars.typeVarsIn@751	typer/Inferencing.scala	751	U128	nested in Inferencing.instantiateTypeVars@713
+Inferencing.constrainIfDependentParamRef.findArg@847	typer/Inferencing.scala	847	U120	nested in Inferencing.constrainIfDependentParamRef@843
 Value.canImprove@888	typer/Inferencing.scala	888	U1	its callers' unit
 ProtoTypes$.Compatibility.viewExists@35	typer/ProtoTypes.scala	35	U1	called from several units: U1,U41; owned by the first
 ProtoTypes$.NoViewsAllowed$.viewExists@162	typer/ProtoTypes.scala	162	U1	called from several units: U1,U41; owned by the first
+ProtoTypes$.FixedProto.fold@168	typer/ProtoTypes.scala	168	U1	its callers' unit
 ProtoTypes$.FixedProto.toString@169	typer/ProtoTypes.scala	169	U1	its callers' unit
-ProtoTypes$.IgnoredProto.revealIgnored@178	typer/ProtoTypes.scala	178	U197	called from several units: U197,U215; owned by the first
-ProtoTypes$.IgnoredProto.deepenProto@179	typer/ProtoTypes.scala	179	U113	called from several units: U113,U197,U215; owned by the first
-ProtoTypes$.IgnoredProto.deepenProtoTrans@182	typer/ProtoTypes.scala	182	U197	called from several units: U197,U215; owned by the first
-ProtoTypes$.IgnoredProto.isMatchedBy@184	typer/ProtoTypes.scala	184	U1	called from several units: U1,U197,U215; owned by the first
+ProtoTypes$.MatchAlways.isMatchedBy@173	typer/ProtoTypes.scala	173	U1	its callers' unit
+ProtoTypes$.IgnoredProto.revealIgnored@178	typer/ProtoTypes.scala	178	U193	called from several units: U193,U211; owned by the first
+ProtoTypes$.IgnoredProto.deepenProto@179	typer/ProtoTypes.scala	179	U108	called from several units: U108,U193,U211; owned by the first
+ProtoTypes$.IgnoredProto.deepenProtoTrans@182	typer/ProtoTypes.scala	182	U193	called from several units: U193,U211; owned by the first
+ProtoTypes$.IgnoredProto.isMatchedBy@184	typer/ProtoTypes.scala	184	U1	called from several units: U1,U193,U211; owned by the first
 ProtoTypes$.IgnoredProto.isMatchedBy.takesParams@185	typer/ProtoTypes.scala	185	U1	nested in ProtoTypes$.IgnoredProto.isMatchedBy@184
-ProtoTypes$.IgnoredProto.computeHash@204	typer/ProtoTypes.scala	204	U197	called from several units: U197,U215; owned by the first
-ProtoTypes$.IgnoredProto.eql@206	typer/ProtoTypes.scala	206	U197	called from several units: U197,U215; owned by the first
-ProtoTypes$.SelectionProto.underlying@285	typer/ProtoTypes.scala	285	U67	called from several units: U67,U114,U149; owned by the first
-ProtoTypes$.SelectionProto.ignoreSelectionProto@306	typer/ProtoTypes.scala	306	U6	its callers' unit
-ProtoTypes$.SelectionProto.computeHash@309	typer/ProtoTypes.scala	309	U6	its callers' unit
-ProtoTypes$.SelectionProto.equals@314	typer/ProtoTypes.scala	314	U6	its callers' unit
-ProtoTypes$.SelectionProto.eql@320	typer/ProtoTypes.scala	320	U6	its callers' unit
-ProtoTypes$.FunOrPolyProto.applyKind@366	typer/ProtoTypes.scala	366	U2	called from several units: U2,U3,U47,U192; owned by the first
-ProtoTypes$.FunProto.resultType@405	typer/ProtoTypes.scala	405	U1	called from several units: U1,U2,U11,U50,U117,U163,U200,U213; owned by the first
-ProtoTypes$.FunProto.hasErrorArg@442	typer/ProtoTypes.scala	442	U57	its callers' unit
-ProtoTypes$.FunProto.hasInnerErrors@450	typer/ProtoTypes.scala	450	U2	its callers' unit
-ProtoTypes$.FunProto.checkNoWildcardCaptureForCBN@571	typer/ProtoTypes.scala	571	U46	its callers' unit
-ProtoTypes$.FunProto.typeOfArg@586	typer/ProtoTypes.scala	586	U3	its callers' unit
-ProtoTypes$.FunProto.toString@629	typer/ProtoTypes.scala	629	U1	called from several units: U1,U2,U213; owned by the first
-ProtoTypes$.FunProtoTyped.typedArgs@661	typer/ProtoTypes.scala	661	U3	its callers' unit
-ProtoTypes$.FunProtoTyped.typedArg@662	typer/ProtoTypes.scala	662	U3	called from several units: U3,U47; owned by the first
-ProtoTypes$.FunProtoTyped.allArgTypesAreCurrent@663	typer/ProtoTypes.scala	663	U3	its callers' unit
-ProtoTypes$.FunProtoTyped.withContext@664	typer/ProtoTypes.scala	664	U2	called from several units: U2,U3,U213; owned by the first
-ProtoTypes$.ViewProto.resultType@673	typer/ProtoTypes.scala	673	U1	called from several units: U1,U7,U11,U50,U105,U117,U163,U200; owned by the first
-ProtoTypes$.PolyProto.resultType@730	typer/ProtoTypes.scala	730	U1	called from several units: U1,U5,U11,U50,U117,U163,U200; owned by the first
+ProtoTypes$.IgnoredProto.computeHash@204	typer/ProtoTypes.scala	204	U193	called from several units: U193,U211; owned by the first
+ProtoTypes$.IgnoredProto.eql@206	typer/ProtoTypes.scala	206	U193	called from several units: U193,U211; owned by the first
+ProtoTypes$.SelectionProto.underlying@285	typer/ProtoTypes.scala	285	U38	called from several units: U38,U63,U109,U144,U182; owned by the first
+ProtoTypes$.SelectionProto.fold@298	typer/ProtoTypes.scala	298	U1	its callers' unit
+ProtoTypes$.SelectionProto.ignoreSelectionProto@306	typer/ProtoTypes.scala	306	U5	its callers' unit
+ProtoTypes$.SelectionProto.computeHash@309	typer/ProtoTypes.scala	309	U5	its callers' unit
+ProtoTypes$.SelectionProto.equals@314	typer/ProtoTypes.scala	314	U5	its callers' unit
+ProtoTypes$.SelectionProto.eql@320	typer/ProtoTypes.scala	320	U5	its callers' unit
+ProtoTypes$.FunOrPolyProto.applyKind@366	typer/ProtoTypes.scala	366	U1	called from several units: U1,U2,U43,U188; owned by the first
+ProtoTypes$.FunProto.resultType@405	typer/ProtoTypes.scala	405	U1	called from several units: U1,U11,U46,U112,U159,U196,U209; owned by the first
+ProtoTypes$.FunProto.isMatchedBy.isPoly@409	typer/ProtoTypes.scala	409	U1	nested in ProtoTypes$.FunProto.isMatchedBy@407
+ProtoTypes$.FunProto.hasErrorArg@442	typer/ProtoTypes.scala	442	U53	its callers' unit
+ProtoTypes$.FunProto.hasInnerErrors@450	typer/ProtoTypes.scala	450	U1	its callers' unit
+ProtoTypes$.FunProto.checkNoWildcardCaptureForCBN@571	typer/ProtoTypes.scala	571	U42	its callers' unit
+ProtoTypes$.FunProto.typeOfArg@586	typer/ProtoTypes.scala	586	U2	its callers' unit
+ProtoTypes$.FunProto.toString@629	typer/ProtoTypes.scala	629	U1	called from several units: U1,U209; owned by the first
+ProtoTypes$.FunProtoTyped.typedArgs@661	typer/ProtoTypes.scala	661	U1	called from several units: U1,U2; owned by the first
+ProtoTypes$.FunProtoTyped.typedArg@662	typer/ProtoTypes.scala	662	U2	called from several units: U2,U43; owned by the first
+ProtoTypes$.FunProtoTyped.allArgTypesAreCurrent@663	typer/ProtoTypes.scala	663	U2	its callers' unit
+ProtoTypes$.FunProtoTyped.withContext@664	typer/ProtoTypes.scala	664	U1	called from several units: U1,U2,U209; owned by the first
+ProtoTypes$.ViewProto.resultType@673	typer/ProtoTypes.scala	673	U1	called from several units: U1,U6,U11,U46,U100,U112,U159,U196; owned by the first
+ProtoTypes$.ViewProto.isMatchedBy@675	typer/ProtoTypes.scala	675	U1	its callers' unit
+ProtoTypes$.ViewProto.fold@698	typer/ProtoTypes.scala	698	U1	its callers' unit
+ProtoTypes$.PolyProto.resultType@730	typer/ProtoTypes.scala	730	U1	called from several units: U1,U4,U11,U46,U112,U159,U196; owned by the first
 ProtoTypes$.PolyProto.canInstantiate@732	typer/ProtoTypes.scala	732	U1	its callers' unit
-ProtoTypes$.PolyProto.isMatchedBy@736	typer/ProtoTypes.scala	736	U1	called from several units: U1,U5; owned by the first
-ProtoTypes$.representedParamRef@885	typer/ProtoTypes.scala	885	U1	called from several units: U1,U125; owned by the first
-ProtoTypes$.containsTypeParamRef@958	typer/ProtoTypes.scala	958	U3	its callers' unit
-ProtoTypes$.wildApprox.approxAnd.wildBounds@1022	typer/ProtoTypes.scala	1022	U3	nested in ProtoTypes$.wildApprox.approxAnd@1019
+ProtoTypes$.PolyProto.isMatchedBy@736	typer/ProtoTypes.scala	736	U1	called from several units: U1,U4; owned by the first
+ProtoTypes$.representedParamRef@885	typer/ProtoTypes.scala	885	U1	called from several units: U1,U120; owned by the first
+ProtoTypes$.containsTypeParamRef@958	typer/ProtoTypes.scala	958	U2	its callers' unit
+ProtoTypes$.wildApprox.approxAnd.wildBounds@1022	typer/ProtoTypes.scala	1022	U2	nested in ProtoTypes$.wildApprox.approxAnd@1019

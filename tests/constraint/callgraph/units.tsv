@@ -1,226 +1,222 @@
 unit	size	owner	components	calls_units	files	members
-U1	533	the programme: the core unit	K1,K2,K3,K4,K5,K6,K7,K8,K9,K10,K11,K12,K13,K14,K15,K16,K17,K19,K21,K22,K23,K24,K25,K26,K27,K28,K30,K31,K32,K33,K34,K35,K36,K37,K38,K39,K40,K41,K42,K43,K44,K45,K46,K47,K48,K50,K52,K53,K54,K55,K56,K57,K58,K59,K60,K61,K62,K63,K64,K65,K66,K67,K68,K69,K70,K71,K72,K73,K74,K75,K76,K77,K78,K79,K80,K81,K82,K83,K84,K85,K86,K87,K88,K89,K90,K91,K92,K93,K94,K95,K96,K97,K98,K99,K100,K101,K102,K103,K104,K105,K106,K107,K108,K109,K110,K111,K112,K113,K114,K115,K116,K117,K118,K119,K121,K122,K123,K124,K125,K128,K129,K130,K131,K132,K133,K134,K135,K136,K137,K139,K140,K141,K142,K143,K144,K145,K146,K147,K148,K149,K150,K151,K153,K154,K155,K156,K157,K158,K159,K160,K161,K162,K163,K164,K165,K166,K167,K168,K169,K170,K171,K172,K173,K174,K175,K176,K177,K179,K180,K181,K182,K183,K184,K185,K186,K187,K188,K189,K190,K191,K192,K194,K195,K196,K199,K200,K202,K203,K204,K205,K206,K207,K210,K212,K213,K214,K215,K221,K222,K223,K224,K225,K226,K227,K228,K230,K231,K234,K235,K236,K237,K238,K243,K244,K245,K247,K248,K249,K250,K251,K252,K253,K254,K255,K256,K258,K285,K286,K287,K288,K304,K305,K306,K308,K315,K316,K317,K318,K319,K320,K321,K322,K327,K336,K337,K338,K339,K340,K341,K342,K403,K404,K405,K406,K407,K408,K409,K410,K411,K412,K413,K414,K415,K416,K417,K418,K419,K420,K421,K422,K423,K424,K425,K426,K427,K428,K431,K451,K453,K454,K498,K499	U10,U13,U14,U15,U16,U17,U18,U19,U20,U21,U22,U23,U24,U25,U26,U27,U28,U33,U34,U35,U36,U37,U39,U40	core/TypeComparer.scala 189; core/OrderingConstraint.scala 105; core/GadtConstraint.scala 49; core/ConstraintHandling.scala 47; core/Types.scala 41; core/Constraint.scala 40; core/TyperState.scala 28; typer/ProtoTypes.scala 18; typer/Inferencing.scala 7; core/Contexts.scala 4; core/TypeOps.scala 2; core/Definitions.scala 1; core/Denotations.scala 1; core/TypeApplications.scala 1	(533 definitions: node-units.tsv)
-U2	16	the programme: a reader above U1	K263	U1,U10,U42,U43,U44,U45	typer/ProtoTypes.scala 16	ProtoTypes$.FunProto.cacheTypedArg@471 ProtoTypes$.FunProto.deepenProto@637 ProtoTypes$.FunProto.deepenProtoTrans@640 ProtoTypes$.FunProto.derivedFunProto@415 ProtoTypes$.FunProto.ignoreSelectionProto@643 ProtoTypes$.FunProto.isErroneous@623 ProtoTypes$.FunProto.map@631 ProtoTypes$.FunProto.typedArgs@508 ProtoTypes$.FunProto.unusableForInference@626 ProtoTypes$.FunProto.withContext@646 ProtoTypes$.PolyProto.isErroneous@743 ProtoTypes$.PolyProto.unusableForInference@746 ProtoTypes$.SelectionProto.isErroneous@291 ProtoTypes$.SelectionProto.unusableForInference@294 ProtoTypes$.ViewProto.isErroneous@690 ProtoTypes$.ViewProto.unusableForInference@693
-U3	7	the programme: a reader above U1	K269	U1,U6,U7,U10,U48	typer/ProtoTypes.scala 7	ProtoTypes$.wildApprox.approxAnd@1019 ProtoTypes$.wildApprox.approxOr@1031 ProtoTypes$.wildApprox.approxPoly@1005 ProtoTypes$.wildApprox.unconstrainedApprox@1004 ProtoTypes$.wildApprox.wildApproxBounds@1001 ProtoTypes$.wildApprox.wildArgs@978 ProtoTypes$.wildApprox@968
-U4	4	the programme: a reader above U1	K296	U1,U69,U70	core/PatternTypeConstrainer.scala 4	PatternTypeConstrainer.constrainPatternType.constrainUpcasted.tryGadtBounds@136 PatternTypeConstrainer.constrainPatternType.constrainUpcasted.trySuperType@147 PatternTypeConstrainer.constrainPatternType.constrainUpcasted@99 PatternTypeConstrainer.constrainPatternType@76
-U5	4	the programme: a reader above U1	K359	U2	typer/ProtoTypes.scala 4	ProtoTypes$.PolyProto.deepenProto@755 ProtoTypes$.PolyProto.deepenProtoTrans@758 ProtoTypes$.PolyProto.derivedPolyProto@739 ProtoTypes$.PolyProto.ignoreSelectionProto@761
-U6	3	the programme: a reader above U1	K266	U1,U2	typer/ProtoTypes.scala 3	ProtoTypes$.SelectionProto.deepenProto@300 ProtoTypes$.SelectionProto.deepenProtoTrans@303 ProtoTypes$.SelectionProto.derivedSelectionProto@287
-U7	3	the programme: a reader above U1	K267	U2	typer/ProtoTypes.scala 3	ProtoTypes$.ViewProto.deepenProto@701 ProtoTypes$.ViewProto.deepenProtoTrans@704 ProtoTypes$.ViewProto.derivedViewProto@686
-U8	2	the programme: below U1, lands with or before it	K240	-	core/Types.scala 2	Types$.MatchTypeCaseSpec$.tryConvertToSpecPattern.rec@5468 Types$.MatchTypeCaseSpec$.tryConvertToSpecPattern.recArgPatterns@5545
-U9	2	a consumer outside the programme	K429	U1,U10	printing/PlainPrinter.scala 2	PlainPrinter.toText@223 PlainPrinter.toText@828
-U10	1	below U1, outside the programme	K0	-	core/Contexts.scala 1	Contexts$.Context.typerState@147
-U11	1	the programme: a reader above U1	K18	U1,U10	typer/ProtoTypes.scala 1	ProtoTypes$.Compatibility.constrainResult.constFoldException@124
-U12	1	the programme: a reader above U1	K20	U1	typer/ProtoTypes.scala 1	ProtoTypes$.Compatibility.disregardProto@80
-U13	1	the programme: below U1, lands with or before it	K29	-	core/ConstraintHandling.scala 1	ConstraintHandling.constraint@36
-U14	1	the programme: below U1, lands with or before it	K49	-	core/ConstraintHandling.scala 1	ConstraintHandling.addOneBound.sanitize@300
-U15	1	the programme: below U1, lands with or before it	K51	-	core/ConstraintHandling.scala 1	ConstraintHandling.constraint_=@37
-U16	1	below U1, outside the programme	K120	-	core/Contexts.scala 1	Contexts$.Context.gadtState@149
-U17	1	below U1, outside the programme	K126	-	core/Contexts.scala 1	Contexts$.FreshContext.setTyperState@674
-U18	1	below U1, outside the programme	K127	-	core/Contexts.scala 1	Contexts$.FreshContext.typerState@603
-U19	1	the programme: below U1, lands with or before it	K138	-	core/ConstraintHandling.scala 1	ConstraintHandling.isSub@33
-U20	1	below U1, outside the programme	K152	U10,U17	core/Contexts.scala 1	Contexts$.Context.withTyperState@520
-U21	1	the programme: below U1, lands with or before it	K178	-	core/ConstraintHandling.scala 1	ConstraintHandling.constr@31
-U22	1	the programme: below U1, lands with or before it	K193	-	core/ConstraintHandling.scala 1	ConstraintHandling.isSame@34
-U23	1	the programme: below U1, lands with or before it	K197	-	core/ConstraintHandling.scala 1	ConstraintHandling.addBoundTransitively.description@391
-U24	1	the programme: below U1, lands with or before it	K198	-	core/ConstraintHandling.scala 1	ConstraintHandling.addBoundTransitively.msg@394
-U25	1	the programme: below U1, lands with or before it	K201	-	core/ConstraintHandling.scala 1	ConstraintHandling.addLess.description@406
-U26	1	the programme: below U1, lands with or before it	K208	-	core/ConstraintHandling.scala 1	ConstraintHandling.addConstraint.description@879
-U27	1	the programme: below U1, lands with or before it	K209	-	core/ConstraintHandling.scala 1	ConstraintHandling.addConstraint.kindCompatible@871
-U28	1	the programme: below U1, lands with or before it	K211	-	core/ConstraintHandling.scala 1	ConstraintHandling.checkPropagated.check@904
-U29	1	the programme: below U1, lands with or before it	K216	-	core/ConstraintHandling.scala 1	ConstraintHandling.fixLevels.needsFix@518
-U30	1	the programme: below U1, lands with or before it	K217	U29	core/ConstraintHandling.scala 1	ConstraintHandling.fixLevels.levelAvoid.toAvoid@555
-U31	1	the programme: below U1, lands with or before it	K218	U30	core/ConstraintHandling.scala 1	ConstraintHandling.fixLevels.levelAvoid@553
-U32	1	the programme: below U1, lands with or before it	K219	-	core/ConstraintHandling.scala 1	ConstraintHandling.fixLevels.needsLeveling@525
-U33	1	the programme: below U1, lands with or before it	K220	U31,U32	core/ConstraintHandling.scala 1	ConstraintHandling.fixLevels@516
-U34	1	the programme: below U1, lands with or before it	K229	-	core/Types.scala 1	Types$.TypeVar.resetInst@5078
-U35	1	the programme: below U1, lands with or before it	K232	-	core/ConstraintHandling.scala 1	ConstraintHandling.hardenUnions@709
-U36	1	the programme: below U1, lands with or before it	K233	-	core/ConstraintHandling.scala 1	ConstraintHandling.widenIrreducible@643
-U37	1	the programme: below U1, lands with or before it	K239	-	core/TypeComparer.scala 1	MatchReducer.matchCases.instantiateParamsSpec@3674
-U38	1	the programme: below U1, lands with or before it	K241	U8	core/Types.scala 1	Types$.MatchTypeCaseSpec$.tryConvertToSpecPattern@5465
-U39	1	the programme: below U1, lands with or before it	K242	U38	core/Types.scala 1	Types$.MatchTypeCaseSpec$.analyze@5410
-U40	1	the programme: below U1, lands with or before it	K246	-	core/TypeComparer.scala 1	TypeComparer.typeVarInstance@137
-U41	1	the programme: a reader above U1	K257	U1	typer/ProtoTypes.scala 1	ProtoTypes$.Compatibility.necessarilyCompatible@51
-U42	1	a consumer outside the programme	K259	U1,U10,U20	core/Contexts.scala 1	Contexts$.Context.withUncommittedTyperState@523
-U43	1	the programme: a reader above U1	K260	U1	typer/Inferencing.scala 1	Inferencing$.instantiateSelected@61
-U44	1	the programme: a reader above U1	K261	U1	typer/ProtoTypes.scala 1	ProtoTypes$.FunProto.isUndefined@432
-U45	1	a consumer outside the programme	K262	U1,U10	typer/Typer.scala 1	Typer.typed@4021
-U46	1	the programme: a reader above U1	K264	U1,U2,U10	typer/ProtoTypes.scala 1	ProtoTypes$.FunProto.typedArg@556
-U47	1	the programme: a reader above U1	K265	U1,U10,U12,U41,U46	typer/ProtoTypes.scala 1	ProtoTypes$.Compatibility.constrainResult@86
-U48	1	the programme: a reader above U1	K268	U1	core/Types.scala 1	Types$.TypeBounds.|@5771
-U49	1	the programme: a reader above U1	K270	U3	typer/ProtoTypes.scala 1	ProtoTypes$.wildApprox@1081
-U50	1	the programme: a reader above U1	K271	U11,U47,U49	typer/ProtoTypes.scala 1	ProtoTypes$.Compatibility.constrainResult@122
-U51	1	a consumer outside the programme	K272	U1,U10,U50	typer/Applications.scala 1	Applications.Application.init@645
-U52	1	a consumer outside the programme	K273	U1,U10	typer/Applications.scala 1	Applications.extMethodApply@2969
-U53	1	a consumer outside the programme	K274	U1,U10	typer/Applications.scala 1	Applications.harmonic@2945
-U54	1	a consumer outside the programme	K275	U1	typer/Applications.scala 1	Applications.saysNotFound@1709
-U55	1	a consumer outside the programme	K276	U1	typer/Applications.scala 1	Applications.typedApply.realApply.maybeAddInsertedApplyNote@1396
-U56	1	a consumer outside the programme	K277	U1	typer/Applications.scala 1	Applications.typedApply.realApply.maybePatchBadParensForImplicit@1416
-U57	1	a consumer outside the programme	K278	U1,U10	typer/Applications.scala 1	Applications.typedApply.realApply.tryWithImplicitOnQualifier@1373
-U58	1	a consumer outside the programme	K279	U1	typer/Applications.scala 1	Applications.typedUnApply.followTypeAlias@1751
-U59	1	a consumer outside the programme	K280	U1,U54	typer/Applications.scala 1	Applications.typedUnApply.reportErrors@1735
-U60	1	apart from U1, outside the programme	K281	-	typer/Applications.scala 1	Applications.typedUnApply.trySelectUnapply.tryWithName.tryWithTypeArgs@1818
-U61	1	apart from U1, outside the programme	K282	U60	typer/Applications.scala 1	Applications.typedUnApply.trySelectUnapply.tryWithName@1782
-U62	1	a consumer outside the programme	K283	U54,U61	typer/Applications.scala 1	Applications.typedUnApply.trySelectUnapply@1780
-U63	1	the programme: a reader above U1	K284	U1	typer/Inferencing.scala 1	Inferencing$.fullyDefinedType@44
-U64	1	the programme: a reader above U1	K289	U1,U10	typer/Inferencing.scala 1	Inferencing$.variances.accu$.apply@561
-U65	1	the programme: a reader above U1	K290	U1	typer/Inferencing.scala 1	Inferencing$.variances.propagate@578
-U66	1	the programme: a reader above U1	K291	U1,U10,U64,U65	typer/Inferencing.scala 1	Inferencing$.variances@555
-U67	1	the programme: a reader above U1	K292	U1,U16,U66	typer/Inferencing.scala 1	Inferencing$.maximizeType@489
-U68	1	the programme: a reader above U1	K293	U1	core/PatternTypeConstrainer.scala 1	PatternTypeConstrainer.constrainSimplePatternType@229
-U69	1	the programme: a reader above U1	K294	U68	core/PatternTypeConstrainer.scala 1	PatternTypeConstrainer.constrainPatternType.tryConstrainSimplePatternType@91
-U70	1	the programme: a reader above U1	K295	U1	core/PatternTypeConstrainer.scala 1	PatternTypeConstrainer.constrainPatternType.dealiasDropNonmoduleRefs@161
-U71	1	the programme: a reader above U1	K297	U4	core/TypeComparer.scala 1	TypeComparer$.constrainPatternType@3564
-U72	1	a consumer outside the programme	K298	U1,U10,U58,U59,U62,U63,U67,U71	typer/Applications.scala 1	Applications.typedUnApply@1717
-U73	1	the programme: a reader above U1	K299	U1	core/TypeComparer.scala 1	TypeComparer$.andType@3520
-U74	1	the programme: a reader above U1	K300	U1	core/TypeComparer.scala 1	TypeComparer$.dropTransparentTraits@3561
-U75	1	the programme: a reader above U1	K301	U1,U73,U74	typer/Applications.scala 1	Applications.widenEnumCase@1689
-U76	1	a consumer outside the programme	K302	U1	typer/Checking.scala 1	Checking.checkEnumCaseRefsLegal.checkEnumCaseOrDefault.check.allowAccess@1642
-U77	1	a consumer outside the programme	K303	U1,U10	core/Constants.scala 1	Constants$.Constant.convertTo.classBound@152
-U78	1	the programme: a reader above U1	K307	U1	core/ConstraintHandling.scala 1	ConstraintHandling.LevelAvoidMap.toAvoid@203
-U79	1	the programme: a reader above U1	K309	U1,U10,U21,U29	core/ConstraintHandling.scala 1	ConstraintHandling.fixLevels.needsLeveling.apply@528
-U80	1	the programme: apart from U1	K310	-	core/ConstraintHandling.scala 1	ConstraintHandling.location@423
-U81	1	apart from U1, outside the programme	K311	U10,U17	core/Contexts.scala 1	Contexts$.Context.freshOver@514
-U82	1	apart from U1, outside the programme	K312	-	core/Contexts.scala 1	Contexts$.FreshContext.setGadtState@688
-U83	1	apart from U1, outside the programme	K313	U10,U16,U17,U82	core/Contexts.scala 1	Contexts$.Context.thisCallArgContext@435
-U84	1	a consumer outside the programme	K314	U1,U17	core/Contexts.scala 1	Contexts$.ExploreContextPool.fresh@994
-U85	1	a consumer outside the programme	K323	U1	core/Contexts.scala 1	Contexts$.FreshContext$.initial@771
-U86	1	apart from U1, outside the programme	K324	-	core/Contexts.scala 1	Contexts$.FreshContext.gadtState@606
-U87	1	apart from U1, outside the programme	K325	U16	core/Contexts.scala 1	Contexts$.FreshContext.init@624
-U88	1	a consumer outside the programme	K326	U1,U17,U18	core/Contexts.scala 1	Contexts$.FreshContext.setExploreTyperState@679
-U89	1	a consumer outside the programme	K328	U1,U82,U86	core/Contexts.scala 1	Contexts$.FreshContext.setFreshGADTBounds@692
-U90	1	a consumer outside the programme	K329	U1,U17,U18	core/Contexts.scala 1	Contexts$.FreshContext.setReporter@681
-U91	1	a consumer outside the programme	K330	U1,U10,U17	core/Contexts.scala 1	Contexts$.FreshTSContextPool.fresh@990
-U92	1	a consumer outside the programme	K331	U1,U10	core/Contexts.scala 1	Contexts$.TSContextPool.next@984
-U93	1	a consumer outside the programme	K332	U1,U10	core/Contexts.scala 1	Contexts$.exploreInFreshCtx@827
-U94	1	apart from U1, outside the programme	K333	U10,U17	core/Contexts.scala 1	Contexts$.runWithOwner@851
-U95	1	the programme: a reader above U1	K334	U1	core/TypeComparer.scala 1	TypeComparer$.explained@3570
-U96	1	a consumer outside the programme	K335	U1,U10,U95	typer/ErrorReporting.scala 1	ErrorReporting$.Errors.whyNoMatchStr@213
-U97	1	a consumer outside the programme	K343	U1,U10	typer/Implicits.scala 1	ImplicitRunInfo.computeIScope.collectParts$.traverse@661
-U98	1	a consumer outside the programme	K344	U1	typer/Implicits.scala 1	Implicits$.ImplicitRefs.filterMatching.candidateKind@130
-U99	1	a consumer outside the programme	K345	U1,U93,U98	typer/Implicits.scala 1	Implicits$.ImplicitRefs.filterMatching.tryCandidate@256
-U100	1	the programme: a reader above U1	K346	U99	typer/Implicits.scala 1	Implicits$.ImplicitRefs.filterMatching@123
-U101	1	the programme: a reader above U1	K347	U100	typer/Implicits.scala 1	Implicits$.ContextualImplicits.uncachedEligible@359
-U102	1	a consumer outside the programme	K348	U1	typer/Implicits.scala 1	Implicits$.NoMatchingImplicits.clarify.apply@503
-U103	1	a consumer outside the programme	K349	U1	typer/Implicits.scala 1	Implicits$.NoMatchingImplicits.clarify.mapArgs@513
-U104	1	a consumer outside the programme	K350	U1,U10,U88,U103	typer/Implicits.scala 1	Implicits$.NoMatchingImplicits.clarify@498
-U105	1	the programme: a reader above U1	K351	U2,U7,U49	typer/Implicits.scala 1	Implicits.ImplicitSearch.wildProto@1287
-U106	1	a consumer outside the programme	K352	U1,U101,U105	typer/Implicits.scala 1	Implicits.ImplicitSearch.searchImplicit@1700
-U107	1	a consumer outside the programme	K353	U1,U10,U106	typer/Implicits.scala 1	Implicits.ImplicitSearch.bestImplicit@1813
-U108	1	a consumer outside the programme	K354	U1	typer/Implicits.scala 1	Implicits.ImplicitSearch.searchImplicit.disambiguate.exploreState@1428
-U109	1	the programme: a reader above U1	K355	U1,U10,U20,U108	typer/Implicits.scala 1	Implicits.ImplicitSearch.searchImplicit.disambiguate@1406
-U110	1	a consumer outside the programme	K356	U1,U10	typer/Implicits.scala 1	Implicits.ImplicitSearch.searchImplicit.negateIfNot@1533
-U111	1	a consumer outside the programme	K357	U1,U10	typer/Implicits.scala 1	Implicits.typedImplicit@1183
-U112	1	a consumer outside the programme	K358	U1,U10,U89,U111	typer/Implicits.scala 1	Implicits.ImplicitSearch.tryImplicit@1313
-U113	1	a consumer outside the programme	K360	U1,U2,U5,U6,U7,U10,U16,U96,U107	typer/Implicits.scala 1	Implicits.inferImplicit@1113
-U114	1	a consumer outside the programme	K361	U1,U10,U95,U113	typer/Implicits.scala 1	Implicits.inferView@902
-U115	1	the programme: a reader above U1	K362	U1,U16	typer/Inferencing.scala 1	Inferencing$.ApproximateGadtAccumulator.apply@317
-U116	1	the programme: a reader above U1	K363	U1,U10	typer/Inferencing.scala 1	Inferencing$.canDefineFurther@36
-U117	1	the programme: a reader above U1	K364	U1	typer/Inferencing.scala 1	Inferencing$.couldInstantiateTypeVar.argsInResult@109
-U118	1	the programme: a reader above U1	K365	U1,U10,U117	typer/Inferencing.scala 1	Inferencing$.couldInstantiateTypeVar@99
-U119	1	the programme: a reader above U1	K366	U1	core/TypeComparer.scala 1	TypeComparer$.approximation@3540
-U120	1	the programme: a reader above U1	K367	U1,U10,U119	typer/Inferencing.scala 1	Inferencing$.replaceSingletons.traverse@346
-U121	1	the programme: a reader above U1	K368	U1,U10	typer/Inferencing.scala 1	Inferencing$.tvarsInParams.boundVars@392
-U122	1	the programme: a reader above U1	K369	U121	typer/Inferencing.scala 1	Inferencing$.tvarsInParams@391
-U123	1	the programme: a reader above U1	K370	U1	core/TypeComparer.scala 1	TypeComparer$.isSameTypeWhenFrozen@3485
-U124	1	the programme: a reader above U1	K371	U123	core/Types.scala 1	Types$.Type.frozen_=:=@1217
-U125	1	the programme: a reader above U1	K372	U1,U124	typer/Inferencing.scala 1	Inferencing.constrainIfDependentParamRef@843
-U126	1	the programme: a reader above U1	K373	U1	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.constraint@716
-U127	1	the programme: a reader above U1	K374	U1,U126	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.doInstantiate.tryInstantiate@813
-U128	1	the programme: a reader above U1	K375	U127	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.doInstantiate@810
-U129	1	the programme: a reader above U1	K376	U1,U126	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.filterByDeps.step.aboveOK@762
-U130	1	the programme: a reader above U1	K377	U1,U126	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.filterByDeps.step.belowOK@763
-U131	1	the programme: a reader above U1	K378	U129,U130	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.filterByDeps.step@760
-U132	1	the programme: a reader above U1	K379	U131	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.filterByDeps@757
-U133	1	the programme: a reader above U1	K380	U1,U10,U66,U125,U126,U128,U132	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars@713
-U134	1	the programme: a reader above U1	K381	U1,U10,U133	typer/Inferencing.scala 1	Inferencing.interpolateTypeVars@664
-U135	1	a consumer outside the programme	K382	U45,U89	inlines/InlineReducer.scala 1	InlineReducer.reduceInlineMatch.reduceCase@380
-U136	1	a consumer outside the programme	K383	U1,U16	inlines/InlineReducer.scala 1	InlineReducer.reduceInlineMatch.reducePattern.addTypeBindings@275
-U137	1	a consumer outside the programme	K384	U1,U16	inlines/InlineReducer.scala 1	InlineReducer.reduceInlineMatch.reducePattern.registerAsGadtSyms@281
-U138	1	a consumer outside the programme	K385	U1,U10	inlines/Inliner.scala 1	Inliner.InlineTyper.typedApply@941
-U139	1	a consumer outside the programme	K386	U1,U10	inlines/Inliner.scala 1	Inliner.InlineTyper.typedIdent@877
-U140	1	a consumer outside the programme	K387	U1,U10,U45	inlines/Inliner.scala 1	Inliner.InlineTyper.typedSelect@888
-U141	1	a consumer outside the programme	K388	U1,U10	inlines/Inliner.scala 1	Inliner.InlineTyper.typedTypeApply@948
-U142	1	a consumer outside the programme	K389	U1,U10	core/Phases.scala 1	Phases$.Phase.runOn@397
-U143	1	a consumer outside the programme	K390	U1,U45,U142	inlines/Inlines.scala 1	Inlines$.Intrinsics$.compileForErrors@355
-U144	1	the programme: a reader above U1	K391	U1	core/TypeComparer.scala 1	MatchReducer.matchCases.instantiateParams.apply@3667
-U145	1	the programme: a reader above U1	K392	U1	core/TypeComparer.scala 1	MatchReducer.matchCases.instantiateParamsSpec.apply@3677
-U146	1	a consumer outside the programme	K393	U1	reporting/Message.scala 1	Message$.Seen.explanation@171
-U147	1	a consumer outside the programme	K394	U1,U10	reporting/Message.scala 1	Message$.Seen.explanations.needsExplanation@216
-U148	1	a consumer outside the programme	K395	U1,U10,U88	typer/Migrations.scala 1	Migrations.typedAsFunction@56
-U149	1	apart from U1, outside the programme	K396	U17	reporting/messages.scala 1	MissingImplicitArgument.msg.userDefinedAmbiguousImplicitMsg@3171
-U150	1	apart from U1, outside the programme	K397	U10	typer/Namer.scala 1	Namer.Completer.complete.levels@864
-U151	1	apart from U1, outside the programme	K398	U10,U150	typer/Namer.scala 1	Namer.Completer.complete@862
-U152	1	a consumer outside the programme	K399	U1,U16,U89	typer/Namer.scala 1	Namer.prepareRhsCtx@2274
-U153	1	a consumer outside the programme	K400	U1,U16	core/NamerOps.scala 1	NamerOps$.linkConstructorParams@296
-U154	1	a consumer outside the programme	K401	U89,U153	core/NamerOps.scala 1	NamerOps$.linkConstructorParams@281
-U155	1	a consumer outside the programme	K402	U1,U10,U45	typer/Nullables.scala 1	Nullables$.postProcessByNameArgs.postProcess@601
-U156	1	a consumer outside the programme	K430	U1,U82	transform/PostTyper.scala 1	PostTyper.PostTyperTransformer.transform@480
-U157	1	a consumer outside the programme	K432	U1	typer/QuotesAndSplices.scala 1	QuotesAndSplices.typedSplicePattern@110
-U158	1	a consumer outside the programme	K433	U1,U10	printing/RefinedPrinter.scala 1	RefinedPrinter.idText@964
-U159	1	a consumer outside the programme	K434	U1,U10	reporting/Reporter.scala 1	Reporter.issueUnconfigured@165
-U160	1	a consumer outside the programme	K435	U1,U10,U142	Run.scala 1	Run.compileUnits.runPhases@364
-U161	1	a consumer outside the programme	K436	U1,U10,U17	Run.scala 1	Run.rootContext@561
-U162	1	a consumer outside the programme	K437	U1	transform/patmat/Space.scala 1	SpaceEngine$.satisfiable@796
-U163	1	a consumer outside the programme	K438	U1,U10	transform/patmat/Space.scala 1	SpaceEngine$.signature@565
-U164	1	a consumer outside the programme	K439	U1	core/SymDenotations.scala 1	SymDenotations$.ClassDenotation.baseTypeOf.record@2249
-U165	1	a consumer outside the programme	K440	U1,U16	core/Symbols.scala 1	Symbols$.newPatternBoundSymbol@796
-U166	1	a consumer outside the programme	K441	U1,U10	typer/Synthesizer.scala 1	Synthesizer.synthesizedClassTag.instArg.isGroundConstr@52
-U167	1	the programme: a reader above U1	K442	U1	core/TypeComparer.scala 1	TypeComparer$.fullLowerBound@3549
-U168	1	a consumer outside the programme	K443	U1,U10,U166,U167	typer/Synthesizer.scala 1	Synthesizer.synthesizedClassTag.instArg@33
-U169	1	a consumer outside the programme	K444	U1,U10,U90	transform/TreeChecker.scala 1	TreeChecker.check@113
-U170	1	a consumer outside the programme	K445	U1	typer/TypeAssigner.scala 1	TypeAssigner.assignType@467
-U171	1	a consumer outside the programme	K446	U1	typer/TypeAssigner.scala 1	TypeAssigner.assignType@479
-U172	1	a consumer outside the programme	K447	U1	typer/TypeAssigner.scala 1	TypeAssigner.assignType@540
-U173	1	the programme: a reader above U1	K448	U1	core/TypeComparer.scala 1	TypeComparer$.explaining@3573
-U174	1	the programme: a reader above U1	K449	U1	core/TypeComparer.scala 1	TypeComparer.necessaryGadtConstraint@2175
-U175	1	the programme: a reader above U1	K450	U174	core/TypeComparer.scala 1	TypeComparer$.necessaryGadtConstraint@3567
-U176	1	the programme: a reader above U1	K452	U1	core/TypeComparer.scala 1	TypeComparer$.testSubType@3482
-U177	1	the programme: a reader above U1	K455	U1	core/TypeComparer.scala 1	TypeComparer.lubArgs@2624
-U178	1	a consumer outside the programme	K456	U1,U167	reporting/messages.scala 1	TypeMismatch.msg.reported$.apply@331
-U179	1	the programme: a reader above U1	K457	U1,U10	core/TypeOps.scala 1	TypeOps$.avoid.apply@571
-U180	1	the programme: a reader above U1	K458	U1,U10,U173	core/TypeOps.scala 1	TypeOps$.boundsViolations.checkOverlapsBounds.check@688
-U181	1	the programme: a reader above U1	K459	U1,U16,U89	core/TypeOps.scala 1	TypeOps$.boundsViolations.checkOverlapsBounds.narrowBound@672
-U182	1	the programme: a reader above U1	K460	U1,U49,U67	core/TypeOps.scala 1	TypeOps$.instantiateToSubType.instantiate@953
-U183	1	the programme: a reader above U1	K461	U1	core/TypeOps.scala 1	TypeOps$.instantiateToSubType.parentQualify@949
-U184	1	the programme: a reader above U1	K462	U1,U16,U182,U183	core/TypeOps.scala 1	TypeOps$.instantiateToSubType@788
-U185	1	the programme: a reader above U1	K463	U1,U88,U89,U184	core/TypeOps.scala 1	TypeOps$.refineUsingParent@762
-U186	1	a consumer outside the programme	K464	U1,U10	transform/TypeTestsCasts.scala 1	TypeTestsCasts$.interceptTypeApply.interceptWith.transformIsInstanceOf@203
-U187	1	a consumer outside the programme	K465	U1,U4,U10,U71,U88,U89,U95	transform/TypeTestsCasts.scala 1	TypeTestsCasts$.whyUncheckable.typeArgsDeterminable@77
-U188	1	a consumer outside the programme	K466	U1,U10	typer/Typer.scala 1	Typer$.assertPositioned@74
-U189	1	a consumer outside the programme	K467	U1,U10	typer/Typer.scala 1	Typer$.tryEither@134
-U190	1	a consumer outside the programme	K468	U50	typer/Typer.scala 1	Typer.adapt1.adaptNoArgsImplicitMethod.addImplicitArgs.implicitArgs.tryConstrainResult@4561
-U191	1	a consumer outside the programme	K469	U1,U10	typer/Typer.scala 1	Typer.adapt1.adaptNoArgsImplicitMethod.addImplicitArgs@4518
-U192	1	a consumer outside the programme	K470	U1,U10,U122,U191	typer/Typer.scala 1	Typer.adapt1.adaptNoArgsImplicitMethod@4504
-U193	1	a consumer outside the programme	K471	U1,U71	typer/Typer.scala 1	Typer.checkEqualityEvidence@5233
-U194	1	a consumer outside the programme	K472	U176	typer/Typer.scala 1	Typer.insertGadtCast@5344
-U195	1	a consumer outside the programme	K473	U1,U49,U82,U176,U193,U194	typer/Typer.scala 1	Typer.adapt1.adaptNoArgsOther@4789
-U196	1	a consumer outside the programme	K474	U1,U10	typer/Typer.scala 1	Typer.adapt@4403
-U197	1	a consumer outside the programme	K475	U1,U10,U45	typer/Typer.scala 1	Typer.typedAssign@1430
-U198	1	a consumer outside the programme	K476	U1,U197	typer/Typer.scala 1	Typer.checkDeprecatedAssignmentSyntax@3763
-U199	1	the programme: a reader above U1	K477	U1	core/Types.scala 1	Types$.Type.findFunctionType@1894
-U200	1	a consumer outside the programme	K478	U1,U10,U199	typer/Typer.scala 1	Typer.decomposeProtoFunction@1677
-U201	1	a consumer outside the programme	K479	U1	typer/Typer.scala 1	Typer.indexPattern.transform@2348
-U202	1	a consumer outside the programme	K480	U1	typer/Typer.scala 1	Typer.tryExtensionOrConversion.tryExtension.pick@4298
-U203	1	a consumer outside the programme	K481	U1,U10,U202	typer/Typer.scala 1	Typer.tryExtensionOrConversion.tryExtension@4280
-U204	1	a consumer outside the programme	K482	U1,U10,U114,U116,U203	typer/Typer.scala 1	Typer.tryExtensionOrConversion@4274
-U205	1	a consumer outside the programme	K483	U1,U16,U45,U172,U175	typer/Typer.scala 1	Typer.typedAlternative@2984
-U206	1	apart from U1, outside the programme	K484	U10	typer/Typer.scala 1	Typer.typedCBSelect.tryAlts.current@1035
-U207	1	a consumer outside the programme	K485	U1,U206	typer/Typer.scala 1	Typer.typedCBSelect.tryAlts@1028
-U208	1	a consumer outside the programme	K486	U1,U207	typer/Typer.scala 1	Typer.typedCBSelect@993
-U209	1	a consumer outside the programme	K487	U1,U170,U171	typer/Typer.scala 1	Typer.typedCase.caseRest@2381
-U210	1	a consumer outside the programme	K488	U89,U209	typer/Typer.scala 1	Typer.typedCase@2377
-U211	1	a consumer outside the programme	K489	U1,U16,U89,U153,U172	typer/Typer.scala 1	Typer.typedDefDef@3110
-U212	1	a consumer outside the programme	K490	U1,U10	typer/Typer.scala 1	Typer.typedFunctionValue.isConstrainedByFunctionType@1971
-U213	1	a consumer outside the programme	K491	U1,U2,U10,U45,U66,U200,U212	typer/Typer.scala 1	Typer.typedFunctionValue@1850
-U214	1	a consumer outside the programme	K492	U1,U89,U124	typer/Typer.scala 1	Typer.typedMatch.isMatchTypeShaped@2204
-U215	1	a consumer outside the programme	K493	U1,U10,U204	typer/Typer.scala 1	Typer.typedSelectWithAdapt.tryExt@885
-U216	1	a consumer outside the programme	K494	U1,U215	typer/Typer.scala 1	Typer.typedSelectWithAdapt.tryGadt@892
-U217	1	a consumer outside the programme	K495	U1,U71,U170,U171	typer/Typer.scala 1	Typer.typedTypeCase.caseRest@2420
-U218	1	a consumer outside the programme	K496	U89,U217	typer/Typer.scala 1	Typer.typedTypeCase@2419
-U219	1	a consumer outside the programme	K497	U1,U10	typer/Typer.scala 1	Typer.typedUnadapted@3791
-U220	1	the programme: a reader above U1	K500	U1	core/Types.scala 1	Types$.Type.recoverable_&@1322
-U221	1	the programme: a reader above U1	K501	U1,U10,U220	core/Types.scala 1	Types$.NamedType.argDenot@2577
-U222	1	the programme: a reader above U1	K502	U1,U10	core/Types.scala 1	Types$.Type.findMember.goParam@979
-U223	1	the programme: a reader above U1	K503	U1,U10	core/Types.scala 1	Types$.Type.isMatchableBound@703
-U224	1	the programme: apart from U1	K504	-	core/Types.scala 1	Types$.TypeVar$.apply@5216
-U225	1	a consumer outside the programme	K505	U1,U10	transform/YCheckPositions.scala 1	YCheckPositions.checkPostCondition.traverse@27
+U1	558	the programme: the core unit	K2,K3,K4,K5,K6,K7,K8,K9,K10,K11,K12,K13,K14,K15,K16,K17,K18,K20,K22,K23,K24,K25,K26,K27,K28,K29,K31,K32,K33,K34,K35,K36,K37,K38,K39,K40,K41,K42,K43,K44,K45,K46,K47,K48,K49,K50,K52,K54,K55,K56,K57,K58,K59,K60,K61,K62,K63,K64,K65,K66,K67,K68,K69,K70,K71,K72,K73,K74,K75,K76,K77,K78,K79,K80,K81,K82,K83,K84,K85,K86,K87,K88,K89,K90,K91,K92,K93,K94,K95,K96,K97,K98,K99,K100,K101,K102,K103,K104,K105,K106,K107,K108,K109,K110,K111,K112,K113,K114,K115,K116,K117,K118,K119,K120,K121,K124,K125,K126,K127,K130,K131,K132,K133,K134,K135,K136,K137,K138,K139,K140,K141,K142,K143,K144,K145,K146,K147,K148,K149,K150,K151,K152,K153,K155,K156,K157,K158,K159,K160,K161,K162,K163,K164,K165,K166,K167,K168,K169,K170,K173,K174,K175,K176,K178,K179,K180,K181,K182,K183,K189,K190,K191,K193,K194,K197,K198,K199,K204,K205,K206,K207,K208,K209,K210,K211,K212,K213,K214,K215,K216,K217,K218,K219,K220,K221,K222,K223,K224,K225,K226,K227,K228,K229,K232,K233,K234,K235,K236,K237,K238,K239,K240,K241,K242,K243,K246,K248,K249,K250,K251,K252,K253,K254,K256,K257,K258,K259,K260,K261,K262,K263,K264,K287,K288,K289,K290,K291,K307,K308,K309,K311,K318,K319,K320,K321,K322,K323,K324,K325,K329,K338,K339,K340,K341,K342,K343,K344,K405,K406,K407,K408,K409,K410,K411,K412,K413,K414,K415,K416,K417,K418,K419,K420,K421,K422,K423,K424,K425,K426,K427,K428,K451,K453,K454,K498,K499	U9,U10,U13,U14,U15,U16,U17,U18,U19,U20,U21,U22,U23,U28,U29,U30,U31,U32,U34,U35,U36,U37,U38,U39,U40	core/TypeComparer.scala 189; core/OrderingConstraint.scala 105; core/GadtConstraint.scala 49; core/ConstraintHandling.scala 47; core/Types.scala 44; core/Constraint.scala 40; typer/ProtoTypes.scala 37; core/TyperState.scala 28; typer/Inferencing.scala 8; core/Contexts.scala 5; core/TypeOps.scala 2; core/Definitions.scala 1; core/Denotations.scala 1; core/TypeApplications.scala 1; typer/Typer.scala 1	(558 definitions: node-units.tsv)
+U2	7	the programme: a reader above U1	K271	U1,U5,U6,U9,U10,U44	typer/ProtoTypes.scala 7	ProtoTypes$.wildApprox.approxAnd@1019 ProtoTypes$.wildApprox.approxOr@1031 ProtoTypes$.wildApprox.approxPoly@1005 ProtoTypes$.wildApprox.unconstrainedApprox@1004 ProtoTypes$.wildApprox.wildApproxBounds@1001 ProtoTypes$.wildApprox.wildArgs@978 ProtoTypes$.wildApprox@968
+U3	4	the programme: a reader above U1	K299	U1,U65,U66	core/PatternTypeConstrainer.scala 4	PatternTypeConstrainer.constrainPatternType.constrainUpcasted.tryGadtBounds@136 PatternTypeConstrainer.constrainPatternType.constrainUpcasted.trySuperType@147 PatternTypeConstrainer.constrainPatternType.constrainUpcasted@99 PatternTypeConstrainer.constrainPatternType@76
+U4	4	the programme: a reader above U1	K361	U1	typer/ProtoTypes.scala 4	ProtoTypes$.PolyProto.deepenProto@755 ProtoTypes$.PolyProto.deepenProtoTrans@758 ProtoTypes$.PolyProto.derivedPolyProto@739 ProtoTypes$.PolyProto.ignoreSelectionProto@761
+U5	3	the programme: a reader above U1	K268	U1	typer/ProtoTypes.scala 3	ProtoTypes$.SelectionProto.deepenProto@300 ProtoTypes$.SelectionProto.deepenProtoTrans@303 ProtoTypes$.SelectionProto.derivedSelectionProto@287
+U6	3	the programme: a reader above U1	K269	U1	typer/ProtoTypes.scala 3	ProtoTypes$.ViewProto.deepenProto@701 ProtoTypes$.ViewProto.deepenProtoTrans@704 ProtoTypes$.ViewProto.derivedViewProto@686
+U7	2	the programme: below U1, lands with or before it	K201	-	core/Types.scala 2	Types$.MatchTypeCaseSpec$.tryConvertToSpecPattern.rec@5468 Types$.MatchTypeCaseSpec$.tryConvertToSpecPattern.recArgPatterns@5545
+U8	2	a consumer outside the programme	K429	U1,U9,U10	printing/PlainPrinter.scala 2	PlainPrinter.toText@223 PlainPrinter.toText@828
+U9	1	below U1, outside the programme	K0	-	core/Contexts.scala 1	Contexts$.Context.typerState@147
+U10	1	below U1, outside the programme	K1	-	core/Contexts.scala 1	Contexts$.FreshContext.typerState@603
+U11	1	the programme: a reader above U1	K19	U1,U9,U10	typer/ProtoTypes.scala 1	ProtoTypes$.Compatibility.constrainResult.constFoldException@124
+U12	1	the programme: a reader above U1	K21	U1	typer/ProtoTypes.scala 1	ProtoTypes$.Compatibility.disregardProto@80
+U13	1	the programme: below U1, lands with or before it	K30	-	core/ConstraintHandling.scala 1	ConstraintHandling.constraint@36
+U14	1	the programme: below U1, lands with or before it	K51	-	core/ConstraintHandling.scala 1	ConstraintHandling.addOneBound.sanitize@300
+U15	1	the programme: below U1, lands with or before it	K53	-	core/ConstraintHandling.scala 1	ConstraintHandling.constraint_=@37
+U16	1	below U1, outside the programme	K122	-	core/Contexts.scala 1	Contexts$.Context.gadtState@149
+U17	1	below U1, outside the programme	K123	-	core/Contexts.scala 1	Contexts$.FreshContext.gadtState@606
+U18	1	below U1, outside the programme	K128	-	core/Contexts.scala 1	Contexts$.FreshContext.setTyperState@674
+U19	1	below U1, outside the programme	K129	U9,U10,U18	core/Contexts.scala 1	Contexts$.Context.withTyperState@520
+U20	1	the programme: below U1, lands with or before it	K154	-	core/ConstraintHandling.scala 1	ConstraintHandling.isSub@33
+U21	1	the programme: below U1, lands with or before it	K171	-	core/ConstraintHandling.scala 1	ConstraintHandling.addLess.description@406
+U22	1	the programme: below U1, lands with or before it	K172	-	core/ConstraintHandling.scala 1	ConstraintHandling.constr@31
+U23	1	the programme: below U1, lands with or before it	K177	-	core/ConstraintHandling.scala 1	ConstraintHandling.isSame@34
+U24	1	the programme: below U1, lands with or before it	K184	-	core/ConstraintHandling.scala 1	ConstraintHandling.fixLevels.needsFix@518
+U25	1	the programme: below U1, lands with or before it	K185	U24	core/ConstraintHandling.scala 1	ConstraintHandling.fixLevels.levelAvoid.toAvoid@555
+U26	1	the programme: below U1, lands with or before it	K186	U25	core/ConstraintHandling.scala 1	ConstraintHandling.fixLevels.levelAvoid@553
+U27	1	the programme: below U1, lands with or before it	K187	-	core/ConstraintHandling.scala 1	ConstraintHandling.fixLevels.needsLeveling@525
+U28	1	the programme: below U1, lands with or before it	K188	U26,U27	core/ConstraintHandling.scala 1	ConstraintHandling.fixLevels@516
+U29	1	the programme: below U1, lands with or before it	K192	-	core/Types.scala 1	Types$.TypeVar.resetInst@5078
+U30	1	the programme: below U1, lands with or before it	K195	-	core/ConstraintHandling.scala 1	ConstraintHandling.hardenUnions@709
+U31	1	the programme: below U1, lands with or before it	K196	-	core/ConstraintHandling.scala 1	ConstraintHandling.widenIrreducible@643
+U32	1	the programme: below U1, lands with or before it	K200	-	core/TypeComparer.scala 1	MatchReducer.matchCases.instantiateParamsSpec@3674
+U33	1	the programme: below U1, lands with or before it	K202	U7	core/Types.scala 1	Types$.MatchTypeCaseSpec$.tryConvertToSpecPattern@5465
+U34	1	the programme: below U1, lands with or before it	K203	U33	core/Types.scala 1	Types$.MatchTypeCaseSpec$.analyze@5410
+U35	1	the programme: below U1, lands with or before it	K230	-	core/ConstraintHandling.scala 1	ConstraintHandling.addBoundTransitively.description@391
+U36	1	the programme: below U1, lands with or before it	K231	-	core/ConstraintHandling.scala 1	ConstraintHandling.addBoundTransitively.msg@394
+U37	1	the programme: below U1, lands with or before it	K244	-	core/ConstraintHandling.scala 1	ConstraintHandling.addConstraint.description@879
+U38	1	the programme: below U1, lands with or before it	K245	-	core/ConstraintHandling.scala 1	ConstraintHandling.addConstraint.kindCompatible@871
+U39	1	the programme: below U1, lands with or before it	K247	-	core/ConstraintHandling.scala 1	ConstraintHandling.checkPropagated.check@904
+U40	1	the programme: below U1, lands with or before it	K255	-	core/TypeComparer.scala 1	TypeComparer.typeVarInstance@137
+U41	1	the programme: a reader above U1	K265	U1	typer/ProtoTypes.scala 1	ProtoTypes$.Compatibility.necessarilyCompatible@51
+U42	1	the programme: a reader above U1	K266	U1,U9,U10	typer/ProtoTypes.scala 1	ProtoTypes$.FunProto.typedArg@556
+U43	1	the programme: a reader above U1	K267	U1,U9,U10,U12,U41,U42	typer/ProtoTypes.scala 1	ProtoTypes$.Compatibility.constrainResult@86
+U44	1	the programme: a reader above U1	K270	U1	core/Types.scala 1	Types$.TypeBounds.|@5771
+U45	1	the programme: a reader above U1	K272	U2	typer/ProtoTypes.scala 1	ProtoTypes$.wildApprox@1081
+U46	1	the programme: a reader above U1	K273	U11,U43,U45	typer/ProtoTypes.scala 1	ProtoTypes$.Compatibility.constrainResult@122
+U47	1	a consumer outside the programme	K274	U1,U9,U10,U46	typer/Applications.scala 1	Applications.Application.init@645
+U48	1	a consumer outside the programme	K275	U1,U9,U10	typer/Applications.scala 1	Applications.extMethodApply@2969
+U49	1	a consumer outside the programme	K276	U1,U9,U10	typer/Applications.scala 1	Applications.harmonic@2945
+U50	1	a consumer outside the programme	K277	U1	typer/Applications.scala 1	Applications.saysNotFound@1709
+U51	1	a consumer outside the programme	K278	U1	typer/Applications.scala 1	Applications.typedApply.realApply.maybeAddInsertedApplyNote@1396
+U52	1	a consumer outside the programme	K279	U1	typer/Applications.scala 1	Applications.typedApply.realApply.maybePatchBadParensForImplicit@1416
+U53	1	a consumer outside the programme	K280	U1,U9,U10	typer/Applications.scala 1	Applications.typedApply.realApply.tryWithImplicitOnQualifier@1373
+U54	1	a consumer outside the programme	K281	U1	typer/Applications.scala 1	Applications.typedUnApply.followTypeAlias@1751
+U55	1	a consumer outside the programme	K282	U1,U50	typer/Applications.scala 1	Applications.typedUnApply.reportErrors@1735
+U56	1	apart from U1, outside the programme	K283	-	typer/Applications.scala 1	Applications.typedUnApply.trySelectUnapply.tryWithName.tryWithTypeArgs@1818
+U57	1	apart from U1, outside the programme	K284	U56	typer/Applications.scala 1	Applications.typedUnApply.trySelectUnapply.tryWithName@1782
+U58	1	a consumer outside the programme	K285	U50,U57	typer/Applications.scala 1	Applications.typedUnApply.trySelectUnapply@1780
+U59	1	the programme: a reader above U1	K286	U1	typer/Inferencing.scala 1	Inferencing$.fullyDefinedType@44
+U60	1	the programme: a reader above U1	K292	U1,U9,U10	typer/Inferencing.scala 1	Inferencing$.variances.accu$.apply@561
+U61	1	the programme: a reader above U1	K293	U1	typer/Inferencing.scala 1	Inferencing$.variances.propagate@578
+U62	1	the programme: a reader above U1	K294	U1,U9,U10,U60,U61	typer/Inferencing.scala 1	Inferencing$.variances@555
+U63	1	the programme: a reader above U1	K295	U1,U16,U17,U62	typer/Inferencing.scala 1	Inferencing$.maximizeType@489
+U64	1	the programme: a reader above U1	K296	U1	core/PatternTypeConstrainer.scala 1	PatternTypeConstrainer.constrainSimplePatternType@229
+U65	1	the programme: a reader above U1	K297	U64	core/PatternTypeConstrainer.scala 1	PatternTypeConstrainer.constrainPatternType.tryConstrainSimplePatternType@91
+U66	1	the programme: a reader above U1	K298	U1	core/PatternTypeConstrainer.scala 1	PatternTypeConstrainer.constrainPatternType.dealiasDropNonmoduleRefs@161
+U67	1	the programme: a reader above U1	K300	U3	core/TypeComparer.scala 1	TypeComparer$.constrainPatternType@3564
+U68	1	a consumer outside the programme	K301	U1,U9,U10,U54,U55,U58,U59,U63,U67	typer/Applications.scala 1	Applications.typedUnApply@1717
+U69	1	the programme: a reader above U1	K302	U1	core/TypeComparer.scala 1	TypeComparer$.andType@3520
+U70	1	the programme: a reader above U1	K303	U1	core/TypeComparer.scala 1	TypeComparer$.dropTransparentTraits@3561
+U71	1	the programme: a reader above U1	K304	U1,U69,U70	typer/Applications.scala 1	Applications.widenEnumCase@1689
+U72	1	a consumer outside the programme	K305	U1	typer/Checking.scala 1	Checking.checkEnumCaseRefsLegal.checkEnumCaseOrDefault.check.allowAccess@1642
+U73	1	a consumer outside the programme	K306	U1,U9,U10	core/Constants.scala 1	Constants$.Constant.convertTo.classBound@152
+U74	1	the programme: a reader above U1	K310	U1	core/ConstraintHandling.scala 1	ConstraintHandling.LevelAvoidMap.toAvoid@203
+U75	1	the programme: a reader above U1	K312	U1,U9,U10,U22,U24	core/ConstraintHandling.scala 1	ConstraintHandling.fixLevels.needsLeveling.apply@528
+U76	1	the programme: apart from U1	K313	-	core/ConstraintHandling.scala 1	ConstraintHandling.location@423
+U77	1	apart from U1, outside the programme	K314	U9,U10,U18	core/Contexts.scala 1	Contexts$.Context.freshOver@514
+U78	1	apart from U1, outside the programme	K315	-	core/Contexts.scala 1	Contexts$.FreshContext.setGadtState@688
+U79	1	apart from U1, outside the programme	K316	U9,U10,U16,U17,U18,U78	core/Contexts.scala 1	Contexts$.Context.thisCallArgContext@435
+U80	1	a consumer outside the programme	K317	U1,U18	core/Contexts.scala 1	Contexts$.ExploreContextPool.fresh@994
+U81	1	a consumer outside the programme	K326	U1	core/Contexts.scala 1	Contexts$.FreshContext$.initial@771
+U82	1	apart from U1, outside the programme	K327	U16,U17	core/Contexts.scala 1	Contexts$.FreshContext.init@624
+U83	1	a consumer outside the programme	K328	U1,U10,U18	core/Contexts.scala 1	Contexts$.FreshContext.setExploreTyperState@679
+U84	1	a consumer outside the programme	K330	U1,U17,U78	core/Contexts.scala 1	Contexts$.FreshContext.setFreshGADTBounds@692
+U85	1	a consumer outside the programme	K331	U1,U10,U18	core/Contexts.scala 1	Contexts$.FreshContext.setReporter@681
+U86	1	a consumer outside the programme	K332	U1,U9,U10,U18	core/Contexts.scala 1	Contexts$.FreshTSContextPool.fresh@990
+U87	1	a consumer outside the programme	K333	U1,U9,U10	core/Contexts.scala 1	Contexts$.TSContextPool.next@984
+U88	1	a consumer outside the programme	K334	U1,U9,U10	core/Contexts.scala 1	Contexts$.exploreInFreshCtx@827
+U89	1	apart from U1, outside the programme	K335	U9,U10,U18	core/Contexts.scala 1	Contexts$.runWithOwner@851
+U90	1	the programme: a reader above U1	K336	U1	core/TypeComparer.scala 1	TypeComparer$.explained@3570
+U91	1	a consumer outside the programme	K337	U1,U9,U10,U90	typer/ErrorReporting.scala 1	ErrorReporting$.Errors.whyNoMatchStr@213
+U92	1	a consumer outside the programme	K345	U1,U9,U10	typer/Implicits.scala 1	ImplicitRunInfo.computeIScope.collectParts$.traverse@661
+U93	1	a consumer outside the programme	K346	U1	typer/Implicits.scala 1	Implicits$.ImplicitRefs.filterMatching.candidateKind@130
+U94	1	a consumer outside the programme	K347	U1,U88,U93	typer/Implicits.scala 1	Implicits$.ImplicitRefs.filterMatching.tryCandidate@256
+U95	1	the programme: a reader above U1	K348	U94	typer/Implicits.scala 1	Implicits$.ImplicitRefs.filterMatching@123
+U96	1	the programme: a reader above U1	K349	U95	typer/Implicits.scala 1	Implicits$.ContextualImplicits.uncachedEligible@359
+U97	1	a consumer outside the programme	K350	U1	typer/Implicits.scala 1	Implicits$.NoMatchingImplicits.clarify.apply@503
+U98	1	a consumer outside the programme	K351	U1	typer/Implicits.scala 1	Implicits$.NoMatchingImplicits.clarify.mapArgs@513
+U99	1	a consumer outside the programme	K352	U1,U9,U10,U83,U98	typer/Implicits.scala 1	Implicits$.NoMatchingImplicits.clarify@498
+U100	1	the programme: a reader above U1	K353	U1,U6,U45	typer/Implicits.scala 1	Implicits.ImplicitSearch.wildProto@1287
+U101	1	a consumer outside the programme	K354	U1,U96,U100	typer/Implicits.scala 1	Implicits.ImplicitSearch.searchImplicit@1700
+U102	1	a consumer outside the programme	K355	U1,U9,U10,U101	typer/Implicits.scala 1	Implicits.ImplicitSearch.bestImplicit@1813
+U103	1	a consumer outside the programme	K356	U1	typer/Implicits.scala 1	Implicits.ImplicitSearch.searchImplicit.disambiguate.exploreState@1428
+U104	1	the programme: a reader above U1	K357	U1,U9,U10,U19,U103	typer/Implicits.scala 1	Implicits.ImplicitSearch.searchImplicit.disambiguate@1406
+U105	1	a consumer outside the programme	K358	U1,U9,U10	typer/Implicits.scala 1	Implicits.ImplicitSearch.searchImplicit.negateIfNot@1533
+U106	1	a consumer outside the programme	K359	U1,U9,U10	typer/Implicits.scala 1	Implicits.typedImplicit@1183
+U107	1	a consumer outside the programme	K360	U1,U9,U10,U84,U106	typer/Implicits.scala 1	Implicits.ImplicitSearch.tryImplicit@1313
+U108	1	a consumer outside the programme	K362	U1,U4,U5,U6,U9,U10,U16,U17,U91,U102	typer/Implicits.scala 1	Implicits.inferImplicit@1113
+U109	1	a consumer outside the programme	K363	U1,U9,U10,U90,U108	typer/Implicits.scala 1	Implicits.inferView@902
+U110	1	the programme: a reader above U1	K364	U1,U16,U17	typer/Inferencing.scala 1	Inferencing$.ApproximateGadtAccumulator.apply@317
+U111	1	the programme: a reader above U1	K365	U1,U9,U10	typer/Inferencing.scala 1	Inferencing$.canDefineFurther@36
+U112	1	the programme: a reader above U1	K366	U1	typer/Inferencing.scala 1	Inferencing$.couldInstantiateTypeVar.argsInResult@109
+U113	1	the programme: a reader above U1	K367	U1,U9,U10,U112	typer/Inferencing.scala 1	Inferencing$.couldInstantiateTypeVar@99
+U114	1	the programme: a reader above U1	K368	U1	core/TypeComparer.scala 1	TypeComparer$.approximation@3540
+U115	1	the programme: a reader above U1	K369	U1,U9,U10,U114	typer/Inferencing.scala 1	Inferencing$.replaceSingletons.traverse@346
+U116	1	the programme: a reader above U1	K370	U1,U9,U10	typer/Inferencing.scala 1	Inferencing$.tvarsInParams.boundVars@392
+U117	1	the programme: a reader above U1	K371	U116	typer/Inferencing.scala 1	Inferencing$.tvarsInParams@391
+U118	1	the programme: a reader above U1	K372	U1	core/TypeComparer.scala 1	TypeComparer$.isSameTypeWhenFrozen@3485
+U119	1	the programme: a reader above U1	K373	U118	core/Types.scala 1	Types$.Type.frozen_=:=@1217
+U120	1	the programme: a reader above U1	K374	U1,U119	typer/Inferencing.scala 1	Inferencing.constrainIfDependentParamRef@843
+U121	1	the programme: a reader above U1	K375	U1	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.constraint@716
+U122	1	the programme: a reader above U1	K376	U1,U121	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.doInstantiate.tryInstantiate@813
+U123	1	the programme: a reader above U1	K377	U122	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.doInstantiate@810
+U124	1	the programme: a reader above U1	K378	U1,U121	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.filterByDeps.step.aboveOK@762
+U125	1	the programme: a reader above U1	K379	U1,U121	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.filterByDeps.step.belowOK@763
+U126	1	the programme: a reader above U1	K380	U124,U125	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.filterByDeps.step@760
+U127	1	the programme: a reader above U1	K381	U126	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars.filterByDeps@757
+U128	1	the programme: a reader above U1	K382	U1,U9,U10,U62,U120,U121,U123,U127	typer/Inferencing.scala 1	Inferencing.instantiateTypeVars@713
+U129	1	the programme: a reader above U1	K383	U1,U9,U10,U128	typer/Inferencing.scala 1	Inferencing.interpolateTypeVars@664
+U130	1	a consumer outside the programme	K384	U1,U84	inlines/InlineReducer.scala 1	InlineReducer.reduceInlineMatch.reduceCase@380
+U131	1	a consumer outside the programme	K385	U1,U16,U17	inlines/InlineReducer.scala 1	InlineReducer.reduceInlineMatch.reducePattern.addTypeBindings@275
+U132	1	a consumer outside the programme	K386	U1,U16,U17	inlines/InlineReducer.scala 1	InlineReducer.reduceInlineMatch.reducePattern.registerAsGadtSyms@281
+U133	1	a consumer outside the programme	K387	U1,U9,U10	inlines/Inliner.scala 1	Inliner.InlineTyper.typedApply@941
+U134	1	a consumer outside the programme	K388	U1,U9,U10	inlines/Inliner.scala 1	Inliner.InlineTyper.typedIdent@877
+U135	1	a consumer outside the programme	K389	U1,U9,U10	inlines/Inliner.scala 1	Inliner.InlineTyper.typedSelect@888
+U136	1	a consumer outside the programme	K390	U1,U9,U10	inlines/Inliner.scala 1	Inliner.InlineTyper.typedTypeApply@948
+U137	1	a consumer outside the programme	K391	U1,U9,U10	core/Phases.scala 1	Phases$.Phase.runOn@397
+U138	1	a consumer outside the programme	K392	U1,U137	inlines/Inlines.scala 1	Inlines$.Intrinsics$.compileForErrors@355
+U139	1	the programme: a reader above U1	K393	U1	core/TypeComparer.scala 1	MatchReducer.matchCases.instantiateParams.apply@3667
+U140	1	the programme: a reader above U1	K394	U1	core/TypeComparer.scala 1	MatchReducer.matchCases.instantiateParamsSpec.apply@3677
+U141	1	a consumer outside the programme	K395	U1	reporting/Message.scala 1	Message$.Seen.explanation@171
+U142	1	a consumer outside the programme	K396	U1,U9,U10	reporting/Message.scala 1	Message$.Seen.explanations.needsExplanation@216
+U143	1	a consumer outside the programme	K397	U1,U9,U10,U83	typer/Migrations.scala 1	Migrations.typedAsFunction@56
+U144	1	apart from U1, outside the programme	K398	U18	reporting/messages.scala 1	MissingImplicitArgument.msg.userDefinedAmbiguousImplicitMsg@3171
+U145	1	apart from U1, outside the programme	K399	U9,U10	typer/Namer.scala 1	Namer.Completer.complete.levels@864
+U146	1	apart from U1, outside the programme	K400	U9,U10,U145	typer/Namer.scala 1	Namer.Completer.complete@862
+U147	1	a consumer outside the programme	K401	U1,U16,U17,U84	typer/Namer.scala 1	Namer.prepareRhsCtx@2274
+U148	1	a consumer outside the programme	K402	U1,U16,U17	core/NamerOps.scala 1	NamerOps$.linkConstructorParams@296
+U149	1	a consumer outside the programme	K403	U84,U148	core/NamerOps.scala 1	NamerOps$.linkConstructorParams@281
+U150	1	a consumer outside the programme	K404	U1,U9,U10	typer/Nullables.scala 1	Nullables$.postProcessByNameArgs.postProcess@601
+U151	1	a consumer outside the programme	K430	U1,U78	transform/PostTyper.scala 1	PostTyper.PostTyperTransformer.transform@480
+U152	1	the programme: a reader above U1	K431	U1,U9,U10	typer/ProtoTypes.scala 1	ProtoTypes$.constrained@846
+U153	1	a consumer outside the programme	K432	U1	typer/QuotesAndSplices.scala 1	QuotesAndSplices.typedSplicePattern@110
+U154	1	a consumer outside the programme	K433	U1,U9,U10	printing/RefinedPrinter.scala 1	RefinedPrinter.idText@964
+U155	1	a consumer outside the programme	K434	U1,U9,U10	reporting/Reporter.scala 1	Reporter.issueUnconfigured@165
+U156	1	a consumer outside the programme	K435	U1,U9,U10,U137	Run.scala 1	Run.compileUnits.runPhases@364
+U157	1	a consumer outside the programme	K436	U1,U9,U10,U18	Run.scala 1	Run.rootContext@561
+U158	1	a consumer outside the programme	K437	U1	transform/patmat/Space.scala 1	SpaceEngine$.satisfiable@796
+U159	1	a consumer outside the programme	K438	U1,U9,U10	transform/patmat/Space.scala 1	SpaceEngine$.signature@565
+U160	1	a consumer outside the programme	K439	U1	core/SymDenotations.scala 1	SymDenotations$.ClassDenotation.baseTypeOf.record@2249
+U161	1	a consumer outside the programme	K440	U1,U16,U17	core/Symbols.scala 1	Symbols$.newPatternBoundSymbol@796
+U162	1	a consumer outside the programme	K441	U1,U9,U10	typer/Synthesizer.scala 1	Synthesizer.synthesizedClassTag.instArg.isGroundConstr@52
+U163	1	the programme: a reader above U1	K442	U1	core/TypeComparer.scala 1	TypeComparer$.fullLowerBound@3549
+U164	1	a consumer outside the programme	K443	U1,U9,U10,U162,U163	typer/Synthesizer.scala 1	Synthesizer.synthesizedClassTag.instArg@33
+U165	1	a consumer outside the programme	K444	U1,U9,U10,U85	transform/TreeChecker.scala 1	TreeChecker.check@113
+U166	1	a consumer outside the programme	K445	U1	typer/TypeAssigner.scala 1	TypeAssigner.assignType@467
+U167	1	a consumer outside the programme	K446	U1	typer/TypeAssigner.scala 1	TypeAssigner.assignType@479
+U168	1	a consumer outside the programme	K447	U1	typer/TypeAssigner.scala 1	TypeAssigner.assignType@540
+U169	1	the programme: a reader above U1	K448	U1	core/TypeComparer.scala 1	TypeComparer$.explaining@3573
+U170	1	the programme: a reader above U1	K449	U1	core/TypeComparer.scala 1	TypeComparer.necessaryGadtConstraint@2175
+U171	1	the programme: a reader above U1	K450	U170	core/TypeComparer.scala 1	TypeComparer$.necessaryGadtConstraint@3567
+U172	1	the programme: a reader above U1	K452	U1	core/TypeComparer.scala 1	TypeComparer$.testSubType@3482
+U173	1	the programme: a reader above U1	K455	U1	core/TypeComparer.scala 1	TypeComparer.lubArgs@2624
+U174	1	a consumer outside the programme	K456	U1,U163	reporting/messages.scala 1	TypeMismatch.msg.reported$.apply@331
+U175	1	the programme: a reader above U1	K457	U1,U9,U10	core/TypeOps.scala 1	TypeOps$.avoid.apply@571
+U176	1	the programme: a reader above U1	K458	U1,U9,U10,U169	core/TypeOps.scala 1	TypeOps$.boundsViolations.checkOverlapsBounds.check@688
+U177	1	the programme: a reader above U1	K459	U1,U16,U17,U84	core/TypeOps.scala 1	TypeOps$.boundsViolations.checkOverlapsBounds.narrowBound@672
+U178	1	the programme: a reader above U1	K460	U1,U45,U63	core/TypeOps.scala 1	TypeOps$.instantiateToSubType.instantiate@953
+U179	1	the programme: a reader above U1	K461	U1	core/TypeOps.scala 1	TypeOps$.instantiateToSubType.parentQualify@949
+U180	1	the programme: a reader above U1	K462	U1,U16,U17,U178,U179	core/TypeOps.scala 1	TypeOps$.instantiateToSubType@788
+U181	1	the programme: a reader above U1	K463	U1,U83,U84,U180	core/TypeOps.scala 1	TypeOps$.refineUsingParent@762
+U182	1	a consumer outside the programme	K464	U1,U9,U10	transform/TypeTestsCasts.scala 1	TypeTestsCasts$.interceptTypeApply.interceptWith.transformIsInstanceOf@203
+U183	1	a consumer outside the programme	K465	U1,U3,U9,U10,U67,U83,U84,U90	transform/TypeTestsCasts.scala 1	TypeTestsCasts$.whyUncheckable.typeArgsDeterminable@77
+U184	1	a consumer outside the programme	K466	U1,U9,U10	typer/Typer.scala 1	Typer$.assertPositioned@74
+U185	1	a consumer outside the programme	K467	U1,U9,U10	typer/Typer.scala 1	Typer$.tryEither@134
+U186	1	a consumer outside the programme	K468	U46	typer/Typer.scala 1	Typer.adapt1.adaptNoArgsImplicitMethod.addImplicitArgs.implicitArgs.tryConstrainResult@4561
+U187	1	a consumer outside the programme	K469	U1,U9,U10	typer/Typer.scala 1	Typer.adapt1.adaptNoArgsImplicitMethod.addImplicitArgs@4518
+U188	1	a consumer outside the programme	K470	U1,U9,U10,U117,U187	typer/Typer.scala 1	Typer.adapt1.adaptNoArgsImplicitMethod@4504
+U189	1	a consumer outside the programme	K471	U1,U67	typer/Typer.scala 1	Typer.checkEqualityEvidence@5233
+U190	1	a consumer outside the programme	K472	U172	typer/Typer.scala 1	Typer.insertGadtCast@5344
+U191	1	a consumer outside the programme	K473	U1,U45,U78,U172,U189,U190	typer/Typer.scala 1	Typer.adapt1.adaptNoArgsOther@4789
+U192	1	a consumer outside the programme	K474	U1,U9,U10	typer/Typer.scala 1	Typer.adapt@4403
+U193	1	a consumer outside the programme	K475	U1,U9,U10	typer/Typer.scala 1	Typer.typedAssign@1430
+U194	1	a consumer outside the programme	K476	U1,U193	typer/Typer.scala 1	Typer.checkDeprecatedAssignmentSyntax@3763
+U195	1	the programme: a reader above U1	K477	U1	core/Types.scala 1	Types$.Type.findFunctionType@1894
+U196	1	a consumer outside the programme	K478	U1,U9,U10,U195	typer/Typer.scala 1	Typer.decomposeProtoFunction@1677
+U197	1	a consumer outside the programme	K479	U1	typer/Typer.scala 1	Typer.indexPattern.transform@2348
+U198	1	a consumer outside the programme	K480	U1	typer/Typer.scala 1	Typer.tryExtensionOrConversion.tryExtension.pick@4298
+U199	1	a consumer outside the programme	K481	U1,U9,U10,U198	typer/Typer.scala 1	Typer.tryExtensionOrConversion.tryExtension@4280
+U200	1	a consumer outside the programme	K482	U1,U9,U10,U109,U111,U199	typer/Typer.scala 1	Typer.tryExtensionOrConversion@4274
+U201	1	a consumer outside the programme	K483	U1,U16,U17,U168,U171	typer/Typer.scala 1	Typer.typedAlternative@2984
+U202	1	apart from U1, outside the programme	K484	U9,U10	typer/Typer.scala 1	Typer.typedCBSelect.tryAlts.current@1035
+U203	1	a consumer outside the programme	K485	U1,U202	typer/Typer.scala 1	Typer.typedCBSelect.tryAlts@1028
+U204	1	a consumer outside the programme	K486	U1,U203	typer/Typer.scala 1	Typer.typedCBSelect@993
+U205	1	a consumer outside the programme	K487	U1,U166,U167	typer/Typer.scala 1	Typer.typedCase.caseRest@2381
+U206	1	a consumer outside the programme	K488	U84,U205	typer/Typer.scala 1	Typer.typedCase@2377
+U207	1	a consumer outside the programme	K489	U1,U16,U17,U84,U148,U168	typer/Typer.scala 1	Typer.typedDefDef@3110
+U208	1	a consumer outside the programme	K490	U1,U9,U10	typer/Typer.scala 1	Typer.typedFunctionValue.isConstrainedByFunctionType@1971
+U209	1	a consumer outside the programme	K491	U1,U9,U10,U62,U196,U208	typer/Typer.scala 1	Typer.typedFunctionValue@1850
+U210	1	a consumer outside the programme	K492	U1,U84,U119	typer/Typer.scala 1	Typer.typedMatch.isMatchTypeShaped@2204
+U211	1	a consumer outside the programme	K493	U1,U9,U10,U200	typer/Typer.scala 1	Typer.typedSelectWithAdapt.tryExt@885
+U212	1	a consumer outside the programme	K494	U1,U211	typer/Typer.scala 1	Typer.typedSelectWithAdapt.tryGadt@892
+U213	1	a consumer outside the programme	K495	U1,U67,U166,U167	typer/Typer.scala 1	Typer.typedTypeCase.caseRest@2420
+U214	1	a consumer outside the programme	K496	U84,U213	typer/Typer.scala 1	Typer.typedTypeCase@2419
+U215	1	a consumer outside the programme	K497	U1,U9,U10	typer/Typer.scala 1	Typer.typedUnadapted@3791
+U216	1	the programme: a reader above U1	K500	U1	core/Types.scala 1	Types$.Type.recoverable_&@1322
+U217	1	the programme: a reader above U1	K501	U1,U9,U10,U216	core/Types.scala 1	Types$.NamedType.argDenot@2577
+U218	1	the programme: a reader above U1	K502	U1,U9,U10	core/Types.scala 1	Types$.Type.findMember.goParam@979
+U219	1	the programme: a reader above U1	K503	U1,U9,U10	core/Types.scala 1	Types$.Type.isMatchableBound@703
+U220	1	the programme: apart from U1	K504	-	core/Types.scala 1	Types$.TypeVar$.apply@5216
+U221	1	a consumer outside the programme	K505	U1,U9,U10	transform/YCheckPositions.scala 1	YCheckPositions.checkPostCondition.traverse@27
