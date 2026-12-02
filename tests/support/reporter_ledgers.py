@@ -23,6 +23,10 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tree_files  # noqa: E402
+from tree_files import ListingError, tracked_files, walked_files  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 LEDGERS = ROOT / "tests" / "reporter-contract" / "ledgers"
 # The reporter's deciders and the raw readers step 4 replaces or contracts (the reporter page, section 2 and M6/M7).
@@ -105,58 +109,12 @@ def span_sites(root, census):
     return [f"{f}\t{fn}\t" + "\t".join(map(str, v)) for (f, fn), v in sorted(data.items())]
 
 
-# The tree's files, the same set in a repository and in a tree shipped without one (a gate machine's mirror, `git
-# archive`'s extract): in the repository that IS the tree (its toplevel the tree's root), the tracked files, so that a
-# file the worktree holds untracked (an editor's backup, a run's output) is not an expectation; anywhere else, a walk
-# of the tree following no link that leaves out, at any depth, .git, out/ and target/ (the runs' and the builds', this
-# line's own run directory among them: the gate's precedent, tests/gate-scripts.sh's landing and
-# tests/gate-agent/sync.sh) and every other directory the tree's root .gitignore ignores as a directory: by its name
-# at any depth (`name/`: a builder's .scala-build/, python's __pycache__/) or by its path from the root (`a/b/`,
-# `/a/`). In the repository the walk is taken too and must find every tracked expectation, so that one under a
-# directory the walk leaves out is red here before it differs there. A run's output elsewhere that holds two headers
-# is listed by the walk and is red as an unclassified expectation, by its name.
-def walk_left_out(root):
-    names, paths = {".git", "out", "target"}, set()
-    ignore = root / ".gitignore"
-    for line in (ignore.read_text(errors="replace").splitlines() if ignore.is_file() else []):
-        line = line.strip()
-        if not line.endswith("/") or re.search(r"[*?\[\\!#]", line) or not line.strip("/"):
-            continue
-        body = line[:-1]
-        if "/" in body:
-            paths.add(body.lstrip("/"))
-        else:
-            names.add(body)
-    return names, paths
-
-
+# The tree's files are listed by tests/support/tree_files.py (the same set in a repository and in a tree shipped
+# without one; its head says how). In the repository the walk is taken too and must find every tracked expectation,
+# so that one under a directory the walk leaves out is red here before it differs there. A run's output elsewhere that
+# holds two headers is listed by the walk and is red as an unclassified expectation, by its name.
 class CensusError(Exception):
     pass
-
-
-def tracked_files(root):
-    """The tracked files when `root` is a repository's own toplevel, else None (no git, not a repository, or a
-    repository whose toplevel is elsewhere: a tree shipped under another work tree is not that work tree's)."""
-    try:
-        top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=root, capture_output=True, text=True, timeout=60)
-    except (OSError, subprocess.TimeoutExpired):
-        return None
-    if top.returncode != 0 or Path(top.stdout.strip()).resolve() != Path(root).resolve():
-        return None
-    listing = subprocess.run(["git", "ls-files", "-z"], cwd=root, capture_output=True, timeout=60)
-    if listing.returncode != 0:
-        raise CensusError(f"git ls-files failed in the repository {root}: {listing.stderr.decode(errors='replace').strip()}")
-    return [f for f in listing.stdout.decode("utf-8", "surrogateescape").split("\0") if f]
-
-
-def walked_files(root):
-    names, paths = walk_left_out(root)
-    out = []
-    for top, dirs, files in os.walk(root, followlinks=False):
-        rel = Path(top).relative_to(root)
-        dirs[:] = [d for d in dirs if d not in names and (rel / d).as_posix() not in paths]
-        out += [(rel / f).as_posix() if rel != Path(".") else f for f in files if f != ".git"]
-    return out
 
 
 def census_of(root, files):
@@ -177,7 +135,10 @@ def census_of(root, files):
 def expectation_census(root):
     """(how the tree was listed, {file: diagnostic headers}); an empty listing or an empty census is an error, never
     a census that agrees with an empty ledger."""
-    tracked = tracked_files(root)
+    try:
+        tracked = tracked_files(root)
+    except ListingError as e:
+        raise CensusError(str(e))
     walked = walked_files(root)
     files, how = (tracked, "the repository's tracked files") if tracked is not None else (walked, "a walk of a tree with no repository of its own")
     if not files:
@@ -294,13 +255,12 @@ def self_test(root):
 
 
 def listing_self_test():
-    """The census's listing on planted trees: a repository's census equals its commit's archive extracted with no
-    repository; a worktree's untracked expectation, its editor's backup and its out/ are not counted; a tree with no
-    repository leaves out .git, out/, target/ and the root .gitignore's directories, by name at any depth or by path
-    from the root, and no other; a tracked expectation under target/ is red in the
-    repository; an empty tree, and a tree holding no expectation, are red."""
-    import io, shutil, tempfile, zipfile
+    """The census on planted trees, over tests/support/tree_files.py's listing (whose own self-test runs first: a
+    repository against its archive, untracked files, the walk's left-out directories, empty trees): a tree holding no
+    expectation is red, and a tracked expectation the walk would not list is red in the repository."""
+    import shutil, tempfile
     two = "A.scala:1:2: error: x\nB.scala:3:4: warning: y\n"
+    tree_files.self_test()
 
     def plant(root, files):
         for f, text in files.items():
@@ -317,45 +277,22 @@ def listing_self_test():
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        bare = tmp / "bare"
-        plant(bare, {".gitignore": "# a/\n/anchored/\nsite/made/\nbuilt/\n*.log\n", "tests/a.check": two,
-                     "tests/one.txt": "error: only one\n", "out/run/b.check": two, "target/c.check": two,
-                     "tests/sub/.git/d.check": two, "tests/sub/out/e.check": two, "tests/built/f.check": two,
-                     "anchored/g.check": two, "tests/anchored/h.check": two, "site/made/i.check": two, "a/j.check": two})
-        how, got = expectation_census(bare)
-        assert how.startswith("a walk") and got == {"tests/a.check": 2, "tests/anchored/h.check": 2, "a/j.check": 2}, (how, got)
         (tmp / "empty").mkdir()
         red(tmp / "empty", "listed no file")
         plant(tmp / "none", {"tests/one.txt": "error: only one\n"})
         red(tmp / "none", "found no expectation file")
         git = shutil.which("git")
         if git is None:
-            print("reporter-ledgers self-test: the census's listing: a tree with no repository walked as planted, empty trees red; "
-                  "no git here: the repository's cells did not run")
+            print("reporter-ledgers self-test: the census over the listing: empty trees red; no git here: the repository's cell did not run")
             return
         env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
         cfg = ["-c", "user.name=ledgers", "-c", "user.email=ledgers@localhost", "-c", "commit.gpgsign=false"]
         repo = tmp / "repo"
-        plant(repo, {".gitignore": "out/\n", "tests/a.check": two, "tests/one.txt": "error: only one\n"})
-        for args in (["init", "-q"], ["add", "-A"], [*cfg, "commit", "-q", "-m", "the tree"]):
+        plant(repo, {".gitignore": "out/\n", "tests/a.check": two, "target/c.check": two})
+        for args in (["init", "-q"], ["add", "-A"], ["add", "-f", "target/c.check"], [*cfg, "commit", "-q", "-m", "the tree"]):
             subprocess.run([git, *args], cwd=repo, check=True, env=env, capture_output=True)
-        plant(repo, {"tests/new.check": two, "tests/a.check~": two, "out/run/b.check": two})
-        how, got = expectation_census(repo)
-        assert how.startswith("the repository") and got == {"tests/a.check": 2}, (how, got)
-        archive = subprocess.run([git, "archive", "--format=zip", "HEAD"], cwd=repo, check=True, env=env, capture_output=True).stdout
-        shipped = tmp / "shipped"
-        with zipfile.ZipFile(io.BytesIO(archive)) as z:
-            z.extractall(shipped)
-        assert expectation_census(shipped) == ("a walk of a tree with no repository of its own", got), expectation_census(shipped)
-        # A tree shipped inside another repository's work tree is walked, not listed by that repository.
-        with zipfile.ZipFile(io.BytesIO(archive)) as z:
-            z.extractall(repo / "inner")
-        assert expectation_census(repo / "inner") == ("a walk of a tree with no repository of its own", got), expectation_census(repo / "inner")
-        plant(repo, {"target/c.check": two})
-        subprocess.run([git, "add", "-f", "target/c.check"], cwd=repo, check=True, env=env, capture_output=True)
         red(repo, "a tree with no repository would not list: target/c.check")
-        print("reporter-ledgers self-test: the census's listing: a repository equal to its archive with no repository, its "
-              "untracked expectation not counted, a tree inside its work tree walked, the walk's directories as planted, a tracked one the walk misses red, empty trees red")
+        print("reporter-ledgers self-test: the census over the listing: empty trees red, a tracked expectation the walk misses red")
 
 
 def main():

@@ -90,6 +90,8 @@ gate-scripts driver-contract 36
 gate-scripts board 2
 gate-scripts board-cap 71
 gate-scripts outcomes 39
+# pending-cases: its seconds alone at 83223c19ed on a loaded working machine (2 Dec, one run; 7 s again outside the suite), not yet a gate's
+gate-scripts pending-cases 8
 gate-scripts tools 5
 gate-scripts members-self 30
 gate-scripts ref-form-self 25

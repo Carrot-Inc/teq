@@ -63,6 +63,16 @@ WORDS = re.compile(
     r"|\b[0-9]{1,2}:[0-9]{2}(?::[0-9]{2})? ?(?:UTC|PST|PDT|PT|GMT|CET|CEST|EST|EDT)\b",
     re.IGNORECASE,
 )
+# A listed line names the part that owns it by its mechanism, never by the session that works on it: in a list (a
+# pending or known list, a board suite's rows, the scripts check's list) a session's name is a hit, `the <name>
+# session`, the names of the sessions that work on the tree. Only that form: a program's own words recorded in a
+# list (its output, `parallel sessions share one cache`) name no session.
+LISTED = re.compile(r"^tests/(?:pending/.*|.*/(?:known|pending)[^/]*\.(?:tsv|txt)|board/suites/[^/]*\.tsv|support/script-runners\.txt)$")
+SESSION = re.compile(
+    r"\bthe (?:app|board|cost-(?:bodies|engines|symbols)|fixes|integration|lazy|native|operator|parallel|prs"
+    r"|regress-(?:backend|diag|tasty|tools|typer)|rows|rules|sort) sessions?(?:'s)?\b",
+    re.IGNORECASE,
+)
 # A first line that names bash, and the one form that finds it on the PATH.
 SHELL = re.compile(r"#![^\n]*\bbash\b")
 SHELL_BY_ENV = re.compile(r"#! ?/usr/bin/env (?:-S )?bash\b")
@@ -127,12 +137,13 @@ def hits(path, name):
     first = text.split("\n", 1)[0]
     if SHELL.match(first) and not SHELL_BY_ENV.match(first) and name not in SHELL_KEPT:
         out.append((1, first.strip() + " (a script names bash through env)"))
+    listed = LISTED.match(name) is not None
     # Most files hold nothing: one search of the whole text, its lines joined as below, before the lines are read.
-    if not PATTERN.search(text) and not WORDS.search(JOINS.sub(" ", text)):
+    if not PATTERN.search(text) and not WORDS.search(JOINS.sub(" ", text)) and not (listed and SESSION.search(text)):
         return out
     lines = text.splitlines()
     for n, line in enumerate(lines, 1):
-        found = list(PATTERN.finditer(line)) + list(WORDS.finditer(line))
+        found = list(PATTERN.finditer(line)) + list(WORDS.finditer(line)) + (list(SESSION.finditer(line)) if listed else [])
         # A phrase parted by a line's end: the line joined to the next one, the next one's comment prefix
         # dropped; only a match that crosses the join counts here (one inside a line is that line's), and no
         # clock time: a time that ends a line and a zone that begins the next are two things a program printed.
@@ -192,6 +203,13 @@ def self_test():
         open(x, "w").write("/// guarding only actual recursion (the pass over\n/// 317e" + "8fb73's 6): a missing class\n// a pass over\n// the tree\n")
         if [n for n, _ in hits(x, "parted.rs")] != [1]:
             print("tree-paths: the self-test's phrase parted by a line's end is not reported at its first line alone")
+            return 1
+        s = os.path.join(d, "listed.txt")
+        open(s, "w").write("a_case\tfails as listed (the native session's cast table)\nb_case\tfails as listed (the cast table)\n"
+                           "p\t< parallel sessions share one cache\nq\tfail\t-\t< the parallel session's build is the cache's\n")
+        if [n for n, _ in hits(s, "tests/pending/cases.txt")] != [1, 4] or hits(s, "tests/default-getters/gen.py"):
+            print("tree-paths: the self-test's listed lines naming a session (and one recording a program's words) are not "
+                  "reported as `the <name> session` alone, in a list alone")
             return 1
         w = os.path.join(d, "engine.rs")
         open(w, "w").write("/// Tells the coordi" + "nator of a worker that panicked.\n")

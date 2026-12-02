@@ -213,6 +213,7 @@ done
 # (the repository's launcher, ./teq, aside: a suite written in Scala is the path it interprets).
 machine=(
   "cases ./tests/run.sh"
+  "pending-cases ./tests/run.sh --dir=tests/pending-cases"
   "cases-threads ./tests/cases_threads.sh"
   "for-map-inline ./tests/for-map-inline.sh"
   "eval-order ./tests/eval-order.sh"
@@ -373,9 +374,12 @@ selected() {
 # tests/run_interp.sh: "skipped (another system's)", "skipped (another std's)"), a memory session whose budget is
 # another platform's alone (tests/watch-memory.sh: "skipped (a budget of one platform)"), the JVM platform's programs
 # in the JavaScript run (tests/run.sh: "skip <case>: the JVM's platform"), and in the split watch a case of another
-# std or of the JVM alone (tests/split-watch.sh: "skip <case>: its std is <modes>", "skip <case>: the JVM's alone").
+# std or of the JVM alone (tests/split-watch.sh: "skip <case>: its std is <modes>", "skip <case>: the JVM's alone"), and
+# in a directory of programs run by --dir a program without its expected output that tests/support/not-runnable.txt
+# names with its reason (tests/run.sh: "skip <case>: recorded not runnable (tests/support/not-runnable.txt)"; one
+# it does not name fails there).
 skips='^skip|skipped, |counted as passed|not in the coursier cache|esbuild not found|note: no [^ ]+ here,|not checked'
-allowed="^skipped \\((expectations from Scala\\.js|a budget of one platform|another system's|another std's)\\)|^skip [^ ]+: (the JVM's platform|its std is [^ ].*|the JVM's alone)\$"
+allowed="^skipped \\((expectations from Scala\\.js|a budget of one platform|another system's|another std's)\\)|^skip [^ ]+: (the JVM's platform|its std is [^ ].*|the JVM's alone|recorded not runnable \\(tests/support/not-runnable\\.txt\\))\$"
 # lacking <log>: the first line of the log that says it skipped for want of something, nothing when none does.
 lacking() { grep -E "$skips" "$1" 2> /dev/null | grep -v -E "$allowed" | head -1; }
 script_of() {

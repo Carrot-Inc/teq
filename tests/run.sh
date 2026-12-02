@@ -26,7 +26,8 @@
 # --known=<file> lists failures for this run (case, two spaces, reason). A listed case that passes fails the run.
 # --dir=<directory> runs the programs of another directory the same way, as a suite of the directory's name with
 # a list of its own (tests/pending-cases: the programs teq does not pass yet, which no other suite runs); there a
-# program without an .expected beside it is skipped, never given one.
+# program without an .expected beside it is never given one: it fails, its expectation missing, unless
+# tests/support/not-runnable.txt names it (`<suite>/<program>` and why), where it is skipped as recorded.
 cd "$(dirname "$0")/.."
 TEQ=${TEQ:-./target/release/teq}
 export TZ=UTC  # an archive entry's DOS time is local time: the recorded bytes are UTC's
@@ -71,14 +72,60 @@ if [ -n "$known_file" ]; then
 fi
 known_pass=0
 while IFS=$'\t' read -r listed_name _; do [ -n "$listed_name" ] && listed[$listed_name]=1; done < <(cat "tests/pending/$suite.txt" 2> /dev/null)
+# observation <out>/<name> <exit>: what a program of a --dir suite did that failed, the note its pending list binds it
+# to (tests/support/pending.py --bound): its kind (wrong output: built and ran to its end, another output; refused:
+# the build failed; crashed: the compiler panicked, or the program threw; timed out), its exit, and a digest of the
+# whole observation, the kind, the exit and every line the build and the run printed, the checkout's own path made
+# one and, where the program threw, node's own lines of the report it closes the run with left out (node_report_trimmed:
+# node 22.23.3 and 25.9.0 print them otherwise, the program's own frames, error and message alike). A compiler or a
+# node that cannot start (exit 126 or 127) is no kind: its note says so, and no list takes it.
+observation() {
+  local base=$1 code=$2 kind
+  case $code in
+    124) kind="timed out" ;;
+    126 | 127) echo "cannot start, exit $code"; return ;;
+    0) kind="wrong output" ;;
+    *) if [ -f "$base.js" ] || grep -q 'panicked at' "$base.actual" 2> /dev/null; then kind=crashed; else kind=refused; fi ;;
+  esac
+  printf '%s, exit %s, observation %s\n' "$kind" "$code" "$({
+    printf '%s\n%s\n' "$kind" "$code"
+    if [ "$kind" = crashed ] && [ -f "$base.js" ]; then node_report_trimmed "$base.actual"; else cat "$base.actual"; fi
+  } | sed "s|$PWD|<tree>|g" | sha256sum | cut -c1-12)"
+}
+# node_report_trimmed <output>: a run that threw, without node's own lines of the report it ends with: its last line,
+# `Node.js v<version>` after an empty line, and in the stack just above that line the frames of node's loader
+# (`at ... (node:internal/...)`). Only there: a line the program printed itself, of either shape, is kept.
+node_report_trimmed() {
+  python3 - "$1" << 'TRIM'
+import re, sys
+lines = open(sys.argv[1], encoding="utf-8", errors="replace").read().split("\n")
+if lines and lines[-1] == "":
+    lines.pop()
+if len(lines) >= 2 and re.fullmatch(r"Node\.js v[0-9][0-9.]*", lines[-1]) and lines[-2] == "":
+    lines.pop()
+    i = len(lines) - 2
+    while i >= 0 and lines[i].startswith("    at "):
+        if "(node:internal/" in lines[i] or lines[i].startswith("    at node:internal/"):
+            del lines[i]
+        i -= 1
+print("\n".join(lines))
+TRIM
+}
 pass=0
 fail=0
 for src in $(case_sources "$dir" TEQ_CASES); do
   name=$(basename "$src" .scala)
   expected="$dir/$name.expected"
   if [ "$dir" != tests/cases ] && [ ! -f "$expected" ]; then
-    echo "skip $name: no .expected beside it"
-    printf 'skip %s\tno .expected beside it\n' "$name" >> "$out/results.txt"
+    why=$(awk -F'\t' -v n="$suite/$name" '$1 == n { print $2; exit }' tests/support/not-runnable.txt 2> /dev/null)
+    if [ -n "$why" ]; then
+      echo "skip $name: recorded not runnable (tests/support/not-runnable.txt)"
+      printf 'skip %s\trecorded not runnable: %s\n' "$name" "$why" >> "$out/results.txt"
+    else
+      echo "FAIL $name (no .expected beside it, and tests/support/not-runnable.txt does not name $suite/$name)"
+      fail=$((fail + 1))
+      printf 'fail %s\tno expectation: none beside it, none recorded not runnable\n' "$name" >> "$out/results.txt"
+    fi
     continue
   fi
   by_hand=0
@@ -122,8 +169,10 @@ for src in $(case_sources "$dir" TEQ_CASES); do
     continue
   fi
   [ -n "$JARS_CP" ] && flags="$flags --classpath $JARS_CP"
-  if run_js "$limit_case" "$out/$name.js" "$src" "${threads[@]}" $flags > "$out/$name.actual" 2>&1 \
-    && diff -q "$expected" "$out/$name.actual" > /dev/null; then
+  rm -f "$out/$name.js"
+  run_js "$limit_case" "$out/$name.js" "$src" "${threads[@]}" $flags > "$out/$name.actual" 2>&1
+  code=$?
+  if [ $code = 0 ] && diff -q "$expected" "$out/$name.actual" > /dev/null; then
     if [ -n "${known[$name]:-}" ]; then
       echo "$name listed in $known_file but passes: take its line out"
       known_pass=1
@@ -144,7 +193,12 @@ for src in $(case_sources "$dir" TEQ_CASES); do
       diff "$expected" "$out/$name.actual" | head -${DIFF_LINES:-10}
     fi
     fail=$((fail + 1))
-    printf '%s %s\t%s\n' "$verdict" "$name" "$(diff "$expected" "$out/$name.actual" | grep -m1 '^[<>]' | cut -c1-200 | tr '\t' ' ')" >> "$out/results.txt"
+    if [ "$dir" = tests/cases ]; then
+      note=$(diff "$expected" "$out/$name.actual" | grep -m1 '^[<>]' | cut -c1-200 | tr '\t' ' ')
+    else
+      note=$(observation "$out/$name" "$code")
+    fi
+    printf '%s %s\t%s\n' "$verdict" "$name" "$note" >> "$out/results.txt"
   fi
 done
 echo "$pass passed, $fail failed"
@@ -152,12 +206,15 @@ echo "$pass passed, $fail failed"
 # A machine without python3 (the floor's container of bench/cross-ship.sh) names TEQ_TEST_PENDING=later: the one
 # that started it holds $out/results.txt to the list.
 [ "${TEQ_TEST_PENDING:-}" != later ] || exit 0
+# a --dir suite's listed programs are bound to what they did (their observation): one failing another way fails
+bound=
+[ "$dir" = tests/cases ] || bound=--bound
 if [ -n "$CASES_FILTERED" ]; then
-  held=$(python3 tests/support/pending.py "$suite" "$out/results.txt" --partial)
+  held=$(python3 tests/support/pending.py "$suite" "$out/results.txt" --partial $bound)
   code=$?
   cases_judged "$out/results.txt" || code=1
   printf '%s\n' "$held" | sed '$d'
   cases_line "$(printf '%s\n' "$held" | tail -1)"
   exit $code
 fi
-python3 tests/support/pending.py "$suite" "$out/results.txt" $update $add
+python3 tests/support/pending.py "$suite" "$out/results.txt" $update $add $bound

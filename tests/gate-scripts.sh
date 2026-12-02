@@ -172,7 +172,7 @@ cd "$(dirname "$0")/.." || exit 1
 # The units, in the order this script runs them: a group of cells, or one run of the gate's driver that its cells read.
 # A piece of them (--piece <k>/<n>; --pieces <n> lists them) runs its units alone, each building the trees it reads
 # (need_stand, need_driver); the gate deals the pieces as lines of their own (tests/gate.sh's `pieced`).
-suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-pieces driver-contract board board-cap outcomes tools members-self ref-form-self library-vals-self tail; }
+suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-pieces driver-contract board board-cap outcomes pending-cases tools members-self ref-form-self library-vals-self tail; }
 ! pieces_option gate-scripts "$1" "$2" || shift 2
 pieces_refuse gate-scripts "$@"
 [ $# = 0 ] || { echo "tests/gate-scripts.sh: no argument $1" >&2; pieces_usage; }
@@ -698,6 +698,9 @@ admitted|skipped (a budget of one platform): a session
 admitted|skip array_index_bounds: the JVM's platform
 admitted|skip anyval_extractor_view: its std is scala-library
 admitted|skip jvm_only_case: the JVM's alone
+admitted|skip scalameta-parser: recorded not runnable (tests/support/not-runnable.txt)
+refused|skip scalameta-parser: no .expected beside it
+refused|skip p: recorded not runnable (elsewhere)
 refused|skip x: not in the coursier cache: cats-core
 refused|counted as passed, a jar of theirs not in the coursier cache: x
 refused|not run, a jar of theirs not in the coursier cache: x
@@ -3786,6 +3789,93 @@ mkdir -p "$oc/killed-teq" && printf '#!/bin/bash\n[ "$1" = --help ] && exit 0\nk
 ) > "$oc/workers.log" 2>&1
 check "outcomes: a workers check whose command did not run fails, with its reason" "$oc/workers.log" eval '
   grep -q -x "counts: pass=0 fail=6" "$oc/workers.log" && [ "$(grep -c "(its command did not run: exit 137)$" "$oc/workers.log")" = 6 ]'
+
+fi
+if piece_has pending-cases; then
+piece_ran pending-cases
+# The pending cases' runner (tests/run.sh --dir) on a tree of its own: its scripts, the directory tests/pc, a list and
+# a board row of its own, a list of the programs recorded not runnable. The binary is TEQ, a run's bound five seconds.
+# - a listed failure is bound to what it did (tests/support/pending.py --bound): the list written by --add holds its
+#   kind, exit and observation; the review's plants, the listed program replaced by one printing 999, one refused for
+#   a type error, one that throws, one that never ends and one printing another wrong output, each fail the run as
+#   failing another way, by the whole run and by a run of that program alone (TEQ_CASES, --partial); --update binds
+#   it anew, said; a compiler that cannot start fails the run, listed or not, and --update writes nothing of it;
+# - a program without its expectation fails the run unless tests/support/not-runnable.txt names it, where it is
+#   skipped in the words the gate's rule admits; the earlier words are refused.
+pt=$work/pc-tree
+mkdir -p "$pt/tests/support" "$pt/tests/pending" "$pt/tests/board/suites" "$pt/tests/pc" "$work/pc-tmp"
+cp tests/run.sh tests/gate.sh "$pt/tests/" && cp tests/support/jars.sh tests/support/cases.sh tests/support/pending.py "$pt/tests/support/"
+printf 'pc/kept\tkept by name for the cell, its reason here\n' > "$pt/tests/support/not-runnable.txt"
+# pc <name> [env...] -- [run.sh flags...]: the suite run on the tree, its exit in pc-<name>.code, its output pc-<name>.log
+pc() {
+  local name=$1 envs=()
+  shift
+  while [ $# -gt 0 ] && [ "$1" != -- ]; do envs+=("$1"); shift; done
+  [ $# = 0 ] || shift
+  (cd "$pt" && env TEQ="$TEQ" TEQ_TEST_TIMEOUT=5 TMPDIR="$work/pc-tmp" "${envs[@]}" timeout 300 bash tests/run.sh --dir=tests/pc "$@") > "$work/pc-$name.log" 2>&1
+  echo $? > "$work/pc-$name.code"
+}
+said_pc() { [ "$(cat "$work/pc-$1.code")" = "$2" ] && grep -q -- "$3" "$work/pc-$1.log"; }
+told_pc() { echo "$1: exit $(cat "$work/pc-$1.code"), $2 wanted: $(grep -v '^ ' "$work/pc-$1.log" | tail -2 | tr '\n' ' ' | cut -c1-300)" >> "$work/pc-bound.log"; }
+: > "$work/pc-bound.log"
+printf '@main def run(): Unit = println(42)\n' > "$pt/tests/pc/ok.scala" && printf '42\n' > "$pt/tests/pc/ok.expected"
+printf '@main def run(): Unit = println("wrong")\n' > "$pt/tests/pc/listed.scala" && printf 'right\n' > "$pt/tests/pc/listed.expected"
+pc record -- --add
+said_pc record 0 'failing tests written into tests/pending/pc.txt' || told_pc record "0 and the failure written"
+grep -qx "listed	wrong output, exit 0, observation [0-9a-f]\{12\}" "$pt/tests/pending/pc.txt" ||
+  echo "the listed failure is not bound to its observation: $(cat "$pt/tests/pending/pc.txt" 2> /dev/null)" >> "$work/pc-bound.log"
+pc plain
+said_pc plain 0 'pc: 1 pass, 1 fail as tests/pending/pc.txt lists' || told_pc plain "0, as listed"
+cp "$pt/tests/pending/pc.txt" "$work/pc-list.kept" && cp "$pt/tests/pc/listed.scala" "$work/pc-listed.kept"
+for plant in \
+  'wrong-999|wrong output, exit 0|@main def run(): Unit = println(999)' \
+  'refused|refused, exit 1|@main def run(): Unit = { val x: Int = "bad"; println(x) }' \
+  'crashed|crashed, exit 1|@main def run(): Unit = throw new RuntimeException("planted exception")' \
+  'timed-out|timed out, exit 124|@main def run(): Unit = { while true do (); () }' \
+  'changed|wrong output, exit 0|@main def run(): Unit = println("changed wrong output")'; do
+  IFS='|' read -r name kind src <<< "$plant"
+  printf '%s\n' "$src" > "$pt/tests/pc/listed.scala"
+  pc "$name"
+  said_pc "$name" 1 "now: $kind, observation" && grep -q 'fail another way' "$work/pc-$name.log" || told_pc "$name" "1, failing another way as $kind"
+  cmp -s "$pt/tests/pending/pc.txt" "$work/pc-list.kept" || echo "$name: the plain run changed the list" >> "$work/pc-bound.log"
+done
+printf '@main def run(): Unit = println(999)\n' > "$pt/tests/pc/listed.scala"
+pc partial TEQ_CASES=listed
+said_pc partial 1 'fail another way' || told_pc partial "1, failing another way (a run of the program alone)"
+pc rebind -- --update
+said_pc rebind 0 'bound anew in tests/pending/pc.txt: listed: wrong output, exit 0, observation' || told_pc rebind "0, bound anew"
+cmp -s "$pt/tests/pending/pc.txt" "$work/pc-list.kept" && echo "rebind: the list kept its old note" >> "$work/pc-bound.log"
+cp "$work/pc-listed.kept" "$pt/tests/pc/listed.scala" && cp "$work/pc-list.kept" "$pt/tests/pending/pc.txt"
+pc cannot-start TEQ="$work/pc-tmp/no-such-teq"
+said_pc cannot-start 1 'failed as no kind a list takes' || told_pc cannot-start "1, no kind"
+pc cannot-start-update TEQ="$work/pc-tmp/no-such-teq" -- --update
+said_pc cannot-start-update 1 'cannot start, exit 127' && cmp -s "$pt/tests/pending/pc.txt" "$work/pc-list.kept" || told_pc cannot-start-update "1, the list unchanged"
+# node's own lines of a thrown run's report leave the observation by their place alone: a listed program that throws,
+# its message changed, fails another way; one that prints lines of node's two shapes itself before it throws keeps
+# them, its printed frame changed failing another way
+throws() { printf '@main def run(): Unit = { %s throw new RuntimeException("%s") }\n' "$1" "$2" > "$pt/tests/pc/listed.scala"; }
+shaped='println("    at Module._compile (node:internal/modules/cjs/loader:%s)"); println(""); println("Node.js v1.0.0");'
+throws "" "first message"
+pc throw-bound -- --update
+grep -qx "listed	crashed, exit 1, observation [0-9a-f]\{12\}" "$pt/tests/pending/pc.txt" || told_pc throw-bound "the throw bound as crashed"
+throws "" "second message"
+pc throw-message
+said_pc throw-message 1 'fail another way' || told_pc throw-message "1, a throw of another message failing another way"
+throws "$(printf "$shaped" 1:1)" "m"
+pc shaped-bound -- --update
+throws "$(printf "$shaped" 2:2)" "m"
+pc shaped-changed
+said_pc shaped-changed 1 'fail another way' || told_pc shaped-changed "1, the program's own node-shaped line kept in its observation"
+cp "$work/pc-listed.kept" "$pt/tests/pc/listed.scala" && cp "$work/pc-list.kept" "$pt/tests/pending/pc.txt"
+# a program without its expectation: unnamed, it fails; named, it is skipped as recorded, which the gate admits
+printf '@main def run(): Unit = println(42)\n' > "$pt/tests/pc/p.scala"
+printf '@main def run(): Unit = println(42)\n' > "$pt/tests/pc/kept.scala"
+pc missing
+said_pc missing 1 'FAIL p (no .expected beside it, and tests/support/not-runnable.txt does not name pc/p)' || told_pc missing "1, p failing"
+grep -qx 'skip kept: recorded not runnable (tests/support/not-runnable.txt)' "$work/pc-missing.log" && [ -z "$(lacking "$work/pc-missing.log")" ] ||
+  echo "kept: not skipped as recorded in the words the gate admits: $(grep '^skip' "$work/pc-missing.log")" >> "$work/pc-bound.log"
+check "pending cases: a listed program bound to what it did (999, a refusal, a throw, a loop, another output each failing another way, whole and alone; --update binds anew; no compiler is no kind, never written; node's own report lines left out by their place, a program's own kept); a missing expectation fails unless recorded not runnable" \
+  "$work/pc-bound.log" eval '[ ! -s "$work/pc-bound.log" ]'
 
 fi
 if piece_has tools; then

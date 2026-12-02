@@ -1,0 +1,6 @@
+# The programs a directory run by `tests/run.sh --dir=tests/<suite>` holds without an expectation, by design, each by
+# name with its reason: <suite>/<program>, a tab, why. There a program without its .expected beside it is skipped only
+# where this file names it (`skip <program>: recorded not runnable (tests/support/not-runnable.txt)`, which the gate
+# admits); any other fails, its expectation missing. tests/support/dirs_read.py reads the same names: a nested
+# directory of programs no run names is unread unless it is here.
+pending-cases/scalameta-parser	111 programs of scalameta's parser whose expected outputs come with their own part, until which no line runs them

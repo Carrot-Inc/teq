@@ -102,7 +102,7 @@ jobs:
       matrix:
         include:
           - group: core
-            suites: cases cases-threads for-map-inline eval-order errors parser interop interop-jvm dce size split fold prop-scripts
+            suites: cases pending-cases cases-threads for-map-inline eval-order errors parser interop interop-jvm dce size split fold prop-scripts
             minutes: 35
             jars: true
             scala3: true

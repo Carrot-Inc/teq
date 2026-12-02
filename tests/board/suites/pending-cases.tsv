@@ -1,139 +1,139 @@
 # test	verdict	the other ways	the first line of the difference
-alias_bound_stable_path	fail	-	< ok
-alias_bound_term_ref	fail	-	< ok
-alias_rhs_bound_through_class_param_bound	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-and_base_invariant_argument_shown	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-annotated_primary_constructor	fail	-	< 1
-annotation_after_ascription_line	fail	-	< 1
-any_kind_bound	fail	-	< K1$ K2$
-applied_member_through_subtype_prefix	fail	-	< ok
-array_concat_null_right_operand	fail	-	< thrown: null right operand
-array_concat_null_right_operand_beside_a_tag	fail	-	< thrown: null right operand
+alias_bound_stable_path	fail	-	refused, exit 1, observation fcf593e85fcd
+alias_bound_term_ref	fail	-	refused, exit 1, observation 08911c952a7d
+alias_rhs_bound_through_class_param_bound	fail	-	refused, exit 1, observation 6cc852a8bcda
+and_base_invariant_argument_shown	fail	-	refused, exit 1, observation 90e5994001ef
+annotated_primary_constructor	fail	-	refused, exit 1, observation b88b405c4b5e
+annotation_after_ascription_line	fail	-	refused, exit 1, observation 0f05c20e03a1
+any_kind_bound	fail	-	refused, exit 1, observation 3ed81e3cc0f2
+applied_member_through_subtype_prefix	fail	-	refused, exit 1, observation 87da66f2229d
+array_concat_null_right_operand	fail	-	wrong output, exit 0, observation 25f1b5ed36ea
+array_concat_null_right_operand_beside_a_tag	fail	-	wrong output, exit 0, observation eb65864396cf
 binary_int_literal	pass	-	
-case_companion_initialising_apply	fail	-	< k2 |
-class_header_then_blank_line_brace	fail	-	< log:block
-class_header_then_comment_blank_line_brace	fail	-	< log:block
-condition_over_line_of_own_width	fail	-	< 1
-conflicting_base_types_through_trait	fail	-	< scalac 3.8.4: rejected, 1 error(s)
+case_companion_initialising_apply	fail	-	wrong output, exit 0, observation 52972c78bec5
+class_header_then_blank_line_brace	fail	-	wrong output, exit 0, observation c6ba3f64af6b
+class_header_then_comment_blank_line_brace	fail	-	wrong output, exit 0, observation c6ba3f64af6b
+condition_over_line_of_own_width	fail	-	refused, exit 1, observation c8a738f0bb19
+conflicting_base_types_through_trait	fail	-	refused, exit 1, observation 6cc852a8bcda
 console_without_println_value	pass	-	
 context_function_result_against_open_constructor	pass	-	
-conversion_ambiguity_member_order	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-conversion_ambiguity_sorted	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-conversion_inner_level_over_extension_given	fail	-	< 2
-copy_on_intersection_receiver	fail	-	< 3
-curried_alias_application	fail	-	< 2 65 66
-default_getter_selected_by_name	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-directive_java_source	fail	-	< k 7
-directive_target_scope_experimental	fail	-	< scala-cli 1.17.1: rejected, 1 error(s)
-directive_test_scope_own	fail	-	< main
+conversion_ambiguity_member_order	fail	-	refused, exit 1, observation 4166da990e9b
+conversion_ambiguity_sorted	fail	-	refused, exit 1, observation 263a0f37b110
+conversion_inner_level_over_extension_given	fail	-	wrong output, exit 0, observation ee2b4a15f59d
+copy_on_intersection_receiver	fail	-	refused, exit 1, observation 965018a271f5
+curried_alias_application	fail	-	refused, exit 1, observation 9eafda1335ee
+default_getter_selected_by_name	fail	-	refused, exit 1, observation 698085ab420f
+directive_java_source	fail	-	refused, exit 1, observation f7a64bfac6f1
+directive_target_scope_experimental	fail	-	wrong output, exit 0, observation 21d4685eac71
+directive_test_scope_own	fail	-	refused, exit 1, observation 5f222a00e722
 directive_walk_script_main	pass	-	
-else_at_branch_width	fail	-	< yesno
-empty_package_import_beside_packaging	fail	-	< 1
-end_marker_backquoted_name	fail	-	< 1
-enum_case_alias_parent	fail	-	< 3
-enum_case_annotation_tparam	fail	-	< 1
+else_at_branch_width	fail	-	refused, exit 1, observation e86fbf51a22d
+empty_package_import_beside_packaging	fail	-	refused, exit 1, observation 17434368c395
+end_marker_backquoted_name	fail	-	refused, exit 1, observation 38662a7efdc9
+enum_case_alias_parent	fail	-	refused, exit 1, observation 15b92116052f
+enum_case_annotation_tparam	fail	-	refused, exit 1, observation 5b26e401745f
 enum_constructor_default_products	pass	-	
-eta_param_from_expected_function	fail	-	< List(List(P(2), P(1)), List(P(4), P(3)))
-export_case_apply_overload_named	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-export_shifted_getter_own_clause	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-export_using_path_omitted_inline_defaults	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-extension_ambiguity_implicit_scope_order	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-extension_ambiguity_import_order	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-extension_ambiguity_inherited_companion	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-extension_ambiguity_package	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-extension_ambiguity_right_assoc	fail	-	< scalac 3.8.4: rejected, 2 error(s)
-extension_ambiguity_self_type_declared_after	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-extension_ambiguity_self_type_order	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-extension_ambiguity_sorted	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-extension_ambiguity_top_level_owner	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-extension_ambiguity_type_variable	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-extension_ambiguity_unindexed_order	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-extension_companion_beside_using_given	fail	-	< companion
-extension_nullified_alias_bound	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-extension_through_two_instances_prefix	fail	-	< ok
-extension_unindexed_object_more_specific	fail	-	< a
-extension_view_too_unspecific	fail	-	< scalac 3.8.4: rejected, 3 error(s)
-extension_view_too_unspecific_applied	fail	-	< scalac 3.8.4: rejected, 2 error(s)
-fbound_path_in_type_arg	fail	-	< show
-for_braces_then_indented_body	fail	-	< 6
+eta_param_from_expected_function	fail	-	refused, exit 1, observation 83028d9ad64f
+export_case_apply_overload_named	fail	-	refused, exit 1, observation 7fa191908ea4
+export_shifted_getter_own_clause	fail	-	refused, exit 1, observation ae08c742a2fb
+export_using_path_omitted_inline_defaults	fail	-	refused, exit 1, observation be9249007b46
+extension_ambiguity_implicit_scope_order	fail	-	refused, exit 1, observation 15f75d7c146b
+extension_ambiguity_import_order	fail	-	refused, exit 1, observation c66114094659
+extension_ambiguity_inherited_companion	fail	-	refused, exit 1, observation b085a3f00ea3
+extension_ambiguity_package	fail	-	refused, exit 1, observation d9f13227fcc1
+extension_ambiguity_right_assoc	fail	-	refused, exit 1, observation f7367b7f8ab0
+extension_ambiguity_self_type_declared_after	fail	-	refused, exit 1, observation 8279bdea3d18
+extension_ambiguity_self_type_order	fail	-	refused, exit 1, observation ca99d02e446c
+extension_ambiguity_sorted	fail	-	refused, exit 1, observation 2e81ed0396fb
+extension_ambiguity_top_level_owner	fail	-	refused, exit 1, observation 9c82e2b71896
+extension_ambiguity_type_variable	fail	-	refused, exit 1, observation 53d9dde412d8
+extension_ambiguity_unindexed_order	fail	-	wrong output, exit 0, observation 30db443600ad
+extension_companion_beside_using_given	fail	-	refused, exit 1, observation e5183a2f10db
+extension_nullified_alias_bound	fail	-	wrong output, exit 0, observation 3114bf8b1831
+extension_through_two_instances_prefix	fail	-	refused, exit 1, observation 4525a177bb21
+extension_unindexed_object_more_specific	fail	-	refused, exit 1, observation 66aa6da70a4b
+extension_view_too_unspecific	fail	-	crashed, exit 1, observation 961bd5f29ff1
+extension_view_too_unspecific_applied	fail	-	refused, exit 1, observation 9405b9911d05
+fbound_path_in_type_arg	fail	-	refused, exit 1, observation 2d5193a84f44
+for_braces_then_indented_body	fail	-	refused, exit 1, observation 383e3b6a2183
 for_yield_unit_discard_through_var	pass	-	
 forward_tparam_bound	pass	-	
-function_xxl_deep_array_signature	fail	-	< 325
+function_xxl_deep_array_signature	fail	-	refused, exit 1, observation c7877099b45d
 given_alias_converts_inside_its_own_right_side	pass	-	
-given_alias_of_bounded_param_part	fail	-	< 13
-given_block_later_local	fail	-	< 3
-given_double_definition_one_error	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-given_import_through_two_instances	fail	-	< ok
-given_local_object_forward	fail	-	< qc
-given_params_tail_call	fail	-	< overflow
+given_alias_of_bounded_param_part	fail	-	wrong output, exit 0, observation a075cb00c88d
+given_block_later_local	fail	-	wrong output, exit 0, observation 21d4685eac71
+given_double_definition_one_error	fail	-	refused, exit 1, observation c75c9190b181
+given_import_through_two_instances	fail	-	refused, exit 1, observation d837440ac2c3
+given_local_object_forward	fail	-	crashed, exit 1, observation fb0b2878fa8c
+given_params_tail_call	fail	-	wrong output, exit 0, observation e9744b8750ee
 given_using_param_defaults	pass	-	
-harmonize_nested_if_against_open_var	fail	-	< 15
-hk_binder_lower_bound_bare_constructor	fail	-	< scalac 3.8.4: rejected, 3 error(s)
-hk_bounded_wildcard_bare_constructor	fail	-	< scalac 3.8.4: rejected, 2 error(s)
-hk_member_lambda_override	fail	-	< Map(a -> 1)
-hk_param_bare_constructor_bound_kind	fail	-	< scalac 3.8.4: rejected, 5 error(s)
-hk_param_constructor_arity	fail	-	< scalac 3.8.4: rejected, 2 error(s)
-hk_pattern_type_variable_capture	fail	-	< List(1) 1
-inferred_type_bounds_checked	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-inline_collapsed_primitive_param	fail	-	< 42,-42,42,0
-inline_collapsed_primitive_select	fail	-	< 42,42,42
+harmonize_nested_if_against_open_var	fail	-	refused, exit 1, observation b149b98a87cc
+hk_binder_lower_bound_bare_constructor	fail	-	refused, exit 1, observation 6cc852a8bcda
+hk_bounded_wildcard_bare_constructor	fail	-	refused, exit 1, observation 6cc852a8bcda
+hk_member_lambda_override	fail	-	refused, exit 1, observation d25cdea05b68
+hk_param_bare_constructor_bound_kind	fail	-	refused, exit 1, observation 6cc852a8bcda
+hk_param_constructor_arity	fail	-	refused, exit 1, observation 6cc852a8bcda
+hk_pattern_type_variable_capture	fail	-	refused, exit 1, observation 35d96be44024
+inferred_type_bounds_checked	fail	-	refused, exit 1, observation 6cc852a8bcda
+inline_collapsed_primitive_param	fail	-	wrong output, exit 0, observation 6848b759265d
+inline_collapsed_primitive_select	fail	-	wrong output, exit 0, observation 4c7db1bad92a
 inline_method_default_in_interface	cannot run	-	the JVM's platform
-inline_param_type_prefix	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-inline_prefix_lift_bindings	fail	-	> argT 6
-inline_val_float	fail	-	< 0.0
+inline_param_type_prefix	fail	-	wrong output, exit 0, observation 95729b7a3e1a
+inline_prefix_lift_bindings	fail	-	wrong output, exit 0, observation 902638bb9242
+inline_val_float	fail	-	wrong output, exit 0, observation e6f1a8e3bb41
 inline_val_operand	pass	-	
-interleaved_type_clause	fail	-	< 1
+interleaved_type_clause	fail	-	refused, exit 1, observation 4ae3e5774660
 interp_extension_override_dispatch	pass	-	
-interpolation_braces_indented_region	fail	-	< vp
-interpolation_braces_statements	fail	-	< a2b
-iterable_once_iterator_only	fail	-	< TreeSet(1, 2)
-jar_alias_names_program_val	fail	-	< in:int
-jar_imported_alias_names_program_val	fail	-	< in:int
-jar_inline_forwarder_argument_order	fail	-	< eval b
-jar_inline_forwarder_inline_param_default	fail	-	< 1279
-jar_toplevel_alias_names_program_val	fail	-	< in:int
-java_enum_ordinal_through_enum_js	fail	-	< 4
+interpolation_braces_indented_region	fail	-	refused, exit 1, observation 73060dbeb08a
+interpolation_braces_statements	fail	-	refused, exit 1, observation 0aba34fac584
+iterable_once_iterator_only	fail	-	refused, exit 1, observation c416c98da0be
+jar_alias_names_program_val	fail	-	refused, exit 1, observation 194deb53227c
+jar_imported_alias_names_program_val	fail	-	refused, exit 1, observation ee332a5779c2
+jar_inline_forwarder_argument_order	fail	-	refused, exit 1, observation 558b32fafd52
+jar_inline_forwarder_inline_param_default	fail	-	refused, exit 1, observation d2bc650dc983
+jar_toplevel_alias_names_program_val	fail	-	refused, exit 1, observation 38c4a8e25722
+java_enum_ordinal_through_enum_js	fail	-	wrong output, exit 0, observation 3579cb52f105
 java_lang_string_type	pass	-	
-java_wildcard_object_bound	fail	-	< 1
+java_wildcard_object_bound	fail	-	refused, exit 1, observation 1f20d0a0e2c7
 jvm_constant_string_length	cannot run	-	the JVM's platform
-kind_error_argument_in_match_scrutinee	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-lambda_param_refined_type	fail	-	< 2
+kind_error_argument_in_match_scrutinee	fail	-	refused, exit 1, observation d9468b063943
+lambda_param_refined_type	fail	-	refused, exit 1, observation e78880224169
 lazy_given_forms	cannot run	-	the JVM's platform
 lazy_given_uncached	pass	-	
 lazy_names_arg_class	cannot run	-	the JVM's platform
 lazy_names_packages	cannot run	-	the JVM's platform
 lazy_names_sibling	cannot run	-	the JVM's platform
-line_at_extension_body_width	fail	-	< in O's body
-line_break_after_modifiers	fail	-	< 1
-local_class_match_scrutinee_avoided	fail	-	< 1
+line_at_extension_body_width	fail	-	refused, exit 1, observation 714c4fb09621
+line_break_after_modifiers	fail	-	refused, exit 1, observation 97b192fd7cc1
+local_class_match_scrutinee_avoided	fail	-	refused, exit 1, observation 0b31c686ea78
 local_def_super	pass	-	
-local_extension_defined_later_applied_before	fail	-	< update 0
-local_object_forward	fail	-	< 2
-macro_annotation_object_member_classes	fail	-	< 15
+local_extension_defined_later_applied_before	fail	-	wrong output, exit 0, observation 95511fae8a9d
+local_object_forward	fail	-	crashed, exit 1, observation a0c487857b08
+macro_annotation_object_member_classes	fail	-	refused, exit 1, observation 3fd348676bcf
 macro_under_receiver_class	pass	-	
 macro_under_receiver_object	pass	-	
 macro_val_order	pass	-	
-match_in_guard_over_lines	fail	-	< ab
-math_round_overloads	fail	-	< 2 1234567890123456789
-member_ctor_lambda_bound	fail	-	< 1
+match_in_guard_over_lines	fail	-	refused, exit 1, observation 18d1443da0f3
+math_round_overloads	fail	-	refused, exit 1, observation def849a52120
+member_ctor_lambda_bound	fail	-	refused, exit 1, observation dd58a230652b
 memoize_bottom_fields	cannot run	-	the JVM's platform
-method_type_arg_kind	fail	-	< 1
-mirror_of_intersection	fail	-	< CC(3)
-nowarn_alias_chain_33	fail	-	< 1
-object_finalize_override	fail	-	< true
+method_type_arg_kind	fail	-	refused, exit 1, observation 4594ec68fa53
+mirror_of_intersection	fail	-	refused, exit 1, observation d3b85aafda34
+nowarn_alias_chain_33	fail	-	refused, exit 1, observation bc08b8e275ef
+object_finalize_override	fail	-	refused, exit 1, observation 3297fe07e9bc
 outer_accessor_name_units	cannot run	-	the JVM's platform
 overload_typed_lambda_sam	pass	-	
-overload_typed_lambda_untupled	fail	-	< Map(A -> 2, B -> 3)
+overload_typed_lambda_untupled	fail	-	refused, exit 1, observation 609e5627e8b0
 override_param_read_in_construction	pass	-	
-override_tracked_param	fail	-	< 3
-patdef_bound_whole	fail	-	< val $N$, bind $N$, bind a, bind b, val a, val b
-patdef_wildcard_vals	fail	-	< (none)
+override_tracked_param	fail	-	refused, exit 1, observation 0e1484daf413
+patdef_bound_whole	fail	-	wrong output, exit 0, observation cbe856fed12c
+patdef_wildcard_vals	fail	-	wrong output, exit 0, observation 7ca2fc29c310
 pattern_array_binder_erasure	pass	-	
 pattern_bound_tparam_inferred_result	pass	-	
-pattern_cons_extractor	fail	-	< 1
-pattern_mirror_typer_base	fail	-	< The `--offline` option is experimental
-plain_class_dollar_name	fail	-	< Foo(1)
-poly_override_lower_bound	fail	-	< scalac 3.8.4: rejected, 2 error(s)
+pattern_cons_extractor	fail	-	refused, exit 1, observation f6b12e35123a
+pattern_mirror_typer_base	fail	-	refused, exit 1, observation 9e2ddfc3f897
+plain_class_dollar_name	fail	-	wrong output, exit 0, observation 3ce5598f98bf
+poly_override_lower_bound	fail	-	refused, exit 1, observation 6cc852a8bcda
 primitive_eq_selected	pass	-	
 products_alias_operand_operator	pass	-	
 products_array_wildcard_pattern_pickle	pass	-	
@@ -150,7 +150,7 @@ products_bundle_parent_lift_names	pass	-
 products_bundle_string_tostring_elision	pass	-	
 products_check_summon_alias_ordering	pass	-	
 products_export_transparent_inline_default	pass	-	
-products_extension_export_inline_getter	fail	-	< 235
+products_extension_export_inline_getter	fail	-	refused, exit 1, observation 424e796c9019
 products_inline_given_private_default	pass	-	
 products_inline_private_default_accessor	pass	-	
 products_inline_proxy_singleton_type	pass	-	
@@ -166,7 +166,7 @@ products_reflect_type_signature	pass	-
 products_retained_inline_override_dispatch	pass	-	
 products_right_assoc_extension_operand_types	pass	-	
 products_right_assoc_extension_params	pass	-	
-products_super_getter_after_using_clause	fail	-	< 45,111u9
+products_super_getter_after_using_clause	fail	-	crashed, exit 1, observation 7692150b16dd
 products_this_type_selection	pass	-	
 products_thread_state_inline	pass	-	
 products_thread_state_result	pass	-	
@@ -179,85 +179,85 @@ products_transparent_expansion_inlined_layers	pass	-
 products_transparent_forwarder_positions	pass	-	
 products_transparent_macro_call_positions	pass	-	
 products_upstream_case_apply_whole	pass	-	
-pure_bound_sibling_parameter	fail	-	< 1
-qualified_super_default_in_inner_class	fail	-	< 3
-qualified_super_mix	fail	-	< 3
-quoted_type_block	fail	-	< 1
-realizable_covariant_bases	fail	-	< ok
-repr_abstract_dealias	fail	-	< A.T | dealias=A.T | widen=A.T
-repr_alias_reference	fail	-	< O.P | TypeRef(TermRef(ThisType(TypeRef(NoPrefix(), "<empty>")), "O"), "P") | O$.P
-repr_annotated_type	fail	-	< scala.Int @mark(7) | AnnotatedType(TypeRef(TermRef(ThisType(TypeRef(NoPrefix(), "<root>")), "scala"), "Int"), Apply(Select(New(TypeIdent("mark")), "<init>"), List(Literal(IntConstant(7))))) | scala.
-repr_applied_alias	fail	-	< scala.ImpureFunction1[scala.Int, scala.Int] | AppliedType(TypeRef(TermRef(ThisType(TypeRef(NoPrefix(), "<root>")), "scala"), "ImpureFunction1"), List(TypeRef(TermRef(ThisType(TypeRef(NoPrefix(), "<r
-repr_base_classes_of_object	fail	-	< scala.ContextFunction01,java.lang.Object,scala.Matchable,scala.Any | scala$ContextFunction01$$T1,scala$ContextFunction01$$R | x$0
-repr_bounds_constructed	fail	-	< TypeBounds(TypeRef(ThisType(TypeRef(NoPrefix(), "scala")), "Int"), TypeRef(ThisType(TypeRef(NoPrefix(), "scala")), "Int")) | scala.Int | scala.Int
-repr_byname_symbol	fail	-	< TypeRef(ThisType(TypeRef(NoPrefix(), "scala")), "Int") | scala.Int | symbol=scala.Int
-repr_child_prefix_assertion	fail	-	< scalac 3.8.4: an unhandled exception in the typer, java.lang.AssertionError: assertion failed
-repr_match_case_range_local_class_crash	fail	-	< scalac 3.8.4: an unhandled exception in the typer, scala.MatchError: TypeRef(ThisType(TypeRef(NoPrefix,module class scala)),class Nothing) (of class dotty.tools.dotc.core.Types$CachedTypeRef)
-repr_match_case_range_unstable_arg_crash	fail	-	< scalac 3.8.4: an unhandled exception in the typer, scala.MatchError: TypeRef(ThisType(TypeRef(NoPrefix,module class scala)),class Nothing) (of class dotty.tools.dotc.core.Types$CachedTypeRef)
-repr_match_case_range_wild_prefix_crash	fail	-	< scalac 3.8.4: an unhandled exception in the typer, scala.MatchError: TypeRef(ThisType(TypeRef(NoPrefix,module class scala)),class Nothing) (of class dotty.tools.dotc.core.Types$CachedTypeRef)
-repr_member_alias_capture	fail	-	< 1
-repr_member_flags_deferred_given	fail	-	< U: apply(given x) deferred implicit; f(y) deferred
-repr_opaque_symbol	fail	-	< class=false; typedef=true; opaque=true
-repr_retains_annotation_clash	fail	-	< -- [E120] Naming Error: tests/pending-cases/repr_retains_annotation_clash.scala:8:6
-repr_term_member_type_prefix	fail	-	< s
-repr_union_alias	fail	-	< O.U | TypeRef(TermRef(ThisType(TypeRef(NoPrefix(), "<empty>")), "O"), "U") | O$.U
-repr_wildcard_equal_bounds	fail	-	< scala.collection.immutable.List[_ >: scala.Int <: scala.Int] | AppliedType(TypeRef(TermRef(TermRef(TermRef(ThisType(TypeRef(NoPrefix(), "<root>")), "scala"), "collection"), "immutable"), "List"), Li
-result_type_on_wider_line_after_colon	fail	-	< 1
-root_empty_package_member	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-scala3_i17132	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-scalajs_js_custom_function_types	fail	-	< scalac 3.8.4: rejected, 7 error(s)
-scalajs_js_custom_function_types_backend	fail	-	< scalac 3.8.4: rejected, 2 error(s)
-scalajs_js_members_bad_signatures_brackets	fail	-	< scalac 3.8.4: rejected, 8 error(s)
-scalajs_js_members_bad_signatures_setters	fail	-	< scalac 3.8.4: rejected, 4 error(s)
-scalajs_js_native_members	fail	-	< scalac 3.8.4: rejected, 25 error(s)
-scalajs_js_non_native_members	fail	-	< scalac 3.8.4: rejected, 6 error(s)
-scalajs_js_non_native_members_overloaded	fail	-	< scalac 3.8.4: rejected, 6 error(s)
-scalajs_js_non_native_members_qualified_private	fail	-	< scalac 3.8.4: rejected, 12 error(s)
-scalajs_js_sam_of_non_function_type	fail	-	< scalac 3.8.4: rejected, 6 error(s)
-scalajs_js_trait_ctor_param	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-scalajs_js_trait_members	fail	-	< scalac 3.8.4: rejected, 8 error(s)
-scalajs_js_trait_members_wrong_kind	fail	-	< scalac 3.8.4: rejected, 4 error(s)
-scalajs_js_type_override_equals_hashcode	fail	-	< scalac 3.8.4: rejected, 8 error(s)
-scalameta-parser	cannot run	-	no .expected beside it
-select_field_mismatch_point	fail	-	< scalac 3.8.4: rejected, 2 error(s)
-self_type_refinement_then_line	fail	-	< p
-settings_conflicting_alias	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-settings_deprecated_alias	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-settings_unchecked_false	fail	-	< scalac 3.8.4: accepted, 1 warning
-shared_expansion_program_tag_of_appended_and_map	fail	-	< token tag
-shared_expansion_sites_differ_in_the_tags_maker	fail	-	< joined 422
-shared_expansion_tag_of_an_array_of_arrays	fail	-	< joined 422
-singleton_bounded_given	fail	-	< ok
-singleton_selector_unreachable	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-std_known_sizes	fail	-	> warning: there was 1 deprecation warning; re-run with --deprecation for details
-summon_ambiguity_member_order	fail	-	< scalac 3.8.4: rejected, 2 error(s)
-summon_ambiguity_package_object_order	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-summon_ambiguity_rank_pair	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-summon_ambiguity_sorted	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-summon_singleton_argument	fail	-	< 1
-super_extension_default_in_trait	fail	-	< 51
-symbol_operator_chars	fail	-	< (5,8)
+pure_bound_sibling_parameter	fail	-	refused, exit 1, observation 5e91e6a56789
+qualified_super_default_in_inner_class	fail	-	refused, exit 1, observation 2f8b240b520a
+qualified_super_mix	pass	-	
+quoted_type_block	fail	-	refused, exit 1, observation b839c7c775a5
+realizable_covariant_bases	fail	-	refused, exit 1, observation 984a76d69e90
+repr_abstract_dealias	fail	-	wrong output, exit 0, observation 8c98e150c3c4
+repr_alias_reference	fail	-	wrong output, exit 0, observation 969fdd6511ee
+repr_annotated_type	fail	-	wrong output, exit 0, observation 969fdd6511ee
+repr_applied_alias	fail	-	refused, exit 1, observation c81a83aa56e2
+repr_base_classes_of_object	fail	-	refused, exit 1, observation 2ff80ae4397d
+repr_bounds_constructed	fail	-	wrong output, exit 0, observation 5a8ba1c099a9
+repr_byname_symbol	fail	-	wrong output, exit 0, observation be94d708e1b0
+repr_child_prefix_assertion	fail	-	wrong output, exit 0, observation 956c3bda739a
+repr_match_case_range_local_class_crash	fail	-	refused, exit 1, observation f2e70c3cdaae
+repr_match_case_range_unstable_arg_crash	fail	-	refused, exit 1, observation 7c9fbfa57345
+repr_match_case_range_wild_prefix_crash	fail	-	wrong output, exit 0, observation fb5bd4be20ec
+repr_member_alias_capture	fail	-	refused, exit 1, observation 474b02822d0d
+repr_member_flags_deferred_given	fail	-	wrong output, exit 0, observation ab6f983fafa0
+repr_opaque_symbol	fail	-	wrong output, exit 0, observation 4307e1a4875a
+repr_retains_annotation_clash	fail	-	refused, exit 1, observation e8b9e7d47805
+repr_term_member_type_prefix	fail	-	refused, exit 1, observation 65198ad993f4
+repr_union_alias	fail	-	wrong output, exit 0, observation 53f4fa6f6d75
+repr_wildcard_equal_bounds	fail	-	wrong output, exit 0, observation 8bb90e98e385
+result_type_on_wider_line_after_colon	fail	-	refused, exit 1, observation 72e178c4e9b9
+root_empty_package_member	fail	-	wrong output, exit 0, observation c95ceae941d2
+scala3_i17132	fail	-	refused, exit 1, observation 8bdc96f34ce4
+scalajs_js_custom_function_types	fail	-	refused, exit 1, observation 6ca9adb5562b
+scalajs_js_custom_function_types_backend	fail	-	refused, exit 1, observation 985e5c686b73
+scalajs_js_members_bad_signatures_brackets	fail	-	refused, exit 1, observation 63334f597727
+scalajs_js_members_bad_signatures_setters	fail	-	refused, exit 1, observation 6cc852a8bcda
+scalajs_js_native_members	fail	-	refused, exit 1, observation 1a8042fa78ad
+scalajs_js_non_native_members	fail	-	refused, exit 1, observation 8f97ba9a4d38
+scalajs_js_non_native_members_overloaded	fail	-	refused, exit 1, observation 3fb0706f8db0
+scalajs_js_non_native_members_qualified_private	fail	-	refused, exit 1, observation a5c508aa1f1f
+scalajs_js_sam_of_non_function_type	fail	-	refused, exit 1, observation 9185aca17fd7
+scalajs_js_trait_ctor_param	fail	-	refused, exit 1, observation 6cc852a8bcda
+scalajs_js_trait_members	fail	-	refused, exit 1, observation 4360698e5b3e
+scalajs_js_trait_members_wrong_kind	fail	-	refused, exit 1, observation 31b18407d77b
+scalajs_js_type_override_equals_hashcode	fail	-	refused, exit 1, observation 92fbc7949844
+scalameta-parser	cannot run	-	recorded not runnable: 111 programs of scalameta's parser whose expected outputs come with their own part, until which no line runs them
+select_field_mismatch_point	fail	-	refused, exit 1, observation a3076a48b45c
+self_type_refinement_then_line	fail	-	refused, exit 1, observation 62741a17b9dc
+settings_conflicting_alias	fail	-	wrong output, exit 0, observation 21d4685eac71
+settings_deprecated_alias	fail	-	wrong output, exit 0, observation 21d4685eac71
+settings_unchecked_false	fail	-	wrong output, exit 0, observation 7846a5808ccc
+shared_expansion_program_tag_of_appended_and_map	fail	-	wrong output, exit 0, observation 504a39e53c5f
+shared_expansion_sites_differ_in_the_tags_maker	fail	-	crashed, exit 1, observation 5b6f87592a6d
+shared_expansion_tag_of_an_array_of_arrays	fail	-	crashed, exit 1, observation cbb7577e39c5
+singleton_bounded_given	fail	-	refused, exit 1, observation ba0891943297
+singleton_selector_unreachable	fail	-	refused, exit 1, observation 05fd7f2ecb38
+std_known_sizes	fail	-	wrong output, exit 0, observation df1db7c12f47
+summon_ambiguity_member_order	fail	-	refused, exit 1, observation bd75130d7b43
+summon_ambiguity_package_object_order	fail	-	refused, exit 1, observation 5ebcd712e1db
+summon_ambiguity_rank_pair	fail	-	refused, exit 1, observation ef4a41bbbeae
+summon_ambiguity_sorted	fail	-	refused, exit 1, observation fceb93a79fab
+summon_singleton_argument	fail	-	refused, exit 1, observation bbe4305cd92e
+super_extension_default_in_trait	fail	-	refused, exit 1, observation 1ef537dbd7aa
+symbol_operator_chars	fail	-	refused, exit 1, observation 4c714e3e748c
 target_name_private_expansion	cannot run	-	the JVM's platform
 target_name_renaming	cannot run	-	the JVM's platform
-trait_param_override_values	fail	-	< 1 1
-treeset_own_collection	fail	-	< TreeSet(2, 3) TreeSet(2, 3) TreeSet(2, 3)
-try_handler_shape	fail	-	< bind ex$, val $N$
-tuple_cast_runtime_size	fail	-	< 3
+trait_param_override_values	fail	-	wrong output, exit 0, observation 26eb8de0eb15
+treeset_own_collection	fail	-	refused, exit 1, observation 7585b9d1254a
+try_handler_shape	fail	-	wrong output, exit 0, observation 94562b0464c5
+tuple_cast_runtime_size	fail	-	wrong output, exit 0, observation 69eea318e0c4
 union_alias_conversion_receiver	pass	-	
-unit_as_any_print	fail	-	< ()
-unreducible_application_in_inferred_type	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-unresolved_nested_value_pattern	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-unresolved_pattern_reachability	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-unresolved_pattern_reachability_second	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-unresolved_selections_interpolated	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-unresolved_stable_pattern	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-unresolved_stable_pattern_retained_argument	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-using_by_name_summoned	fail	-	< 3
-view_ambiguity_alike_refs_disambiguated	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-view_conversion_ambiguity_at_qualifier	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-view_mismatch_select_qualifier_position	fail	-	< scalac 3.8.4: rejected, 4 error(s)
-view_mismatch_type_apply_qualifier_position	fail	-	< scalac 3.8.4: rejected, 2 error(s)
-view_open_var_extension_specificity	fail	-	< box of list of double
-view_search_bottom_builtin_members	fail	-	< scalac 3.8.4: rejected, 7 error(s)
-wildcard_bound_new_wildcard	fail	-	< scalac 3.8.4: rejected, 1 error(s)
-wildcard_bound_parent_wildcard	fail	-	< scalac 3.8.4: rejected, 2 error(s)
+unit_as_any_print	fail	-	wrong output, exit 0, observation 2f51dc825f17
+unreducible_application_in_inferred_type	fail	-	wrong output, exit 0, observation fb5bd4be20ec
+unresolved_nested_value_pattern	fail	-	refused, exit 1, observation 24902a37b840
+unresolved_pattern_reachability	fail	-	refused, exit 1, observation 079827a3169b
+unresolved_pattern_reachability_second	fail	-	refused, exit 1, observation ead6aaf809a7
+unresolved_selections_interpolated	fail	-	refused, exit 1, observation 56b6f0b6338c
+unresolved_stable_pattern	fail	-	refused, exit 1, observation 7dbf009c5627
+unresolved_stable_pattern_retained_argument	fail	-	refused, exit 1, observation 3aa98d2e1d6e
+using_by_name_summoned	fail	-	crashed, exit 1, observation d74e033ae8c9
+view_ambiguity_alike_refs_disambiguated	fail	-	refused, exit 1, observation 3b9312c0a91d
+view_conversion_ambiguity_at_qualifier	fail	-	refused, exit 1, observation 523f9c3c921d
+view_mismatch_select_qualifier_position	fail	-	refused, exit 1, observation f9df43583534
+view_mismatch_type_apply_qualifier_position	fail	-	refused, exit 1, observation c93f0c42998b
+view_open_var_extension_specificity	fail	-	refused, exit 1, observation 12a131a7c597
+view_search_bottom_builtin_members	fail	-	refused, exit 1, observation 8221659545f2
+wildcard_bound_new_wildcard	fail	-	refused, exit 1, observation 6cc852a8bcda
+wildcard_bound_parent_wildcard	fail	-	refused, exit 1, observation 6cc852a8bcda

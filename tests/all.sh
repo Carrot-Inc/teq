@@ -90,6 +90,7 @@ suite() {
   fi
 }
 suite cases         ./tests/run.sh
+suite pending-cases ./tests/run.sh --dir=tests/pending-cases
 suite cases-threads ./tests/cases_threads.sh
 suite for-map-inline ./tests/for-map-inline.sh
 suite eval-order ./tests/eval-order.sh

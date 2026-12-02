@@ -1,0 +1,65 @@
+# The directories of tests/ holding programs or expectations that no run record proves run yet, counted by suite
+# (tests/support/dirs_read.py, which writes this list with --update and holds the tree to it): <suite>, a tab, its
+# count, a tab, its kind (rows: its board rows' names do not follow its directories; no record: it keeps none), a
+# tab, the part that ends it. The list only shrinks.
+analysis	281	no record	every program directory proved by a run record: a record of the names it runs
+asymptotics	1	no record	every program directory proved by a run record: a record of the names it runs
+board	1	no record	every program directory proved by a run record: a record of the names it runs
+classfile	8	no record	every program directory proved by a run record: a record of the names it runs
+classpath	12	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+constant-val-reads	10	no record	every program directory proved by a run record: a record of the names it runs
+constraint	212	no record	every program directory proved by a run record: a record of the names it runs
+conversion-matrix	1	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+dce	4	no record	every program directory proved by a run record: a record of the names it runs
+default-getters	11	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+erasure	2	no record	every program directory proved by a run record: a record of the names it runs
+eval-order	87	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+extension-members	506	no record	every program directory proved by a run record: a record of the names it runs
+fix	378	no record	every program directory proved by a run record: a record of the names it runs
+fix-guard	2	no record	every program directory proved by a run record: a record of the names it runs
+fold	1	no record	every program directory proved by a run record: a record of the names it runs
+for-map-inline	67	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+function-xxl	4	no record	every program directory proved by a run record: a record of the names it runs
+gate-agent	1	no record	every program directory proved by a run record: a record of the names it runs
+init-view	1	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+inline-match	30	no record	every program directory proved by a run record: a record of the names it runs
+interop	8	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+interp-script	11	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+java-reader	67	no record	every program directory proved by a run record: a record of the names it runs
+java-sources	36	no record	every program directory proved by a run record: a record of the names it runs
+jvm-expected	1	no record	every program directory proved by a run record: a record of the names it runs
+library-members	94	no record	every program directory proved by a run record: a record of the names it runs
+library-vals	3	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+lsp	20	no record	every program directory proved by a run record: a record of the names it runs
+members	224	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+mill-export	31	no record	every program directory proved by a run record: a record of the names it runs
+modules-scalac-split	1	no record	every program directory proved by a run record: a record of the names it runs
+native-build	6	no record	every program directory proved by a run record: a record of the names it runs
+native-link	7	no record	every program directory proved by a run record: a record of the names it runs
+nir	1	no record	every program directory proved by a run record: a record of the names it runs
+parser	2	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+planted	1	no record	every program directory proved by a run record: a record of the names it runs
+qualified-super	38	no record	every program directory proved by a run record: a record of the names it runs
+ref-form	49	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+reporter-contract	62	no record	every program directory proved by a run record: a record of the names it runs
+right-assoc	2	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+root-members	43	no record	every program directory proved by a run record: a record of the names it runs
+scala3	1	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+scala3-typing	7	no record	every program directory proved by a run record: a record of the names it runs
+scalac-oracle	1	no record	every program directory proved by a run record: a record of the names it runs
+scalac-rows	234	no record	every program directory proved by a run record: a record of the names it runs
+scalajs-test	6	no record	every program directory proved by a run record: a record of the names it runs
+scripts	18	no record	every program directory proved by a run record: a record of the names it runs
+semanticdb	45	no record	every program directory proved by a run record: a record of the names it runs
+size	1	no record	every program directory proved by a run record: a record of the names it runs
+source-version	1	no record	every program directory proved by a run record: a record of the names it runs
+split	20	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+super-accessors	27	no record	every program directory proved by a run record: a record of the names it runs
+support	78	no record	every program directory proved by a run record: a record of the names it runs
+tasty	133	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+tests	1	no record	every program directory proved by a run record: a record of the names it runs
+using	5	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+warnings	34	no record	every program directory proved by a run record: a record of the names it runs
+watch-unchanged	1	no record	every program directory proved by a run record: a record of the names it runs
+worker-count	2	no record	every program directory proved by a run record: a record of the names it runs
+workers	243	rows	every program directory proved by a run record: the rule from its rows' names to its directories

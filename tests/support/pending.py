@@ -9,7 +9,7 @@ test it names (judged, skipped or held to the suite's own lists) has no row ther
 --update recorded, listed or not (`unrecorded`; a suite under --fails-only keeps no row of a pass and is not held to
 it). Every runner calls this with what it ran and what failed:
 
-  python3 tests/support/pending.py <suite> <results> [--update] [--add] [--refresh-signals] [--partial [--inventory=<file>]]
+  python3 tests/support/pending.py <suite> <results> [--update] [--add] [--refresh-signals] [--bound] [--partial [--inventory=<file>]]
 
 <results> has a line per test of the run: `pass <name>`, `fail <name>` and, after a tab, the first line of the
 difference, `skip <name>` and, after a tab, why the run did not judge it (another system's, a jar not in the
@@ -19,7 +19,10 @@ then a pass. A skipped test is not run: it is in no count of passes or failures,
 (it is never fixed, never taken out). A `known` one is a failure on the board and in no count of passes, and this
 list neither holds it nor takes it in. --update takes out of the list the tests that pass now. With
 --refresh-signals a listed failure's differing signal note also needs --update, which refreshes it. A test
-that fails unlisted still fails the run. --add also writes the unlisted failures in, for
+that fails unlisted still fails the run. With --bound (a suite whose notes say what each test did: tests/run.sh --dir,
+its kind, exit and the digest of its whole observation) a listed failure is held to its note: one that fails another
+way fails the run until --update binds it anew, said test by test; a note that is no kind (a tool that cannot start,
+an expectation missing) fails the run whether listed or not, and neither --update nor --add writes it. --add also writes the unlisted failures in, for
 the part that brings the tests into the tree; it is never the answer to a test that stopped passing. --fails-only is for a
 suite that names its failures alone (tests/support/pending.sh, said_fail): a listed check leaves the list only where
 a line names it passing (`pass <name>`, said_pass); one named neither failing, skipped nor passing is unaccounted:
@@ -153,16 +156,26 @@ def write_board_list(suite, ran, failing, skipped, passed=None, partial=False, k
                 fh.write(rows[n] + "\n")
 
 
-def hold(suite, ran, failing, update=False, add=False, out=None, marks=0, known=(), skipped=0, refresh_signals=False):
+# A bound suite's note (tests/run.sh --dir's `observation`): the kind, the exit, the digest of the whole observation.
+BOUND = re.compile(r"(?:wrong output|refused|crashed|timed out), exit -?[0-9]+, observation [0-9a-f]{12}")
+# A note that is no kind: a tool that could not start, an expectation missing. Never a listed failure.
+NO_KIND = re.compile(r"cannot start\b|no expectation\b")
+
+
+def hold(suite, ran, failing, update=False, add=False, out=None, marks=0, known=(), skipped=0, refresh_signals=False, bound=False):
     """Holds a run to the suite's list. `ran`: the names the run judged; `failing`: of them, those that failed,
     each with the first line of its difference. Whether the run is the list's, after what --update and --add
     changed. `marks`: how many of those that did not fail are no pass either (the board's `marks` verdict), for
     the count the last line gives. `known`: the names whose failure the suite holds to a list of its own checks:
     no name of this list's (a listed one is fixed here, its failure now the other list's), no pass. `skipped`: how
-    many tests did not run, counted apart."""
+    many tests did not run, counted apart. `bound`: each listed failure is held to its note, what it did (BOUND): a
+    listed test failing another way, or listed without such a note, fails the run, and --update binds it anew, each
+    said; a failure whose note is no kind (NO_KIND) fails the run, listed or not, and no flag writes it."""
     listed = read(suite)
     fixed = sorted(n for n in listed if (n in ran and n not in failing) or n in known)
-    new = sorted(n for n in failing if n not in listed)
+    no_kind = sorted(n for n in failing if bound and NO_KIND.match(str(failing[n])))
+    new = sorted(n for n in failing if n not in listed and n not in no_kind)
+    another = sorted(n for n in failing if bound and n in listed and n not in no_kind and listed[n] != failing[n])
     signals = []
     if refresh_signals:
         signals = sorted(n for n, note in failing.items()
@@ -182,6 +195,20 @@ def hold(suite, ran, failing, update=False, add=False, out=None, marks=0, known=
             signals, changed = [], True
         else:
             print(f"{suite}: signal notes differ in tests/pending/{suite}.txt for {len(signals)} (refresh them: --update): {names}", file=out)
+    if another:
+        if update:
+            for n in another:
+                print(f"{suite}: bound anew in tests/pending/{suite}.txt: {n}: {listed[n]} -> {failing[n]}", file=out)
+                listed[n] = failing[n]
+            another, changed = [], True
+        else:
+            print(f"{suite}: {len(another)} listed in tests/pending/{suite}.txt fail another way (bind them anew: --update):", file=out)
+            for n in another[:40]:
+                print(f"  {n}\tlisted: {listed[n]}\tnow: {failing[n]}", file=out)
+    if no_kind:
+        print(f"{suite}: {len(no_kind)} failed as no kind a list takes (never written by --update or --add):", file=out)
+        for n in no_kind[:40]:
+            print(f"  {n}\t{failing[n]}", file=out)
     if add and new:
         for n in new:
             listed[n] = failing[n]
@@ -198,11 +225,11 @@ def hold(suite, ran, failing, update=False, add=False, out=None, marks=0, known=
         if len(new) > 40:
             print(f"  ... and {len(new) - 40} more", file=out)
     still = len([n for n in listed if n in failing])
-    if not fixed and not new and not signals:
+    if not fixed and not new and not signals and not another and not no_kind:
         print(f"{suite}: {len(ran) - len(failing) - marks} pass, " + (f"{marks} by marks alone, " if marks else "") + f"{still} fail as tests/pending/{suite}.txt lists"
               + (f", {len(known)} fail as the suite's own lists of checks hold them" if known else "")
               + (f", {skipped} not run" if skipped else ""), file=out)
-    return not fixed and not new and not signals
+    return not fixed and not new and not signals and not another and not no_kind
 
 
 def drop_stale(suite, speaks, update=False, add=False, partial=False, out=None):
@@ -261,7 +288,7 @@ def main(argv):
     passed = next((int(f.split("=", 1)[1]) for f in flags if f.startswith("--passed=")), None)
     inventory_file = next((f.split("=", 1)[1] for f in flags if f.startswith("--inventory=")), None)
     flags = [f for f in flags if not f.startswith("--passed=") and not f.startswith("--inventory=")]
-    if len(args) != 2 or any(f not in ("--update", "--add", "--fails-only", "--partial", "--refresh-signals") for f in flags):
+    if len(args) != 2 or any(f not in ("--update", "--add", "--fails-only", "--partial", "--refresh-signals", "--bound") for f in flags):
         print(__doc__, file=sys.stderr)
         return 2
     suite, results = args
@@ -312,7 +339,8 @@ def main(argv):
     else:
         speaks = None if partial else judged
     stale = "--fails-only" not in flags and speaks is not None and not drop_stale(suite, speaks, update, add, partial)
-    held = hold(suite, ran, failing, update, add, known=known, skipped=len(skipped), refresh_signals="--refresh-signals" in flags)
+    held = hold(suite, ran, failing, update, add, known=known, skipped=len(skipped), refresh_signals="--refresh-signals" in flags,
+                bound="--bound" in flags)
     if "--fails-only" not in flags and not (update or add):
         held = unrecorded(suite, ran | set(failing) | set(skipped) | set(known)) and held
     if unaccounted:

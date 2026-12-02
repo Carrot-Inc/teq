@@ -7,8 +7,10 @@
 # excluded, and an exclusion without its reason. And the same of the landing gate, tests/gate.sh: its lines (the
 # machines' suites, the comparison's and the local ones) and its own `# excluded: <suite> <reason>` lines against
 # tests/all.sh's suites. Reads the three files alone. Then every tests/*.sh is run by something or says why it
-# is a tool (tests/support/scripts_run.py, its list tests/support/script-runners.txt): its line comes first, the
-# suites' summary last, and either failing fails the script.
+# is a tool (tests/support/scripts_run.py, its list tests/support/script-runners.txt), and every directory of tests/
+# that holds programs or expectations, nested ones each on their own, is proved run by its suite's run record (a board
+# row names it) or counted by suite on tests/support/dirs-unproven.txt, a list that only shrinks
+# (tests/support/dirs_read.py): their lines come first, the suites' summary last, and any failing fails the script.
 # No function tests/gate.sh starts in the background from inside another reads a variable a function above it
 # declares local, before giving it a value of its own (tests/support/started_locals.py), and the check finds the class:
 # a copy with such a read planted (compare_on reading compare_half's local `ready`, as a mode of the comparison once
@@ -37,6 +39,11 @@ rm -rf -- "$plant"
 selftest=$(python3 tests/support/started_locals.py --self-test)
 [ $? = 0 ] && [[ $(tail -1 <<< "$selftest") =~ plants:\ red\ [1-9][0-9]*,\ green\ [1-9][0-9]*$ ]] ||
   { echo "$selftest"; echo "FAIL tests/support/started_locals.py --self-test"; locals=1; }
+python3 tests/support/dirs_read.py
+dirs=$?
+dirs_self=$(python3 tests/support/dirs_read.py --self-test)
+[ $? = 0 ] && [[ $(echo "$dirs_self" | tail -1) =~ plants:\ red\ [1-9][0-9]*,\ green\ [1-9][0-9]*$ ]] ||
+  { echo "$dirs_self"; echo "FAIL tests/support/dirs_read.py --self-test"; dirs=1; }
 python3 - tests/all.sh .github/workflows/gate.yml tests/gate.sh <<'PY'
 import re, sys
 
@@ -113,4 +120,4 @@ print(f"gate-coverage: {len(suites)} suites of tests/all.sh, {len(set(selected) 
 sys.exit(1 if fails else 0)
 PY
 suites=$?
-[ $runs = 0 ] && [ $locals = 0 ] && [ $suites = 0 ]
+[ $runs = 0 ] && [ $locals = 0 ] && [ $dirs = 0 ] && [ $suites = 0 ]
