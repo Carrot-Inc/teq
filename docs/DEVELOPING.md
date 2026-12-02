@@ -362,7 +362,12 @@ unless every unit of its part ran exactly once. The gate deals each piece as a s
 row of `tests/gate-times.txt` of its own) and merges their summaries into the suite's row, which fails when a piece
 fails or is missing; `tests/all.sh` and a suite run by hand run it whole, or one piece when it is named as
 `modules.1/4`, which the GitHub gate's four modules jobs do.
-`tests/gate-scripts.sh` checks the gate's own decisions against stand-in machines (`tests/gate-agent/`).
+`tests/gate-scripts.sh` checks the gate's own decisions against stand-in machines (`tests/gate-agent/`). It is no
+line of the landing gate: its three pieces run at the stack's exact head on the pool before every GO, which is
+refused without the three, and the GitHub gate's three jobs run them on every push. What the landing gate itself
+no longer proves: that the gate's own scripts, as the landed head holds them, pass their cells on the pool's
+machines at the moment of the landing; a change to them that only a landing's run would show (one the stack's
+head did not hold at its pre-check) is seen by the next push's jobs.
 The stand-ins hold the real agent's argument contract: `tests/gate-agent/contract.txt` states each script's usage
 line as the real script prints it, and the stand-ins refuse what the real scripts refuse with those lines (an empty
 command, a malformed `-t`, a directory not there), so that the gate cannot pass against a stand-in that accepts what

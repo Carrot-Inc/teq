@@ -54,11 +54,14 @@ check ".github/workflows/gate.yml: cs and scala-cli by bench/actions/tools.sh in
 check "bench/actions/tools.sh: scala-cli at the image's version and digest (bench/actions/toolchain.sh)" \
   "$(sed -n 's/^scala_cli_version=//p; s/^scala_cli_sha256=//p' bench/actions/tools.sh | tr '\n' ' ')" \
   "$(sed -n 's/^scala_cli_version=//p' bench/actions/toolchain.sh) $(sed -n 's/^ *scala_cli_arch=x86_64 scala_cli_sha256=\([0-9a-f]\{64\}\).*/\1/p' bench/actions/toolchain.sh) "
-# actionlint over the workflows. On a hosted run (GITHUB_ACTIONS) the group installs it (.github/workflows/gate.yml, its
-# archive held to a pinned digest), so there a missing actionlint fails by name: the one place it must not be skipped
-# is where the workflows themselves run; elsewhere a machine without it says so.
+# actionlint over the workflows, held to its exit and its output both (an actionlint that fails without a word fails
+# here too). On a hosted run (GITHUB_ACTIONS) the group installs it (.github/workflows/gate.yml, its archive held to a
+# pinned digest), so there a missing actionlint fails by name: the one place it must not be skipped is where the
+# workflows themselves run; elsewhere a machine without it says so.
 if command -v actionlint > /dev/null; then
-  check "actionlint" "$(timeout 120 actionlint .github/workflows/release.yml .github/workflows/ship-image.yml .github/workflows/gate.yml .github/workflows/native-assets.yml 2>&1)" ""
+  actionlint_out=$(timeout 120 actionlint .github/workflows/release.yml .github/workflows/ship-image.yml .github/workflows/gate.yml .github/workflows/native-assets.yml 2>&1)
+  actionlint_code=$?
+  check "actionlint" "exit $actionlint_code: $actionlint_out" "exit 0: "
 elif [ -n "${GITHUB_ACTIONS:-}" ]; then
   check "actionlint: installed on a hosted run, where the workflows run" "not installed" "installed"
 else
@@ -2046,6 +2049,10 @@ printf '[[package]]\nname = "teq"\nversion = "0.1.6"\n' > "$pt/Cargo.lock"
 (cd "$pt" && git_ init -q && git_ add -A && git_ commit -q -m "Release 0.1.6") || exit 1
 ptc=$(git -C "$pt" rev-parse HEAD)
 rustc_now=$(rustc -vV | sed -n 's/^release: //p') rustc_hash=$(rustc -vV | sed -n 's/^commit-hash: //p')
+# The rustc these cells read, here and in the profiles job's tree below, is the tree's pin, not merely the same in both:
+# a rustc that is not the pin in both places would otherwise pass them.
+check "profiles: the rustc the cells read is the tree's pin (rust-toolchain.toml)" "$rustc_now" \
+  "$(sed -n 's/^channel = "\([^"]*\)"$/\1/p' rust-toolchain.toml)"
 echo 'c  a.scala' > "$pt/target/pgo/ship/corpus.txt" && echo 'j  a.jar' > "$pt/target/pgo/ship/jars.txt"
 # The 0.1.6 ship's records, before the lines of the release workflow's: no metadata, release, machine or toolchain.
 for p_ in target/pgo/ship/teq target/cross/arm; do
