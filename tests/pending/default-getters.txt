@@ -11,13 +11,13 @@ AXIS-B-wlocaldef-lnone-zero-direct.interp	[scalac 26aac7b7] run 2122
 AXIS-B-wlocaldef-lnone-zero-direct.js	[scalac 26aac7b7] run 2122
 AXIS-B-wlocaldef-lnone-zero-direct.jvm	[scalac 26aac7b7] run 2122
 AXIS-B-wnone-lval-arity-as_A.interp	[scalac 7b3269d8] run 2001
-AXIS-B-wnone-lval-arity-as_A.js	[scalac 7b3269d8] crash 1
+AXIS-B-wnone-lval-arity-as_A.js	[scalac 7b3269d8] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-B-wnone-lval-arity-as_A.jvm	[scalac 7b3269d8] run 2001
 AXIS-B-wnone-lval-none-as_A.interp	[scalac 7b3269d8] run 2001
-AXIS-B-wnone-lval-none-as_A.js	[scalac 7b3269d8] crash 1
+AXIS-B-wnone-lval-none-as_A.js	[scalac 7b3269d8] crash 1 :: out: :: diag: TypeError: c.m$p1 is not a function
 AXIS-B-wnone-lval-none-as_A.jvm	[scalac 7b3269d8] run 2001
 AXIS-B-wnone-lval-string-as_A.interp	[scalac 7b3269d8] run 2001
-AXIS-B-wnone-lval-string-as_A.js	[scalac 7b3269d8] crash 1
+AXIS-B-wnone-lval-string-as_A.js	[scalac 7b3269d8] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-B-wnone-lval-string-as_A.jvm	[scalac 7b3269d8] run 2001
 AXIS-B-wval-lnone-zero-direct.interp	[scalac 26aac7b7] run 2102
 AXIS-B-wval-lnone-zero-direct.js	[scalac 26aac7b7] run 2102
@@ -28,113 +28,113 @@ AXIS-B-wval-lval-zero-direct.jvm	[scalac 26aac7b7] run 2102
 AXIS-B-wvar-lnone-zero-direct.interp	[scalac 26aac7b7] run 2152
 AXIS-B-wvar-lnone-zero-direct.js	[scalac 26aac7b7] run 2152
 AXIS-B-wvar-lnone-zero-direct.jvm	[scalac 26aac7b7] run 2152
-AXIS-B_inherits-wlocaldef-l--arity-as_A.interp	[scalac ac848f75] crash 3
-AXIS-B_inherits-wlocaldef-l--arity-as_A.js	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--arity-as_A.jvm	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--arity-direct.interp	[scalac ac848f75] crash 3
-AXIS-B_inherits-wlocaldef-l--arity-direct.js	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--arity-direct.jvm	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--arity-super.interp	[scalac ac848f75] crash 3
-AXIS-B_inherits-wlocaldef-l--arity-super.js	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--arity-super.jvm	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--none-as_A.interp	[scalac ac848f75] crash 3
-AXIS-B_inherits-wlocaldef-l--none-as_A.js	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--none-as_A.jvm	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--none-direct.interp	[scalac ac848f75] crash 3
-AXIS-B_inherits-wlocaldef-l--none-direct.js	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--none-direct.jvm	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--none-super.interp	[scalac ac848f75] crash 3
-AXIS-B_inherits-wlocaldef-l--none-super.js	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--none-super.jvm	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--string-as_A.interp	[scalac ac848f75] crash 3
-AXIS-B_inherits-wlocaldef-l--string-as_A.js	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--string-as_A.jvm	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--string-direct.interp	[scalac ac848f75] crash 3
-AXIS-B_inherits-wlocaldef-l--string-direct.js	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--string-direct.jvm	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--string-super.interp	[scalac ac848f75] crash 3
-AXIS-B_inherits-wlocaldef-l--string-super.js	[scalac ac848f75] crash 1
-AXIS-B_inherits-wlocaldef-l--string-super.jvm	[scalac ac848f75] crash 1
-AXIS-B_inherits-wval-l--arity-as_A.interp	[scalac 6ac3581f] crash 3
-AXIS-B_inherits-wval-l--arity-as_A.js	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--arity-as_A.jvm	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--arity-direct.interp	[scalac 6ac3581f] crash 3
-AXIS-B_inherits-wval-l--arity-direct.js	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--arity-direct.jvm	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--arity-super.interp	[scalac 6ac3581f] crash 3
-AXIS-B_inherits-wval-l--arity-super.js	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--arity-super.jvm	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--none-as_A.interp	[scalac 6ac3581f] crash 3
-AXIS-B_inherits-wval-l--none-as_A.js	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--none-as_A.jvm	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--none-direct.interp	[scalac 6ac3581f] crash 3
-AXIS-B_inherits-wval-l--none-direct.js	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--none-direct.jvm	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--none-super.interp	[scalac 6ac3581f] crash 3
-AXIS-B_inherits-wval-l--none-super.js	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--none-super.jvm	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--string-as_A.interp	[scalac 6ac3581f] crash 3
-AXIS-B_inherits-wval-l--string-as_A.js	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--string-as_A.jvm	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--string-direct.interp	[scalac 6ac3581f] crash 3
-AXIS-B_inherits-wval-l--string-direct.js	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--string-direct.jvm	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--string-super.interp	[scalac 6ac3581f] crash 3
-AXIS-B_inherits-wval-l--string-super.js	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wval-l--string-super.jvm	[scalac 6ac3581f] crash 1
-AXIS-B_inherits-wvar-l--arity-as_A.interp	[scalac 7e0b540d] crash 3
-AXIS-B_inherits-wvar-l--arity-as_A.js	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--arity-as_A.jvm	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--arity-direct.interp	[scalac 7e0b540d] crash 3
-AXIS-B_inherits-wvar-l--arity-direct.js	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--arity-direct.jvm	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--arity-super.interp	[scalac 7e0b540d] crash 3
-AXIS-B_inherits-wvar-l--arity-super.js	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--arity-super.jvm	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--none-as_A.interp	[scalac 7e0b540d] crash 3
-AXIS-B_inherits-wvar-l--none-as_A.js	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--none-as_A.jvm	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--none-direct.interp	[scalac 7e0b540d] crash 3
-AXIS-B_inherits-wvar-l--none-direct.js	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--none-direct.jvm	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--none-super.interp	[scalac 7e0b540d] crash 3
-AXIS-B_inherits-wvar-l--none-super.js	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--none-super.jvm	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--string-as_A.interp	[scalac 7e0b540d] crash 3
-AXIS-B_inherits-wvar-l--string-as_A.js	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--string-as_A.jvm	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--string-direct.interp	[scalac 7e0b540d] crash 3
-AXIS-B_inherits-wvar-l--string-direct.js	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--string-direct.jvm	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--string-super.interp	[scalac 7e0b540d] crash 3
-AXIS-B_inherits-wvar-l--string-super.js	[scalac 7e0b540d] crash 1
-AXIS-B_inherits-wvar-l--string-super.jvm	[scalac 7e0b540d] crash 1
+AXIS-B_inherits-wlocaldef-l--arity-as_A.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wlocaldef-l--arity-as_A.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+AXIS-B_inherits-wlocaldef-l--arity-as_A.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+AXIS-B_inherits-wlocaldef-l--arity-direct.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wlocaldef-l--arity-direct.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+AXIS-B_inherits-wlocaldef-l--arity-direct.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wlocaldef-l--arity-super.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wlocaldef-l--arity-super.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: (intermediate value).m$Int$default$1 is not a function
+AXIS-B_inherits-wlocaldef-l--arity-super.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wlocaldef-l--none-as_A.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wlocaldef-l--none-as_A.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+AXIS-B_inherits-wlocaldef-l--none-as_A.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+AXIS-B_inherits-wlocaldef-l--none-direct.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wlocaldef-l--none-direct.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+AXIS-B_inherits-wlocaldef-l--none-direct.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wlocaldef-l--none-super.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wlocaldef-l--none-super.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: (intermediate value).m$default$1 is not a function
+AXIS-B_inherits-wlocaldef-l--none-super.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wlocaldef-l--string-as_A.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wlocaldef-l--string-as_A.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+AXIS-B_inherits-wlocaldef-l--string-as_A.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+AXIS-B_inherits-wlocaldef-l--string-direct.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wlocaldef-l--string-direct.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+AXIS-B_inherits-wlocaldef-l--string-direct.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wlocaldef-l--string-super.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wlocaldef-l--string-super.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: (intermediate value).m$Int$default$1 is not a function
+AXIS-B_inherits-wlocaldef-l--string-super.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wval-l--arity-as_A.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wval-l--arity-as_A.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+AXIS-B_inherits-wval-l--arity-as_A.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+AXIS-B_inherits-wval-l--arity-direct.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wval-l--arity-direct.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+AXIS-B_inherits-wval-l--arity-direct.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wval-l--arity-super.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wval-l--arity-super.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: (intermediate value).m$Int$default$1 is not a function
+AXIS-B_inherits-wval-l--arity-super.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wval-l--none-as_A.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wval-l--none-as_A.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+AXIS-B_inherits-wval-l--none-as_A.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+AXIS-B_inherits-wval-l--none-direct.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wval-l--none-direct.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+AXIS-B_inherits-wval-l--none-direct.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wval-l--none-super.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wval-l--none-super.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: (intermediate value).m$default$1 is not a function
+AXIS-B_inherits-wval-l--none-super.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wval-l--string-as_A.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wval-l--string-as_A.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+AXIS-B_inherits-wval-l--string-as_A.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+AXIS-B_inherits-wval-l--string-direct.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wval-l--string-direct.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+AXIS-B_inherits-wval-l--string-direct.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wval-l--string-super.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wval-l--string-super.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: (intermediate value).m$Int$default$1 is not a function
+AXIS-B_inherits-wval-l--string-super.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wvar-l--arity-as_A.interp	[scalac 7e0b540d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wvar-l--arity-as_A.js	[scalac 7e0b540d] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+AXIS-B_inherits-wvar-l--arity-as_A.jvm	[scalac 7e0b540d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.VerifyError: Bad type on operand stack
+AXIS-B_inherits-wvar-l--arity-direct.interp	[scalac 7e0b540d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wvar-l--arity-direct.js	[scalac 7e0b540d] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+AXIS-B_inherits-wvar-l--arity-direct.jvm	[scalac 7e0b540d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wvar-l--arity-super.interp	[scalac 7e0b540d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wvar-l--arity-super.js	[scalac 7e0b540d] crash 1 :: out: :: diag: TypeError: (intermediate value).m$Int$default$1 is not a function
+AXIS-B_inherits-wvar-l--arity-super.jvm	[scalac 7e0b540d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wvar-l--none-as_A.interp	[scalac 7e0b540d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wvar-l--none-as_A.js	[scalac 7e0b540d] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+AXIS-B_inherits-wvar-l--none-as_A.jvm	[scalac 7e0b540d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.VerifyError: Bad type on operand stack
+AXIS-B_inherits-wvar-l--none-direct.interp	[scalac 7e0b540d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wvar-l--none-direct.js	[scalac 7e0b540d] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+AXIS-B_inherits-wvar-l--none-direct.jvm	[scalac 7e0b540d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wvar-l--none-super.interp	[scalac 7e0b540d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wvar-l--none-super.js	[scalac 7e0b540d] crash 1 :: out: :: diag: TypeError: (intermediate value).m$default$1 is not a function
+AXIS-B_inherits-wvar-l--none-super.jvm	[scalac 7e0b540d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wvar-l--string-as_A.interp	[scalac 7e0b540d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wvar-l--string-as_A.js	[scalac 7e0b540d] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+AXIS-B_inherits-wvar-l--string-as_A.jvm	[scalac 7e0b540d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.VerifyError: Bad type on operand stack
+AXIS-B_inherits-wvar-l--string-direct.interp	[scalac 7e0b540d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wvar-l--string-direct.js	[scalac 7e0b540d] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+AXIS-B_inherits-wvar-l--string-direct.jvm	[scalac 7e0b540d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+AXIS-B_inherits-wvar-l--string-super.interp	[scalac 7e0b540d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+AXIS-B_inherits-wvar-l--string-super.js	[scalac 7e0b540d] crash 1 :: out: :: diag: TypeError: (intermediate value).m$Int$default$1 is not a function
+AXIS-B_inherits-wvar-l--string-super.jvm	[scalac 7e0b540d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
 AXIS-class-wlocaldef-lval-arity-as_A.interp	[scalac 4a9dfc6f] run 3121
-AXIS-class-wlocaldef-lval-arity-as_A.js	[scalac 4a9dfc6f] crash 1
+AXIS-class-wlocaldef-lval-arity-as_A.js	[scalac 4a9dfc6f] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-class-wlocaldef-lval-arity-as_A.jvm	[scalac 4a9dfc6f] run 3121
 AXIS-class-wlocaldef-lval-none-as_A.interp	[scalac 4a9dfc6f] run 3121
-AXIS-class-wlocaldef-lval-none-as_A.js	[scalac 4a9dfc6f] crash 1
+AXIS-class-wlocaldef-lval-none-as_A.js	[scalac 4a9dfc6f] crash 1 :: out: :: diag: TypeError: c.m$p1 is not a function
 AXIS-class-wlocaldef-lval-none-as_A.jvm	[scalac 4a9dfc6f] run 3121
 AXIS-class-wlocaldef-lval-string-as_A.interp	[scalac 4a9dfc6f] run 3121
-AXIS-class-wlocaldef-lval-string-as_A.js	[scalac 4a9dfc6f] crash 1
+AXIS-class-wlocaldef-lval-string-as_A.js	[scalac 4a9dfc6f] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-class-wlocaldef-lval-string-as_A.jvm	[scalac 4a9dfc6f] run 3121
 AXIS-class-wnone-lval-arity-as_A.interp	[scalac dd1c53c1] run 3001
-AXIS-class-wnone-lval-arity-as_A.js	[scalac dd1c53c1] crash 1
+AXIS-class-wnone-lval-arity-as_A.js	[scalac dd1c53c1] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-class-wnone-lval-arity-as_A.jvm	[scalac dd1c53c1] run 3001
 AXIS-class-wnone-lval-none-as_A.interp	[scalac dd1c53c1] run 3001
-AXIS-class-wnone-lval-none-as_A.js	[scalac dd1c53c1] crash 1
+AXIS-class-wnone-lval-none-as_A.js	[scalac dd1c53c1] crash 1 :: out: :: diag: TypeError: c.m$p1 is not a function
 AXIS-class-wnone-lval-none-as_A.jvm	[scalac dd1c53c1] run 3001
 AXIS-class-wnone-lval-string-as_A.interp	[scalac dd1c53c1] run 3001
-AXIS-class-wnone-lval-string-as_A.js	[scalac dd1c53c1] crash 1
+AXIS-class-wnone-lval-string-as_A.js	[scalac dd1c53c1] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-class-wnone-lval-string-as_A.jvm	[scalac dd1c53c1] run 3001
 AXIS-class-wval-lval-arity-as_A.interp	[scalac 238a2d7f] run 3101
-AXIS-class-wval-lval-arity-as_A.js	[scalac 238a2d7f] crash 1
+AXIS-class-wval-lval-arity-as_A.js	[scalac 238a2d7f] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-class-wval-lval-arity-as_A.jvm	[scalac 238a2d7f] run 3101
 AXIS-class-wval-lval-none-as_A.interp	[scalac 238a2d7f] run 3101
-AXIS-class-wval-lval-none-as_A.js	[scalac 238a2d7f] crash 1
+AXIS-class-wval-lval-none-as_A.js	[scalac 238a2d7f] crash 1 :: out: :: diag: TypeError: c.m$p1 is not a function
 AXIS-class-wval-lval-none-as_A.jvm	[scalac 238a2d7f] run 3101
 AXIS-class-wval-lval-string-as_A.interp	[scalac 238a2d7f] run 3101
-AXIS-class-wval-lval-string-as_A.js	[scalac 238a2d7f] crash 1
+AXIS-class-wval-lval-string-as_A.js	[scalac 238a2d7f] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-class-wval-lval-string-as_A.jvm	[scalac 238a2d7f] run 3101
 AXIS-subclass-wlocaldef-lval-arity-as_A.interp	[scalac ff5439da] run 5121
 AXIS-subclass-wlocaldef-lval-arity-as_A.js	[scalac ff5439da] run 5121
@@ -164,31 +164,31 @@ AXIS-subclass-wval-lval-string-as_A.interp	[scalac cd95c2ae] run 5101
 AXIS-subclass-wval-lval-string-as_A.js	[scalac cd95c2ae] run 5101
 AXIS-subclass-wval-lval-string-as_A.jvm	[scalac cd95c2ae] run 5101
 AXIS-superclass-wlocaldef-lval-arity-as_A.interp	[scalac c456ae27] run 4121
-AXIS-superclass-wlocaldef-lval-arity-as_A.js	[scalac c456ae27] crash 1
+AXIS-superclass-wlocaldef-lval-arity-as_A.js	[scalac c456ae27] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-superclass-wlocaldef-lval-arity-as_A.jvm	[scalac c456ae27] run 4121
 AXIS-superclass-wlocaldef-lval-none-as_A.interp	[scalac c456ae27] run 4121
-AXIS-superclass-wlocaldef-lval-none-as_A.js	[scalac c456ae27] crash 1
+AXIS-superclass-wlocaldef-lval-none-as_A.js	[scalac c456ae27] crash 1 :: out: :: diag: TypeError: c.m$p1 is not a function
 AXIS-superclass-wlocaldef-lval-none-as_A.jvm	[scalac c456ae27] run 4121
 AXIS-superclass-wlocaldef-lval-string-as_A.interp	[scalac c456ae27] run 4121
-AXIS-superclass-wlocaldef-lval-string-as_A.js	[scalac c456ae27] crash 1
+AXIS-superclass-wlocaldef-lval-string-as_A.js	[scalac c456ae27] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-superclass-wlocaldef-lval-string-as_A.jvm	[scalac c456ae27] run 4121
 AXIS-superclass-wnone-lval-arity-as_A.interp	[scalac 98002018] run 4001
-AXIS-superclass-wnone-lval-arity-as_A.js	[scalac 98002018] crash 1
+AXIS-superclass-wnone-lval-arity-as_A.js	[scalac 98002018] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-superclass-wnone-lval-arity-as_A.jvm	[scalac 98002018] run 4001
 AXIS-superclass-wnone-lval-none-as_A.interp	[scalac 98002018] run 4001
-AXIS-superclass-wnone-lval-none-as_A.js	[scalac 98002018] crash 1
+AXIS-superclass-wnone-lval-none-as_A.js	[scalac 98002018] crash 1 :: out: :: diag: TypeError: c.m$p1 is not a function
 AXIS-superclass-wnone-lval-none-as_A.jvm	[scalac 98002018] run 4001
 AXIS-superclass-wnone-lval-string-as_A.interp	[scalac 98002018] run 4001
-AXIS-superclass-wnone-lval-string-as_A.js	[scalac 98002018] crash 1
+AXIS-superclass-wnone-lval-string-as_A.js	[scalac 98002018] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-superclass-wnone-lval-string-as_A.jvm	[scalac 98002018] run 4001
 AXIS-superclass-wval-lval-arity-as_A.interp	[scalac b223dd18] run 4101
-AXIS-superclass-wval-lval-arity-as_A.js	[scalac b223dd18] crash 1
+AXIS-superclass-wval-lval-arity-as_A.js	[scalac b223dd18] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-superclass-wval-lval-arity-as_A.jvm	[scalac b223dd18] run 4101
 AXIS-superclass-wval-lval-none-as_A.interp	[scalac b223dd18] run 4101
-AXIS-superclass-wval-lval-none-as_A.js	[scalac b223dd18] crash 1
+AXIS-superclass-wval-lval-none-as_A.js	[scalac b223dd18] crash 1 :: out: :: diag: TypeError: c.m$p1 is not a function
 AXIS-superclass-wval-lval-none-as_A.jvm	[scalac b223dd18] run 4101
 AXIS-superclass-wval-lval-string-as_A.interp	[scalac b223dd18] run 4101
-AXIS-superclass-wval-lval-string-as_A.js	[scalac b223dd18] crash 1
+AXIS-superclass-wval-lval-string-as_A.js	[scalac b223dd18] crash 1 :: out: :: diag: TypeError: c.m$Int$p1 is not a function
 AXIS-superclass-wval-lval-string-as_A.jvm	[scalac b223dd18] run 4101
 AXIS-superclass_trait-wlocaldef-lnone-arity-as_A.check	[scalac 538e7422] refused 8:11: class C inherits conflicting members: m in class S and m in trait B; declare an override in class C
 AXIS-superclass_trait-wlocaldef-lnone-arity-as_A.interp	[scalac 538e7422] refused 8:11: class C inherits conflicting members: m in class S and m in trait B; declare an override in class C
@@ -291,7 +291,7 @@ AXIS-superclass_trait-wnone-lval-arity-super.interp	[scalac 7b3269d8] refused 8:
 AXIS-superclass_trait-wnone-lval-arity-super.js	[scalac 7b3269d8] refused 8:11: class C inherits conflicting members: m in class S and m in trait B; declare an override in class C
 AXIS-superclass_trait-wnone-lval-arity-super.jvm	[scalac 7b3269d8] refused 8:11: class C inherits conflicting members: m in class S and m in trait B; declare an override in class C
 AXIS-superclass_trait-wnone-lval-none-as_A.interp	[scalac 7b3269d8] run 2001
-AXIS-superclass_trait-wnone-lval-none-as_A.js	[scalac 7b3269d8] crash 1
+AXIS-superclass_trait-wnone-lval-none-as_A.js	[scalac 7b3269d8] crash 1 :: out: :: diag: TypeError: c.m$p1 is not a function
 AXIS-superclass_trait-wnone-lval-none-as_A.jvm	[scalac 7b3269d8] run 2001
 AXIS-superclass_trait-wnone-lval-string-as_A.check	[scalac 7b3269d8] refused 8:11: class C inherits conflicting members: m in class S and m in trait B; declare an override in class C
 AXIS-superclass_trait-wnone-lval-string-as_A.interp	[scalac 7b3269d8] refused 8:11: class C inherits conflicting members: m in class S and m in trait B; declare an override in class C
@@ -433,28 +433,28 @@ AXIS-superclass_trait-wvar-lval-string-direct.check	[scalac 742cf566] refused 8:
 AXIS-superclass_trait-wvar-lval-string-direct.interp	[scalac 742cf566] refused 8:11: class C inherits conflicting members: m in class S and m in trait B; declare an override in class C
 AXIS-superclass_trait-wvar-lval-string-direct.js	[scalac 742cf566] refused 8:11: class C inherits conflicting members: m in class S and m in trait B; declare an override in class C
 AXIS-superclass_trait-wvar-lval-string-direct.jvm	[scalac 742cf566] refused 8:11: class C inherits conflicting members: m in class S and m in trait B; declare an override in class C
-NATIVE-c0782.interp	[scalac 58ec48df] crash 3
-NATIVE-c0782.js	[scalac 58ec48df] crash 1
-NATIVE-c0782.jvm	[scalac 58ec48df] crash 1
-NATIVE-c0784.interp	[scalac 58ec48df] crash 3
-NATIVE-c0786.interp	[scalac 2ad2535b] crash 3
-NATIVE-c0786.js	[scalac 2ad2535b] crash 1
-NATIVE-c0786.jvm	[scalac 2ad2535b] crash 1
-NATIVE-c0788.interp	[scalac 2ad2535b] crash 3
-NATIVE-c0790.interp	[scalac 5718c172] crash 3
-NATIVE-c0790.js	[scalac 5718c172] crash 1
-NATIVE-c0790.jvm	[scalac 5718c172] crash 1
-NATIVE-c0792.interp	[scalac 5718c172] crash 3
-NATIVE-c0794.interp	[scalac 36984375] crash 3
-NATIVE-c0794.js	[scalac 36984375] crash 1
-NATIVE-c0794.jvm	[scalac 36984375] crash 1
-NATIVE-c0796.interp	[scalac 36984375] crash 3
+NATIVE-c0782.interp	[scalac 58ec48df] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NATIVE-c0782.js	[scalac 58ec48df] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NATIVE-c0782.jvm	[scalac 58ec48df] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NATIVE-c0784.interp	[scalac 58ec48df] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NATIVE-c0786.interp	[scalac 2ad2535b] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NATIVE-c0786.js	[scalac 2ad2535b] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NATIVE-c0786.jvm	[scalac 2ad2535b] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NATIVE-c0788.interp	[scalac 2ad2535b] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NATIVE-c0790.interp	[scalac 5718c172] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NATIVE-c0790.js	[scalac 5718c172] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NATIVE-c0790.jvm	[scalac 5718c172] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NATIVE-c0792.interp	[scalac 5718c172] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NATIVE-c0794.interp	[scalac 36984375] crash 3 :: out: :: diag: D.m has no default for its parameter 1
+NATIVE-c0794.js	[scalac 36984375] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NATIVE-c0794.jvm	[scalac 36984375] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NATIVE-c0796.interp	[scalac 36984375] crash 3 :: out: :: diag: D.m has no default for its parameter 1
 NATIVE-c0796.js	[scalac 36984375] run 310
 NATIVE-c0796.jvm	[scalac 36984375] run 310
-NATIVE-c0798.interp	[scalac 2ad2535b] crash 3
-NATIVE-c0798.js	[scalac 2ad2535b] crash 1
-NATIVE-c0798.jvm	[scalac 2ad2535b] crash 1
-NATIVE-c0800.interp	[scalac 2ad2535b] crash 3
+NATIVE-c0798.interp	[scalac 2ad2535b] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NATIVE-c0798.js	[scalac 2ad2535b] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NATIVE-c0798.jvm	[scalac 2ad2535b] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NATIVE-c0800.interp	[scalac 2ad2535b] crash 3 :: out: :: diag: A.m has no default for its parameter 1
 NATIVE-c0800.js	[scalac 2ad2535b] run 210
 NATIVE-c0800.jvm	[scalac 2ad2535b] run 210
 NATIVE-r0111.check	[scalac 1dfe24d7] refused 7:11: class C inherits conflicting members: m in trait B and m in trait D; declare an override in class C
@@ -505,75 +505,275 @@ NATIVE-r0147.check	[scalac eef555b7] refused 7:11: trait E inherits conflicting 
 NATIVE-r0147.interp	[scalac eef555b7] refused 7:11: trait E inherits conflicting members: m in trait B and m in trait D; declare an override in trait E
 NATIVE-r0147.js	[scalac eef555b7] refused 7:11: trait E inherits conflicting members: m in trait B and m in trait D; declare an override in trait E
 NATIVE-r0147.jvm	[scalac eef555b7] refused 7:11: trait E inherits conflicting members: m in trait B and m in trait D; declare an override in trait E
-OVERRIDE-efltlocalbodyoverrideanonclause2.interp	[scalac 49dbeb98] crash 3
-OVERRIDE-efltlocalbodyoverrideanonclause2.js	[scalac 49dbeb98] crash 1
-OVERRIDE-efltlocalbodyoverrideanonclause2.jvm	[scalac 49dbeb98] crash 1
-OVERRIDE-efltlocalbodyoverrideanonclause2.split-interp	[scalac 49dbeb98] refused 3:7: the body of lt_local_body_override_anon_clause2.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes
-OVERRIDE-efltlocalbodyoverrideanonclause2.split-js	[scalac 49dbeb98] refused 3:7: the body of lt_local_body_override_anon_clause2.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes
-OVERRIDE-efltlocalbodyoverrideanonclause2.split-jvm	[scalac 49dbeb98] crash 1
-OVERRIDE-efltlocalbodyoverrideanonfirst.interp	[scalac eac463b2] crash 3
-OVERRIDE-efltlocalbodyoverrideanonfirst.js	[scalac eac463b2] crash 1
-OVERRIDE-efltlocalbodyoverrideanonfirst.jvm	[scalac eac463b2] crash 1
-OVERRIDE-efltlocalbodyoverrideanonfirst.split-interp	[scalac eac463b2] refused 3:7: the body of lt_local_body_override_anon_first.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes i
-OVERRIDE-efltlocalbodyoverrideanonfirst.split-js	[scalac eac463b2] refused 3:7: the body of lt_local_body_override_anon_first.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes i
-OVERRIDE-efltlocalbodyoverrideanonfirst.split-jvm	[scalac eac463b2] crash 1
-OVERRIDE-efltlocalbodyoverrideanonlast.interp	[scalac 49dbeb98] crash 3
-OVERRIDE-efltlocalbodyoverrideanonlast.js	[scalac 49dbeb98] crash 1
-OVERRIDE-efltlocalbodyoverrideanonlast.jvm	[scalac 49dbeb98] crash 1
-OVERRIDE-efltlocalbodyoverrideanonlast.split-interp	[scalac 49dbeb98] refused 3:7: the body of lt_local_body_override_anon_last.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it
-OVERRIDE-efltlocalbodyoverrideanonlast.split-js	[scalac 49dbeb98] refused 3:7: the body of lt_local_body_override_anon_last.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it
-OVERRIDE-efltlocalbodyoverrideanonlast.split-jvm	[scalac 49dbeb98] crash 1
-OVERRIDE-efltlocalbothoverrideanonclause2.interp	[scalac 705f7ac6] crash 3
-OVERRIDE-efltlocalbothoverrideanonclause2.js	[scalac 705f7ac6] crash 1
-OVERRIDE-efltlocalbothoverrideanonclause2.jvm	[scalac 705f7ac6] crash 1
-OVERRIDE-efltlocalbothoverrideanonclause2.split-interp	[scalac 705f7ac6] refused 3:7: the body of lt_local_both_override_anon_clause2.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes
-OVERRIDE-efltlocalbothoverrideanonclause2.split-js	[scalac 705f7ac6] refused 3:7: the body of lt_local_both_override_anon_clause2.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes
-OVERRIDE-efltlocalbothoverrideanonclause2.split-jvm	[scalac 705f7ac6] crash 1
-OVERRIDE-efltlocalbothoverrideanonfirst.interp	[scalac 3b8ceaff] crash 3
-OVERRIDE-efltlocalbothoverrideanonfirst.js	[scalac 3b8ceaff] crash 1
-OVERRIDE-efltlocalbothoverrideanonfirst.jvm	[scalac 3b8ceaff] crash 1
-OVERRIDE-efltlocalbothoverrideanonfirst.split-interp	[scalac 3b8ceaff] refused 3:7: the body of lt_local_both_override_anon_first.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes i
-OVERRIDE-efltlocalbothoverrideanonfirst.split-js	[scalac 3b8ceaff] refused 3:7: the body of lt_local_both_override_anon_first.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes i
-OVERRIDE-efltlocalbothoverrideanonfirst.split-jvm	[scalac 3b8ceaff] crash 1
-OVERRIDE-efltlocalbothoverrideanonlast.interp	[scalac 705f7ac6] crash 3
-OVERRIDE-efltlocalbothoverrideanonlast.js	[scalac 705f7ac6] crash 1
-OVERRIDE-efltlocalbothoverrideanonlast.jvm	[scalac 705f7ac6] crash 1
-OVERRIDE-efltlocalbothoverrideanonlast.split-interp	[scalac 705f7ac6] refused 3:7: the body of lt_local_both_override_anon_last.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it
-OVERRIDE-efltlocalbothoverrideanonlast.split-js	[scalac 705f7ac6] refused 3:7: the body of lt_local_both_override_anon_last.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it
-OVERRIDE-efltlocalbothoverrideanonlast.split-jvm	[scalac 705f7ac6] crash 1
+NEIGH-abstract_over_concrete-localdef-arity-as_A.interp	[scalac 2391b1ec] crash 3 :: out: :: diag: the default getter of A.m on this receiver
+NEIGH-abstract_over_concrete-localdef-arity-as_A.js	[scalac 2391b1ec] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+NEIGH-abstract_over_concrete-localdef-arity-as_A.jvm	[scalac 2391b1ec] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-abstract_over_concrete-localdef-arity-direct.interp	[scalac 2391b1ec] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-abstract_over_concrete-localdef-arity-direct.js	[scalac 2391b1ec] crash 1 :: out: :: diag: TypeError: (intermediate value).m$Int is not a function
+NEIGH-abstract_over_concrete-localdef-arity-direct.jvm	[scalac 2391b1ec] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-abstract_over_concrete-localdef-none-as_A.interp	[scalac 2391b1ec] crash 3 :: out: :: diag: the default getter of A.m on this receiver
+NEIGH-abstract_over_concrete-localdef-none-as_A.js	[scalac 2391b1ec] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-abstract_over_concrete-localdef-none-as_A.jvm	[scalac 2391b1ec] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-abstract_over_concrete-localdef-none-direct.interp	[scalac 2391b1ec] crash 3 :: out: :: diag: the default getter of A.m on this receiver
+NEIGH-abstract_over_concrete-localdef-none-direct.js	[scalac 2391b1ec] crash 1 :: out: :: diag: TypeError: $1.m$default$1 is not a function
+NEIGH-abstract_over_concrete-localdef-none-direct.jvm	[scalac 2391b1ec] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-abstract_over_concrete-none-arity-as_A.interp	[scalac abd2179f] crash 3 :: out: :: diag: the default getter of A.m on this receiver
+NEIGH-abstract_over_concrete-none-arity-as_A.js	[scalac abd2179f] crash 1 :: out: :: diag: TypeError: c.m$Int is not a function
+NEIGH-abstract_over_concrete-none-arity-as_A.jvm	[scalac abd2179f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'int m(int)' of interface A$1#.
+NEIGH-abstract_over_concrete-none-arity-direct.js	[scalac abd2179f] crash 1 :: out: :: diag: TypeError: (intermediate value).m$Int is not a function
+NEIGH-abstract_over_concrete-none-arity-direct.jvm	[scalac abd2179f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m(I)I is abstract
+NEIGH-abstract_over_concrete-none-none-as_A.interp	[scalac abd2179f] crash 3 :: out: :: diag: the default getter of A.m on this receiver
+NEIGH-abstract_over_concrete-none-none-as_A.js	[scalac abd2179f] crash 1 :: out: :: diag: TypeError: c.m is not a function
+NEIGH-abstract_over_concrete-none-none-as_A.jvm	[scalac abd2179f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'int m(int)' of interface A$1#.
+NEIGH-abstract_over_concrete-none-none-direct.interp	[scalac abd2179f] crash 3 :: out: :: diag: the default getter of A.m on this receiver
+NEIGH-abstract_over_concrete-none-none-direct.js	[scalac abd2179f] crash 1 :: out: :: diag: TypeError: (intermediate value).m is not a function
+NEIGH-abstract_over_concrete-none-none-direct.jvm	[scalac abd2179f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m(I)I is abstract
+NEIGH-abstract_over_concrete-val-arity-as_A.interp	[scalac 2a4f0723] crash 3 :: out: :: diag: the default getter of A.m on this receiver
+NEIGH-abstract_over_concrete-val-arity-as_A.js	[scalac 2a4f0723] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+NEIGH-abstract_over_concrete-val-arity-as_A.jvm	[scalac 2a4f0723] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-abstract_over_concrete-val-arity-direct.interp	[scalac 2a4f0723] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-abstract_over_concrete-val-arity-direct.js	[scalac 2a4f0723] crash 1 :: out: :: diag: TypeError: (intermediate value).m$Int is not a function
+NEIGH-abstract_over_concrete-val-arity-direct.jvm	[scalac 2a4f0723] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-abstract_over_concrete-val-none-as_A.interp	[scalac 2a4f0723] crash 3 :: out: :: diag: the default getter of A.m on this receiver
+NEIGH-abstract_over_concrete-val-none-as_A.js	[scalac 2a4f0723] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-abstract_over_concrete-val-none-as_A.jvm	[scalac 2a4f0723] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-abstract_over_concrete-val-none-direct.interp	[scalac 2a4f0723] crash 3 :: out: :: diag: the default getter of A.m on this receiver
+NEIGH-abstract_over_concrete-val-none-direct.js	[scalac 2a4f0723] crash 1 :: out: :: diag: TypeError: $1.m$default$1 is not a function
+NEIGH-abstract_over_concrete-val-none-direct.jvm	[scalac 2a4f0723] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-class-localdef-arity-as_A.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-class-localdef-arity-as_A.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+NEIGH-class-localdef-arity-as_A.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-class-localdef-arity-direct.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-class-localdef-arity-direct.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+NEIGH-class-localdef-arity-direct.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-class-localdef-none-as_A.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-class-localdef-none-as_A.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-class-localdef-none-as_A.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-class-localdef-none-direct.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-class-localdef-none-direct.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NEIGH-class-localdef-none-direct.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-class-val-arity-as_A.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-class-val-arity-as_A.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+NEIGH-class-val-arity-as_A.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-class-val-arity-direct.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-class-val-arity-direct.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+NEIGH-class-val-arity-direct.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-class-val-none-as_A.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-class-val-none-as_A.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-class-val-none-as_A.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-class-val-none-direct.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-class-val-none-direct.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NEIGH-class-val-none-direct.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-generic-localdef-none-as_A.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 2
+NEIGH-generic-localdef-none-as_A.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: c.m$default$2 is not a function
+NEIGH-generic-localdef-none-as_A.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$2()' of interface A$1#.
+NEIGH-generic-localdef-none-direct.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 2
+NEIGH-generic-localdef-none-direct.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: this.m$default$2 is not a function
+NEIGH-generic-localdef-none-direct.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$2()I is abstract
+NEIGH-generic-val-none-as_A.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 2
+NEIGH-generic-val-none-as_A.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: c.m$default$2 is not a function
+NEIGH-generic-val-none-as_A.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$2()' of interface A$1#.
+NEIGH-generic-val-none-direct.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 2
+NEIGH-generic-val-none-direct.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: this.m$default$2 is not a function
+NEIGH-generic-val-none-direct.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$2()I is abstract
+NEIGH-named-localdef-none-as_A.interp	[scalac 9cd5d37b] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-named-localdef-none-as_A.js	[scalac 9cd5d37b] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-named-localdef-none-as_A.jvm	[scalac 9cd5d37b] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-named-localdef-none-direct.interp	[scalac 9cd5d37b] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-named-localdef-none-direct.js	[scalac 9cd5d37b] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NEIGH-named-localdef-none-direct.jvm	[scalac 9cd5d37b] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-named-val-none-as_A.interp	[scalac 96f74cee] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-named-val-none-as_A.js	[scalac 96f74cee] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-named-val-none-as_A.jvm	[scalac 96f74cee] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-named-val-none-direct.interp	[scalac 96f74cee] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-named-val-none-direct.js	[scalac 96f74cee] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NEIGH-named-val-none-direct.jvm	[scalac 96f74cee] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-self_type-localdef-arity-as_A.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-self_type-localdef-arity-as_A.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+NEIGH-self_type-localdef-arity-as_A.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-self_type-localdef-arity-direct.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-self_type-localdef-arity-direct.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+NEIGH-self_type-localdef-arity-direct.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-self_type-localdef-none-as_A.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-self_type-localdef-none-as_A.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-self_type-localdef-none-as_A.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-self_type-localdef-none-direct.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-self_type-localdef-none-direct.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NEIGH-self_type-localdef-none-direct.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-self_type-val-arity-as_A.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-self_type-val-arity-as_A.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+NEIGH-self_type-val-arity-as_A.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-self_type-val-arity-direct.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-self_type-val-arity-direct.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+NEIGH-self_type-val-arity-direct.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-self_type-val-none-as_A.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-self_type-val-none-as_A.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-self_type-val-none-as_A.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-self_type-val-none-direct.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-self_type-val-none-direct.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NEIGH-self_type-val-none-direct.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-this_read-localdef-arity-as_A.interp	[scalac 49e17ef6] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-this_read-localdef-arity-as_A.js	[scalac 49e17ef6] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+NEIGH-this_read-localdef-arity-as_A.jvm	[scalac 49e17ef6] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-this_read-localdef-arity-direct.interp	[scalac 49e17ef6] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-this_read-localdef-arity-direct.js	[scalac 49e17ef6] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+NEIGH-this_read-localdef-arity-direct.jvm	[scalac 49e17ef6] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-this_read-localdef-none-as_A.interp	[scalac 49e17ef6] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-this_read-localdef-none-as_A.js	[scalac 49e17ef6] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-this_read-localdef-none-as_A.jvm	[scalac 49e17ef6] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-this_read-localdef-none-direct.interp	[scalac 49e17ef6] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-this_read-localdef-none-direct.js	[scalac 49e17ef6] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NEIGH-this_read-localdef-none-direct.jvm	[scalac 49e17ef6] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-this_read-val-arity-as_A.interp	[scalac 8010847d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-this_read-val-arity-as_A.js	[scalac 8010847d] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+NEIGH-this_read-val-arity-as_A.jvm	[scalac 8010847d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-this_read-val-arity-direct.interp	[scalac 8010847d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-this_read-val-arity-direct.js	[scalac 8010847d] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+NEIGH-this_read-val-arity-direct.jvm	[scalac 8010847d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-this_read-val-none-as_A.interp	[scalac 8010847d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-this_read-val-none-as_A.js	[scalac 8010847d] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-this_read-val-none-as_A.jvm	[scalac 8010847d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-this_read-val-none-direct.interp	[scalac 8010847d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-this_read-val-none-direct.js	[scalac 8010847d] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NEIGH-this_read-val-none-direct.jvm	[scalac 8010847d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-trait-localdef-arity-as_A.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-trait-localdef-arity-as_A.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+NEIGH-trait-localdef-arity-as_A.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-trait-localdef-arity-direct.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-trait-localdef-arity-direct.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+NEIGH-trait-localdef-arity-direct.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-trait-localdef-none-as_A.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-trait-localdef-none-as_A.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-trait-localdef-none-as_A.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-trait-localdef-none-direct.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-trait-localdef-none-direct.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NEIGH-trait-localdef-none-direct.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-trait-val-arity-as_A.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-trait-val-arity-as_A.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+NEIGH-trait-val-arity-as_A.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-trait-val-arity-direct.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-trait-val-arity-direct.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+NEIGH-trait-val-arity-direct.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-trait-val-none-as_A.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-trait-val-none-as_A.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-trait-val-none-as_A.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-trait-val-none-direct.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-trait-val-none-direct.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NEIGH-trait-val-none-direct.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-two_levels-localdef-arity-as_A.interp	[scalac 7db8b910] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-two_levels-localdef-arity-as_A.js	[scalac 7db8b910] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+NEIGH-two_levels-localdef-arity-as_A.jvm	[scalac 7db8b910] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-two_levels-localdef-arity-direct.interp	[scalac 7db8b910] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-two_levels-localdef-arity-direct.js	[scalac 7db8b910] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+NEIGH-two_levels-localdef-arity-direct.jvm	[scalac 7db8b910] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-two_levels-localdef-none-as_A.interp	[scalac 7db8b910] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-two_levels-localdef-none-as_A.js	[scalac 7db8b910] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-two_levels-localdef-none-as_A.jvm	[scalac 7db8b910] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-two_levels-localdef-none-direct.interp	[scalac 7db8b910] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-two_levels-localdef-none-direct.js	[scalac 7db8b910] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NEIGH-two_levels-localdef-none-direct.jvm	[scalac 7db8b910] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-two_levels-val-arity-as_A.interp	[scalac be639d88] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-two_levels-val-arity-as_A.js	[scalac be639d88] crash 1 :: out: :: diag: TypeError: c.m$Int$default$1 is not a function
+NEIGH-two_levels-val-arity-as_A.jvm	[scalac be639d88] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-two_levels-val-arity-direct.interp	[scalac be639d88] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-two_levels-val-arity-direct.js	[scalac be639d88] crash 1 :: out: :: diag: TypeError: this.m$Int$default$1 is not a function
+NEIGH-two_levels-val-arity-direct.jvm	[scalac be639d88] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+NEIGH-two_levels-val-none-as_A.interp	[scalac be639d88] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-two_levels-val-none-as_A.js	[scalac be639d88] crash 1 :: out: :: diag: TypeError: c.m$default$1 is not a function
+NEIGH-two_levels-val-none-as_A.jvm	[scalac be639d88] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+NEIGH-two_levels-val-none-direct.interp	[scalac be639d88] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+NEIGH-two_levels-val-none-direct.js	[scalac be639d88] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+NEIGH-two_levels-val-none-direct.jvm	[scalac be639d88] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+OVERRIDE-efltlocalbodyoverrideanonclause2.interp	[scalac 49dbeb98] crash 3 :: out: :: diag: T.m has no default for its parameter 2
+OVERRIDE-efltlocalbodyoverrideanonclause2.js	[scalac 49dbeb98] crash 1 :: out: :: diag: TypeError: $1.m$default$2 is not a function
+OVERRIDE-efltlocalbodyoverrideanonclause2.jvm	[scalac 49dbeb98] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class lt_local_body_override_anon_clause2.Lib$$anon$n1im7s_174 does not define or inherit an implementation of the resolved method 'abstract int m$default$2(int)' of interface lt_local_body_override_anon_clau
+OVERRIDE-efltlocalbodyoverrideanonclause2.split-interp	[scalac 49dbeb98] refused 3:7: the body of lt_local_body_override_anon_clause2.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of lt_local_body_override_anon_clause2.Lib.value)
+OVERRIDE-efltlocalbodyoverrideanonclause2.split-js	[scalac 49dbeb98] refused 3:7: the body of lt_local_body_override_anon_clause2.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of lt_local_body_override_anon_clause2.Lib.value)
+OVERRIDE-efltlocalbodyoverrideanonclause2.split-jvm	[scalac 49dbeb98] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class lt_local_body_override_anon_clause2.Lib$$anon$n1im7s_174 does not define or inherit an implementation of the resolved method 'abstract int m$default$2(int)' of interface lt_local_body_override_anon_clau
+OVERRIDE-efltlocalbodyoverrideanonfirst.interp	[scalac eac463b2] crash 3 :: out: :: diag: T.m has no default for its parameter 1
+OVERRIDE-efltlocalbodyoverrideanonfirst.js	[scalac eac463b2] crash 1 :: out: :: diag: TypeError: $1.m$default$1 is not a function
+OVERRIDE-efltlocalbodyoverrideanonfirst.jvm	[scalac eac463b2] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class lt_local_body_override_anon_first.Lib$$anon$n1im7s_168 does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface lt_local_body_override_anon_first.T$n
+OVERRIDE-efltlocalbodyoverrideanonfirst.split-interp	[scalac eac463b2] refused 3:7: the body of lt_local_body_override_anon_first.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of lt_local_body_override_anon_first.Lib.value)
+OVERRIDE-efltlocalbodyoverrideanonfirst.split-js	[scalac eac463b2] refused 3:7: the body of lt_local_body_override_anon_first.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of lt_local_body_override_anon_first.Lib.value)
+OVERRIDE-efltlocalbodyoverrideanonfirst.split-jvm	[scalac eac463b2] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class lt_local_body_override_anon_first.Lib$$anon$n1im7s_168 does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface lt_local_body_override_anon_first.T$n
+OVERRIDE-efltlocalbodyoverrideanonlast.interp	[scalac 49dbeb98] crash 3 :: out: :: diag: T.m has no default for its parameter 2
+OVERRIDE-efltlocalbodyoverrideanonlast.js	[scalac 49dbeb98] crash 1 :: out: :: diag: TypeError: $1.m$default$2 is not a function
+OVERRIDE-efltlocalbodyoverrideanonlast.jvm	[scalac 49dbeb98] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class lt_local_body_override_anon_last.Lib$$anon$n1im7s_167 does not define or inherit an implementation of the resolved method 'abstract int m$default$2()' of interface lt_local_body_override_anon_last.T$n1i
+OVERRIDE-efltlocalbodyoverrideanonlast.split-interp	[scalac 49dbeb98] refused 3:7: the body of lt_local_body_override_anon_last.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of lt_local_body_override_anon_last.Lib.value)
+OVERRIDE-efltlocalbodyoverrideanonlast.split-js	[scalac 49dbeb98] refused 3:7: the body of lt_local_body_override_anon_last.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of lt_local_body_override_anon_last.Lib.value)
+OVERRIDE-efltlocalbodyoverrideanonlast.split-jvm	[scalac 49dbeb98] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class lt_local_body_override_anon_last.Lib$$anon$n1im7s_167 does not define or inherit an implementation of the resolved method 'abstract int m$default$2()' of interface lt_local_body_override_anon_last.T$n1i
+OVERRIDE-efltlocalbothoverrideanonclause2.interp	[scalac 705f7ac6] crash 3 :: out: :: diag: T.m has no default for its parameter 2
+OVERRIDE-efltlocalbothoverrideanonclause2.js	[scalac 705f7ac6] crash 1 :: out: :: diag: TypeError: $1.m$default$2 is not a function
+OVERRIDE-efltlocalbothoverrideanonclause2.jvm	[scalac 705f7ac6] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class lt_local_both_override_anon_clause2.Lib$$anon$n1im7s_178 does not define or inherit an implementation of the resolved method 'abstract int m$default$2(int)' of interface lt_local_both_override_anon_clau
+OVERRIDE-efltlocalbothoverrideanonclause2.split-interp	[scalac 705f7ac6] refused 3:7: the body of lt_local_both_override_anon_clause2.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of lt_local_both_override_anon_clause2.Lib.value)
+OVERRIDE-efltlocalbothoverrideanonclause2.split-js	[scalac 705f7ac6] refused 3:7: the body of lt_local_both_override_anon_clause2.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of lt_local_both_override_anon_clause2.Lib.value)
+OVERRIDE-efltlocalbothoverrideanonclause2.split-jvm	[scalac 705f7ac6] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class lt_local_both_override_anon_clause2.Lib$$anon$n1im7s_178 does not define or inherit an implementation of the resolved method 'abstract int m$default$2(int)' of interface lt_local_both_override_anon_clau
+OVERRIDE-efltlocalbothoverrideanonfirst.interp	[scalac 3b8ceaff] crash 3 :: out: :: diag: T.m has no default for its parameter 1
+OVERRIDE-efltlocalbothoverrideanonfirst.js	[scalac 3b8ceaff] crash 1 :: out: :: diag: TypeError: $1.m$default$1 is not a function
+OVERRIDE-efltlocalbothoverrideanonfirst.jvm	[scalac 3b8ceaff] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class lt_local_both_override_anon_first.Lib$$anon$n1im7s_172 does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface lt_local_both_override_anon_first.T$n
+OVERRIDE-efltlocalbothoverrideanonfirst.split-interp	[scalac 3b8ceaff] refused 3:7: the body of lt_local_both_override_anon_first.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of lt_local_both_override_anon_first.Lib.value)
+OVERRIDE-efltlocalbothoverrideanonfirst.split-js	[scalac 3b8ceaff] refused 3:7: the body of lt_local_both_override_anon_first.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of lt_local_both_override_anon_first.Lib.value)
+OVERRIDE-efltlocalbothoverrideanonfirst.split-jvm	[scalac 3b8ceaff] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class lt_local_both_override_anon_first.Lib$$anon$n1im7s_172 does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface lt_local_both_override_anon_first.T$n
+OVERRIDE-efltlocalbothoverrideanonlast.interp	[scalac 705f7ac6] crash 3 :: out: :: diag: T.m has no default for its parameter 2
+OVERRIDE-efltlocalbothoverrideanonlast.js	[scalac 705f7ac6] crash 1 :: out: :: diag: TypeError: $1.m$default$2 is not a function
+OVERRIDE-efltlocalbothoverrideanonlast.jvm	[scalac 705f7ac6] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class lt_local_both_override_anon_last.Lib$$anon$n1im7s_171 does not define or inherit an implementation of the resolved method 'abstract int m$default$2()' of interface lt_local_both_override_anon_last.T$n1i
+OVERRIDE-efltlocalbothoverrideanonlast.split-interp	[scalac 705f7ac6] refused 3:7: the body of lt_local_both_override_anon_last.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of lt_local_both_override_anon_last.Lib.value)
+OVERRIDE-efltlocalbothoverrideanonlast.split-js	[scalac 705f7ac6] refused 3:7: the body of lt_local_both_override_anon_last.Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of lt_local_both_override_anon_last.Lib.value)
+OVERRIDE-efltlocalbothoverrideanonlast.split-jvm	[scalac 705f7ac6] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class lt_local_both_override_anon_last.Lib$$anon$n1im7s_171 does not define or inherit an implementation of the resolved method 'abstract int m$default$2()' of interface lt_local_both_override_anon_last.T$n1i
 REVIEW-bad_type.check	[scalac 408663f5] refused 2:94: Found: "bad"
 REVIEW-bad_type.interp	[scalac 408663f5] refused 2:94: Found: "bad"
 REVIEW-bad_type.js	[scalac 408663f5] refused 2:94: Found: "bad"
 REVIEW-bad_type.jvm	[scalac 408663f5] refused 2:94: Found: "bad"
-REVIEW-default_generic.interp	[scalac c4121a94] crash 3
-REVIEW-default_generic.jvm	[scalac c4121a94] crash 3
-REVIEW-line_drop.interp	[scalac e46ed29d] crash 3
-REVIEW-line_drop.js	[scalac e46ed29d] crash 1
-REVIEW-line_drop.jvm	[scalac e46ed29d] crash 1
-REVIEW-line_inherited_drop.interp	[scalac 83746ddb] crash 3
-REVIEW-line_inherited_drop.js	[scalac 83746ddb] crash 1
-REVIEW-line_inherited_drop.jvm	[scalac 83746ddb] crash 1
-REVIEW-line_second.interp	[scalac 91cc6c38] crash 3
-REVIEW-line_second.js	[scalac 91cc6c38] crash 1
-REVIEW-line_second.jvm	[scalac 91cc6c38] crash 1
-REVIEW-local_trait_default_clause.interp	[scalac 34f088de] crash 3
-REVIEW-local_trait_default_clause.js	[scalac 34f088de] crash 1
-REVIEW-local_trait_default_clause.jvm	[scalac 34f088de] crash 3
-REVIEW-local_trait_default_escape_prior.interp	[scalac e46ed29d] crash 3
+REVIEW-default_generic.interp	[scalac c4121a94] crash 3 :: out: :: diag: the local a is not in scope
+REVIEW-default_generic.jvm	[scalac c4121a94] crash 3 :: out: :: diag: jvm backend: C$1#.m: the local a is not in scope of the generated method
+REVIEW-line_drop.interp	[scalac e46ed29d] crash 3 :: out: :: diag: B.m has no default for its parameter 1
+REVIEW-line_drop.js	[scalac e46ed29d] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+REVIEW-line_drop.jvm	[scalac e46ed29d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+REVIEW-line_inherited_drop.interp	[scalac 83746ddb] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+REVIEW-line_inherited_drop.js	[scalac 83746ddb] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+REVIEW-line_inherited_drop.jvm	[scalac 83746ddb] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method D$1#.m$default$1()I is abstract
+REVIEW-line_second.interp	[scalac 91cc6c38] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+REVIEW-line_second.js	[scalac 91cc6c38] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+REVIEW-line_second.jvm	[scalac 91cc6c38] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
+REVIEW-local_trait_default_clause.interp	[scalac 34f088de] crash 3 :: out: :: diag: the local a is not in scope
+REVIEW-local_trait_default_clause.js	[scalac 34f088de] crash 1 :: out: :: diag: ReferenceError: a$1 is not defined
+REVIEW-local_trait_default_clause.jvm	[scalac 34f088de] crash 3 :: out: :: diag: jvm backend: C$1#.m: the local a is not in scope of the generated method
+REVIEW-local_trait_default_escape_prior.interp	[scalac e46ed29d] crash 3 :: out: :: diag: T.m has no default for its parameter 2
 REVIEW-local_trait_default_escape_prior.js	[scalac e46ed29d] run 21
-REVIEW-local_trait_default_escape_prior.jvm	[scalac e46ed29d] crash 1
-REVIEW-local_trait_default_inline_capture.interp	[scalac 61b4017b] crash 3
-REVIEW-local_trait_default_inline_capture.js	[scalac 61b4017b] crash 1
-REVIEW-local_trait_default_inline_capture.jvm	[scalac 61b4017b] crash 1
-REVIEW-local_trait_default_super_prior.interp	[scalac 34f088de] crash 3
-REVIEW-local_trait_default_super_prior.js	[scalac 34f088de] crash 1
-REVIEW-local_trait_default_super_prior.jvm	[scalac 34f088de] crash 1
-REVIEW-local_trait_lifted_member_overridden.interp	[scalac eb5d090c] crash 3
-REVIEW-local_trait_lifted_member_overridden.js	[scalac eb5d090c] crash 1
-REVIEW-local_trait_lifted_member_overridden.jvm	[scalac eb5d090c] crash 1
-REVIEW-local_trait_private_default_capture.interp	[scalac 86976681] crash 3
-REVIEW-local_trait_private_default_capture.js	[scalac 86976681] crash 1
-REVIEW-local_trait_private_default_capture.jvm	[scalac 86976681] crash 1
+REVIEW-local_trait_default_escape_prior.jvm	[scalac e46ed29d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'int m$default$2(int)' of interface API.
+REVIEW-local_trait_default_inline_capture.interp	[scalac 61b4017b] crash 3 :: out: :: diag: C has no member m
+REVIEW-local_trait_default_inline_capture.js	[scalac 61b4017b] crash 1 :: out: :: diag: error: the inline call T.m in C.m was not expanded
+REVIEW-local_trait_default_inline_capture.jvm	[scalac 61b4017b] crash 1 :: out: :: diag: error: the inline call T.m in C.m was not expanded
+REVIEW-local_trait_default_super_prior.interp	[scalac 34f088de] crash 3 :: out: :: diag: T.m has no default for its parameter 2
+REVIEW-local_trait_default_super_prior.js	[scalac 34f088de] crash 1 :: out: :: diag: TypeError: Cannot read properties of undefined (reading 'call')
+REVIEW-local_trait_default_super_prior.jvm	[scalac 34f088de] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: 'int T$1#.m$default$2(int)'
+REVIEW-local_trait_lifted_member_overridden.interp	[scalac eb5d090c] crash 3 :: out: :: diag: T.m has no default for its parameter 2
+REVIEW-local_trait_lifted_member_overridden.js	[scalac eb5d090c] crash 1 :: out: :: diag: TypeError: $1.m$default$2 is not a function
+REVIEW-local_trait_lifted_member_overridden.jvm	[scalac eb5d090c] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class C$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$2()' of interface T$1#.
+REVIEW-local_trait_private_default_capture.interp	[scalac 86976681] crash 3 :: out: :: diag: K.f has no default for its parameter 2
+REVIEW-local_trait_private_default_capture.js	[scalac 86976681] crash 1 :: out: :: diag: TypeError: this.f$p19$default$2 is not a function
+REVIEW-local_trait_private_default_capture.jvm	[scalac 86976681] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class Main$$anon$1# does not define or inherit an implementation of the resolved method 'abstract long K$1#$$f$default$2()' of interface K$1#.
+REVIEW-outside_anon_override.interp	[scalac 61b4017b] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+REVIEW-outside_anon_override.js	[scalac 61b4017b] crash 1 :: out: :: diag: TypeError: a.m$default$1 is not a function
+REVIEW-outside_anon_override.jvm	[scalac 61b4017b] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Receiver class Test$package$$anon$1# does not define or inherit an implementation of the resolved method 'abstract int m$default$1()' of interface A$1#.
+REVIEW-outside_earlier_list.interp	[scalac 62cc1eba] crash 3 :: out: :: diag: the local a is not in scope
+REVIEW-outside_earlier_list.js	[scalac 62cc1eba] crash 1 :: out: :: diag: ReferenceError: a$1 is not defined
+REVIEW-outside_earlier_list.jvm	[scalac 62cc1eba] crash 3 :: out: :: diag: jvm backend: Test$package$$anon$1#.m: the local a is not in scope of the generated method
+REVIEW-outside_receiver_alias.interp	[scalac 86976681] run 8
+REVIEW-outside_receiver_alias.js	[scalac 86976681] crash 1 :: out: :: diag: TypeError: c.m$p1 is not a function
+REVIEW-outside_receiver_alias.jvm	[scalac 86976681] run 8
+REVIEW-outside_receiver_alias_param.interp	[scalac 86976681] run 8
+REVIEW-outside_receiver_alias_param.js	[scalac 86976681] crash 1 :: out: :: diag: TypeError: c.m$p1 is not a function
+REVIEW-outside_receiver_alias_param.jvm	[scalac 86976681] run 8
+REVIEW-outside_receiver_param.interp	[scalac 86976681] run 8
+REVIEW-outside_receiver_param.js	[scalac 86976681] crash 1 :: out: :: diag: TypeError: c.m$p1 is not a function
+REVIEW-outside_receiver_param.jvm	[scalac 86976681] run 8
+REVIEW-outside_receiver_val.interp	[scalac 86976681] run 8
+REVIEW-outside_receiver_val.js	[scalac 86976681] crash 1 :: out: :: diag: TypeError: c.m$p1 is not a function
+REVIEW-outside_receiver_val.jvm	[scalac 86976681] run 8
+REVIEW-outside_super.interp	[scalac d90cae85] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+REVIEW-outside_super.js	[scalac d90cae85] crash 1 :: out: :: diag: TypeError: Cannot read properties of undefined (reading 'call')
+REVIEW-outside_super.jvm	[scalac d90cae85] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: 'int A$1#.m$default$1()'
 REVIEW-over_dropped_local.check	[scalac 49183ea1] refused 2:174: Found: "abc"
 REVIEW-over_dropped_local.interp	[scalac 49183ea1] refused 2:174: Found: "abc"
 REVIEW-over_dropped_local.js	[scalac 49183ea1] refused 2:174: Found: "abc"
@@ -593,15 +793,15 @@ REVIEW-over_varargs_local.jvm	[scalac 0213cdfb] refused 2:169: too many argument
 REVIEW-over_zero_local.interp	[scalac 94ee8ef3] run 20 | 14
 REVIEW-over_zero_local.js	[scalac 94ee8ef3] run 20 | 14
 REVIEW-over_zero_local.jvm	[scalac 94ee8ef3] run 20 | 14
-REVIEW-record_default_nested.interp	[scalac feb92c0a] crash 3
-REVIEW-record_default_nested.js	[scalac feb92c0a] crash 1
-REVIEW-record_default_nested.jvm	[scalac feb92c0a] crash 3
-REVIEW-vars_clause.interp	[scalac 9266eea5] crash 3
-REVIEW-vars_clause.js	[scalac 9266eea5] crash 1
-REVIEW-vars_clause.jvm	[scalac 9266eea5] crash 3
-REVIEW-vars_clause_anon.interp	[scalac 9266eea5] crash 3
-REVIEW-vars_clause_anon.js	[scalac 9266eea5] crash 1
-REVIEW-vars_clause_anon.jvm	[scalac 9266eea5] crash 3
+REVIEW-record_default_nested.interp	[scalac feb92c0a] crash 3 :: out: :: diag: the local x is not in scope
+REVIEW-record_default_nested.js	[scalac feb92c0a] crash 1 :: out: :: diag: ReferenceError: x is not defined
+REVIEW-record_default_nested.jvm	[scalac feb92c0a] crash 3 :: out: :: diag: jvm backend: T$1#.m: the local x is not in scope of the generated method
+REVIEW-vars_clause.interp	[scalac 9266eea5] crash 3 :: out: :: diag: the local a is not in scope
+REVIEW-vars_clause.js	[scalac 9266eea5] crash 1 :: out: :: diag: ReferenceError: a$1 is not defined
+REVIEW-vars_clause.jvm	[scalac 9266eea5] crash 3 :: out: :: diag: jvm backend: C$1#.m: the local a is not in scope of the generated method
+REVIEW-vars_clause_anon.interp	[scalac 9266eea5] crash 3 :: out: :: diag: the local a is not in scope
+REVIEW-vars_clause_anon.js	[scalac 9266eea5] crash 1 :: out: :: diag: ReferenceError: a$1 is not defined
+REVIEW-vars_clause_anon.jvm	[scalac 9266eea5] crash 3 :: out: :: diag: jvm backend: Main$$anon$1#.m: the local a is not in scope of the generated method
 SPLIT-A-wlocaldef-l--none-direct.split-interp	[scalac 2391b1ec] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-A-wlocaldef-l--none-direct.split-js	[scalac 2391b1ec] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-A-wlocaldef-l--none-super.split-interp	[scalac 2391b1ec] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
@@ -638,42 +838,42 @@ SPLIT-B-wvar-lnone-none-super.split-interp	[scalac 742cf566] refused 2:7: the bo
 SPLIT-B-wvar-lnone-none-super.split-js	[scalac 742cf566] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-B-wvar-lval-none-direct.split-interp	[scalac 742cf566] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-B-wvar-lval-none-direct.split-js	[scalac 742cf566] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
-SPLIT-B_inherits-wlocaldef-l--none-direct.interp	[scalac ac848f75] crash 3
-SPLIT-B_inherits-wlocaldef-l--none-direct.js	[scalac ac848f75] crash 1
-SPLIT-B_inherits-wlocaldef-l--none-direct.jvm	[scalac ac848f75] crash 1
+SPLIT-B_inherits-wlocaldef-l--none-direct.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+SPLIT-B_inherits-wlocaldef-l--none-direct.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+SPLIT-B_inherits-wlocaldef-l--none-direct.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$n1im7s_235.m$default$1()I is abstract
 SPLIT-B_inherits-wlocaldef-l--none-direct.split-interp	[scalac ac848f75] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-B_inherits-wlocaldef-l--none-direct.split-js	[scalac ac848f75] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
-SPLIT-B_inherits-wlocaldef-l--none-direct.split-jvm	[scalac ac848f75] crash 1
-SPLIT-B_inherits-wlocaldef-l--none-super.interp	[scalac ac848f75] crash 3
-SPLIT-B_inherits-wlocaldef-l--none-super.js	[scalac ac848f75] crash 1
-SPLIT-B_inherits-wlocaldef-l--none-super.jvm	[scalac ac848f75] crash 1
+SPLIT-B_inherits-wlocaldef-l--none-direct.split-jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$n1im7s_235.m$default$1()I is abstract
+SPLIT-B_inherits-wlocaldef-l--none-super.interp	[scalac ac848f75] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+SPLIT-B_inherits-wlocaldef-l--none-super.js	[scalac ac848f75] crash 1 :: out: :: diag: TypeError: (intermediate value).m$default$1 is not a function
+SPLIT-B_inherits-wlocaldef-l--none-super.jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$n1im7s_235.m$default$1()I is abstract
 SPLIT-B_inherits-wlocaldef-l--none-super.split-interp	[scalac ac848f75] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-B_inherits-wlocaldef-l--none-super.split-js	[scalac ac848f75] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
-SPLIT-B_inherits-wlocaldef-l--none-super.split-jvm	[scalac ac848f75] crash 1
-SPLIT-B_inherits-wval-l--none-direct.interp	[scalac 6ac3581f] crash 3
-SPLIT-B_inherits-wval-l--none-direct.js	[scalac 6ac3581f] crash 1
-SPLIT-B_inherits-wval-l--none-direct.jvm	[scalac 6ac3581f] crash 1
+SPLIT-B_inherits-wlocaldef-l--none-super.split-jvm	[scalac ac848f75] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$n1im7s_235.m$default$1()I is abstract
+SPLIT-B_inherits-wval-l--none-direct.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+SPLIT-B_inherits-wval-l--none-direct.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+SPLIT-B_inherits-wval-l--none-direct.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$n1im7s_233.m$default$1()I is abstract
 SPLIT-B_inherits-wval-l--none-direct.split-interp	[scalac 6ac3581f] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-B_inherits-wval-l--none-direct.split-js	[scalac 6ac3581f] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
-SPLIT-B_inherits-wval-l--none-direct.split-jvm	[scalac 6ac3581f] crash 1
-SPLIT-B_inherits-wval-l--none-super.interp	[scalac 6ac3581f] crash 3
-SPLIT-B_inherits-wval-l--none-super.js	[scalac 6ac3581f] crash 1
-SPLIT-B_inherits-wval-l--none-super.jvm	[scalac 6ac3581f] crash 1
+SPLIT-B_inherits-wval-l--none-direct.split-jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$n1im7s_233.m$default$1()I is abstract
+SPLIT-B_inherits-wval-l--none-super.interp	[scalac 6ac3581f] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+SPLIT-B_inherits-wval-l--none-super.js	[scalac 6ac3581f] crash 1 :: out: :: diag: TypeError: (intermediate value).m$default$1 is not a function
+SPLIT-B_inherits-wval-l--none-super.jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$n1im7s_233.m$default$1()I is abstract
 SPLIT-B_inherits-wval-l--none-super.split-interp	[scalac 6ac3581f] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-B_inherits-wval-l--none-super.split-js	[scalac 6ac3581f] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
-SPLIT-B_inherits-wval-l--none-super.split-jvm	[scalac 6ac3581f] crash 1
-SPLIT-B_inherits-wvar-l--none-direct.interp	[scalac 7e0b540d] crash 3
-SPLIT-B_inherits-wvar-l--none-direct.js	[scalac 7e0b540d] crash 1
-SPLIT-B_inherits-wvar-l--none-direct.jvm	[scalac 7e0b540d] crash 1
+SPLIT-B_inherits-wval-l--none-super.split-jvm	[scalac 6ac3581f] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$n1im7s_233.m$default$1()I is abstract
+SPLIT-B_inherits-wvar-l--none-direct.interp	[scalac 7e0b540d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+SPLIT-B_inherits-wvar-l--none-direct.js	[scalac 7e0b540d] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+SPLIT-B_inherits-wvar-l--none-direct.jvm	[scalac 7e0b540d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$n1im7s_233.m$default$1()I is abstract
 SPLIT-B_inherits-wvar-l--none-direct.split-interp	[scalac 7e0b540d] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-B_inherits-wvar-l--none-direct.split-js	[scalac 7e0b540d] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
-SPLIT-B_inherits-wvar-l--none-direct.split-jvm	[scalac 7e0b540d] crash 1
-SPLIT-B_inherits-wvar-l--none-super.interp	[scalac 7e0b540d] crash 3
-SPLIT-B_inherits-wvar-l--none-super.js	[scalac 7e0b540d] crash 1
-SPLIT-B_inherits-wvar-l--none-super.jvm	[scalac 7e0b540d] crash 1
+SPLIT-B_inherits-wvar-l--none-direct.split-jvm	[scalac 7e0b540d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$n1im7s_233.m$default$1()I is abstract
+SPLIT-B_inherits-wvar-l--none-super.interp	[scalac 7e0b540d] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+SPLIT-B_inherits-wvar-l--none-super.js	[scalac 7e0b540d] crash 1 :: out: :: diag: TypeError: (intermediate value).m$default$1 is not a function
+SPLIT-B_inherits-wvar-l--none-super.jvm	[scalac 7e0b540d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$n1im7s_233.m$default$1()I is abstract
 SPLIT-B_inherits-wvar-l--none-super.split-interp	[scalac 7e0b540d] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-B_inherits-wvar-l--none-super.split-js	[scalac 7e0b540d] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
-SPLIT-B_inherits-wvar-l--none-super.split-jvm	[scalac 7e0b540d] crash 1
+SPLIT-B_inherits-wvar-l--none-super.split-jvm	[scalac 7e0b540d] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$n1im7s_233.m$default$1()I is abstract
 SPLIT-class-wlocaldef-lval-none-direct.split-interp	[scalac 4a9dfc6f] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-class-wlocaldef-lval-none-direct.split-js	[scalac 4a9dfc6f] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-class-wnone-lval-none-direct.split-interp	[scalac dd1c53c1] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
@@ -734,30 +934,30 @@ SPLIT-superclass_trait-wvar-lnone-none-super.split-interp	[scalac 742cf566] refu
 SPLIT-superclass_trait-wvar-lnone-none-super.split-js	[scalac 742cf566] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-superclass_trait-wvar-lval-none-direct.split-interp	[scalac 742cf566] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
 SPLIT-superclass_trait-wvar-lval-none-direct.split-js	[scalac 742cf566] refused 2:7: the body of Lib.value is withheld from the products of ap (elided: unstated default getter): the TASTy writer's queue of the shapes it withholds writes it (in the body of Lib.value)
-SPLIT-witness-products-member.desc	[scalac 7539f4e0] desc lib.Base.m$default$1 ()I ; lib.Base.m$default$1$ (Llib/Base;)I ; lib.Lib$T.m$default$1 ()I ; lib.Lib$T.m$default$1$ (Llib/Lib$T;)I ; lib.Parent.m$default$1 ()I ; lib.Parent.m$default$1$ (Llib/Par
+SPLIT-witness-products-member.desc	[scalac 7539f4e0] desc lib.Base.m$default$1 ()I ; lib.Base.m$default$1$ (Llib/Base;)I ; lib.Lib$T.m$default$1 ()I ; lib.Lib$T.m$default$1$ (Llib/Lib$T;)I ; lib.Parent.m$default$1 ()I ; lib.Parent.m$default$1$ (Llib/Parent;)I
 WITNESS-callee-local.js	[scalac 9defdde2] run Dd | Dd | D()
 WITNESS-callee-member.js	[scalac 9defdde2] run Dd | Dd | D()
-WITNESS-chain-local.interp	[scalac 2ad2535b] crash 3
-WITNESS-chain-local.js	[scalac 2ad2535b] crash 1
-WITNESS-chain-local.jvm	[scalac 2ad2535b] crash 1
+WITNESS-chain-local.interp	[scalac 2ad2535b] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+WITNESS-chain-local.js	[scalac 2ad2535b] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+WITNESS-chain-local.jvm	[scalac 2ad2535b] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
 WITNESS-chain-member.interp	[scalac 2ad2535b] run 210
-WITNESS-drop-local.interp	[scalac 58ec48df] crash 3
-WITNESS-drop-local.js	[scalac 58ec48df] crash 1
-WITNESS-drop-local.jvm	[scalac 58ec48df] crash 1
+WITNESS-drop-local.interp	[scalac 58ec48df] crash 3 :: out: :: diag: A.m has no default for its parameter 1
+WITNESS-drop-local.js	[scalac 58ec48df] crash 1 :: out: :: diag: TypeError: this.m$default$1 is not a function
+WITNESS-drop-local.jvm	[scalac 58ec48df] crash 1 :: out: :: diag: Exception in thread "main" java.lang.AbstractMethodError: Method C$1#.m$default$1()I is abstract
 WITNESS-init-local.check	[scalac 89262e24] refused 3:26: Not found: y
 WITNESS-init-local.interp	[scalac 89262e24] refused 3:26: Not found: y
 WITNESS-init-local.js	[scalac 89262e24] refused 3:26: Not found: y
 WITNESS-init-local.jvm	[scalac 89262e24] refused 3:26: Not found: y
 WITNESS-init-member.js	[scalac 5acccfe1] run undefined
 WITNESS-lift-local.interp	[scalac 238a2d7f] run 3101
-WITNESS-lift-local.js	[scalac 238a2d7f] crash 1
+WITNESS-lift-local.js	[scalac 238a2d7f] crash 1 :: out: :: diag: TypeError: $1.m$p1 is not a function
 WITNESS-lift-local.jvm	[scalac 238a2d7f] run 3101
-WITNESS-named-local.interp	[scalac 14a03190] crash 3
-WITNESS-named-local.js	[scalac 14a03190] crash 1
-WITNESS-named-local.jvm	[scalac 14a03190] crash 3
-WITNESS-prior-local.interp	[scalac feb92c0a] crash 3
-WITNESS-prior-local.js	[scalac feb92c0a] crash 1
-WITNESS-prior-local.jvm	[scalac feb92c0a] crash 3
+WITNESS-named-local.interp	[scalac 14a03190] crash 3 :: out: :: diag: the local a is not in scope
+WITNESS-named-local.js	[scalac 14a03190] crash 1 :: out: :: diag: ReferenceError: a$1 is not defined
+WITNESS-named-local.jvm	[scalac 14a03190] crash 3 :: out: :: diag: jvm backend: C$1#.m: the local a is not in scope of the generated method
+WITNESS-prior-local.interp	[scalac feb92c0a] crash 3 :: out: :: diag: the local a is not in scope
+WITNESS-prior-local.js	[scalac feb92c0a] crash 1 :: out: :: diag: ReferenceError: a$1 is not defined
+WITNESS-prior-local.jvm	[scalac feb92c0a] crash 3 :: out: :: diag: jvm backend: C$1#.m: the local a is not in scope of the generated method
 WITNESS-structural-local.check	[scalac 80c28c3a] refused 5:48: missing argument for parameter a
 WITNESS-structural-local.interp	[scalac 80c28c3a] refused 5:48: missing argument for parameter a
 WITNESS-structural-local.js	[scalac 80c28c3a] refused 5:48: missing argument for parameter a

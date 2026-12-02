@@ -102,6 +102,54 @@ def stale_listed(listed, failing, digests):
     return out
 
 
+def normalize(text):
+    """A run's text as a list holds it: temporary paths and the hashed suffix of a local class's name
+    (`$1<hash>_<n>`, which moves with the work directory) taken out, whitespace runs made one space."""
+    t = re.sub(r'/tmp/[^\s:)\'"]+', '@TMP', text)
+    t = re.sub(r'1[a-z0-9]{6}_[0-9]+', '1#', t)
+    return ' '.join(t.split())
+
+
+def observation(judged, c, o, e):
+    """What a failing leg is listed with, after the oracle's digest: its judged line (`run` and the output, `refused`
+    and the first error, `crash <exit>`, `timeout`) and, for a crash or a timeout, the output's lines and the first
+    diagnostic (the first line naming an Error or Exception, else the error stream's first line), normalised,
+    bounded at 300 characters."""
+    obs = judged.replace('\t', ' ').replace('\n', ' ').strip()
+    if obs.startswith(('crash', 'timeout')):
+        out = ' | '.join(l.strip() for l in (o or '').splitlines() if l.strip())
+        both = ((e or '') + '\n' + (o or '')).splitlines()
+        diag = next((l for l in both if re.search(r'\w*(Error|Exception)\b', l)), None)
+        if diag is None:
+            diag = next((l for l in (e or '').splitlines() if l.strip()), '')
+        obs += ' :: out: ' + out + ' :: diag: ' + diag.strip()
+    return normalize(obs)[:300]
+
+
+class Line(str):
+    """A leg's judged line, carrying the observation a listed failure binds (`obs`)."""
+    def __new__(cls, text, obs):
+        s = super().__new__(cls, text)
+        s.obs = obs
+        return s
+
+
+def observation_faults(listed, failing, observations):
+    """The listed legs whose note holds another observation than this run's: a listed failure binds this compiler's
+    whole observation beside the oracle's digest, so another wrong answer, exit or diagnostic is red. A stated reason may
+    follow the observation after `; `."""
+    out = []
+    for leg in sorted(set(listed) & set(failing)):
+        seen = observations.get(leg)
+        if seen is None:
+            continue
+        m = re.match(r'\[scalac [0-9a-f]{8}\] ?(.*)$', listed[leg])
+        note = m.group(1) if m else listed[leg]
+        if note != seen and not note.startswith(seen + '; '):
+            out.append(f'{leg}: listed for another observation than this run\'s (list it again): listed `{note[:120]}`, now `{seen[:120]}`')
+    return out
+
+
 def self_test():
     bad = []
     d = digest('refused\t5:48: m')
@@ -109,6 +157,22 @@ def self_test():
         bad.append('a listed leg bound to its record faulted')
     if not stale_listed({'c.js': f'[scalac {d}] refused 5:48'}, {'c.js'}, {'c.js': digest('refused\t5:51: m')}):
         bad.append("a record moved under a listed leg (the review's 5:48 to 5:51) passed")
+    # A listed failure binds the whole observation (the outside pass's FIX 1 on the neighbours): its own passes, a stated
+    # reason after it passes, and another value, another exit or another diagnostic at the same exit is red.
+    own = observation('crash 3\t', 3, '', 'the local a is not in scope\n')
+    lst = {'c.interp': f'[scalac {d}] {own}'}
+    if observation_faults(lst, {'c.interp'}, {'c.interp': own}) != []:
+        bad.append('a listed leg with its own observation faulted')
+    if observation_faults({'c.interp': f'[scalac {d}] {own}; a stated reason'}, {'c.interp'}, {'c.interp': own}) != []:
+        bad.append("a listed leg's stated reason after its observation faulted")
+    for what, now in (("another value at exit 0 (the review's `run 999999`)", observation('run\t999999', 0, '999999\n', '')),
+                      ('another exit', observation('crash 42\t', 42, '', 'the local a is not in scope\n')),
+                      ('another diagnostic at the same exit', observation('crash 3\t', 3, '', 'T.f has no default for its parameter 2\n'))):
+        if not observation_faults(lst, {'c.interp'}, {'c.interp': now}):
+            bad.append(f'a listed leg given {what} passed')
+    if observation('crash 1\t', 1, '', 'at /tmp/tmp.AB12/a.js:3\nTypeError: c.m$p1 is not a function in C$1h0pdax_93\n') != \
+            observation('crash 1\t', 1, '', 'at /tmp/tmp.ZZ99/a.js:3\nTypeError: c.m$p1 is not a function in C$1lybs1g_93\n'):
+        bad.append("two runs differing only in a temporary path and a local class's hash observed apart")
     run12, run11 = 'run\t1 | 2', 'run\t1 | 1'
     planted = [
         ('lifted, twin differs', ('twin,lifted', 'run\t1103', 'run\t3103'), ('run\t3103', 'twin')),
@@ -136,7 +200,7 @@ def self_test():
             bad.append(f'judge: {leg} {e!r} {g!r}')
     if bad:
         sys.exit('default-getters: SELF-TEST FAILED: ' + '; '.join(bad))
-    return len(planted) + len(legs) + 2
+    return len(planted) + len(legs) + 2 + 6
 
 
 def legs_of(teq, sl, cell, src, work, split):
@@ -147,12 +211,15 @@ def legs_of(teq, sl, cell, src, work, split):
     res = {}
 
     def line(c, o, e):
-        """teq's result as a line: a run's output (exit 0), a refusal's first error, or a crash or a timeout."""
+        """teq's result as a line: a run's output (exit 0), a refusal's first error, or a crash or a timeout; with the
+        observation a listed failure binds (`Line.obs`)."""
         if c == 0 or c == 'timeout':
-            return body(lines.run_line(cell, o, c))
-        if ': error: ' in o + e:
-            return body(lines.refused_line(cell, o + e))
-        return body(lines.run_line(cell, o, c))
+            judged = body(lines.run_line(cell, o, c))
+        elif ': error: ' in o + e:
+            judged = body(lines.refused_line(cell, o + e))
+        else:
+            judged = body(lines.run_line(cell, o, c))
+        return Line(judged, observation(judged, c, o, e))
     c, o, e = bounded([teq, 'compiler', 'check'] + names, work, 120)
     res['check'] = 'run\t' if c == 0 else line(c, o, e)
     outs = []
@@ -262,7 +329,7 @@ def main():
         return c, legs_of(teq, sl, c, os.path.join(table, 'cells', c), os.path.join(out, 'work', c), 'split' in marks), k
     with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
         results = list(ex.map(one, cells))
-    lines_out, passed, failed, by_class, digests = [], 0, 0, {}, {}
+    lines_out, passed, failed, by_class, digests, observations = [], 0, 0, {}, {}, {}
     for c, res, k in results:
         if res is None:
             lines_out.append(f'skip {c}\t{k}')
@@ -284,12 +351,16 @@ def main():
             else:
                 want_rec = exp.get(c + '~desc') if leg == 'desc' else e
                 digests[f'{c}.{leg}'] = digest(want_rec)
-                lines_out.append(f'fail {c}.{leg}\t[scalac {digests[f"{c}.{leg}"]}] ' + got.replace('\t', ' ').replace('\n', ' ')[:200])
+                # A leg whose line was made of a run carries its observation; another (workers, desc, a library's
+                # refusal) is its own line, normalised.
+                observations[f'{c}.{leg}'] = getattr(got, 'obs', None) or normalize(got.replace('\t', ' ').replace('\n', ' '))[:300]
+                lines_out.append(f'fail {c}.{leg}\t[scalac {digests[f"{c}.{leg}"]}] ' + observations[f'{c}.{leg}'])
                 failed += 1
     rp = os.path.join(out, 'results.txt')
     open(rp, 'w').write(''.join(l + '\n' for l in lines_out))
     listed = dict(l.rstrip('\n').split('\t', 1) for l in open(PENDING) if '\t' in l and not l.startswith('#')) if os.path.exists(PENDING) else {}
-    stale = [] if mode else stale_listed(listed, {l.split('\t')[0][5:] for l in lines_out if l.startswith('fail ')}, digests)
+    failing = {l.split('\t')[0][5:] for l in lines_out if l.startswith('fail ')}
+    stale = [] if mode else stale_listed(listed, failing, digests) + observation_faults(listed, failing, observations)
     for f in stale:
         print(f'default-getters: FAULT {f}')
     r = subprocess.run([sys.executable, os.path.join(REPO, 'tests', 'support', 'pending.py'), 'default-getters', rp] + mode + (['--partial'] if only else []))

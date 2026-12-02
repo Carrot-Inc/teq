@@ -17,7 +17,10 @@ FAMILIES, generated or read from programs/:
   classes as members of an object.
 - MEMBER: the declarers with the traits as an object's members (no capture): controls.
 - NESTED: a local def's own default reading a capture, and a trait default reading a def local to it.
-- REVIEW: the two code reviews' programs (programs/review: their probe directory, one file each).
+- REVIEW: the code reviews' programs (programs/review: their probe directory, one file each; outside_*: the outside
+  pass on the neighbours, a call through a receiver of the trait's type, an alias, a val or a parameter, with an explicit
+  argument against the class's own; an earlier list's parameter in a default; an anonymous override; the default
+  through `super`).
 - NATIVE: the native session's cells placed with the port (programs/native: a captured default an override drops,
   and a local trait overriding one alternative of an overloaded method).
 - WITNESS: the design read's witnesses (programs/witness/<name>-local.scala, its member twin <name>-member.scala).
@@ -183,6 +186,56 @@ sp = os.path.join(P, 'split')
 for d in sorted(os.listdir(sp)):
     files = {f: open(os.path.join(sp, d, f)).read() for f in sorted(os.listdir(os.path.join(sp, d)))}
     put('SPLIT-witness-' + d, 'SPLIT', files, split=True)
+
+# NEIGHBOURS: the default-getters' second slice's neighbours of its crash family (a local method's default reading
+# the block, inherited through an override without one): the override in a trait or a class, two levels, an
+# override with its own default, a default reading `this`, a self type, a generic method, a named argument, and an
+# abstract member over a concrete one (a row of the third slice: it fails at every place); what the default reads
+# (a local def, a val, nothing); an overload in A (none, another arity); the call (direct, through an A-typed value).
+# Each local, with its member twin.
+NREAD = {'localdef': ' + g()', 'val': ' + x', 'none': ''}
+
+
+def neighbour(name, r, ov):
+    d = f'100{NREAD[r]}'
+    o = {'none': '', 'arity': '; def m(a: Int, b: Int): Int = a + b + 1000'}[ov]
+    a = f'trait A {{ def m(a: Int = {d}): Int = a * 10 + 1{o} }}'
+    b = 'trait B extends A { override def m(a: Int): Int = a * 10 + 2 }'
+    if name == 'trait':
+        return [a, b, 'class C extends A with B'], 'm()'
+    if name == 'class':
+        return [a, 'class B extends A { override def m(a: Int): Int = a * 10 + 2 }', 'class C extends B'], 'm()'
+    if name == 'two_levels':
+        return [a, b, 'trait B2 extends B { override def m(a: Int): Int = a * 10 + 3 }', 'class C extends A with B with B2'], 'm()'
+    if name == 'own_default':
+        return [a, f'trait B extends A {{ override def m(a: Int = 200{NREAD[r]}): Int = a * 10 + 2 }}', 'class C extends A with B'], 'm()'
+    if name == 'this_read':
+        return [f'trait A {{ def k: Int = 7; def m(a: Int = {d} + this.k): Int = a * 10 + 1{o} }}', b, 'class C extends A with B'], 'm()'
+    if name == 'self_type':
+        return ['trait S', f'trait A {{ self: S => def m(a: Int = {d}): Int = a * 10 + 1{o} }}',
+                'trait B extends A { self: S => override def m(a: Int): Int = a * 10 + 2 }', 'class C extends S with A with B'], 'm()'
+    if name == 'abstract_over_concrete':
+        return [a, 'trait B extends A { override def m(a: Int): Int }', 'class C extends A with B'], 'm()'
+    if name == 'generic':
+        return [f'trait A {{ def m[T](t: T, a: Int = {d}): Int = a * 10 + 1 }}',
+                'trait B extends A { override def m[T](t: T, a: Int): Int = a * 10 + 2 }', 'class C extends A with B'], 'm("s")'
+    if name == 'named':
+        return [f'trait A {{ def m(a: Int = {d}, b: Int = 5): Int = a * 10 + b }}',
+                'trait B extends A { override def m(a: Int, b: Int): Int = a * 10 + b + 2 }', 'class C extends A with B'], 'm(b = 3)'
+
+
+for name in ('trait', 'class', 'two_levels', 'own_default', 'this_read', 'self_type', 'abstract_over_concrete', 'generic', 'named'):
+    for r in ('localdef', 'val', 'none'):
+        for ov in (['none'] if name in ('generic', 'named') else ['none', 'arity']):
+            for how in ('direct', 'as_A'):
+                ds, c = neighbour(name, r, ov)
+                calls = [f'println(new C().{c})'] if how == 'direct' else ['val c: A = new C()', f'println(c.{c})']
+                local = ('def f(x0: Int): Unit = {\n    val x = x0\n    def g(): Int = x + 2\n'
+                         + ''.join(f'    {l}\n' for l in ds) + ''.join(f'    {l}\n' for l in calls)
+                         + '}\n@main def run(): Unit =\n  f(10)\n')
+                twin = ('object Lib {\n  val x = 10\n  def g(): Int = x + 2\n' + ''.join(f'  {l}\n' for l in ds)
+                        + '}\nimport Lib.*\n@main def run(): Unit =\n' + ''.join(f'  {l}\n' for l in calls))
+                put(f'NEIGH-{name}-{r}-{ov}-{how}', 'NEIGHBOURS', {'Test.scala': local, 'Twin.scala': twin}, twin=True)
 
 open(os.path.join(OUT, 'cells.tsv'), 'w').write(''.join(f'{n}\t{f}\t{m}\n' for n, f, m in rows))
 fams = {}
