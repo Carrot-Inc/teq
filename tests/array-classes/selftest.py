@@ -17,9 +17,37 @@ from plant_counts import check_summary, empty_kind_plant, summary
 from refusals import same_build
 from generate import Cell
 from observe import LIMITS, diagnose, observation, refusal
+import binding_plants
+import core_plant
+import jvm_plants
+import plant_counts
+import witness_plants
 
+# One byte of each kind of input, changed in a copy of the tree with the record kept (tests/support/binding_plants.py).
+BINDING = {
+    "stale record: generated shape": ("tests/array-classes/generate.py",
+                                      b'Shape("IArray[Int]", "IArray[Int]", "Int", "1", "i")',
+                                      b'Shape("IArray[Int]", "IArray[Int]", "Int", "2", "i")'),
+    "stale record: launcher source": ("tests/array-classes/observe.py", b'Class.forName("arrmap."',
+                                      b'Class.forName("arrmaq."'),
+    "stale record: module of the table": ("tests/array-classes/transcript.py", b"its program's stages and the fields",
+                                          b"its program's stages and the fieldz"),
+    "stale record: shared recording module": ("tests/support/recorded_stderr.py", b"# A frame of a module of the JDK",
+                                              b"# A frame of a module of the JDJ"),
+    "stale record: the table's declaration": ("tests/array-classes/record-inputs.json", b' "trace"', b'\t"trace"'),
+    binding_plants.LIBRARY_KIND: (None, None, None),
+}
+BINDING_LINE = "stale record: generated shape"
+BINDING_FORMS = {"line": ["--tenth"], "whole": ["--whole", "--claim", "tests/array-classes/claim.json"]}
+
+
+# The generator's own check (generate.closed) and the whole form's batch check (run.depends_on_batch).
+GENERATOR = ("entry naming another maker", "top-level def", "file outside arrmap")
+BATCH = ("batch check: a neighbour declaring in arrmap", "batch check control")
 
 KINDS = (
+    *BINDING, binding_plants.CONTROL, binding_plants.COPY, *binding_plants.DECLARATION_KINDS, *witness_plants.KINDS,
+    *core_plant.KINDS, *jvm_plants.KINDS, *GENERATOR, *BATCH,
     "empty set", "dispatch", "rank", "matching", "listed timeout", "recovery", "option drops", "JVM tier",
     "empty plant kind", "refusal line", "new refusal", "lost refusal", "allocation class", "descriptor",
     "call reference", "operation", "output", "program exit", "stale listing", "listing kind", "listed allocation",
@@ -38,8 +66,10 @@ KINDS = (
 
 # The hybrid's plants need scalac's own product, the one launch of scalac in this self-test: they run in the whole
 # form, as do the observation plants of its WHOLE_ONLY (the waiting plants but one, the plants of the recorded
-# stream's forms); the gate's line runs every other kind.
-WHOLE_ONLY = (*HYBRID_KINDS, *OBSERVATION_WHOLE_ONLY)
+# stream's forms) and the binding plants but the line's one; the gate's line runs every other kind.
+WHOLE_ONLY = (*HYBRID_KINDS, *OBSERVATION_WHOLE_ONLY, *(kind for kind in BINDING if kind != BINDING_LINE),
+              binding_plants.COPY, *binding_plants.DECLARATION_KINDS,
+              *(kind for kind in witness_plants.KINDS if kind not in witness_plants.LINE), *GENERATOR, *BATCH)
 
 
 def line_kinds(sample):
@@ -47,12 +77,12 @@ def line_kinds(sample):
 
 
 def checked_selftest(run, sample=False):
-    output = StringIO()
+    output = plant_counts.captured()
     try:
         with redirect_stdout(output):
             selftest(run, sample)
     finally:
-        print(output.getvalue(), end="")
+        plant_counts.shown(output)
     check_summary("array-classes", output.getvalue(), line_kinds(sample))
 
 
@@ -61,6 +91,57 @@ def checked_selftest(run, sample=False):
 # timeout: LATE ends past that second.
 NEVER = "exec sleep 20"
 LATE = "sleep 1.2; kill -SEGV $$"
+
+
+def generator_plants():
+    """Three shapes of a batch the generator never emits: each refused by the generator's own check, by its line."""
+    from generate import closed, generate, shapes
+    for kind, damage in (
+            (GENERATOR[0], lambda sources, cells, entry: sources.update(
+                {entry: sources[entry] + f"  def other = {next(m for m in sources if m.startswith('M') and m != cells[entry].maker_id)}.make()\n"})),
+            (GENERATOR[1], lambda sources, cells, entry: sources.update({"M00": sources["M00"] + "def top = 1\n"})),
+            (GENERATOR[2], lambda sources, cells, entry: sources.update(
+                {"C000": sources["C000"].replace("package arrmap", "package arrmap2", 1)}))):
+        sources, cells = generate(shapes[0])
+        damage(sources, cells, next(iter(cells)))
+        try:
+            closed(sources, cells)
+        except ValueError as error:
+            print(f"plant {kind}: {error}")
+            yield kind
+            continue
+        raise ValueError(f"{kind}: the generator's check accepted the batch")
+
+
+def batch_plants(root):
+    """A neighbour declaring `List` in arrmap, built beside an entry whose maker calls `List(...)` and another entry:
+    the whole form's batch check names the first by its line; without the neighbour it names none."""
+    from generate import generate, shapes
+    from observe import measure
+    from run import batch_issue, depends_on_batch
+    binary = os.environ.get("TEQ", "teq")
+    binary = str(Path(binary).resolve()) if os.sep in binary else binary
+    library = Path(os.environ["SL"]).resolve()
+    sources, part = generate(shapes[0])
+    target = next(n for n, cell in part.items() if cell.maker == "IArray.from")
+    other = next(n for n, cell in part.items() if cell.maker == "Array.apply ascribed")
+    cells = {n: part[n] for n in (target, other)}
+    sources = sources | {"Neighbour": "package arrmap\nclass List\n"}
+
+    def observe(directory, sources, cells, neighbours=()):
+        return measure(directory, sources, cells, False, binary, library, {}, complete=True, neighbours=neighbours)
+
+    for kind, place, neighbours, expected in ((BATCH[0], "planted", ("Neighbour",), [batch_issue(f"s00/{target}")]),
+                                              (BATCH[1], "control", (), [])):
+        # A directory's name stays out of the class path's separators.
+        directory = root / place / "batch"
+        directory.mkdir(parents=True)
+        rows = observe(directory, sources, cells, neighbours)
+        found = [batch_issue(key) for key in depends_on_batch(root / place, "s00", sources, cells, rows, observe)]
+        if found != expected:
+            raise ValueError(f"{kind}: expected {expected}, found {found}")
+        print(f"plant {kind}: " + ("; ".join("FAIL " + line for line in found) or "no cell depends on its batch"))
+        yield kind
 
 
 def selftest(run, sample=False):
@@ -247,6 +328,17 @@ def selftest(run, sample=False):
             completed[kind] += 1
             ran += 1
         for kind in () if sample else hybrid_plants(root / "hybrid", run):
+            completed[kind] += 1
+            ran += 1
+        from check import AGAIN
+        for kind in binding_plants.plants(root, "array-classes", BINDING, BINDING_FORMS, BINDING_LINE, sample, AGAIN):
+            completed[kind] += 1
+            ran += 1
+        from observe import scalac_command
+        for kind in (*witness_plants.plants("array-classes", VERSION, sample), *core_plant.plants(),
+                     *jvm_plants.plants(root / "jvm", lambda work, dest, source: [
+                         *scalac_command(work, os.environ["SL"], dest), source]),
+                     *(() if sample else (*generator_plants(), *batch_plants(root / "batch")))):
             completed[kind] += 1
             ran += 1
         from option_plants import plants as option_plants

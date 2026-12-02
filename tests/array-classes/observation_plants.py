@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "support"))
+import census_plants  # noqa: E402
 import stderr_plants  # noqa: E402
 
 WAITS = ("compiler's descendant at the bound", "JVM's descendant at the bound", "runner ended at an outer bound")
@@ -33,12 +34,12 @@ measure(work, {{}}, {{"P00_00": cell}}, False, os.environ["TEQ"], os.environ["SL
 ENGINE = ("JDK frame line number", "panic thread number")
 KINDS = ("panic exit", "panic site", "panic message", "second diagnostic", "stdout to stderr", "class marker position",
          "added stderr", "engine frame", "build directory", "machine directory", "another program's diagnostic",
-         "listed scalac digest", "listed teq digest", *WAITS, *ENGINE, *stderr_plants.KINDS)
+         "listed scalac digest", "listed teq digest", *WAITS, *ENGINE, *stderr_plants.KINDS, *census_plants.KINDS)
 # The gate's line runs one waiting plant (each waits its bound out), and no plant of a form of the recorded stream
-# that adds a build of its own.
-WHOLE_ONLY = (*WAITS[1:], *ENGINE, *stderr_plants.KINDS)
+# or of its census that adds a build of its own.
+WHOLE_ONLY = (*WAITS[1:], *ENGINE, *stderr_plants.KINDS, *census_plants.KINDS)
 # The changes of the program's JVM, which leave every other launch of java alone.
-JVM = ("channel", "marker", "stderr", "home", "frames", "lines", "texts")
+JVM = ("channel", "marker", "stderr", "home", "frames", "lines", "texts", "frame")
 
 
 def forward(tool, change, args):
@@ -84,6 +85,12 @@ def forward(tool, change, args):
         if status or stderr:
             raise ValueError("unexpected control JVM streams")
         stderr = stderr_plants.written(change.partition(":")[2], tool)
+    elif change == "frame":
+        # A frame of java.base above the trace of a program that fails, outside the trace: the normaliser takes it,
+        # the compared output leaves out a failing run's frames, and the census sees it.
+        if not status or not stderr:
+            raise ValueError("the control did not fail with a trace")
+        stderr = b"\tat java.base/java.lang.Thread.run(Thread.java:1)\n" + stderr
     elif change in ("channel", "marker", "stderr", "home"):
         marker, payload = stdout.splitlines(keepends=True)
         if status or not marker.startswith(b"class=") or not payload or stderr:
@@ -238,6 +245,25 @@ def plants(root, run, sample=False):
         raise ValueError(f"{key}: a stream naming the home directory was recorded: {output.getvalue()}")
     print("plant machine directory: refused")
     yield "machine directory"
+
+    # The census of the recorded streams (tests/support/normaliser_census.py), as the suite's own runs take it.
+    if not sample:
+        directory, shard, shape_sources, cell, n, key, _ = controls["failing"]
+
+        def judged(suite, cell_key, work, env):
+            args = Namespace(bound=True, list=None, measure=None, claim=None, oracle=False, tenth=False, check=False,
+                             census=True)
+            output = StringIO()
+            with patch.dict(os.environ, env), redirect_stdout(output):
+                status = run(args, work / "results", suite, {shard: (shape_sources, {n: cell})})
+            return status, output.getvalue()
+
+        def tools(work, name, change):
+            work.mkdir(parents=True)
+            wrapper(work, name, change, java)
+            return {"PATH": str(work) + os.pathsep + os.environ["PATH"]}
+
+        yield from census_plants.plants(root / "census", judged, (directory, key), tools)
 
     # A compiler, and the program's JVM, that leave a descendant holding both streams: the stage's bound bounds.
     directory, shard, shape_sources, cell, n, key, _ = controls["runtime"]

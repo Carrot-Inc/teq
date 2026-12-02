@@ -115,6 +115,26 @@ A runner that is ended (TERM, INT or HUP, as an outer bound on the gate's line
 ends it, or an exception) kills its running stages' groups first, which the
 signal to its own group no longer reaches.
 
+A cell is an entry with its declared pieces: `Common`, its maker and its consumer. The generator checks over every
+shape it emits (`closed` in generate.py) that every file opens `package arrmap` and declares nothing outside it, that
+every top-level definition is an object or a class of a name of its own, and that an entry names no program of its
+shape but its own maker and consumer (by the names the generator gives makers, consumers and entries), a maker or a
+consumer none. So an entry's observation is a function of the compiler and of its own pieces. The whole form
+judging this compiler observes the first shape's batch (s00) again in two halves and compares each cell's
+observation: `FAIL array-classes: <cell>: its observation depends on its batch`.
+
+scalac.jsonl's header holds the digest of every input of its programs and rows (tests/support/record_inputs.py, which
+reads what it needs of this table from the table's declaration, `record-inputs.json`, itself an input of this record and
+of no other's), and every run verifies it first. The capture that records it is its own witness (record_inputs.Witness:
+every file of the tree it opens, every file of the tree an argument of a process it starts names, every module of the
+tree in which a function ran, and every module from which a function that ran names a name it imported); `--install` is
+refused by name while one of them is not digested. The witness does not see what a child reads by itself: for those
+files the static walk of record_inputs.py stays a required check. Two files stay undigested, the declaration's
+`launcher`: run.sh and tests/support/jars.sh, which it sources; their one effect on a record is which library jar SL
+names (the jar is digested by its bytes) and which driver runs (capture.py, whose modules the witness sees). So a change
+to a digested file makes the record stale; making it current again is a stamping run; a stamping run observes its own
+inputs.
+
 scalac is launched through Scala CLI with `--offline -q`: the tool then prints
 nothing of its own (what it looked up, its notices), so a recorded stderr is
 the compiler's, and a capture needs the compiler in the coursier cache.

@@ -1,5 +1,6 @@
 """The makers, shapes and consumers of the JVM array-class matrix."""
 from dataclasses import dataclass
+import re
 
 
 @dataclass(frozen=True)
@@ -220,4 +221,37 @@ def generate(shape):
             sources[n] = (imports + f"object {n}:\n  def program{param}({value}): Unit ={space}{call}\n"
                           f"  def entry(): Unit = program{actual}\n")
             cells[n] = Cell(m, c, maker, consumer, subject.name, kind)
+    closed(sources, cells)
     return sources, cells
+
+
+# The names the generator gives a maker, a consumer and an entry.
+PROGRAM = re.compile(r"\b(?:M\d{2}|C\d{3}|P\d{2}_\d{2})\b")
+
+
+def closed(sources, cells):
+    """A shape's batch is one package of objects and classes, each of a name of its own, and an entry's observation
+    depends on no program of the batch but its own pieces: every file opens `package arrmap` and declares nothing
+    outside it; every top-level definition is an object or a class, a maker's, a consumer's or an entry's named by its
+    own file; an entry names no program but its maker and its consumer (its cell's), a maker, a consumer or Common
+    none."""
+    declared = {}
+    for name, text in sources.items():
+        first, *lines = text.splitlines()
+        if first != "package arrmap" or "_root_" in text or any(line.startswith("package") for line in lines):
+            raise ValueError(f"{name}: a generated file declares outside package arrmap")
+        for line in lines:
+            if not line or line[0].isspace() or line.startswith("import "):
+                continue
+            kind, _, rest = line.partition(" ")
+            top = re.match(r"\w+", rest)
+            if kind not in ("object", "class") or not top or (name != "Common" and top[0] != name):
+                raise ValueError(f"{name}: a top-level definition that is not the file's own object or class: {line}")
+            if top[0] in declared:
+                raise ValueError(f"{top[0]} is declared by {declared[top[0]]} and by {name}")
+            declared[top[0]] = name
+    for name, text in sources.items():
+        own = {name, cells[name].maker_id, cells[name].use_id} if name in cells else {name}
+        stray = sorted(set(PROGRAM.findall(text)) - own)
+        if stray:
+            raise ValueError(f"{name} names {', '.join(stray)}, outside its own pieces")

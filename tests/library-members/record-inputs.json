@@ -1,0 +1,39 @@
+{
+ "record": "recorder.json",
+ "observing": [
+  "capture.py",
+  "observe.py"
+ ],
+ "recording": [
+  "tests/support/program_observation.py",
+  "tests/support/recorded_stderr.py",
+  "tests/support/classdiff.py",
+  "tests/support/matrix_records.py",
+  "tests/scala3-typing/harness.py",
+  "tests/board/dotty.py"
+ ],
+ "recorded with": [
+  "tests/library-members/run.py",
+  "tests/library-members/record.py",
+  "tests/classfile/javap_members.py",
+  "tests/support/record_inputs.py"
+ ],
+ "launcher": [
+  "tests/library-members/run.sh",
+  "tests/support/jars.sh",
+  "tests/library-members/selftest.py"
+ ],
+ "trace": "run.py",
+ "bound": [
+  "tests/library-members/records",
+  "tests/library-members/recorder.json",
+  "tests/library-members/known.tsv",
+  "tests/library-members/stages.tsv",
+  "tests/library-members/unresolved.tsv",
+  "tests/library-members/oracle-defects.tsv",
+  "tests/library-members/families.tsv",
+  "tests/library-members/cases",
+  "tests/library-members/rows",
+  "tests/modules"
+ ]
+}

@@ -1,15 +1,3662 @@
-family	cells	differing
-Java member	2176	184
-Scala 2 member	2854	661
-array member	7	0
-bridge	150	91
-constructor	632	28
-default getter	181	22
-field	117	9
-inline accessor	81	27
-module field	4367	877
-plain method	3095	714
-super accessor	26	13
-trait static helper	44	25
-unplaced	83847	6662
-value class extension	46	25
+fixture	family	cells	differing
+abstractmirror	Java member	2	0
+abstractmirror	Scala 2 member	1	0
+abstractmirror	module field	4	1
+abstractmirror	plain method	2	1
+abstractmirror	unplaced	3	1
+abstractoverride	Java member	1	0
+abstractoverride	constructor	1	0
+abstractoverride	plain method	1	1
+abstractoverride	super accessor	3	1
+abstractoverride	trait static helper	2	2
+abstractoverride	unplaced	12	6
+abstractvar	Java member	3	0
+abstractvar	Scala 2 member	11	0
+abstractvar	bridge	6	5
+abstractvar	constructor	3	0
+abstractvar	module field	17	0
+abstractvar	plain method	36	0
+abstractvar	unplaced	66	57
+access	Java member	1	0
+access	Scala 2 member	1	0
+access	constructor	1	0
+access	module field	2	0
+access	plain method	2	0
+access	unplaced	5	1
+accessorbyname	Java member	6	3
+accessorbyname	Scala 2 member	6	0
+accessorbyname	constructor	3	0
+accessorbyname	field	3	3
+accessorbyname	inline accessor	6	4
+accessorbyname	module field	6	0
+accessorbyname	unplaced	61	53
+accessorcompanion	Java member	1	0
+accessorcompanion	Scala 2 member	2	0
+accessorcompanion	constructor	1	0
+accessorcompanion	inline accessor	7	0
+accessorcompanion	module field	4	0
+accessorcompanion	unplaced	5	3
+accessorinherited	Java member	1	0
+accessorinherited	Scala 2 member	5	0
+accessorinherited	constructor	4	0
+accessorinherited	inline accessor	15	0
+accessorinherited	module field	5	0
+accessorinherited	plain method	1	0
+accessorinherited	unplaced	7	5
+accessornames	Java member	1	0
+accessornames	Scala 2 member	3	0
+accessornames	constructor	1	0
+accessornames	inline accessor	6	0
+accessornames	module field	3	0
+accessornames	plain method	2	0
+accessornames	unplaced	6	4
+accessors	unplaced	1	1
+accessortext	Java member	1	0
+accessortext	Scala 2 member	2	0
+accessortext	module field	2	0
+accessortext	unplaced	3	1
+aliaslambda	Java member	2	0
+aliaslambda	Scala 2 member	1	0
+aliaslambda	module field	3	1
+aliaslambda	plain method	3	1
+aliaslambda	unplaced	5	1
+aliasonly	Java member	2	1
+aliasonly	Scala 2 member	1	1
+aliasonly	module field	2	1
+aliasonly	plain method	1	0
+aliasonly	unplaced	11	7
+annotationargs	Java member	3	0
+annotationargs	Scala 2 member	4	3
+annotationargs	module field	6	2
+annotationargs	plain method	1	1
+annotationargs	unplaced	17	11
+anon	Java member	1	0
+anon	Scala 2 member	6	3
+anon	constructor	1	0
+anon	module field	6	1
+anon	plain method	5	0
+anon	unplaced	17	15
+anonanyref	Java member	2	0
+anonanyref	Scala 2 member	4	0
+anonanyref	module field	10	1
+anonanyref	plain method	8	1
+anonanyref	unplaced	4	2
+anonargument	Java member	1	0
+anonargument	Scala 2 member	3	0
+anonargument	module field	6	0
+anonargument	plain method	3	0
+anonargument	unplaced	12	10
+anonspan	Java member	2	0
+anonspan	Scala 2 member	1	0
+anonspan	module field	5	1
+anonspan	plain method	7	1
+anonspan	unplaced	4	2
+anonusing	Java member	5	0
+anonusing	Scala 2 member	7	0
+anonusing	constructor	1	0
+anonusing	module field	12	1
+anonusing	plain method	5	1
+anonusing	unplaced	20	10
+appobjectblock	Java member	1	0
+appobjectblock	Scala 2 member	1	0
+appobjectblock	module field	2	0
+appobjectblock	plain method	1	0
+appobjectblock	unplaced	8	6
+approxnarrow	Java member	1	0
+approxnarrow	Scala 2 member	4	1
+approxnarrow	module field	2	1
+approxnarrow	unplaced	11	9
+apptraitargs	Java member	4	1
+apptraitargs	Scala 2 member	2	0
+apptraitargs	module field	2	0
+apptraitargs	unplaced	24	14
+apptraitblock	Java member	6	1
+apptraitblock	Scala 2 member	2	0
+apptraitblock	module field	3	1
+apptraitblock	plain method	1	1
+apptraitblock	trait static helper	1	0
+apptraitblock	unplaced	28	15
+arrayboundedabi	Java member	1	0
+arrayboundedabi	Scala 2 member	1	0
+arrayboundedabi	module field	2	0
+arrayboundedabi	plain method	1	0
+arrayboundedabi	unplaced	8	6
+arraychaininline	Java member	2	1
+arraychaininline	Scala 2 member	9	5
+arraychaininline	module field	7	5
+arraychaininline	unplaced	31	25
+arrayobjectoverload	Java member	2	0
+arrayobjectoverload	Scala 2 member	2	1
+arrayobjectoverload	module field	5	2
+arrayobjectoverload	plain method	3	1
+arrayobjectoverload	unplaced	10	8
+arrayoverload	Java member	2	0
+arrayoverload	Scala 2 member	2	1
+arrayoverload	module field	5	2
+arrayoverload	plain method	3	1
+arrayoverload	unplaced	10	8
+arrayprimitiveabi	Java member	1	0
+arrayprimitiveabi	Scala 2 member	1	0
+arrayprimitiveabi	module field	2	0
+arrayprimitiveabi	plain method	1	0
+arrayprimitiveabi	unplaced	7	5
+arrayunboundedabi	Java member	1	0
+arrayunboundedabi	Scala 2 member	1	0
+arrayunboundedabi	module field	2	0
+arrayunboundedabi	plain method	1	0
+arrayunboundedabi	unplaced	7	5
+basic	Java member	1	0
+basic	Scala 2 member	3	0
+basic	constructor	1	0
+basic	default getter	2	1
+basic	module field	8	1
+basic	plain method	6	2
+basic	unplaced	3	1
+batchremove	Java member	1	0
+batchremove	module field	1	0
+batchremove	plain method	1	0
+batchremove	unplaced	3	1
+besideany	Java member	4	1
+besideany	Scala 2 member	9	0
+besideany	constructor	3	0
+besideany	module field	18	9
+besideany	plain method	13	9
+besideany	unplaced	19	17
+boundargumentorder	Java member	1	0
+boundargumentorder	Scala 2 member	2	0
+boundargumentorder	module field	5	0
+boundargumentorder	plain method	2	0
+boundargumentorder	unplaced	4	2
+boundederasure	Java member	6	4
+boundederasure	Scala 2 member	62	16
+boundederasure	constructor	15	1
+boundederasure	field	2	1
+boundederasure	module field	99	17
+boundederasure	plain method	56	4
+boundederasure	unplaced	97	94
+bounds	Java member	1	0
+bounds	Scala 2 member	1	0
+bounds	bridge	1	1
+bounds	module field	2	0
+bounds	plain method	2	0
+bounds	unplaced	11	8
+boundsinferred	Java member	2	0
+boundsinferred	Scala 2 member	2	0
+boundsinferred	module field	5	0
+boundsinferred	plain method	1	0
+boundsinferred	unplaced	5	2
+boundsinferred	value class extension	1	0
+boundslower	Java member	1	0
+boundslower	Scala 2 member	1	0
+boundslower	module field	3	0
+boundslower	plain method	3	0
+boundslower	unplaced	11	7
+boundspoly	Java member	2	0
+boundspoly	Scala 2 member	2	0
+boundspoly	module field	5	0
+boundspoly	plain method	1	0
+boundspoly	unplaced	5	2
+boundspoly	value class extension	1	0
+bridgeowner	Java member	1	0
+bridgeowner	Scala 2 member	2	1
+bridgeowner	constructor	2	0
+bridgeowner	module field	2	1
+bridgeowner	plain method	2	0
+bridgeowner	unplaced	5	1
+byname	Java member	2	1
+byname	Scala 2 member	2	0
+byname	bridge	1	1
+byname	field	1	1
+byname	module field	4	0
+byname	plain method	2	0
+byname	unplaced	15	13
+cal-20	Java member	1	0
+cal-20	module field	2	0
+cal-20	plain method	3	0
+cal-20	unplaced	4	1
+cal-22	Java member	1	0
+cal-22	constructor	1	0
+cal-22	module field	1	0
+cal-22	plain method	1	0
+cal-22	unplaced	6	1
+cal-22	value class extension	1	0
+cal-22-target	Java member	1	0
+cal-22-target	constructor	1	0
+cal-22-target	plain method	2	0
+cal-22-target	unplaced	6	1
+cal-26	Java member	3	0
+cal-26	inline accessor	3	2
+cal-26	plain method	3	0
+cal-26	unplaced	17	5
+cal-27	Java member	1	0
+cal-27	constructor	2	0
+cal-27	module field	3	0
+cal-27	plain method	5	1
+cal-27	unplaced	5	1
+cal-30	Java member	1	0
+cal-30	constructor	1	0
+cal-30	default getter	1	0
+cal-30	module field	1	0
+cal-30	unplaced	3	1
+cal-30-curried	Java member	1	0
+cal-30-curried	constructor	1	0
+cal-30-curried	default getter	1	0
+cal-30-curried	module field	1	0
+cal-30-curried	unplaced	3	1
+cal-31	Java member	1	0
+cal-31	default getter	2	0
+cal-31	plain method	4	0
+cal-31	unplaced	4	1
+cal-32	Java member	1	0
+cal-32	constructor	1	0
+cal-32	module field	1	0
+cal-32	plain method	2	0
+cal-32	unplaced	9	6
+cal-34	Java member	1	0
+cal-34	default getter	1	1
+cal-34	module field	2	0
+cal-34	unplaced	4	2
+cal-34	value class extension	1	0
+cal-35	unplaced	1	1
+cal-35-result	Java member	1	0
+cal-35-result	default getter	2	0
+cal-35-result	plain method	2	0
+cal-35-result	unplaced	4	1
+cal-36	Java member	1	0
+cal-36	constructor	1	0
+cal-36	plain method	1	1
+cal-36	unplaced	6	4
+cal-37	Java member	1	0
+cal-37	constructor	4	0
+cal-37	unplaced	6	1
+cal-39	Java member	1	0
+cal-39	constructor	3	0
+cal-39	unplaced	5	1
+cal-39-nested	Java member	3	0
+cal-39-nested	constructor	3	3
+cal-39-nested	plain method	3	0
+cal-39-nested	unplaced	20	10
+cal-40	unplaced	1	1
+cal-40-curried	Java member	1	0
+cal-40-curried	default getter	1	1
+cal-40-curried	plain method	1	0
+cal-40-curried	unplaced	3	1
+cal-49	Java member	3	0
+cal-49	default getter	6	4
+cal-49	module field	18	0
+cal-49	plain method	12	4
+cal-49	unplaced	22	10
+cal-50	Java member	1	0
+cal-50	module field	2	0
+cal-50	plain method	2	0
+cal-50	unplaced	4	1
+cal-50-collision	unplaced	1	1
+cal-50-results	Java member	3	0
+cal-50-results	module field	6	0
+cal-50-results	plain method	6	2
+cal-50-results	unplaced	20	8
+cal-70	Java member	2	0
+cal-70	field	2	1
+cal-70	plain method	1	1
+cal-70	unplaced	10	5
+calibration	Java member	6	0
+calibration	Scala 2 member	12	3
+calibration	constructor	3	0
+calibration	module field	9	3
+calibration	plain method	3	3
+calibration	unplaced	28	17
+captureorder	Java member	1	0
+captureorder	Scala 2 member	15	0
+captureorder	module field	3	0
+captureorder	unplaced	125	120
+caseapply	Java member	1	0
+caseapply	module field	4	2
+caseapply	plain method	4	2
+caseapply	unplaced	11	3
+caseapplyclauses	Java member	2	0
+caseapplyclauses	Scala 2 member	11	0
+caseapplyclauses	module field	19	1
+caseapplyclauses	plain method	19	1
+caseapplyclauses	unplaced	9	7
+caseapplyprimary	Java member	42	13
+caseapplyprimary	Scala 2 member	24	3
+caseapplyprimary	bridge	3	3
+caseapplyprimary	constructor	4	2
+caseapplyprimary	field	1	0
+caseapplyprimary	module field	44	13
+caseapplyprimary	plain method	22	17
+caseapplyprimary	unplaced	76	71
+caseapplyrefused	unplaced	1	1
+caseclass	Java member	2	1
+caseclass	Scala 2 member	9	7
+caseclass	default getter	3	2
+caseclass	module field	13	13
+caseclass	plain method	15	15
+caseclass	unplaced	19	16
+caseobject	Java member	5	4
+caseobject	Scala 2 member	8	2
+caseobject	module field	18	2
+caseobject	plain method	4	2
+caseobject	unplaced	17	12
+castarrays	Java member	2	0
+castarrays	Scala 2 member	3	0
+castarrays	field	4	0
+castarrays	module field	5	1
+castarrays	plain method	3	1
+castarrays	unplaced	12	8
+castfolds	Java member	5	3
+castfolds	Scala 2 member	16	3
+castfolds	constructor	5	0
+castfolds	field	23	1
+castfolds	module field	62	5
+castfolds	plain method	46	3
+castfolds	unplaced	43	40
+castinline	Java member	2	0
+castinline	Scala 2 member	4	0
+castinline	constructor	6	0
+castinline	field	3	0
+castinline	module field	5	1
+castinline	plain method	2	1
+castinline	unplaced	12	7
+chaininlineaccess	Java member	2	1
+chaininlineaccess	Scala 2 member	2	0
+chaininlineaccess	field	1	1
+chaininlineaccess	inline accessor	1	0
+chaininlineaccess	module field	2	0
+chaininlineaccess	unplaced	13	11
+chaininlineprivate	Java member	1	0
+chaininlineprivate	Scala 2 member	1	0
+chaininlineprivate	constructor	2	0
+chaininlineprivate	inline accessor	1	0
+chaininlineprivate	module field	1	0
+chaininlineprivate	unplaced	4	2
+chaininlinereexport	Java member	1	0
+chaininlinereexport	Scala 2 member	1	0
+chaininlinereexport	inline accessor	1	0
+chaininlinereexport	module field	2	0
+chaininlinereexport	unplaced	4	2
+classconstantchain	Java member	242	0
+classconstantchain	Scala 2 member	1	0
+classconstantchain	module field	3	1
+classconstantchain	plain method	2	1
+classconstantchain	unplaced	38883	241
+clonediamond	Java member	2	0
+clonediamond	Scala 2 member	2	0
+clonediamond	bridge	2	0
+clonediamond	module field	2	0
+clonediamond	plain method	1	0
+clonediamond	trait static helper	1	1
+clonediamond	unplaced	4	1
+cloneoverload	Java member	2	0
+cloneoverload	Scala 2 member	2	0
+cloneoverload	module field	2	0
+cloneoverload	plain method	1	0
+cloneoverload	trait static helper	1	1
+cloneoverload	unplaced	6	3
+clonespecialized	Java member	2	0
+clonespecialized	Scala 2 member	1	0
+clonespecialized	bridge	1	1
+clonespecialized	module field	1	0
+clonespecialized	plain method	1	0
+clonespecialized	unplaced	4	2
+clonewide	Java member	2	0
+clonewide	Scala 2 member	1	0
+clonewide	module field	1	0
+clonewide	unplaced	5	3
+collide	Java member	2	0
+collide	Scala 2 member	1	0
+collide	module field	4	1
+collide	plain method	3	1
+collide	unplaced	3	1
+companionderived	Java member	3	0
+companionderived	Scala 2 member	4	1
+companionderived	module field	7	3
+companionderived	plain method	4	2
+companionderived	unplaced	7	4
+companionmirror	Java member	3	1
+companionmirror	Scala 2 member	1	0
+companionmirror	module field	3	1
+companionmirror	plain method	2	1
+companionmirror	unplaced	5	3
+companionnoinits	Java member	3	0
+companionnoinits	Scala 2 member	1	0
+companionnoinits	module field	3	1
+companionnoinits	plain method	1	1
+companionnoinits	unplaced	12	2
+companionnoinitsread	Java member	3	0
+companionnoinitsread	Scala 2 member	1	0
+companionnoinitsread	module field	2	1
+companionnoinitsread	plain method	1	1
+companionnoinitsread	unplaced	9	2
+companionprivateequality	Java member	3	1
+companionprivateequality	Scala 2 member	1	0
+companionprivateequality	constructor	2	0
+companionprivateequality	inline accessor	1	1
+companionprivateequality	module field	3	2
+companionprivateequality	plain method	1	1
+companionprivateequality	unplaced	3	1
+companionprivatenamed	Java member	2	0
+companionprivatenamed	Scala 2 member	1	0
+companionprivatenamed	constructor	2	0
+companionprivatenamed	inline accessor	1	1
+companionprivatenamed	module field	3	2
+companionprivatenamed	plain method	1	1
+companionprivatenamed	unplaced	6	4
+companionproducts	Java member	2	0
+companionproducts	Scala 2 member	8	2
+companionproducts	bridge	2	2
+companionproducts	module field	5	2
+companionproducts	plain method	3	1
+companionproducts	unplaced	14	12
+companiontouch	Java member	2	0
+companiontouch	Scala 2 member	2	1
+companiontouch	module field	5	4
+companiontouch	plain method	3	2
+companiontouch	unplaced	4	2
+companionvalue	Java member	2	0
+companionvalue	Scala 2 member	4	0
+companionvalue	constructor	1	0
+companionvalue	module field	7	1
+companionvalue	plain method	5	4
+companionvalue	unplaced	4	2
+compoundlift	Java member	1	0
+compoundlift	Scala 2 member	8	1
+compoundlift	constructor	3	0
+compoundlift	inline accessor	6	0
+compoundlift	module field	21	1
+compoundlift	plain method	36	0
+compoundlift	unplaced	11	9
+compoundpaths	Java member	6	0
+compoundpaths	Scala 2 member	4	2
+compoundpaths	constructor	2	0
+compoundpaths	module field	29	2
+compoundpaths	plain method	91	0
+compoundpaths	unplaced	33	29
+concretesetter	Java member	3	0
+concretesetter	Scala 2 member	2	1
+concretesetter	constructor	2	0
+concretesetter	module field	13	1
+concretesetter	plain method	18	1
+concretesetter	trait static helper	1	0
+concretesetter	unplaced	10	6
+constant_chain	Java member	1	0
+constant_chain	Scala 2 member	2	0
+constant_chain	module field	2	0
+constant_chain	unplaced	5	3
+constantpickle	Java member	2	0
+constantpickle	Scala 2 member	5	0
+constantpickle	module field	7	1
+constantpickle	plain method	2	1
+constantpickle	unplaced	9	5
+constantproducts	Java member	1	0
+constantproducts	Scala 2 member	5	0
+constantproducts	constructor	1	0
+constantproducts	module field	6	0
+constantproducts	plain method	2	0
+constantproducts	unplaced	8	6
+constantreceivers	Java member	2	0
+constantreceivers	Scala 2 member	4	0
+constantreceivers	module field	9	1
+constantreceivers	plain method	7	1
+constantreceivers	unplaced	3	1
+contextresultbridge	Java member	1	0
+contextresultbridge	Scala 2 member	3	2
+contextresultbridge	constructor	1	0
+contextresultbridge	module field	2	1
+contextresultbridge	plain method	2	2
+contextresultbridge	unplaced	8	6
+copyextractors	Java member	2	1
+copyextractors	Scala 2 member	29	12
+copyextractors	bridge	1	1
+copyextractors	module field	17	6
+copyextractors	plain method	12	5
+copyextractors	unplaced	54	49
+ctoraccess	Java member	4	0
+ctoraccess	Scala 2 member	13	0
+ctoraccess	constructor	10	0
+ctoraccess	module field	17	2
+ctoraccess	plain method	18	3
+ctoraccess	unplaced	27	19
+ctoraccessrefused	unplaced	1	1
+ctordefaultclauses	Java member	1	0
+ctordefaultclauses	Scala 2 member	4	0
+ctordefaultclauses	constructor	3	0
+ctordefaultclauses	default getter	6	0
+ctordefaultclauses	module field	11	1
+ctordefaultclauses	plain method	5	1
+ctordefaultclauses	unplaced	5	3
+ctorgetterlocalnull	Java member	2	0
+ctorgetterlocalnull	Scala 2 member	1	0
+ctorgetterlocalnull	module field	3	1
+ctorgetterlocalnull	plain method	2	1
+ctorgetterlocalnull	unplaced	3	1
+ctororder	Java member	2	0
+ctororder	Scala 2 member	1	0
+ctororder	constructor	2	0
+ctororder	module field	2	1
+ctororder	plain method	1	1
+ctororder	unplaced	3	1
+custommirror	Java member	2	0
+custommirror	Scala 2 member	1	0
+custommirror	module field	4	1
+custommirror	plain method	2	1
+custommirror	unplaced	3	1
+declaredsignature	Java member	3	0
+declaredsignature	Scala 2 member	6	5
+declaredsignature	module field	10	6
+declaredsignature	plain method	4	1
+declaredsignature	unplaced	27	20
+deepnesting	Java member	2	0
+deepnesting	Scala 2 member	3	0
+deepnesting	module field	7	1
+deepnesting	plain method	4	1
+deepnesting	unplaced	6	4
+defaultgetterslocal	Java member	1	0
+defaultgetterslocal	Scala 2 member	4	0
+defaultgetterslocal	default getter	3	0
+defaultgetterslocal	module field	6	0
+defaultgetterslocal	plain method	5	0
+defaultgetterslocal	unplaced	18	16
+defaultgettersmember	Java member	1	0
+defaultgettersmember	Scala 2 member	4	0
+defaultgettersmember	default getter	3	0
+defaultgettersmember	module field	6	0
+defaultgettersmember	plain method	5	0
+defaultgettersmember	unplaced	18	16
+defaults	Java member	1	0
+defaults	Scala 2 member	4	0
+defaults	constructor	1	0
+defaults	default getter	6	0
+defaults	module field	7	0
+defaults	plain method	5	0
+defaults	unplaced	4	2
+defaultsgivenreceiver	Java member	2	0
+defaultsgivenreceiver	Scala 2 member	1	0
+defaultsgivenreceiver	default getter	1	0
+defaultsgivenreceiver	field	1	0
+defaultsgivenreceiver	module field	9	1
+defaultsgivenreceiver	plain method	7	1
+defaultsgivenreceiver	unplaced	3	1
+defaultsimpurereceiver	Java member	1	0
+defaultsimpurereceiver	module field	1	0
+defaultsimpurereceiver	plain method	1	0
+defaultsimpurereceiver	unplaced	3	1
+defaultsinline	Java member	2	0
+defaultsinline	Scala 2 member	3	0
+defaultsinline	default getter	5	0
+defaultsinline	module field	16	1
+defaultsinline	plain method	8	1
+defaultsinline	unplaced	6	4
+defaultsinlinecopy	Java member	2	0
+defaultsinlinecopy	Scala 2 member	1	0
+defaultsinlinecopy	module field	2	1
+defaultsinlinecopy	plain method	1	1
+defaultsinlinecopy	unplaced	4	2
+defaultslast	Java member	3	1
+defaultslast	Scala 2 member	7	0
+defaultslast	constructor	2	0
+defaultslast	default getter	5	0
+defaultslast	field	2	1
+defaultslast	module field	21	1
+defaultslast	plain method	12	1
+defaultslast	super accessor	1	0
+defaultslast	trait static helper	2	2
+defaultslast	unplaced	15	13
+defaultsplan	Java member	2	0
+defaultsplan	Scala 2 member	7	1
+defaultsplan	default getter	8	0
+defaultsplan	module field	34	2
+defaultsplan	plain method	19	1
+defaultsplan	unplaced	6	4
+defaultspurity	Java member	2	0
+defaultspurity	Scala 2 member	3	0
+defaultspurity	default getter	2	0
+defaultspurity	module field	11	1
+defaultspurity	plain method	3	1
+defaultspurity	unplaced	4	1
+denotmeet	Java member	4	0
+denotmeet	Scala 2 member	5	0
+denotmeet	constructor	8	0
+denotmeet	module field	6	1
+denotmeet	plain method	6	1
+denotmeet	unplaced	11	4
+denotpoly	Java member	2	0
+denotpoly	Scala 2 member	1	0
+denotpoly	constructor	1	0
+denotpoly	module field	2	1
+denotpoly	plain method	2	1
+denotpoly	unplaced	4	1
+depcross	Java member	1	0
+depcross	Scala 2 member	1	0
+depcross	module field	2	0
+depcross	plain method	1	0
+depcross	unplaced	8	5
+dependent	Java member	1	0
+dependent	Scala 2 member	1	0
+dependent	module field	5	0
+dependent	plain method	2	0
+dependent	unplaced	4	1
+depfn	Java member	1	0
+depfn	Scala 2 member	4	1
+depfn	module field	8	1
+depfn	plain method	4	0
+depfn	unplaced	12	10
+depinherited	Java member	1	0
+depinherited	Scala 2 member	2	0
+depinherited	bridge	1	1
+depinherited	constructor	1	0
+depinherited	module field	1	0
+depinherited	plain method	2	0
+depinherited	unplaced	18	11
+depnested	Java member	1	0
+depnested	Scala 2 member	3	0
+depnested	bridge	1	1
+depnested	module field	2	0
+depnested	plain method	2	0
+depnested	unplaced	15	9
+depparamonly	Java member	1	0
+depparamonly	Scala 2 member	1	0
+depparamonly	module field	2	0
+depparamonly	plain method	1	0
+depparamonly	unplaced	8	5
+depsameclause	Java member	1	0
+depsameclause	Scala 2 member	1	0
+depsameclause	module field	2	0
+depsameclause	plain method	1	0
+depsameclause	unplaced	8	5
+depsameparamonly	Java member	1	0
+depsameparamonly	Scala 2 member	1	0
+depsameparamonly	module field	2	0
+depsameparamonly	plain method	1	0
+depsameparamonly	unplaced	8	5
+deptypes	Java member	1	0
+deptypes	Scala 2 member	5	0
+deptypes	bridge	1	1
+deptypes	constructor	1	0
+deptypes	module field	4	0
+deptypes	plain method	4	0
+deptypes	unplaced	12	6
+derivedmirror	Java member	5	2
+derivedmirror	Scala 2 member	7	2
+derivedmirror	module field	12	3
+derivedmirror	plain method	8	1
+derivedmirror	unplaced	15	12
+diamond	Java member	1	0
+diamond	Scala 2 member	3	0
+diamond	module field	4	1
+diamond	plain method	3	2
+diamond	unplaced	9	6
+diamond2	Java member	2	1
+diamond2	Scala 2 member	2	0
+diamond2	constructor	1	0
+diamond2	field	1	0
+diamond2	module field	5	2
+diamond2	plain method	8	5
+diamond2	unplaced	7	5
+downstreammirror	Java member	3	1
+downstreammirror	Scala 2 member	1	0
+downstreammirror	module field	3	1
+downstreammirror	plain method	2	1
+downstreammirror	unplaced	6	4
+dupnames	Java member	3	0
+dupnames	Scala 2 member	1	0
+dupnames	module field	3	1
+dupnames	plain method	4	1
+dupnames	unplaced	11	6
+dynamic	Java member	2	0
+dynamic	Scala 2 member	14	7
+dynamic	constructor	2	0
+dynamic	module field	16	8
+dynamic	plain method	12	1
+dynamic	unplaced	24	22
+efabstract	Java member	2	0
+efabstract	Scala 2 member	1	0
+efabstract	module field	3	1
+efabstract	plain method	2	1
+efabstract	unplaced	4	2
+efabstractmember	Java member	1	0
+efabstractmember	Scala 2 member	1	0
+efabstractmember	default getter	1	0
+efabstractmember	module field	2	0
+efabstractmember	plain method	2	0
+efabstractmember	unplaced	4	2
+efcapturediamond	Java member	1	0
+efcapturediamond	Scala 2 member	1	0
+efcapturediamond	default getter	1	0
+efcapturediamond	module field	2	0
+efcapturediamond	plain method	2	0
+efcapturediamond	unplaced	4	2
+efcaptureone	Java member	1	0
+efcaptureone	Scala 2 member	1	0
+efcaptureone	default getter	1	0
+efcaptureone	module field	2	0
+efcaptureone	plain method	2	0
+efcaptureone	unplaced	4	2
+efcaptureoverloaded	Java member	1	0
+efcaptureoverloaded	Scala 2 member	2	0
+efcaptureoverloaded	default getter	1	0
+efcaptureoverloaded	module field	3	0
+efcaptureoverloaded	plain method	3	0
+efcaptureoverloaded	unplaced	5	3
+efcapturesecond	Java member	1	0
+efcapturesecond	Scala 2 member	1	0
+efcapturesecond	default getter	1	0
+efcapturesecond	module field	2	0
+efcapturesecond	plain method	2	0
+efcapturesecond	unplaced	4	2
+efcapturetwo	Java member	1	0
+efcapturetwo	Scala 2 member	1	0
+efcapturetwo	default getter	1	0
+efcapturetwo	module field	2	0
+efcapturetwo	plain method	2	0
+efcapturetwo	unplaced	4	2
+efcaptureval	Java member	1	0
+efcaptureval	Scala 2 member	1	0
+efcaptureval	default getter	1	0
+efcaptureval	module field	2	0
+efcaptureval	plain method	2	0
+efcaptureval	unplaced	4	2
+efdefaultonly	Java member	1	0
+efdefaultonly	Scala 2 member	1	0
+efdefaultonly	default getter	1	0
+efdefaultonly	module field	2	0
+efdefaultonly	plain method	2	0
+efdefaultonly	unplaced	4	2
+efextension	Java member	2	0
+efextension	Scala 2 member	1	0
+efextension	module field	3	1
+efextension	plain method	2	1
+efextension	unplaced	4	2
+efhandgetter	Java member	2	0
+efhandgetter	Scala 2 member	1	0
+efhandgetter	module field	3	1
+efhandgetter	plain method	2	1
+efhandgetter	unplaced	4	2
+efinherit	Java member	2	0
+efinherit	Scala 2 member	1	0
+efinherit	module field	3	1
+efinherit	plain method	2	1
+efinherit	unplaced	4	2
+eflpescape	Java member	1	0
+eflpescape	Scala 2 member	1	0
+eflpescape	module field	3	0
+eflpescape	plain method	2	0
+eflpescape	unplaced	4	2
+eflpescapeprior	Java member	2	0
+eflpescapeprior	Scala 2 member	1	0
+eflpescapeprior	default getter	1	0
+eflpescapeprior	module field	2	0
+eflpescapeprior	plain method	2	0
+eflpescapeprior	unplaced	7	3
+efltlocalbodyoverrideanonclause2	Java member	1	0
+efltlocalbodyoverrideanonclause2	Scala 2 member	1	0
+efltlocalbodyoverrideanonclause2	module field	2	0
+efltlocalbodyoverrideanonclause2	plain method	1	0
+efltlocalbodyoverrideanonclause2	unplaced	3	1
+efltlocalbodyoverrideanonfirst	Java member	1	0
+efltlocalbodyoverrideanonfirst	Scala 2 member	1	0
+efltlocalbodyoverrideanonfirst	module field	2	0
+efltlocalbodyoverrideanonfirst	plain method	1	0
+efltlocalbodyoverrideanonfirst	unplaced	3	1
+efltlocalbodyoverrideanonlast	Java member	1	0
+efltlocalbodyoverrideanonlast	Scala 2 member	1	0
+efltlocalbodyoverrideanonlast	module field	2	0
+efltlocalbodyoverrideanonlast	plain method	1	0
+efltlocalbodyoverrideanonlast	unplaced	3	1
+efltlocalbothoverrideanonclause2	Java member	1	0
+efltlocalbothoverrideanonclause2	Scala 2 member	1	0
+efltlocalbothoverrideanonclause2	module field	2	0
+efltlocalbothoverrideanonclause2	plain method	1	0
+efltlocalbothoverrideanonclause2	unplaced	3	1
+efltlocalbothoverrideanonfirst	Java member	1	0
+efltlocalbothoverrideanonfirst	Scala 2 member	1	0
+efltlocalbothoverrideanonfirst	module field	2	0
+efltlocalbothoverrideanonfirst	plain method	1	0
+efltlocalbothoverrideanonfirst	unplaced	3	1
+efltlocalbothoverrideanonlast	Java member	1	0
+efltlocalbothoverrideanonlast	Scala 2 member	1	0
+efltlocalbothoverrideanonlast	module field	2	0
+efltlocalbothoverrideanonlast	plain method	1	0
+efltlocalbothoverrideanonlast	unplaced	3	1
+eflxescapebodyleft	Java member	2	0
+eflxescapebodyleft	Scala 2 member	1	0
+eflxescapebodyleft	default getter	1	0
+eflxescapebodyleft	module field	2	0
+eflxescapebodyleft	plain method	2	0
+eflxescapebodyleft	unplaced	7	3
+eflxescapebothleft	Java member	2	0
+eflxescapebothleft	Scala 2 member	1	0
+eflxescapebothleft	default getter	1	0
+eflxescapebothleft	module field	2	0
+eflxescapebothleft	plain method	2	0
+eflxescapebothleft	unplaced	7	3
+eflxescapedefaultleft	Java member	2	0
+eflxescapedefaultleft	Scala 2 member	1	0
+eflxescapedefaultleft	default getter	1	0
+eflxescapedefaultleft	module field	2	0
+eflxescapedefaultleft	plain method	2	0
+eflxescapedefaultleft	unplaced	7	3
+eflxiobjanon	Java member	1	0
+eflxiobjanon	Scala 2 member	1	0
+eflxiobjanon	module field	2	0
+eflxiobjanon	plain method	1	0
+eflxiobjanon	unplaced	4	2
+eflxiobjbothleft	Java member	1	0
+eflxiobjbothleft	Scala 2 member	1	0
+eflxiobjbothleft	module field	2	0
+eflxiobjbothleft	plain method	1	0
+eflxiobjbothleft	unplaced	4	2
+eflxiobjbothsuper	Java member	1	0
+eflxiobjbothsuper	Scala 2 member	1	0
+eflxiobjbothsuper	module field	2	0
+eflxiobjbothsuper	plain method	1	0
+eflxiobjbothsuper	unplaced	4	2
+eflxiobjbothwritten	Java member	1	0
+eflxiobjbothwritten	Scala 2 member	1	0
+eflxiobjbothwritten	module field	2	0
+eflxiobjbothwritten	plain method	1	0
+eflxiobjbothwritten	unplaced	4	2
+eflxiobjclause	Java member	1	0
+eflxiobjclause	Scala 2 member	1	0
+eflxiobjclause	module field	2	0
+eflxiobjclause	plain method	1	0
+eflxiobjclause	unplaced	4	2
+eflxiobjdefaultleft	Java member	1	0
+eflxiobjdefaultleft	Scala 2 member	1	0
+eflxiobjdefaultleft	module field	2	0
+eflxiobjdefaultleft	plain method	1	0
+eflxiobjdefaultleft	unplaced	4	2
+eflxiobjdefaultsuper	Java member	1	0
+eflxiobjdefaultsuper	Scala 2 member	1	0
+eflxiobjdefaultsuper	module field	2	0
+eflxiobjdefaultsuper	plain method	1	0
+eflxiobjdefaultsuper	unplaced	4	2
+eflxiobjdefaultwritten	Java member	1	0
+eflxiobjdefaultwritten	Scala 2 member	1	0
+eflxiobjdefaultwritten	module field	2	0
+eflxiobjdefaultwritten	plain method	1	0
+eflxiobjdefaultwritten	unplaced	4	2
+efnestedinit	Java member	1	0
+efnestedinit	Scala 2 member	1	0
+efnestedinit	default getter	1	0
+efnestedinit	module field	2	0
+efnestedinit	plain method	2	0
+efnestedinit	unplaced	4	2
+efnestedlazy	Java member	1	0
+efnestedlazy	Scala 2 member	1	0
+efnestedlazy	default getter	1	0
+efnestedlazy	module field	2	0
+efnestedlazy	plain method	2	0
+efnestedlazy	unplaced	4	2
+efnestedmethod	Java member	1	0
+efnestedmethod	Scala 2 member	1	0
+efnestedmethod	default getter	1	0
+efnestedmethod	module field	2	0
+efnestedmethod	plain method	2	0
+efnestedmethod	unplaced	4	2
+efnestedobject	Java member	1	0
+efnestedobject	Scala 2 member	1	0
+efnestedobject	default getter	1	0
+efnestedobject	module field	2	0
+efnestedobject	plain method	2	0
+efnestedobject	unplaced	4	2
+efnestedone	Java member	1	0
+efnestedone	Scala 2 member	1	0
+efnestedone	default getter	1	0
+efnestedone	module field	2	0
+efnestedone	plain method	2	0
+efnestedone	unplaced	4	2
+efnestedtwo	Java member	1	0
+efnestedtwo	Scala 2 member	1	0
+efnestedtwo	default getter	1	0
+efnestedtwo	module field	2	0
+efnestedtwo	plain method	2	0
+efnestedtwo	unplaced	4	2
+efoperator	Java member	1	0
+efoperator	Scala 2 member	1	0
+efoperator	default getter	1	0
+efoperator	module field	2	0
+efoperator	plain method	2	0
+efoperator	unplaced	4	2
+efouterscope	Java member	2	0
+efouterscope	Scala 2 member	2	0
+efouterscope	default getter	2	0
+efouterscope	module field	5	1
+efouterscope	plain method	5	1
+efouterscope	unplaced	5	3
+efoverloaded	Java member	1	0
+efoverloaded	Scala 2 member	1	0
+efoverloaded	default getter	1	0
+efoverloaded	module field	2	0
+efoverloaded	plain method	2	0
+efoverloaded	unplaced	4	2
+efoverridelocalclass	Java member	1	0
+efoverridelocalclass	Scala 2 member	1	0
+efoverridelocalclass	default getter	1	0
+efoverridelocalclass	module field	2	0
+efoverridelocalclass	plain method	2	0
+efoverridelocalclass	unplaced	4	2
+efpanon	Java member	2	0
+efpanon	Scala 2 member	1	0
+efpanon	default getter	1	0
+efpanon	module field	3	1
+efpanon	plain method	3	1
+efpanon	unplaced	4	2
+efparentonly	Java member	1	0
+efparentonly	Scala 2 member	1	0
+efparentonly	default getter	1	0
+efparentonly	module field	2	0
+efparentonly	plain method	2	0
+efparentonly	unplaced	4	2
+efpbind	Java member	2	0
+efpbind	Scala 2 member	1	0
+efpbind	module field	3	1
+efpbind	plain method	2	1
+efpbind	unplaced	4	2
+efpblock	Java member	2	0
+efpblock	Scala 2 member	1	0
+efpblock	module field	3	1
+efpblock	plain method	2	1
+efpblock	unplaced	4	2
+efpbyname	Java member	2	0
+efpbyname	Scala 2 member	1	0
+efpbyname	module field	3	1
+efpbyname	plain method	2	1
+efpbyname	unplaced	4	2
+efpclassown	Java member	2	0
+efpclassown	Scala 2 member	1	0
+efpclassown	default getter	1	0
+efpclassown	module field	3	1
+efpclassown	plain method	3	1
+efpclassown	unplaced	4	2
+efpcontextual	Java member	2	0
+efpcontextual	Scala 2 member	1	0
+efpcontextual	module field	3	1
+efpcontextual	plain method	2	1
+efpcontextual	unplaced	4	2
+efpcopy	Java member	2	0
+efpcopy	Scala 2 member	1	0
+efpcopy	module field	3	1
+efpcopy	plain method	2	1
+efpcopy	unplaced	4	2
+efpctor	Java member	2	0
+efpctor	Scala 2 member	1	0
+efpctor	module field	3	1
+efpctor	plain method	2	1
+efpctor	unplaced	4	2
+efpctorprior	Java member	2	0
+efpctorprior	Scala 2 member	1	0
+efpctorprior	module field	3	1
+efpctorprior	plain method	2	1
+efpctorprior	unplaced	4	2
+efpextension	Java member	2	0
+efpextension	Scala 2 member	1	0
+efpextension	module field	3	1
+efpextension	plain method	2	1
+efpextension	unplaced	4	2
+efpextoverride	Java member	2	0
+efpextoverride	Scala 2 member	1	0
+efpextoverride	default getter	1	0
+efpextoverride	module field	3	1
+efpextoverride	plain method	3	1
+efpextoverride	unplaced	4	2
+efpinherited	Java member	2	0
+efpinherited	Scala 2 member	1	0
+efpinherited	module field	3	1
+efpinherited	plain method	2	1
+efpinherited	unplaced	4	2
+efpinline	unplaced	1	1
+efpnarrow	Java member	2	0
+efpnarrow	Scala 2 member	1	0
+efpnarrow	module field	3	1
+efpnarrow	plain method	2	1
+efpnarrow	unplaced	3	1
+efpnone	Java member	2	0
+efpnone	Scala 2 member	1	0
+efpnone	default getter	1	0
+efpnone	module field	3	1
+efpnone	plain method	3	1
+efpnone	unplaced	4	2
+efpobj	Java member	2	0
+efpobj	Scala 2 member	1	0
+efpobj	module field	3	1
+efpobj	plain method	2	1
+efpobj	unplaced	4	2
+efpouter	Java member	2	0
+efpouter	Scala 2 member	1	0
+efpouter	module field	3	1
+efpouter	plain method	2	1
+efpouter	unplaced	4	2
+efpoverloaded	Java member	2	0
+efpoverloaded	Scala 2 member	1	0
+efpoverloaded	module field	3	1
+efpoverloaded	plain method	2	1
+efpoverloaded	unplaced	4	2
+efpoverloadescape	Java member	2	0
+efpoverloadescape	Scala 2 member	1	0
+efpoverloadescape	default getter	1	0
+efpoverloadescape	module field	3	1
+efpoverloadescape	plain method	3	1
+efpoverloadescape	unplaced	4	2
+efpown	Java member	2	0
+efpown	Scala 2 member	1	0
+efpown	default getter	1	0
+efpown	module field	3	1
+efpown	plain method	3	1
+efpown	unplaced	4	2
+efppoly	Java member	2	0
+efppoly	Scala 2 member	1	0
+efppoly	module field	3	1
+efppoly	plain method	2	1
+efppoly	unplaced	3	1
+efppriorbyname	Java member	2	0
+efppriorbyname	Scala 2 member	1	0
+efppriorbyname	module field	3	1
+efppriorbyname	plain method	2	1
+efppriorbyname	unplaced	4	2
+efpsameclause	Java member	2	0
+efpsameclause	Scala 2 member	1	0
+efpsameclause	module field	3	1
+efpsameclause	plain method	2	1
+efpsameclause	unplaced	4	2
+efpself	Java member	2	0
+efpself	Scala 2 member	1	0
+efpself	module field	3	1
+efpself	plain method	2	1
+efpself	unplaced	4	2
+efpthreads	Java member	10	0
+efpthreads	Scala 2 member	1	0
+efpthreads	default getter	8	0
+efpthreads	module field	10	1
+efpthreads	plain method	17	1
+efpthreads	unplaced	28	10
+efpure	Java member	1	0
+efpure	Scala 2 member	1	0
+efpure	default getter	1	0
+efpure	module field	2	0
+efpure	plain method	2	0
+efpure	unplaced	4	2
+efsecondtrait	Java member	1	0
+efsecondtrait	Scala 2 member	1	0
+efsecondtrait	default getter	1	0
+efsecondtrait	module field	2	0
+efsecondtrait	plain method	2	0
+efsecondtrait	unplaced	4	2
+efspelledgetter	Java member	1	0
+efspelledgetter	Scala 2 member	2	0
+efspelledgetter	default getter	1	0
+efspelledgetter	module field	3	0
+efspelledgetter	plain method	3	0
+efspelledgetter	unplaced	5	3
+elidedinit	Java member	2	0
+elidedinit	Scala 2 member	1	0
+elidedinit	module field	3	1
+elidedinit	plain method	2	1
+elidedinit	unplaced	4	2
+elidedmethod	Java member	2	0
+elidedmethod	Scala 2 member	1	0
+elidedmethod	module field	3	1
+elidedmethod	plain method	2	1
+elidedmethod	unplaced	4	2
+elidedparent	Java member	2	0
+elidedparent	Scala 2 member	1	0
+elidedparent	constructor	1	0
+elidedparent	module field	2	1
+elidedparent	plain method	2	1
+elidedparent	unplaced	4	2
+elidedstmt	Java member	2	0
+elidedstmt	Scala 2 member	1	0
+elidedstmt	constructor	1	0
+elidedstmt	module field	2	1
+elidedstmt	plain method	2	1
+elidedstmt	unplaced	4	2
+elidedunused	Java member	2	0
+elidedunused	Scala 2 member	1	0
+elidedunused	module field	3	1
+elidedunused	plain method	2	1
+elidedunused	unplaced	4	2
+elseunit	Java member	4	1
+elseunit	Scala 2 member	6	0
+elseunit	field	1	0
+elseunit	module field	14	1
+elseunit	plain method	9	1
+elseunit	unplaced	7	3
+encoded	Java member	1	0
+encoded	constructor	2	0
+encoded	module field	1	0
+encoded	plain method	3	0
+encoded	unplaced	7	1
+enum	Java member	5	4
+enum	Scala 2 member	9	0
+enum	field	5	0
+enum	module field	12	2
+enum	plain method	7	4
+enum	unplaced	17	12
+enum	value class extension	1	0
+enum_mixed	Java member	3	0
+enum_mixed	Scala 2 member	8	0
+enum_mixed	field	8	0
+enum_mixed	module field	8	0
+enum_mixed	plain method	6	3
+enum_mixed	unplaced	8	6
+enumcasecompanion	Java member	3	1
+enumcasecompanion	Scala 2 member	13	7
+enumcasecompanion	constructor	1	0
+enumcasecompanion	default getter	1	0
+enumcasecompanion	module field	21	10
+enumcasecompanion	plain method	16	8
+enumcasecompanion	unplaced	23	21
+enumcasedefaults	Java member	1	0
+enumcasedefaults	Scala 2 member	2	0
+enumcasedefaults	default getter	2	0
+enumcasedefaults	module field	6	2
+enumcasedefaults	plain method	2	2
+enumcasedefaults	unplaced	3	1
+enumcompanionbody	Java member	1	0
+enumcompanionbody	Scala 2 member	2	0
+enumcompanionbody	field	1	0
+enumcompanionbody	module field	3	0
+enumcompanionbody	plain method	1	0
+enumcompanionbody	unplaced	3	1
+enumcompanionfirst	Java member	3	0
+enumcompanionfirst	Scala 2 member	9	2
+enumcompanionfirst	field	3	0
+enumcompanionfirst	module field	13	3
+enumcompanionfirst	plain method	4	3
+enumcompanionfirst	unplaced	10	6
+enumforwardcase	Java member	5	2
+enumforwardcase	Scala 2 member	6	0
+enumforwardcase	field	5	0
+enumforwardcase	module field	9	3
+enumforwardcase	plain method	6	5
+enumforwardcase	unplaced	11	4
+enumlookupvalue	Java member	1	0
+enumlookupvalue	Scala 2 member	23	6
+enumlookupvalue	bridge	2	2
+enumlookupvalue	module field	18	4
+enumlookupvalue	plain method	4	0
+enumlookupvalue	unplaced	30	28
+enumnamedlift	Java member	3	0
+enumnamedlift	Scala 2 member	12	4
+enumnamedlift	default getter	3	1
+enumnamedlift	field	4	0
+enumnamedlift	module field	28	12
+enumnamedlift	plain method	13	7
+enumnamedlift	unplaced	26	17
+enumorder	Java member	2	0
+enumorder	Scala 2 member	7	1
+enumorder	field	4	0
+enumorder	module field	11	4
+enumorder	plain method	9	7
+enumorder	unplaced	14	12
+enumordinalfirst	Java member	3	0
+enumordinalfirst	Scala 2 member	8	2
+enumordinalfirst	field	2	0
+enumordinalfirst	module field	12	3
+enumordinalfirst	plain method	4	3
+enumordinalfirst	unplaced	12	6
+enumproducts	Java member	1	0
+enumproducts	Scala 2 member	8	0
+enumproducts	field	4	0
+enumproducts	module field	12	0
+enumproducts	plain method	7	0
+enumproducts	unplaced	6	3
+enumsummirror	Java member	3	0
+enumsummirror	Scala 2 member	3	1
+enumsummirror	module field	6	2
+enumsummirror	plain method	1	1
+enumsummirror	unplaced	7	4
+equalsalias	Java member	3	2
+equalsalias	Scala 2 member	2	0
+equalsalias	constructor	4	0
+equalsalias	module field	6	4
+equalsalias	plain method	4	4
+equalsalias	unplaced	7	5
+equalsorder	Java member	5	4
+equalsorder	Scala 2 member	4	0
+equalsorder	constructor	12	0
+equalsorder	module field	12	8
+equalsorder	plain method	8	8
+equalsorder	unplaced	11	9
+erasedcallee	Java member	2	0
+erasedcallee	Scala 2 member	4	2
+erasedcallee	module field	7	3
+erasedcallee	plain method	3	1
+erasedcallee	unplaced	12	10
+erasureabi	Java member	5	3
+erasureabi	Scala 2 member	30	4
+erasureabi	constructor	12	0
+erasureabi	module field	31	5
+erasureabi	plain method	33	1
+erasureabi	unplaced	31	29
+erasurearity23	Java member	3	0
+erasurearity23	Scala 2 member	9	0
+erasurearity23	constructor	3	0
+erasurearity23	module field	9	0
+erasurearity23	plain method	9	4
+erasurearity23	unplaced	30	22
+erasurebottomglb	Java member	1	0
+erasurebottomglb	Scala 2 member	2	0
+erasurebottomglb	constructor	1	0
+erasurebottomglb	module field	2	0
+erasurebottomglb	plain method	2	0
+erasurebottomglb	unplaced	5	3
+erasureerasedformal	Java member	1	0
+erasureerasedformal	Scala 2 member	1	0
+erasureerasedformal	constructor	1	0
+erasureerasedformal	module field	1	0
+erasureerasedformal	plain method	1	1
+erasureerasedformal	unplaced	6	4
+erasurelubbases	Java member	1	0
+erasurelubbases	Scala 2 member	2	0
+erasurelubbases	constructor	3	0
+erasurelubbases	module field	2	0
+erasurelubbases	plain method	2	0
+erasurelubbases	unplaced	5	3
+erasurenarrowconstant	Java member	1	0
+erasurenarrowconstant	Scala 2 member	2	0
+erasurenarrowconstant	constructor	1	0
+erasurenarrowconstant	module field	2	0
+erasurenarrowconstant	plain method	2	2
+erasurenarrowconstant	unplaced	5	3
+erasureoverride	Java member	3	0
+erasureoverride	Scala 2 member	13	5
+erasureoverride	constructor	3	0
+erasureoverride	module field	10	6
+erasureoverride	plain method	7	1
+erasureoverride	unplaced	18	13
+erasureprefixbound	Java member	6	0
+erasureprefixbound	Scala 2 member	6	0
+erasureprefixbound	constructor	3	0
+erasureprefixbound	module field	6	0
+erasureprefixbound	plain method	6	2
+erasureprefixbound	unplaced	25	14
+erasureprimitivebound	Java member	1	0
+erasureprimitivebound	Scala 2 member	1	0
+erasureprimitivebound	constructor	1	0
+erasureprimitivebound	module field	1	0
+erasureprimitivebound	plain method	1	0
+erasureprimitivebound	unplaced	7	5
+erasurepure	Java member	1	0
+erasurepure	Scala 2 member	2	0
+erasurepure	constructor	1	0
+erasurepure	module field	2	0
+erasurepure	plain method	2	0
+erasurepure	unplaced	5	3
+expandanon	Java member	2	0
+expandanon	Scala 2 member	2	0
+expandanon	module field	5	1
+expandanon	plain method	3	1
+expandanon	unplaced	3	1
+expansionsingletonmember	Java member	2	0
+expansionsingletonmember	constructor	1	0
+expansionsingletonmember	plain method	2	0
+expansionsingletonmember	unplaced	10	6
+export	Java member	1	0
+export	Scala 2 member	2	0
+export	constructor	2	0
+export	module field	4	0
+export	plain method	5	0
+export	unplaced	3	1
+export_given_module_reference	Java member	2	0
+export_given_module_reference	Scala 2 member	1	0
+export_given_module_reference	module field	3	1
+export_given_module_reference	plain method	3	1
+export_given_module_reference	unplaced	3	1
+exportbesideimport	Java member	2	0
+exportbesideimport	Scala 2 member	1	0
+exportbesideimport	module field	1	0
+exportbesideimport	plain method	1	0
+exportbesideimport	unplaced	12	8
+exportcompanionapply	Java member	1	0
+exportcompanionapply	Scala 2 member	1	0
+exportcompanionapply	default getter	3	0
+exportcompanionapply	module field	6	5
+exportcompanionapply	plain method	9	7
+exportcompanionapply	unplaced	7	5
+exportcoreprelude	Java member	11	3
+exportcoreprelude	Scala 2 member	4	1
+exportcoreprelude	bridge	1	0
+exportcoreprelude	module field	4	2
+exportcoreprelude	plain method	1	1
+exportcoreprelude	unplaced	38	22
+exportdependent	Java member	2	0
+exportdependent	Scala 2 member	4	0
+exportdependent	constructor	4	0
+exportdependent	module field	9	1
+exportdependent	plain method	5	1
+exportdependent	unplaced	7	3
+exportedinnerobject	Java member	2	0
+exportedinnerobject	Scala 2 member	2	1
+exportedinnerobject	module field	2	1
+exportedinnerobject	plain method	7	0
+exportedinnerobject	unplaced	16	14
+exportflags	Java member	3	0
+exportflags	Scala 2 member	4	0
+exportflags	bridge	2	2
+exportflags	constructor	3	0
+exportflags	module field	8	1
+exportflags	plain method	6	1
+exportflags	unplaced	14	11
+exportgeneric	Java member	1	0
+exportgeneric	module field	3	0
+exportgeneric	plain method	3	0
+exportgeneric	unplaced	8	2
+exportgiven	Java member	23	0
+exportgiven	Scala 2 member	6	4
+exportgiven	array member	1	0
+exportgiven	bridge	2	1
+exportgiven	constructor	1	0
+exportgiven	default getter	4	4
+exportgiven	module field	27	13
+exportgiven	plain method	19	7
+exportgiven	unplaced	63	49
+exportgivenobject	Java member	2	0
+exportgivenobject	Scala 2 member	1	0
+exportgivenobject	module field	3	1
+exportgivenobject	plain method	3	1
+exportgivenobject	unplaced	4	2
+exportgivenonly	Java member	2	0
+exportgivenonly	Scala 2 member	1	0
+exportgivenonly	module field	3	1
+exportgivenonly	plain method	3	1
+exportgivenonly	unplaced	3	1
+exportgivenrename	Java member	2	0
+exportgivenrename	Scala 2 member	1	0
+exportgivenrename	module field	3	1
+exportgivenrename	plain method	3	1
+exportgivenrename	unplaced	3	1
+exportinherit	Java member	5	0
+exportinherit	Scala 2 member	1	0
+exportinherit	module field	2	1
+exportinherit	plain method	2	1
+exportinherit	unplaced	23	14
+exportinheritedbound	Java member	2	0
+exportinheritedbound	Scala 2 member	1	0
+exportinheritedbound	constructor	1	0
+exportinheritedbound	module field	3	1
+exportinheritedbound	plain method	2	1
+exportinheritedbound	unplaced	3	1
+exportinheritedclass	Java member	2	0
+exportinheritedclass	Scala 2 member	1	0
+exportinheritedclass	constructor	1	0
+exportinheritedclass	module field	3	1
+exportinheritedclass	plain method	2	1
+exportinheritedclass	unplaced	3	1
+exportinline	Java member	2	0
+exportinline	Scala 2 member	3	0
+exportinline	module field	4	1
+exportinline	plain method	1	1
+exportinline	unplaced	5	3
+exportinlinecls	Java member	5	2
+exportinlinecls	Scala 2 member	8	0
+exportinlinecls	module field	13	1
+exportinlinecls	plain method	9	1
+exportinlinecls	unplaced	14	12
+exportinlinedefaults	Java member	2	0
+exportinlinedefaults	Scala 2 member	3	0
+exportinlinedefaults	module field	6	1
+exportinlinedefaults	plain method	5	1
+exportinlinedefaults	unplaced	6	4
+exportinlineexex	Java member	5	2
+exportinlineexex	Scala 2 member	9	0
+exportinlineexex	module field	15	1
+exportinlineexex	plain method	10	1
+exportinlineexex	unplaced	15	13
+exportinlineren	Java member	5	2
+exportinlineren	Scala 2 member	9	0
+exportinlineren	module field	15	1
+exportinlineren	plain method	10	1
+exportinlineren	unplaced	15	13
+exportinlinesel	Java member	5	2
+exportinlinesel	Scala 2 member	9	0
+exportinlinesel	module field	15	1
+exportinlinesel	plain method	10	1
+exportinlinesel	unplaced	15	13
+exportinlinestar	Java member	5	2
+exportinlinestar	Scala 2 member	9	0
+exportinlinestar	module field	15	1
+exportinlinestar	plain method	10	1
+exportinlinestar	unplaced	15	13
+exportinlinevalue	Java member	3	0
+exportinlinevalue	Scala 2 member	3	0
+exportinlinevalue	constructor	2	0
+exportinlinevalue	module field	4	1
+exportinlinevalue	plain method	1	1
+exportinlinevalue	unplaced	6	4
+exportorder	Java member	2	0
+exportorder	Scala 2 member	2	0
+exportorder	constructor	4	0
+exportorder	module field	4	1
+exportorder	plain method	6	1
+exportorder	unplaced	5	3
+exportoverdefault	Java member	2	0
+exportoverdefault	Scala 2 member	2	0
+exportoverdefault	default getter	1	0
+exportoverdefault	module field	6	1
+exportoverdefault	plain method	3	1
+exportoverdefault	unplaced	4	2
+exportpackagealias	Java member	25	2
+exportpackagealias	Scala 2 member	1	0
+exportpackagealias	constructor	2	0
+exportpackagealias	module field	15	0
+exportpackagealias	plain method	6	0
+exportpackagealias	unplaced	31	20
+exportpkg	Java member	2	1
+exportpkg	Scala 2 member	1	1
+exportpkg	module field	6	1
+exportpkg	plain method	7	0
+exportpkg	unplaced	19	7
+exportprelude	Java member	3	0
+exportprelude	Scala 2 member	1	0
+exportprelude	module field	4	1
+exportprelude	plain method	3	1
+exportprelude	unplaced	8	3
+exportrelay	Java member	22	0
+exportrelay	Scala 2 member	5	2
+exportrelay	array member	1	0
+exportrelay	bridge	2	1
+exportrelay	constructor	1	0
+exportrelay	module field	11	2
+exportrelay	plain method	3	1
+exportrelay	unplaced	67	55
+exportrelaycase	Java member	2	0
+exportrelaycase	Scala 2 member	2	1
+exportrelaycase	constructor	1	1
+exportrelaycase	module field	5	4
+exportrelaycase	plain method	5	3
+exportrelaycase	unplaced	4	2
+exportrelayrename	Java member	3	0
+exportrelayrename	Scala 2 member	2	0
+exportrelayrename	module field	5	1
+exportrelayrename	plain method	3	1
+exportrelayrename	unplaced	9	4
+exporttarget	Java member	3	0
+exporttarget	Scala 2 member	6	0
+exporttarget	default getter	2	0
+exporttarget	module field	15	1
+exporttarget	plain method	7	1
+exporttarget	unplaced	14	8
+exporttoplevelvalue	Java member	2	0
+exporttoplevelvalue	Scala 2 member	3	1
+exporttoplevelvalue	constructor	1	0
+exporttoplevelvalue	module field	7	2
+exporttoplevelvalue	plain method	6	1
+exporttoplevelvalue	unplaced	7	5
+exporttransparentdefault	Java member	2	0
+exporttransparentdefault	Scala 2 member	4	0
+exporttransparentdefault	module field	9	1
+exporttransparentdefault	plain method	7	1
+exporttransparentdefault	unplaced	7	5
+exporttypes	Java member	1	0
+exporttypes	Scala 2 member	1	1
+exporttypes	constructor	1	0
+exporttypes	module field	1	1
+exporttypes	unplaced	12	6
+exportwild	Java member	1	0
+exportwild	module field	5	0
+exportwild	plain method	5	0
+exportwild	unplaced	5	1
+extension	Java member	2	0
+extension	Scala 2 member	8	3
+extension	module field	10	1
+extension	plain method	4	0
+extension	unplaced	13	11
+extensionoverload	Java member	3	0
+extensionoverload	Scala 2 member	4	1
+extensionoverload	module field	8	5
+extensionoverload	plain method	6	4
+extensionoverload	unplaced	17	11
+extractorclash	Java member	1	0
+extractorclash	Scala 2 member	10	8
+extractorclash	module field	12	9
+extractorclash	plain method	10	8
+extractorclash	unplaced	31	27
+filemoduleidentity	Java member	3	0
+filemoduleidentity	Scala 2 member	1	0
+filemoduleidentity	module field	2	1
+filemoduleidentity	plain method	1	1
+filemoduleidentity	unplaced	7	4
+forwardersingleton	Java member	3	0
+forwardersingleton	Scala 2 member	5	2
+forwardersingleton	module field	7	3
+forwardersingleton	plain method	2	1
+forwardersingleton	unplaced	15	8
+fpcaseobjectdefaults	Java member	1	0
+fpcaseobjectdefaults	Scala 2 member	1	0
+fpcaseobjectdefaults	module field	2	0
+fpcaseobjectdefaults	plain method	1	0
+fpcaseobjectdefaults	unplaced	4	2
+fpcaseobjectgeneric	Java member	1	0
+fpcaseobjectgeneric	Scala 2 member	1	0
+fpcaseobjectgeneric	module field	2	0
+fpcaseobjectgeneric	plain method	1	0
+fpcaseobjectgeneric	unplaced	4	2
+fpcaseobjectnoparams	Java member	1	0
+fpcaseobjectnoparams	Scala 2 member	1	0
+fpcaseobjectnoparams	module field	2	0
+fpcaseobjectnoparams	plain method	1	0
+fpcaseobjectnoparams	unplaced	4	2
+fpclassdefaults	Java member	1	0
+fpclassdefaults	Scala 2 member	2	0
+fpclassdefaults	constructor	1	0
+fpclassdefaults	module field	2	0
+fpclassdefaults	plain method	2	1
+fpclassdefaults	unplaced	7	5
+fpclassgeneric	Java member	1	0
+fpclassgeneric	Scala 2 member	2	0
+fpclassgeneric	constructor	1	0
+fpclassgeneric	module field	2	0
+fpclassgeneric	plain method	2	1
+fpclassgeneric	unplaced	7	5
+fpclassnoparams	Java member	1	0
+fpclassnoparams	Scala 2 member	2	0
+fpclassnoparams	constructor	1	0
+fpclassnoparams	module field	2	0
+fpclassnoparams	plain method	2	1
+fpclassnoparams	unplaced	7	5
+fpctorforms	Java member	1	0
+fpctorforms	Scala 2 member	8	5
+fpctorforms	constructor	5	0
+fpctorforms	module field	5	1
+fpctorforms	plain method	7	1
+fpctorforms	unplaced	15	13
+fpgenericdefaultparents	Java member	1	0
+fpgenericdefaultparents	Scala 2 member	6	0
+fpgenericdefaultparents	constructor	3	0
+fpgenericdefaultparents	module field	8	0
+fpgenericdefaultparents	plain method	6	1
+fpgenericdefaultparents	unplaced	11	9
+fpgivenclassdefaults	Java member	1	0
+fpgivenclassdefaults	Scala 2 member	1	0
+fpgivenclassdefaults	module field	3	0
+fpgivenclassdefaults	plain method	3	0
+fpgivenclassdefaults	unplaced	4	2
+fpgivenclassgeneric	Java member	1	0
+fpgivenclassgeneric	Scala 2 member	1	0
+fpgivenclassgeneric	module field	3	0
+fpgivenclassgeneric	plain method	3	0
+fpgivenclassgeneric	unplaced	4	2
+fpgivenclassnoparams	Java member	1	0
+fpgivenclassnoparams	Scala 2 member	1	0
+fpgivenclassnoparams	module field	3	0
+fpgivenclassnoparams	plain method	3	0
+fpgivenclassnoparams	unplaced	4	2
+fpgivenobjectdefaults	Java member	1	0
+fpgivenobjectdefaults	Scala 2 member	1	0
+fpgivenobjectdefaults	module field	2	0
+fpgivenobjectdefaults	plain method	1	0
+fpgivenobjectdefaults	unplaced	4	2
+fpgivenobjectgeneric	Java member	1	0
+fpgivenobjectgeneric	Scala 2 member	1	0
+fpgivenobjectgeneric	module field	2	0
+fpgivenobjectgeneric	plain method	1	0
+fpgivenobjectgeneric	unplaced	4	2
+fpgivenobjectnoparams	Java member	1	0
+fpgivenobjectnoparams	Scala 2 member	1	0
+fpgivenobjectnoparams	module field	2	0
+fpgivenobjectnoparams	plain method	1	0
+fpgivenobjectnoparams	unplaced	4	2
+fpglbcontra	Java member	1	0
+fpglbcontra	Scala 2 member	3	0
+fpglbcontra	constructor	1	0
+fpglbcontra	module field	4	0
+fpglbcontra	plain method	3	1
+fpglbcontra	unplaced	8	6
+fpinlineanondefaults	Java member	1	0
+fpinlineanondefaults	Scala 2 member	1	0
+fpinlineanondefaults	module field	1	0
+fpinlineanondefaults	plain method	1	0
+fpinlineanondefaults	unplaced	8	6
+fpinlineanongeneric	Java member	1	0
+fpinlineanongeneric	Scala 2 member	1	0
+fpinlineanongeneric	module field	1	0
+fpinlineanongeneric	plain method	1	0
+fpinlineanongeneric	unplaced	8	6
+fpinlineanonnoparams	Java member	1	0
+fpinlineanonnoparams	Scala 2 member	1	0
+fpinlineanonnoparams	module field	1	0
+fpinlineanonnoparams	plain method	1	0
+fpinlineanonnoparams	unplaced	6	4
+fpinlinelocaldefaults	Java member	1	0
+fpinlinelocaldefaults	Scala 2 member	2	0
+fpinlinelocaldefaults	module field	2	0
+fpinlinelocaldefaults	plain method	2	0
+fpinlinelocaldefaults	unplaced	12	10
+fpinlinelocalgeneric	Java member	1	0
+fpinlinelocalgeneric	Scala 2 member	2	0
+fpinlinelocalgeneric	module field	2	0
+fpinlinelocalgeneric	plain method	2	0
+fpinlinelocalgeneric	unplaced	12	10
+fpinlinelocalnoparams	Java member	1	0
+fpinlinelocalnoparams	Scala 2 member	2	0
+fpinlinelocalnoparams	module field	2	0
+fpinlinelocalnoparams	plain method	2	0
+fpinlinelocalnoparams	unplaced	12	10
+fpinlinemacro	Java member	1	0
+fpinlinemacro	Scala 2 member	1	0
+fpinlinemacro	module field	1	0
+fpinlinemacro	plain method	1	0
+fpinlinemacro	unplaced	8	6
+fpinlinetraitargs	Java member	1	0
+fpinlinetraitargs	Scala 2 member	3	0
+fpinlinetraitargs	module field	3	0
+fpinlinetraitargs	plain method	3	0
+fpinlinetraitargs	unplaced	18	16
+fpladder	Java member	1	0
+fpladder	Scala 2 member	10	0
+fpladder	constructor	3	0
+fpladder	module field	14	0
+fpladder	plain method	10	2
+fpladder	unplaced	16	14
+fpobjectdefaults	Java member	1	0
+fpobjectdefaults	Scala 2 member	1	0
+fpobjectdefaults	module field	2	0
+fpobjectdefaults	plain method	1	0
+fpobjectdefaults	unplaced	4	2
+fpobjectgeneric	Java member	1	0
+fpobjectgeneric	Scala 2 member	1	0
+fpobjectgeneric	module field	2	0
+fpobjectgeneric	plain method	1	0
+fpobjectgeneric	unplaced	4	2
+fpobjectnoparams	Java member	1	0
+fpobjectnoparams	Scala 2 member	1	0
+fpobjectnoparams	module field	2	0
+fpobjectnoparams	plain method	1	0
+fpobjectnoparams	unplaced	4	2
+fppanonsite	Java member	1	0
+fppanonsite	Scala 2 member	3	0
+fppanonsite	module field	4	0
+fppanonsite	plain method	3	0
+fppanonsite	unplaced	14	12
+fpparentdefaulttargs	Java member	1	0
+fpparentdefaulttargs	Scala 2 member	14	6
+fpparentdefaulttargs	constructor	8	0
+fpparentdefaulttargs	field	2	0
+fpparentdefaulttargs	module field	12	3
+fpparentdefaulttargs	plain method	15	1
+fpparentdefaulttargs	unplaced	29	26
+fppclasstag	Java member	1	0
+fppclasstag	Scala 2 member	1	0
+fppclasstag	constructor	1	0
+fppclasstag	module field	1	0
+fppclasstag	plain method	1	0
+fppclasstag	unplaced	3	1
+fppcovariant	Java member	1	0
+fppcovariant	Scala 2 member	1	0
+fppcovariant	constructor	1	0
+fppcovariant	module field	1	0
+fppcovariant	unplaced	4	2
+fppinfer	Java member	1	0
+fppinfer	Scala 2 member	2	0
+fppinfer	constructor	1	0
+fppinfer	module field	3	0
+fppinfer	plain method	2	0
+fppinfer	unplaced	5	3
+fppinline7	Java member	1	0
+fppinline7	Scala 2 member	1	0
+fppinline7	module field	1	0
+fppinline7	plain method	1	0
+fppinline7	unplaced	8	6
+fppmirror	Java member	2	1
+fppmirror	Scala 2 member	1	0
+fppmirror	constructor	1	0
+fppmirror	module field	1	0
+fppmirror	plain method	2	0
+fppmirror	unplaced	5	3
+fppprefix	Java member	1	0
+fppprefix	Scala 2 member	1	0
+fppprefix	constructor	1	0
+fppprefix	module field	1	0
+fppprefix	plain method	1	0
+fppprefix	unplaced	4	2
+fpprovisional	Java member	1	0
+fpprovisional	Scala 2 member	2	0
+fpprovisional	constructor	1	0
+fpprovisional	module field	2	0
+fpprovisional	plain method	2	1
+fpprovisional	unplaced	7	5
+fppusingmix	Java member	1	0
+fppusingmix	Scala 2 member	1	0
+fppusingmix	constructor	2	0
+fppusingmix	module field	1	0
+fppusingmix	plain method	2	0
+fppusingmix	unplaced	4	2
+fptraitparentdefaults	Java member	1	0
+fptraitparentdefaults	Scala 2 member	2	0
+fptraitparentdefaults	module field	2	0
+fptraitparentdefaults	plain method	2	2
+fptraitparentdefaults	unplaced	9	7
+fptraitparentgeneric	Java member	1	0
+fptraitparentgeneric	Scala 2 member	2	0
+fptraitparentgeneric	module field	2	0
+fptraitparentgeneric	plain method	2	2
+fptraitparentgeneric	unplaced	9	7
+fptraitparentnoparams	Java member	1	0
+fptraitparentnoparams	Scala 2 member	2	0
+fptraitparentnoparams	module field	2	0
+fptraitparentnoparams	plain method	2	2
+fptraitparentnoparams	unplaced	9	7
+fpusingtraits	Java member	1	0
+fpusingtraits	constructor	3	0
+fpusingtraits	unplaced	31	29
+fpwrittenanyref	Java member	1	0
+fpwrittenanyref	Scala 2 member	2	0
+fpwrittenanyref	constructor	2	0
+fpwrittenanyref	module field	2	0
+fpwrittenanyref	plain method	2	0
+fpwrittenanyref	unplaced	5	3
+functionxxl	Java member	2	0
+functionxxl	Scala 2 member	9	0
+functionxxl	constructor	3	0
+functionxxl	module field	11	1
+functionxxl	plain method	16	7
+functionxxl	unplaced	375	373
+genericdefaults	Java member	1	0
+genericdefaults	Scala 2 member	5	0
+genericdefaults	constructor	1	0
+genericdefaults	default getter	5	0
+genericdefaults	module field	13	0
+genericdefaults	plain method	5	0
+genericdefaults	unplaced	9	7
+getterbridgeclient	Java member	2	0
+getterbridgeclient	Scala 2 member	5	0
+getterbridgeclient	bridge	3	1
+getterbridgeclient	constructor	3	0
+getterbridgeclient	default getter	2	0
+getterbridgeclient	module field	6	1
+getterbridgeclient	plain method	3	1
+getterbridgeclient	unplaced	6	1
+given	Java member	13	6
+given	Scala 2 member	9	3
+given	bridge	2	0
+given	module field	13	2
+given	plain method	6	0
+given	unplaced	56	31
+givenabstract	Java member	14	0
+givenabstract	Scala 2 member	3	2
+givenabstract	constructor	1	0
+givenabstract	module field	7	1
+givenabstract	unplaced	19	11
+givenbridge	Java member	14	0
+givenbridge	Scala 2 member	2	0
+givenbridge	bridge	18	5
+givenbridge	constructor	2	0
+givenbridge	module field	9	1
+givenbridge	plain method	15	1
+givenbridge	unplaced	17	3
+givenclass	Java member	1	0
+givenclass	Scala 2 member	1	0
+givenclass	constructor	1	0
+givenclass	module field	1	0
+givenclass	plain method	1	0
+givenclass	unplaced	4	2
+givenclassouter	Java member	2	0
+givenclassouter	Scala 2 member	23	0
+givenclassouter	constructor	4	0
+givenclassouter	field	5	0
+givenclassouter	module field	17	1
+givenclassouter	plain method	24	1
+givenclassouter	unplaced	13	10
+givenclassread	Java member	2	0
+givenclassread	Scala 2 member	11	5
+givenclassread	module field	19	4
+givenclassread	plain method	7	1
+givenclassread	unplaced	14	11
+givendeferred	Java member	26	0
+givendeferred	Scala 2 member	17	8
+givendeferred	constructor	8	0
+givendeferred	module field	30	4
+givendeferred	plain method	12	0
+givendeferred	unplaced	34	27
+givendeferredoverload	Java member	3	0
+givendeferredoverload	Scala 2 member	12	0
+givendeferredoverload	constructor	2	0
+givendeferredoverload	module field	7	1
+givendeferredoverload	plain method	7	1
+givendeferredoverload	unplaced	11	8
+givenexportgivenness	Java member	5	0
+givenexportgivenness	Scala 2 member	4	0
+givenexportgivenness	module field	9	1
+givenexportgivenness	plain method	5	1
+givenexportgivenness	unplaced	15	6
+givenfold	Java member	3	0
+givenfold	Scala 2 member	1	0
+givenfold	module field	3	1
+givenfold	plain method	2	1
+givenfold	unplaced	7	3
+giveninline	Java member	2	0
+giveninline	Scala 2 member	4	0
+giveninline	module field	12	1
+giveninline	plain method	8	1
+giveninline	unplaced	7	5
+givenladder	Java member	2	0
+givenladder	Scala 2 member	2	0
+givenladder	field	2	0
+givenladder	module field	5	1
+givenladder	plain method	3	1
+givenladder	unplaced	5	2
+givenlocalinline	Java member	2	0
+givenlocalinline	Scala 2 member	4	0
+givenlocalinline	module field	10	1
+givenlocalinline	plain method	6	1
+givenlocalinline	unplaced	4	2
+givenlocalobject	Java member	2	0
+givenlocalobject	Scala 2 member	1	0
+givenlocalobject	module field	3	1
+givenlocalobject	plain method	2	1
+givenlocalobject	unplaced	4	2
+givenobjectparents	Java member	2	0
+givenobjectparents	Scala 2 member	8	0
+givenobjectparents	constructor	2	0
+givenobjectparents	field	4	0
+givenobjectparents	module field	12	1
+givenobjectparents	plain method	11	1
+givenobjectparents	unplaced	7	5
+givenobjectself	Java member	2	0
+givenobjectself	Scala 2 member	4	0
+givenobjectself	module field	11	1
+givenobjectself	plain method	5	1
+givenobjectself	unplaced	5	3
+givenobjectsingleton	Java member	2	0
+givenobjectsingleton	Scala 2 member	2	0
+givenobjectsingleton	module field	6	1
+givenobjectsingleton	plain method	5	1
+givenobjectsingleton	unplaced	4	2
+givenopaqueprefix	Java member	2	0
+givenopaqueprefix	Scala 2 member	7	0
+givenopaqueprefix	module field	24	1
+givenopaqueprefix	plain method	17	1
+givenopaqueprefix	unplaced	16	14
+givenprivate	unplaced	1	1
+givenpublication	Java member	2	0
+givenpublication	Scala 2 member	3	0
+givenpublication	module field	10	1
+givenpublication	plain method	3	1
+givenpublication	unplaced	6	4
+givenrankalias	unplaced	1	1
+givenrankambiguous	unplaced	1	1
+givenrankedreceiver	Java member	2	0
+givenrankedreceiver	Scala 2 member	7	0
+givenrankedreceiver	constructor	1	0
+givenrankedreceiver	module field	3	1
+givenrankedreceiver	plain method	2	1
+givenrankedreceiver	unplaced	4	2
+givenstructuralctor	Java member	2	0
+givenstructuralctor	Scala 2 member	10	0
+givenstructuralctor	module field	10	1
+givenstructuralctor	plain method	8	1
+givenstructuralctor	unplaced	5	3
+givensummon	Java member	2	0
+givensummon	Scala 2 member	2	0
+givensummon	module field	6	1
+givensummon	plain method	2	1
+givensummon	unplaced	5	3
+giventraitclass	Java member	2	0
+giventraitclass	Scala 2 member	8	0
+giventraitclass	module field	5	1
+giventraitclass	plain method	5	1
+giventraitclass	unplaced	5	3
+hiddenmember	Java member	1	0
+hiddenmember	Scala 2 member	6	2
+hiddenmember	module field	11	7
+hiddenmember	plain method	7	7
+hiddenmember	unplaced	10	8
+hkbounds	Java member	1	0
+hkbounds	Scala 2 member	9	5
+hkbounds	module field	12	2
+hkbounds	plain method	3	0
+hkbounds	unplaced	20	18
+iarray_ops	Java member	3	0
+iarray_ops	module field	12	0
+iarray_ops	plain method	12	10
+iarray_ops	unplaced	22	11
+identityexpand	Java member	2	0
+identityexpand	Scala 2 member	1	0
+identityexpand	module field	3	1
+identityexpand	plain method	2	1
+identityexpand	unplaced	4	2
+implicitnotfound	unplaced	1	0
+implicitobjecttrait	Java member	14	0
+implicitobjecttrait	Scala 2 member	6	0
+implicitobjecttrait	constructor	2	1
+implicitobjecttrait	field	1	0
+implicitobjecttrait	module field	13	1
+implicitobjecttrait	plain method	4	1
+implicitobjecttrait	unplaced	13	9
+implicitspan	Java member	1	0
+implicitspan	module field	6	0
+implicitspan	plain method	6	0
+implicitspan	unplaced	5	1
+importedprefix	Java member	1	0
+importedprefix	Scala 2 member	2	0
+importedprefix	constructor	4	0
+importedprefix	module field	2	0
+importedprefix	plain method	2	0
+importedprefix	unplaced	5	3
+inferliterals	Java member	2	0
+inferliterals	Scala 2 member	2	1
+inferliterals	module field	10	2
+inferliterals	plain method	11	1
+inferliterals	unplaced	9	7
+inferredbindings	Java member	3	0
+inferredbindings	Scala 2 member	14	10
+inferredbindings	module field	9	6
+inferredbindings	plain method	1	1
+inferredbindings	unplaced	53	38
+infixtypes	Java member	3	0
+infixtypes	Scala 2 member	3	0
+infixtypes	plain method	2	0
+infixtypes	unplaced	6	1
+infixtypesread	unplaced	1	1
+inherit	Java member	2	1
+inherit	Scala 2 member	2	0
+inherit	bridge	1	0
+inherit	constructor	2	0
+inherit	module field	2	0
+inherit	plain method	6	0
+inherit	unplaced	7	5
+inheritedclass	Java member	2	0
+inheritedclass	Scala 2 member	1	0
+inheritedclass	module field	3	1
+inheritedclass	plain method	3	1
+inheritedclass	unplaced	4	2
+inheritedextension	Java member	4	0
+inheritedextension	Scala 2 member	3	0
+inheritedextension	constructor	1	0
+inheritedextension	module field	4	1
+inheritedextension	plain method	10	1
+inheritedextension	unplaced	4	1
+inheritedmemberclass	Java member	1	0
+inheritedmemberclass	Scala 2 member	2	0
+inheritedmemberclass	constructor	4	0
+inheritedmemberclass	module field	7	0
+inheritedmemberclass	plain method	3	0
+inheritedmemberclass	unplaced	4	2
+initcall	Java member	2	0
+initcall	Scala 2 member	3	0
+initcall	module field	5	1
+initcall	plain method	2	1
+initcall	unplaced	4	2
+initdef	Java member	2	0
+initdef	Scala 2 member	4	0
+initdef	module field	8	1
+initdef	plain method	4	1
+initdef	unplaced	5	3
+initread	Java member	2	0
+initread	Scala 2 member	3	0
+initread	module field	6	1
+initread	plain method	3	1
+initread	unplaced	4	2
+initwrite	Java member	2	0
+initwrite	Scala 2 member	3	0
+initwrite	module field	7	1
+initwrite	plain method	4	1
+initwrite	unplaced	4	2
+inline	Java member	1	0
+inline	Scala 2 member	2	0
+inline	constructor	1	0
+inline	module field	3	0
+inline	plain method	2	0
+inline	unplaced	5	3
+inlinebodies	Java member	6	4
+inlinebodies	Scala 2 member	28	3
+inlinebodies	bridge	4	4
+inlinebodies	module field	24	5
+inlinebodies	plain method	1	1
+inlinebodies	unplaced	110	105
+inlinecaseblock	Java member	2	0
+inlinecaseblock	Scala 2 member	2	0
+inlinecaseblock	module field	3	1
+inlinecaseblock	plain method	1	1
+inlinecaseblock	unplaced	14	11
+inlinecopymembers	Java member	1	0
+inlinecopymembers	Scala 2 member	8	7
+inlinecopymembers	module field	1	1
+inlinecopymembers	plain method	2	1
+inlinecopymembers	unplaced	97	79
+inlineinterp	Java member	2	0
+inlineinterp	Scala 2 member	5	0
+inlineinterp	module field	11	1
+inlineinterp	plain method	6	1
+inlineinterp	unplaced	4	2
+inlinejdkctor	Java member	3	1
+inlinejdkctor	Scala 2 member	1	0
+inlinejdkctor	module field	2	1
+inlinejdkctor	plain method	1	1
+inlinejdkctor	unplaced	3	1
+inlinejdkplaceholder	Java member	6	0
+inlinejdkplaceholder	Scala 2 member	8	0
+inlinejdkplaceholder	module field	9	1
+inlinejdkplaceholder	plain method	1	1
+inlinejdkplaceholder	unplaced	11	9
+inlinelocalclass	Java member	2	0
+inlinelocalclass	Scala 2 member	4	2
+inlinelocalclass	module field	3	1
+inlinelocalclass	plain method	1	1
+inlinelocalclass	unplaced	20	18
+inlinematcheffect	Java member	2	0
+inlinematcheffect	Scala 2 member	3	0
+inlinematcheffect	module field	4	1
+inlinematcheffect	plain method	1	1
+inlinematcheffect	unplaced	13	5
+inlinenestedcapture	Java member	3	0
+inlinenestedcapture	Scala 2 member	7	0
+inlinenestedcapture	bridge	4	4
+inlinenestedcapture	constructor	2	0
+inlinenestedcapture	module field	9	1
+inlinenestedcapture	plain method	6	1
+inlinenestedcapture	unplaced	51	46
+inlinenestedcapture	value class extension	1	0
+inlineoverloadsequality	Java member	2	0
+inlineoverloadsequality	Scala 2 member	2	0
+inlineoverloadsequality	constructor	2	0
+inlineoverloadsequality	inline accessor	2	0
+inlineoverloadsequality	module field	3	1
+inlineoverloadsequality	plain method	1	1
+inlineoverloadsequality	unplaced	5	3
+inlineoverloadsnamed	Java member	6	0
+inlineoverloadsnamed	Scala 2 member	6	0
+inlineoverloadsnamed	constructor	6	0
+inlineoverloadsnamed	inline accessor	6	4
+inlineoverloadsnamed	module field	9	3
+inlineoverloadsnamed	plain method	3	3
+inlineoverloadsnamed	unplaced	30	19
+inlinequote	Java member	2	0
+inlinequote	Scala 2 member	8	0
+inlinequote	module field	9	1
+inlinequote	plain method	1	1
+inlinequote	unplaced	5	3
+inlinesam	Java member	65	15
+inlinesam	Scala 2 member	12	2
+inlinesam	array member	1	0
+inlinesam	bridge	4	1
+inlinesam	constructor	3	0
+inlinesam	module field	26	3
+inlinesam	plain method	6	1
+inlinesam	unplaced	168	119
+inlinestatementargs	Java member	3	0
+inlinestatementargs	Scala 2 member	46	0
+inlinestatementargs	bridge	1	1
+inlinestatementargs	module field	28	0
+inlinestatementargs	unplaced	8	5
+inlinestatementargs	value class extension	1	0
+inlinetoplevelpath	Java member	2	0
+inlinetoplevelpath	Scala 2 member	1	0
+inlinetoplevelpath	module field	2	1
+inlinetoplevelpath	plain method	1	1
+inlinetoplevelpath	unplaced	4	2
+inner	Java member	1	0
+inner	Scala 2 member	2	0
+inner	constructor	2	0
+inner	module field	3	0
+inner	plain method	8	0
+inner	unplaced	3	1
+innercreators	Java member	2	0
+innercreators	Scala 2 member	7	0
+innercreators	constructor	7	0
+innercreators	field	1	0
+innercreators	module field	7	0
+innercreators	plain method	6	0
+innercreators	unplaced	14	8
+innersecondary	Java member	2	0
+innersecondary	Scala 2 member	1	0
+innersecondary	constructor	2	0
+innersecondary	module field	2	1
+innersecondary	plain method	2	1
+innersecondary	unplaced	4	2
+intersectionabi	Java member	1	0
+intersectionabi	Scala 2 member	1	0
+intersectionabi	constructor	1	0
+intersectionabi	module field	2	0
+intersectionabi	plain method	1	0
+intersectionabi	unplaced	4	2
+intersectionmeet	Java member	2	0
+intersectionmeet	Scala 2 member	3	0
+intersectionmeet	bridge	1	1
+intersectionmeet	constructor	2	0
+intersectionmeet	module field	3	1
+intersectionmeet	plain method	4	1
+intersectionmeet	unplaced	12	7
+j1-64	Java member	3	0
+j1-64	unplaced	17	14
+j1-72	Java member	1	0
+j1-72	super accessor	1	1
+j1-72	unplaced	3	3
+j1-73	Java member	1	0
+j1-73	unplaced	1	1
+j1-74	constructor	1	0
+j1-74	super accessor	1	1
+j1-74	trait static helper	1	1
+j1-74	unplaced	1	1
+j2-15	Java member	2	0
+j2-15	unplaced	8	5
+j2-15-target	unplaced	1	1
+j2-16	Java member	13	0
+j2-16	constructor	1	0
+j2-16	module field	6	0
+j2-16	trait static helper	1	0
+j2-16	unplaced	9	3
+j2-17	Java member	3	1
+j2-17	plain method	2	0
+j2-17	trait static helper	1	0
+j2-17	unplaced	6	2
+j2-17-getter	Java member	3	0
+j2-17-getter	plain method	1	0
+j2-17-getter	unplaced	6	3
+j2-27	Java member	3	1
+j2-27	trait static helper	1	0
+j2-27	unplaced	4	2
+j2-5	Java member	1	0
+j2-5	bridge	4	0
+j2-5	constructor	2	0
+j2-5	plain method	1	0
+j2-5	unplaced	4	2
+j2-6	Java member	3	0
+j2-6	bridge	2	0
+j2-6	constructor	2	0
+j2-6	plain method	2	0
+j2-6	unplaced	3	1
+jarvalueclass	Java member	3	0
+jarvalueclass	Scala 2 member	13	2
+jarvalueclass	bridge	1	1
+jarvalueclass	module field	19	2
+jarvalueclass	plain method	4	2
+jarvalueclass	unplaced	13	10
+jarvalueclass	value class extension	3	0
+java	Java member	2	0
+java	Scala 2 member	1	0
+java	module field	3	0
+java	plain method	2	0
+java	unplaced	3	1
+java_enum_mixed	Java member	9	3
+java_enum_mixed	Scala 2 member	11	0
+java_enum_mixed	field	11	0
+java_enum_mixed	module field	11	0
+java_enum_mixed	plain method	3	0
+java_enum_mixed	unplaced	8	6
+java_enum_product	Java member	2	0
+java_enum_product	Scala 2 member	4	0
+java_enum_product	field	2	0
+java_enum_product	module field	7	0
+java_enum_product	plain method	2	0
+java_enum_product	unplaced	8	5
+java_enum_product	value class extension	1	0
+javamemberoverload	Java member	6	0
+javamemberoverload	Scala 2 member	1	0
+javamemberoverload	module field	2	1
+javamemberoverload	plain method	1	1
+javamemberoverload	unplaced	4	1
+javapackagenullary	unplaced	1	0
+javasuperstable	Java member	4	0
+javasuperstable	Scala 2 member	2	0
+javasuperstable	constructor	3	0
+javasuperstable	module field	3	1
+javasuperstable	plain method	1	1
+javasuperstable	unplaced	3	1
+javavarargs	Java member	2	0
+javavarargs	Scala 2 member	2	0
+javavarargs	module field	4	1
+javavarargs	plain method	2	1
+javavarargs	unplaced	4	1
+joinedfunction	Java member	4	0
+joinedfunction	Scala 2 member	14	1
+joinedfunction	constructor	3	0
+joinedfunction	module field	14	1
+joinedfunction	plain method	4	0
+joinedfunction	unplaced	25	19
+keptanonparent	Java member	2	0
+keptanonparent	module field	2	1
+keptanonparent	plain method	2	1
+keptanonparent	unplaced	3	1
+keptbodyextractor	Java member	14	0
+keptbodyextractor	Scala 2 member	1	0
+keptbodyextractor	constructor	2	0
+keptbodyextractor	module field	9	1
+keptbodyextractor	plain method	2	1
+keptbodyextractor	unplaced	8	3
+keptbodyinherit	Java member	2	0
+keptbodyinherit	Scala 2 member	4	0
+keptbodyinherit	module field	9	1
+keptbodyinherit	plain method	5	1
+keptbodyinherit	unplaced	4	2
+keptbodynamed	Java member	2	0
+keptbodynamed	Scala 2 member	2	0
+keptbodynamed	module field	5	1
+keptbodynamed	plain method	3	1
+keptbodynamed	unplaced	3	1
+keptbodyoverload	Java member	2	0
+keptbodyoverload	Scala 2 member	4	0
+keptbodyoverload	module field	9	1
+keptbodyoverload	plain method	5	1
+keptbodyoverload	unplaced	3	1
+keptbodyprivateclash	Java member	13	6
+keptbodyprivateclash	Scala 2 member	5	3
+keptbodyprivateclash	bridge	2	0
+keptbodyprivateclash	module field	6	4
+keptbodyprivateclash	plain method	3	1
+keptbodyprivateclash	unplaced	48	29
+keptbodytrait	Java member	2	0
+keptbodytrait	Scala 2 member	4	0
+keptbodytrait	module field	9	1
+keptbodytrait	plain method	5	1
+keptbodytrait	unplaced	6	4
+keptclassparentblock	Java member	2	0
+keptclassparentblock	Scala 2 member	1	0
+keptclassparentblock	module field	3	1
+keptclassparentblock	plain method	2	1
+keptclassparentblock	unplaced	3	1
+keptenumcaseparent	Java member	2	0
+keptenumcaseparent	module field	2	1
+keptenumcaseparent	plain method	2	1
+keptenumcaseparent	unplaced	3	1
+keptlocalparent	Java member	2	0
+keptlocalparent	module field	2	1
+keptlocalparent	plain method	2	1
+keptlocalparent	unplaced	3	1
+leanaliasowner	Java member	3	1
+leanaliasowner	Scala 2 member	5	0
+leanaliasowner	module field	11	1
+leanaliasowner	plain method	6	1
+leanaliasowner	unplaced	20	18
+ledgerlocalclass	Java member	1	0
+ledgerlocalclass	Scala 2 member	1	0
+ledgerlocalclass	module field	1	0
+ledgerlocalclass	plain method	2	0
+ledgerlocalclass	unplaced	12	10
+ledgeroverride	Java member	1	0
+ledgeroverride	Scala 2 member	3	0
+ledgeroverride	constructor	1	0
+ledgeroverride	module field	8	0
+ledgeroverride	plain method	5	0
+ledgeroverride	unplaced	3	1
+ledgerreceiver	Java member	1	0
+ledgerreceiver	Scala 2 member	10	3
+ledgerreceiver	bridge	3	3
+ledgerreceiver	constructor	2	0
+ledgerreceiver	module field	8	2
+ledgerreceiver	plain method	6	0
+ledgerreceiver	unplaced	52	48
+ledgerwrapped	Java member	1	0
+ledgerwrapped	Scala 2 member	4	2
+ledgerwrapped	module field	11	2
+ledgerwrapped	plain method	3	0
+ledgerwrapped	unplaced	9	6
+literalaccessor	Java member	6	0
+literalaccessor	Scala 2 member	6	3
+literalaccessor	constructor	3	0
+literalaccessor	inline accessor	3	0
+literalaccessor	module field	9	6
+literalaccessor	plain method	6	5
+literalaccessor	unplaced	30	22
+loaded_member_alias_override	Java member	5	0
+loaded_member_alias_override	Scala 2 member	4	0
+loaded_member_alias_override	bridge	1	0
+loaded_member_alias_override	module field	5	1
+loaded_member_alias_override	plain method	5	1
+loaded_member_alias_override	unplaced	21	14
+loadedfilegivens	Java member	2	0
+loadedfilegivens	Scala 2 member	2	0
+loadedfilegivens	module field	5	1
+loadedfilegivens	plain method	3	1
+loadedfilegivens	unplaced	4	2
+loadedindirectkind	unplaced	1	1
+loadedindirectkindok	Java member	5	0
+loadedindirectkindok	Scala 2 member	1	0
+loadedindirectkindok	module field	2	1
+loadedindirectkindok	plain method	1	1
+loadedindirectkindok	unplaced	3	1
+loadednestedkind	unplaced	1	1
+loadednestedkindok	Java member	8	0
+loadednestedkindok	Scala 2 member	1	0
+loadednestedkindok	constructor	3	0
+loadednestedkindok	module field	2	1
+loadednestedkindok	plain method	1	1
+loadednestedkindok	unplaced	3	1
+loadedopaquekind	unplaced	1	1
+loadedpackageholders	Java member	1	0
+loadedpackageholders	Scala 2 member	3	0
+loadedpackageholders	module field	8	0
+loadedpackageholders	plain method	5	0
+loadedpackageholders	unplaced	5	3
+localcaseapply	Java member	2	0
+localcaseapply	Scala 2 member	2	0
+localcaseapply	module field	4	1
+localcaseapply	plain method	2	1
+localcaseapply	unplaced	3	1
+localclass	Java member	2	0
+localclass	Scala 2 member	2	0
+localclass	module field	5	1
+localclass	plain method	4	1
+localclass	unplaced	4	2
+localclasstrait	Java member	2	0
+localclasstrait	Scala 2 member	4	0
+localclasstrait	constructor	1	0
+localclasstrait	module field	8	1
+localclasstrait	plain method	5	1
+localclasstrait	unplaced	6	4
+localcompanion	Java member	2	0
+localcompanion	Scala 2 member	3	0
+localcompanion	module field	7	1
+localcompanion	plain method	4	1
+localcompanion	unplaced	6	4
+localdispatch	Java member	2	0
+localdispatch	Scala 2 member	3	0
+localdispatch	module field	7	1
+localdispatch	plain method	4	1
+localdispatch	unplaced	5	3
+localenum	Java member	2	0
+localenum	Scala 2 member	4	0
+localenum	bridge	2	2
+localenum	module field	8	1
+localenum	plain method	6	2
+localenum	unplaced	63	61
+localobject	Java member	4	2
+localobject	Scala 2 member	6	3
+localobject	module field	10	4
+localobject	plain method	4	1
+localobject	unplaced	12	9
+localsecondarydefault	Java member	2	0
+localsecondarydefault	Scala 2 member	1	0
+localsecondarydefault	module field	4	1
+localsecondarydefault	plain method	3	1
+localsecondarydefault	unplaced	3	1
+localtrait	Java member	2	0
+localtrait	Scala 2 member	3	0
+localtrait	module field	8	1
+localtrait	plain method	10	1
+localtrait	unplaced	23	21
+macroclausekinds	unplaced	1	1
+macroderive	Java member	103	11
+macroderive	Scala 2 member	23	2
+macroderive	array member	3	0
+macroderive	bridge	22	16
+macroderive	constructor	5	0
+macroderive	module field	51	3
+macroderive	plain method	21	2
+macroderive	unplaced	354	296
+macrofresh	Java member	2	0
+macrofresh	Scala 2 member	3	0
+macrofresh	module field	6	1
+macrofresh	plain method	3	1
+macrofresh	unplaced	6	4
+macrohelper	Java member	3	0
+macrohelper	Scala 2 member	1	0
+macrohelper	module field	2	1
+macrohelper	plain method	1	1
+macrohelper	unplaced	7	4
+macroinlinearg	Java member	2	0
+macroinlinearg	Scala 2 member	3	0
+macroinlinearg	module field	4	1
+macroinlinearg	plain method	1	1
+macroinlinearg	unplaced	6	4
+macroliteral	Java member	2	0
+macroliteral	Scala 2 member	8	0
+macroliteral	module field	12	1
+macroliteral	plain method	8	1
+macroliteral	unplaced	7	5
+macronamedarg	Java member	2	0
+macronamedarg	Scala 2 member	3	1
+macronamedarg	module field	5	2
+macronamedarg	plain method	2	1
+macronamedarg	unplaced	10	2
+macropattern	Java member	2	0
+macropattern	Scala 2 member	8	0
+macropattern	module field	9	1
+macropattern	plain method	1	1
+macropattern	unplaced	3	1
+macroposition	Java member	2	0
+macroposition	Scala 2 member	2	0
+macroposition	module field	3	1
+macroposition	plain method	1	1
+macroposition	unplaced	3	1
+macroquote	Java member	4	0
+macroquote	Scala 2 member	7	1
+macroquote	module field	8	2
+macroquote	plain method	1	1
+macroquote	unplaced	27	25
+macroseqpattern	unplaced	1	1
+macrosuperseen	unplaced	1	1
+macrotransparent	Java member	6	1
+macrotransparent	Scala 2 member	2	0
+macrotransparent	module field	7	1
+macrotransparent	plain method	5	1
+macrotransparent	unplaced	9	7
+macrousingoverload	Java member	2	0
+macrousingoverload	Scala 2 member	1	0
+macrousingoverload	module field	2	1
+macrousingoverload	plain method	1	1
+macrousingoverload	unplaced	4	2
+macrowithheld	Java member	3	0
+macrowithheld	Scala 2 member	2	0
+macrowithheld	module field	3	1
+macrowithheld	plain method	1	1
+macrowithheld	unplaced	9	6
+macrowithheldretry	Java member	2	0
+macrowithheldretry	Scala 2 member	1	0
+macrowithheldretry	module field	3	2
+macrowithheldretry	plain method	3	2
+macrowithheldretry	unplaced	4	2
+manyblocks	Java member	2	0
+manyblocks	Scala 2 member	1	0
+manyblocks	constructor	10	0
+manyblocks	module field	2	1
+manyblocks	plain method	11	1
+manyblocks	unplaced	4	2
+matchtype	Java member	2	1
+matchtype	Scala 2 member	3	2
+matchtype	module field	4	1
+matchtype	plain method	2	0
+matchtype	unplaced	9	5
+matchtypeinferred	Java member	1	0
+matchtypeinferred	Scala 2 member	4	2
+matchtypeinferred	module field	5	1
+matchtypeinferred	plain method	2	0
+matchtypeinferred	unplaced	6	3
+memberobjecttostring	Java member	3	0
+memberobjecttostring	Scala 2 member	3	0
+memberobjecttostring	constructor	1	0
+memberobjecttostring	module field	5	1
+memberobjecttostring	plain method	4	1
+memberobjecttostring	unplaced	4	2
+memberobjecttostring	value class extension	1	0
+memberunion	Java member	3	0
+memberunion	Scala 2 member	6	0
+memberunion	constructor	5	0
+memberunion	module field	7	1
+memberunion	plain method	8	1
+memberunion	unplaced	12	3
+mirroroverride	Java member	3	1
+mirroroverride	Scala 2 member	2	0
+mirroroverride	module field	7	2
+mirroroverride	plain method	6	2
+mirroroverride	unplaced	6	4
+mirrorparent	Java member	6	4
+mirrorparent	Scala 2 member	4	0
+mirrorparent	module field	9	1
+mirrorparent	plain method	6	1
+mirrorparent	unplaced	11	9
+mirrorproducttyped	Java member	26	16
+mirrorproducttyped	Scala 2 member	10	3
+mirrorproducttyped	bridge	2	0
+mirrorproducttyped	constructor	1	0
+mirrorproducttyped	module field	11	5
+mirrorproducttyped	plain method	5	2
+mirrorproducttyped	unplaced	95	57
+mirrorshapes	Java member	15	2
+mirrorshapes	Scala 2 member	23	6
+mirrorshapes	bridge	2	2
+mirrorshapes	constructor	1	0
+mirrorshapes	field	1	0
+mirrorshapes	module field	58	12
+mirrorshapes	plain method	39	6
+mirrorshapes	unplaced	40	38
+misuse	unplaced	1	1
+mixedparent	Java member	2	0
+mixedparent	Scala 2 member	3	0
+mixedparent	constructor	3	0
+mixedparent	module field	4	1
+mixedparent	plain method	1	1
+mixedparent	unplaced	3	1
+mixinlosertrait	Java member	4	0
+mixinlosertrait	Scala 2 member	2	0
+mixinlosertrait	bridge	2	2
+mixinlosertrait	module field	3	1
+mixinlosertrait	plain method	7	1
+mixinlosertrait	unplaced	15	13
+namedtuplesize	Java member	2	0
+namedtuplesize	Scala 2 member	6	4
+namedtuplesize	module field	11	7
+namedtuplesize	plain method	3	1
+namedtuplesize	unplaced	19	17
+nestedaccessordecoy	Java member	2	0
+nestedaccessordecoy	Scala 2 member	2	1
+nestedaccessordecoy	constructor	1	0
+nestedaccessordecoy	inline accessor	1	1
+nestedaccessordecoy	module field	3	2
+nestedaccessordecoy	plain method	3	3
+nestedaccessordecoy	unplaced	11	9
+nestedaccessordollars	Java member	2	0
+nestedaccessordollars	Scala 2 member	1	0
+nestedaccessordollars	constructor	1	0
+nestedaccessordollars	inline accessor	1	1
+nestedaccessordollars	module field	2	1
+nestedaccessordollars	plain method	1	1
+nestedaccessordollars	unplaced	15	4
+nestedbounds	Java member	1	0
+nestedbounds	Scala 2 member	1	0
+nestedbounds	module field	2	0
+nestedbounds	plain method	1	0
+nestedbounds	unplaced	12	9
+nestedcallee	Java member	2	0
+nestedcallee	Scala 2 member	1	0
+nestedcallee	module field	3	1
+nestedcallee	plain method	2	1
+nestedcallee	unplaced	4	2
+nestedcase	Java member	3	1
+nestedcase	Scala 2 member	5	0
+nestedcase	constructor	4	0
+nestedcase	module field	5	1
+nestedcase	plain method	8	5
+nestedcase	unplaced	9	7
+nestedcompanion	Java member	1	0
+nestedcompanion	Scala 2 member	8	0
+nestedcompanion	bridge	1	1
+nestedcompanion	constructor	2	0
+nestedcompanion	module field	6	0
+nestedcompanion	plain method	14	5
+nestedcompanion	unplaced	17	15
+nestedcontext	Java member	2	0
+nestedcontext	Scala 2 member	5	4
+nestedcontext	module field	7	5
+nestedcontext	plain method	4	4
+nestedcontext	unplaced	15	13
+nesteddefaults	Java member	2	0
+nesteddefaults	Scala 2 member	4	2
+nesteddefaults	constructor	2	1
+nesteddefaults	default getter	6	3
+nesteddefaults	module field	5	3
+nesteddefaults	plain method	13	12
+nesteddefaults	unplaced	4	2
+nesteddefaultsbyname	Java member	1	0
+nesteddefaultsbyname	Scala 2 member	4	0
+nesteddefaultsbyname	constructor	3	0
+nesteddefaultsbyname	default getter	3	0
+nesteddefaultsbyname	module field	4	0
+nesteddefaultsbyname	plain method	9	0
+nesteddefaultsbyname	unplaced	20	18
+nesteddefaultsbynamechain	Java member	1	0
+nesteddefaultsbynamechain	Scala 2 member	3	0
+nesteddefaultsbynamechain	constructor	2	0
+nesteddefaultsbynamechain	default getter	1	0
+nesteddefaultsbynamechain	module field	3	0
+nesteddefaultsbynamechain	plain method	4	0
+nesteddefaultsbynamechain	unplaced	19	17
+nesteddefaultscurried	Java member	1	0
+nesteddefaultscurried	Scala 2 member	6	3
+nesteddefaultscurried	constructor	2	1
+nesteddefaultscurried	default getter	4	3
+nesteddefaultscurried	module field	6	4
+nesteddefaultscurried	plain method	17	14
+nesteddefaultscurried	unplaced	9	7
+nesteddefaultsdiamond	Java member	1	0
+nesteddefaultsdiamond	Scala 2 member	2	0
+nesteddefaultsdiamond	constructor	2	0
+nesteddefaultsdiamond	default getter	2	0
+nesteddefaultsdiamond	module field	2	0
+nesteddefaultsdiamond	plain method	6	0
+nesteddefaultsdiamond	unplaced	5	3
+nesteddefaultsmade	Java member	1	0
+nesteddefaultsmade	Scala 2 member	1	0
+nesteddefaultsmade	constructor	1	0
+nesteddefaultsmade	default getter	1	0
+nesteddefaultsmade	module field	1	0
+nesteddefaultsmade	plain method	4	2
+nesteddefaultsmade	unplaced	4	2
+nesteddefaultsnamed	Java member	1	0
+nesteddefaultsnamed	Scala 2 member	4	0
+nesteddefaultsnamed	constructor	2	0
+nesteddefaultsnamed	default getter	2	0
+nesteddefaultsnamed	module field	4	0
+nesteddefaultsnamed	plain method	12	0
+nesteddefaultsnamed	unplaced	7	5
+nesteddefaultsoverload	Java member	1	0
+nesteddefaultsoverload	Scala 2 member	3	0
+nesteddefaultsoverload	constructor	1	0
+nesteddefaultsoverload	default getter	1	0
+nesteddefaultsoverload	module field	3	0
+nesteddefaultsoverload	plain method	10	0
+nesteddefaultsoverload	unplaced	6	4
+nesteddefaultsparent	Java member	1	0
+nesteddefaultsparent	Scala 2 member	8	0
+nesteddefaultsparent	constructor	2	0
+nesteddefaultsparent	default getter	2	0
+nesteddefaultsparent	module field	8	0
+nesteddefaultsparent	plain method	10	0
+nesteddefaultsparent	unplaced	11	9
+nesteddefaultsplain	Java member	3	2
+nesteddefaultsplain	Scala 2 member	3	0
+nesteddefaultsplain	constructor	4	0
+nesteddefaultsplain	default getter	5	0
+nesteddefaultsplain	module field	3	0
+nesteddefaultsplain	plain method	12	0
+nesteddefaultsplain	unplaced	7	5
+nesteddefaultsreceiver	Java member	1	0
+nesteddefaultsreceiver	Scala 2 member	4	1
+nesteddefaultsreceiver	constructor	2	1
+nesteddefaultsreceiver	default getter	2	1
+nesteddefaultsreceiver	module field	4	1
+nesteddefaultsreceiver	plain method	9	5
+nesteddefaultsreceiver	unplaced	7	5
+nesteddefaultssecondary	Java member	1	0
+nesteddefaultssecondary	Scala 2 member	4	0
+nesteddefaultssecondary	constructor	5	0
+nesteddefaultssecondary	default getter	4	0
+nesteddefaultssecondary	module field	4	0
+nesteddefaultssecondary	plain method	8	0
+nesteddefaultssecondary	unplaced	7	5
+nesteddefaultstrait	Java member	1	0
+nesteddefaultstrait	Scala 2 member	3	1
+nesteddefaultstrait	constructor	1	0
+nesteddefaultstrait	default getter	4	1
+nesteddefaultstrait	module field	3	1
+nesteddefaultstrait	plain method	12	6
+nesteddefaultstrait	unplaced	5	3
+nesteddefaultstraitplain	Java member	1	0
+nesteddefaultstraitplain	Scala 2 member	2	0
+nesteddefaultstraitplain	constructor	3	0
+nesteddefaultstraitplain	default getter	3	0
+nesteddefaultstraitplain	module field	2	0
+nesteddefaultstraitplain	plain method	5	1
+nesteddefaultstraitplain	unplaced	17	15
+nesteddefaultswritten	Java member	1	0
+nesteddefaultswritten	Scala 2 member	1	0
+nesteddefaultswritten	constructor	1	0
+nesteddefaultswritten	default getter	1	0
+nesteddefaultswritten	module field	1	0
+nesteddefaultswritten	plain method	4	0
+nesteddefaultswritten	unplaced	4	2
+nestedenum	Java member	2	0
+nestedenum	Scala 2 member	9	1
+nestedenum	constructor	6	0
+nestedenum	module field	10	1
+nestedenum	plain method	52	15
+nestedenum	unplaced	13	11
+nestedhidden	Java member	1	0
+nestedhidden	Scala 2 member	3	0
+nestedhidden	module field	4	2
+nestedhidden	plain method	2	2
+nestedhidden	unplaced	5	3
+nestedprefix	Java member	1	0
+nestedprefix	Scala 2 member	5	0
+nestedprefix	module field	11	0
+nestedprefix	plain method	13	0
+nestedprefix	unplaced	7	5
+nestedprefixlast	Java member	1	0
+nestedprefixlast	Scala 2 member	3	0
+nestedprefixlast	constructor	5	0
+nestedprefixlast	module field	4	0
+nestedprefixlast	plain method	4	0
+nestedprefixlast	unplaced	9	7
+nestedprefixmirror	Java member	1	0
+nestedprefixmirror	Scala 2 member	4	0
+nestedprefixmirror	bridge	2	2
+nestedprefixmirror	constructor	3	0
+nestedprefixmirror	module field	4	0
+nestedprefixmirror	plain method	3	0
+nestedprefixmirror	unplaced	15	13
+nestedprefixmisuse	unplaced	1	1
+nestedprefixparents	Java member	1	0
+nestedprefixparents	Scala 2 member	2	0
+nestedprefixparents	constructor	3	0
+nestedprefixparents	module field	2	0
+nestedprefixparents	plain method	2	0
+nestedprefixparents	unplaced	5	3
+objectprefix	Java member	2	0
+objectprefix	Scala 2 member	3	0
+objectprefix	constructor	1	0
+objectprefix	module field	2	1
+objectprefix	plain method	2	1
+objectprefix	unplaced	7	4
+objectstatementpair	Java member	1	0
+objectstatementpair	Scala 2 member	3	0
+objectstatementpair	module field	3	0
+objectstatementpair	unplaced	3	1
+objectstatements	Java member	1	0
+objectstatements	Scala 2 member	9	0
+objectstatements	module field	17	0
+objectstatements	unplaced	3	1
+objectthistype	Java member	2	0
+objectthistype	Scala 2 member	1	0
+objectthistype	module field	3	1
+objectthistype	plain method	2	1
+objectthistype	unplaced	4	2
+objinit	Java member	2	0
+objinit	Scala 2 member	4	0
+objinit	module field	9	1
+objinit	plain method	5	1
+objinit	unplaced	7	5
+opaque	Java member	1	0
+opaque	Scala 2 member	3	2
+opaque	module field	6	1
+opaque	plain method	4	0
+opaque	unplaced	17	12
+opaque_export_apply	Java member	4	0
+opaque_export_apply	Scala 2 member	8	4
+opaque_export_apply	module field	18	5
+opaque_export_apply	plain method	9	1
+opaque_export_apply	unplaced	16	10
+opaquebound	Java member	3	0
+opaquebound	module field	11	0
+opaquebound	plain method	11	0
+opaquebound	unplaced	19	1
+opaquecompanion	Java member	3	0
+opaquecompanion	Scala 2 member	9	3
+opaquecompanion	module field	8	2
+opaquecompanion	plain method	4	1
+opaquecompanion	unplaced	33	23
+opaqueinter	Java member	2	0
+opaqueinter	Scala 2 member	9	1
+opaqueinter	module field	11	2
+opaqueinter	plain method	11	5
+opaqueinter	unplaced	16	10
+opaquename	Java member	2	0
+opaquename	Scala 2 member	2	0
+opaquename	module field	3	1
+opaquename	plain method	1	1
+opaquename	unplaced	3	1
+outerequals	Java member	4	2
+outerequals	Scala 2 member	5	2
+outerequals	constructor	3	1
+outerequals	module field	5	2
+outerequals	plain method	18	17
+outerequals	unplaced	20	18
+outersuper	Java member	42	0
+outersuper	Scala 2 member	30	0
+outersuper	constructor	30	0
+outersuper	default getter	6	0
+outersuper	module field	75	3
+outersuper	plain method	57	6
+outersuper	unplaced	139	94
+overload	Java member	1	0
+overload	Scala 2 member	4	2
+overload	bridge	1	1
+overload	constructor	2	0
+overload	module field	3	1
+overload	plain method	6	0
+overload	unplaced	9	7
+overloadexpand	Java member	2	0
+overloadexpand	Scala 2 member	5	0
+overloadexpand	module field	11	1
+overloadexpand	plain method	6	1
+overloadexpand	unplaced	3	1
+overloadusing	Java member	2	0
+overloadusing	Scala 2 member	5	0
+overloadusing	module field	11	1
+overloadusing	plain method	6	1
+overloadusing	unplaced	3	1
+overrideparamlevels	Java member	2	0
+overrideparamlevels	Scala 2 member	19	2
+overrideparamlevels	constructor	54	0
+overrideparamlevels	module field	22	3
+overrideparamlevels	plain method	48	3
+overrideparamlevels	unplaced	27	22
+overrideparamtrait	Java member	2	0
+overrideparamtrait	Scala 2 member	1	0
+overrideparamtrait	constructor	1	0
+overrideparamtrait	module field	2	1
+overrideparamtrait	plain method	3	1
+overrideparamtrait	unplaced	5	1
+overscalactraitvalwritten	Java member	2	0
+overscalactraitvalwritten	Scala 2 member	2	0
+overscalactraitvalwritten	constructor	2	0
+overscalactraitvalwritten	module field	3	1
+overscalactraitvalwritten	plain method	3	1
+overscalactraitvalwritten	unplaced	5	1
+ownmarks	Java member	3	0
+ownmarks	Scala 2 member	7	3
+ownmarks	module field	9	2
+ownmarks	plain method	5	1
+ownmarks	unplaced	12	10
+packageobjectparallel	Java member	3	0
+packageobjectparallel	Scala 2 member	2	1
+packageobjectparallel	module field	5	2
+packageobjectparallel	plain method	4	1
+packageobjectparallel	unplaced	18009	5
+parentargsread	Java member	2	0
+parentargsread	Scala 2 member	3	0
+parentargsread	module field	4	1
+parentargsread	plain method	1	1
+parentargsread	unplaced	3	1
+passingaccessor	Java member	2	0
+passingaccessor	Scala 2 member	1	0
+passingaccessor	constructor	1	0
+passingaccessor	inline accessor	1	1
+passingaccessor	module field	3	2
+passingaccessor	plain method	1	1
+passingaccessor	unplaced	6	4
+patdefsynthetic	Java member	2	0
+patdefsynthetic	Scala 2 member	3	0
+patdefsynthetic	bridge	1	1
+patdefsynthetic	module field	5	0
+patdefsynthetic	plain method	2	0
+patdefsynthetic	unplaced	21	18
+patdefvalueclass	Java member	2	1
+patdefvalueclass	Scala 2 member	13	6
+patdefvalueclass	constructor	2	0
+patdefvalueclass	module field	15	6
+patdefvalueclass	plain method	6	0
+patdefvalueclass	unplaced	16	12
+pathclass	Java member	4	1
+pathclass	Scala 2 member	26	12
+pathclass	constructor	11	7
+pathclass	module field	28	14
+pathclass	plain method	18	10
+pathclass	unplaced	39	36
+pathclass	value class extension	2	1
+pathequality	Java member	2	0
+pathequality	Scala 2 member	2	0
+pathequality	constructor	9	0
+pathequality	module field	3	1
+pathequality	plain method	15	1
+pathequality	unplaced	5	3
+perfile	Java member	2	0
+perfile	Scala 2 member	1	0
+perfile	module field	4	1
+perfile	plain method	3	1
+perfile	unplaced	4	2
+pkgobj	Java member	1	0
+pkgobj	Scala 2 member	3	0
+pkgobj	module field	7	0
+pkgobj	plain method	4	0
+pkgobj	unplaced	4	2
+pkgobjgiven	Java member	1	0
+pkgobjgiven	Scala 2 member	2	0
+pkgobjgiven	module field	5	0
+pkgobjgiven	plain method	3	0
+pkgobjgiven	unplaced	3	1
+pkgobjname	Java member	2	0
+pkgobjname	Scala 2 member	1	0
+pkgobjname	module field	3	1
+pkgobjname	plain method	1	1
+pkgobjname	unplaced	3	1
+pkgobjparents	Java member	3	0
+pkgobjparents	Scala 2 member	4	0
+pkgobjparents	module field	15	1
+pkgobjparents	plain method	11	1
+pkgobjparents	unplaced	8	4
+pkgobjplain	Java member	1	0
+pkgobjplain	Scala 2 member	3	0
+pkgobjplain	module field	6	0
+pkgobjplain	plain method	3	0
+pkgobjplain	unplaced	6	4
+placeholderparallel	Java member	4	0
+placeholderparallel	Scala 2 member	4	2
+placeholderparallel	module field	5	2
+placeholderparallel	plain method	3	1
+placeholderparallel	unplaced	18015	9
+polycontext	Java member	2	0
+polycontext	Scala 2 member	4	0
+polycontext	module field	12	1
+polycontext	plain method	8	2
+polycontext	unplaced	10	8
+polycurried	Java member	1	0
+polycurried	Scala 2 member	13	0
+polycurried	module field	2	0
+polycurried	plain method	1	0
+polycurried	unplaced	8	6
+polydep	Java member	1	0
+polydep	Scala 2 member	3	0
+polydep	module field	4	0
+polydep	plain method	3	0
+polydep	unplaced	8	1
+polyfunction	Java member	2	0
+polyfunction	Scala 2 member	6	1
+polyfunction	bridge	1	1
+polyfunction	module field	9	2
+polyfunction	plain method	5	1
+polyfunction	unplaced	14	12
+polygiven	Java member	2	0
+polygiven	Scala 2 member	6	0
+polygiven	constructor	1	0
+polygiven	module field	18	1
+polygiven	plain method	21	1
+polygiven	unplaced	5	3
+polyinfer	Java member	2	0
+polyinfer	Scala 2 member	6	1
+polyinfer	module field	15	1
+polyinfer	plain method	10	1
+polyinfer	unplaced	6	4
+polylower	Java member	1	0
+polylower	Scala 2 member	4	0
+polylower	module field	3	0
+polylower	plain method	1	0
+polylower	unplaced	9	5
+polymember	Java member	1	0
+polymember	Scala 2 member	1	0
+polymember	module field	2	0
+polymember	plain method	2	0
+polymember	unplaced	10	5
+polymemberdep	Java member	1	0
+polymemberdep	Scala 2 member	1	0
+polymemberdep	module field	2	0
+polymemberdep	plain method	2	0
+polymemberdep	unplaced	10	5
+polynamed	Java member	1	0
+polynamed	Scala 2 member	2	0
+polynamed	module field	2	0
+polynamed	plain method	1	0
+polynamed	unplaced	6	2
+polyplain	Java member	1	0
+polyplain	Scala 2 member	2	0
+polyplain	module field	2	0
+polyplain	plain method	1	0
+polyplain	unplaced	5	2
+polyunused	Java member	1	0
+polyunused	Scala 2 member	1	0
+polyunused	bridge	1	1
+polyunused	module field	2	0
+polyunused	plain method	2	0
+polyunused	unplaced	11	6
+polyval	Java member	1	0
+polyval	unplaced	6	5
+privatealias	Java member	1	0
+privatealias	Scala 2 member	3	0
+privatealias	module field	6	0
+privatealias	plain method	5	0
+privatealias	unplaced	5	3
+privatealiasmisuse	unplaced	1	1
+privatepkg	Java member	1	0
+privatepkg	constructor	5	0
+privatepkg	module field	2	0
+privatepkg	plain method	7	0
+privatepkg	unplaced	5	1
+products_inline_match_case_block	Java member	2	0
+products_inline_match_case_block	Scala 2 member	2	0
+products_inline_match_case_block	module field	3	1
+products_inline_match_case_block	plain method	1	1
+products_inline_match_case_block	unplaced	13	11
+productserrorcall	unplaced	1	0
+productshapes	Java member	2	1
+productshapes	Scala 2 member	20	2
+productshapes	constructor	2	0
+productshapes	module field	21	2
+productshapes	plain method	14	2
+productshapes	unplaced	34	32
+productwiden	Java member	1	0
+productwiden	Scala 2 member	13	1
+productwiden	default getter	1	0
+productwiden	module field	16	1
+productwiden	plain method	9	0
+productwiden	unplaced	20	14
+protectedqualified	Java member	1	0
+protectedqualified	Scala 2 member	14	6
+protectedqualified	constructor	3	0
+protectedqualified	default getter	1	0
+protectedqualified	field	1	0
+protectedqualified	module field	4	2
+protectedqualified	plain method	8	2
+protectedqualified	unplaced	16	14
+protectedqualifiedrefused	unplaced	1	0
+purealias	Java member	3	0
+purealias	Scala 2 member	3	0
+purealias	constructor	3	0
+purealias	module field	6	1
+purealias	plain method	3	1
+purealias	unplaced	9	6
+qualifiedprivateimport	Java member	1	0
+qualifiedprivateimport	Scala 2 member	1	0
+qualifiedprivateimport	field	1	0
+qualifiedprivateimport	module field	2	0
+qualifiedprivateimport	plain method	1	0
+qualifiedprivateimport	unplaced	3	1
+quote_pattern_outer_variable	Java member	2	0
+quote_pattern_outer_variable	Scala 2 member	5	2
+quote_pattern_outer_variable	bridge	1	1
+quote_pattern_outer_variable	module field	4	1
+quote_pattern_outer_variable	plain method	1	1
+quote_pattern_outer_variable	unplaced	13	11
+quotecopymembers	Java member	22	0
+quotecopymembers	Scala 2 member	2	0
+quotecopymembers	array member	1	0
+quotecopymembers	bridge	5	4
+quotecopymembers	constructor	1	0
+quotecopymembers	module field	6	0
+quotecopymembers	plain method	13	1
+quotecopymembers	unplaced	202	171
+reabstractoverload	Java member	6	0
+reabstractoverload	Scala 2 member	3	0
+reabstractoverload	module field	4	1
+reabstractoverload	plain method	2	1
+reabstractoverload	unplaced	7	5
+receiverowner	Java member	3	0
+receiverowner	Scala 2 member	10	9
+receiverowner	constructor	2	1
+receiverowner	default getter	1	0
+receiverowner	module field	9	4
+receiverowner	plain method	16	0
+receiverowner	unplaced	47	32
+receiverowntype	Java member	2	0
+receiverowntype	Scala 2 member	7	3
+receiverowntype	module field	7	2
+receiverowntype	plain method	4	1
+receiverowntype	unplaced	6	4
+recmacro	Java member	3	0
+recmacro	Scala 2 member	3	0
+recmacro	module field	4	1
+recmacro	plain method	1	1
+recmacro	unplaced	13	10
+recrefine	Java member	1	0
+recrefine	Scala 2 member	4	0
+recrefine	constructor	1	0
+recrefine	module field	6	0
+recrefine	plain method	4	0
+recrefine	unplaced	7	4
+recrefine	value class extension	1	0
+recterm	Java member	5	0
+recterm	Scala 2 member	3	0
+recterm	bridge	4	0
+recterm	module field	8	0
+recterm	plain method	12	0
+recterm	unplaced	15	3
+refinebyname	Java member	1	0
+refinebyname	Scala 2 member	1	0
+refinebyname	module field	2	0
+refinebyname	plain method	1	0
+refinebyname	unplaced	10	5
+refinebynamedep	Java member	1	0
+refinebynamedep	Scala 2 member	1	0
+refinebynamedep	module field	2	0
+refinebynamedep	plain method	1	0
+refinebynamedep	unplaced	10	5
+refined_context_function_call	Java member	2	0
+refined_context_function_call	Scala 2 member	4	1
+refined_context_function_call	module field	4	2
+refined_context_function_call	plain method	1	1
+refined_context_function_call	unplaced	11	9
+refinedbounds	Java member	4	0
+refinedbounds	Scala 2 member	5	0
+refinedbounds	constructor	2	0
+refinedbounds	module field	11	1
+refinedbounds	plain method	8	1
+refinedbounds	unplaced	9	5
+refinedmember	Java member	1	0
+refinedmember	Scala 2 member	3	0
+refinedmember	bridge	1	1
+refinedmember	default getter	1	0
+refinedmember	module field	6	0
+refinedmember	plain method	6	0
+refinedmember	unplaced	12	10
+refinement	Java member	1	0
+refinement	Scala 2 member	1	0
+refinement	module field	2	0
+refinement	plain method	2	0
+refinement	unplaced	5	2
+refinerepeated	Java member	1	0
+refinerepeated	Scala 2 member	2	1
+refinerepeated	module field	3	1
+refinerepeated	plain method	2	0
+refinerepeated	unplaced	17	12
+reflectedtypeorder	Java member	3	0
+reflectedtypeorder	Scala 2 member	32	24
+reflectedtypeorder	module field	9	9
+reflectedtypeorder	plain method	1	1
+reflectedtypeorder	unplaced	54	51
+repeatexpand	Java member	2	0
+repeatexpand	Scala 2 member	8	0
+repeatexpand	module field	17	1
+repeatexpand	plain method	9	1
+repeatexpand	unplaced	4	2
+returnedfunction	Java member	2	0
+returnedfunction	Scala 2 member	1	0
+returnedfunction	module field	3	1
+returnedfunction	plain method	2	1
+returnedfunction	unplaced	4	2
+rightassocextension	unplaced	1	1
+rightassocinline	Java member	2	0
+rightassocinline	Scala 2 member	7	0
+rightassocinline	constructor	2	0
+rightassocinline	module field	8	1
+rightassocinline	plain method	2	1
+rightassocinline	unplaced	11	6
+rightassockind	Java member	2	0
+rightassockind	Scala 2 member	19	1
+rightassockind	constructor	2	0
+rightassockind	module field	60	2
+rightassockind	plain method	54	1
+rightassockind	unplaced	14	9
+rightassocloaded	Java member	1	0
+rightassocloaded	Scala 2 member	10	0
+rightassocloaded	module field	12	0
+rightassocloaded	plain method	5	0
+rightassocloaded	unplaced	7	4
+rightassocparam	Java member	2	0
+rightassocparam	Scala 2 member	8	1
+rightassocparam	constructor	1	0
+rightassocparam	module field	15	2
+rightassocparam	plain method	12	1
+rightassocparam	unplaced	11	9
+rightassocunhoist	Java member	2	0
+rightassocunhoist	Scala 2 member	2	0
+rightassocunhoist	module field	4	1
+rightassocunhoist	plain method	3	1
+rightassocunhoist	unplaced	3	1
+rollbackprefix	Java member	2	0
+rollbackprefix	Scala 2 member	1	0
+rollbackprefix	module field	3	1
+rollbackprefix	plain method	2	1
+rollbackprefix	unplaced	4	2
+runtimearrays	Java member	1	0
+runtimearrays	Scala 2 member	1	0
+runtimearrays	module field	1	0
+runtimearrays	unplaced	9	7
+runtimecheckedalias	unplaced	1	1
+runtimecheckedinline	Java member	1	0
+runtimecheckedinline	Scala 2 member	4	0
+runtimecheckedinline	module field	2	0
+runtimecheckedinline	unplaced	6	3
+runtimecheckedresult	Java member	1	0
+runtimecheckedresult	Scala 2 member	3	0
+runtimecheckedresult	module field	2	0
+runtimecheckedresult	plain method	1	0
+runtimecheckedresult	unplaced	5	2
+runtimecheckedstacked	Java member	1	0
+runtimecheckedstacked	Scala 2 member	5	0
+runtimecheckedstacked	module field	3	0
+runtimecheckedstacked	plain method	2	0
+runtimecheckedstacked	unplaced	6	2
+runtimewhole	Java member	3	0
+runtimewhole	Scala 2 member	6	2
+runtimewhole	module field	8	2
+runtimewhole	plain method	3	1
+runtimewhole	unplaced	14	11
+s31-12	Java member	1	0
+s31-12	default getter	3	0
+s31-12	plain method	5	0
+s31-12	unplaced	5	1
+s43-16	Java member	1	0
+s43-16	default getter	1	0
+s43-16	plain method	2	0
+s43-16	unplaced	4	1
+s43-16-literal	Java member	1	0
+s43-16-literal	default getter	1	0
+s43-16-literal	plain method	2	0
+s43-16-literal	unplaced	4	1
+s43-39	Java member	3	0
+s43-39	Scala 2 member	3	0
+s43-39	inline accessor	3	2
+s43-39	unplaced	16	6
+s43-40	Java member	3	0
+s43-40	Scala 2 member	3	0
+s43-40	inline accessor	2	2
+s43-40	module field	2	2
+s43-40	plain method	1	0
+s43-40	unplaced	24	13
+s43-40-companion	Java member	3	0
+s43-40-companion	Scala 2 member	6	0
+s43-40-companion	inline accessor	6	4
+s43-40-companion	unplaced	16	5
+s43-53	Java member	3	0
+s43-53	inline accessor	6	4
+s43-53	unplaced	20	8
+s43-54	Java member	1	0
+s43-54	Scala 2 member	2	0
+s43-54	inline accessor	2	0
+s43-54	unplaced	13	8
+samclasses	Java member	2	0
+samclasses	Scala 2 member	6	3
+samclasses	constructor	1	0
+samclasses	module field	9	2
+samclasses	plain method	9	1
+samclasses	unplaced	7	5
+scala2source	Java member	4	1
+scala2source	Scala 2 member	19	12
+scala2source	module field	7	5
+scala2source	trait static helper	2	2
+scala2source	unplaced	20	16
+sealed	Java member	2	1
+sealed	Scala 2 member	4	0
+sealed	module field	12	8
+sealed	plain method	13	13
+sealed	unplaced	18	14
+selectorproducts	Java member	2	0
+selectorproducts	Scala 2 member	3	0
+selectorproducts	module field	7	4
+selectorproducts	plain method	8	4
+selectorproducts	unplaced	10	7
+selfaliasoverride	Java member	2	0
+selfaliasoverride	bridge	2	0
+selfaliasoverride	unplaced	16	9
+selfthroughval	Java member	13	0
+selfthroughval	Scala 2 member	1	0
+selfthroughval	constructor	1	0
+selfthroughval	module field	8	0
+selfthroughval	plain method	3	0
+selfthroughval	unplaced	10	6
+selftypecompanion	Java member	2	0
+selftypecompanion	Scala 2 member	2	0
+selftypecompanion	constructor	1	0
+selftypecompanion	module field	3	1
+selftypecompanion	plain method	3	1
+selftypecompanion	unplaced	4	2
+seqpattern	Java member	2	0
+seqpattern	Scala 2 member	54	40
+seqpattern	constructor	1	0
+seqpattern	module field	63	36
+seqpattern	plain method	19	7
+seqpattern	unplaced	131	128
+seqpattern	value class extension	9	9
+shadowbind	Java member	2	0
+shadowbind	Scala 2 member	1	0
+shadowbind	module field	3	1
+shadowbind	plain method	2	1
+shadowbind	unplaced	4	2
+shadowlocal	Java member	2	0
+shadowlocal	Scala 2 member	1	0
+shadowlocal	constructor	1	0
+shadowlocal	module field	2	1
+shadowlocal	plain method	2	1
+shadowlocal	unplaced	4	2
+shadowparent	Java member	2	0
+shadowparent	Scala 2 member	1	0
+shadowparent	constructor	1	0
+shadowparent	module field	2	1
+shadowparent	plain method	2	1
+shadowparent	unplaced	4	2
+signature_demanded_under_receiver	Java member	23	5
+signature_demanded_under_receiver	Scala 2 member	7	4
+signature_demanded_under_receiver	bridge	1	0
+signature_demanded_under_receiver	constructor	1	0
+signature_demanded_under_receiver	module field	13	3
+signature_demanded_under_receiver	plain method	2	1
+signature_demanded_under_receiver	unplaced	55	31
+stableconstructor	Java member	2	0
+stableconstructor	Scala 2 member	11	0
+stableconstructor	constructor	11	0
+stableconstructor	module field	13	1
+stableconstructor	plain method	2	1
+stableconstructor	unplaced	4	2
+stableparentargs	Java member	2	0
+stableparentargs	Scala 2 member	3	0
+stableparentargs	constructor	3	3
+stableparentargs	module field	4	1
+stableparentargs	plain method	1	1
+stableparentargs	unplaced	3	1
+stableproductparent	Java member	2	0
+stableproductparent	Scala 2 member	1	0
+stableproductparent	module field	2	1
+stableproductparent	plain method	1	1
+stableproductparent	unplaced	3	1
+stale	Java member	2	0
+stale	Scala 2 member	2	0
+stale	constructor	1	0
+stale	module field	1	0
+stale	plain method	1	0
+stale	unplaced	8	5
+stdbinding	Java member	2	0
+stdbinding	Scala 2 member	3	1
+stdbinding	module field	6	2
+stdbinding	plain method	2	1
+stdbinding	unplaced	8	6
+stdfacadename	Java member	2	0
+stdfacadename	Scala 2 member	11	6
+stdfacadename	constructor	1	0
+stdfacadename	module field	5	2
+stdfacadename	plain method	2	1
+stdfacadename	unplaced	9	6
+stdforms	Java member	3	1
+stdforms	Scala 2 member	27	16
+stdforms	module field	41	15
+stdforms	plain method	16	4
+stdforms	unplaced	29	27
+stdforms	value class extension	1	1
+stdformsuser	Java member	2	0
+stdformsuser	Scala 2 member	2	0
+stdformsuser	module field	5	1
+stdformsuser	plain method	3	1
+stdformsuser	unplaced	5	3
+structoverload	Java member	1	0
+structoverload	module field	1	0
+structoverload	plain method	1	0
+structoverload	unplaced	3	1
+summonerbody	Java member	2	0
+summonerbody	Scala 2 member	6	0
+summonerbody	module field	11	2
+summonerbody	plain method	14	2
+summonerbody	unplaced	9	7
+summonergiven	Java member	3	0
+summonergiven	Scala 2 member	1	0
+summonergiven	module field	2	1
+summonergiven	plain method	1	1
+summonergiven	unplaced	7	4
+sumordinal	Java member	2	0
+sumordinal	Scala 2 member	3	0
+sumordinal	module field	8	2
+sumordinal	plain method	4	2
+sumordinal	unplaced	7	5
+superaccessorarray	Java member	4	0
+superaccessorarray	Scala 2 member	1	0
+superaccessorarray	module field	1	0
+superaccessorarray	super accessor	1	1
+superaccessorarray	unplaced	7	3
+superaccessorchain	Java member	2	0
+superaccessorchain	Scala 2 member	4	0
+superaccessorchain	bridge	3	3
+superaccessorchain	constructor	1	0
+superaccessorchain	module field	5	1
+superaccessorchain	plain method	2	1
+superaccessorchain	super accessor	3	0
+superaccessorchain	trait static helper	3	3
+superaccessorchain	unplaced	3	1
+superaccessorgeneric	Java member	2	0
+superaccessorgeneric	Scala 2 member	7	0
+superaccessorgeneric	bridge	7	7
+superaccessorgeneric	constructor	3	0
+superaccessorgeneric	module field	8	1
+superaccessorgeneric	plain method	2	1
+superaccessorgeneric	super accessor	10	7
+superaccessorgeneric	trait static helper	7	7
+superaccessorgeneric	unplaced	8	6
+superaccessoroverload	Java member	2	0
+superaccessoroverload	Scala 2 member	2	0
+superaccessoroverload	module field	2	0
+superaccessoroverload	super accessor	2	0
+superaccessoroverload	trait static helper	2	2
+superaccessoroverload	unplaced	6	1
+superaccessorplain	Java member	2	0
+superaccessorplain	Scala 2 member	1	0
+superaccessorplain	module field	1	0
+superaccessorplain	super accessor	1	0
+superaccessorplain	trait static helper	1	1
+superaccessorplain	unplaced	5	1
+symbolicpkg	Java member	1	0
+symbolicpkg	constructor	1	0
+symbolicpkg	module field	2	0
+symbolicpkg	plain method	3	0
+symbolicpkg	unplaced	5	1
+syntheticnamed	Java member	1	0
+syntheticnamed	Scala 2 member	1	0
+syntheticnamed	module field	2	0
+syntheticnamed	plain method	1	0
+syntheticnamed	unplaced	6	2
+syntheticunnamed	Java member	1	0
+syntheticunnamed	Scala 2 member	1	0
+syntheticunnamed	module field	2	0
+syntheticunnamed	plain method	1	0
+syntheticunnamed	unplaced	6	2
+targeterasure	Java member	2	0
+targeterasure	Scala 2 member	4	3
+targeterasure	module field	7	4
+targeterasure	plain method	3	1
+targeterasure	unplaced	11	9
+targetname	Java member	1	0
+targetname	Scala 2 member	1	0
+targetname	module field	3	2
+targetname	plain method	4	2
+targetname	unplaced	5	3
+toplevelprefix	Java member	3	0
+toplevelprefix	Scala 2 member	4	2
+toplevelprefix	module field	8	2
+toplevelprefix	plain method	5	1
+toplevelprefix	unplaced	10	5
+tostringreturn	Java member	4	0
+tostringreturn	Scala 2 member	6	0
+tostringreturn	constructor	3	0
+tostringreturn	module field	7	0
+tostringreturn	plain method	2	0
+tostringreturn	unplaced	7	5
+traitapi	Java member	4	0
+traitapi	bridge	1	0
+traitapi	plain method	2	0
+traitapi	unplaced	16	8
+traitclassparent	Java member	5	0
+traitclassparent	Scala 2 member	3	0
+traitclassparent	module field	4	1
+traitclassparent	plain method	1	1
+traitclassparent	super accessor	1	0
+traitclassparent	unplaced	6	4
+traitfieldkinds	Java member	40	2
+traitfieldkinds	Scala 2 member	8	2
+traitfieldkinds	constructor	4	1
+traitfieldkinds	module field	27	3
+traitfieldkinds	plain method	7	1
+traitfieldkinds	trait static helper	5	0
+traitfieldkinds	unplaced	26	14
+traitfields	Java member	15	1
+traitfields	Scala 2 member	3	0
+traitfields	constructor	1	0
+traitfields	module field	10	1
+traitfields	plain method	1	1
+traitfields	trait static helper	3	0
+traitfields	unplaced	24	8
+traitgivendef	Java member	3	0
+traitgivendef	Scala 2 member	16	0
+traitgivendef	module field	5	1
+traitgivendef	plain method	2	2
+traitgivendef	unplaced	19	16
+traitinit	Java member	4	1
+traitinit	Scala 2 member	4	0
+traitinit	constructor	1	0
+traitinit	module field	5	1
+traitinit	plain method	3	2
+traitinit	trait static helper	2	0
+traitinit	unplaced	13	7
+traitparams	Java member	7	2
+traitparams	Scala 2 member	10	3
+traitparams	default getter	1	0
+traitparams	module field	11	2
+traitparams	plain method	2	1
+traitparams	trait static helper	2	0
+traitparams	unplaced	48	25
+traitparentinfer	Java member	2	0
+traitparentinfer	Scala 2 member	8	1
+traitparentinfer	constructor	9	0
+traitparentinfer	module field	10	1
+traitparentinfer	plain method	13	1
+traitparentinfer	unplaced	10	4
+traitsuper	Java member	2	0
+traitsuper	Scala 2 member	1	0
+traitsuper	module field	1	0
+traitsuper	super accessor	2	2
+traitsuper	trait static helper	1	1
+traitsuper	unplaced	3	1
+traitsuperinlinedefault	Java member	4	0
+traitsuperinlinedefault	Scala 2 member	3	0
+traitsuperinlinedefault	constructor	1	0
+traitsuperinlinedefault	module field	4	1
+traitsuperinlinedefault	plain method	3	2
+traitsuperinlinedefault	unplaced	17	13
+traitvolatile	Java member	3	0
+traitvolatile	Scala 2 member	2	1
+traitvolatile	module field	3	2
+traitvolatile	plain method	1	1
+traitvolatile	trait static helper	1	0
+traitvolatile	unplaced	23	13
+transparenttostring	Java member	2	0
+transparenttostring	Scala 2 member	4	0
+transparenttostring	module field	9	1
+transparenttostring	plain method	5	1
+transparenttostring	unplaced	3	1
+tupleemptyalias	Java member	2	0
+tupleemptyalias	Scala 2 member	6	2
+tupleemptyalias	module field	7	3
+tupleemptyalias	plain method	3	1
+tupleemptyalias	unplaced	6	4
+tupleselectioncast	Java member	6	0
+tupleselectioncast	Scala 2 member	12	3
+tupleselectioncast	module field	21	6
+tupleselectioncast	plain method	9	3
+tupleselectioncast	unplaced	43	33
+twomains	Java member	2	0
+twomains	Scala 2 member	1	0
+twomains	module field	3	1
+twomains	plain method	2	1
+twomains	unplaced	3	1
+typemembers	Java member	3	1
+typemembers	Scala 2 member	6	2
+typemembers	bridge	3	1
+typemembers	constructor	1	0
+typemembers	module field	6	2
+typemembers	unplaced	18	12
+typemembers	value class extension	1	0
+typenamedbinding	Java member	20	1
+typenamedbinding	Scala 2 member	20	10
+typenamedbinding	bridge	3	0
+typenamedbinding	constructor	1	0
+typenamedbinding	module field	28	17
+typenamedbinding	plain method	9	7
+typenamedbinding	unplaced	43	32
+typeselecttrees	Java member	4	1
+typeselecttrees	Scala 2 member	19	10
+typeselecttrees	bridge	1	1
+typeselecttrees	constructor	1	0
+typeselecttrees	module field	16	5
+typeselecttrees	plain method	4	1
+typeselecttrees	unplaced	47	40
+uncheckedoverride	Java member	4	0
+uncheckedoverride	Scala 2 member	2	0
+uncheckedoverride	module field	3	1
+uncheckedoverride	plain method	1	1
+uncheckedoverride	trait static helper	2	2
+uncheckedoverride	unplaced	5	3
+unionabi	Java member	1	0
+unionabi	Scala 2 member	1	0
+unionabi	constructor	1	0
+unionabi	module field	2	0
+unionabi	plain method	1	0
+unionabi	unplaced	4	2
+unionarrays	Java member	6	0
+unionarrays	Scala 2 member	3	0
+unionarrays	module field	6	1
+unionarrays	plain method	3	1
+unionarrays	unplaced	8	4
+unionlub	Java member	2	0
+unionlub	Scala 2 member	7	0
+unionlub	constructor	3	0
+unionlub	module field	15	1
+unionlub	plain method	8	1
+unionlub	unplaced	4	2
+unitmembers	Java member	1	0
+unitmembers	Scala 2 member	7	0
+unitmembers	constructor	1	0
+unitmembers	field	4	0
+unitmembers	module field	32	0
+unitmembers	plain method	30	0
+unitmembers	unplaced	4	2
+universalalias	unplaced	1	1
+untupledplaceholder	Java member	3	1
+untupledplaceholder	Scala 2 member	2	1
+untupledplaceholder	module field	4	2
+untupledplaceholder	plain method	2	1
+untupledplaceholder	unplaced	9	7
+unused	Java member	2	0
+unused	Scala 2 member	1	0
+unused	module field	3	1
+unused	plain method	2	1
+unused	unplaced	3	1
+upstreaminline	Java member	3	0
+upstreaminline	Scala 2 member	18	10
+upstreaminline	module field	41	11
+upstreaminline	plain method	1	1
+upstreaminline	unplaced	89	50
+userextractor	Java member	2	0
+userextractor	Scala 2 member	4	0
+userextractor	module field	9	1
+userextractor	plain method	5	1
+userextractor	unplaced	3	1
+usingargument	Java member	2	0
+usingargument	Scala 2 member	36	11
+usingargument	constructor	1	0
+usingargument	field	1	0
+usingargument	module field	29	7
+usingargument	plain method	14	1
+usingargument	unplaced	21	18
+usingctorparent	Java member	2	0
+usingctorparent	Scala 2 member	11	0
+usingctorparent	constructor	4	0
+usingctorparent	module field	8	1
+usingctorparent	plain method	10	1
+usingctorparent	unplaced	7	5
+usingspelled	Java member	3	0
+usingspelled	Scala 2 member	1	0
+usingspelled	module field	2	1
+usingspelled	plain method	1	1
+usingspelled	unplaced	11	5
+valaccessor	Java member	2	0
+valaccessor	Scala 2 member	2	0
+valaccessor	constructor	2	0
+valaccessor	module field	3	1
+valaccessor	plain method	3	1
+valaccessor	unplaced	6	3
+valuearrayabi	Java member	1	0
+valuearrayabi	Scala 2 member	4	1
+valuearrayabi	constructor	1	0
+valuearrayabi	module field	5	1
+valuearrayabi	plain method	2	0
+valuearrayabi	unplaced	4	2
+valueclass	Java member	1	0
+valueclass	Scala 2 member	4	2
+valueclass	constructor	2	0
+valueclass	module field	7	2
+valueclass	plain method	1	0
+valueclass	unplaced	6	3
+valueclass	value class extension	2	0
+valueclassjoin	Java member	3	0
+valueclassjoin	Scala 2 member	1	0
+valueclassjoin	module field	2	1
+valueclassjoin	plain method	1	1
+valueclassjoin	unplaced	9	6
+valueclasssuperequals	Java member	1	0
+valueclasssuperequals	Scala 2 member	3	0
+valueclasssuperequals	module field	6	0
+valueclasssuperequals	unplaced	6	4
+valueclasssuperequals	value class extension	3	0
+valueexports	Java member	2	0
+valueexports	Scala 2 member	6	2
+valueexports	constructor	5	0
+valueexports	default getter	2	0
+valueexports	module field	8	4
+valueexports	plain method	11	2
+valueexports	unplaced	6	4
+valuegenericabi	Java member	1	0
+valuegenericabi	Scala 2 member	2	0
+valuegenericabi	module field	4	0
+valuegenericabi	plain method	2	0
+valuegenericabi	unplaced	4	2
+valuenestedgeneric	Java member	1	0
+valuenestedgeneric	Scala 2 member	1	0
+valuenestedgeneric	constructor	1	0
+valuenestedgeneric	module field	2	0
+valuenestedgeneric	plain method	2	0
+valuenestedgeneric	unplaced	4	2
+valueparamresult	Java member	1	0
+valueparamresult	Scala 2 member	1	0
+valueparamresult	module field	2	0
+valueparamresult	plain method	1	0
+valueparamresult	unplaced	4	2
+varargs	Java member	1	0
+varargs	Scala 2 member	10	5
+varargs	constructor	1	0
+varargs	module field	11	4
+varargs	plain method	4	0
+varargs	unplaced	14	12
+vcfamily	Java member	1	0
+vcfamily	Scala 2 member	11	5
+vcfamily	constructor	5	4
+vcfamily	module field	29	22
+vcfamily	plain method	3	3
+vcfamily	unplaced	44	42
+vcfamily	value class extension	15	14
+volatilealias	Java member	3	0
+volatilealias	Scala 2 member	2	1
+volatilealias	module field	3	2
+volatilealias	plain method	1	1
+volatilealias	trait static helper	1	0
+volatilealias	unplaced	16	8
+wildcapture	Java member	9	3
+wildcapture	Scala 2 member	11	6
+wildcapture	bridge	1	0
+wildcapture	constructor	5	0
+wildcapture	module field	12	5
+wildcapture	plain method	4	1
+wildcapture	unplaced	36	20
+writtensetter	Java member	2	0
+writtensetter	Scala 2 member	2	0
+writtensetter	module field	5	1
+writtensetter	plain method	3	1
+writtensetter	unplaced	4	2
+writtenunion	Java member	3	0
+writtenunion	Scala 2 member	8	6
+writtenunion	module field	9	3
+writtenunion	plain method	1	1
+writtenunion	unplaced	24	16
+xxlexplicit	Java member	1	0
+xxlexplicit	Scala 2 member	85	81
+xxlexplicit	module field	12	3
+xxlexplicit	plain method	6	3
+xxlexplicit	unplaced	163	155
+xxlpattern	Java member	2	1
+xxlpattern	Scala 2 member	58	54
+xxlpattern	module field	8	2
+xxlpattern	plain method	4	2
+xxlpattern	unplaced	89	84

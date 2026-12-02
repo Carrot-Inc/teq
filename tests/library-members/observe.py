@@ -1,7 +1,7 @@
 """Read the operands of javap's member instructions in the binary's constant pool."""
 import atexit
 import base64
-import gzip
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -12,6 +12,7 @@ from collections import Counter
 import subprocess
 import sys
 from functools import lru_cache
+from itertools import zip_longest
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -19,12 +20,13 @@ from fixtures import HERE, ROOT, CROSS_PRODUCTS, digest
 
 sys.path.insert(0, str(ROOT / "tests/support"))
 from classdiff import ClassFile
+import program_observation
 
 sys.path.insert(0, str(ROOT / "tests/classfile"))
 from javap_members import read_members
 
 sys.path.insert(0, str(ROOT / "tests/board"))
-from dotty import comparable, COLOUR
+from dotty import comparable, COLOUR, read_teq_diagnostics
 from harness import SCALAC_BOX, SCALAC_BARE, TEQ_HEAD, scalac_diagnostics
 
 OP = dict(enumerate(("getstatic", "putstatic", "getfield", "putfield", "invokevirtual",
@@ -33,14 +35,14 @@ HANDLE = (None, "getfield", "getstatic", "putfield", "putstatic", "invokevirtual
           "invokestatic", "invokespecial", "newinvokespecial", "invokeinterface")
 INSTRUCTION = re.compile(r"^\s*(\d+): (getstatic|putstatic|getfield|putfield|invoke\w+)\s+#(\d+)")
 DESC = re.compile(r"^    descriptor: (\(.*)")
-FORMAT = 4
+FORMAT = 6
 SCALAC = "3.8.4"
-RECORD = "scalac.jsonl.gz"
-
-
-def write_record(path, text):
-    with path.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, compresslevel=9, mtime=0) as compressed:
-        compressed.write(text.encode())
+COLUMNS = ["reference index", "opcode", "owner", "name", "descriptor", "interface", "origin"]
+RECORDS = "records"
+# The JDK reader's JVM start with the listing of the platform's classes, then each class or javap reply: a whole
+# measure of every fixture, all its requests included, took 35 s.
+READER_START_SECONDS = 300
+READER_REPLY_SECONDS = 120
 
 
 def json_text(value):
@@ -77,23 +79,52 @@ class Libraries:
         self.library = library
         self.archives = []
         self.index("scala-library", library, "")
-        self.jdk = subprocess.Popen(["java", "-Xmx768m", HERE / "JdkClasses.java"], stdin=subprocess.PIPE,
-                                    stdout=subprocess.PIPE, text=True)
+        # The tables' launcher's group and end (program_observation): `bounded` takes no input, and this reader
+        # answers requests for the run's whole length.
+        self.jdk = subprocess.Popen(program_observation.jvm("java", "-Xmx768m", HERE / "JdkClasses.java"),
+                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, start_new_session=True)
+        program_observation.LIVE.add(self.jdk)
         self.lock = threading.Lock()
         atexit.register(self.close)
-        while True:
-            line = self.jdk.stdout.readline()
-            if not line:
-                raise ValueError("JDK class inventory ended early")
-            name = line.rstrip("\n")
-            if not name:
-                break
-            name, access = name.split("\t")
-            if access == "internal":
-                self.jdk_internal.add(name)
-            elif access != "public":
-                raise ValueError(f"unknown JDK export {access}")
-            self.owners[name] = ("JDK", None, name)
+        with self.bound("its class inventory", READER_START_SECONDS):
+            while True:
+                name = self.line("its class inventory").rstrip("\n")
+                if not name:
+                    break
+                name, access = name.split("\t")
+                if access == "internal":
+                    self.jdk_internal.add(name)
+                elif access != "public":
+                    raise ValueError(f"unknown JDK export {access}")
+                self.owners[name] = ("JDK", None, name)
+
+    @contextmanager
+    def bound(self, what, limit):
+        """The reads inside end by `limit` seconds: at the bound the reader's group is killed."""
+        fell = threading.Event()
+
+        def at_bound():
+            fell.set()
+            program_observation.kill_group(self.jdk)
+
+        timer = threading.Timer(limit, at_bound)
+        timer.daemon = True
+        timer.start()
+        try:
+            yield
+        except ValueError:
+            if not fell.is_set():
+                raise
+        finally:
+            timer.cancel()
+        if fell.is_set():
+            raise ValueError(f"JDK reader timed out at its bound of {limit} s during {what}")
+
+    def line(self, what):
+        line = self.jdk.stdout.readline()
+        if not line:
+            raise ValueError(f"JDK reader ended during {what}")
+        return line
 
     def close(self):
         if self.jdk.stdin.closed:
@@ -102,9 +133,10 @@ class Libraries:
         try:
             status = self.jdk.wait(timeout=10)
         except subprocess.TimeoutExpired:
-            self.jdk.kill()
-            self.jdk.wait(timeout=10)
-            raise
+            program_observation.end_group(self.jdk)
+            raise ValueError("JDK reader still running 10 s after its input ended") from None
+        finally:
+            program_observation.LIVE.discard(self.jdk)
         if status:
             raise ValueError(f"JDK reader exit {status}")
         for archive in self.archives:
@@ -130,9 +162,8 @@ class Libraries:
         with self.lock:
             self.jdk.stdin.write("\t".join(map(str, args)) + "\n")
             self.jdk.stdin.flush()
-            reply = self.jdk.stdout.readline()
-            if not reply:
-                raise ValueError(f"JDK reader ended during {args[0]}")
+            with self.bound(args[0], READER_REPLY_SECONDS):
+                reply = self.line(args[0])
             return base64.b64decode(reply.rstrip("\n"), validate=True)
 
 
@@ -331,26 +362,30 @@ def modules_of(path):
     return [m for m in ("a", "b", "c") if (path / m).is_dir()] if (path / "b").is_dir() else ["a", "main"]
 
 
-def generator_digest():
-    return digest([HERE / p for p in ("capture.py", "observe.py", "fixtures.py", "MemberFamilies.scala",
-                                      "JdkClasses.java")] +
-                  [ROOT / "tests" / p for p in ("support/module-scalac.sh", "support/gate-reader.sh",
-                                                "support/classdiff.py", "board/OracleCapture.java",
-                                                "scala3-typing/harness.py", "classfile/javap_members.py")], ROOT)
+def module_sources(path):
+    modules = modules_of(path)
+    return [p for p in path.rglob("*.scala") if p.is_file() and p.relative_to(path).parts[0] in modules]
+
+
+def handed_whole(path):
+    """Whether the recorder hands the fixture's directory itself to a compiler process as its source root: Scala CLI
+    builds the fixture (capture.compile_fixture), or teq builds its producers and scalac its client over them
+    (capture.cross_client)."""
+    return path.name in CROSS_PRODUCTS or any(line.lstrip().startswith("//>") for source in module_sources(path)
+                                              for line in source.read_text().splitlines())
 
 
 def fixture_inputs(path):
-    modules = modules_of(path)
-    return [p for p in path.rglob("*") if p.is_file()
-            and (p.suffix == ".scala" and p.relative_to(path).parts[0] in modules
-                 or p.name in ("generate.py", "sourceroots.txt"))]
+    """Every file of a fixture's directory handed whole to a compiler; else its module sources, its generator and its
+    source-root choice."""
+    if handed_whole(path):
+        return [p for p in path.rglob("*") if p.is_file()]
+    return [*module_sources(path), *(p for p in path.rglob("*") if p.is_file()
+                                     and p.name in ("generate.py", "sourceroots.txt"))]
 
 
-def head(fixtures):
-    return {"format": FORMAT, "scalac": SCALAC,
-            "columns": ["reference index", "opcode", "owner", "name", "descriptor", "interface", "origin"],
-            "generator": generator_digest(),
-            "sources": digest([p for path in fixtures.values() for p in fixture_inputs(path)], ROOT)}
+def head(path):
+    return {"format": FORMAT, "scalac": SCALAC, "columns": COLUMNS, "sources": digest(fixture_inputs(path), path)}
 
 
 def declaration_lines(key, paths, product):
@@ -399,6 +434,7 @@ def scalac_record(name, path, work, libraries, product=None):
                 break
             save_files(case / m, product / m, {".class", ".tasty"})
     records.sort(key=lambda row: row.get("method", []))
+    records.append({"fixture": name, "stages": outcome["stages"]})
     return records, {"families.tsv": lines}
 
 
@@ -409,6 +445,9 @@ def cross_record(name, module, case, rows, product=None):
         save_files(case / "over-teq" / module, product / "oracle-teq", {".class"})
     records = [dict(fixture=name, over="teq", **r) for r in rows]
     records.sort(key=lambda row: row.get("method", []))
+    if not any("producer_refused" in r for r in rows):
+        stage = json.loads((case / "over-teq.stage.json").read_text())
+        records.append({"fixture": name, "stages": {"over-teq": stage}})
     return records, {"over-teq.tsv": lines}
 
 
@@ -416,18 +455,21 @@ def fixture_record(name, path, work, library, libraries):
     from capture import cross_client
 
     records, declarations = scalac_record(name, path, work, libraries)
+    stage_row = records.pop()
     if name in CROSS_PRODUCTS:
         modules = modules_of(path)
         case = work / name
         rows = cross_client(path, modules, case, library, libraries)
         cross, facts = cross_record(name, modules[-1], case, rows)
+        if "stages" in cross[-1]:
+            stage_row["stages"].update(cross.pop()["stages"])
         records.extend(cross)
         declarations.update(facts)
+    records.append(stage_row)
     return records, declarations
 
 
 def check_fixture(name, actual, expected, facts, expected_facts):
-    from itertools import zip_longest
     for i, (got, want) in enumerate(zip_longest(actual, expected)):
         if got != want:
             raise ValueError(f"{name}: regenerated record {i + 1} differs: expected {want}, got {got}")
@@ -437,29 +479,44 @@ def check_fixture(name, actual, expected, facts, expected_facts):
                 raise ValueError(f"{name}: regenerated {table} line {i + 1} differs: expected {want}, got {got}")
 
 
+def write_fixture(directory, name, source, rows, declarations):
+    packed = []
+    for row in rows:
+        if "method" in row:
+            row = row.copy()
+            pack_method(row)
+        packed.append(json_text(row))
+    packed.append(json_text({"fixture": name, "declarations": declarations}))
+    body = ("\n".join(packed) + "\n").encode()
+    meta = head(source) | {"records": hashlib.sha256(body).hexdigest()}
+    file = directory / (name + ".jsonl")
+    file.write_bytes((json_text(meta) + "\n").encode() + body)
+    return file
+
+
 def oracle(fixtures, work, library, check):
-    from check import read_record
-    if check:
-        expected, expected_facts = read_record(HERE / RECORD, fixtures)
+    """Every fixture's record file written under `work` from fresh scalac products; with `check`, compared with the
+    reviewed file byte for byte. Returns the rows written and the fixtures whose record differs."""
+    output = work / RECORDS
+    output.mkdir()
     libraries = Libraries(library)
-    lines = []
     count = 0
+    moved = []
     try:
         for name, path in sorted(fixtures.items()):
             rows, declarations = fixture_record(name, path, work, library, libraries)
-            if check:
-                check_fixture(name, rows, expected[name], declarations, expected_facts[name])
-            count += len(rows)
-            for row in rows:
-                if "method" in row:
-                    pack_method(row)
-                lines.append(json_text(row))
-            lines.append(json_text({"fixture": name, "declarations": declarations}))
+            file = write_fixture(output, name, path, rows, declarations)
+            count += len(rows) + 1
+            if not check:
+                continue
+            regenerated, reviewed = (path.read_bytes().splitlines() for path in (file, HERE / RECORDS / file.name))
+            line = next((i for i, pair in enumerate(zip_longest(regenerated, reviewed), 1) if pair[0] != pair[1]), None)
+            if line is not None:
+                got, want = (lines[line - 1].decode() if line <= len(lines) else "nothing"
+                             for lines in (regenerated, reviewed))
+                print(f"{name}: regenerated record line {line} differs: expected {want[:2000]}, got {got[:2000]}",
+                      flush=True)
+                moved.append(name)
     finally:
         libraries.close()
-    payload = "\n".join(lines) + "\n"
-    meta = head(fixtures)
-    meta["records"] = hashlib.sha256(payload.encode()).hexdigest()
-    write_record(work / RECORD, json_text(meta) + "\n" + payload)
-    return (f"{count} of {count} match the record" if check else
-            f"{count} records of {len(fixtures)} fixtures in {work}")
+    return count, moved

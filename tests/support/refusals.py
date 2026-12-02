@@ -41,9 +41,14 @@ def teq_errors(path, src):
 def check_success(text, diagnostics):
     if re.search(r"^\d+ errors? found$|^-- .*Error:|\.scala:\d+:\d+: error: ", text, re.M):
         raise ValueError(f"compiler exit 0 with an error diagnostic: {text}")
-    if diagnostics is not None and any(d[0] == "error" for d in teq_diagnostics(text)):
+    if diagnostics is not None:
+        check_teq_success(text, diagnostics)
+
+
+def check_teq_success(text, diagnostics):
+    if any(d[0] == "error" for d in teq_diagnostics(text)):
         raise ValueError(f"compiler exit 0 with an error diagnostic: {text}")
-    if diagnostics is not None and diagnostics.exists():
+    if diagnostics.exists():
         for diag in read_teq_diagnostics(diagnostics, reader=parse):
             if diag["severity"] == "error":
                 raise ValueError(f"compiler exit 0 with an error diagnostic: {diag}")

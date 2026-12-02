@@ -14,6 +14,9 @@ each JDK and node the tables run on. A form found there is added as a rule of it
 pattern."""
 import re
 
+# The escape sequences that colour a terminal's text: a recorded stream's readers take it without them.
+COLOUR = re.compile(r"\x1b\[[0-9;]*m")
+
 # A frame of a module of the JDK: its number and line numbers move with the JDK's version. The modules are those
 # `java --list-modules` names on JDK 21 and on JDK 24 (versions cut); an application's own named module is not one.
 JDK_MODULES = frozenset((

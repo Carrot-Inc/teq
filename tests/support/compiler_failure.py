@@ -2,8 +2,8 @@
 import re
 import subprocess
 
+from recorded_stderr import COLOUR
 from refusals import check_success
-from dotty import COLOUR
 
 
 # Seconds per batch build and per program execution.

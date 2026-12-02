@@ -15,11 +15,39 @@ from tempfile import TemporaryDirectory
 from named_plants import KINDS as NAMED_KINDS, plants as named_plants
 from observation_plants import (KINDS as OBSERVATION_KINDS, WHOLE_ONLY as OBSERVATION_WHOLE_ONLY,
                                 plants as observation_plants)
+import binding_plants
+import core_plant
+import jvm_plants
+import plant_counts
+import witness_plants
+
+# One byte of each kind of input, changed in a copy of the tree with the record kept (tests/support/binding_plants.py).
+BINDING = {
+    "stale record: generated form": ("tests/erasure/generate.py", b'"F[Int]", "[F[X] <: X]"', b'"F[Int]", "[F[Y] <: X]"'),
+    "stale record: hand-written row": ("tests/erasure/rows/cal-14.scala", b"V(val i: Int)", b"V(val j: Int)"),
+    "stale record: fixture": ("tests/erasure/fixtures/Values.scala", b"val b = Make.byte", b"val b = Make.bytf"),
+    "stale record: observing module": ("tests/erasure/row_cases.py", b'"--all-mains"', b'"--all-mainz"'),
+    "stale record: reader source": ("tests/tasty/fromtasty/Gate.scala", b"no result in 120 s", b"no result in 121 s"),
+    "stale record: reader script": ("tests/support/gate-reader.sh", b"-S 3.8.4 --jvm", b"-S 3.8.5 --jvm"),
+    "stale record: shared recording module": ("tests/support/recorded_stderr.py", b"# A frame of a module of the JDK",
+                                              b"# A frame of a module of the JDJ"),
+    "stale record: the table's declaration": ("tests/erasure/record-inputs.json", b' "trace"', b'\t"trace"'),
+    binding_plants.LIBRARY_KIND: (None, None, None),
+}
+BINDING_LINE = "stale record: hand-written row"
+BINDING_FORMS = {"line": ["--tenth"], "whole": ["--whole"]}
+
+
+# The generator's own check (generate.own_package) and the whole form's batch check (run.depends_on_batch).
+GENERATOR = "generated program outside its package"
+BATCH = ("batch check: a neighbour declaring in a cell's package", "batch check control")
 
 
 REQUIRED = (
     *OBSERVATION_KINDS,
     *NAMED_KINDS,
+    *BINDING, binding_plants.CONTROL, binding_plants.COPY, *binding_plants.DECLARATION_KINDS, *witness_plants.KINDS,
+    *core_plant.KINDS, *jvm_plants.KINDS, *(GENERATOR, *BATCH),
     "option drops", "empty plant kind", "unlocated error on success", "listed multiline stdout", "changed stdout tail", "source probe method order",
     "unlisted no oracle", "duplicate method teq", "duplicate method scalac", "listed duplicate method", "source probe ACC_SYNTHETIC",
     "empty generated set", "empty selected set", "matching control", "descriptor", "ACC_BRIDGE", "message",
@@ -36,8 +64,11 @@ REQUIRED = (
 
 # The plants of scalac's reader of pickles compile that reader: they run in the whole form, and the gate's line
 # compiles no reader. The observation plants of its WHOLE_ONLY run there too: the waiting plants but one, the
-# plants of the recorded stream's forms.
-WHOLE_ONLY = (*(kind for kind in OBSERVATION_KINDS if kind.startswith("pickle ")), *OBSERVATION_WHOLE_ONLY)
+# plants of the recorded stream's forms, the binding plants but the line's one.
+WHOLE_ONLY = (*(kind for kind in OBSERVATION_KINDS if kind.startswith("pickle ")), *OBSERVATION_WHOLE_ONLY,
+              *(kind for kind in BINDING if kind != BINDING_LINE), binding_plants.COPY,
+              *binding_plants.DECLARATION_KINDS,
+              *(kind for kind in witness_plants.KINDS if kind not in witness_plants.LINE), GENERATOR, *BATCH)
 
 
 def line_kinds(sample):
@@ -45,12 +76,12 @@ def line_kinds(sample):
 
 
 def checked_selftest(run, version, sample=False):
-    output = StringIO()
+    output = plant_counts.captured()
     try:
         with redirect_stdout(output):
             selftest(run, version, sample)
     finally:
-        print(output.getvalue(), end="")
+        plant_counts.shown(output)
     from plant_counts import check_summary
     check_summary("erasure", output.getvalue(), line_kinds(sample))
 
@@ -119,6 +150,47 @@ def product_plants(root):
     struct.pack_into(">H", raw, offset, flags ^ 0x1000)
     path.write_bytes(raw)
     yield ("source probe ACC_SYNTHETIC", script, "members[0].flags"), dict(cell=probe, reference=ref)
+
+
+def generator_plants():
+    """A program given as another cell's, which opens a package not its own: the generator's check names it."""
+    from generate import cases, own_package
+    key, _, source = next(cases())
+    other = key[:-1] + str((int(key[-1]) + 1) % 10)
+    try:
+        own_package(other, source, set())
+    except ValueError as error:
+        print(f"plant {GENERATOR}: {error}")
+        yield GENERATOR
+        return
+    raise ValueError(f"{GENERATOR}: accepted {other}'s program opening package {key}")
+
+
+def batch_plants(root):
+    """A neighbour declaring `String` in a cell's package, built beside the batch of that cell and the next: the
+    whole form's batch check names the cell by its line; without the neighbour it names none."""
+    from generate import cases
+    from observe import fixtures, measure
+    from run import batch_issue, depends_on_batch
+    binary, library = os.environ.get("TEQ", "teq"), os.environ["SL"]
+    batched = [case for case in cases() if not fixtures(case[1])]
+    target = next(case for case in batched if "String" in case[2])
+    group = [target, batched[batched.index(target) + 1]]
+    neighbour = root / "Neighbour.scala"
+    root.mkdir(parents=True)
+    neighbour.write_text(f"package {target[0]}\nclass String\n")
+
+    def observe(directory, batch, neighbours=()):
+        return measure(directory, batch, False, binary, library, library, {}, neighbours)
+
+    for kind, place, neighbours, expected in ((BATCH[0], "planted", [neighbour], [batch_issue(target[0])]),
+                                              (BATCH[1], "control", [], [])):
+        rows = observe(root / place / "batch", group, neighbours)
+        found = [batch_issue(key) for key in depends_on_batch(root / place, group, rows, observe)]
+        if found != expected:
+            raise ValueError(f"{kind}: expected {expected}, found {found}")
+        print(f"plant {kind}: " + ("; ".join("FAIL " + line for line in found) or "no cell depends on its batch"))
+        yield kind
 
 
 def selftest(run, version, sample=False):
@@ -235,6 +307,16 @@ def selftest(run, version, sample=False):
             completed[kind] += 1
             ran += 1
         for kind in named_plants(root / "named"):
+            completed[kind] += 1
+            ran += 1
+        from run import AGAIN
+        for kind in binding_plants.plants(root, "erasure", BINDING, BINDING_FORMS, BINDING_LINE, sample, AGAIN):
+            completed[kind] += 1
+            ran += 1
+        from observe import scalac
+        for kind in (*witness_plants.plants("erasure", version, sample), *core_plant.plants(),
+                     *jvm_plants.plants(root / "jvm", lambda work, dest, source: [*scalac(work, dest), source]),
+                     *(() if sample else (*generator_plants(), *batch_plants(root / "batch")))):
             completed[kind] += 1
             ran += 1
         from option_plants import plants as option_plants

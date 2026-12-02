@@ -139,9 +139,15 @@ def tsv(name, product, diff):
 
 def reconcile(known, observed):
     messages = []
-    for line in sorted(observed - known):
+    before = {s.rsplit("\t", 2)[0]: s for s in known - observed if s.count("\t") == 10}
+    after = {s.rsplit("\t", 2)[0]: s for s in observed - known if s.count("\t") == 10}
+    changed = before.keys() & after.keys()
+    for key in sorted(changed):
+        messages.append(f"stale observation: {key}\n  listed {before[key].rsplit(chr(9), 2)[1:]}"
+                        f"\n  observed {after[key].rsplit(chr(9), 2)[1:]}")
+    for line in sorted(observed - known - {after[k] for k in changed}):
         messages.append(f"unlisted {line.split(chr(9))[4]}: {line}")
-    for line in sorted(known - observed):
+    for line in sorted(known - observed - {before[k] for k in changed}):
         messages.append(f"listed difference no longer observed: {line}")
     return messages
 

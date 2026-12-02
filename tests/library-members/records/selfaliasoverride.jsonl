@@ -1,0 +1,19 @@
+{"format":6,"scalac":"3.8.4","columns":["reference index","opcode","owner","name","descriptor","interface","origin"],"sources":"6a2ccd246862fc06858ed159626cb9237d68b0fe1b6272e9dd23d4eeda1afbe6","records":"334284c70861e1f9c28c3f3f2b6bb5ea682722eff41f56be068f8e7932cd0eba"}
+{"fixture":"selfaliasoverride","method":["sab/Graph","<init>","()V"],"upstream":[],"libraries":[[0,"invokespecial","java/lang/Object","<init>","()V",false,"JDK"]]}
+{"fixture":"selfaliasoverride","method":["sab/Graph","me","()Lsaa/RDF;"],"upstream":[],"libraries":[]}
+{"fixture":"selfaliasoverride","method":["sab/Graph","me","()Lsab/Graph;"],"upstream":[],"libraries":[]}
+{"fixture":"selfaliasoverride","method":["sab/Graph","rops","()Lsaa/ROps;"],"upstream":[],"libraries":[]}
+{"fixture":"selfaliasoverride","method":["sab/Graph$$anon$2","<init>","()V"],"upstream":[],"libraries":[[0,"invokespecial","java/lang/Object","<init>","()V",false,"JDK"]]}
+{"fixture":"selfaliasoverride","method":["sab/Graph$$anon$2","name","()Ljava/lang/String;"],"upstream":[],"libraries":[]}
+{"fixture":"selfaliasoverride","method":["sab/Model","me","()Lsab/Model$;"],"upstream":[],"libraries":[]}
+{"fixture":"selfaliasoverride","method":["sab/Model","rops","()Lsaa/ROps;"],"upstream":[],"libraries":[]}
+{"fixture":"selfaliasoverride","method":["sab/Model$","<clinit>","()V"],"upstream":[],"libraries":[]}
+{"fixture":"selfaliasoverride","method":["sab/Model$","<init>","()V"],"upstream":[],"libraries":[[0,"invokespecial","java/lang/Object","<init>","()V",false,"JDK"]]}
+{"fixture":"selfaliasoverride","method":["sab/Model$","me","()Lsaa/RDF;"],"upstream":[],"libraries":[]}
+{"fixture":"selfaliasoverride","method":["sab/Model$","me","()Lsab/Model$;"],"upstream":[],"libraries":[]}
+{"fixture":"selfaliasoverride","method":["sab/Model$","rops","()Lsaa/ROps;"],"upstream":[],"libraries":[]}
+{"fixture":"selfaliasoverride","method":["sab/Model$","writeReplace","()Ljava/lang/Object;"],"upstream":[],"libraries":[[0,"invokespecial","scala/runtime/ModuleSerializationProxy","<init>","(Ljava/lang/Class;)V",false,"scala-library"]]}
+{"fixture":"selfaliasoverride","method":["sab/Model$$anon$1","<init>","()V"],"upstream":[],"libraries":[[0,"invokespecial","java/lang/Object","<init>","()V",false,"JDK"]]}
+{"fixture":"selfaliasoverride","method":["sab/Model$$anon$1","name","()Ljava/lang/String;"],"upstream":[],"libraries":[]}
+{"fixture":"selfaliasoverride","stages":{"a":{"exit":0,"diagnostics":[]},"b":{"exit":0,"diagnostics":[]},"whole":{"exit":0,"diagnostics":[]}}}
+{"fixture":"selfaliasoverride","declarations":{"families.tsv":["java/lang/Object\t<init>\t()V\tconstructor","saa/RDF\t$init$\t()V\tconstructor","saa/RDF\tme\t()Lsaa/RDF;\tplain method","saa/RDF\trops\t()Lsaa/ROps;\tplain method","saa/ROps\t$init$\t()V\tconstructor","saa/ROps\tname\t()Ljava/lang/String;\tplain method","sab/Graph\t<init>\t()V\tconstructor","sab/Graph\tme\t()Lsaa/RDF;\tplain method","sab/Graph\tme\t()Lsab/Graph;\tplain method","sab/Graph\trops\t()Lsaa/ROps;\tplain method","sab/Graph$$anon$2\t<init>\t()V\tconstructor","sab/Graph$$anon$2\tname\t()Ljava/lang/String;\tplain method","sab/Model$\t<init>\t()V\tconstructor","sab/Model$\tMODULE$\tLsab/Model$;\tmodule field","sab/Model$\tme\t()Lsaa/RDF;\tplain method","sab/Model$\tme\t()Lsab/Model$;\tplain method","sab/Model$\trops\t()Lsaa/ROps;\tplain method","sab/Model$\twriteReplace\t()Ljava/lang/Object;\tplain method","sab/Model$$anon$1\t<init>\t()V\tconstructor","sab/Model$$anon$1\tname\t()Ljava/lang/String;\tplain method","scala/runtime/ModuleSerializationProxy\t<init>\t(Ljava/lang/Class;)V\tScala 2 member"]}}

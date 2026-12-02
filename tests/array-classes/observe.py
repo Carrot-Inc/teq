@@ -11,6 +11,7 @@ from time import monotonic
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "support"))
 from compiler_failure import LIMITS, CompilerFailure, command, failure_kind
+from program_observation import jvm
 from refusals import check_success, diagnose
 from transcript import build_diagnostics, observed, payload, stage
 
@@ -108,8 +109,8 @@ def observation(code, output, cell, listing, caller, stderr=""):
 
 
 def scalac_command(workspace, library, dest):
-    return ["scala-cli", "--power", "compile", "-S", SCALA, "--server=false", "--offline", "-q", "--jvm", "system",
-            "--workspace", workspace, "--classpath", library, "-d", dest]
+    return jvm("scala-cli", "--power", "compile", "-S", SCALA, "--server=false", "--offline", "-q", "--jvm", "system",
+               "--workspace", workspace, "--classpath", library, "-d", dest)
 
 
 SLOWEST = {"build": 0.0, "cell": 0.0}
@@ -132,10 +133,12 @@ def sources_of(name, cell):
     return {"Common.scala", cell.maker_id + ".scala", cell.use_id + ".scala", name + ".scala"}
 
 
-def measure(root, sources, cells, scalac, binary, library, cell_times, *, complete=False):
+def measure(root, sources, cells, scalac, binary, library, cell_times, *, complete=False, neighbours=()):
+    """`neighbours`: names of `sources` built beside the pieces and entries in every build, no cell's (the batch
+    check's plant)."""
     stages = []
     try:
-        rows = measure_batch(root, sources, cells, scalac, binary, library, cell_times, stages)
+        rows = measure_batch(root, sources, cells, scalac, binary, library, cell_times, stages, neighbours)
     except CompilerFailure as failure:
         if len(cells) == 1:
             rows = {key: observed(refusal(failure.kind), stages, sources_of(key, cell), root, abnormal=True)
@@ -149,13 +152,14 @@ def measure(root, sources, cells, scalac, binary, library, cell_times, *, comple
             for i, part in enumerate((entries[:middle], entries[middle:])):
                 directory = root / str(i)
                 directory.mkdir()
-                rows.update(measure(directory, sources, dict(part), scalac, binary, library, cell_times, complete=True))
+                rows.update(measure(directory, sources, dict(part), scalac, binary, library, cell_times, complete=True,
+                                    neighbours=neighbours))
             if not any(row["build"] == failure.kind for row in rows.values()):
                 raise ValueError(f"compiler failure in batch only: {failure}") from failure
     return rows if complete else {key: payload(row) for key, row in rows.items()}
 
 
-def measure_batch(root, sources, cells, scalac, binary, library, cell_times, stages=None):
+def measure_batch(root, sources, cells, scalac, binary, library, cell_times, stages=None, neighbours=()):
     if stages is None:
         stages = []
 
@@ -173,7 +177,7 @@ def measure_batch(root, sources, cells, scalac, binary, library, cell_times, sta
     javac = shutil.which("javac")
     if javac not in LAUNCHER:
         (root / "Launch.java").write_text(LAUNCH)
-        checked_stage("launcher", ["javac", "-d", root, root / "Launch.java"])
+        checked_stage("launcher", jvm("javac", "-d", root, root / "Launch.java"))
         LAUNCHER[javac] = {path.name: path.read_bytes() for path in root.glob("*.class")}
     for name, content in LAUNCHER[javac].items():
         (root / name).write_bytes(content)
@@ -200,7 +204,7 @@ def measure_batch(root, sources, cells, scalac, binary, library, cell_times, sta
                         "--diagnostics", diagnostics]
             start = monotonic()
             result, out, _ = stage("entries" if with_entries else "pieces",
-                                [*args, src / "Common.scala", *(src / (n + ".scala") for n in names)],
+                                [*args, src / "Common.scala", *(src / (n + ".scala") for n in (*neighbours, *names))],
                                 LIMITS["build"], root)
             timed("build", start)
             stages.append(result)
@@ -224,8 +228,8 @@ def measure_batch(root, sources, cells, scalac, binary, library, cell_times, sta
     uses += sorted(n for n, cell in cells.items() if not rejected.keys() & {cell.maker_id, cell.use_id, n})
     listings = {}
     if uses:
-        checked_stage("marked use", ["java", "-cp", root, "ListUses", "-c", "-s", "-p", "-classpath", dest,
-                                     *("arrmap." + n + "$" for n in uses)])
+        checked_stage("marked use", jvm("java", "-cp", root, "ListUses", "-c", "-s", "-p", "-classpath", dest,
+                                        *("arrmap." + n + "$" for n in uses)))
         text = (root / "marked.txt").read_text()
         for block in re.split(r"^Compiled from ", text, flags=re.M)[1:]:
             name = re.match(r'"(C\d+|P\d+_\d+)\.scala"', block)
@@ -243,7 +247,7 @@ def measure_batch(root, sources, cells, scalac, binary, library, cell_times, sta
                 return n, observed(refusal(rejected[component]), builds, sources_of(n, cell), root)
         cp = os.pathsep.join(map(str, (dest, library, root)))
         start = monotonic()
-        args = ["java", "-XX:TieredStopAtLevel=1", "-cp", cp, "Launch", n]
+        args = jvm("java", "-XX:TieredStopAtLevel=1", "-cp", cp, "Launch", n)
         vm, _, stderr = stage("program", args, LIMITS["cell"], root)
         if vm["timed_out"]:
             raise subprocess.TimeoutExpired(args, LIMITS["cell"])

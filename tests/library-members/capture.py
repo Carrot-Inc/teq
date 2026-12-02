@@ -1,23 +1,47 @@
 """Compile each module in a clean directory with the module suite's Scala CLI invocation."""
 import json
 import os
+import re
 import shutil
-import subprocess
 from pathlib import Path
 
-from fixtures import HERE, ROOT, prepare, sources
+from fixtures import HERE, ROOT, prepare, sources, uses_cli
+import program_observation
 
 CELL_SECONDS = 240
+# A Scala CLI build of one module or of scalac's class path; the plugin's, the driver's and a view's build.
+TOOL_SECONDS = 330
+SMALL_TOOL_SECONDS = 90
+# The batch capture: each of its cells is bounded by CELL_SECONDS, and a cold whole run of the suite over every
+# fixture with four workers took 616 to 740 s at loads of 10 to 32.
+BATCH_SECONDS = 3600
 
-MODULE_BUILD = """
+MODULE_BUILD = f"""
 . tests/support/module-scalac.sh
 out=$1
 whole_file=1
 shift
 sl=$1 dest=$2 sroot=$3
 shift 3
-scalac "$sl" "$dest" --scalac-option -color:never --scalac-option -sourceroot --scalac-option "$sroot" "$@"
+scalac "$sl" "$dest" {" ".join(program_observation.JVM_WORDS["scala-cli"])} \\
+  --scalac-option -color:never --scalac-option -sourceroot --scalac-option "$sroot" "$@"
 """
+
+
+def launched(what, args, limit, cwd=None):
+    """One recorder process through the tables' one launcher; its bound and a failed exit are failures named by
+    `what`. Returns the exit and both streams."""
+    status, timed_out, stdout, stderr = program_observation.bounded(args, limit, cwd)
+    if timed_out:
+        raise ValueError(f"{what}: timed out at its bound of {limit} s")
+    return status, stdout.decode(), stderr.decode()
+
+
+def succeeded(what, args, limit, cwd=None):
+    status, stdout, stderr = launched(what, args, limit, cwd)
+    if status:
+        raise ValueError(f"{what}: exit {status}: {(stdout + stderr)[-2000:]}")
+    return stdout
 
 
 def plugin_args(work, output):
@@ -63,22 +87,32 @@ def scalac_result(cell, status, diagnostic):
     return diagnostic
 
 
+def scalac_cli_stage(status, log):
+    from observe import COLOUR, scalac_diagnostics
+    rendering = re.sub(r"^ +(\d+ \|)", r"\1", COLOUR.sub("", log), flags=re.M)
+    return {"exit": status, "diagnostics": [
+        {"severity": level, "file": file, "line": line if file else None,
+         "column": col if file else None, "message": list(message)}
+        for level, file, line, col, message in scalac_diagnostics(rendering)]}
+
+
 def compile_fixture(item, work, library):
     from observe import first_scalac_error
     name, fixture = item
     case = work / name
     case.mkdir()
     path, modules = prepare(fixture, case)
-    outcome = {}
+    outcome = {"stages": {}}
     for module, cp, files in builds(path, modules, case, library):
         if "refused" in outcome and module != "whole":
             continue
         args = ["bash", "-c", MODULE_BUILD, "module", work, cp, case / module, path, *(a for opt in plugin_args(work, case / (module + ".families"))
                                   for a in ("--scalac-option", opt)), *files]
-        result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=330)
-        log = result.stdout + result.stderr
+        status, stdout, stderr = launched(f"{name}/{module}: scalac", args, TOOL_SECONDS, ROOT)
+        log = stdout + stderr
         (case / f"{module}.log").write_text(log)
-        diag = scalac_result(f"{name}/{module}", result.returncode, first_scalac_error(log))
+        outcome["stages"][module] = scalac_cli_stage(status, log)
+        diag = scalac_result(f"{name}/{module}", status, first_scalac_error(log))
         if diag:
             if module == "whole":
                 outcome["whole_refused"] = diag
@@ -110,24 +144,32 @@ def read_status(path, modules):
 def batch_outcome(raw, name, modules):
     from observe import first_scalac_error
     statuses = read_status(raw / f"{name}.status", modules)
-    first_errors = {}
+    diagnostics = {group: [] for group in statuses}
     for line in (raw / f"{name}.jsonl").read_text().splitlines():
         d = json.loads(line)
         group = d["group"]
         if type(group) is not int or group not in statuses:
             raise ValueError(f"{name}: diagnostic of unknown compiler group {group}")
-        if d["level"] == 2 and group not in first_errors:
-            first_errors[group] = d
-    outcome = {}
+        diagnostics[group].append(d)
+    outcome = {"stages": {}}
     for group, module in enumerate(modules):
         diagnostic = None
-        if group in first_errors:
-            raw_error = first_errors[group]
+        raw_error = next((d for d in diagnostics[group] if d["level"] == 2), None)
+        if raw_error is not None:
             diagnostic = first_scalac_error(raw_error["rendered"])
             if diagnostic is None:
                 raise ValueError(f"{name}/{module}: unread scalac error diagnostic")
             diagnostic["id"] = raw_error["id"]
         diag = scalac_result(f"{name}/{module}", statuses[group], diagnostic)
+        entries = []
+        for d in diagnostics[group]:
+            file = d["file"]
+            if file and Path(file).is_absolute():
+                file = os.path.relpath(file, raw.parent if Path(file).is_relative_to(raw.parent) else ROOT)
+            entries.append({"severity": ("info", "warning", "error")[d["level"]], "file": file,
+                            "line": d["line"] + 1 if file else None, "column": d["column"] + 1 if file else None,
+                            "id": d["id"], "message": d["message"].splitlines()})
+        outcome["stages"][module] = {"exit": statuses[group], "diagnostics": entries}
         if diag:
             if module == "whole":
                 outcome["whole_refused"] = diag
@@ -139,14 +181,14 @@ def batch_outcome(raw, name, modules):
 def prepare_plugin(work):
     if shutil.which("scala-cli") is None:
         raise ValueError("scalac missing: scala-cli not on PATH")
-    launch = subprocess.run(["bash", "-c", '. tests/support/gate-reader.sh && gate_reader "$1"',
-                             "compiler", work / "compiler"], cwd=ROOT, capture_output=True,
-                            text=True, timeout=330, check=True)
-    compiler = launch.stdout.strip()
+    compiler = succeeded("scalac 3.8.4's class path (gate_reader)",
+                         ["bash", "-c", '. tests/support/gate-reader.sh && gate_reader "$1"', "compiler",
+                          work / "compiler"], TOOL_SECONDS, ROOT).strip()
     plugin = work / "family-plugin"
     plugin.mkdir()
-    subprocess.run(["java", "-cp", compiler, "dotty.tools.dotc.Main", "-classpath", compiler, "-d", plugin,
-                    HERE / "MemberFamilies.scala"], check=True, timeout=90)
+    succeeded("the member-families plugin's compilation",
+              program_observation.jvm("java", "-cp", compiler, "dotty.tools.dotc.Main", "-classpath", compiler,
+                                      "-d", plugin, HERE / "MemberFamilies.scala"), SMALL_TOOL_SECONDS)
     (plugin / "plugin.properties").write_text("pluginClass=members.MemberFamilies\n")
     return compiler
 
@@ -158,12 +200,12 @@ def compile_all(fixtures, work, library, jobs):
     driver = work / "driver"
     reporter = ROOT / "tests/board/OracleCapture.java"
     driver.mkdir()
-    subprocess.run(["javac", "-cp", compiler, "-d", driver, reporter], check=True, timeout=90)
+    succeeded("the capture driver's compilation",
+              program_observation.jvm("javac", "-cp", compiler, "-d", driver, reporter), SMALL_TOOL_SECONDS)
     manifest, modules_by_name = [], {}
     for name, path in sorted(fixtures.items()):
         # Let Scala CLI interpret source directives, exactly as it does for tests/modules.
-        if any(line.lstrip().startswith("//>") for f in path.glob("**/*.scala")
-               for line in f.read_text().splitlines()):
+        if uses_cli(path):
             print(compile_fixture((name, path), work, library), flush=True)
             continue
         case = work / name
@@ -183,15 +225,23 @@ def compile_all(fixtures, work, library, jobs):
     raw = work / "diagnostics"
     raw.mkdir()
     cp = os.pathsep.join((str(driver), compiler))
-    subprocess.run(["java", "-Xmx4g", "-Xss2m", "-cp", cp, "OracleCapture", plan, raw,
-                    str(jobs), str(CELL_SECONDS), "javac", "--compiler-exit"], check=True)
+    status, stdout, stderr = launched(f"scalac's batch capture of {', '.join(sorted(modules_by_name))}",
+                                      program_observation.jvm(
+                                          "java", "-Xmx4g", "-Xss2m", "-cp", cp, "OracleCapture", plan, raw,
+                                          str(jobs), str(CELL_SECONDS), "javac", "--compiler-exit", "--messages"),
+                                      BATCH_SECONDS)
+    (work / "capture.log").write_text(stdout + stderr)
+    if status:
+        raise ValueError(f"scalac's batch capture: exit {status}; its output in {work / 'capture.log'}")
     for name, modules in modules_by_name.items():
         outcome = batch_outcome(raw, name, modules)
         (work / name / "outcome.json").write_text(json.dumps(outcome))
     print(f"scalac 3.8.4 compiled {len(fixtures)} fixture chains", flush=True)
 
 
-def build(module, path, dest, parents, library):
+def build(module, path, dest, parents, library, *, stage=None, work=None):
+    from observe import read_teq_diagnostics
+
     dest.parent.mkdir(parents=True, exist_ok=True)
     diagnostic = dest.with_suffix(".diagnostics")
     module_root = (path / "sourceroots.txt").is_file() and (path / "sourceroots.txt").read_text().strip() == "module"
@@ -201,35 +251,41 @@ def build(module, path, dest, parents, library):
             "--diagnostics", diagnostic, "--sourceroot", path / module if module_root else path,
             "--classpath", classpath, *sources(path, module)]
     try:
-        p = subprocess.run(args, cwd=dest.parent, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                           text=True, timeout=CELL_SECONDS)
+        status, timed_out, stdout, stderr = program_observation.bounded(args, CELL_SECONDS, dest.parent)
     except FileNotFoundError as exc:
         if exc.filename != str(teq) and exc.filename != teq:
             raise
-        return {"failed": module, "kind": "missing binary"}
-    except subprocess.TimeoutExpired:
-        return {"failed": module, "kind": "timed out"}
-    errors = []
-    if p.returncode in (0, 1) and diagnostic.is_file():
-        errors = [d for line in diagnostic.read_text().splitlines() if (d := json.loads(line)).get("severity") == "error"]
-    if p.returncode == 0:
+        status, timed_out, stdout, stderr = "missing binary", False, b"", b""
+    if timed_out:
+        status = "timed out"
+    records = read_teq_diagnostics(diagnostic, reader=json.loads) if diagnostic.is_file() else []
+    stdout = stdout.decode("utf-8", "surrogateescape")
+    stderr = stderr.decode("utf-8", "surrogateescape")
+    if stage is not None:
+        from stages import process
+        stage.update(process(status, records, stdout, stderr, work))
+    if isinstance(status, str):
+        return {"failed": module, "kind": status}
+    errors = [d for d in records if d["severity"] == "error"]
+    log = stdout + stderr
+    if status == 0:
         from observe import COLOUR
         from harness import teq_diagnostics
-        if errors or any(d[0] == "error" for d in teq_diagnostics(COLOUR.sub("", p.stdout))):
+        if errors or any(d[0] == "error" for d in teq_diagnostics(COLOUR.sub("", log))):
             return {"failed": module, "kind": "exit 0 with error diagnostic"}
         if not (dest / "teq-products.json").is_file():
             raise ValueError(f"{path.name}/{module}: successful build missing product manifest")
         return None
-    (dest.with_suffix(".log")).write_text(p.stdout)
-    if "has overflowed its stack" in p.stdout:
+    (dest.with_suffix(".log")).write_bytes(log.encode("utf-8", "surrogateescape"))
+    if "has overflowed its stack" in log:
         return {"failed": module, "kind": "stack overflow"}
-    if p.returncode < 0:
-        return {"failed": module, "kind": f"signal {-p.returncode}"}
-    if p.returncode == 101 and "panicked at" in p.stdout:
+    if status < 0:
+        return {"failed": module, "kind": f"signal {-status}"}
+    if status == 101 and "panicked at" in log:
         return {"failed": module, "kind": "panic"}
-    if p.returncode == 3:
+    if status == 3:
         # The JVM backend writes these errors to stderr without a structured source position.
-        lines = p.stdout.splitlines()
+        lines = log.splitlines()
         if lines and lines[-1].endswith(("construct not supported by the JVM backend",
                                         "constructs not supported by the JVM backend")):
             first = next((i for i, line in enumerate(lines) if line.startswith("jvm backend: ")), None)
@@ -238,8 +294,8 @@ def build(module, path, dest, parents, library):
                             if lines[i].startswith("jvm backend: ")), len(lines) - 1)
                 return {"refused": module, "diagnostic": {"severity": "error", "file": None,
                         "line": None, "column": None, "message": lines[first:end]}}
-    if p.returncode != 1:
-        return {"failed": module, "kind": f"exit {p.returncode}"}
+    if status != 1:
+        return {"failed": module, "kind": f"exit {status}"}
     if errors:
         d = errors[0]
         diag = {"severity": "error", "file": Path(d["file"]).name if d.get("file") else None,
@@ -267,23 +323,33 @@ def producer_views(parents, case):
     views = []
     for parent in parents:
         view = case / "view" / parent.name
-        subprocess.run(["bash", "-ec", 'set -o pipefail; . tests/support/module-scalac.sh; view "$1" "$2"',
-                        "view", parent, view], cwd=ROOT, check=True, timeout=90)
+        succeeded(f"{case.name}: the view of {parent.name}",
+                  ["bash", "-ec", 'set -o pipefail; . tests/support/module-scalac.sh; view "$1" "$2"', "view",
+                   parent, view], SMALL_TOOL_SECONDS, ROOT)
         views.append(view)
     return views
 
 
 def capture_cross(path, m, case, library, libraries, views, plugin_work):
-    from observe import Scope, disassemble, first_scalac_error, producer_rows
+    from observe import Scope, first_scalac_error
     client = case / "over-teq" / m
     cp = os.pathsep.join(map(str, [library, *views]))
-    launch = subprocess.run(["bash", "-c", MODULE_BUILD, "module", case, cp, client, path, *(a for opt in plugin_args(plugin_work, case / "over-teq.families")
-                                 for a in ("--scalac-option", opt)), *sources(path, m)],
-                            cwd=ROOT, capture_output=True, text=True, timeout=330)
+    status, stdout, stderr = launched(
+        f"{path.name}/{m} over teq: scalac",
+        ["bash", "-c", MODULE_BUILD, "module", case, cp, client, path,
+         *(a for opt in plugin_args(plugin_work, case / "over-teq.families") for a in ("--scalac-option", opt)),
+         *sources(path, m)], TOOL_SECONDS, ROOT)
     scope = Scope(views, client, libraries)
-    diag = scalac_result(f"{path.name}/{m} over teq", launch.returncode, first_scalac_error(launch.stdout + launch.stderr))
-    if diag:
-        rows = [{"refused": m, "diagnostic": diag}]
+    log = stdout + stderr
+    diag = scalac_result(f"{path.name}/{m} over teq", status, first_scalac_error(log))
+    (case / "over-teq.stage.json").write_text(json.dumps(scalac_cli_stage(status, log)))
+    return cross_rows(scope, m, diag)
+
+
+def cross_rows(scope, module, diagnostic):
+    from observe import disassemble, producer_rows
+    if diagnostic:
+        rows = [{"refused": module, "diagnostic": diagnostic}]
     else:
         rows = disassemble(scope) or [{"empty": True}]
     rows.append({"producer": producer_rows(scope, scope.parents.keys())})

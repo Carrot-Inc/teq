@@ -13,7 +13,7 @@ POOL_CLOCK = Lock()
 FAMILIES = {"module field", "default getter", "inline accessor", "super accessor",
             "value class extension", "trait static helper", "Scala 2 member",
             "Java member", "constructor", "plain method", "bridge", "array member", "field", "unplaced"}
-FAMILY_HEADER = "family\tcells\tdiffering"
+FAMILY_HEADER = "fixture\tfamily\tcells\tdiffering"
 POOL_HEADER = "fixture\tcompiler\tproduct\tclass\tpool index\ttag\towner\tmember\tdescriptor\treason\toperand comparison\tfamily"
 DEFECT_HEADER = "fixture\tclass\tpool index\ttag\towner\tmember\tdescriptor\tdotty declaration\tdotty call\tobserved failure"
 METHOD_HEADER = "fixture\tcompiler\tproduct\tclass\tmethod\tdescriptor\tinstruction comparison"
@@ -90,6 +90,7 @@ class Families:
 class Profile:
     def __init__(self, name):
         self.name = name
+        self.stages = {}
         self.cells = Counter()
         self.wrong = Counter()
         self.unplaced = Counter()
@@ -213,7 +214,7 @@ class Profile:
         return Families(scope, parents, evidence)
 
 
-def table_lines(path, header):
+def table_lines(path, header, fixtures=None):
     with path.open() as f:
         if f.readline().rstrip("\n") != header:
             raise ValueError(f"malformed {path.name} header")
@@ -222,7 +223,29 @@ def table_lines(path, header):
         raise ValueError(f"duplicate record in {path.name}")
     if any(len(row.split("\t")) != len(header.split("\t")) for row in lines):
         raise ValueError(f"malformed record in {path.name}")
+    if fixtures is not None:
+        for line in lines:
+            name = line.partition("\t")[0]
+            if name not in fixtures:
+                raise ValueError(f"{path.name}: no record file for {name}")
     return lines
+
+
+def read_families(path, cases):
+    """Each fixture's cells and differing cells by reader family; the population's totals are printed, never kept."""
+    table = {}
+    for line in table_lines(path, FAMILY_HEADER, cases):
+        fixture, family, cells, differing = line.split("\t")
+        if (family not in FAMILIES or (fixture, family) in table or not cells.isdecimal() or not differing.isdecimal()
+                or str(int(cells)) != cells or str(int(differing)) != differing or not 0 < int(cells) >= int(differing)):
+            raise ValueError(f"invalid family record {line}")
+        table[fixture, family] = int(cells), int(differing)
+    return table
+
+
+def family_roster(table, cases):
+    if missing := sorted(set(cases) - {fixture for fixture, _ in table}):
+        raise ValueError(f"missing family listing: {missing}")
 
 
 def write_lines(path, header, lines):
@@ -231,7 +254,7 @@ def write_lines(path, header, lines):
 
 def check_resolution(unresolved, names, cases, measure, work):
     defects = {}
-    for row in table_lines(HERE / "oracle-defects.tsv", DEFECT_HEADER):
+    for row in table_lines(HERE / "oracle-defects.tsv", DEFECT_HEADER, cases):
         fixture, owner, index, tag, target, member, desc, declaration, call, failure = row.split("\t")
         key = fixture, owner, index, tag, target, member, desc
         if (fixture not in cases or not index.isdecimal() or int(index) < 1 or tag not in TAGS
@@ -268,7 +291,7 @@ def check_resolution(unresolved, names, cases, measure, work):
                 ("\t".join(row) for row in defects.values() if row[0] in names))
     write_lines(work / "unresolved.tsv", POOL_HEADER, actual)
     if not measure:
-        saved = table_lines(HERE / "unresolved.tsv", POOL_HEADER)
+        saved = table_lines(HERE / "unresolved.tsv", POOL_HEADER, cases)
         pool_indices = set()
         for row in saved:
             fixture, compiler, product, owner, index, tag, target, member, desc, why, comparison, family = row.split("\t")
@@ -292,7 +315,7 @@ def check_resolution(unresolved, names, cases, measure, work):
     return f"unresolved {counts}; oracle defects {len(actual_defects)}"
 
 
-def summarize(profiles, work, cases, whole, measure):
+def summarize(profiles, work, cases, measure):
     cells, wrong, references = Counter(), Counter(), Counter()
     unresolved, methods = [], []
     for p in profiles:
@@ -304,7 +327,7 @@ def summarize(profiles, work, cases, whole, measure):
     names = {p.name for p in profiles}
     if len(names) != len(profiles):
         raise ValueError("duplicated fixture profile")
-    family_lines = {f"{family}\t{count}\t{wrong[family]}" for family, count in cells.items()}
+    family_lines = {f"{p.name}\t{family}\t{count}\t{p.wrong[family]}" for p in profiles for family, count in p.cells.items()}
     write_lines(work / "families.tsv", FAMILY_HEADER, family_lines)
     write_lines(work / "resolution-methods.tsv", METHOD_HEADER, methods)
     for (compiler, product), count in sorted(references.items()):
@@ -324,17 +347,18 @@ def summarize(profiles, work, cases, whole, measure):
     print(f"resolution checking time {seconds:.2f} s (serial constant-pool checks)")
     print(f"comparison cells {sum(cells.values())}, equal {sum(cells.values()) - sum(wrong.values())}, "
           f"differing {sum(wrong.values())}, no oracle {sum(p.no_oracle for p in profiles)}")
+    print("family totals (cells/differing) " + ", ".join(f"{f} {cells[f]}/{wrong[f]}" for f in sorted(cells)))
     if not measure:
-        saved = table_lines(HERE / "families.tsv", FAMILY_HEADER)
-        inventory = {}
-        for row in saved:
-            family, n, d = row.split("\t")
-            if family not in FAMILIES or family in inventory or not 0 <= int(d) <= int(n) or not int(n):
-                raise ValueError(f"invalid family record {row}")
-            inventory[family] = int(n)
-        if inventory.keys() != cells.keys():
-            raise ValueError(f"family coverage differs: {sorted(inventory.keys() ^ cells.keys())}")
-        if whole and set(saved) != family_lines:
-            raise ValueError(f"family counts differ: {sorted(set(saved) ^ family_lines)}")
-        print(f"reader families covered {len(cells)} of {len(inventory)}")
+        judge_families(read_families(HERE / "families.tsv", cases), family_lines, names, cells.keys())
     return check_resolution(unresolved, names, cases, measure, work)
+
+
+def judge_families(table, observed, names, covered):
+    """The judged fixtures' lines exactly; the judged fixtures still cover every family the table names."""
+    saved = {f"{fixture}\t{family}\t{n}\t{d}" for (fixture, family), (n, d) in table.items() if fixture in names}
+    if differ := sorted({line.partition("\t")[0] for line in saved ^ observed}):
+        raise ValueError(f"family lines differ at {differ}")
+    families = {family for _, family in table}
+    if families != covered:
+        raise ValueError(f"family coverage differs: {sorted(families ^ covered)}")
+    print(f"reader families covered {len(covered)} of {len(families)}")

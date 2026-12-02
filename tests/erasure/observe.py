@@ -9,12 +9,19 @@ from time import monotonic
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "support"))
 from compiler_failure import LIMITS, command, compiler, failure_kind
 from classdiff import ClassFile
-from program_observation import located, own, portable, run_stage
+from program_observation import jvm, located, own, portable, run_stage
 from refusals import check_success, diagnose
 
 HERE = Path(__file__).resolve().parent
 SCALA = "3.8.4"
 ACC_BRIDGE = 0x40
+# The fixture sources a cell's program is built with, by the cell's variant. A fixture declares outside the package
+# of the cell, so a cell that takes one is built alone (tests/erasure/run.sh's header).
+FIXTURES = {"Tuple99 alias tail": ("fixtures/Alias.scala",)}
+
+
+def fixtures(meta):
+    return [HERE / path for path in FIXTURES.get(meta[1], ())]
 
 
 def instructions(method):
@@ -126,8 +133,8 @@ def checked(args, *, scala=False):
 
 def scalac(work, dest):
     # Offline and quiet, Scala CLI prints nothing of its own: a recorded stream is the compiler's.
-    return ["scala-cli", "--power", "compile", "-S", SCALA, "--server=false", "--offline", "-q", "--jvm", "system",
-            "--workspace", work, "-d", dest]
+    return jvm("scala-cli", "--power", "compile", "-S", SCALA, "--server=false", "--offline", "-q", "--jvm", "system",
+               "--workspace", work, "-d", dest)
 
 
 # Scala CLI names its project's directory after the workspace's path.
@@ -177,7 +184,7 @@ def producer(root):
     dest.mkdir()
     checked([*scalac(root / "macro-work", dest), HERE / "fixtures/Macro.scala", HERE / "fixtures/Values.scala"], scala=True)
     jar = root / "producer.jar"
-    checked(["jar", "--create", "--file", jar, "-C", dest, "."])
+    checked(jvm("jar", "--create", "--file", jar, "-C", dest, "."))
     return jar
 
 
@@ -290,7 +297,8 @@ def compile_cells(root, src, pending, oracle, build, read, times, tokens):
     return result
 
 
-def measure(root, group, oracle, binary, library, jar, times):
+def measure(root, group, oracle, binary, library, jar, times, neighbours=()):
+    """`neighbours`: sources built beside the group's programs in every build, no cell's (the batch check's plant)."""
     src = root / "src"
     src.mkdir(parents=True)
     pending = {}
@@ -303,8 +311,8 @@ def measure(root, group, oracle, binary, library, jar, times):
         args = (scalac(root / "work", dest) if oracle else
                 [binary, "compiler", "build", "--target", "jvm", "--products", dest, "--diagnostics", diag])
         files = [src / (k + ".scala") for k in inputs]
-        if any(m[1] == "Tuple99 alias tail" for m in inputs.values()):
-            files.append(HERE / "fixtures/Alias.scala")
+        files += dict.fromkeys(path for meta in inputs.values() for path in fixtures(meta))
+        files += neighbours
         return [*args, "--classpath", cp, *files]
 
     return compile_cells(root, src, pending, oracle, build,

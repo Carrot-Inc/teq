@@ -1,7 +1,6 @@
 """The scalac record and the exact departures admitted by known.tsv."""
 from collections import Counter, defaultdict
 import csv
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -11,6 +10,7 @@ from compiler_failure import valid_failure
 from refusals import same_build, validate_error
 from matrix_records import exact_ids, parse, read_table, record_digest
 import program_observation
+import record_inputs
 from transcript import digest, payload
 
 
@@ -18,7 +18,8 @@ HERE = Path(__file__).resolve().parent
 FIELDS = ("build", "class", "descriptor", "call", "operation", "output", "status")
 MARKED = ("class", "descriptor", "call", "operation")
 KINDS = ("producer", "consumer", "both", "other")
-VERSION = {"format": 5, "scalac": SCALA, "generator": hashlib.sha256((HERE / "generate.py").read_bytes()).hexdigest()}
+VERSION = {"format": 5, "scalac": SCALA, "inputs": record_inputs.digests(HERE)}
+AGAIN = "tests/array-classes/run.sh --oracle --results DIR --jobs 4 --install tests/array-classes/scalac.jsonl"
 LIST_HEADER = "# id\tkind\trow title (other)\tscalac code\tscalac record digest\tscalac sha256\tteq sha256\tobserved fields"
 
 

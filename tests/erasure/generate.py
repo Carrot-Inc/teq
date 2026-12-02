@@ -135,6 +135,9 @@ add("polyfunction", "union parent through bottom bound", "P[T]", "[T <: Null]", 
 
 
 def cases():
+    """Every program opens the package its cell names and declares only inside it (a packaging of its own nests
+    there), so no two programs of a batch share a package: checked over every source this yields."""
+    packages = set()
     for i, (form, variant, base, params, declarations) in enumerate(spec):
         for depth in range(3):
             typ = "(" + "Array[" * depth + base + "]" * depth + ")"
@@ -159,4 +162,13 @@ def cases():
             for j, position in enumerate(positions):
                 key = f"e{i:03}a{depth}p{j}"
                 source = f"package {key}\n{declarations}\n{bodies[position]}\n"
+                own_package(key, source, packages)
                 yield key, (form, variant, depth, position), source
+
+
+def own_package(key, source, packages):
+    """`source`, the program of the cell `key`, opens the package `key` names, no other program of `packages` has
+    opened it, and nothing in it names the root package (a packaging of its own nests in the cell's)."""
+    if not source.startswith(f"package {key}\n") or key in packages or not key.isidentifier() or "_root_" in source:
+        raise ValueError(f"{key}: a generated program declares outside a package of its own")
+    packages.add(key)

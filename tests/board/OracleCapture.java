@@ -4,7 +4,7 @@
 // diagnostic's level, its position or none, its message id or none, and its text as vulpix's console renders that one
 // diagnostic (MessageRendering.messageAndPos: compiler/test/dotty/tools/dotc/reporting/TestReporter.scala).
 //
-// Usage: java -cp <scalac's class path>:<this class> OracleCapture <manifest> <out dir> <threads> <limit seconds> <javac> [--compiler-exit]
+// Usage: java -cp <scalac's class path>:<this class> OracleCapture <manifest> <out dir> <threads> <limit seconds> <javac> [--compiler-exit [--messages]]
 //   manifest: one test a line: id \t group \x1e group ... ; a group: scalac's arguments \x1f-separated, then optionally
 //   \x1d and javac's arguments (vulpix's compileWithJavac after the group's compilation).
 //   out: <id>.jsonl (one JSON object a diagnostic: group, level, kind (the Diagnostic's class), id, file, line, column,
@@ -12,6 +12,7 @@
 //   console prints it), phase (the reporting phase's name), rendered) and <id>.status (one line a
 //   step: group, step (scalac|javac), outcome (ok|exception|timeout|launch|exit N), detail).
 // With --compiler-exit, a normal scalac refusal records exit 1 (Driver.main uses process(...).hasErrors).
+// --messages also records the diagnostic message apart from its console rendering.
 // The working directory is the corpus root: the paths are relative to it, as vulpix's.
 import dotty.tools.dotc.core.Contexts;
 import dotty.tools.dotc.reporting.AbstractReporter;
@@ -42,8 +43,9 @@ public class OracleCapture {
   // AbstractReporter: Reporter with UniqueMessagePositions, HideNonSensicalMessages and MessageRendering, the mixins of
   // ConsoleReporter and of vulpix's TestReporter (reporting/AbstractReporter.scala: "easier to extend from Java").
   static final class Recorder extends AbstractReporter {
-    final int group; final List<String> out;
-    Recorder(int group, List<String> out) { this.group = group; this.out = out; }
+    final int group; final List<String> out; final boolean messages;
+    Recorder(int group, List<String> out) { this(group, out, false); }
+    Recorder(int group, List<String> out, boolean messages) { this.group = group; this.out = out; this.messages = messages; }
     // vulpix's TestReporter prints no summary (`override def printSummary()(using Context): Unit = ()`)
     @Override public void printSummary(Contexts.Context ctx) { }
     @Override public void doReport(Diagnostic dia, Contexts.Context ctx) {
@@ -70,7 +72,7 @@ public class OracleCapture {
             + ",\"id\":" + (id == null ? "null" : json(id)) + ",\"file\":" + (file == null ? "null" : json(file))
             + ",\"line\":" + (placed ? pos.line() : -1) + ",\"column\":" + (placed ? pos.column() : -1)
             + ",\"startColumn\":" + (placed ? pos.startColumn() : -1) + ",\"console\":" + console + ",\"phase\":" + json(phase)
-            + ",\"rendered\":" + json(rendered) + "}");
+            + (messages ? ",\"message\":" + json(dia.message()) : "") + ",\"rendered\":" + json(rendered) + "}");
       }
     }
   }
@@ -81,7 +83,8 @@ public class OracleCapture {
     int threads = Integer.parseInt(argv[2]);
     long limit = Long.parseLong(argv[3]);
     String javacCmd = argv[4];
-    boolean compilerExit = argv.length == 6 && argv[5].equals("--compiler-exit");
+    boolean compilerExit = argv.length >= 6 && argv[5].equals("--compiler-exit");
+    boolean messages = compilerExit && argv.length == 7 && argv[6].equals("--messages");
     ThreadFactory tf = r -> { Thread t = new Thread(null, r, "capture", 2L << 20); t.setDaemon(true); return t; };
     ExecutorService pool = Executors.newFixedThreadPool(threads, tf);
     ExecutorService watch = Executors.newCachedThreadPool(tf);
@@ -98,7 +101,7 @@ public class OracleCapture {
           String[] both = groups[i].split("\u001d", -1);
           String[] args = both[0].split("\u001f");
           String[] javac = both.length > 1 && !both[1].isEmpty() ? both[1].split("\u001f") : null;
-          Recorder rep = new Recorder(i, diags);
+          Recorder rep = new Recorder(i, diags, messages);
           String outcome = "ok", detail = "";
           Future<Boolean> f = watch.submit(() -> dotty.tools.dotc.Main.process(args, rep, null).hasErrors());
           try {

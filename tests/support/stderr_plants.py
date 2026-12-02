@@ -4,6 +4,8 @@ last kind is a real program of an application's named module that fails, whose f
 import os
 import subprocess
 
+from program_observation import jvm
+
 TEXTS = {
     "a program's hex data": ("checksum=0xabcdef\n", "checksum=0xabcdf0\n"),
     "a program's identity-like text": ("user@abcde\n", "user@abcdf\n"),
@@ -62,7 +64,7 @@ def module(root):
     for name, text in SOURCES.items():
         (root / "src" / name).parent.mkdir(parents=True, exist_ok=True)
         (root / "src" / name).write_text(text)
-    subprocess.run(["javac", "-d", root / "classes", *(root / "src" / name for name in SOURCES)], check=True,
+    subprocess.run(jvm("javac", "-d", root / "classes", *(root / "src" / name for name in SOURCES)), check=True,
                    timeout=60)
     return str(root / "classes")
 
@@ -78,8 +80,8 @@ def written(kind, java):
         raise ValueError(f"no text {kind}")
     texts = {name: pair[kind == name] for name, pair in TEXTS.items()}
     method = "second" if kind == JPMS else "first"
-    proc = subprocess.run([java, "--module-path", os.environ[MODULE], "--module", "my.application/owned.Main",
-                           method], capture_output=True, timeout=30)
+    proc = subprocess.run(jvm(java, "--module-path", os.environ[MODULE], "--module", "my.application/owned.Main",
+                               method), capture_output=True, timeout=30)
     if proc.returncode != 1 or f"\tat my.application/owned.Main.{method}(Main.java:".encode() not in proc.stderr:
         raise ValueError(f"the named module's program did not fail in {method}: {proc.stderr!r}")
     last = texts.pop(LAST)

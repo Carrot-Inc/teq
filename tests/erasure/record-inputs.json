@@ -1,0 +1,32 @@
+{
+ "record": "scalac.jsonl",
+ "observing": [
+  "generate.py",
+  "observe.py",
+  "row_cases.py"
+ ],
+ "recording": [
+  "tests/support/program_observation.py",
+  "tests/support/recorded_stderr.py",
+  "tests/support/refusals.py",
+  "tests/support/compiler_failure.py",
+  "tests/support/classdiff.py",
+  "tests/support/matrix_records.py",
+  "tests/scala3-typing/harness.py"
+ ],
+ "recorded with": [
+  "tests/erasure/run.py",
+  "tests/erasure/named.py",
+  "tests/erasure/census.tsv",
+  "tests/erasure/named.tsv",
+  "tests/erasure/port-cells.tsv",
+  "tests/support/normaliser_census.py",
+  "tests/support/record_inputs.py"
+ ],
+ "launcher": [
+  "tests/erasure/run.sh",
+  "tests/support/jars.sh"
+ ],
+ "trace": "run.py",
+ "bound": []
+}

@@ -11,11 +11,15 @@ from threading import Lock, Semaphore
 
 from capture import capture_cross, compile_all, prepare_plugin, producer_views
 from fixtures import digest, sources
-from observe import (Libraries, SCALAC, check_fixture, cross_record, fixture_inputs, generator_digest,
-                     json_text, modules_of, scalac_record)
+import program_observation
+from observe import (Libraries, SCALAC, check_fixture, cross_record, fixture_inputs, json_text, modules_of,
+                     scalac_record)
 
 
 MAX_SCALAC_JOBS = 6
+RECORD_SCALAC_JOBS = 4
+# A JVM start that prints its version.
+JDK_VERSION_SECONDS = 30
 
 
 def sha(path):
@@ -66,11 +70,14 @@ def fingerprint(value):
 
 
 class Entry:
+    """A recorder's entry has no reviewed rows: what scalac produced becomes the record and the entry's digest."""
+
     def __init__(self, root, name, inputs, rows, facts, dest):
         self.name = name
         self.path = root / f"{name}-{fingerprint(inputs)}"
         self.rows, self.facts = rows, facts
-        self.record = fingerprint([rows, facts])
+        self.record = None if rows is None else fingerprint([rows, facts])
+        self.captured = None
         self.dest = dest
 
     def restore(self):
@@ -84,7 +91,11 @@ class Entry:
             product = Path(tmp) / "product"
             product.mkdir()
             actual, facts = observe(product)
-            check_fixture(self.name, actual, self.rows, facts, self.facts)
+            if self.rows is None:
+                self.record = fingerprint([actual, facts])
+                self.captured = actual, facts
+            else:
+                check_fixture(self.name, actual, self.rows, facts, self.facts)
             manifest = {"key": self.path.name, "record": self.record, "files": entry_inventory(product)}
             (product / "manifest.json").write_text(json_text(manifest))
             try:
@@ -97,24 +108,37 @@ class Entry:
 
 
 class ProductCache:
-    def __init__(self, work, library, records, declarations):
+    """With `recording`, every named fixture is captured anew by scalac and its rows are kept for its record."""
+
+    def __init__(self, work, library, records, declarations, *, recording=False):
         cache_home = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
         self.root = Path(os.environ.get("LIBRARY_MEMBERS_CACHE") or cache_home / "teq/library-members").resolve()
         self.root.mkdir(parents=True, exist_ok=True)
         self.work, self.library = work, library
         self.records, self.declarations = records, declarations
-        jdk = subprocess.run(["java", "-version"], capture_output=True, check=True, timeout=30)
-        self.common = [SCALAC, generator_digest(), sha(library), (jdk.stdout + jdk.stderr).decode()]
+        self.recording = recording
+        status, timed_out, stdout, stderr = program_observation.bounded(program_observation.jvm("java", "-version"), JDK_VERSION_SECONDS)
+        if timed_out or status:
+            raise ValueError("java -version " + (f"timed out at its bound of {JDK_VERSION_SECONDS} s" if timed_out
+                                                 else f"exit {status}"))
+        from record import version
+        self.common = [SCALAC, fingerprint(version()), sha(library), (stdout + stderr).decode()]
         self.capture = work / "capture"
         self.plugin_ready = False
         self.plugin_lock = Lock()
-        self.scalac_jobs = Semaphore(MAX_SCALAC_JOBS)
+        self.scalac_limit = RECORD_SCALAC_JOBS if recording else MAX_SCALAC_JOBS
+        self.scalac_jobs = Semaphore(self.scalac_limit)
 
     def scalac_entry(self, name, path):
         inputs = [*self.common, modules_of(path), digest(fixture_inputs(path), path)]
-        rows = [r for r in self.records[name] if "over" not in r]
+        dest = self.work / "products" / name
+        if self.recording:
+            return Entry(self.root, name, inputs, None, None, dest)
+        rows = [r for r in self.records[name] if "over" not in r and "stages" not in r]
+        stages = next(r["stages"] for r in self.records[name] if "stages" in r)
+        rows.append({"fixture": name, "stages": {m: result for m, result in stages.items() if m != "over-teq"}})
         facts = {"families.tsv": self.declarations[name]["families.tsv"]}
-        return Entry(self.root, name, inputs, rows, facts, self.work / "products" / name)
+        return Entry(self.root, name, inputs, rows, facts, dest)
 
     def prepare_products(self, selected, jobs):
         dest = self.work / "products"
@@ -123,11 +147,11 @@ class ProductCache:
         for name, path in selected:
             entry = self.scalac_entry(name, path)
             entries[name] = entry
-            if not entry.restore():
+            if self.recording or not entry.restore():
                 missing[name] = path
         if missing:
             try:
-                compile_all(missing, self.capture, self.library, min(MAX_SCALAC_JOBS, jobs))
+                compile_all(missing, self.capture, self.library, min(self.scalac_limit, jobs))
             except (OSError, ValueError, subprocess.SubprocessError) as exc:
                 raise ValueError(f"scalac capture for {', '.join(missing)}: {exc}") from exc
             self.plugin_ready = True
@@ -137,25 +161,45 @@ class ProductCache:
                     entries[name].publish(lambda product: scalac_record(name, path, self.capture, libraries, product))
             finally:
                 libraries.close()
+        if self.recording:
+            for name, entry in entries.items():
+                self.records[name], self.declarations[name] = entry.captured
         return {name: entry.path for name, entry in entries.items()}
 
     def prepare_cross(self, name, path, module, case, parents, error, libraries, dest):
-        rows = [r for r in self.records[name] if r.get("over") == "teq"]
-        facts = {"over-teq.tsv": self.declarations[name]["over-teq.tsv"]}
+        rows = facts = None
+        if not self.recording:
+            rows = [r for r in self.records[name] if r.get("over") == "teq"]
+            stages = next(r["stages"] for r in self.records[name] if "stages" in r)
+            if "over-teq" in stages:
+                rows.append({"fixture": name, "stages": {"over-teq": stages["over-teq"]}})
+            facts = {"over-teq.tsv": self.declarations[name]["over-teq.tsv"]}
         if error:
             actual, observed = cross_record(name, module, case, [{"producer_refused": error}])
-            check_fixture(name, actual, rows, observed, facts)
-            return
-        views = producer_views(parents, case)
-        products = [(v.name, digest((p for p in v.rglob("*") if p.is_file()), v)) for v in views]
-        inputs = [*self.common, products, digest(sources(path, module), path)]
-        entry = Entry(self.root, name + "-over-teq", inputs, rows, facts, dest)
-        if not entry.restore():
-            with self.plugin_lock:
-                if not self.plugin_ready:
-                    self.capture.mkdir(parents=True, exist_ok=True)
-                    prepare_plugin(self.capture)
-                    self.plugin_ready = True
-            with self.scalac_jobs:
-                captured = capture_cross(path, module, case, self.library, libraries, views, self.capture)
-            entry.publish(lambda product: cross_record(name, module, case, captured, product))
+            if not self.recording:
+                check_fixture(name, actual, rows, observed, facts)
+                return
+        else:
+            views = producer_views(parents, case)
+            products = [(v.name, digest((p for p in v.rglob("*") if p.is_file()), v)) for v in views]
+            inputs = [*self.common, products, digest(sources(path, module), path)]
+            entry = Entry(self.root, name + "-over-teq", inputs, rows, facts, dest)
+            if self.recording or not entry.restore():
+                with self.plugin_lock:
+                    if not self.plugin_ready:
+                        self.capture.mkdir(parents=True, exist_ok=True)
+                        prepare_plugin(self.capture)
+                        self.plugin_ready = True
+                with self.scalac_jobs:
+                    captured = capture_cross(path, module, case, self.library, libraries, views, self.capture)
+                entry.publish(lambda product: cross_record(name, module, case, captured, product))
+            if not self.recording:
+                return
+            actual, observed = entry.captured
+        # The oracle's order (observe.fixture_record): scalac's rows, the cross rows, then one stage inventory.
+        inventory = self.records[name].pop()
+        if "stages" in actual[-1]:
+            inventory["stages"].update(actual[-1]["stages"])
+            actual = actual[:-1]
+        self.records[name].extend([*actual, inventory])
+        self.declarations[name].update(observed)

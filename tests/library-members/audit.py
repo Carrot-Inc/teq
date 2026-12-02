@@ -20,8 +20,8 @@ ENDINGS = {
 }
 
 
-def verdicts():
-    with (HERE / "rows.tsv").open() as f:
+def verdicts(suite=HERE):
+    with (suite / "rows.tsv").open() as f:
         reader = csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
         if reader.fieldnames != FIELDS:
             raise ValueError("malformed audit header")

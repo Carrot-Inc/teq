@@ -221,8 +221,13 @@ jvm-assertions 455
 # stream open: on one machine of twenty CPUs at a load under two, before and after, one after the other, twice, by
 # the wall: array-classes 53.6 and 53.3 s before, 55.2 and 55.1 s after (its rows two seconds up); erasure 29.3 and
 # 29.5 s before, 29.4 and 29.5 s after (its rows kept).
-array-classes 58
-array-classes@16 44
+# ESTIMATED again since every JVM a table starts takes its options through one helper and each line plants a JVM
+# started without them and a compile under a java that logs its arguments (two more scalac runs): on one machine of
+# sixteen CPUs at a load of two, before and after, one after the other, twice, by the wall: array-classes 58.2 and
+# 57.5 s before, 58.1 and 58.5 s after (its rows one second up); erasure 22.5 and 22.4 s before, 26.4 and 26.5 s
+# after (its rows four seconds up).
+array-classes 59
+array-classes@16 45
 array-classes@guest -1
 # estimated: worker-count (tests/worker-count/run.sh --sample), 4.8 s on the agent host at a load of 111 before any
 worker-count 2
@@ -231,8 +236,8 @@ worker-count@guest -1
 # form only (the gate's line compiles no reader): the ten seconds they added are taken off (its rows as with the
 # named cells). Then a second up on each kind by eighty-six's second gate, whose 13 s on eight stood a second above
 # the 12 these estimates were built on.
-erasure 19
-erasure@16 18
+erasure 23
+erasure@16 22
 erasure@guest -1
 # library-members: the COLD run's seconds, measured: the gate's own command by the wall on a quiet machine with no
 # cache of the suite's products (the line builds scalac's products first), the first plant of each group in the
@@ -241,8 +246,11 @@ erasure@guest -1
 # ESTIMATED since the option probes joined the line (one drop a leg in the sample, eighteen): the rows a gate
 # measured (6 and 39 s) plus one second; on eight, eighty-six's second gate's 8 s plus one second, the higher. To be
 # replaced by quiet seconds of a cold run.
-library-members 9
-library-members@16 40
+# ESTIMATED again since the line plants a JVM started without its options and a compile under a java that logs its
+# arguments: on one machine of sixteen CPUs, before and after, one after the other, by the wall: cold 48.2 s before
+# and 50.2 s after (the cold row two seconds up); warm 11.0 s before and 15.1 s after (the other row four up).
+library-members 13
+library-members@16 42
 library-members@guest -1
 jvm-assertions@16 112
 java-sources 13

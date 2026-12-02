@@ -11,7 +11,7 @@ program. A line of known.tsv carries the digests of scalac's row and of this com
 """
 import argparse
 from collections import Counter
-import hashlib
+from contextlib import nullcontext
 import json
 import os
 import re
@@ -24,19 +24,17 @@ from time import monotonic
 from generate import cases
 import named
 import row_cases
-import option_probe
-from observe import HERE, LIMITS, SCALA, measure, producer
+from observe import HERE, LIMITS, SCALA, fixtures, measure, producer
 from compiler_failure import valid_failure
 from matrix_records import exact_ids, parse, read_table, record_digest, write_table
+import normaliser_census
 from program_observation import sha256 as digest, verify_stages
+import record_inputs
 from refusals import same_build, validate_error
-from selftest import checked_selftest as selftest
 
-VERSION = {"format": 3, "scalac": SCALA,
-           "generator": hashlib.sha256((HERE / "generate.py").read_bytes()).hexdigest(),
-           "row_sources": hashlib.sha256(b"".join(p.name.encode() + b"\0" + p.read_bytes() + b"\0"
-                                                for p in sorted((HERE / "rows").glob("*.scala")))).hexdigest(),
-           "fixtures": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted((HERE / "fixtures").iterdir())}}
+VERSION = {"format": 3, "scalac": SCALA, "inputs": record_inputs.digests(HERE)}
+AGAIN = ("tests/erasure/run.sh --oracle --whole --measure FILE && "
+         "tests/erasure/run.sh --oracle --whole --check FILE --write-oracle tests/erasure/scalac.jsonl")
 
 LIST_HEADER = "# id\tkind\tfields\tscalac code\tscalac record digest\tscalac sha256\tteq sha256\tobserved record\trows"
 
@@ -81,6 +79,25 @@ def validate_members(key, members):
         if identity in seen:
             raise ValueError(f"{key}: duplicate member in record: {identity}")
         seen.add(identity)
+
+
+# The batch the whole form observes again in two halves: the matrix's first, by the generator's order.
+CHECKED_BATCH = "batch-0"
+
+
+def depends_on_batch(root, batch, rows, observe):
+    """The cells of `batch` whose observation (`rows`) is not the one each has when the batch is built as two halves;
+    `observe(directory, cases)` measures a half."""
+    middle = len(batch) // 2
+    again = {}
+    for i, half in enumerate((batch[:middle], batch[middle:])):
+        if half:
+            again |= observe(root / f"half-{i}", half)
+    return sorted(key for key, _, _ in batch if again[key] != rows[key])
+
+
+def batch_issue(key):
+    return f"erasure: {key}: its observation depends on its batch"
 
 
 def failed(row):
@@ -285,6 +302,40 @@ def judge(oracle, rows, known, scalac=False):
     return tally, issues
 
 
+def self_tested(sample, timings=False):
+    """The judge's plants. Imported here, off the path of a recording of scalac's side, whose witness counts the
+    modules a function that ran names."""
+    import option_probe
+    import plant_counts
+    from selftest import checked_selftest
+    option_probe.SAMPLE = sample
+    plant_counts.TIMINGS = timings
+    checked_selftest(run, VERSION, sample)
+
+
+# The witness of a run that records scalac's side (tests/support/record_inputs.Witness), started by `main`.
+WITNESS = []
+
+
+def witness():
+    if not WITNESS:
+        raise ValueError("a recording of scalac's side runs under its witness")
+    return WITNESS[0]
+
+
+def observation(measurement):
+    """The file beside a measurement of scalac's side that holds the inputs its recording read."""
+    return Path(str(measurement) + ".inputs.json")
+
+
+def stamped(path):
+    """This process's inputs and the measurement's, all digested by VERSION, or the stamp refused by name."""
+    if not path.is_file():
+        raise ValueError(f"{path.name[:-len('.inputs.json')]} holds no observation of its recording's inputs")
+    witness().save(path)
+    return record_inputs.stamp(json.loads(path.read_text()), VERSION, "tests/erasure/scalac.jsonl")
+
+
 def compare(args, group, suite, work, check_runner=False, tables=None):
     """`tables`: the directory of named.tsv and port-cells.tsv, which the suite's own runs read closed."""
     meta = {k: m for k, m, _ in group}
@@ -300,8 +351,7 @@ def compare(args, group, suite, work, check_runner=False, tables=None):
         raise ValueError("empty selected set")
     # A run that judges tests the judge first; one that measures or writes a record has nothing to judge with yet.
     if check_runner and not (args.measure or args.write_oracle or args.write_known):
-        option_probe.SAMPLE = args.tenth
-        selftest(run, VERSION, args.tenth)
+        self_tested(args.tenth, getattr(args, "timings", False))
     start = monotonic()
     ids = [k for k, _, _ in selected]
     side = "scalac" if args.oracle else "teq"
@@ -309,38 +359,64 @@ def compare(args, group, suite, work, check_runner=False, tables=None):
     if family != "all":
         version["family"] = family
         if family == "matrix":
-            del version["row_sources"]
+            version["inputs"] = {path: sha for path, sha in VERSION["inputs"].items()
+                                 if not path.startswith("tests/erasure/rows/")}
 
     def read(path, header, keys, oracle):
         return read_table(path, header, keys, lambda k, row: validate(k, row, oracle, meta[k]))
 
     times = {}
+    depends, halves = [], None
     if args.check:
         rows = read(args.check, version, ids, args.oracle)
     else:
         matrix = [case for case in selected if case[1][0] != "row"]
         probes = [case for case in selected if case[1][0] == "row"]
-        jar = producer(work) if matrix else None
         binary = os.environ.get("TEQ", str(HERE.parents[1] / "target/release/teq"))
         rows = {}
-        for start_at in range(0, len(matrix), 240):
-            batch = matrix[start_at:start_at + 240]
-            directory = work / f"batch-{start_at}"
-            observed = measure(directory, batch, args.oracle, binary, os.environ["SL"], jar, times)
-            write_table(directory / "observed.jsonl", version, observed)
-            rows.update(observed)
-            print(f"{side}: {len(rows)} of {len(selected)} cells measured", flush=True)
-        if probes:
-            observed = row_cases.collect(work / "rows", probes, args.oracle, os.environ["SL"], binary, times)
-            write_table(work / "rows" / "observed.jsonl", version, observed)
-            rows.update(observed)
+        census = normaliser_census.Census() if getattr(args, "census", False) else None
+        with census.installed() if census else nullcontext():
+            jar = producer(work) if matrix else None
+            batched = [case for case in matrix if not fixtures(case[1])]
+            batches = {f"batch-{at}": batched[at:at + 240] for at in range(0, len(batched), 240)}
+            batches |= {f"alone-{case[0]}": [case] for case in matrix if fixtures(case[1])}
+            for name, batch in batches.items():
+                directory = work / name
+                observed = measure(directory, batch, args.oracle, binary, os.environ["SL"], jar, times)
+                write_table(directory / "observed.jsonl", version, observed)
+                rows.update(observed)
+                print(f"{side}: {len(rows)} of {len(selected)} cells measured", flush=True)
+            # The suite's whole run judging this compiler (not a plant's judge) observes one batch again in two halves.
+            if check_runner and not args.tenth and not args.oracle and not args.measure and CHECKED_BATCH in batches:
+                begun = monotonic()
+                checked = batches[CHECKED_BATCH]
+                depends = depends_on_batch(work / "halves", checked, rows, lambda directory, cases: measure(
+                    directory, cases, False, binary, os.environ["SL"], jar, {}))
+                halves = (len(checked), len(depends), monotonic() - begun)
+                print(f"batch check: {halves[0]} cells of {CHECKED_BATCH} observed again in two halves, "
+                      f"{halves[1]} depend on their batch, {halves[2]:.1f} s", flush=True)
+            if probes:
+                observed = row_cases.collect(work / "rows", probes, args.oracle, os.environ["SL"], binary, times)
+                write_table(work / "rows" / "observed.jsonl", version, observed)
+                rows.update(observed)
         exact_ids("measurement", ids, rows)
         for key, row in rows.items():
             validate(key, row, args.oracle, meta[key])
+        if census:
+            problems, line = normaliser_census.judge(census, rows, normaliser_census.listed(suite / "census.tsv", meta),
+                                                     side)
+            print(line)
+            if problems:
+                for problem in problems:
+                    print("FAIL " + problem)
+                print(f"erasure: the census of the recorded streams is RED")
+                return 1
 
     if args.write_oracle:
+        count = stamped(observation(args.check))
         write_table(args.write_oracle, VERSION, rows)
-        print(f"erasure: recorded {len(rows)} scalac cells, {sum('no_oracle' in r for r in rows.values())} no oracle")
+        print(f"erasure: recorded {len(rows)} scalac cells, {sum('no_oracle' in r for r in rows.values())} no oracle; "
+              f"the recording read {count} inputs of the tree, each digested")
         return 0
 
     capturing = not args.check and args.measure
@@ -362,8 +438,13 @@ def compare(args, group, suite, work, check_runner=False, tables=None):
                  (rows[k] == oracle[k] if args.oracle else not differences(oracle[k], rows[k]))]
         print(f"bounds: {LIMITS['build']} s a build, {LIMITS['cell']} s a program; "
               f"slowest right cell (including its batch build) {max(right, default=0):.3f} s")
+        print("slowest cells (a row's own build and run, a matrix cell's batch build and read): " + ", ".join(
+            f"{key} {seconds:.2f} s" for key, seconds in sorted(times.items(), key=lambda item: -item[1])[:3]))
     if capturing:
         write_table(args.measure, version, whole)
+        if args.oracle:
+            witness().save(observation(args.measure))
+            stamped(observation(args.measure))
         print(f"erasure: {len(rows)} of {len(ids)} cells recorded with {side}, "
               f"{sum('no_oracle' in oracle[k] for k in rows)} no oracle, {monotonic() - start:.1f} s")
         return 0
@@ -380,6 +461,7 @@ def compare(args, group, suite, work, check_runner=False, tables=None):
     known = {} if args.oracle else read_known(
         suite / "known.tsv", oracle, meta, audit, {k: digest(row) for k, row in record.items()} if bound else None, listed)
     tally, issues = judge(oracle, rows, known, args.oracle)
+    issues += [batch_issue(key) for key in depends]
     for key in sorted(listed.keys() & rows.keys()):
         observed = digest(whole[key])
         if observed != listed[key]:
@@ -400,6 +482,8 @@ def compare(args, group, suite, work, check_runner=False, tables=None):
         summary = (f"{len(rows)} cells, {tally['equal']} equal, {len(known.keys() & rows.keys())} listed, "
                    f"{tally['joint refusals']} jointly refused ({tally['refused alike']} refused alike)")
     summary += f", {tally['no oracle']} no oracle"
+    if halves:
+        summary += f", {halves[0]} cells observed again in two halves"
     print(f"erasure: {summary}; {monotonic() - start:.1f} s {'RED' if issues else 'GREEN'}")
     return int(bool(issues))
 
@@ -427,15 +511,35 @@ def main():
     write.add_argument("--write-known", type=Path)
     parser.add_argument("--work", type=Path)
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--timings", action="store_true", help="print the seconds of each plant of the self-test")
+    parser.add_argument("--verify-record", action="store_true",
+                        help="verify that scalac.jsonl's header digests the inputs as they are, and end")
     args = parser.parse_args()
     if args.write_oracle or args.write_known:
         if not args.check or args.tenth or args.family != "all" or args.oracle != bool(args.write_oracle):
             parser.error("writing requires a complete checked measurement of the corresponding compiler")
+    if args.verify_record and (args.measure or args.check or args.write_oracle or args.write_known or args.self_test):
+        parser.error("--verify-record runs alone")
+    if args.oracle and args.measure and args.tenth:
+        print("FAIL erasure: --oracle --measure records scalac's side whole: it does not take --tenth")
+        return 1
+    # A run that records scalac's side writes the record; every other run judges with it, or with what it binds.
+    if not (args.oracle and (args.measure or args.write_oracle)):
+        try:
+            count = record_inputs.verify(HERE / "scalac.jsonl", VERSION, AGAIN)
+        except (ValueError, OSError) as error:
+            print(f"FAIL erasure: {error}")
+            return 1
+        if args.verify_record:
+            print(f"erasure: tests/erasure/scalac.jsonl is bound to its {count} inputs")
+            return 0
     if args.self_test:
-        option_probe.SAMPLE = args.tenth
-        selftest(run, VERSION, args.tenth)
+        self_tested(args.tenth, getattr(args, "timings", False))
         return 0
     args.bound = True
+    args.census = True
+    if args.oracle and (args.measure or args.write_oracle):
+        WITNESS.append(record_inputs.Witness(HERE.parents[1]).start())
     group = [*cases(), *row_cases.cases()]
     if args.work:
         args.work.mkdir(parents=True)

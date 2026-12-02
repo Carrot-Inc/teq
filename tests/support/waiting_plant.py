@@ -50,11 +50,18 @@ def timed_stages():
         yield seen
 
 
-def alive(pid):
-    if Path("/proc/self/stat").exists():
+def proc_stat(pid):
+    return Path(f"/proc/{pid}/stat").read_text()
+
+
+def alive(pid, stat=proc_stat):
+    """`stat`: the reader of a process's `/proc` status line (the plant's stand-in)."""
+    if stat is not proc_stat or Path("/proc/self/stat").exists():
         try:
-            return Path(f"/proc/{pid}/stat").read_text().rpartition(")")[2].split()[0] != "Z"
-        except FileNotFoundError:
+            return stat(pid).rpartition(")")[2].split()[0] != "Z"
+        # A process torn down while its entry is read: the entry is gone (FileNotFoundError), or it still exists and
+        # the read of its status finds no process behind it (ProcessLookupError).
+        except (FileNotFoundError, ProcessLookupError):
             return False
     try:
         os.kill(pid, 0)

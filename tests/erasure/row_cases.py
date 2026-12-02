@@ -1,16 +1,23 @@
 """Source probes for erasure decisions outside the generated type-by-position matrix."""
 import atexit
+from concurrent.futures import ThreadPoolExecutor
 import csv
 import os
 from pathlib import Path
 import shutil
 import subprocess
 from tempfile import mkdtemp
+import threading
 from time import monotonic
 
-from observe import (HERE, LIMITS, build_stage, checked, compile_cells, diagnose, instructions, jvm_text,
+from observe import (HERE, LIMITS, DuplicateMember, build_stage, checked, diagnose, instructions, jvm_text,
                      member_records, portable, program_stages, read_class, roots, run_stage, scalac)
-from program_observation import bounded
+import program_observation
+
+# Rows built at once. Each is a build of its own, so the count changes no observation; scalac four at once at most.
+JOBS = 4
+# The fixture jar a row's program links against, by the row: compiled once a collection, on that row's class path only.
+FIXTURE_JARS = {"s48-25": "JavaVarargs.java", "s48-25-more": "JavaVarargs.java"}
 
 
 def cases():
@@ -48,7 +55,7 @@ def audit_rows(path):
 
 
 def java_main(name, classpath):
-    return ["java", "-cp", os.pathsep.join(map(str, classpath)), name]
+    return program_observation.jvm("java", "-cp", os.pathsep.join(map(str, classpath)), name)
 
 
 def output(cmd, tokens):
@@ -71,7 +78,7 @@ def alone(built, key, source, diag, tokens, row):
         return {"build": diagnose(text, source.parent, {key}, diag)[key],
                 "stages": program_stages([stage], [], files, False, tokens)}
     made = row()
-    return made | {"stages": program_stages([stage], made["stages"], files, False, tokens)}
+    return made | {"stages": program_stages([stage], made.get("stages", []), files, False, tokens)}
 
 
 def members(dest, marker):
@@ -103,17 +110,25 @@ def members(dest, marker):
 
 # The class path of the tree's reader of pickles: compiled once a process, into a directory of its own.
 READER = []
+READER_LOCK = threading.Lock()
 # Past the bound of 300 s gate_reader sets on its compilation.
 READER_SECONDS = 330
+# The reader's run over one program's pickles is bounded as a build is.
+READ_SECONDS = LIMITS["build"]
 
 
 def reader():
     """scalac reading pickles as its own compilation units (tests/tasty/fromtasty/Gate.scala), compiled as every
     suite of the tree compiles it."""
+    with READER_LOCK:
+        return compiled_reader()
+
+
+def compiled_reader():
     if not READER:
         work = mkdtemp(prefix="teq-erasure-reader.")
         atexit.register(shutil.rmtree, work, True)
-        status, timed_out, stdout, stderr = bounded(
+        status, timed_out, stdout, stderr = program_observation.bounded(
             ["bash", "-c", '. tests/support/gate-reader.sh && gate_reader "$1"', "reader", work], READER_SECONDS,
             cwd=HERE.parents[1])
         if status or timed_out or not stdout.strip():
@@ -133,13 +148,15 @@ def pickles(directory, dest, key, source, marker, classpath, tokens):
         raise ValueError(f"{key}: the product holds no pickle of {package}")
     jobs = directory / (key + ".jobs")
     jobs.write_text("\t".join(["read", key, os.pathsep.join(map(str, [dest, *classpath])), *map(str, files)]) + "\n")
-    proc = subprocess.run(["java", "-cp", reader(), "gate", jobs], capture_output=True, text=True,
-                          timeout=LIMITS["build"])
-    verdict, *lines = proc.stdout.splitlines() or [""]
+    command = program_observation.jvm("java", "-cp", reader(), "gate", str(jobs))
+    status, timed_out, stdout, stderr = program_observation.bounded(command, READ_SECONDS)
+    if timed_out:
+        raise subprocess.TimeoutExpired(command, READ_SECONDS)
+    stdout, stderr = stdout.decode(), stderr.decode()
+    verdict, *lines = stdout.splitlines() or [""]
     verdicts = ((f"ok {key}", False), (f"FAIL {key}", True))
-    if proc.returncode or proc.stderr or (verdict, bool(lines)) not in verdicts:
-        raise ValueError(f"{key}: the pickle reader ended {proc.returncode} outside its two verdicts: "
-                         f"{proc.stdout}{proc.stderr}")
+    if status or stderr or (verdict, bool(lines)) not in verdicts:
+        raise ValueError(f"{key}: the pickle reader ended {status} outside its two verdicts: {stdout}{stderr}")
     # The reader names a unit by the path its pickle holds: the source as the compiler was given it, or as seen
     # from the directory the compiler ran in.
     for written in (str(source), os.path.relpath(source)):
@@ -175,7 +192,7 @@ def split_client(root, key, source, main, oracle, library, binary):
     products.mkdir()
     checked([*scalac(directory / "lib-work", products), lib], scala=True)
     jar = directory / "library.jar"
-    checked(["jar", "--create", "--file", jar, "-C", products, "."])
+    checked(program_observation.jvm("jar", "--create", "--file", jar, "-C", products, "."))
     if not oracle:
         return js_main(directory, key, client, binary, [library, jar], tokens)
     dest = directory / "client"
@@ -184,64 +201,77 @@ def split_client(root, key, source, main, oracle, library, binary):
     return alone(built, key, client, None, tokens, lambda: output(java_main(main, [dest, library, jar]), tokens))
 
 
-def collect(root, group, oracle, library, binary, times):
-    src = root / "src"
-    src.mkdir(parents=True)
-    records = {}
+def fixture_jar(root, name, made, lock):
+    """The jar of a Java fixture, compiled once a collection, whichever row asks first."""
+    with lock:
+        if name not in made:
+            classes = root / "java-classes"
+            classes.mkdir()
+            checked(program_observation.jvm("javac", "-d", classes, HERE / "fixtures" / name))
+            jar = root / "java-varargs.jar"
+            checked(program_observation.jvm("jar", "--create", "--file", jar, "-C", classes, "."))
+            made[name] = jar
+        return made[name]
 
-    def read(key, action, *args):
-        start = monotonic()
-        records[key] = action(*args)
-        times[key] = monotonic() - start
 
-    classpath = [library]
-    if any(key in ("s48-25", "s48-25-more") for key, _, _ in group):
-        classes = root / "java-classes"
-        classes.mkdir()
-        checked(["javac", "-d", classes, HERE / "fixtures/JavaVarargs.java"])
-        jar = root / "java-varargs.jar"
-        checked(["jar", "--create", "--file", jar, "-C", classes, "."])
-        classpath.append(jar)
-    batches = {"jvm": {}, "check": {}}
-    for key, meta, source in group:
-        marker = meta[1]
-        mode, *args = marker.split()
-        path = src / (key + ".scala")
-        path.write_text(source)
-        if mode == "split-js":
-            read(key, split_client, root, key, source, args[0], oracle, library, binary)
-        elif mode == "js" and not oracle:
-            read(key, js_main, root, key, path, binary, [library], roots(src, root, library))
-        else:
-            batches["check" if mode == "check" else "jvm"][key] = (path, marker)
-    def read_program(dest, key, data):
-        source, marker = data
-        mode, *args = marker.split()
+def built_alone(root, key, path, marker, oracle, library, binary, jar):
+    """A row's program built by itself into a products directory of its own: what reads or runs it has that directory,
+    the library and the row's fixture jar on its class path, and nothing of another row."""
+    mode, *args = marker.split()
+    directory = root / key
+    dest = directory / "products"
+    dest.mkdir(parents=True)
+    diag = None if oracle else directory / (key + ".jsonl")
+    classpath = [library, *([jar] if jar else [])]
+    if oracle:
+        build = scalac(directory / "work", dest)
+    elif mode == "check":
+        build = [binary, "compiler", "check", "--std", "scala-library", "--diagnostics", diag]
+    else:
+        build = [binary, "compiler", "build", "--target", "jvm", "--all-mains", "--products", dest, "--diagnostics", diag]
+    tokens = roots(path.parent, root, library)
+
+    def row():
         if mode in ("jvm", "js"):
             return output(java_main(args[0], [dest, *classpath]), tokens)
         if mode == "check":
             return {"build": "built"}
         if mode == "fromtasty":
-            return pickles(directory, dest, key, source, marker, classpath, tokens)
-        return members(dest, marker)
-
-    for batch, pending in batches.items():
-        if not pending:
-            continue
-        directory = root / batch
-        directory.mkdir()
-
-        def build(dest, diag, inputs):
+            return pickles(directory, dest, key, path, marker, classpath, tokens)
+        try:
+            return members(dest, marker)
+        except DuplicateMember as error:
             if oracle:
-                args = scalac(directory / "work", dest)
-            elif batch == "check":
-                args = [binary, "compiler", "check", "--std", "scala-library", "--diagnostics", diag]
-            else:
-                args = [binary, "compiler", "build", "--target", "jvm", "--all-mains", "--products", dest,
-                        "--diagnostics", diag]
-            return [*args, "--classpath", os.pathsep.join(map(str, classpath)), *(p for p, _ in inputs.values())]
+                raise
+            return {"duplicate_member": error.record}
 
-        tokens = roots(src, directory, library)
-        part = compile_cells(directory, src, pending, oracle, build, read_program, times, tokens)
-        records.update(part)
-    return records
+    built = build_stage([*build, "--classpath", os.pathsep.join(map(str, classpath)), path], oracle, diag, tokens)
+    return alone(built, key, path, diag, tokens, row)
+
+
+def collect(root, group, oracle, library, binary, times):
+    """Every row is built alone, JOBS at once."""
+    src = root / "src"
+    src.mkdir(parents=True)
+    jars, lock = {}, threading.Lock()
+
+    def read(key, action, *args):
+        start = monotonic()
+        row = action(*args)
+        times[key] = monotonic() - start
+        return key, row
+
+    def observed(key, meta, source):
+        marker = meta[1]
+        mode, *args = marker.split()
+        path = src / (key + ".scala")
+        path.write_text(source)
+        if mode == "split-js":
+            return read(key, split_client, root, key, source, args[0], oracle, library, binary)
+        if mode == "js" and not oracle:
+            return read(key, js_main, root, key, path, binary, [library], roots(src, root, library))
+        jar = fixture_jar(root, FIXTURE_JARS[key], jars, lock) if key in FIXTURE_JARS else None
+        return read(key, built_alone, root, key, path, marker, oracle, library, binary, jar)
+
+    with ThreadPoolExecutor(JOBS) as pool:
+        return dict(future.result() for future in [pool.submit(observed, *case) for case in group])

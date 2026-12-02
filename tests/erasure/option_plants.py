@@ -3,7 +3,7 @@ import os
 
 from generate import cases
 from observe import measure, producer
-from row_cases import collect
+from row_cases import FIXTURE_JARS, collect
 from option_probe import call, wrappers
 
 
@@ -59,7 +59,7 @@ def plants(root):
             cell = (key, ("row", args, 0, "row"), "class Library\n// client\nobject Main")
             commands = []
             classpath = [library]
-            if key == "s48-25":
+            if key in FIXTURE_JARS:
                 java = work / "java-classes"
                 varargs = work / "java-varargs.jar"
                 commands.extend([call("javac", "varargs javac", [("-d", java)]), archive("varargs jar", varargs, java)])
@@ -70,14 +70,14 @@ def plants(root):
                                  archive("split producer jar", split / "library.jar", split / "lib")])
                 classpath.append(split / "library.jar")
             cp = os.pathsep.join(map(str, classpath))
-            batch = work / ("check" if mode == "check" else "jvm")
-            dest = batch / "1"
+            own = work / key
+            dest = own / "products"
             leg = mode + (" scalac" if oracle else " teq")
             if mode == "split-js" and oracle:
                 dest = split / "client"
                 commands.append(scala(leg, split / "client-work", dest, [("--classpath", classpath[-1])]))
             elif oracle:
-                commands.append(scala(leg, batch / "work", dest, [("--classpath", cp)]))
+                commands.append(scala(leg, own / "work", dest, [("--classpath", cp)]))
             elif mode in ("js", "split-js"):
                 directory = work if mode == "js" else split
                 commands.append(call("teq", leg, [("--diagnostics", directory / (key + ".jsonl")),
@@ -86,7 +86,7 @@ def plants(root):
             else:
                 build = [("--std", "scala-library")] if mode == "check" else [
                     ("--target", "jvm"), ("--all-mains",), ("--products", dest)]
-                commands.append(call("teq", leg, [*build, ("--diagnostics", batch / "errors-1.jsonl"), ("--classpath", cp)]))
+                commands.append(call("teq", leg, [*build, ("--diagnostics", own / (key + ".jsonl")), ("--classpath", cp)]))
             if mode != "check" and (mode == "jvm" or oracle):
                 commands.append(call("java", leg + " program JVM", [("-cp", os.pathsep.join(map(str, [dest, *classpath])))]))
             with wrappers(work.with_suffix(".tools"), commands) as receipts:

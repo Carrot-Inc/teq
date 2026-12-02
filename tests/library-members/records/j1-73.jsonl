@@ -1,0 +1,4 @@
+{"format":6,"scalac":"3.8.4","columns":["reference index","opcode","owner","name","descriptor","interface","origin"],"sources":"b14c5cefbaf154acaabb9832f6e99228c656933a240cf0ac3d399d14e6b5ab01","records":"082e7cfae31cbe9c7a82aade6c76bb6e75f956755d5ccea43059c302ce0ce099"}
+{"fixture":"j1-73","method":["superfallback/Mixed","<init>","()V"],"upstream":[],"libraries":[[0,"invokespecial","java/lang/Object","<init>","()V",false,"JDK"]]}
+{"fixture":"j1-73","stages":{"a":{"exit":0,"diagnostics":[]},"b":{"exit":0,"diagnostics":[]},"whole":{"exit":0,"diagnostics":[]}}}
+{"fixture":"j1-73","declarations":{"families.tsv":["java/lang/Object\t<init>\t()V\tconstructor","superfallback/M\t$init$\t()V\tconstructor","superfallback/M\tsuperfallback$M$$super$absent\t(Ljava/lang/String;)I\tplain method","superfallback/Mixed\t<init>\t()V\tconstructor"]}}

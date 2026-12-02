@@ -14,6 +14,7 @@ from unittest.mock import patch
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "support"))
+import census_plants  # noqa: E402
 import stderr_plants  # noqa: E402
 
 WAITS = ("compiler's descendant at the bound", "JVM's descendant at the bound", "node's descendant at the bound",
@@ -30,13 +31,14 @@ run(args, [("planted", ("row", "check", 0, "row"), "class Probe\\n")], Path.cwd(
 # What only an engine writes changes and the cell stays green: each form of tests/support/recorded_stderr.py the
 # table's streams hold.
 ENGINE = ("node internal frame", "node version", "panic thread number")
+PICKLE_WAIT = "pickle reader's descendant at the bound"
 KINDS = ("panic exit", "panic site", "panic message", "second diagnostic", "added stderr", "engine frames",
          "program's own error", "machine directory", "another program's diagnostic", "listed scalac digest",
          "listed teq digest", "pickle read while listed", "pickle refusal changed", "pickle verdict outside its form",
-         *WAITS, *ENGINE, *stderr_plants.KINDS, *stderr_plants.COPIES)
+         PICKLE_WAIT, *WAITS, *ENGINE, *stderr_plants.KINDS, *stderr_plants.COPIES, *census_plants.KINDS)
 # The gate's line runs one waiting plant (each waits its bound out), and no plant of a form of the recorded stream
-# that adds a build of its own.
-WHOLE_ONLY = (*WAITS[1:], *ENGINE, *stderr_plants.KINDS, *stderr_plants.COPIES)
+# or of its census that adds a build of its own.
+WHOLE_ONLY = (*WAITS[1:], *ENGINE, *stderr_plants.KINDS, *stderr_plants.COPIES, *census_plants.KINDS)
 
 
 def forward(tool, change, args):
@@ -106,6 +108,7 @@ def plants(root, run, sample=False, pickles=True):
     from observe import LIMITS
     from program_observation import sha256 as digest
     from row_cases import audit_rows, cases, collect
+    import row_cases
     from run import HERE, LIST_HEADER, VERSION, known_line, payload
     import waiting_plant
 
@@ -141,9 +144,9 @@ def plants(root, run, sample=False, pickles=True):
         named = {stderr_plants.MODULE: module} if change.startswith("texts") else {}
         return {"PATH": str(directory) + os.pathsep + os.environ["PATH"], **named}
 
-    def judged(suite, keys, work, env):
+    def judged(suite, keys, work, env, census=False):
         args = Namespace(check=None, measure=None, oracle=False, tenth=False, write_known=None, write_oracle=None,
-                         bound=True)
+                         bound=True, census=census)
         output = StringIO()
         with patch.dict(os.environ, env), redirect_stdout(output):
             status = run(args, [probes[key] for key in keys], suite, work)
@@ -237,6 +240,19 @@ def plants(root, run, sample=False, pickles=True):
             raise ValueError(f"{kind}: unexpected judge exit {status}: {output}")
         print(f"plant {kind}: {reason} (exit {status})")
         yield kind
+    # The reader of pickles leaving a descendant that holds both its streams: its run's bound bounds.
+    if pickles:
+        kind = PICKLE_WAIT
+        directory = root / kind
+        waiting_plant.lingering(directory / "tools", "java", real["java"], only="gate")
+        env = {"PATH": str(directory / "tools") + os.pathsep + os.environ["PATH"]}
+        with patch.object(row_cases, "READ_SECONDS", 1), waiting_plant.timed_stages() as seen:
+            status, output = judged(suite, [key], directory / "run", env)
+        if status != 1 or "timed out after 1 seconds" not in output:
+            raise ValueError(f"{kind}: unexpected judge exit {status}: {output}")
+        seconds = waiting_plant.waited(kind, seen, directory / "tools", "java")
+        print(f"plant {kind}: timed out after {seconds:.2f} s at a bound of 1 s, its descendant gone (exit {status})")
+        yield kind
 
     # A stream that names a directory of this machine is not recorded: the run stops on it.
     suite, key = controls["runtime"]
@@ -250,6 +266,11 @@ def plants(root, run, sample=False, pickles=True):
         raise ValueError(f"{key}: a stream naming the home directory was recorded")
     print("plant machine directory: refused")
     yield "machine directory"
+
+    # The census of the recorded streams (tests/support/normaliser_census.py), as the suite's own runs take it.
+    if not sample:
+        yield from census_plants.plants(root / "census", lambda suite, key, work, env: judged(suite, [key], work, env, True),
+                                        controls["runtime"], tools)
 
     # A compiler, and the program's JVM or node, that leave a descendant holding both streams: the stage's bound
     # bounds.
@@ -277,16 +298,27 @@ def plants(root, run, sample=False, pickles=True):
         print(f"plant {WAITS[3]}: the runner ended {seconds:.2f} s after the outer bound's signal, its stage gone")
         yield WAITS[3]
 
-    # Two programs built together: an error added to one's source changes that program's observation alone.
+    # Two programs built together, where programs still share a build (a batch of the matrix): an error added to one's
+    # diagnostics changes that program's observation alone.
+    from generate import cases as matrix_cases
+    from observe import measure
+    matrix = list(matrix_cases())
+    known_cells = {line.split("\t")[0]: json.loads(line.split("\t")[7])
+                   for line in (HERE / "known.tsv").read_text().splitlines()[1:]}
+    refused_cell = next(case for case in matrix if isinstance(known_cells.get(case[0], {}).get("build"), dict))
+    built_cell = next(case for case in matrix if case[0] not in known_cells)
     together = {}
     for label, env in (("plain", {}), ("changed", tools(root / "pair tools", "teq", "diagnostic"))):
-        rows = collect(root / ("pair " + label) / "rows", [probes[runs], probes[refused]], False, library,
-                       env.get("TEQ", binary), {})
+        rows = measure(root / ("pair " + label), [refused_cell, built_cell], False, env.get("TEQ", binary), library,
+                       library, {})
+        if rows[built_cell[0]].get("build") != "built" or not isinstance(rows[refused_cell[0]].get("build"), dict):
+            raise ValueError(f"the pair's controls are not one built and one refused program: {rows}")
         together[label] = {key: digest(row) for key, row in rows.items()}
-    if (together["plain"][runs] != together["changed"][runs]
-            or together["plain"][refused] == together["changed"][refused]):
+    if (together["plain"][built_cell[0]] != together["changed"][built_cell[0]]
+            or together["plain"][refused_cell[0]] == together["changed"][refused_cell[0]]):
         raise ValueError(f"a program's observation follows another program's diagnostic: {together}")
-    print("plant another program's diagnostic: the refused program's observation changed, its neighbour's did not")
+    print(f"plant another program's diagnostic: in one batch of the matrix, {refused_cell[0]}'s observation changed, "
+          f"its neighbour {built_cell[0]}'s did not")
     yield "another program's diagnostic"
 
     suite, key = controls["runtime"]

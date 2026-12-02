@@ -3,6 +3,7 @@ import os
 from unittest.mock import patch
 
 from option_probe import call, wrappers
+from program_observation import JVM_OPTIONS, jvm
 
 
 def plants(root, parameter, listing, caller):
@@ -67,7 +68,7 @@ class Launch {
     }
 }
 """)
-    subprocess.run(["javac", "-d", root, source], check=True, timeout=60)
+    subprocess.run(jvm("javac", "-d", root, source), check=True, timeout=60)
     java = shlex.quote(shutil.which("java"))
     rows = []
     for drop in (False, True):
@@ -81,8 +82,10 @@ class Launch {
                                          + 'Compiled from "P00_00.scala"\n' + caller)
         with wrappers(tools, commands):
             launcher = tools / "java"
-            launcher.write_text('#!/bin/sh\n[ "$3" = ListUses ] && exit 0\n' + ('[ "$1" = -XX:TieredStopAtLevel=1 ] || exit 2\nshift\n' if drop else "")
-                                + f'exec {java} -XX:TieredStopAtLevel=4 "$@"\n')
+            # The options every JVM of a table is started with come first: taken off, and handed on again.
+            launcher.write_text(f'#!/bin/sh\nshift {len(JVM_OPTIONS)}\n[ "$3" = ListUses ] && exit 0\n'
+                                + ('[ "$1" = -XX:TieredStopAtLevel=1 ] || exit 2\nshift\n' if drop else "")
+                                + f'exec {java} -XX:TieredStopAtLevel=4 {" ".join(JVM_OPTIONS)} "$@"\n')
             launcher.chmod(0o755)
             row = measure_batch(work, {}, {"P00_00": parameter}, False, "teq", root, {})["P00_00"]
             rows.append(row)

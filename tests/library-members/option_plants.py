@@ -2,7 +2,6 @@
 import os
 from pathlib import Path
 import shutil
-import subprocess
 from unittest.mock import patch
 
 import capture
@@ -10,6 +9,7 @@ from fixtures import ROOT, fixtures
 from observe import Libraries, Scope, disassemble, producer_rows
 from option_probe import call, wrappers
 from product_cache import ProductCache
+from program_observation import JVM_WORDS, jvm
 
 
 def script(path, body):
@@ -28,7 +28,7 @@ def plants(root, library):
     basic = [("--power",), ("-S", "3.8.4"), ("--jvm", "system"), ("--server=false",), ("--offline",), ("-q",)]
     reporter = script(root / "reporter", """import subprocess, sys
 from pathlib import Path
-plan, raw, workers, limit, javac, mode = sys.argv[sys.argv.index("OracleCapture") + 1:]
+plan, raw, workers, limit, javac, mode, messages = sys.argv[sys.argv.index("OracleCapture") + 1:]
 name, groups = Path(plan).read_text().rstrip("\\n").split("\\t")
 statuses = []
 for i, args in enumerate(groups.split("\\x1e")):
@@ -45,7 +45,7 @@ for i, args in enumerate(groups.split("\\x1e")):
         call("java", "family plugin scalac", [("-cp", compiler), ("-classpath", compiler), ("-d", plugin)]),
         call("javac", "reporter javac", [("-cp", compiler), ("-d", driver)]),
         call("java", "batch reporter", [("-Xmx4g",), ("-Xss2m",), ("-cp", os.pathsep.join((str(driver), compiler))),
-                                        ("3",), (str(capture.CELL_SECONDS),), ("javac",), ("--compiler-exit",)],
+                                        ("3",), (str(capture.CELL_SECONDS),), ("javac",), ("--compiler-exit",), ("--messages",)],
              delegate=reporter),
     ]
     for module in ("a", "b", "whole"):
@@ -96,12 +96,12 @@ for i, args in enumerate(groups.split("\\x1e")):
     client = root / "client"
     java = root / "Probe.java"
     java.write_text("public class Probe {}")
-    subprocess.run(["javac", "-d", client, java], check=True, timeout=60)
-    reader = script(root / "reader", """import sys, subprocess, base64
+    capture.succeeded("javac", jvm("javac", "-d", client, java), 60)
+    reader = script(root / "reader", f"""import sys, subprocess, base64
 print("", flush=True)
 for line in sys.stdin:
     args = line.rstrip("\\n").split("\\t")
-    data = subprocess.check_output(args)
+    data = subprocess.check_output([args[0], *{JVM_WORDS["javap"]!r}, *args[1:]])
     print(base64.b64encode(data).decode(), flush=True)
 """)
     javap = shutil.which("javap")
@@ -135,8 +135,8 @@ os.execv(os.environ["REAL_TEQ"], [os.environ["REAL_TEQ"], *args])
 """)
 
     def source_path(product):
-        data = subprocess.check_output([compiler, "tasty", "--positions", product / "calibration/H.tasty"],
-                                       text=True, timeout=60)
+        data = capture.succeeded("teq tasty", [compiler, "tasty", "--positions", product / "calibration/H.tasty"],
+                                 60)
         path, = re.findall(r"^\d+ PACKAGE \d+ \.\. \d+(?: point \d+)? (.+)$", data, re.M)
         return path
 

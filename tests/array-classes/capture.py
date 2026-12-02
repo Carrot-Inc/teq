@@ -15,11 +15,13 @@ from pathlib import Path
 from tempfile import mkdtemp, NamedTemporaryFile
 from time import monotonic
 
-from check import FIELDS, HERE, VERSION, validate, verify_stages
+from check import AGAIN, FIELDS, HERE, VERSION, validate, verify_stages
 from generate import generate, shapes
 from matrix_records import exact_ids, parse, read_table, write_table
 import named_cells
+import normaliser_census
 from observe import measure
+import record_inputs
 from run import sample
 from transcript import payload
 
@@ -37,6 +39,9 @@ def verify(key, row):
 
 
 def capture(args, results):
+    # Every process that measures a shard of this capture adds the inputs it read to one file, which the stamp reads.
+    witness = record_inputs.Witness(HERE.parents[1]).start()
+    observed = results / "inputs.json"
     matrix = {f"s{i:02d}": generate(shape) for i, shape in enumerate(shapes)}
     cells = {f"{sh}/{n}": c for sh, (_, part) in matrix.items() for n, c in part.items()}
     selected = sample(cells) | set(named_cells.lines(HERE).values()) if args.tenth else set(cells)
@@ -60,6 +65,9 @@ def capture(args, results):
             print(json.dumps(identity), file=stream)
         temporary.replace(manifest)
     start = monotonic()
+    census = normaliser_census.Census()
+    listed = normaliser_census.listed(HERE / "census.tsv", cells)
+    fresh = {}
 
     def batch(sh):
         sources, part = matrix[sh]
@@ -73,16 +81,30 @@ def capture(args, results):
             measured = measure(directory, sources, chosen, True, None, library, {}, complete=True)
             rows = {f"{sh}/{n}": row for n, row in measured.items()}
             exact_ids(sh, ids, rows)
+            # A shard is kept only once the census has read it.
+            outside = sorted(set(census.outside_cells(rows)) - listed.keys())
+            if outside:
+                raise ValueError(f"census: scalac: {', '.join(outside)} hold a line of an engine's form outside an "
+                                 "engine's trace")
             atomic_table(shard, identity, rows)
+            witness.save(observed)
+            fresh.update(rows)
         return rows
 
     rows = {}
-    with ThreadPoolExecutor(args.jobs) as jobs:
+    with census.installed(), ThreadPoolExecutor(args.jobs) as jobs:
         for future in as_completed([jobs.submit(batch, sh) for sh in matrix]):
             rows.update(future.result())
             print(f"array capture: {len(rows)}/{len(selected)} cells, {datetime.now().isoformat(timespec='seconds')}",
                   flush=True)
     exact_ids("capture", selected, rows)
+    if fresh:
+        problems, line = normaliser_census.judge(census, fresh, listed, "scalac")
+        print(line)
+        if problems:
+            raise ValueError("; ".join(problems))
+    else:
+        print("census scalac: no shard measured in this capture")
     if args.check:
         saved = read_table(args.against or HERE / "scalac.jsonl", VERSION, cells, verify)
         moved = sorted(key for key in rows if payload(rows[key]) != payload(saved[key]))
@@ -92,7 +114,12 @@ def capture(args, results):
         if different:
             raise ValueError("scalac's recorded stages differ: " + ", ".join(different))
     elif args.install:
+        if not observed.is_file():
+            raise ValueError(f"{results} holds no observation of its recording's inputs")
+        witness.save(observed)
+        count = record_inputs.stamp(json.loads(observed.read_text()), VERSION, "tests/array-classes/scalac.jsonl")
         atomic_table(args.install, VERSION, rows)
+        print(f"array capture: the recording read {count} inputs of the tree, each digested")
     print(f"array capture: {len(rows)} of {len(selected)} cells, {monotonic() - start:.1f} s GREEN")
 
 
@@ -113,6 +140,8 @@ def main():
         parser.error("--install writes a whole capture")
     if args.against and not args.check:
         parser.error("--against names the record --check compares with")
+    if args.check:
+        record_inputs.verify(args.against or HERE / "scalac.jsonl", VERSION, AGAIN)
     results = args.results.resolve()
     results.mkdir(parents=True, exist_ok=True)
     with (results / "capture.lock").open("a") as lock:

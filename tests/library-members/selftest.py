@@ -4,31 +4,40 @@ import argparse
 import copy
 import json
 import multiprocessing
-import gzip
 import hashlib
 import os
 import shutil
+import signal
 import struct
 import subprocess
 import sys
 import tempfile
+import threading
 from collections import Counter
-from functools import cache
+from contextlib import redirect_stdout
+from io import StringIO
+from multiprocessing.connection import wait
 from pathlib import Path
 from types import SimpleNamespace
-from run import GROUP_NAMES
+import stage_plants
+import population_plants
 
 import capture
+import stages
 import profile_members
 from audit import annotate
-from check import KNOWN_HEADER, bind_oracle, client_case, read_known, read_record
+from check import KNOWN_HEADER, bind_observations, client_case, read_known, read_record, read_records
 from comparison import compare, judge_known, tsv
-from fixtures import HERE, ROOT, fixtures
-from observe import RECORD, ClassFile, Libraries, Scope, json_text, write_record
+from fixtures import HERE, ROOT, fixtures, sample
+from observe import RECORDS, ClassFile, Libraries, Scope, json_text
 from product_cache import ProductCache
 from profile_members import check_method_keys, table_lines
 from resolve import Resolver, check_pool
-from plant_counts import empty_kind_plant, summary
+from plant_counts import check_summary, empty_kind_plant, summary
+import program_observation
+import binding_plants
+import jvm_plants
+import witness_plants
 
 PLANTS = {
     "overload": "unlisted overload",
@@ -71,9 +80,16 @@ RESOLUTION = {
 }
 
 
-@cache
+# Every record as the runner read it, when the self-test runs in the runner's process.
+BASELINE = None
+
+
 def baseline():
-    return read_record(HERE / RECORD, fixtures())
+    global BASELINE
+    if BASELINE is None:
+        cases = fixtures()
+        BASELINE = read_records(HERE / RECORDS, cases, sample(cases))
+    return BASELINE
 
 
 def resolution_probe(plant, work):
@@ -115,7 +131,7 @@ def resolution_probe(plant, work):
     profile_members.write_lines(tables / "unresolved.tsv", profile_members.POOL_HEADER, [])
     profile_members.write_lines(tables / "families.tsv", profile_members.FAMILY_HEADER, [])
     profile_members.HERE = tables
-    profile_members.summarize([profile], work, fixtures(), False, False)
+    profile_members.summarize([profile], work, fixtures(), False)
 
 
 ENDINGS = {
@@ -139,7 +155,7 @@ BINDINGS = {"listed oracle operand": "known cell oracle digest differs: accessor
 
 
 def process_probe(plant, work):
-    name, module = "caseapplyrefused", "b"
+    name, module = "cal-35", "b"
     cases = fixtures()
     records, _ = baseline()
     want = records[name]
@@ -156,12 +172,12 @@ def process_probe(plant, work):
         if listing == "another kind":
             other = "panic" if kind == "timed out" else "timed out"
             replacement = tsv(name, "scalac", ([], module, "compiler failure", "oracle answered", other))
-            listed, = bind_oracle({replacement + "\tunplaced\t-"}, records)
+            listed, = bind_observations({replacement + "\tunplaced\t-"}, records, {name: fields[-1]})
     else:
         side, mode = STATUS_PLANTS[plant]
         code, has_location, kind = REFUSALS[mode]
         if side == "scalac":
-            diag, = [r["diagnostic"] for r in want if "refused" in r]
+            diag, = [r["diagnostic"] for r in records["caseapplyrefused"] if "refused" in r]
             rendered = (f"-- Error: {diag['file']}:{diag['line']}:{diag['column']} ---\n"
                         + "    |" + " " * (diag["column"] - 1) + "^\n"
                         + "".join("    |" + line + "\n" for line in diag["message"]))
@@ -183,13 +199,15 @@ def process_probe(plant, work):
     if body is not None:
         compiler.write_text("#!/bin/sh\n" + body + "\n")
         compiler.chmod(0o755)
-    result = capture.build(module, cases[name], work / "client", [], work)
+    stage = {}
+    result = capture.build(module, cases[name], work / "client", [], work, stage=stage, work=work)
     if result != {"failed": module, "kind": kind}:
         raise ValueError(f"unexpected {plant} compiler result: {result}")
     diff, = compare(want, [result])[0]
-    observed = bind_oracle({tsv(name, "scalac", diff) + "\tunplaced\t-"}, records)
+    observed = bind_observations({tsv(name, "scalac", diff) + "\tunplaced\t-"}, records,
+                                 {name: stages.digest({f"scalac/{module}": stage})})
     # The exact same ending passes when listed at this module.
-    profile_members.write_lines(work / "families.tsv", profile_members.FAMILY_HEADER, ["unplaced\t1\t1"])
+    profile_members.write_lines(work / "families.tsv", profile_members.FAMILY_HEADER, [f"{name}\tunplaced\t1\t1"])
     path = work / "known.tsv"
     profile_members.write_lines(path, KNOWN_HEADER, observed)
     try:
@@ -330,19 +348,20 @@ if teq:
     expected_products = {"scalac"} if product == "scalac" else {"teq", "over-teq"}
     if failures != {(p, "b", '"exit 79"') for p in expected_products}:
         raise ValueError(f"wrong compiler leg: {sorted(failures)}")
-    known = {row.rsplit("\t", 2)[0] for row in table_lines(HERE / "known.tsv", KNOWN_HEADER)
+    known = {row.rsplit("\t", 3)[0] for row in table_lines(HERE / "known.tsv", KNOWN_HEADER)
              if row.startswith(name + "\t")}
     judge_known(known, observed)
 
 
 
 CACHE_PLANTS = {
-    "truncated cached class": (1, "missing, extra or changed a/ma/Base.class"),
-    "changed fixture source": (0, "basic: new key built and checked"),
-    "regenerated descriptor": (1, "basic: regenerated record"),
-    "missing scalac": (1, "scalac capture for basic: scalac missing"),
-    "scalac timeout on build": (1, "basic.status/a: scalac process timeout"),
-    "scalac refusal on build": (1, "basic: regenerated record"),
+    "truncated cached class": (1, "missing, extra or changed a/calibration/H.class"),
+    "changed fixture source": (0, "calibration: new key built and checked"),
+    "another JDK's entry": (0, "calibration: another JDK's entry left unread, this run's key restored"),
+    "regenerated descriptor": (1, "calibration: regenerated record"),
+    "missing scalac": (1, "scalac capture for calibration: scalac missing"),
+    "scalac timeout on build": (1, "calibration.status/a: scalac process timeout"),
+    "scalac refusal on build": (1, "calibration: regenerated record"),
 }
 
 
@@ -350,20 +369,21 @@ def cache_probe(plant, work):
     cases = fixtures()
     records, facts = baseline()
     library = Path(os.environ["LIBRARY_MEMBERS_SL"]).resolve()
-    name = "basic"
+    name = "calibration"
     source = cases[name]
     private = work / "cache"
 
     def prepare(path, dest):
         return ProductCache(dest, library, records, facts).prepare_products([(name, path)], 1)[name]
 
-    if plant in {"truncated cached class", "changed fixture source"}:
+    kept = {"truncated cached class", "changed fixture source", "another JDK's entry"}
+    if plant in kept:
         seed = prepare(source, work / "original")
         entry = private / seed.name
         shutil.copytree(seed, entry)
         if plant == "truncated cached class":
-            (entry / "a/ma/Base.class").write_bytes(b"\xca\xfe")
-        else:
+            (entry / "a/calibration/H.class").write_bytes(b"\xca\xfe")
+        elif plant == "changed fixture source":
             copy = work / "sources" / name
             shutil.copytree(source, copy)
             source = copy
@@ -371,6 +391,12 @@ def cache_probe(plant, work):
             with client.open("a") as f:
                 f.write("\n// Same client instructions.\n")
     os.environ["LIBRARY_MEMBERS_CACHE"] = str(private)
+    if plant == "another JDK's entry":
+        other = ProductCache(work / "other", library, records, facts)
+        other.common[3] = "another JDK\n" + other.common[3]
+        poisoned = other.scalac_entry(name, source).path
+        shutil.copytree(entry, poisoned)
+        (poisoned / "a/calibration/H.class").write_bytes(b"\xca\xfe")
     if plant == "missing scalac":
         bin_dir = work / "bin"
         bin_dir.mkdir()
@@ -403,28 +429,34 @@ if os.environ["PLANT"] == "scalac refusal on build":
     plan.write_text(fixture + "\\t" + "\\x1e".join(modules) + "\\n")
     os.execv(java, [java, *args])
 subprocess.run([java, *args], check=True)
-path = plan.parent / "basic/b/mb/Main.class"
+path = plan.parent / "calibration/b/calibration/Use.class"
 data = path.read_bytes()
-descriptor = b"([Ljava/lang/String;)V"
+descriptor = b"()Ljava/lang/String;"
 assert data.count(descriptor) == 1
-path.write_bytes(data.replace(descriptor, descriptor[:-1] + b"I"))
+path.write_bytes(data.replace(descriptor, b"()Ljava/lang/Object;"))
 """)
         wrapper.chmod(0o755)
     try:
         built = prepare(source, work / "regenerated")
     except ValueError as exc:
-        if plant == "regenerated descriptor" and "([Ljava/lang/String;)I" not in str(exc):
+        if plant == "regenerated descriptor" and "()Ljava/lang/Object;" not in str(exc):
             raise AssertionError(f"failed before observing the changed descriptor: {exc}") from exc
         if plant == "scalac refusal on build" and not all(
                 detail in str(exc) for detail in ("'refused': 'b'", "'id': 'E007'")):
             raise AssertionError(f"failed before observing the scalac refusal: {exc}") from exc
-        if plant not in {"truncated cached class", "changed fixture source"} and list(private.iterdir()):
+        if plant not in kept and list(private.iterdir()):
             raise AssertionError(f"{name}: installed cache entry after failed capture")
         raise
     if plant == "changed fixture source":
         if built == entry or set(private.iterdir()) != {entry, built}:
             raise ValueError("changed sources reused the original key")
         print(f"{name}: new key built and checked")
+    if plant == "another JDK's entry":
+        if built != entry or set(private.iterdir()) != {entry, poisoned}:
+            raise ValueError("another JDK's entry was taken or replaced")
+        if (poisoned / "a/calibration/H.class").read_bytes() != b"\xca\xfe":
+            raise ValueError("another JDK's entry changed")
+        print(f"{name}: another JDK's entry left unread, this run's key restored")
 
 
 CROSS_PLANTS = {
@@ -432,7 +464,27 @@ CROSS_PLANTS = {
     "changed owned pickle": (0, "calibration: new cross key, rebuilt client matches the record"),
     "changed product manifest": (0, "calibration: both keys reused, fresh capture and observed tables agree"),
     "truncated cross class": (1, "missing, extra or changed oracle-teq/calibration/Use.class"),
+    "non-canonical paths": (0, "through links and /./: calibration: new cross key, rebuilt client matches the record"),
 }
+
+
+def noncanonical_probe(plant, work):
+    """The cross capture's plant through run.sh with the jar cache, the suite's cache and the work directory each
+    given by a path that is not canonical."""
+    jar = Path(os.environ["LIBRARY_MEMBERS_SL"])
+    # jars.sh: $COURSIER_CACHE/https/repo1.maven.org/maven2/org/scala-lang/scala-library/3.8.4/<jar>
+    (work / "coursier").symlink_to(jar.parents[7])
+    (work / "real").mkdir()
+    (work / "work").symlink_to(work / "real")
+    cache = ProductCache(work / "key", jar, {}, {}).root
+    os.environ.update(COURSIER_CACHE=str(work / "coursier"), LIBRARY_MEMBERS_CACHE=f"{cache.parent}/./{cache.name}")
+    status, timed_out, stdout, stderr = program_observation.bounded(
+        ["bash", HERE / "run.sh", "--self-test", "--probe", "changed owned pickle", "--work", work / "work/probe"],
+        PROBE_SECONDS - 30)
+    expected = CROSS_PLANTS["changed owned pickle"][1]
+    if timed_out or status or expected not in stdout.decode():
+        raise ValueError(f"{plant}: exit {status}, timed out {timed_out}: {(stdout + stderr).decode()[-1500:]}")
+    print(f"through links and /./: {expected}")
 
 
 def cross_cache_probe(plant, work):
@@ -451,12 +503,12 @@ def cross_cache_probe(plant, work):
             lines, _, _, profile = client_case(fixture, dest, library, libraries, cache)
         finally:
             libraries.close()
-        profile_members.summarize([profile], dest, cases, False, True)
+        profile_members.summarize([profile], dest, cases, True)
         cross = json.loads((dest / name / "cross-products" / "manifest.json").read_text())["key"]
         tagged, missing = annotate(lines, {name})
         if missing:
             raise AssertionError(f"missing comparison cells: {sorted(missing)}")
-        profile_members.write_lines(dest / "observed.tsv", KNOWN_HEADER, bind_oracle(tagged, records))
+        profile_members.write_lines(dest / "observed.tsv", KNOWN_HEADER, bind_observations(tagged, records, {name: stages.digest(profile.stages)}))
         tables = [(dest / table).read_bytes() for table in (
             "observed.tsv", "families.tsv", "unresolved.tsv", "resolution-methods.tsv", "oracle-defects.tsv")]
         return base, cache.root / cross, tables
@@ -510,7 +562,7 @@ from pathlib import Path
 
 tool = Path(sys.argv[0]).name
 args = sys.argv[1:]
-if tool == "scala-cli" or not (args == ["-version"] or any(a.endswith("/JdkClasses.java") for a in args)):
+if tool == "scala-cli" or not (args[-1:] == ["-version"] or any(a.endswith("/JdkClasses.java") for a in args)):
     with open(os.environ["RECORDER_LOG"], "a") as f:
         print(tool, *args, file=f)
     if os.environ["ALLOW_CAPTURE"] == "0":
@@ -595,17 +647,88 @@ class Missing {}
 """
 
 
+WAITING = {"compiler leaving a descendant": "at its bound of 0.5 s, its descendant gone"}
+OUTER = {"runner ended while a plant's stage runs": "the runner ended within a second of its signal, the stage gone"}
+GROUP_NAMES = ("resolution", "operands", "records", "compiler", "endings", "status", "bindings",
+               "options", "cache", "cross-cache", "polymorphic", "exit", "diagnostics", "stderr", "rendering", "relocation",
+               *population_plants.KINDS, "waiting", "runner ended")
 GROUPS = (RESOLUTION, PLANTS, CLOSED, COMPILER, PROCESS_PLANTS, STATUS_PLANTS, BINDINGS, OPTIONS, CACHE_PLANTS,
-          CROSS_PLANTS, POLYMORPHIC)
+          CROSS_PLANTS, POLYMORPHIC, *([plant] for plant in stage_plants.PLANTS), *population_plants.GROUPS, WAITING,
+          OUTER)
+# One byte of each kind of the recorder's inputs, changed in a copy of the tree with the stamp kept
+# (tests/support/binding_plants.py).
+BINDING = {
+    "stale record: module of the suite": ("tests/library-members/capture.py", b"CELL_SECONDS = 240",
+                                          b"CELL_SECONDS = 241"),
+    "stale record: shared recording module": ("tests/support/program_observation.py", b"DRAIN = 0.5", b"DRAIN = 0.6"),
+    "stale record: script a string names": ("tests/support/module-scalac.sh", b"; prints its output",
+                                            b"; prints its outpus"),
+    "stale record: file a script names": ("tests/tasty/fromtasty/Gate.scala", b"no result in 120 s",
+                                          b"no result in 121 s"),
+    "stale record: the table's declaration": ("tests/library-members/record-inputs.json", b' "trace"', b'\t"trace"'),
+    binding_plants.LIBRARY_KIND: (None, None, None),
+}
+BINDING_LINE = "stale record: module of the suite"
+BINDING_FORMS = {"line": [], "whole": ["--whole"]}
+# The shared module the copy check's plant links to the real tree: every run of the suite loads it.
+LINKED = "tests/support/program_observation.py"
+KINDS = (*GROUP_NAMES, *BINDING, binding_plants.CONTROL, binding_plants.COPY, *binding_plants.DECLARATION_KINDS,
+         *witness_plants.KINDS, *jvm_plants.KINDS, "option drops")
+# The gate's line runs the first plant of every other kind; the whole runs every plant. These are the observation
+# stages' plants, the plants that run the suite's entry in a tree of their own but the one whose fixture's source
+# byte changed, the plants that wait on a process or end the runner, and the plants of the stamp's binding and its
+# witness but the line's two and its control.
+WHOLE_ONLY = ("exit", "diagnostics", "stderr", "rendering", "relocation", "module added", "directory removed",
+              "recorder", "recorder restored", "record file", "waiting", "runner ended",
+              *(kind for kind in BINDING if kind != BINDING_LINE), binding_plants.COPY,
+              *binding_plants.DECLARATION_KINDS,
+              *(kind for kind in witness_plants.KINDS if kind not in witness_plants.LINE))
+
+
+def line_kinds(sample):
+    return tuple(kind for kind in KINDS if not (sample and kind in WHOLE_ONLY))
+
+
+# The stage the ended runner's plant starts in a forked plant: one module built by the compiler TEQ names.
+OUTER_STAGE = "a compiler stage"
+OUTER_RUNNER = """import multiprocessing, sys
+sys.path[:0] = {paths!r}
+from pathlib import Path
+import selftest
+selftest.run_probe({stage!r}, Path({work!r}), multiprocessing.get_context("fork"))
+"""
+
+
+def outer_probe(plant, work):
+    """The runner's process with a forked plant whose compiler stage runs, ended as the gate's bound ends a line."""
+    import waiting_plant
+    cell = work / "plant"
+    cell.mkdir(parents=True)
+    runner = OUTER_RUNNER.format(paths=[str(HERE), str(ROOT / "tests/support")], stage=OUTER_STAGE, work=str(cell))
+    seconds = waiting_plant.outer_bound(plant, work / "outer", runner)
+    print(f"{plant}: the runner ended {seconds:.2f} s after its signal: {OUTER[plant]}")
+
+
+def waiting_probe(plant, work):
+    """A compiler whose descendant holds both its streams: its stage ends at the bound with the descendant."""
+    import waiting_plant
+    name, module = "calibration", "a"
+    real = (ROOT / os.environ.get("TEQ", "target/release/teq")).resolve()
+    os.environ["TEQ"] = waiting_plant.lingering(work / "tools", "teq", real)
+    capture.CELL_SECONDS = 0.5
+    library = Path(os.environ["LIBRARY_MEMBERS_SL"]).resolve()
+    with waiting_plant.timed_stages() as seen:
+        result = capture.build(module, fixtures()[name], work / "client", [], library, stage={}, work=work)
+    if result != {"failed": module, "kind": "timed out"}:
+        raise ValueError(f"{plant}: unexpected compiler result {result}")
+    seconds = waiting_plant.waited(plant, seen, work / "tools", "teq")
+    print(f"{plant}: timed out after {seconds:.2f} s at its bound of 0.5 s, its descendant gone")
 
 
 def polymorphic_probe(plant, work):
     source = work / "Main.java"
     source.write_text(POLYMORPHIC_SOURCE)
-    javac = subprocess.run(["javac", "-d", work / "compiled", source], capture_output=True, text=True,
-                           timeout=PROBE_SECONDS)
-    if javac.returncode:
-        raise ValueError("javac failed: " + javac.stderr)
+    capture.succeeded("javac", program_observation.jvm("javac", "-d", work / "compiled", source), PROBE_SECONDS)
     client = work / "client"
     client.mkdir()
     for name in ["Main.class"] + ["Missing.class"] * plant.endswith("present"):
@@ -627,7 +750,7 @@ def duplicate_field(work):
 
     source = work / "Probe.java"
     source.write_text("public class Probe { public static int unused; public int f() { return 1; } }")
-    subprocess.run(["javac", "-d", work, source], check=True, timeout=PROBE_SECONDS)
+    capture.succeeded("javac", program_observation.jvm("javac", "-d", work, source), PROBE_SECONDS)
     path = work / "Probe.class"
     raw = bytearray(path.read_bytes())
 
@@ -653,8 +776,28 @@ def duplicate_field(work):
 
 
 def probe(plant, work):
+    if plant in WAITING:
+        waiting_probe(plant, work)
+        return []
+    if plant in OUTER:
+        outer_probe(plant, work)
+        return []
+    if plant == OUTER_STAGE:
+        capture.build("a", fixtures()["calibration"], work / "client", [],
+                      Path(os.environ["LIBRARY_MEMBERS_SL"]).resolve(), stage={}, work=work)
+        return []
+    if plant in population_plants.PLANTS:
+        population_plants.probe(plant, work)
+        return []
+    if plant in stage_plants.PLANTS:
+        stage_plants.probe(plant, work, *baseline())
+        return []
     if plant == "empty option group":
-        empty_kind_plant("library-members", GROUP_NAMES, "options")
+        # Each form's last line is refused with any one of its kinds at zero: the line's every kind but those of
+        # WHOLE_ONLY, the whole's every kind.
+        for kinds in (line_kinds(True), line_kinds(False)):
+            for kind in kinds:
+                empty_kind_plant("library-members", kinds, kind)
         print("zero option count refused")
         return []
     if plant == "duplicate unreferenced field":
@@ -680,6 +823,9 @@ def probe(plant, work):
         return []
     if plant in POLYMORPHIC:
         polymorphic_probe(plant, work)
+        return []
+    if plant == "non-canonical paths":
+        noncanonical_probe(plant, work)
         return []
     if plant in CROSS_PLANTS:
         cross_cache_probe(plant, work)
@@ -709,7 +855,7 @@ def probe(plant, work):
     if plant in COMPILER:
         cases = fixtures()
         records, _ = baseline()
-        name = "implicitnotfound"
+        name = "cal-50-collision"
         want = [row for row in records[name] if "refused" in row]
         oracle, = want
         module = oracle["refused"]
@@ -748,19 +894,22 @@ def probe(plant, work):
             judge_known(failure, {tsv(name, "scalac", d) for d in changes})
         return []
     cases = fixtures()
-    path = HERE / RECORD
+    name = "cal-50-collision" if plant == "code" else "calibration"
+    source = cases[name]
+    path = HERE / RECORDS / (name + ".jsonl")
     if plant == "unlisted no oracle":
-        header, *lines = gzip.decompress(path.read_bytes()).splitlines(keepends=True)
+        header, *lines = path.read_bytes().splitlines(keepends=True)
         rows = [json.loads(line) for line in lines]
         rows = [r for r in rows if (r["fixture"], r.get("over")) != ("calibration", "teq")]
         rows.append(dict(fixture="calibration", over="teq", producer_refused={"failed": "a", "kind": "panic"}))
         payload = "".join(json_text(r) + "\n" for r in rows)
         meta = json.loads(header) | {"records": hashlib.sha256(payload.encode()).hexdigest()}
-        write_record(work / RECORD, json_text(meta) + "\n" + payload)
-        read_record(work / RECORD, cases)
+        path = work / path.name
+        path.write_text(json_text(meta) + "\n" + payload)
+        read_record(path, name, source)
         return []
     if plant in {"absent method", "malformed operand", "repeated method", "unknown method"}:
-        header, *lines = gzip.decompress(path.read_bytes()).splitlines(keepends=True)
+        header, *lines = path.read_bytes().splitlines(keepends=True)
         i = next(i for i, line in enumerate(lines) if b'"fixture":"calibration","method":' in line
                  and json.loads(line)["upstream"])
         row = json.loads(lines[i])
@@ -777,10 +926,10 @@ def probe(plant, work):
         payload = b"".join(lines)
         meta = json.loads(header)
         meta["records"] = hashlib.sha256(payload).hexdigest()
-        path = work / RECORD
-        write_record(path, json_text(meta) + "\n" + payload.decode())
-        changed, _ = read_record(path, cases)
-        recorded = {tuple(r["method"]) for r in changed["calibration"] if "method" in r and "over" not in r}
+        path = work / path.name
+        path.write_bytes((json_text(meta) + "\n").encode() + payload)
+        changed, _ = read_record(path, name, source)
+        recorded = {tuple(r["method"]) for r in changed if "method" in r and "over" not in r}
         original, facts = baseline()
         library = Path(os.environ["LIBRARY_MEMBERS_SL"]).resolve()
         ProductCache(work, library, original, facts).prepare_products([("calibration", cases["calibration"])], 1)
@@ -792,7 +941,7 @@ def probe(plant, work):
         return []
     records, _ = baseline()
     if plant in {"code", "duplicate", "missing"}:
-        meta, *rows = gzip.decompress(path.read_bytes()).decode().splitlines()
+        meta, *rows = path.read_bytes().decode().splitlines()
         if plant == "code":
             i = next(i for i, row in enumerate(rows) if "refused" in json.loads(row))
             row = json.loads(rows[i])
@@ -802,9 +951,12 @@ def probe(plant, work):
             rows.append(rows[0])
         else:
             rows = [r for r in rows if json.loads(r)["fixture"] != "calibration"]
-        path = work / RECORD
-        write_record(path, "\n".join([meta, *rows]) + "\n")
-        read_record(path, cases)
+        path = work / path.name
+        payload = "".join(row + "\n" for row in rows)
+        if plant != "code":
+            meta = json_text(json.loads(meta) | {"records": hashlib.sha256(payload.encode()).hexdigest()})
+        path.write_text(meta + "\n" + payload)
+        read_record(path, name, source)
         return []
     known = set()
     if plant in {"message", "column"}:
@@ -865,26 +1017,100 @@ def probe_status(plant, work):
     return int(bool(failures))
 
 
+ENDING = {signal.SIGTERM, signal.SIGINT, signal.SIGHUP}
+# A forked plant leads a group of its own and its stages each another, which the end of its group does not reach: it
+# is asked to end first, and its guard (program_observation's, which the fork inherits) ends its stages' groups. Its
+# group is killed when it has not ended this many seconds later.
+ASKED = 0.5
+FORKED = set()
+PREVIOUS = {}
+
+
+def end_forked(child):
+    for signum in (signal.SIGTERM, signal.SIGKILL):
+        try:
+            os.killpg(child.pid, signum)
+        except ProcessLookupError:
+            return
+        if signum == signal.SIGTERM:
+            wait([child.sentinel], ASKED)
+
+
+def forked_ended(signum, frame):
+    """The runner is ended: its forked plants first, in two steps, then what the signal did before."""
+    for child in list(FORKED):
+        end_forked(child)
+    previous = PREVIOUS[signum]
+    if callable(previous):
+        return previous(signum, frame)
+    signal.signal(signum, signal.SIG_DFL)
+    signal.raise_signal(signum)
+
+
+def guard_forked():
+    if threading.current_thread() is threading.main_thread():
+        for signum in ENDING:
+            previous = signal.getsignal(signum)
+            if previous not in (signal.SIG_IGN, None, forked_ended):
+                PREVIOUS[signum] = previous
+                signal.signal(signum, forked_ended)
+
+
+guard_forked()
+
+
 def child_probe(plant, work):
+    os.setsid()
+    FORKED.clear()
+    program_observation.LIVE.clear()
+    signal.pthread_sigmask(signal.SIG_UNBLOCK, ENDING)
     with (work / "stdout").open("w") as out, (work / "stderr").open("w") as err:
         os.dup2(out.fileno(), 1)
         os.dup2(err.fileno(), 2)
+        sys.stdout, sys.stderr = out, err
         sys.exit(probe_status(plant, work))
 
 
 def run_probe(plant, work, context):
     if context is None:
-        return subprocess.run([sys.executable, __file__, "--probe", plant, "--work", work],
-                              capture_output=True, text=True, timeout=PROBE_SECONDS)
+        status, timed_out, stdout, stderr = program_observation.bounded(
+            [sys.executable, __file__, "--probe", plant, "--work", work], PROBE_SECONDS)
+        if timed_out:
+            raise subprocess.TimeoutExpired(plant, PROBE_SECONDS)
+        return subprocess.CompletedProcess(plant, status, stdout.decode(), stderr.decode())
+    # `bounded` starts a command; a fork keeps the one validated record. The same bound; the end in two steps.
     child = context.Process(target=child_probe, args=(plant, work))
-    child.start()
-    child.join(PROBE_SECONDS)
-    if child.is_alive():
-        child.kill()
-        child.join()
-        raise subprocess.TimeoutExpired(plant, PROBE_SECONDS)
+    signal.pthread_sigmask(signal.SIG_BLOCK, ENDING)
+    try:
+        child.start()
+        FORKED.add(child)
+    finally:
+        signal.pthread_sigmask(signal.SIG_UNBLOCK, ENDING)
+    try:
+        child.join(PROBE_SECONDS)
+        if child.is_alive():
+            end_forked(child)
+            child.join()
+            raise subprocess.TimeoutExpired(plant, PROBE_SECONDS)
+    finally:
+        FORKED.discard(child)
     return subprocess.CompletedProcess(plant, child.exitcode, (work / "stdout").read_text(),
                                       (work / "stderr").read_text())
+
+
+def checked(sample, work):
+    """The self-test as the runner runs it, in its own process: its last line counts the kinds of its form, each
+    above zero."""
+    output = StringIO()
+    try:
+        with redirect_stdout(output):
+            status = run_plants(sample, work)
+    finally:
+        print(output.getvalue(), end="", flush=True)
+    if status:
+        last = output.getvalue().rstrip("\n").rpartition("\n")[2]
+        raise ValueError(f"a self-test plant returned an unexpected result: {last}")
+    return check_summary("library-members", output.getvalue(), line_kinds(sample))
 
 
 def main():
@@ -899,38 +1125,56 @@ def main():
         args.work = args.work.resolve()
     if args.probe:
         return probe_status(args.probe, args.work)
+    base = ROOT / "out/library-members"
+    base.mkdir(parents=True, exist_ok=True)
+    try:
+        checked(args.sample, args.work or Path(tempfile.mkdtemp(dir=base)))
+    except ValueError as exc:
+        print(f"FAIL library-members: {exc}", flush=True)
+        return 1
+    return 0
+
+
+def run_plants(sample, work):
     # Forks inherit one validated record. A plant's edits stay in its own process.
     context = None
     if "fork" in multiprocessing.get_all_start_methods():
         baseline()
         context = multiprocessing.get_context("fork")
-    base = ROOT / "out/library-members"
-    base.mkdir(parents=True, exist_ok=True)
-    work = args.work or Path(tempfile.mkdtemp(dir=base))
     work.mkdir(parents=True, exist_ok=True)
     completed = Counter()
     group_of = {plant: label for label, group in zip(GROUP_NAMES, GROUPS, strict=True) for plant in group}
     plants = {**RESOLUTION, **PLANTS, **CLOSED, **COMPILER}
-    plants.update({name: "unlisted compiler failure: caseapplyrefused" for name in PROCESS_PLANTS})
-    plants.update({name: ("unlisted compiler failure: caseapplyrefused" if side == "teq"
+    plants.update({name: "unlisted compiler failure: cal-35" for name in PROCESS_PLANTS})
+    plants.update({name: ("unlisted compiler failure: cal-35" if side == "teq"
                           else "scalac " + ("process " if mode == "panic with diagnostic" else "") + REFUSALS[mode][2])
                    for name, (side, mode) in STATUS_PLANTS.items()})
     plants.update(BINDINGS)
     plants.update(OPTIONS)
-    with_exit = {**CACHE_PLANTS, **CROSS_PLANTS, **POLYMORPHIC}
+    with_exit = {**CACHE_PLANTS, **CROSS_PLANTS, **POLYMORPHIC, **population_plants.PLANTS}
+    for plant, (fixture, field) in stage_plants.PLANTS.items():
+        with_exit[plant] = ((1, f"stale observation: {fixture}\t{stage_plants.product(field)}\t") if field else
+                            (0, f"{fixture}: stage and listed line unchanged after relocation"))
     with_exit["source root in producer pickle"] = (0, OPTIONS["source root in producer pickle"])
     with_exit["empty option group"] = (0, CLOSED["empty option group"])
     with_exit["moved constant-pool entries"] = (0, RESOLUTION["moved constant-pool entries"])
+    with_exit.update({name: (0, reason) for name, reason in (*WAITING.items(), *OUTER.items())})
     plants.update({name: reason for name, (_, reason) in with_exit.items()})
     grouped = [name for group in GROUPS for name in group]
-    if sorted(grouped) != sorted(plants) or not all(GROUPS):
+    if sorted(grouped) != sorted(plants) or not all(GROUPS) or not set(WHOLE_ONLY) < set(KINDS):
         print("library-members self-test: the groups do not hold each plant once")
         return 1
-    selected = [next(iter(group)) for group in GROUPS] if args.sample else list(plants)
+    kinds = line_kinds(sample)
+    selected = ([next(iter(group)) for label, group in zip(GROUP_NAMES, GROUPS) if label in kinds] if sample
+                else list(plants))
     for name in ["control", *selected]:
         cell = work / name
         cell.mkdir()
-        run = run_probe(name, cell, context)
+        try:
+            run = run_probe(name, cell, context)
+        except subprocess.TimeoutExpired:
+            print(f"{name}: timed out at its bound of {PROBE_SECONDS} s")
+            return 1
         if name == "control" and run.returncode == 0:
             print("control passed (exit 0)")
         elif name in plants and run.returncode == with_exit.get(name, (1, ""))[0] and plants[name] in run.stdout:
@@ -938,7 +1182,7 @@ def main():
             if name in PROCESS_PLANTS or name in STATUS_PLANTS and STATUS_PLANTS[name][0] == "teq":
                 kind = (ENDINGS[PROCESS_PLANTS[name][0]][1] if name in PROCESS_PLANTS
                         else REFUSALS[STATUS_PLANTS[name][1]][2])
-                reason = f"unlisted {kind} at caseapplyrefused/scalac/b"
+                reason = f"unlisted {kind} at cal-35/scalac/b"
             if name in {"message", "column"}:
                 failure = next(line for line in run.stdout.splitlines() if line.startswith("unlisted refusal: "))
                 before, after = (json.loads(v)[1] for v in failure.split("\t")[5:7])
@@ -954,15 +1198,25 @@ def main():
         else:
             print(f"{name}: unexpected exit {run.returncode}\n{run.stdout}{run.stderr}")
             return 1
+    from record import AGAIN, STAMP, version
+    bound = 0
+    for kind in (*binding_plants.plants(work, "library-members", BINDING, BINDING_FORMS, BINDING_LINE, sample, AGAIN,
+                                        record=STAMP, variable="LIBRARY_MEMBERS_SL", linked=LINKED),
+                 *witness_plants.plants("library-members", version(), sample, record=STAMP, digested="capture.py"),
+                 *jvm_plants.plants(work / "jvm", lambda out, dest, source: [
+                     "bash", "-c", capture.MODULE_BUILD, "module", out, os.environ["LIBRARY_MEMBERS_SL"], dest,
+                     source.parent, source], capture.ROOT)):
+        completed[kind] += 1
+        bound += 1
     from option_plants import plants as option_plants
     import option_probe as delivery
-    delivery.SAMPLE = args.sample
+    delivery.SAMPLE = sample
     dropped = 0
     for reason in option_plants(work / "option delivery", Path(os.environ["LIBRARY_MEMBERS_SL"]).resolve()):
         print("option drop: " + reason)
         completed["option drops"] += 1
         dropped += 1
-    print(summary("library-members", len(selected) + dropped, completed, (*GROUP_NAMES, "option drops")))
+    print(summary("library-members", len(selected) + bound + dropped, completed, kinds))
     return 0
 
 

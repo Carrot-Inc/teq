@@ -16,6 +16,7 @@ The class= instrumentation is compared separately from program output. A descrip
 """
 import argparse
 from collections import Counter, defaultdict
+from contextlib import nullcontext
 import json
 import os
 from pathlib import Path
@@ -24,12 +25,14 @@ import sys
 from tempfile import TemporaryDirectory, mkdtemp
 from time import monotonic
 
-from check import (FIELDS, HERE, KINDS, VERSION, baseline_counts, check_cell, delta, exact_ids, kind, parse, read_known,
-                   oracle_code, read_oracle, read_shard, write_list)
+from check import (AGAIN, FIELDS, HERE, KINDS, VERSION, baseline_counts, check_cell, delta, exact_ids, kind, parse,
+                   read_known, oracle_code, read_oracle, read_shard, write_list)
 from generate import generate, shapes
 import named_cells
 import option_probe
+import normaliser_census
 from observe import LIMITS, SLOWEST, SCALA, checked, measure
+import record_inputs
 from selftest import checked_selftest as selftest
 from transcript import digest
 
@@ -99,6 +102,29 @@ def collect(args, results, matrix, selected, cell_times):
     return header
 
 
+# The shape the whole form observes again in two halves: the matrix's first, by the generator's order.
+CHECKED_SHAPE = "s00"
+
+
+def depends_on_batch(root, shape, sources, part, rows, observe):
+    """The cells of `shape` whose observation (`rows`, by entry) is not the one each has when the shape's batch is
+    built as two halves; `observe(directory, sources, cells)` measures a half."""
+    entries = list(part.items())
+    middle = len(entries) // 2
+    again = {}
+    for i, half in enumerate((entries[:middle], entries[middle:])):
+        if not half:
+            continue
+        directory = root / f"{shape}-half-{i}"
+        directory.mkdir(parents=True)
+        again |= observe(directory, sources, dict(half))
+    return sorted(f"{shape}/{n}" for n in part if again[n] != rows[n])
+
+
+def batch_issue(key):
+    return f"array-classes: {key}: its observation depends on its batch"
+
+
 def bounds(slowest_right):
     print(f"bounds: {LIMITS['build']} s a build, {LIMITS['cell']} s a cell; "
           f"slowest build {SLOWEST['build']:.1f} s, slowest cell {SLOWEST['cell']:.1f} s, "
@@ -155,9 +181,12 @@ def compare(args, results, suite, matrix, check_runner=False, tables=None):
         exact_ids("sample kinds", {v[0] for v in known.values()} & set(KINDS),
                   {known[k][0] for k in selected & known.keys()} & set(KINDS))
 
-    header = collect(args, results, matrix, selected, cell_times)
+    census = normaliser_census.Census() if getattr(args, "census", False) and not args.check else None
+    with census.installed() if census else nullcontext():
+        header = collect(args, results, matrix, selected, cell_times)
 
     problems = []
+    streams = {}
     counts = Counter()
     fields = {field: Counter() for field in FIELDS}
     measured = {}
@@ -170,6 +199,7 @@ def compare(args, results, suite, matrix, check_runner=False, tables=None):
             key = f"{sh}/{n}"
             _, base = baseline[key]
             actual = rows[n]
+            streams[key] = actual
             reference = oracle[key]
             if listing:
                 measured[key] = actual
@@ -200,6 +230,27 @@ def compare(args, results, suite, matrix, check_runner=False, tables=None):
                 problems.extend(f"{p} (scalac code {oracle_code(reference) or '-'})"
                                 for p in check_cell(key, cells[key], reference, base, actual, counts))
     exact_ids("shards", set(matrix), {p.stem for p in results.glob("s*.json")})
+    halves = None
+    # The suite's whole run judging this compiler (not a plant's judge) observes one shape's batch again in two halves.
+    if check_runner and not (args.oracle or args.tenth or args.check or args.measure or listing):
+        begun = monotonic()
+        sources, part = matrix[CHECKED_SHAPE]
+        shard = read_shard(results / (CHECKED_SHAPE + ".json"), set(part), header)
+        binary = os.environ.get("TEQ", str(HERE.parents[1] / "target/release/teq"))
+        binary = str(Path(binary).resolve()) if os.sep in binary else binary
+        library = Path(os.environ["SL"]).resolve()
+        depends = depends_on_batch(results / "halves", CHECKED_SHAPE, sources, part, shard,
+                                   lambda directory, sources, cells: measure(directory, sources, cells, False, binary,
+                                                                             library, {}, complete=True))
+        problems += [batch_issue(key) for key in depends]
+        halves = (len(part), len(depends), monotonic() - begun)
+        print(f"batch check: {halves[0]} cells of {CHECKED_SHAPE} observed again in two halves, {halves[1]} depend on "
+              f"their batch, {halves[2]:.1f} s", flush=True)
+    if census:
+        found, line = normaliser_census.judge(census, streams, normaliser_census.listed(suite / "census.tsv", cells),
+                                              "scalac" if args.oracle else "teq")
+        print(line)
+        problems += found
     if listing:
         if problems:
             for problem in problems:
@@ -234,6 +285,8 @@ def compare(args, results, suite, matrix, check_runner=False, tables=None):
         equal = sorted(f"{name} {cell}" for name, cell in named.items() if cell in selected and cell not in known)
         print(f"named cells {len(set(named.values()) & selected)} of {len(named)}: as scalac today {len(equal)}"
               + (f" ({', '.join(equal)})" if equal else ""))
+    if halves:
+        result += f"; {halves[0]} cells observed again in two halves"
     print(f"array-classes: {result}; {monotonic() - start:.1f} s {verdict}")
     return int(bool(problems))
 
@@ -260,8 +313,25 @@ def main():
     parser.add_argument("--list", type=Path, metavar="FILE",
                         help="write the list of differences, each with both observation digests, to FILE")
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--timings", action="store_true", help="print the seconds of each plant of the self-test")
+    parser.add_argument("--verify-record", action="store_true",
+                        help="verify that scalac.jsonl's header digests the inputs as they are, and end")
     args = parser.parse_args()
+    import plant_counts
+    plant_counts.TIMINGS = args.timings
+    if args.verify_record and (args.list or args.check or args.measure or args.oracle or args.self_test):
+        parser.error("--verify-record runs alone")
+    # Every run of this driver judges with scalac's record, or with what it binds; capture.py writes it.
+    try:
+        count = record_inputs.verify(HERE / "scalac.jsonl", VERSION, AGAIN)
+    except (ValueError, OSError) as error:
+        print(f"FAIL array-classes: {error}")
+        return 1
+    if args.verify_record:
+        print(f"array-classes: tests/array-classes/scalac.jsonl is bound to its {count} inputs")
+        return 0
     args.bound = not args.oracle
+    args.census = True
     if args.list and (args.tenth or args.check or args.measure or args.oracle or args.claim or args.self_test):
         parser.error("--list requires a whole teq measurement")
     if (args.check or args.measure) and not args.results:
