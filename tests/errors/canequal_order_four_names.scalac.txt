@@ -1,0 +1,19 @@
+scalac 3.8.4's output for tests/errors/canequal_order_four_names.scala (scala-cli --power compile -S 3.8.4). Four implicit
+names: the set keeps the order of declaration, and the same verdict came in three directories; the
+expectation holds its exit and place.
+
+-- [E172] Type Error: tests/errors/canequal_order_four_names.scala:18:39 
+18 |  val x = summon[CanEqual[String, Int]]
+   |                                       ^
+   |Values of types String and Int cannot be compared with == or !=.
+   |I found:
+   |
+   |    Test.a(
+   |      /* ambiguous: both given instance m1 in object Test and given instance m2 in object Test match type Test.M */
+   |        summon[Test.M]
+   |    )
+   |
+   |But both given instance m1 in object Test and given instance m2 in object Test match type Test.M.
+1 error found
+Compilation failed
+exit 1

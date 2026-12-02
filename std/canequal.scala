@@ -1,7 +1,7 @@
 package scala
 
-// Equality between unrelated types is not checked; the type exists so that `derives CanEqual`
-// and givens of it compile.
+// The companion declares none of the library's standard instances (`canEqualNumber`, `canEqualOptions`, ...):
+// the typer decides `==` itself (typer/prims.rs `can_equal`), where dotty searches those givens.
 trait CanEqual[-L, -R]
 
 object CanEqual:

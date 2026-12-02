@@ -139,6 +139,9 @@ can_equal_default_on_operands	pass	-
 can_equal_fixed_operands	pass	-	
 canequal_nested_ambiguity	pass	-	
 canequal_nested_ambiguity_warm	pass	-	
+canequal_order_b_first	pass	-	
+canequal_order_four_names	pass	-	
+canequal_order_renamed	pass	-	
 captured_companion_in_constructor_lambda_dead_branch	pass	-	
 captured_companion_in_constructor_lambda_dead_branch.check	pass	-	
 captured_lambda_handle	pass	-	

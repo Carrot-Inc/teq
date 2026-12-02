@@ -1,0 +1,5 @@
+scalac 3.8.4's output for tests/errors/canequal_nested_ambiguity_warm.scala (scala-cli --power compile -S 3.8.4) in one directory.
+Five or more implicit names: the verdict follows a hash order that moves with the text and the directory;
+this record shows what it gave there and is no expectation.
+
+exit 0
