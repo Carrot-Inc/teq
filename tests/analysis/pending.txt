@@ -697,6 +697,8 @@ concretesetter_b usedName csb.Main$package x$1 pending scalac Default
 constantproducts_a binaryDependency constantproducts.T scala.Int pending teq jar:scala-library,Lib.scala,DependencyByMemberRef
 constantproducts_a usedName constantproducts.T Int pending teq Default
 constantproducts_b usedName constantproducts.Main T pending teq Default
+constantreceivers_a usedName cr.R Any pending scalac Default
+constantreceivers_b cr.Use$package main pending
 contextresultbridge_a contextresultbridge.CD c pending
 contextresultbridge_a contextresultbridge.CT c pending
 contextresultbridge_a usedName contextresultbridge.CD annotation pending teq Default

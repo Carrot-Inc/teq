@@ -23,6 +23,11 @@
 # ends at its stamp: the many programs' bodies, cheap to count where running them all for every n is not.
 # Under PIECES_DRY=1 a piece runs no unit (`piece_has` false for every one), and `pieces_end` holds that every unit
 # of the suite was asked for once and none ran.
+# A run that counted nothing fails, piece or whole: units dealt to it and every `<name>=<integer>` field `pieces_end`
+# is given 0 (`passed=0 failed=0` and the like) is a run that checked nothing, which ends a line green by not checking
+# (a helper not loaded, every check skipped). A dry piece and a stamps-only run (PIECES_STAMP_ONLY=1) count nothing by
+# design; a piece of no units says so and
+# exits 0, which the gate's dealer never deals (tests/gate-scripts.sh holds every `pieced` suite to no empty piece).
 PIECE=
 PIECE_N=1
 PIECE_UNITS=
@@ -82,11 +87,27 @@ piece_ran() {
   [ -z "$PIECES_RAN" ] || echo "$1 ${2:--}" >> "$PIECES_RAN"
   [ -z "$PIECES_STAMP_ONLY" ]
 }
+# pieces_counted <field>...: whether a count field is above 0.
+pieces_counted() {
+  local f
+  for f in "$@"; do
+    [[ $f =~ ^[A-Za-z][A-Za-z0-9_:-]*=([0-9]+)$ ]] && [ "${BASH_REMATCH[1]}" -gt 0 ] && return 0
+  done
+  return 1
+}
 pieces_end() {
   local code=$1 problems units
   shift
   if [ -z "$PIECE" ]; then
+    # a whole run returns to the suite, which exits by its own status; one that counted nothing exits 1 here
+    local counted=1
+    if [ -z "$PIECES_STAMP_ONLY" ] && ! pieces_counted "$@"; then
+      echo "FAIL pieces: $PIECES_SUITE: a whole run that counted nothing ($*): it checked nothing"
+      counted=0
+      code=1
+    fi
     [ -z "$PIECES_SUMMARY" ] || echo "pieces: $PIECES_SUITE whole summary: exit=$code units=$(suite_units | wc -l | tr -d ' ') $*" > "$PIECES_SUMMARY"
+    [ $counted = 1 ] || exit 1
     return 0
   fi
   problems=$(printf '%s\f%s\f%s\f%s' "$PIECES_ALL" "$PIECE_UNITS" "$PIECES_ASKED" "$(cat "$PIECES_RAN")" | PIECES_DRY=$PIECES_DRY python3 -c '
@@ -108,6 +129,10 @@ for (unit, site) in sorted(ran - due):
     print(f"FAIL pieces: the unit {unit} ran {ran[(unit, site)]} times{at(site)}, {due[(unit, site)]} due")')
   if [ -n "$problems" ]; then
     echo "$problems"
+    code=1
+  fi
+  if [ -z "$PIECES_DRY" ] && [ -z "$PIECES_STAMP_ONLY" ] && [ -n "${PIECE_UNITS//[[:space:]]/}" ] && ! pieces_counted "$@"; then
+    echo "FAIL pieces: $PIECES_SUITE $PIECE: units dealt and nothing counted ($*): it checked nothing"
     code=1
   fi
   [ -z "$PIECES_STAMPS" ] || cat "$PIECES_RAN" >> "$PIECES_STAMPS"

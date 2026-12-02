@@ -28,7 +28,9 @@
 #            HEAD as SOURCE_VERSION, a check, the coverage or the fixtures failing failing the line (a check's exit 1
 #            among them), a check that writes no record or an empty one failing it though an earlier run's record is
 #            there, the copy removed after each run and the checkout untouched.
-#   pieces   the long suites' pieces (tests/support/pieces.sh): each of lsp, jvm-watch, modules and split deals every
+#   pieces   the long suites' pieces (tests/support/pieces.sh): a run that counted nothing failing, whole and as a
+#            piece, for every pieced suite (a dry piece and any count passing), the gate dealing no piece of no units;
+#            each of lsp, jvm-watch, modules and split deals every
 #            unit it lists to exactly one piece of 1 to 8, in its order, its listing of three the units dealt; the
 #            module-only checks and split programs, the programs on both of jvm-watch's lists and the language
 #            server's idle minute, jar fetch and libraries' sources among the units; selectors out of range or misspelled refused before
@@ -500,7 +502,7 @@ if piece_has pieces-lists; then
 piece_ran pieces-lists
 # The long suites' pieces (tests/support/pieces.sh): every unit a suite lists in exactly one piece, in the suite's
 # order, for every number of pieces; the units only a whole run used to reach among them.
-for suite in lsp jvm-watch modules split gate-scripts; do
+for suite in lsp jvm-watch modules split gate-scripts analysis; do
   tests/$suite.sh --pieces 1 > "$work/pieces-$suite.1" 2>&1
   tests/$suite.sh --pieces 3 > "$work/pieces-$suite.3" 2>&1
   python3 - "$suite" "$work/pieces-$suite.1" "$work/pieces-$suite.3" > "$work/pieces-$suite.log" 2>&1 <<'PY'
@@ -540,7 +542,7 @@ check "pieces: lsp lists every scenario of the driver once, the idle minute, the
 # A selector out of range or misspelled, or another option, is refused before any setup; a piece of no units passes
 # as one.
 : > "$work/selectors.log"
-for suite in lsp jvm-watch modules split gate-scripts; do
+for suite in lsp jvm-watch modules split gate-scripts analysis; do
   for bad in "--piece 0/2" "--piece 3/2" "--piece 1/0" "--piece a/b" "--piece" "--pieces 0" "--peice 1/2" "--bogus"; do
     out=$(TEQ=/nonexistent COURSIER_CACHE=$work/no-cache timeout 60 tests/$suite.sh $bad 2> /dev/null)
     code=$?
@@ -549,14 +551,33 @@ for suite in lsp jvm-watch modules split gate-scripts; do
 done
 TEQ=/nonexistent timeout 60 tests/modules.sh --piece 1/2 misuse > /dev/null 2>&1
 [ $? = 2 ] || echo "modules --piece 1/2 misuse: not refused" >> "$work/selectors.log"
+# analysis's selector beside an option or a case, the empty piece's and the listing's paths among them: refused, exit 2,
+# before pieces_option ends the run (an empty piece once accepted --update).
+for bad in "--piece 1000/1000 --update" "--piece 1/3 --update" "--piece 1/3 basic" "--pieces 3 --update" "--pieces 3 basic"; do
+  out=$(TEQ=/nonexistent timeout 60 tests/analysis.sh $bad 2>&1)
+  code=$?
+  [ $code = 2 ] && [[ $out == "analysis: --piece"*" takes its one value"* || $out == "analysis: --pieces"*" takes its one value"* ]] ||
+    echo "analysis $bad: exit $code, $out" >> "$work/selectors.log"
+done
 # The piece past the suite's units' count is one of no units.
 n=$(( $(units_of lsp | wc -l) + 1 ))
 out=$(TEQ=/nonexistent timeout 60 tests/lsp.sh --piece $n/$n 2>&1)
 code=$?
 [ $code = 0 ] && [ "$out" = "$(printf 'pieces: lsp %s/%s: 0 units:\npieces: lsp %s/%s summary: exit=0 units=0' $n $n $n $n)" ] || echo "lsp --piece $n/$n: exit $code, $out" >> "$work/selectors.log"
-check "pieces: selectors out of range or misspelled refused before setup, a piece of no units passed" "$work/selectors.log" eval '[ ! -s "$work/selectors.log" ]'
+check "pieces: selectors out of range or misspelled refused before setup, a piece of no units passed, analysis's selector beside an option or a case refused" "$work/selectors.log" eval '[ ! -s "$work/selectors.log" ]'
+# The dealer never deals a piece of no units: each `pieced` suite of tests/gate.sh, at its count there, gives every
+# piece a unit.
+: > "$work/dealt.log"
+for entry in $(sed -n 's/^pieced="\(.*\)"$/\1/p' tests/gate.sh); do
+  suite=${entry%:*} n=${entry#*:}
+  [ -s "$work/pieces-$suite.1" ] || { echo "$suite: no listing of its units" >> "$work/dealt.log"; continue; }
+  empty=$(units_of "$suite" | python3 tests/support/pieces.py list "$suite" "$n" | awk -v n="$n" '!/^#/ {seen[$1]} END {for (k = 1; k <= n; k++) if (!((k "/" n) in seen)) print k "/" n}')
+  [ -z "$empty" ] || echo "$suite at $n pieces: $empty of no units" >> "$work/dealt.log"
+done
+check "pieces: the gate deals no piece of no units, each pieced suite at its count" "$work/dealt.log" eval \
+  '[ ! -s "$work/dealt.log" ] && [ "$(sed -n "s/^pieced=\"\(.*\)\"$/\1/p" tests/gate.sh | wc -w)" -gt 0 ]'
 # Each suite's places that run units ask for every unit it lists once (PIECES_DRY=1: none runs).
-for suite in lsp jvm-watch modules split gate-scripts; do
+for suite in lsp jvm-watch modules split gate-scripts analysis; do
   PIECES_DRY=1 timeout 300 tests/$suite.sh --piece 1/2 > "$work/dry-$suite.log" 2>&1
   code=$?
   check "pieces: every unit of $suite's list is asked for once by the places that run it" "$work/dry-$suite.log" eval \
@@ -565,7 +586,7 @@ done
 # A unit asked for twice, never, or not listed, a body run twice, never, or not asked for, each fails the piece.
 printf '%s\n' '#!/bin/bash' "cd '$PWD'" '. tests/support/pieces.sh' 'suite_units() { printf "%s\n" a "b - again" c; }' \
   '! pieces_option stub "$1" "$2" || shift 2' 'for u in $STUB_ASK; do piece_has $u || continue; done' \
-  'for u in $STUB_RUN; do piece_ran ${u/:/ }; done' 'pieces_end 0 passed=0 failed=0' > "$work/stub.sh"
+  'for u in $STUB_RUN; do piece_ran ${u/:/ }; done' 'pieces_end 0 passed=1 failed=0' > "$work/stub.sh"
 : > "$work/stub.log"
 while IFS='|' read -r ask run said; do
   STUB_ASK=$ask STUB_RUN=$run bash "$work/stub.sh" --piece 1/1 > "$work/stub.out" 2>&1
@@ -585,6 +606,29 @@ a b c|a b c|the unit b never ran at again
 a b c|a b b:again c d|the unit d ran 1 times, 0 due
 CASES
 check "pieces: a unit asked for twice, never or unlisted, a body run twice, never or unasked fails the piece" "$work/stub.log" eval '[ ! -s "$work/stub.log" ]'
+# A run that counted nothing fails, whatever pieced suite it is (tests/support/pieces.sh's `pieces_end`, which every
+# one of them ends by): a stub that runs its units and counts none fails whole (exit 1, by name) and as a piece
+# (exit=1); one count above 0 passes both; a dry piece and a stamps-only run, which count nothing by design, pass.
+printf '%s\n' '#!/bin/bash' "cd '$PWD'" '. tests/support/pieces.sh' 'suite_units() { printf "%s\n" a b; }' \
+  '! pieces_option zero "$1" "$2" || shift 2' 'for u in a b; do piece_has $u && piece_ran $u; done' 'pieces_end 0 $ZERO_FIELDS' 'echo returned' > "$work/zero.sh"
+: > "$work/zero.log"
+zero_case() {  # zero_case <fields> <whole: exit, text> <piece: exit, text> [dry]
+  local fields=$1 we=$2 wt=$3 pe=$4 pt=$5 out code
+  out=$(ZERO_FIELDS=$fields bash "$work/zero.sh" 2>&1); code=$?
+  [ $code = "$we" ] && [[ $out == *"$wt"* ]] || echo "whole, $fields: exit $code, $out" >> "$work/zero.log"
+  out=$(ZERO_FIELDS=$fields PIECES_DRY=${6:-} bash "$work/zero.sh" --piece 1/1 2>&1); code=$?
+  [ $code = "$pe" ] && [[ $out == *"$pt"* ]] || echo "piece${6:+ (dry)}, $fields: exit $code, $out" >> "$work/zero.log"
+}
+zero_case "passed=0 failed=0" 1 "FAIL pieces: zero: a whole run that counted nothing (passed=0 failed=0)" 1 "FAIL pieces: zero 1/1: units dealt and nothing counted"
+zero_case "passed=0 failed=0 projects=0" 1 "a whole run that counted nothing" 1 "summary: exit=1 units=2"
+zero_case "passed=1 failed=0" 0 "returned" 0 "summary: exit=0 units=2 passed=1 failed=0"
+zero_case "passed=0 failed=0 known=3" 0 "returned" 0 "summary: exit=0 units=2"
+zero_case "passed=0 failed=0" 1 "counted nothing" 0 "summary: exit=0 units=2 passed=0 failed=0" 1
+out=$(ZERO_FIELDS="passed=0 failed=0" PIECES_STAMP_ONLY=1 bash "$work/zero.sh" 2>&1); code=$?
+[ $code = 0 ] && [[ $out == *returned* ]] || echo "whole (stamps only): exit $code, $out" >> "$work/zero.log"
+out=$(ZERO_FIELDS="passed=0 failed=0" PIECES_STAMP_ONLY=1 bash "$work/zero.sh" --piece 1/1 2>&1); code=$?
+[ $code = 0 ] && [[ $out == *"summary: exit=0 units=2"* ]] || echo "piece (stamps only): exit $code, $out" >> "$work/zero.log"
+check "pieces: a run that counted nothing fails, whole and as a piece, a count or a dry piece passing" "$work/zero.log" eval '[ ! -s "$work/zero.log" ]'
 fi
 if piece_has pieces-stamps; then
 piece_ran pieces-stamps
@@ -1741,7 +1785,9 @@ for u in $(suite_units); do
     fail) echo "FAIL $u: planted"; fail=$((fail + 1)) ;;
     kill) kill -9 $$ ;;
     sleep) sleep 60 ;;
-    skip) echo "skip $u: not in the coursier cache: planted" ;;
+    # a skip for want beside the unit's counted checks, as a real suite's: the gate's want-of rule fails it (a piece that
+    # counted nothing fails earlier, by tests/support/pieces.sh's rule)
+    skip) echo "skip $u: not in the coursier cache: planted"; pass=$((pass + 1)) ;;
     *) pass=$((pass + 1)) ;;
   esac
 done
@@ -1774,7 +1820,7 @@ git -C "$landing" reset -q --hard "$base"
 check "driver: a failed, a killed, a timed-out and a skipping piece fail the suite and record nothing; three comparison lines claim three machines" "$log" eval '[ $code = 1 ] &&
   [ "$(grep -E "^[0-9:]+ comparison: m[1-5] m[1-5] m[1-5] prepared for budget runtime sentinel$" "$log" | wc -l)" = 1 ] &&
   [ "$(grep -c -E "^compare +m[1-5] .* ok +claim: waited " "$log")" = 3 ] &&
-  row lsp "4 pieces" "$log" | grep -q " FAIL .*lsp: 4 pieces, 1 passed, 1 failed; piece 2/4: no summary; piece 3/4: no summary; pieces 1/4, 2/4, 3/4, 4/4 failed;" &&
+  row lsp "4 pieces" "$log" | grep -q " FAIL .*lsp: 4 pieces, 2 passed, 1 failed; piece 2/4: no summary; piece 3/4: no summary; pieces 1/4, 2/4, 3/4, 4/4 failed;" &&
   row "lsp\.1/4" "m[1-5]" "$log" | grep -q " FAIL .*summary: exit=1 " && row "lsp\.2/4" "m[1-5]" "$log" | grep -q " FAIL " &&
   row "lsp\.3/4" "m[1-5]" "$log" | grep -q " FAIL " &&
   row "lsp\.4/4" "m[1-5]" "$log" | grep -q " FAIL .*gate: a skip for want of what the machine should hold: skip u4" &&

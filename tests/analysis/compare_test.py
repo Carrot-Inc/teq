@@ -21,6 +21,7 @@ scenarios (`invalidation_tests`).
 import copy
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -199,9 +200,9 @@ def drop_dependencies(side):
 INVALIDATION = os.path.join(here, "fixtures", "invalidation")
 
 
-def invalidation(dumps, scenarios, expect):
+def invalidation(dumps, scenarios, expect, pending=None, emit=False):
     """invalidation.py over `dumps` ({file name: dump}) with the scenarios and the expected
-    lines given as text."""
+    lines given as text, and the pending list's text if any; `emit` asks for --emit-pending."""
     with tempfile.TemporaryDirectory() as d:
         for name, dump in dumps.items():
             with open(os.path.join(d, name), "w") as f:
@@ -211,7 +212,15 @@ def invalidation(dumps, scenarios, expect):
             f.write(scenarios)
         with open(ex, "w") as f:
             f.write(expect)
-        r = subprocess.run([sys.executable, os.path.join(here, "invalidation.py"), d, "--scenarios", sc, "--expect", ex], capture_output=True, text=True, timeout=60)
+        cmd = [sys.executable, os.path.join(here, "invalidation.py"), d, "--scenarios", sc, "--expect", ex]
+        if pending is not None:
+            pe = os.path.join(d, "pending.txt")
+            with open(pe, "w") as f:
+                f.write(pending)
+            cmd += ["--pending", pe]
+        if emit:
+            cmd.append("--emit-pending")
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
         return r.returncode, r.stdout
 
 
@@ -234,17 +243,18 @@ def invalidation_tests():
     expect = open(os.path.join(INVALIDATION, "expected.txt")).read()
     passed = failed = 0
 
-    def check(what, change, want, expect_text=None):
+    def check(what, change, want, expect_text=None, pending_text=None):
         nonlocal passed, failed
         dumps = copy.deepcopy(base)
         if change:
             change(dumps)
-        code, out = invalidation(dumps, scenarios, expect if expect_text is None else expect_text)
+        code, out = invalidation(dumps, scenarios, expect if expect_text is None else expect_text, pending_text)
         if code == want:
             passed += 1
-        else:
-            failed += 1
-            print("FAIL    invalidation: %s: invalidation.py exited %d\n%s" % (what, code, out))
+            return True
+        failed += 1
+        print("FAIL    invalidation: %s: invalidation.py exited %d\n%s" % (what, code, out))
+        return False
 
     def teq(dumps, scenario):
         return dumps["%s.default.teq.json" % scenario]
@@ -338,7 +348,94 @@ def invalidation_tests():
     batch_line = next(l for l in lines if l.startswith("inv-batch result-type/default a both 2"))
     check("a frozen batch changed", None, 1, expect.replace(batch_line, batch_line + ",a/NonUserA.scala"))
     check("a frozen batch missing", None, 1, expect.replace(batch_line + "\n", ""))
-    return passed, failed
+
+    # The pending list (tests/invalidation.sh --update): two of the target's lines taken away, so that the
+    # recorded dumps fail on a batch of result-type and a difference of inline-body; --emit-pending lists exactly
+    # those two failures with each key's dumps line, and that list is then held both ways. Each plant counts by
+    # its kind: red must fail, green must pass.
+    kinds = {"red": 0, "green": 0}
+    continues_line = next(l for l in lines if l.startswith("inv-diff inline-body/default a teq continues 1 False"))
+    target = expect.replace(batch_line + "\n", "").replace(continues_line + "\n", "")
+    code, out = invalidation(copy.deepcopy(base), scenarios, target, emit=True)
+    listed = [l for l in out.splitlines() if l.startswith("inv-pending ")]
+    records = sorted(l for l in listed if " dumps " not in l)
+    dumps_lines = [l.split() for l in listed if " dumps " in l]
+    want_records = ["inv-pending inline-body/default diff a teq continues 1 False observed",
+                    "inv-pending result-type/default batch a both 2 a/UserA.scala not-frozen"]
+    targets = [l.split() for l in out.splitlines() if l.startswith("inv-pending-target ")]
+    if code == 0 and records == want_records and sorted(d[1] for d in dumps_lines) == ["inline-body/default", "result-type/default"] \
+            and all(len(h) == 64 for d in dumps_lines for h in d[3:]) and len(targets) == 1 and len(targets[0][1]) == 64:
+        passed += 1
+        kinds["green"] += 1
+    else:
+        failed += 1
+        print("FAIL    invalidation: --emit-pending did not list exactly the two failures (exit %d)\n%s" % (code, out))
+    pending = out
+
+    def plant(kind, what, change, says, expect_text=target, pending_text=None):
+        """A plant of its kind: green exits 0; red exits 1 with a line matching `says`, the plant's own
+        failure, so that a red plant never passes on another's."""
+        nonlocal passed, failed
+        dumps = copy.deepcopy(base)
+        if change:
+            change(dumps)
+        code, out = invalidation(dumps, scenarios, expect_text, pending if pending_text is None else pending_text)
+        right = code == 0 if kind == "green" else code == 1 and re.search(says, out, re.M) is not None
+        if right:
+            passed += 1
+            kinds[kind] += 1
+        else:
+            failed += 1
+            print("FAIL    invalidation: %s plant: %s: invalidation.py exited %d\n%s" % (kind, what, code, out))
+
+    def reorder(dumps):
+        for name in list(dumps):
+            dumps[name] = dict(reversed(list(dumps[name].items())))
+
+    def note(side):
+        def change(dumps):
+            dumps["result-type.default.%s.json" % side]["note"] = "a field the comparison does not read"
+        return change
+
+    def other_batch(dumps):
+        module(teq(dumps, "result-type"), "a")["batches"][1]["sources"] = ["a/NonUserA.scala"]
+
+    result_dumps = next(l for l in pending.splitlines() if l.startswith("inv-pending result-type/default dumps "))
+    plant("green", "the two failures listed, the dumps unchanged", None, None)
+    plant("green", "the same dumps written in another key order", reorder, None)
+    plant("red", "a listed failure the run no longer gives", None,
+          r"^stale   inv-pending result-type/default batch b both 1 b/UserB\.scala not-frozen: no such failure now$",
+          pending_text=pending + "inv-pending result-type/default batch b both 1 b/UserB.scala not-frozen\n")
+    plant("red", "a new failure of a listed key, unlisted", None,
+          r"^FAIL    result-type/default batch a both 1: a/Lib\.scala is not frozen$",
+          expect_text=target.replace("inv-batch result-type/default a both 1 a/Lib.scala\n", ""))
+    plant("red", "a listed key's teq dump changed where the comparison does not read", note("teq"),
+          r"^FAIL    result-type/default: listed key's observation changed: teq's dump digests ")
+    plant("red", "a listed key's scalac dump changed where the comparison does not read", note("scalac"),
+          r"^FAIL    result-type/default: listed key's observation changed: scalac's dump digests ")
+    plant("red", "a listed failure turned into another", other_batch,
+          r"^stale   inv-pending result-type/default batch a both 2 a/UserA\.scala not-frozen: no such failure now$")
+    plant("red", "a pending line of no scenario", None,
+          r"^stale   inv-pending nowhere/default: no scenario nowhere/default$",
+          pending_text=pending + "inv-pending nowhere/default batch a both 1 a/X.scala not-frozen\n")
+    plant("red", "a pending line of the wrong width", None,
+          r"^FAIL    pending list: inv-pending result-type/default batch a both 2: not an inv-pending line of its kind's width$",
+          pending_text=pending + "inv-pending result-type/default batch a both 2\n")
+    def both_sides(dumps):
+        note("teq")(dumps)
+        note("scalac")(dumps)
+
+    plant("red", "a listed key's two sides' dumps both moved, failing as the list says", both_sides,
+          r"(?s)^FAIL    result-type/default: listed key's observation changed: scalac's .*^FAIL    result-type/default: "
+          r"listed key's observation changed: teq's ")
+    plant("red", "the target changed and the list kept (generated against another expected.txt)", None,
+          r"^FAIL    pending list: generated against another target ",
+          expect_text=target + "inv-diff inline-body/default a teq continues 2 True a-reason-not-there\n")
+    plant("red", "a list with no target line", None, r"^FAIL    pending list: no inv-pending-target line",
+          pending_text="\n".join(l for l in pending.splitlines() if not l.startswith("inv-pending-target ")) + "\n")
+    plant("red", "a listed key without its dumps line", None,
+          r"^FAIL    result-type/default: listed records and no dumps line$", pending_text=pending.replace(result_dumps + "\n", ""))
+    return passed, failed, kinds
 
 
 def pending_tests(scalac, teq):
@@ -352,6 +449,10 @@ def pending_tests(scalac, teq):
         (root / "integrations/sbt/analysis").mkdir(parents=True)
         suite = root / "tests/analysis.sh"
         shutil.copy(Path(here).parent / "analysis.sh", suite)
+        # the pieces helper the suite refuses to run without, and its dealer
+        (root / "tests/support").mkdir(parents=True)
+        for helper in ("pieces.sh", "pieces.py", "piece-weights.txt"):
+            shutil.copy(Path(here).parent / "support" / helper, root / "tests/support" / helper)
         shutil.copy(Path(here) / "compare.py", analysis)
         (analysis / "compare_test.py").touch()
         expected = analysis / "expected.txt"
@@ -360,7 +461,9 @@ def pending_tests(scalac, teq):
         sbt.write_text('#!/bin/sh\ndir=target/out/jvm/scala-3.8.4/basic_a/analysis\n'
                        'mkdir -p "$dir" && cp "$ANALYSIS_CASES"/* "$dir/"\n')
         sbt.chmod(0o755)
-        env = dict(os.environ, PATH=d + os.pathsep + os.environ["PATH"])
+        # a run of its own: none of the outer run's pieces (its stamps, its summary, a dry or stamps-only piece)
+        env = {k: v for k, v in os.environ.items() if not k.startswith("PIECES_")}
+        env["PATH"] = d + os.pathsep + os.environ["PATH"]
         (case / "scalac.json").write_text(json.dumps(scalac))
 
         def check(what, options, want, message, records):
@@ -563,10 +666,10 @@ def main():
     p, f = pending_tests(scalac, teq)
     passed += p
     failed += f
-    p, f = invalidation_tests()
+    p, f, kinds = invalidation_tests()
     passed += p
     failed += f
-    print("compare_test: %d passed, %d failed" % (passed, failed))
+    print("compare_test: %d passed, %d failed; the pending list's plants: red %d, green %d" % (passed, failed, kinds["red"], kinds["green"]))
     sys.exit(1 if failed else 0)
 
 

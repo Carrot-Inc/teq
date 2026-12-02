@@ -23,6 +23,12 @@
 # fails, the suite fails.
 #
 #   tests/analysis.sh [--update [--add-new]] [case...]      TEQ names the binary (target/release/teq by default)
+#   tests/analysis.sh --piece <k>/<n> | --pieces <n>        piece k of n alone (tests/support/pieces.sh): a unit is
+#                                                           a case, compare_test, or `relations`, which holds the
+#                                                           cases tests/analysis/relations.txt names with its check;
+#                                                           a piece judges its own projects' lines of the pending
+#                                                           list, and the one holding `relations` the lines of a
+#                                                           project no case has
 #   --update removes stale records. --add-new also records new ones.
 #   Whole runs carry skipped projects' records and mark unenumerated projects' records stale.
 #
@@ -33,6 +39,52 @@ root=$PWD
 teq=${TEQ:-./target/release/teq}
 case $teq in /*) ;; *) teq=$root/$teq ;; esac
 pending=tests/analysis/pending.txt
+# The pieces helper, checked before any work is selected: one missing, empty or broken, or lacking a function this
+# suite calls, would leave every `piece_has` false, skip every check and end green having checked no project.
+if ! . tests/support/pieces.sh || ! declare -F pieces_option piece_has piece_ran pieces_end > /dev/null; then
+  echo "FAIL analysis: tests/support/pieces.sh did not load whole (pieces_option, piece_has, piece_ran, pieces_end): nothing would be checked"
+  exit 2
+fi
+# The cases of a whole run in order, one directory a line: tests/modules' but those refused by design
+# (expect-errors.txt) or listed in tests/pending/modules.txt, which are left out (`analysis_cases skipped` prints
+# those), then tests/analysis/cases'.
+analysis_cases() {
+  local d c
+  for d in tests/modules/*/; do
+    c=$(basename "$d")
+    if [ -f "$d/expect-errors.txt" ] || grep -q "^$c\([[:space:]]\|\$\)" tests/pending/modules.txt 2> /dev/null; then
+      [ "${1:-}" != skipped ] || echo "${d%/}"
+    else
+      [ "${1:-}" = skipped ] || echo "${d%/}"
+    fi
+  done
+  [ "${1:-}" = skipped ] || for d in tests/analysis/cases/*/; do [ -d "$d" ] && echo "${d%/}"; done
+}
+# The cases whose projects tests/analysis/relations.txt names: a module case's project is `<case>_<module>`.
+relations_cases() {
+  local p c
+  for p in $(awk '$1 !~ /^#/ && NF {print $2; print $3}' tests/analysis/relations.txt | sort -u); do
+    c=${p%_*}
+    if [ "$c" != "$p" ] && [ -d "tests/modules/$c" ]; then echo "$c"; else echo "$p"; fi
+  done | sort -u
+}
+suite_units() {
+  echo compare_test
+  echo relations
+  # the relations' cases as a variable, not a first file: an empty one would make NR == FNR hold for the cases too
+  analysis_cases | awk -F/ -v rel="$(relations_cases | tr '\n' ' ')" 'BEGIN {n = split(rel, a, " "); for (i = 1; i <= n; i++) r[a[i]]} !($NF in r) {print $NF}'
+}
+piece=0
+# A piece's selector takes its one value and nothing beside it, refused before pieces_option, which ends an empty piece
+# or a listing at once and would let an option or a case named beside it pass unread.
+case ${1:-} in
+  --piece | --pieces) [ $# = 2 ] || { echo "analysis: $1 takes its one value, with no option or case named beside it" >&2; exit 2; } ;;
+esac
+if pieces_option analysis "${1:-}" "${2:-}"; then
+  shift 2
+  piece=1
+  [ $# = 0 ] || { echo "analysis: a piece runs its units' cases, with no option or case named" >&2; exit 2; }
+fi
 update=0
 add_new=0
 selected=()
@@ -48,7 +100,8 @@ if (( add_new && !update )); then
   echo "--add-new requires --update" >&2
   exit 2
 fi
-if ! command -v sbt > /dev/null 2>&1; then
+# A dry piece (PIECES_DRY=1) runs no unit, so it needs no oracle.
+if [ "${PIECES_DRY:-}" != 1 ] && ! command -v sbt > /dev/null 2>&1; then
   echo "FAIL sbt is not on the PATH: the oracle is unavailable"
   exit 1
 fi
@@ -66,37 +119,47 @@ fi
 
 pass=0
 fail=0
-if python3 tests/analysis/compare_test.py > "$out/compare_test.txt" 2>&1; then
-  pass=$((pass + 1))
-else
-  fail=$((fail + 1))
-  echo "FAIL compare_test"
-  head -20 "$out/compare_test.txt"
-  (( update )) && exit 1
+if piece_has compare_test; then
+  piece_ran compare_test
+  if python3 tests/analysis/compare_test.py > "$out/compare_test.txt" 2>&1; then
+    pass=$((pass + 1))
+  else
+    fail=$((fail + 1))
+    echo "FAIL compare_test"
+    head -20 "$out/compare_test.txt"
+    (( update )) && exit 1
+  fi
+  tail -1 "$out/compare_test.txt"
 fi
-tail -1 "$out/compare_test.txt"
 
 cases=()
 skipped=()
+rel_here=0
 if (( ${#selected[@]} )); then
   for c in "${selected[@]}"; do
     if [ -d "tests/modules/$c" ]; then cases+=("$root/tests/modules/$c"); else cases+=("$root/tests/analysis/cases/$c"); fi
   done
 else
-  for d in tests/modules/*/; do
+  # A case whose downstream is refused by design (`expect-errors.txt`) has no analysis to
+  # compare, and its failed compile would end sbt's batch: left out, its projects' lines kept.
+  while read -r d; do skipped+=("$d"); done < <(analysis_cases skipped)
+  : > "$out/skipped"
+  rel=" $(relations_cases | tr '\n' ' ') "
+  rel_here=0
+  if piece_has relations; then
+    piece_ran relations
+    rel_here=1
+  fi
+  while read -r d; do
     c=$(basename "$d")
-    # A case whose downstream is refused by design (`expect-errors.txt`) has no analysis to
-    # compare, and its failed compile would end sbt's batch.
-    if [ -f "$d/expect-errors.txt" ] ||
-       grep -q "^$c\([[:space:]]\|\$\)" tests/pending/modules.txt 2> /dev/null; then
-      skipped+=("$d")
-      continue
+    if [[ $rel == *" $c "* ]]; then
+      (( rel_here )) || continue
+    else
+      piece_has "$c" || continue
+      piece_ran "$c"
     fi
-    cases+=("$root/tests/modules/$c")
-  done > "$out/skipped"
-  for d in tests/analysis/cases/*/; do
-    [ -d "$d" ] && cases+=("$root/${d%/}")
-  done
+    cases+=("$root/$d")
+  done < <(analysis_cases)
 fi
 
 # The projects of each case, in their order: a module case's modules, a plain case itself.
@@ -141,12 +204,18 @@ for p in "${projects[@]}"; do
   commands="$commands; $p/analysisScalac; $p/analysisTeq"
 done
 list=$(IFS=,; echo "${cases[*]}")
-(
-  cd integrations/sbt/analysis || exit 1
-  rm -rf target/teq-products target/scalac-products target/out/jvm/scala-3.8.4/*/analysis
-  ANALYSIS_CASES=$list TEQ=$teq sbt --server --batch "${commands#; }"
-) > "$out/sbt.log" 2>&1
-sbt_status=$?
+if (( ${#projects[@]} )); then
+  (
+    cd integrations/sbt/analysis || exit 1
+    rm -rf target/teq-products target/scalac-products target/out/jvm/scala-3.8.4/*/analysis
+    ANALYSIS_CASES=$list TEQ=$teq sbt --server --batch "${commands#; }"
+  ) > "$out/sbt.log" 2>&1
+  sbt_status=$?
+else
+  # a piece of compare_test alone builds nothing
+  : > "$out/sbt.log"
+  sbt_status=0
+fi
 
 if (( sbt_status )); then
   tail -20 "$out/sbt.log"
@@ -160,6 +229,20 @@ next=$out/next.pending
 : > "$next"
 if (( ${#selected[@]} )); then
   cat "$out/unselected.pending" >> "$next"
+elif (( piece )); then
+  # Another piece's projects keep their lines; a line of a project no case has is stale, judged once, by the
+  # piece that holds `relations`.
+  for d in $(analysis_cases) $(analysis_cases skipped); do
+    c=$(basename "$d")
+    found=0
+    for m in a b c main; do
+      if [ -d "$d/$m" ]; then echo "${c}_$m"; found=1; fi
+    done
+    [ $found = 1 ] || echo "$c"
+  done > "$out/known"
+  awk -v stale="$out/stale.pending" -v judge="$rel_here" 'FILENAME == ARGV[1] {known[$1]; next}
+    $1 in known || judge == 0 {print; next} {print > stale}' \
+    "$out/known" "$out/unselected.pending" >> "$next" || exit 1
 else
   awk -v stale="$out/stale.pending" 'FILENAME == ARGV[1] {skipped[$1]; next}
     $1 in skipped {print; next} {print > stale}' \
@@ -225,7 +308,7 @@ for p in "${projects[@]}"; do
   fi
   if (( status )); then fail=$((fail + 1)); else pass=$((pass + 1)); fi
 done
-if (( ! ${#selected[@]} )); then
+if (( ! ${#selected[@]} && rel_here )); then
   if python3 tests/analysis/relations.py tests/analysis/relations.txt "$out" > "$out/relations.txt" 2>&1; then
     pass=$((pass + 1))
   else
@@ -247,4 +330,5 @@ if (( update )); then
   } > "$out/generated.pending" && mv "$out/generated.pending" "$pending" || exit 1
   echo "analysis --update: records removed $removed, records added $added"
 fi
+pieces_end $((fail > 0)) passed=$pass failed=$fail projects=${#projects[@]}
 [ $fail = 0 ]

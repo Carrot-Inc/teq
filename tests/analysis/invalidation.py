@@ -12,6 +12,7 @@ diagnostics, its ownership and relations, and every file of the class directory 
 fresh build's, with the source that owns it and whether the run compiled that source again.
 
   invalidation.py <results dir> --scenarios <scenarios.txt> --expect <expected.txt> [--only <a,b>] [--freeze]
+                  [--pending <pending.txt>] [--emit-pending]
 
 Per scenario and variant, the differences are kept in four classes:
 
@@ -44,10 +45,31 @@ also freezes each side's batches and outcomes:
 a batch or an outcome the run no longer has, or one it has that no line names, fails.
 `--only` compares the scenarios named and leaves the others' lines alone; `--freeze` prints the
 lines the results have instead, with `?` for each difference's reason.
+
+`--pending` reads the generated list of what differs from expected.txt on master and is NOT YET MENDED
+(tests/analysis/invalidation/pending.txt; tests/invalidation.sh --update writes it): each record a failure
+this run would print, its fields computed from the run, never read back from the line:
+
+  inv-pending <scenario>/<variant> batch <project> <side> <cycle> <sources> <not-frozen|no-longer>
+  inv-pending <scenario>/<variant> status <project> <side> <outcome> <not-frozen|no-longer>
+  inv-pending <scenario>/<variant> diff <project> <side> <kind> <cycle|-> <name> <class>
+  inv-pending <scenario>/<variant> dumps <scalac's digest> <teq's digest>
+  inv-pending-target <digest>
+
+The list is bound to the target it was generated against: `inv-pending-target` is the SHA-256 of
+expected.txt's invalidation lines and of the scenarios, as this script parses them; a list whose target is
+not today's fails as a whole (a list generated against an uncommitted or since-changed expected.txt).
+A listed failure prints `pending` and does not fail. A listed record the run does not give is `stale` and
+fails. A listed key whose side's dump is not the one its `dumps` line digests (SHA-256 of the dump as
+canonical JSON) fails, the oracle's side and this compiler's alike, so that a listed failure cannot turn
+into another under its old lines. A key with records and no `dumps` line, or the reverse, fails. A broken or
+missing dump is never pending. `--emit-pending` prints the list from the results instead: every key that
+fails against expected.txt, its records and its `dumps` line; a broken dump exits 1 and prints nothing.
 Prints one line per difference (`named` with its class and reason, `FAIL` when no line names it)
 and per scenario, `stale` for a line of expected.txt that names nothing; the exit code is 1 when
 anything fails."""
 
+import hashlib
 import json
 import os
 import sys
@@ -123,6 +145,52 @@ def read_expected(path):
                 raise Broken("expected.txt: %s: an inv-status line has 5 fields" % line)
             statuses.append(tuple(words[1:]))
     return diffs, batches, statuses
+
+
+PENDING_WIDTHS = {"batch": 5, "status": 4, "diff": 6, "dumps": 2}
+
+
+def read_pending(path):
+    """The pending list: ({key: {"records": set of tuples, "dumps": (scalac, teq) or None}}, its target's
+    digest)."""
+    out = {}
+    target = None
+    for raw in open(path):
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        words = line.split()
+        if words[0] == "inv-pending-target":
+            if len(words) != 2 or target is not None:
+                raise Broken("pending list: %s: one inv-pending-target line, of one digest" % line)
+            target = words[1]
+            continue
+        if words[0] != "inv-pending" or len(words) < 3 or words[2] not in PENDING_WIDTHS \
+                or len(words) != 3 + PENDING_WIDTHS[words[2]]:
+            raise Broken("pending list: %s: not an inv-pending line of its kind's width" % line)
+        entry = out.setdefault(words[1], {"records": set(), "dumps": None})
+        if words[2] == "dumps":
+            if entry["dumps"] is not None:
+                raise Broken("pending list: %s: a second dumps line for %s" % (line, words[1]))
+            entry["dumps"] = (words[3], words[4])
+        else:
+            entry["records"].add(tuple(words[2:]))
+    if target is None:
+        raise Broken("pending list: no inv-pending-target line: it binds nothing")
+    return out, target
+
+
+def target_digest(scenarios, exp_diffs, exp_batches, exp_statuses):
+    """SHA-256 of the target a pending list is generated against: the scenarios and expected.txt's invalidation
+    lines, as parsed, in a canonical order."""
+    body = json.dumps([scenarios, sorted(exp_diffs), sorted(exp_batches), sorted(exp_statuses)], sort_keys=True,
+                      separators=(",", ":"))
+    return hashlib.sha256(body.encode()).hexdigest()
+
+
+def dump_digest(dump):
+    """SHA-256 of a side's dump as canonical JSON: its keys sorted, no white space."""
+    return hashlib.sha256(json.dumps(dump, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def load(path):
@@ -446,6 +514,9 @@ def main():
     freeze = "--freeze" in args
     if freeze:
         args.remove("--freeze")
+    emit = "--emit-pending" in args
+    if emit:
+        args.remove("--emit-pending")
 
     def option(flag):
         i = args.index(flag)
@@ -454,17 +525,27 @@ def main():
         return v
     scenarios_path, expect_path = option("--scenarios"), option("--expect")
     only = set(option("--only").split(",")) if "--only" in args else None
+    pending_path = option("--pending") if "--pending" in args else None
     results = args[0]
     failures = 0
     try:
         scenarios = read_scenarios(scenarios_path)
         exp_diffs, exp_batches, exp_statuses = read_expected(expect_path)
+        pending, pending_target = read_pending(pending_path) if pending_path else ({}, None)
     except Broken as e:
         print("FAIL    %s" % e)
         sys.exit(1)
+    target = target_digest(scenarios, exp_diffs, exp_batches, exp_statuses)
+    if pending_path and pending_target != target:
+        failures += 1
+        print("FAIL    pending list: generated against another target (%s, today's %s): expected.txt's invalidation "
+              "lines or the scenarios changed since; tests/invalidation.sh --update writes it again" % (pending_target, target))
     used = set()
+    used_pending = set()
     out_lines = []
+    emitted = []
     totals = {"stale": 0, "missing": 0, "extra": 0, "observed": 0, "obligation": 0, "equivalent": 0}
+    listed = 0
     if only is not None:
         unknown = only - set(scenarios)
         if unknown:
@@ -491,13 +572,16 @@ def main():
                 continue
             want_b = set(b[1:] for b in exp_batches if b[0] == key)
             want_s = set(s[1:] for s in exp_statuses if s[0] == key)
-            bad = 0
+            # Each failure as the record that lists it, its fields computed from this run.
+            fails = []
             for b in sorted(batches ^ want_b):
-                bad += 1
-                print("FAIL    %s batch %s %s %d: %s %s" % (key, b[0], b[1], int(b[2]), b[3], "is not frozen" if b in batches else "is frozen and no longer compiled"))
-            for s in sorted(statuses ^ want_s):
-                bad += 1
-                print("FAIL    %s status %s %s: %s %s" % (key, s[0], s[1], s[2], "is not frozen" if s in statuses else "is frozen and no longer the outcome"))
+                state = "not-frozen" if b in batches else "no-longer"
+                text = "%s batch %s %s %d: %s %s" % (key, b[0], b[1], int(b[2]), b[3], "is not frozen" if b in batches else "is frozen and no longer compiled")
+                fails.append((("batch", b[0], b[1], b[2], b[3], state), text))
+            for st in sorted(statuses ^ want_s):
+                state = "not-frozen" if st in statuses else "no-longer"
+                text = "%s status %s %s: %s %s" % (key, st[0], st[1], st[2], "is not frozen" if st in statuses else "is frozen and no longer the outcome")
+                fails.append((("status", st[0], st[1], st[2], state), text))
             for d in sorted(set(diffs.items)):
                 project, side, kind, cycle, item = d
                 cls = "obligation" if kind == "obligation" else "stale" if kind == "stale" else \
@@ -506,15 +590,52 @@ def main():
                 match = [e for e in exp_diffs if e[0] == key and e[1:6] == d]
                 if match:
                     used.add(match[0])
-                    print("named   %-10s %s %s %s %s %s %s (%s)" % (cls, key, project, side, kind, cycle, item, match[0][6]))
+                    if not emit:
+                        print("named   %-10s %s %s %s %s %s %s (%s)" % (cls, key, project, side, kind, cycle, item, match[0][6]))
+                else:
+                    fails.append((("diff", project, side, kind, cycle, item, cls), "%s %s %s %s %s %s: %s" % (key, project, side, kind, cycle, item, cls)))
+            digests = (dump_digest(dumps["scalac"]), dump_digest(dumps["teq"]))
+            if emit:
+                if fails:
+                    emitted += ["inv-pending %s %s" % (key, " ".join(r)) for r, _ in fails]
+                    emitted.append("inv-pending %s dumps %s %s" % (key, digests[0], digests[1]))
+                continue
+            entry = pending.get(key)
+            bad = 0
+            for record, text in fails:
+                if entry is not None and record in entry["records"]:
+                    used_pending.add((key, record))
+                    listed += 1
+                    print("pending %s" % text)
                 else:
                     bad += 1
-                    print("FAIL    %s %s %s %s %s %s: %s" % (key, project, side, kind, cycle, item, cls))
+                    print("FAIL    %s" % text)
+            if entry is not None:
+                if entry["dumps"] is None:
+                    bad += 1
+                    print("FAIL    %s: listed records and no dumps line" % key)
+                elif not entry["records"]:
+                    bad += 1
+                    print("FAIL    %s: a dumps line and no listed record" % key)
+                else:
+                    for side, have, want in zip(SIDES, digests, entry["dumps"]):
+                        if have != want:
+                            bad += 1
+                            print("FAIL    %s: listed key's observation changed: %s's dump digests %s, the list %s" % (key, side, have, want))
             failures += bad
             if not bad:
-                print("pass    %s: %d differences named" % (key, len(set(diffs.items))))
+                print("pass    %s: %d differences named%s" % (key, len(set(diffs.items)), ", %d failures pending" % len(entry["records"]) if entry else ""))
     if freeze:
         print("\n".join(out_lines))
+        sys.exit(0)
+    if emit:
+        if failures:
+            sys.exit(1)
+        print("# Generated by tests/invalidation.sh --update. These lines are what teq's invalidation DIFFERS FROM THE")
+        print("# oracle's target in (tests/analysis/expected.txt) and is NOT YET MENDED. None is accepted. A line")
+        print("# leaves only by tests/invalidation.sh --update once its failure is gone.")
+        print("inv-pending-target %s" % target)
+        print("\n".join(sorted(emitted)))
         sys.exit(0)
     for e in exp_batches + exp_statuses:
         if e[0] not in keys and (only is None or e[0].split("/")[0] in only):
@@ -524,10 +645,19 @@ def main():
         if (e[0] in keys or only is None) and e not in used:
             failures += 1
             print("stale   inv-diff %s: nothing differs there now" % " ".join(e))
-    print("summary invalidation: %d stale, %d missing, %d extra, %d observed, %d obligations; %d equivalent files; %d failing" % (
-        totals["stale"], totals["missing"], totals["extra"], totals["observed"], totals["obligation"], totals["equivalent"], failures))
+    for key, entry in sorted(pending.items()):
+        if key not in keys:
+            if only is None or key.split("/")[0] in only:
+                failures += 1
+                print("stale   inv-pending %s: no scenario %s" % (key, key))
+            continue
+        for record in sorted(entry["records"]):
+            if (key, record) not in used_pending:
+                failures += 1
+                print("stale   inv-pending %s %s: no such failure now" % (key, " ".join(record)))
+    print("summary invalidation: %d stale, %d missing, %d extra, %d observed, %d obligations; %d equivalent files; %d pending; %d failing" % (
+        totals["stale"], totals["missing"], totals["extra"], totals["observed"], totals["obligation"], totals["equivalent"], listed, failures))
     sys.exit(1 if failures else 0)
-
 
 if __name__ == "__main__":
     main()

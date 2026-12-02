@@ -157,6 +157,17 @@ tasty-exec@16 66
 analysis-bytes 524
 # estimated: analysis-bytes on sixteen CPUs, from its 236 s on eight by every measured line's ratio 0.89 (17 lines)
 analysis-bytes@16 210
+# estimated: analysis's three pieces and invalidation from the operator's quiet runs at master e8e8dfbf4 (1 Dec, a
+# depth-1 clone, the machine's load under 2): analysis whole 608 s on eight CPUs and 605 on sixteen, a third each;
+# invalidation 38 s on both; the guests charged by their speed until a gate measures them there
+analysis.1/3 203
+analysis.2/3 203
+analysis.3/3 203
+analysis.1/3@16 202
+analysis.2/3@16 202
+analysis.3/3@16 202
+invalidation 38
+invalidation@16 38
 classfile 35
 # estimated: classfile on sixteen CPUs, from its 34 s on eight by every measured line's ratio 0.89 (17 lines)
 classfile@16 23

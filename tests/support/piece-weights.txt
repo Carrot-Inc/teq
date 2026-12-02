@@ -93,3 +93,6 @@ gate-scripts members-self 30
 gate-scripts ref-form-self 25
 gate-scripts library-vals-self 90
 gate-scripts tail 2
+# tests/analysis.sh's units weigh a case each (its `*`); `relations` holds the eleven cases tests/analysis/relations.txt names with its check
+analysis * 1
+analysis relations 12

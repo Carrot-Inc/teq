@@ -135,6 +135,8 @@ suite inline-placeholder ./tests/support/inline-placeholder.sh --check
 suite java-enum-table ./tests/support/java-enum-table.sh --check
 suite inline-match ./tests/support/inline-match.sh --check
 suite tasty-exec    ./teq interp tests/tasty-exec.scala
+suite analysis      ./tests/analysis.sh
+suite invalidation  ./tests/invalidation.sh
 suite analysis-bytes ./tests/analysis-bytes.sh
 suite classfile     ./teq interp tests/classfile.scala
 suite nir           ./teq interp tests/nir.scala
