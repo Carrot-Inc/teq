@@ -101,6 +101,35 @@ the output.
   `scalac-diagnostics.scala`) are the gate's application lines, which read a production application's
   checkout that the repository does not hold, through the lists `app-lists.sh` writes.
 
+## What a change may add
+
+teq follows dotty: a change adds only a mechanism that matches dotty's semantics. For each thing a change
+decides, name the fact dotty decides it from (file and lines at the tag the tree is held to) and decide it here
+from the same fact. Where that fact, or the representation that carries it, is missing in this compiler (a node
+the typed tree does not keep, a declaration written by hand, an order the reporter does not have), build it first,
+as a change of its own.
+
+Not admitted, however green its tests: a narrow mend, a rule keyed on a name where dotty keys on a fact, an
+opt-in per producer of what dotty does in one place, a stand-in "for now", a second copy of one dotty function, or
+a fence around an approximation.
+
+An approximation already in the tree is replaced by dotty's mechanism or left untouched: it is never extended and
+never made the base of new code.
+
+The one reason to build a mechanism otherwise than dotty builds it is speed: where dotty's own form is
+incompatible with this compiler's speed, shown by a measurement, the mechanism is written another way and made
+semantically equivalent to dotty's, the same answers on every input.
+
+Correct comes first. Where dotty's own output contradicts the language (shown by a program, the language's rule
+and what dotty's phases or its back ends do with it), the correct behaviour is the mechanism to build, and the
+difference from dotty is recorded with its reason and its tests.
+
+The rule governs the typed program: what a member is, what overrides what, what a tree and the pickle hold. The
+JavaScript teq prints is its own, lean and readable, as its speed is its own, and it must be semantically correct.
+A lean form (a val read as a property, a plain member name, a default parameter) is decided by the emitter from the
+typed program's facts, never from a spelling and never by changing the typed tree; one found wrong is made correct
+in general, not swapped for Scala.js's text.
+
 ## Building and testing
 
 ```
