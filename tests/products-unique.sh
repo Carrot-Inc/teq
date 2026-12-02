@@ -16,6 +16,9 @@
 # given again; a unit whose every build refuses does not build, and is named so. <out dir> is an absolute path, new or
 # one a census made (it marks it); it writes and deletes only its own files there. Exits 1 when a path is shared, the
 # builds differ, a unit is not judged or given twice.
+# tests/products-unique.sh --modules | --cases: the census over every case directory of tests/modules, or every
+# directory of tests/cases (a multi-file program), a hidden one among them, TEQ the binary, out/products-unique/<set>
+# the out dir (the gate's lines products-modules and products-cases).
 # tests/products-unique.sh --self-test: the census over planted units, built by a stand-in teq that writes planted
 # products and manifests (a shared path, builds that differ, a build past its bound, an exit not admitted (a signal's,
 # 2, a refusal's exit without its line), a manifest missing, empty, cut, or not listing a file written or listing one
@@ -93,10 +96,19 @@ print("\n".join(sorted(k for k, n in paths.items() if n > 1)))
 PY
 }
 
+# set_units <dir>: every directory directly in <dir>, a hidden one among them (bash's `*/` alone skips a name
+# beginning with a dot), in the glob's order, one per line; nothing for a directory holding none.
+set_units() {
+  local unit
+  (shopt -s dotglob nullglob; for unit in "$1"/*/; do [ -d "$unit" ] && printf '%s\n' "$unit"; done)
+}
+
 census() { # census <teq> <out dir> <unit dir>...
   teq=$(cd "$(dirname "${1:?a teq}")" && pwd)/$(basename "$1")
   out=${2:?an out dir}
   shift 2
+  # a census of no unit judges nothing: refused, never a pass
+  [ $# -gt 0 ] || { echo "products-unique: no unit given: nothing judged"; return 1; }
   # The out directory: an absolute path, not the root, and either new or one a census made (its mark,
   # .products-unique-out); a directory holding files no census wrote is refused and left as it is. Inside it the
   # census deletes nothing but its units' own work directories.
@@ -311,6 +323,7 @@ manifest-of-no-products|1|NOT JUDGED: the build at 1 workers, run 1: a product f
 manifest-lists-a-missing-file|1|NOT JUDGED: the build at 1 workers, run 1: its teq-products.json lists a file that is not there: a/A.tasty|check|lists-missing
 a-unit-that-defines-nothing|0|products-unique: 1 units, 1 built, 0 NOT JUDGED|check|nothing
 given-twice|1|GIVEN TWICE|check|good good
+no-units|1|no unit given: nothing judged|check|
 no-such-unit|1|NOT JUDGED: no such directory|check|missing
 no-sources|1|NOT JUDGED: no .scala files|check|no-sources
 one-bad-of-two|1|SHARED a/A.tasty|check|good shared-tasty
@@ -340,6 +353,15 @@ CASES
   out_case out-foreign 1 "holds files no census wrote" "$tmp/foreign" "$tmp/foreign/witness" "$tmp/units/out-good"
   out_case out-own-again 0 "1 units, 1 built" "$tmp/out/own" "$tmp/out/own/witness" "$tmp/units/out-good"
   out_case out-missing-unit 1 "NOT JUDGED: no such directory" "$tmp/out/own" "$tmp/out/own/witness" "$tmp/units/no-such"
+  # the gate lines' set: every directory of the set, a hidden one too, never a file
+  mkdir -p "$tmp/set/.hidden" "$tmp/set/one" && touch "$tmp/set/a-file"
+  got=$(set_units "$tmp/set" | tr '\n' ' ')
+  cases=$((cases + 1))
+  if [ "$got" = "$tmp/set/.hidden/ $tmp/set/one/ " ]; then
+    good=$((good + 1))
+  else
+    echo "products-unique self-test: NOT AS EXPECTED: the set's units: $got"
+  fi
   case "$tmp" in "${TMPDIR:-/tmp}"/products-unique-self-test.?*) rm -rf "$tmp" ;; esac
   echo "products-unique self-test: $cases cases, $good as expected"
   [ "$good" = "$cases" ]
@@ -349,5 +371,18 @@ if [ "${1:-}" = --self-test ]; then
   self_test
   exit
 fi
+# The gate's lines: `--modules`, every case directory of tests/modules, and `--cases`, every directory of tests/cases
+# (a multi-file program), each built by TEQ (default the release build) into out/products-unique/<set>.
+case "${1:-}" in
+  --modules | --cases)
+    [ $# = 1 ] || { echo "usage: tests/products-unique.sh --modules | --cases (no further argument)"; exit 2; }
+    set_name=${1#--}
+    cd "$(dirname "$0")/.." || exit 2
+    mapfile -t units < <(set_units "tests/$set_name")
+    self_test || { echo "products-unique: the census's self-test failed"; exit 1; }
+    census "${TEQ:-$PWD/target/release/teq}" "$PWD/out/products-unique/$set_name" "${units[@]}"
+    exit
+    ;;
+esac
 self_test || { echo "products-unique: the census's self-test failed"; exit 1; }
 census "$@"

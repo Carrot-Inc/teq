@@ -19,6 +19,10 @@
 #            as given, said why, for a file missing, unreadable or not parsing, a set of one thread per core already
 #            and a call refused), a row over runs of two sets of CPUs refused, a planted over row with the control
 #            under it and a green line without one, the aggregate over at a 4-point shift and within at 1.
+#   fork-one tests/fork-one.sh --self-test whole: its last line counting its 62 cells, required; a copy with one cell
+#            removed says 61 and is refused.
+#   mill     tests/mill-export.sh's Mill against tests/mill-export/mill.txt: under --offline a cache without its
+#            distributions fails at the start, each named, nothing fetched; a file of other bytes differs, never held.
 #   nodes    the runtime line's node and java are bench/runtime-machine.txt's by their recorded paths: with another
 #            node first on the PATH, bench/pairs.py's preflight takes the pinned one; a pinned path with nothing
 #            there refuses the line (exit 2), and --unpinned takes the PATH's; tests/asymptotics.sh runs the node
@@ -422,6 +426,77 @@ pairs_code=$?
 # fails, or checks nothing is never a pass
 check "pairs: the budget line's affinity, records, control and aggregate on their plants" "$work/pairs-self-test.log" eval \
   '[ "$pairs_code" = 0 ] && [[ $(tail -1 "$work/pairs-self-test.log") =~ ^pairs\ self-test:\ ([0-9]+)\ passed,\ 0\ failed$ ]] && [ "${BASH_REMATCH[1]}" -gt 0 ]'
+# fork-one's self-test whole (tests/fork-one.sh --self-test): its last line counts its cells, and the cell requires
+# every one of them, said once; a copy with one cell removed (its first `expect` line), beside the tree's support
+# files, says one fewer, and the whole one's log with its count line said twice: each refused by the same requirement.
+# fork_one_whole <exit> <log>: the self-test exited 0, its one count line its last, counting its 62 cells, none failed
+fork_one_whole() {
+  [ "$1" = 0 ] && [ "$(tail -1 "$2")" = "fork-one self-test: 62 passed, 0 failed" ] && [ "$(grep -c '^fork-one self-test: ' "$2")" = 1 ]
+}
+timeout 120 tests/fork-one.sh --self-test > "$work/fork-one-self-test.log" 2>&1
+fork_code=$?
+check "fork-one: its self-test exits 0 and runs every cell, its last line counting them" "$work/fork-one-self-test.log" fork_one_whole $fork_code "$work/fork-one-self-test.log"
+mkdir -p "$work/fork-one-cut/tests" && ln -sfn "$PWD/tests/support" "$work/fork-one-cut/tests/support"
+awk 'cut || !/^ *expect "/ {print; next} {cut = 1}' tests/fork-one.sh > "$work/fork-one-cut/tests/fork-one.sh"
+timeout 120 bash "$work/fork-one-cut/tests/fork-one.sh" --self-test > "$work/fork-one-cut.log" 2>&1
+cut_code=$?
+check "fork-one: a self-test with one cell removed is refused by the same requirement" "$work/fork-one-cut.log" eval \
+  '! fork_one_whole $cut_code "$work/fork-one-cut.log" && [ "$(tail -1 "$work/fork-one-cut.log")" = "fork-one self-test: 61 passed, 0 failed" ]'
+{ cat "$work/fork-one-self-test.log"; tail -1 "$work/fork-one-self-test.log"; } > "$work/fork-one-twice.log"
+check "fork-one: a self-test saying its count twice is refused by the same requirement" "$work/fork-one-twice.log" eval \
+  '! fork_one_whole 0 "$work/fork-one-twice.log" && [ "$(grep -c "^fork-one self-test: 62 passed, 0 failed$" "$work/fork-one-twice.log")" = 2 ]'
+# mill-export's Mill against the tree's list (tests/mill-export/mill.txt, tests/mill-export/held.py): under --offline,
+# the gate's form, a machine whose cache lacks a distribution fails at the start, each missing file named, the last
+# line counting the failures, and nothing fetched (a curl that records its calls first on the PATH); a file of the
+# right name and other bytes reads as differing, never as held.
+mkdir -p "$work/mill/bin" "$work/mill/cache" "$work/mill/dl"
+printf '#!/bin/sh\necho "$@" >> "%s/curl-calls"\nexit 1\n' "$work/mill" > "$work/mill/bin/curl" && chmod +x "$work/mill/bin/curl"
+PATH=$work/mill/bin:$PATH TEQ_MILL_CACHE=$work/mill/cache MILL_DOWNLOAD_PATH=$work/mill/dl timeout 60 tests/mill-export.sh --offline > "$work/mill-missing.log" 2>&1
+code=$?
+check "mill-export: a missing distribution fails the gate's form at its start, by name, fetching nothing" "$work/mill-missing.log" eval '[ $code = 1 ] &&
+  grep -q "^FAIL mill-export: Mill 1.1.10.s distribution is missing against tests/mill-export/mill.txt" "$work/mill-missing.log" &&
+  [ "$(tail -1 "$work/mill-missing.log")" = "mill-export: 0 passed, 3 failed" ] && [ ! -e "$work/mill/curl-calls" ]'
+echo planted > "$work/mill/dl/1.1.10-native-linux-amd64"
+MILL_DOWNLOAD_PATH=$work/mill/dl TEQ_MILL_CACHE=$work/mill/cache timeout 60 python3 tests/mill-export/held.py --versions 1.1.10 > "$work/mill-differs.log" 2>&1
+code=$?
+check "mill-export: a distribution of other bytes differs from the tree's list, never held" "$work/mill-differs.log" eval '[ $code = 1 ] &&
+  grep -q "^dist 1.1.10 differs " "$work/mill-differs.log"'
+# The list itself holds one row per launcher version and per distribution's version and platform: a second row, of
+# other bytes or of the same, is refused by name (exit 2), never read in place of the first.
+mkdir -p "$work/mill/twice"
+cp tests/mill-export/held.py "$work/mill/twice/"
+: > "$work/mill-twice.log"
+for kind in other same; do
+  { cat tests/mill-export/mill.txt
+    if [ $kind = other ]; then awk '$1 == "dist" {$5 = "0000000000000000000000000000000000000000000000000000000000000000"; print; exit}' tests/mill-export/mill.txt
+    else awk '$1 == "dist" {print; exit}' tests/mill-export/mill.txt; fi; } > "$work/mill/twice/mill.txt"
+  row=$(awk '$1 == "dist" {print "dist " $2 " " $3; exit}' tests/mill-export/mill.txt)
+  out=$(timeout 60 python3 "$work/mill/twice/held.py" 2>&1)
+  code=$?
+  [ $code = 2 ] && [ "$out" = "tests/mill-export/mill.txt lists $row twice: one row each" ] || echo "a row twice ($kind bytes): exit $code: $out" >> "$work/mill-twice.log"
+done
+check "mill-export: a distribution listed twice, of other bytes or the same, is refused by name" "$work/mill-twice.log" eval '[ ! -s "$work/mill-twice.log" ]'
+# The gate's form runs with no network (tests/mill-export/no-network.sh, a network namespace of its own): where none can
+# be made (unshare refused), where its loopback cannot be brought up, or where the one made has another interface up,
+# the helper runs nothing and says why, exit 1. Stand-ins first on the PATH, so that the cells hold on any machine:
+# an unshare that refuses; an unshare that runs its command in this machine's own network, with an ip that fails to
+# raise the loopback or that lists another interface up.
+mkdir -p "$work/mill/nons/refused" "$work/mill/nons/lofail" "$work/mill/nons/eth"
+printf '#!/bin/sh\necho "unshare: unshare failed: Operation not permitted" >&2\nexit 1\n' > "$work/mill/nons/refused/unshare"
+printf '#!/bin/sh\nwhile [ "$1" != sh ]; do shift; done\nexec "$@"\n' > "$work/mill/nons/lofail/unshare"
+cp "$work/mill/nons/lofail/unshare" "$work/mill/nons/eth/unshare"
+printf '#!/bin/sh\n[ "$1" = link ] && exit 2\nexit 0\n' > "$work/mill/nons/lofail/ip"
+printf '#!/bin/sh\n[ "$1" = link ] && exit 0\nprintf "1: lo: <LOOPBACK,UP>\\n2: eth0: <UP>\\n"\n' > "$work/mill/nons/eth/ip"
+chmod +x "$work"/mill/nons/*/unshare "$work"/mill/nons/*/ip
+: > "$work/mill-nons.log"
+for stand in "refused|no network namespace: unshare --user --map-current-user --keep-caps --net: unshare: unshare failed: Operation not permitted" \
+  "lofail|no network namespace: its loopback could not be brought up" "eth|no network namespace: interfaces up besides its loopback: lo eth0"; do
+  out=$(PATH=$work/mill/nons/${stand%%|*}:$PATH timeout 30 tests/mill-export/no-network.sh touch "$work/mill/nons/ran-${stand%%|*}" 2>&1)
+  code=$?
+  [ $code = 1 ] && [ "$out" = "${stand#*|}" ] && [ ! -e "$work/mill/nons/ran-${stand%%|*}" ] ||
+    echo "${stand%%|*}: exit $code, ran $([ -e "$work/mill/nons/ran-${stand%%|*}" ] && echo yes || echo no): $out" >> "$work/mill-nons.log"
+done
+check "mill-export: where no network namespace can be made, or the one made is not loopback alone, nothing runs and the helper says why" "$work/mill-nons.log" eval '[ ! -s "$work/mill-nons.log" ]'
 
 # The gate's want-of rule: what is skipped by design passes, what is skipped for want of something fails.
 : > "$work/skips.log"

@@ -1,0 +1,9 @@
+# The Mill tests/mill-export.sh runs, each file by its name and its sha256, read by the script and by
+# tests/mill-export/held.py (the machines' pre-flight among its readers): a machine's cache is checked against these
+# lines, never against itself. The launcher is Maven Central's com.lihaoyi:mill-dist:<version> `mill.sh`, kept under
+# TEQ_MILL_CACHE (default ~/.cache/teq/mill); each distribution is the native binary that launcher downloads into its
+# own cache (MILL_DOWNLOAD_PATH, default ~/.cache/mill/download), named for its platform; a platform with no line here
+# is refused by name. Each file's sha1 was checked against Central's published one when its line was written (2 Dec).
+launcher 1.0.6 mill-dist-1.0.6-mill.sh b4aa866af9918449c9f8654590e5d553f0f0359363900e6987c4d77f5d2b78bf
+dist 1.0.6 linux-amd64 1.0.6-native-linux-amd64 88feca1f1f9103ed84402e6d4680726deecc1d79046f1834d260ea13b2220a86
+dist 1.1.10 linux-amd64 1.1.10-native-linux-amd64 a77997cbbe78314bca8db020ca0e1e0d7f42960bfcd85dcd3ba3a4ce5b1b5fb0

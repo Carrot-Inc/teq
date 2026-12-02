@@ -2,7 +2,6 @@
 # <runner>`, run by a script that is itself run, or `unrun`, a test nothing runs yet, each a booked row. Generated
 # by `python3 tests/support/scripts_run.py --update`; review a run-by line by its runner's code before it lands.
 run-by bench/cross-ship.sh bench/ship.sh
-unrun tests/fork-one.sh
 unrun tests/function-xxl.sh
 run-by tests/gate-compare.sh tests/gate.sh
 run-by tests/gate-shard.sh tests/gate.sh
@@ -14,9 +13,7 @@ unrun tests/js-constructor-fields.sh
 unrun tests/js-inline-folded-origin.sh
 unrun tests/js-unused-captures.sh
 unrun tests/lock.sh
-unrun tests/mill-export.sh
 run-by tests/new-cases.sh tests/gate-scripts.sh
-unrun tests/products-unique.sh
 unrun tests/release.sh
 run-by tests/scalac-oracle.sh tests/gate.sh
 run-by tests/windows.sh bench/actions/qualify.sh

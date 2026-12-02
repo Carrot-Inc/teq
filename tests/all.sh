@@ -200,6 +200,9 @@ suite tree-paths    ./tests/tree-paths.sh
 # without them.
 suite prop          ./tests/prop.sh
 suite prop-scripts  ./tests/prop-scripts.sh
+suite products-modules ./tests/products-unique.sh --modules
+suite products-cases ./tests/products-unique.sh --cases
+suite mill-export   ./tests/mill-export.sh --offline
 suite release-actions ./tests/release-actions.sh
 suite release-scripts ./tests/release-scripts.sh
 for name in $only; do

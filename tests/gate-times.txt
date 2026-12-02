@@ -287,6 +287,21 @@ planted 1
 prop-scripts 1
 prop-scripts@16 1
 prop-scripts@guest -1
+# estimated: products-modules and products-cases (tests/products-unique.sh over tests/modules' 642 case directories
+# and tests/cases' 424, each built at 1 and 8 workers three times), their seconds on the agent host's sixteen CPUs at a
+# host load of 16 to 18 (2 Dec), taken for every kind until the next gate's --record
+products-modules 215
+products-modules@16 215
+products-modules@guest 215
+products-cases 178
+products-cases@16 178
+products-cases@guest 178
+# measured: mill-export (tests/mill-export.sh --offline, the Mill of tests/mill-export/mill.txt warmed on every machine
+# outside a gate), its warm run on each pool machine at master (2 Dec): 44 to 49 s on the pool, the median 45.5 rounded
+# up; on the four guests 79 to 136 s, the median 92
+mill-export 46
+mill-export@16 46
+mill-export@guest 92
 # estimated: planted on sixteen CPUs, from its 1 s on eight by every measured line's ratio 0.89 (17 lines)
 planted@16 1
 scala3-interp 52

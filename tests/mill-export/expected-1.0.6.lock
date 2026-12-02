@@ -1,11 +1,11 @@
 teq: 0.1.8
 format: 1
 binaries:
-  linux-aarch_64: https://github.com/Carrot-Inc/teq/releases/download/v0.1.8/teq-0.1.8-linux-aarch_64 5cb80d1a685f5b0c11246e7bab6d306e13b2ee9b 22948576
-  linux-x86_64: https://github.com/Carrot-Inc/teq/releases/download/v0.1.8/teq-0.1.8-linux-x86_64 920702b78eb8f6ddfc5c243a3429ea8454dcda11 25738696
-  osx-aarch_64: https://github.com/Carrot-Inc/teq/releases/download/v0.1.8/teq-0.1.8-osx-aarch_64 6139047bbdb649c86012e169a89ad3976adee405 21294064
-  osx-x86_64: https://github.com/Carrot-Inc/teq/releases/download/v0.1.8/teq-0.1.8-osx-x86_64 851f18c6ff037c0f2d3b16b2dfe61f5b3af09fe7 24312920
-  windows-x86_64: https://github.com/Carrot-Inc/teq/releases/download/v0.1.8/teq-0.1.8-windows-x86_64.exe f93304767201c77990cabbe02573b74482d7ca79 23411200
+  linux-aarch_64: http://127.0.0.1:47181/v0.1.8/teq-0.1.8-linux-aarch_64 5cb80d1a685f5b0c11246e7bab6d306e13b2ee9b 22948576
+  linux-x86_64: http://127.0.0.1:47181/v0.1.8/teq-0.1.8-linux-x86_64 920702b78eb8f6ddfc5c243a3429ea8454dcda11 25738696
+  osx-aarch_64: http://127.0.0.1:47181/v0.1.8/teq-0.1.8-osx-aarch_64 6139047bbdb649c86012e169a89ad3976adee405 21294064
+  osx-x86_64: http://127.0.0.1:47181/v0.1.8/teq-0.1.8-osx-x86_64 851f18c6ff037c0f2d3b16b2dfe61f5b3af09fe7 24312920
+  windows-x86_64: http://127.0.0.1:47181/v0.1.8/teq-0.1.8-windows-x86_64.exe f93304767201c77990cabbe02573b74482d7ca79 23411200
 exporter: mill
 inputs:
   declared:
@@ -15,9 +15,9 @@ inputs:
     .mill-version: 51c18dc8694861beb47a67894e61044864214435389f6d3a274704d9566ff96c
     build.mill: 72ae40115b638ce484e03aa61f18e8058b646a41c2badfce419702e9b9b6ae80
     pkg/package.mill: 8408b15a38adedb0164e0e4767b4b2dd15c7c81a6ac7daad855fae1a2b7d5cb4
-    teq.mill.json: 70fd0a353d1f1d3b8118796d54950ab577f2b62b0911844705a4bde5267f66de
+    teq.mill.json: a87272e2857896912523fa858f4e82588b4173439ffa1d9790a02849dad52d6c
     versions.mill: 8664e5004b4f8522b16e9991d496c0fa6831946dccdf4810772e68696d1d53d9
-  sha256: 119b80a57e26b45dd3abb97a3176919bda973e76f1e5826264429b8debaea4c0
+  sha256: ab50a96d74121d1bc831df9a080ce020e1bcc344d50d45b0662d04df66ea275c
 jars:
   com.lihaoyi:sourcecode_3:0.4.2: maven-central e7445e5caa2003ce647370451e59615e0c222aba 110490
   com.lihaoyi:sourcecode_3:0.4.3-M5: maven-central 56a3b552100dd68e322cd4b07df5182bba66d51c 115785

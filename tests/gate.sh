@@ -276,6 +276,9 @@ machine=(
   "fold ./tests/fold.sh"
   "planted ./tests/planted.sh"
   "prop-scripts ./tests/prop-scripts.sh"
+  "products-modules ./tests/products-unique.sh --modules"
+  "products-cases ./tests/products-unique.sh --cases"
+  "mill-export ./tests/mill-export.sh --offline"
   "workers ./tests/workers.sh"
   "split-determinism ./tests/split-determinism.sh"
   "scala3-run tests/scala3/run.sh \${JOBS:+--jobs \$JOBS}"
@@ -1077,10 +1080,11 @@ earlier_job='p=$(cat out/compare/pid 2> /dev/null); if [ -n "$p" ] && ps -o args
 # named, and an unread pressure said so (--record keeps a named kind's floor there).
 machine_start='p=; for f in /sys/fs/cgroup/cpu.pressure /proc/pressure/cpu; do l=$(head -1 "$f" 2> /dev/null); [ -z "$l" ] || { p="$f $l"; break; }; done; echo "pressure ${GATE_PRESSURE-$p}"; echo "memory $(sed -n "s/^MemAvailable: *\([0-9]*\) kB$/\1/p" /proc/meminfo 2> /dev/null)"'
 start_line() {
-  local p m
+  local p m mill
   p=$(sed -n 's/^pressure //p' "$1" | tail -1)
   m=$(sed -n 's/^memory \([0-9][0-9]*\)$/\1/p' "$1" | tail -1)
-  echo "cpu pressure $([ -n "$p" ] && echo "${p#* } (${p%% *})" || echo "unread (no pressure file gave a line)"); $([ -n "$m" ] && echo "$((m / 1024)) MB free" || echo "free memory unread")"
+  mill=$(sed -n 's/^mill //p' "$1" | tail -1)
+  echo "cpu pressure $([ -n "$p" ] && echo "${p#* } (${p%% *})" || echo "unread (no pressure file gave a line)"); $([ -n "$m" ] && echo "$((m / 1024)) MB free" || echo "free memory unread")$([ -z "$mill" ] || echo "; Mill held: $mill")"
 }
 # compare_on <handle> <lines>: that machine prepared for the lines and measuring those the comparison deals it, its
 # logs under $out/compare-<machine>/.
@@ -1509,7 +1513,8 @@ if [ $n -gt 0 ]; then
     for c in cargo java javap node scala-cli python3; do command -v $c > /dev/null || { echo "no $c"; exit 1; }; done
     echo "cpus ${GATE_CPUS:-$(nproc)}"
     '"$machine_start"'
-    echo "kind ${GATE_KIND:-}"'
+    echo "kind ${GATE_KIND:-}"
+    m=$(python3 tests/mill-export/held.py --line 2> /dev/null); echo "mill ${m:-unread}"'
   pids=()
   for i in "${!handles[@]}"; do
     ("$ra/sync.sh" "${handles[$i]}" "$wt" > "$tmp/sync.$i" 2>&1 && "$ra/run.sh" "${handles[$i]}" teq -t 60 "$ready" >> "$tmp/sync.$i" 2>&1

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# A tool, run by hand: the full runs, by a part that moves the fork or the type store's overlays; its --self-test is
+# a cell of tests/gate-scripts.sh's early unit, which requires its last line whole.
 # The type store's overlays through the fork: the gate
 # of the crossings' migration, at one worker (the base's later growth, stage 2) and at two and more
 # (the peers' crossings and the interpreter's, stages 3 and 4), which tests/workers.sh (one worker
@@ -7,7 +9,7 @@
 #   tests/fork-one.sh [--suites <name,...>|none] [--overlays on|off] [--threads <n>] [--giveways bypassed|normal]
 #                     [--reference one|off] [--repeat <n>] [--baseline-runs <n>] [--app <build.json>] [--diagnostics [<counts>]]
 #                     [--bundles [<counts>]] [--known on|off]
-#   tests/fork-one.sh --self-test      # the runner's own logic on made-up inputs
+#   tests/fork-one.sh --self-test      # the runner's own logic on made-up inputs, its last line counting its cells
 #
 # Every suite named (by default the ones below) runs at the worker count asked for (1 by default,
 # under TEQ_FORK=1, whose teq runs take the fork's path with one worker; more under TEQ_THREADS,
@@ -259,8 +261,9 @@ if [ "${self_test:-0}" = 1 ]; then
   ns_name=Shared
   tmp=$(mktemp -d "${TMPDIR:-/tmp}/fork-one.XXXXXX") || exit 1
   fails=0
+  passes=0
   expect() {
-    if [ "$2" = "$3" ]; then echo "ok    $1"; else echo "FAIL  $1: got '$2', wanted '$3'"; fails=$((fails + 1)); fi
+    if [ "$2" = "$3" ]; then echo "ok    $1"; passes=$((passes + 1)); else echo "FAIL  $1: got '$2', wanted '$3'"; fails=$((fails + 1)); fi
   }
   requested=1
   # w <pid> <k> <n> [<namespace> <mode> <context>]: a worker's line; j <pid> <n> <checks> [...]: a join's.
@@ -479,6 +482,8 @@ view checks: end 10: typed, 1 forks, 1 with the overlays"
     echo "skip  the compiler's runs through the record (no /proc here)"
   fi
   rm -rf "$tmp"
+  # the last line counts the cells, which tests/gate-scripts.sh requires whole
+  echo "fork-one self-test: $passes passed, $fails failed"
   [ $fails = 0 ]
   exit $?
 fi

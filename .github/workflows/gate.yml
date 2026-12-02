@@ -14,6 +14,9 @@
 #
 # excluded: budget   bench/budgets.txt's instruction counts are the recording machine's, which the suite skips elsewhere
 # excluded: runtime  bench/runtime-budgets.txt's timings are the recording machine's, which the suite skips elsewhere
+# excluded: products-modules  the census builds every case of tests/modules six times (215 s on sixteen CPUs); the landing gate's machines run it
+# excluded: products-cases  the census builds every multi-file program of tests/cases six times (178 s on sixteen CPUs); the landing gate's machines run it
+# excluded: mill-export  its Mill (tests/mill-export/mill.txt) is warmed on the landing gate's machines, which run it; a hosted runner holds none
 # excluded: watch-memory  tests/watch-memory/budgets.txt's footprints are the recording machine's: a runner's end 27% under to 31% over the Linux record by session and its automatic count has none (run 38126009201)
 # excluded: jvm-assertions  its assertion-enabled binary is a second build of the compiler, which no job here builds (the suites take the build job's release); the landing gate's machines run it, their shards building that binary beside their other suites
 # excluded: analysis  teq's analysis against scalac's through zinc needs sbt 2.0.8 with zinc 2.0.4 and scalac's compiler bridge (integrations/sbt/analysis), which sbt resolves from Maven Central: the jobs install no sbt launcher (bench/actions/tools.sh: cs and scala-cli) and their cache, keyed by tests/support/jars.sh, holds none of those, Central answering the runners 429; tests/all.sh and the landing gate run it

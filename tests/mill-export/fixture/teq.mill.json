@@ -1,5 +1,6 @@
 {
   "teq": "0.1.8",
+  "releases": "http://127.0.0.1:47181",
   "inputs": [".fixture-version"],
   "modules": {
     "tool": {
