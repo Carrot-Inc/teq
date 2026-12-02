@@ -1,8 +1,8 @@
 # The extension-members table
 
 This table holds the programs of the extension-members plan: a class's extension methods become members of their
-class. The plan is owner-shared/prs/extension-members-step0/page.md. The table judges teq against scalac 3.8.4 on every
-leg, and holds every verdict to a list.
+class, looked up, matched, overridden and called as its other methods are, on every back end and across modules. The
+table judges teq against scalac 3.8.4 on every leg, and holds every verdict to a list.
 
 ```sh
 tests/extension-members/run.sh                 # $TEQ, target/release/teq by default
@@ -19,7 +19,8 @@ where the program came from:
 - the design read of the plan (`design/own/`);
 - prs's own cells, written for the plan's conditions (`prs/`). These are the red cells of rows that had none, the
   plain-method twins, and the green cell of a NO CHANGE row.
-- the overriding relation's cells (owner-shared/prs/overriding-relation/step0-plan.md): `programs/prs_ov_*`, made by
+- the overriding relation's cells (the plan that holds override matching to dotty's `matchesType` and the override
+  pairs to scalac's): `programs/prs_ov_*`, made by
   `gen_overriding.py` (28 pairs of a parent's member and a child's, each written with `override` and without), and
   `programs/prs_ovr_*`, the outside review's programs; their diagnostics cells under `special/diag/ov_*` and `ovr_*`,
   their two-module, reflection and Java-library cells under `special/mod/ovr_*` and `special/javalib/`.
@@ -90,12 +91,13 @@ record and is VOID.
   - A build that could not start, was killed or timed out, and a run that could not start, are no verdict: VOID.
   - scalac refuses only where it reported errors. An oracle that could not build otherwise (say, a dependency it could
     not fetch offline) is NOT RUN: VOID, never a refusal or a wrong acceptance.
-- **JVMs.** Every JVM the runners start (`java`, `javap`, `javac`, scala-cli) goes through `jvm.py`. scala-cli's
-  `compile` and `package` take the flags as `--javac-opt -J<flag>`, one by one; scala-cli's own `java -version` takes
-  no option of its command line. `-XX:-UsePerfData` means no
-  hsperfdata file, so no warning when two JVMs of one pid meet over one /tmp. The JVM's unified logging goes to
-  stderr, so nothing a JVM writes of its own enters a recorded output. `launches.py` fails the suite on any launch
-  outside the helper. jvm.py's bytes are in every record's key.
+- **JVMs.** Every JVM the runners start (`java`, `javap`, `javac`, scala-cli) goes through the tree's one helper,
+  tests/support/jvm.py (abi.sh through tests/support/jvm.sh): no hsperfdata file, the JVM's own logging on stderr, so
+  nothing a JVM writes of its own enters a recorded output; scala-cli by `jvm.scala_cli(verb, ...)`, its `run`'s
+  compiler and program and its `compile`'s and `package`'s compiler each with the helper's options (the helper gives
+  `--server=false` itself and refuses a caller's own `--server`). run.sh runs the helper's
+  `--check` over the table's files (its planted launches first) and fails on any launch outside it. The helper's
+  bytes and its argument file (tests/support/jvm-log.opts) are in every record's key.
 - **Membership.** Every program of `programs/` is a cell. Its entry is found in its code, with comments and strings
   left out. A program without exactly one entry is a VOID cell, named in the table, never left out.
 - **Lists.** Every verdict is held to `expected.tsv` or `expected-special.tsv`. A wrong value is listed with a digest
@@ -107,6 +109,14 @@ record and is VOID.
   - a listed verdict the run did not give.
 - **When a part turns cells,** run `run.py <teq> tree --write-expected` (and `special.py` the same way), read the
   turned lines, and commit the lists with the part.
+
+## Time
+
+The table with both plant scripts takes about 341 s at five jobs on the reference machine (2 Dec 2026). It runs as a
+hosted group, not a gate line.
+
+Before a scalac batch the runners wait while a file the environment variable TEQ_WAIT_FILE names exists (several
+separated by `:`), up to forty minutes; unset, they do not wait.
 
 ## Plants
 
@@ -120,7 +130,7 @@ with the harness under test, so the plants can run against an older harness: the
 - oracle: a twin's oracle removed: red;
 - judging: a wrong value changed; a wrong acceptance; a changed result of a cell teq refuses: red;
 - tool: a teq that cannot start: red, VOID, no refusal; a bare `java` launch in run.py and a shell scala-cli launch
-  in special.py: launches.py red;
+  in special.py: the helper's check red;
 - membership: a new cell on no list without its one entry: red, named; a program naming a decoy entry in a comment and
   a string: its one entry found.
 - descriptors: a descriptor changed in a kept record: red; run.py's bytes changed: the descriptors record stale; a

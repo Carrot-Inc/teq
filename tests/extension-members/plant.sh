@@ -18,8 +18,10 @@
 #               6 a changed result of a cell teq refuses (its JavaScript build made to succeed, printing 123456789):
 #                 red, not "refused"
 #   tool:       7 a teq that cannot start (a launcher exiting 127), the teq records made again: red, VOID, no refusal
-#              12 a bare `java` launch planted in run.py: launches.py red (its unplanted copy green), the line named
-#              13 a shell line launching scala-cli planted in special.py: launches.py red, the line named
+#              12 a bare `java` launch planted in run.py: tests/support/jvm.py's check red (its unplanted copy green), the
+#                 line named
+#              13 a shell line launching scala-cli planted in special.py (`["bash", "-c", "scala-cli ..."]`): the check
+#                 red, the line named
 #   membership: 9 a new cell, on no list, whose one entry was not found: red, VOID, the cell named
 #              10 a program whose comment names a decoy entry, made into cells by gen.py: it has its one entry
 #   descriptors: 14 a descriptor changed in the kept descriptors record: red, a wrong value other than the listed one
@@ -42,7 +44,8 @@ tn=prs_ov_target_name_override; st=prs_ovr_11_setter; op=prs_ov_operator_name_ov
 for c in $a $n $r $d $tn $st $op; do [ -d "$O/work-tree/$c" ] || { echo "plant: no records of $c in $O (run tests/extension-members/run.sh first)"; exit 1; }; done
 BASE=$(mktemp -d)
 mkdir -p $BASE/tests/extension-members/scalac $BASE/out/extension-members/cells $BASE/out/extension-members/work-tree $BASE/out/extension-members/scalac
-cp $T/run.py $T/gen.py $T/jvm.py $T/launches.py $T/special.py $BASE/tests/extension-members/ && cp $T/scalac/Multi.scala $BASE/tests/extension-members/scalac/
+mkdir -p $BASE/tests/support && cp tests/support/jvm.py tests/support/jvm-log.opts tests/support/jvm.sh $BASE/tests/support/
+cp $T/run.py $T/gen.py $T/special.py $BASE/tests/extension-members/ && cp $T/scalac/Multi.scala $BASE/tests/extension-members/scalac/
 for c in $a ${a}__twin $n $r ${r}__twin $d ${d}__twin $tn ${tn}__twin $st ${st}__twin $op ${op}__twin; do cp -r $O/cells/$c $BASE/out/extension-members/cells/ && cp -r $O/work-tree/$c $BASE/out/extension-members/work-tree/; done
 python3 - "$O" "$T" "$BASE" "$a" "$n" "$r" "$d" "$tn" "$st" "$op" <<'PY'
 import json, sys
@@ -165,15 +168,15 @@ printf 'class C:\n  extension (x: Int) def f: Int = x + 10\n// @main def decoy0(
 e=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['planted_decoy']['entry'])" $W/gen-out/manifest.json 2>/dev/null)
 echo "10 a program naming a decoy entry in a comment and a string: its entry ${e:-none}"
 [ "$e" = Main ] && tally membership 1 || tally membership 0; done_copy
-copy; python3 tests/extension-members/launches.py $W/tests/extension-members/run.py $W/tests/extension-members/special.py > $W/l0.txt 2>&1; x0=$?
+copy; python3 tests/support/jvm.py --check $W/tests/extension-members/run.py $W/tests/extension-members/special.py > $W/l0.txt 2>&1; x0=$?
 printf '\nimport subprocess\nsubprocess.run(["java", "-version"])\n' >> $W/tests/extension-members/run.py
-python3 tests/extension-members/launches.py $W/tests/extension-members/run.py $W/tests/extension-members/special.py > $W/l1.txt 2>&1; x1=$?
-echo "12 a bare java launch planted in run.py: unplanted exit $x0, planted exit $x1: $(grep -E 'outside' $W/l1.txt | tr '\n' ' ' | cut -c1-160)"
-[ "$x0" = 0 ] && [ "$x1" = 1 ] && grep -q "run.py:.*'java'" $W/l1.txt && tally tool 1 || tally tool 0; done_copy
+python3 tests/support/jvm.py --check $W/tests/extension-members/run.py $W/tests/extension-members/special.py > $W/l1.txt 2>&1; x1=$?
+echo "12 a bare java launch planted in run.py: unplanted exit $x0, planted exit $x1: $(grep -E 'does not go through' $W/l1.txt | tr '\n' ' ' | cut -c1-200)"
+[ "$x0" = 0 ] && [ "$x1" = 1 ] && grep -q "run.py:[0-9]*: a launch that does not go through" $W/l1.txt && tally tool 1 || tally tool 0; done_copy
 copy; printf '\nsh(["bash", "-c", "scala-cli --power compile Main.scala"], HERE, 60)\n' >> $W/tests/extension-members/special.py
-python3 tests/extension-members/launches.py $W/tests/extension-members/run.py $W/tests/extension-members/special.py > $W/l1.txt 2>&1; x1=$?
-echo "13 a shell scala-cli launch planted in special.py: exit $x1: $(grep -E 'outside' $W/l1.txt | tr '\n' ' ' | cut -c1-160)"
-[ "$x1" = 1 ] && grep -q "special.py:.*scala-cli" $W/l1.txt && tally tool 1 || tally tool 0; done_copy
+python3 tests/support/jvm.py --check $W/tests/extension-members/run.py $W/tests/extension-members/special.py > $W/l1.txt 2>&1; x1=$?
+echo "13 a shell scala-cli launch planted in special.py: exit $x1: $(grep -E 'does not go through' $W/l1.txt | tr '\n' ' ' | cut -c1-200)"
+[ "$x1" = 1 ] && grep -q "special.py:[0-9]*: a launch that does not go through" $W/l1.txt && tally tool 1 || tally tool 0; done_copy
 copy; python3 - "$(rec $d descriptors)" <<'PY'
 import json, sys
 from pathlib import Path

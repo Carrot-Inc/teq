@@ -45,7 +45,8 @@ tally() { if [ "$2" = 1 ]; then good[$1]=$((good[$1] + 1)); else bad=1; echo "  
 copy() {
   W=$(mktemp -d)
   mkdir -p $W/tests/extension-members/special/sjs $W/tests/extension-members/special/mod $W/tests/extension-members/special/watch $W/tests/extension-members/special/$1 $W/out/extension-members/work-special-tree
-  cp $T/special.py $T/jvm.py $W/tests/extension-members/ && cp -r $T/scalac $W/tests/extension-members/ && cp -r $T/special/$1/$2 $W/tests/extension-members/special/$1/
+  mkdir -p $W/tests/support && cp tests/support/jvm.py tests/support/jvm-log.opts tests/support/jvm.sh $W/tests/support/
+  cp $T/special.py $W/tests/extension-members/ && cp -r $T/scalac $W/tests/extension-members/ && cp -r $T/special/$1/$2 $W/tests/extension-members/special/$1/
   local p=$1
   [ "$3" = records ] && cp -r $O/work-special-tree/${p}_$2 $W/out/extension-members/work-special-tree/
   grep "^${p}_$2	" $T/expected-special.tsv > $W/tests/extension-members/expected-special.tsv

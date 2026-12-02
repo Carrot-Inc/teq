@@ -11,8 +11,9 @@ cd "$(dirname "$0")/../.." || exit 2
 TEQ=${TEQ:-$PWD/target/release/teq}
 T=tests/extension-members
 python3 $T/gen.py > /dev/null || { echo "extension-members: gen.py failed"; exit 1; }
-# Every JVM the runners start goes through jvm.py (no JVM's own line on standard output enters a record).
-python3 $T/launches.py || { echo "extension-members: a runner starts a JVM outside jvm.py"; exit 1; }
+# Every JVM the runners start goes through tests/support/jvm.py (no JVM's own line on standard output enters a record):
+# its check judges its planted launches first, then this table's files.
+python3 tests/support/jvm.py --check "$T" || { echo "extension-members: a runner starts a JVM outside tests/support/jvm.py"; exit 1; }
 python3 $T/run.py "$TEQ" tree --jobs "${EXTENSION_MEMBERS_JOBS:-3}" > out/extension-members/run.log 2>&1; a=$?
 python3 $T/special.py "$TEQ" tree > out/extension-members/special.log 2>&1; b=$?
 tail -n 12 out/extension-members/run.log | grep -E 'deviation|VOID|stale|^    ' | head -n 12

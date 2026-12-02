@@ -12,8 +12,8 @@ As run.py: every record carries the sha256 of its cell's sources and, for teq's 
 record of other bytes is VOID unless --redo-stale; every verdict is held to expected-special.tsv (a wrong value
 with a digest of what it printed); any VOID or deviation fails the run."""
 import hashlib, json, os, re, subprocess, sys, time
-sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-from jvm import java, javac, javap, scala_cli  # noqa: E402  every JVM the runner starts
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent.parent / "support"))
+from jvm import java, javac, javap, scala_cli, LOG_OPTIONS  # noqa: E402  every JVM the runner starts: tests/support/jvm.py
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -25,7 +25,9 @@ REDO = "--redo-stale" in sys.argv
 # EXTENSION_MEMBERS_ONLINE=1 so that it fetches scala3-compiler and Scala.js's linker once.
 OFFLINE = [] if os.environ.get("EXTENSION_MEMBERS_ONLINE") else ["--offline"]
 SL = os.path.join(os.environ.get("COURSIER_CACHE", os.path.expanduser("~/.cache/coursier/v1")), "https/repo1.maven.org/maven2/org/scala-lang/scala-library/3.8.4/scala-library-3.8.4.jar")
-GATE = ("/srv/teq.git/owner-shared/gate-wanted", "/srv/teq.git/owner-shared/gate-running")
+# The wait file: while a file the environment variable TEQ_WAIT_FILE names exists (several separated by `:`), the
+# runner waits before a scalac batch; unset, it does not wait.
+WAIT_FILES = tuple(f for f in os.environ.get("TEQ_WAIT_FILE", "").split(os.pathsep) if f)
 TEQ_ID = hashlib.sha256(Path(teq).read_bytes()).hexdigest()[:20]
 work = OUT / f"work-special-{label}"
 work.mkdir(parents=True, exist_ok=True)
@@ -34,10 +36,10 @@ stale, void, not_run = [], 0, set()
 
 def gate():
     for i in range(40):
-        if not any(os.path.exists(g) for g in GATE):
+        if not any(os.path.exists(f) for f in WAIT_FILES):
             return
         time.sleep(60)
-    print("special.py: STOPPED: a gate file stayed forty minutes", flush=True)
+    print("special.py: STOPPED: a wait file stayed forty minutes", flush=True)
     os._exit(3)
 
 
@@ -50,10 +52,10 @@ def sh(cmd, cwd, timeout):
 
 
 # Every special record's key holds what made it besides its cell's sources: the oracle's identity (scalac/Multi.scala,
-# which fixes scalac's version and options for the diagnostics cells; jvm.py, how every JVM is started; the scala-library
+# which fixes scalac's version and options for the diagnostics cells; tests/support/jvm.py and its argument file, how every JVM is started; the scala-library
 # jar) and this runner's own bytes,
 # which hold every scala-cli and teq command line of its legs. A changed runner or oracle makes every record stale.
-SPECIAL_ID = hashlib.sha256((HERE / "scalac" / "Multi.scala").read_bytes() + b"\0" + (HERE / "jvm.py").read_bytes() + b"\0" + SL.encode() + b"\0"
+SPECIAL_ID = hashlib.sha256((HERE / "scalac" / "Multi.scala").read_bytes() + b"\0" + (HERE.parent / "support" / "jvm.py").read_bytes() + b"\0" + Path(LOG_OPTIONS).read_bytes() + b"\0" + SL.encode() + b"\0"
                             + (Path(SL).read_bytes() if Path(SL).exists() else b"missing") + b"\0"
                             + Path(__file__).read_bytes()).hexdigest()[:20]
 
@@ -152,7 +154,7 @@ for d in sorted((HERE / "special" / "sjs").iterdir()):
     cid, src = "sjs_" + d.name, digest(d)
     main = d / "Main.scala"
     oracle = record(cid, "scalajs", src, False, lambda w: built_then_run(
-        scala_cli("package", "--js", "--js-mode", "dev", "--js-no-opt", "-S", "3.8.4", "--server=false", *OFFLINE,
+        scala_cli("package", "--js", "--js-mode", "dev", "--js-no-opt", "-S", "3.8.4", *OFFLINE,
          "-q", main, "-o", w / "oracle.js", "-f"), ["node", w / "oracle.js"], w))
     for name, extra in (("js-dev", []), ("js-release", ["--release"])):
         r = record(cid, name, src, True, lambda w, extra=extra, name=name: built_then_run(
@@ -162,7 +164,7 @@ for d in sorted((HERE / "special" / "mod").iterdir()):
     cid, src = "mod_" + d.name, digest(d)
     entry = (d / "entry.txt").read_text().strip()
     libs, uses = sorted((d / "lib").glob("*.scala")), sorted((d / "use").glob("*.scala"))
-    sclib = record(cid, "scalac-lib", src, False, lambda w: sh(scala_cli("compile", "-S", "3.8.4", "--server=false", *OFFLINE,
+    sclib = record(cid, "scalac-lib", src, False, lambda w: sh(scala_cli("compile", "-S", "3.8.4", *OFFLINE,
                                                                  "-q", "-d", w / "sclib", *libs), w, 300))
     oracle = None
     if sclib is not None and sclib["rc"] != 0:
@@ -171,7 +173,7 @@ for d in sorted((HERE / "special" / "mod").iterdir()):
     elif sclib is not None:
         cp = work / cid / "sclib"
         oracle = record(cid, "scalac-use", src, False, lambda w: built_then_run(
-            scala_cli("compile", "-S", "3.8.4", "--server=false", *OFFLINE, "-q", "-d", w / "scuse", "--classpath", cp, *uses),
+            scala_cli("compile", "-S", "3.8.4", *OFFLINE, "-q", "-d", w / "scuse", "--classpath", cp, *uses),
             java("-cp", f"{w / 'scuse'}:{cp}:{SL}", entry), w))
     teqlib = record(cid, "teq-lib", src, True, lambda w: sh([teq, "compiler", "build", *libs, "--target", "jvm", "--classpath", SL,
                                                              "--products", w / "teqlib"], w, 300))
@@ -198,7 +200,7 @@ for d in sorted((HERE / "special" / "mod").iterdir()):
         r = {"build_failed": True, "rc": teqlib["rc"], "out": teqlib.get("out", ""), "err": teqlib.get("err", "")}
     else:
         r = None if teqlib is None else record(cid, "teqlib.scalac", src, True, lambda w: built_then_run(
-            scala_cli("compile", "-S", "3.8.4", "--server=false", *OFFLINE, "-q", "-d", w / "scteq", "--classpath", w / "teqlib", *uses),
+            scala_cli("compile", "-S", "3.8.4", *OFFLINE, "-q", "-d", w / "scteq", "--classpath", w / "teqlib", *uses),
             java("-cp", f"{w / 'scteq'}:{w / 'teqlib'}:{SL}", entry), w))
     got[(cid, "teqlib.scalac")] = judge(oracle, r)
 
@@ -220,7 +222,7 @@ for d in sorted((HERE / "special" / "javalib").iterdir()) if (HERE / "special" /
         not_run.add(f"{cid}: the Java compiler could not build the library (exit {jlib['rc']})")
     else:
         oracle = record(cid, "scalac-use", src, False, lambda w: built_then_run(
-            scala_cli("compile", "-S", "3.8.4", "--server=false", *OFFLINE, "-q", "-d", w / "scuse", "--classpath", cp, *uses),
+            scala_cli("compile", "-S", "3.8.4", *OFFLINE, "-q", "-d", w / "scuse", "--classpath", cp, *uses),
             java("-cp", f"{w / 'scuse'}:{cp}:{SL}", entry), w))
     for name in ("interp", "jvm"):
         if name == "interp":
@@ -246,7 +248,7 @@ for d in sorted((HERE / "special" / "classfile").iterdir()) if (HERE / "special"
     cid, src = "classfile_" + d.name, digest(d)
     main = d / "Main.scala"
     probes = [l.split("\t") for l in (d / "probes.txt").read_text().splitlines() if l.strip()]
-    sc = record(cid, "scalac-classes", src, False, lambda w: sh(scala_cli("compile", "-S", "3.8.4", "--server=false", *OFFLINE,
+    sc = record(cid, "scalac-classes", src, False, lambda w: sh(scala_cli("compile", "-S", "3.8.4", *OFFLINE,
                                                                   "-q", "-d", w / "sc", main), w, 300))
     tq = record(cid, "teq-classes", src, True, lambda w: sh([teq, "compiler", "build", main, "--target", "jvm", "--classpath", SL, "-o", w / "teq.jar"], w, 300))
     for cls, method in probes:
@@ -299,7 +301,7 @@ if diag_dirs:
         gate()
         batch_dir.mkdir(parents=True, exist_ok=True)
         (batch_dir / "cells.tsv").write_text("".join(f"diag_{d.name}\t{d}\tMain.scala\t\n" for d in pending))
-        sh(scala_cli("run", str(HERE / "scalac"), "--server=false", *OFFLINE, "-q", "--",
+        sh(scala_cli("run", str(HERE / "scalac"), *OFFLINE, "-q", "--",
             batch_dir / "cells.tsv", batch_dir, SL), HERE, 1200)
         rows = {l.split("\t")[0]: l.split("\t") for l in (batch_dir / "scalac.tsv").read_text().splitlines() if l}
         for d in pending:

@@ -11,6 +11,8 @@
 # binaries it prints "abi: NOT RUN: two binaries of different numbers are needed" and exits 0 (a want, as the gate's
 # rule reads it).
 cd "$(dirname "$0")" || exit 2
+# every JVM through tests/support/jvm.sh (no performance data, its own logging on stderr)
+. ../support/jvm.sh
 N=$1 N1=$2
 SL=${COURSIER_CACHE:-$HOME/.cache/coursier/v1}/https/repo1.maven.org/maven2/org/scala-lang/scala-library/3.8.4/scala-library-3.8.4.jar
 if [ -z "$N" ] || [ -z "$N1" ] || [ "$("$N" --version --verbose 2>&1 | grep -o 'products ABI [0-9]*')" = "$("$N1" --version --verbose 2>&1 | grep -o 'products ABI [0-9]*')" ]; then
@@ -26,6 +28,6 @@ if [ $r != 0 ] && grep -q 'these products are of ABI' "$W/1.log" && [ ! -e "$W/u
 want=$("$N1" --version --verbose 2>&1 | grep -o 'products ABI [0-9]*' | grep -o '[0-9]*$')
 have=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('abi', 0))" "$W/up/teq-products.json" 2>/dev/null)
 if [ $r = 0 ] && [ "$have" = "$want" ]; then echo "2 rebuilt: the manifest's number $have"; else echo "2 NOT rebuilt (exit $r, number $have, want $want)"; ok=0; fi
-"$N1" compiler build abi/use/Main.scala --target jvm --classpath "$W/up:$SL" -o "$W/use3.jar" > "$W/3.log" 2>&1 && out=$(java -cp "$W/use3.jar:$W/up:$SL" Main 2>&1)
+"$N1" compiler build abi/use/Main.scala --target jvm --classpath "$W/up:$SL" -o "$W/use3.jar" > "$W/3.log" 2>&1 && out=$(jvm_java -cp "$W/use3.jar:$W/up:$SL" Main 2>&1)
 if [ "$out" = "$(cat abi/expected.txt)" ]; then echo "3 right: $(echo $out)"; else echo "3 wrong: $(echo $out) (scalac: $(cat abi/expected.txt | tr '\n' ' '))"; ok=0; fi
 [ $ok = 1 ] && echo "abi: refused, rebuilt, right" || { echo "abi: FAILED"; exit 1; }

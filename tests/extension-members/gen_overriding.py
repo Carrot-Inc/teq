@@ -7,7 +7,7 @@ and without it:
   negative);
 - a diagnostics cell, special/diag/ov_<case>_<mark>/: which error scalac reports (line, level, message), against teq's
   check.
-The shapes are the Step 0 plan's (owner-shared/prs/overriding-relation/step0-plan.md): dotty's matchesType
+The shapes are the overriding relation plan's, which holds override matching to dotty's: matchesType
 (TypeComparer 2373-2405) and matchingMethodParams (2409-2435), the erased signature compared first
 (Denotations.matchesLoosely 1037), conformance as Types.overrides (1242)."""
 from pathlib import Path

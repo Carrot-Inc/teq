@@ -10,10 +10,10 @@ and printed otherwise, or exited otherwise), refused (teq reported errors: exit 
 crashed (teq panicked: exit 101). Cells scalac refuses are judged too: refused as scalac, or a wrong acceptance. A tool
 that could not start, was killed or timed out building is no verdict: VOID. Writes <label>.tsv, <label>.summary.txt and
 work-<label>/ (every leg's record). Exits 1 when a record is stale or missing, or a leg or a cell could not be judged
-(VOID): no result is never counted as a verdict. Waits while a gate file exists."""
+(VOID): no result is never counted as a verdict. Waits while a file TEQ_WAIT_FILE names exists."""
 import hashlib, json, os, re, subprocess, sys, time
-sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
-from jvm import java, javap, scala_cli  # noqa: E402  every JVM the runner starts
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent.parent / "support"))
+from jvm import java, javap, scala_cli, LOG_OPTIONS  # noqa: E402  every JVM the runner starts: tests/support/jvm.py
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -28,18 +28,20 @@ jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else 
 # EXTENSION_MEMBERS_ONLINE=1 so that it fetches scala3-compiler and Scala.js's linker once.
 OFFLINE = [] if os.environ.get("EXTENSION_MEMBERS_ONLINE") else ["--offline"]
 SL = os.path.join(os.environ.get("COURSIER_CACHE", os.path.expanduser("~/.cache/coursier/v1")), "https/repo1.maven.org/maven2/org/scala-lang/scala-library/3.8.4/scala-library-3.8.4.jar")
-GATE = ("/srv/teq.git/owner-shared/gate-wanted", "/srv/teq.git/owner-shared/gate-running")
+# The wait file: while a file the environment variable TEQ_WAIT_FILE names exists (several separated by `:`), the
+# runner waits before a scalac batch; unset, it does not wait.
+WAIT_FILES = tuple(f for f in os.environ.get("TEQ_WAIT_FILE", "").split(os.pathsep) if f)
 work = OUT / f"work-{label}"
 work.mkdir(exist_ok=True)
 manifest = json.loads((CELLS / "manifest.json").read_text())
 # Every record is bound to what it was made from (`src`): its cell's sources, the files and scalac flags its cells.tsv
-# line gives, and the oracle's identity (scalac/Multi.scala, which fixes scalac's version and options; jvm.py, how every
+# line gives, and the oracle's identity (scalac/Multi.scala, which fixes scalac's version and options; tests/support/jvm.py and its argument file, how every
 # JVM is started; and the scala-library jar on the class path); a run's record carries the digest of the compilation it ran. teq's legs are
 # bound to the binary too (`teq`). A record of other bytes is STALE: the run fails (exit 1) unless --redo-stale makes it
 # again.
 REDO = "--redo-stale" in sys.argv
 TEQ_ID = hashlib.sha256(Path(teq).read_bytes()).hexdigest()[:20]
-ORACLE_ID = hashlib.sha256((HERE / "scalac" / "Multi.scala").read_bytes() + b"\0" + (HERE / "jvm.py").read_bytes() + b"\0" + SL.encode() + b"\0"
+ORACLE_ID = hashlib.sha256((HERE / "scalac" / "Multi.scala").read_bytes() + b"\0" + (HERE.parent / "support" / "jvm.py").read_bytes() + b"\0" + Path(LOG_OPTIONS).read_bytes() + b"\0" + SL.encode() + b"\0"
                            + (Path(SL).read_bytes() if Path(SL).exists() else b"missing")).hexdigest()[:20]
 # The descriptors leg reads javap's text by this runner's own functions: its records are bound to this file's bytes too.
 RUNNER_ID = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:20]
@@ -82,7 +84,7 @@ def batch(cids, root):
     lines = [l for l in (CELLS / "cells.tsv").read_text().splitlines() if l.split("\t")[0] in cids]
     (root / "cells.tsv").write_text("\n".join(lines) + "\n")
     digests = {l.split("\t")[0]: cell_digest(l.split("\t")[0]) for l in lines}
-    r = sh(scala_cli("run", str(HERE / "scalac"), "--server=false", *OFFLINE, "-q", "--",
+    r = sh(scala_cli("run", str(HERE / "scalac"), *OFFLINE, "-q", "--",
             str(root / "cells.tsv"), str(root), SL), HERE, 3000)
     if r["rc"] != 0:
         print("scalac batch failed:", r["err"][-500:])
@@ -93,12 +95,12 @@ def batch(cids, root):
 
 def gate():
     for i in range(40):
-        if not any(os.path.exists(g) for g in GATE):
+        if not any(os.path.exists(f) for f in WAIT_FILES):
             return
         if i == 0:
-            print(f"gate files present {time.strftime('%H:%M', time.gmtime())}: waiting", flush=True)
+            print(f"a wait file present {time.strftime('%H:%M', time.gmtime())}: waiting", flush=True)
         time.sleep(60)
-    print("run.py: STOPPED: a gate file stayed forty minutes", flush=True)
+    print("run.py: STOPPED: a wait file stayed forty minutes", flush=True)
     os._exit(3)
 
 
