@@ -213,7 +213,8 @@ a JDK member as `not supported on JavaScript`. Beyond that:
   held as `Any` passes the tests a string does, `CharSequence`'s among them),
   `('a': Any) == (97: Any)` is false, and an `Any`-keyed `Map` compares keys as JavaScript does (`1` and
   `1.0` one key, `1L` another). On JavaScript and in the interpreter strings and numbers are values, so `eq`
-  of two equal strings or boxes is true, as under Scala.js.
+  of two equal strings or boxed numbers is true, as under Scala.js; of two equal `Char`s held as `Any` it is
+  true as well, where Scala.js, whose boxed `Char` is an object of its own, has false.
 - `hashCode` is `MurmurHash3` with Scala.js's hash of a `Double`; the unit is `()` in a concatenation and
   as `toString`, where Scala.js has `undefined`, which `println` and `print` show as Scala.js does;
   `(1: Any).isInstanceOf[AnyRef]` is false; `Option(x)` is `None` for `undefined` as for `null`; the bare
