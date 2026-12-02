@@ -89,11 +89,66 @@ scratch=${TMPDIR:-/tmp}/teq-$(printf %s "$PWD" | cksum | cut -d' ' -f1)
 mkdir -p "$scratch"
 # Each jar is written beside its path and renamed into it in one step, and each build runs in a
 # directory of its own process, so that a suite of a parallel job reads the whole jar or the
-# earlier one, never a jar being written.
+# earlier one, never a jar being written. Two more things make one jar one file whatever asks for it at once:
+# - jar_publish: a built jar is the same bytes for the same contents (its entries in name order, META-INF/ and its
+#   MANIFEST.MF first, each dated 1980-01-01 00:00 with fixed modes, deflated alike), so that two builds of it, in one
+#   run or two, cannot differ by a time or an order: a cache or a record keyed on a jar's bytes finds its own entry;
+# - jar_of: each name has a lock (flock, where the system has it) and a stamp of its last build with a fingerprint of
+#   the inputs it was made from (jar_inputs), and a process that finds the stamp changed while it waited for the lock
+#   takes that build where those inputs are the ones it sees: eight workers asking one missing jar at once build it
+#   once, and a worker that asks after a source changed is never handed the jar of the source before.
+# jar_publish <the build> <the jar>: the build made the same bytes for the same contents, then renamed over the jar.
+jar_publish() {
+  python3 - "$1" <<'PY' && mv -f "$1" "$2"
+import os, sys, zipfile
+src = sys.argv[1]
+with zipfile.ZipFile(src) as z:
+    entries = [(i.filename, i.is_dir(), z.read(i)) for i in z.infolist()]
+head = ("META-INF/", "META-INF/MANIFEST.MF")
+ordered = sorted((e for e in entries if e[0] in head), key=lambda e: head.index(e[0])) + \
+    sorted((e for e in entries if e[0] not in head), key=lambda e: e[0])
+tmp = src + ".same"
+with zipfile.ZipFile(tmp, "w") as z:
+    for name, is_dir, data in ordered:
+        info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+        info.create_system = 3
+        info.external_attr = ((0o40755 << 16) | 0x10) if is_dir else (0o100644 << 16)
+        info.compress_type = zipfile.ZIP_STORED if is_dir else zipfile.ZIP_DEFLATED
+        z.writestr(info, data, compresslevel=6)
+os.replace(tmp, src)
+PY
+}
+# jar_stamp <file>: its identity (inode, modification time, size), which a rename over it changes; nothing, and no
+# failure, for a file that is not there (the cold case, under a caller's `set -e` too).
+jar_stamp() { stat -c '%i %.9Y %s' "$1" 2> /dev/null || stat -f '%i %m %z' "$1" 2> /dev/null || true; }
+# jar_input_paths: the files and directories the builders below read, every path under tests/ or src/ their code
+# names lying in one of them (tests/gate-scripts.sh holds the two together).
+jar_input_paths='tests/support tests/tasty/fixtures tests/tasty/fixtures-shadow tests/tasty/src tests/classfile/fixtures
+  tests/modules/enum_mixed tests/modules/java_enum_mixed tests/modules/java_enum_product src/scala_release.rs'
+# jar_inputs: a fingerprint of what the builders read: the files of jar_input_paths, read from where the builders
+# read them (the directory jar_of is called in), each by its path and a checksum of its bytes, but for the
+# directories the tree's .gitignore names by their name alone (the outputs tools write beside their sources:
+# scala-cli's .scala-build and .bsp, which some builders leave in tests/support, python's __pycache__); and the environment
+# they read: the Maven layout's root (M2, of COURSIER_CACHE and HOME), the Scala version, the javac and JDK asked for,
+# and the scala-cli, javac, java and python3 the PATH finds. A build is handed to a waiter only where the inputs it
+# was made from are the waiter's own, an edit that keeps a file's size and its time included. Where none of the files
+# is found it prints nothing, which matches no build; a file that cannot be read, or goes while it is read, changes
+# the fingerprint and fails nothing (no failure under a caller's `set -e` or `pipefail`).
+jar_inputs() {
+  local listed outputs=() d
+  while IFS= read -r d; do outputs+=(-o -name "$d"); done < <(sed -n 's|^\([A-Za-z0-9._-][A-Za-z0-9._-]*\)/$|\1|p' .gitignore 2> /dev/null)
+  # shellcheck disable=SC2086 # the paths, split
+  listed=$({ find $jar_input_paths \( -false "${outputs[@]}" \) -prune -o -type f -print0 2> /dev/null || true; } |
+    LC_ALL=C sort -z | { xargs -0 -r cksum 2> /dev/null || true; })
+  [ -z "$listed" ] || {
+    printf '%s\n' "$listed" "$M2" "${SCALA_VERSION-}" "${JAVAC-}" "${JAVA_HOME-}" "${COURSIER_CACHE-(unset)}" "${HOME-}"
+    command -v scala-cli javac java python3 || true
+  } | cksum | cut -d' ' -f1
+}
 # The fixtures of tests/tasty as a jar, in the packages their sources declare.
 fixtures_jar() {
   local jar=$scratch/fixtures.jar
-  python3 - "$jar.$$" <<'PY' && mv -f "$jar.$$" "$jar"
+  python3 - "$jar.$$" <<'PY' && jar_publish "$jar.$$" "$jar"
 import os, sys, zipfile
 members = {'Container', 'Holder', 'Registry', 'UsesRegistry'}
 bodies = {'Bodies', 'Base', 'Point', 'Pretty'}
@@ -139,7 +194,7 @@ PY
 # jar leaves out: the bodies of fix.reader reach them in a jar of their own.
 fixtures_rdecl_jar() {
   local jar=$scratch/fixtures-rdecl.jar
-  python3 - "$jar.$$" <<'PY' && mv -f "$jar.$$" "$jar"
+  python3 - "$jar.$$" <<'PY' && jar_publish "$jar.$$" "$jar"
 import os, sys, zipfile
 with zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED) as z:
     for f in sorted(os.listdir('tests/tasty/fixtures')):
@@ -154,7 +209,7 @@ PY
 # The second copies of tests/tasty/fixtures-shadow, in fix.shadow as in the fixtures jar.
 fixtures_shadow_jar() {
   local jar=$scratch/fixtures-shadow.jar
-  python3 - "$jar.$$" <<'PY' && mv -f "$jar.$$" "$jar"
+  python3 - "$jar.$$" <<'PY' && jar_publish "$jar.$$" "$jar"
 import os, sys, zipfile
 with zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED) as z:
     for f in sorted(os.listdir('tests/tasty/fixtures-shadow')):
@@ -181,7 +236,7 @@ fixtures_jvm_jar() {
       && (cd "$dir/v1" && timeout 200 scala-cli --power compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q . --classpath "$javafix" -d ../v1-out > ../v1.log 2>&1) \
       && (cd "$dir/reader" && timeout 200 scala-cli --power compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q . --classpath "../v1-out:$javafix" -d ../out > ../reader.log 2>&1) \
       && cp tests/classfile/fixtures/fix/*.class "$dir/out/fix/" \
-      && python3 - "$jar.$$" "$dir/out" <<'PY' && mv -f "$jar.$$" "$jar"
+      && python3 - "$jar.$$" "$dir/out" <<'PY' && jar_publish "$jar.$$" "$jar"
 import os, sys, zipfile
 with zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED) as z:
     for top, _, files in sorted(os.walk(sys.argv[2])):
@@ -197,7 +252,7 @@ PY
 # The class files of tests/classfile/fixtures (javac's, see tests/classfile/README) as a jar.
 javafix_jar() {
   local jar=$scratch/javafix.jar
-  python3 - "$jar.$$" <<'PY' && mv -f "$jar.$$" "$jar"
+  python3 - "$jar.$$" <<'PY' && jar_publish "$jar.$$" "$jar"
 import os, sys, zipfile
 with zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED) as z:
     for f in sorted(os.listdir('tests/classfile/fixtures/fix')):
@@ -229,7 +284,7 @@ hidden_owner_jar() {
   if [ ! -f "$jar" ] || [ -n "$(find "$src" -newer "$jar" -name '*.java')" ]; then
     rm -rf "$work" && mkdir -p "$work"
     timeout 120 "$fixture_javac" --release 17 -nowarn -d "$work" "$src"/*.java > /dev/null 2>&1 \
-      && dir_jar "$work" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -245,7 +300,7 @@ bridge_trait_jar() {
     cp "$src/Trait.scala" "$work/src/"
     timeout 200 scala-cli --power compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q --workspace "$work/ws" -d "$work/classes" "$work/src/Trait.scala" > /dev/null 2>&1 \
       && timeout 120 "$fixture_javac" --release 17 -nowarn -cp "$work/classes:$(scala_library_jar)" -d "$work/classes" "$src/JavaReceiver.java" > /dev/null 2>&1 \
-      && dir_jar "$work/classes" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work/classes" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -259,7 +314,7 @@ inline_abi_jar() {
   if [ ! -f "$jar" ] || [ -n "$(find "$src" -newer "$jar" -name '*.java')" ]; then
     rm -rf "$work" && mkdir -p "$work"
     timeout 120 "$fixture_javac" --release 17 -nowarn -d "$work" "$src"/inlineabi/*.java > /dev/null 2>&1 \
-      && dir_jar "$work" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -273,7 +328,7 @@ throws_clone_jar() {
     rm -rf "$work" && mkdir -p "$work/src" "$work/classes"
     cp "$src/ThrowsClone.scala" "$work/src/"
     timeout 200 scala-cli --power compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q --workspace "$work/ws" -d "$work/classes" "$work/src/ThrowsClone.scala" > /dev/null 2>&1 \
-      && dir_jar "$work/classes" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work/classes" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -286,7 +341,7 @@ java_default_jar() {
   if [ ! -f "$jar" ] || [ -n "$(find "$src" -newer "$jar" -name '*.java')" ]; then
     rm -rf "$work" && mkdir -p "$work"
     timeout 120 "$fixture_javac" --release 17 -nowarn -d "$work" "$src"/jann/*.java > /dev/null 2>&1 \
-      && dir_jar "$work" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -300,7 +355,7 @@ java_ctors_jar() {
   if [ ! -f "$jar" ] || [ -n "$(find "$src" -newer "$jar" -name '*.java')" ]; then
     rm -rf "$work" && mkdir -p "$work"
     timeout 120 "$fixture_javac" --release 17 -nowarn -d "$work" "$src"/jlib/*.java > /dev/null 2>&1 \
-      && dir_jar "$work" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -314,7 +369,7 @@ lone_surrogate_jar() {
   if [ ! -f "$jar" ] || [ -n "$(find "$src" -newer "$jar" -name '*.java')" ]; then
     rm -rf "$work" && mkdir -p "$work"
     timeout 120 "$fixture_javac" --release 17 -nowarn -d "$work" "$src"/*.java > /dev/null 2>&1 \
-      && dir_jar "$work" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -331,7 +386,7 @@ bodyless_java_jar() {
     cp "$src/Tally.scala" "$work/src/"
     timeout 200 scala-cli --power compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q --workspace "$work/ws" -d "$work/classes" "$work/src/Tally.scala" > /dev/null 2>&1 \
       && timeout 120 "$fixture_javac" --release 17 -nowarn -cp "$work/classes:$(scala_library_jar)" -d "$work/classes" "$src"/*.java > /dev/null 2>&1 \
-      && dir_jar "$work/classes" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work/classes" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -346,7 +401,7 @@ ctor_bodies_jar() {
     rm -rf "$work" && mkdir -p "$work/src" "$work/classes"
     cp "$src/Paper.scala" "$work/src/"
     timeout 200 scala-cli --power compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q --workspace "$work/ws" -d "$work/classes" "$work/src/Paper.scala" > /dev/null 2>&1 \
-      && dir_jar "$work/classes" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work/classes" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -361,7 +416,7 @@ printstream_traits_jar() {
     rm -rf "$work" && mkdir -p "$work/src" "$work/classes"
     cp "$src/Traits.scala" "$work/src/"
     timeout 200 scala-cli --power compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q --workspace "$work/ws" -d "$work/classes" "$work/src/Traits.scala" > /dev/null 2>&1 \
-      && dir_jar "$work/classes" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work/classes" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -374,7 +429,7 @@ java_nesting_jar() {
   if [ ! -f "$jar" ] || [ -n "$(find "$src" -newer "$jar" -name '*.java')" ]; then
     rm -rf "$work" && mkdir -p "$work"
     timeout 120 "$fixture_javac" --release 17 -nowarn -d "$work" "$src"/nest/*.java > /dev/null 2>&1 \
-      && dir_jar "$work" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -387,7 +442,7 @@ java_stub_parent_jar() {
   if [ ! -f "$jar" ] || [ -n "$(find "$src" -newer "$jar" -name '*.java')" ]; then
     rm -rf "$work" && mkdir -p "$work"
     timeout 120 "$fixture_javac" --release 17 -nowarn -d "$work" "$src"/stubp/*.java > /dev/null 2>&1 \
-      && rm -f "$work/stubp/Gone.class" && dir_jar "$work" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && rm -f "$work/stubp/Gone.class" && dir_jar "$work" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -401,7 +456,7 @@ scalac_trait_jar() {
     rm -rf "$work" && mkdir -p "$work/src" "$work/classes"
     cp "$src/G.scala" "$work/src/"
     timeout 200 scala-cli --power compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q --workspace "$work/ws" -d "$work/classes" "$work/src/G.scala" > /dev/null 2>&1 \
-      && dir_jar "$work/classes" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work/classes" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -417,7 +472,7 @@ param_meta_jar() {
     cp "$src/G.scala" "$work/src/"
     timeout 120 "$fixture_javac" --release 17 -nowarn -d "$work/classes" "$src/pm/Tag.java" > /dev/null 2>&1 \
       && timeout 200 scala-cli --power compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q --workspace "$work/ws" --classpath "$work/classes" -d "$work/classes" "$work/src/G.scala" > /dev/null 2>&1 \
-      && dir_jar "$work/classes" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work/classes" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -434,7 +489,7 @@ scalac_use_jar() {
     rm -rf "$work" && mkdir -p "$work/src" "$work/classes"
     cp "$src" "$work/src/"
     timeout 200 scala-cli --power compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q --workspace "$work/ws" --jar "$lib" -d "$work/classes" "$work/src/Use.scala" > /dev/null 2>&1 \
-      && dir_jar "$work/classes" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work/classes" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -443,7 +498,7 @@ scalac_use_jar() {
 # The properties file of tests/support/bundle as a jar, a resource bundle on the class path.
 bundle_jar() {
   local jar=$scratch/bundle-lib.jar
-  python3 - "$jar.$$" tests/support/bundle <<'PY' && mv -f "$jar.$$" "$jar"
+  python3 - "$jar.$$" tests/support/bundle <<'PY' && jar_publish "$jar.$$" "$jar"
 import os, sys, zipfile
 with zipfile.ZipFile(sys.argv[1], 'w', zipfile.ZIP_DEFLATED) as z:
     for name in sorted(os.listdir(sys.argv[2])):
@@ -471,7 +526,7 @@ abi_callbacks_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/abi_callbacks_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -483,7 +538,7 @@ callable_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/callable_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -495,7 +550,7 @@ package_overloads_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/package_overloads_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -507,7 +562,7 @@ ctor_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/ctor_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -519,7 +574,7 @@ quote_patterns33_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S 3.3.7 "$dir/quote_patterns33_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -531,7 +586,7 @@ typetest_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/typetest_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -545,7 +600,7 @@ jdkparent_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/jdkparent_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -560,7 +615,7 @@ state_lib_jar() {
     local work=$dir.$$
     mkdir -p "$dir/scala-library-tools" "$work" && cp "$src" "$work/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$work/state_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -573,7 +628,7 @@ universal_lib_jar() {
     local work=$jar.$$.d
     mkdir -p "$work" && cp "$src" "$work/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$work/universal_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$work"
   fi
   echo "$jar"
@@ -584,8 +639,11 @@ reflect_lib_jar() {
   local dir=$scratch/reflect-lib.$$
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
-    timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/reflect_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+    # Scala.js's IR records each source by its URI: the working directory's mapped away, so that the jar's bytes are the
+    # same wherever it is built (scratch follows TMPDIR)
+    timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/reflect_lib.scala" --server=false -q -o "$jar.$$" -f \
+      -O "-scalajs-mapSourceURI:file:$(cd "$dir" && pwd)/->" > /dev/null 2>&1 \
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -597,7 +655,7 @@ erasure_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/erasure_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -609,7 +667,7 @@ vctraits_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/vctraits_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -623,7 +681,7 @@ traitfields_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/traitfields_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -637,7 +695,7 @@ deferred_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/deferred_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -651,7 +709,7 @@ outer_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/outer_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -666,7 +724,7 @@ unicode_lib_jar() {
     mkdir -p "$dir" && cp "$src" "$dir/"
     # The class file's name holds the mark: scalac writes it only under a UTF-8 locale.
     LC_ALL=C.UTF-8 timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/unicode_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -680,7 +738,7 @@ defaults_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/defaults_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -693,7 +751,7 @@ given_fold_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/given_fold_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -706,7 +764,7 @@ quote_nest_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/quote_nest_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -720,7 +778,7 @@ alias_val_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/alias_val_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -734,7 +792,7 @@ alias_top_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/alias_top_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -748,7 +806,7 @@ alias_imported_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/alias_imported_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -762,7 +820,7 @@ alias_given_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/alias_given_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -776,7 +834,7 @@ toplevel_members_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/toplevel_members_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -789,7 +847,7 @@ erased_overloads_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/erased_overloads_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -803,7 +861,7 @@ std_defaults_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/std_defaults_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -818,7 +876,7 @@ missingdep_lib_jar() {
     rm -rf "${work:?}" && mkdir -p "$work/dep" "$work/lib"
     timeout 200 scala-cli --power compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q --workspace "$work/ws-dep" -d "$work/dep" "$src/dep/B.scala" > /dev/null 2>&1 \
       && timeout 200 scala-cli --power compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q --workspace "$work/ws-lib" --classpath "$work/dep" -d "$work/lib" "$src/A.scala" > /dev/null 2>&1 \
-      && dir_jar "$work/lib" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work/lib" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "${work:?}"
   fi
   echo "$jar"
@@ -834,7 +892,7 @@ missingclass_mixed_jar() {
     timeout 200 scala-cli --power compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q --workspace "$work/ws" -d "$work/classes" "$src/Gone2.scala" "$src/Uses.scala" > /dev/null 2>&1 \
       && timeout 120 "$fixture_javac" --release 17 -nowarn -cp "$work/classes:$(scala_library_jar)" -d "$work/classes" "$src/JRef.java" > /dev/null 2>&1 \
       && rm -f "${work:?}/classes/lib2/Gone2.class" "${work:?}/classes/lib2/Gone2.tasty" \
-      && dir_jar "$work/classes" "$jar.$$" && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && dir_jar "$work/classes" "$jar.$$" && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "${work:?}"
   fi
   echo "$jar"
@@ -847,7 +905,7 @@ object_init_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/object_init_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -860,7 +918,7 @@ lazyorder_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/lazyorder_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -874,7 +932,7 @@ ctorinit_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/ctorinit_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -887,7 +945,7 @@ depfun_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/depfun_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -900,7 +958,7 @@ lazyval_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/lazyval_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -913,7 +971,7 @@ lazy_inline_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/lazy_inline_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -927,7 +985,7 @@ bodycasts_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/body_casts_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -945,7 +1003,7 @@ regroup_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/$name.scala" "${deps[@]}" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -959,7 +1017,7 @@ companion_method_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/companion_method_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -971,7 +1029,7 @@ java_enum_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/" &&
       timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/Color.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "${dir:?}"
   fi
   echo "$jar"
@@ -982,7 +1040,7 @@ enum_parent_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/E.scala" &&
       timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/E.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "${dir:?}"
   fi
   echo "$jar"
@@ -996,7 +1054,7 @@ universal_equality_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/universal_equality_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -1010,7 +1068,7 @@ joined_function_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/joined_function_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -1024,7 +1082,7 @@ nestedcompanion_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/nestedcompanion_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -1038,7 +1096,7 @@ javareview_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/javareview_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -1052,7 +1110,7 @@ inline_bodies_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/inline_bodies_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -1067,7 +1125,7 @@ round_demand_lib_jar() {
   if [ ! -f "$jar" ] || [ -n "$(find "$src" -name '*.scala' -newer "$jar")" ]; then
     mkdir -p "$dir" && cp "$src"/*.scala "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -1081,7 +1139,7 @@ view_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/view_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -1095,7 +1153,7 @@ extend_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/extend_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -1109,7 +1167,7 @@ bound_argument_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/bound_argument_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -1123,7 +1181,7 @@ library_object_vals_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/library_object_vals_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -1136,7 +1194,7 @@ predef_lib_jar() {
   if [ ! -f "$jar" ] || [ "$src" -nt "$jar" ]; then
     mkdir -p "$dir" && cp "$src" "$dir/"
     timeout 200 scala-cli --power package --library -S "${SCALA_VERSION:-3.8.4}" "$dir/predef_lib.scala" --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
     rm -rf "$dir"
   fi
   echo "$jar"
@@ -1148,7 +1206,7 @@ scala2_lib_jar() {
   local jar=$scratch/scala2-lib.jar
   if [ ! -f "$jar" ] || [ -n "$(find "$src" -newer "$jar" -name '*.scala')" ]; then
     timeout 200 scala-cli --power package --library -S 2.13.16 "$src"/*.scala --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
   fi
   echo "$jar"
 }
@@ -1158,7 +1216,7 @@ scala2_traits_jar() {
   local jar=$scratch/scala2-traits.jar
   if [ ! -f "$jar" ] || [ -n "$(find "$src" -newer "$jar" -name '*.scala')" ]; then
     timeout 200 scala-cli --power package --library -S 2.13.16 "$src"/*.scala --server=false -q -o "$jar.$$" -f > /dev/null 2>&1 \
-      && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
   fi
   echo "$jar"
 }
@@ -1173,7 +1231,7 @@ scala2_traits_padded_jar() {
     local work=$jar.$$.d
     rm -rf "$work" && mkdir -p "$work"
     if timeout 60 javac --release 8 -nowarn -d "$work" "$pad"/*.java > /dev/null 2>&1; then
-      python3 - "$work" "$traits" "$jar.$$" <<'PY' && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      python3 - "$work" "$traits" "$jar.$$" <<'PY' && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
 import os, sys, zipfile
 work, traits, out = sys.argv[1:4]
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
@@ -1202,7 +1260,7 @@ scala2_traits_mixed_jar() {
     rm -rf "$work" && mkdir -p "$work"
     cp "$src" "$work/"
     if timeout 200 scala-cli compile -S "${SCALA_VERSION:-3.8.4}" --server=false -q "$work/Other.scala" -d "$work/out" > /dev/null 2>&1; then
-      python3 - "$padded" "$work/out" "$jar.$$" <<'PY' && mv -f "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
+      python3 - "$padded" "$work/out" "$jar.$$" <<'PY' && jar_publish "$jar.$$" "$jar" || rm -f "$jar.$$" "$jar"
 import os, sys, zipfile
 padded, out, dest = sys.argv[1:4]
 with zipfile.ZipFile(dest, "w", zipfile.ZIP_DEFLATED) as z:
@@ -1270,7 +1328,35 @@ places_decl_jar() {
   places_lib_build
   echo "$scratch/places/places-decl-1.0.jar"
 }
+# jar_of <name>: the jar's path, built where this file builds it, once however many ask at once (above).
 jar_of() {
+  local name=$1 dir=$scratch/locks before now path code
+  maven_jar "$name" && return 0
+  command -v flock > /dev/null 2>&1 && mkdir -p "$dir" 2> /dev/null || { jar_of_unlocked "$name"; return; }
+  # what this asker sees when it asks, before it waits: the jar's stamp and the inputs (the fingerprint taken outside
+  # the lock, so that the askers of one jar do not wait for each other's)
+  before=$(jar_stamp "$dir/$name.built")
+  now=$(jar_inputs)
+  path=$(
+    exec 9>> "$dir/$name.lock" && flock 9 || exit 99
+    after=$(jar_stamp "$dir/$name.built")
+    # another process published this jar while this one waited, made from the inputs this one saw: that build
+    if [ -n "$after" ] && [ "$after" != "$before" ] && IFS=$'\t' read -r built inputs < "$dir/$name.built" &&
+      [ -n "$now" ] && [ "$inputs" = "$now" ] && [ -e "$built" ]; then
+      echo "$built"
+      exit 0
+    fi
+    built=$(jar_of_unlocked "$name") || exit $?
+    printf '%s\t%s\n' "$built" "$now" > "$dir/$name.built.$BASHPID" && mv -f "$dir/$name.built.$BASHPID" "$dir/$name.built"
+    echo "$built"
+  )
+  code=$?
+  [ $code != 99 ] || { jar_of_unlocked "$name"; return; }
+  [ -z "$path" ] || echo "$path"
+  return $code
+}
+jar_of_unlocked() {
+  maven_jar "$1" && return 0
   case $1 in
     fixtures) fixtures_jar ;;
     fixtures-shadow) fixtures_shadow_jar ;;
@@ -1365,6 +1451,14 @@ jar_of() {
     places-lib) places_lib_jar ;;
     places-lib-nosrc) places_lib_nosrc_jar ;;
     places-decl) places_decl_jar ;;
+    *) echo "unknown jar $1" >&2; exit 2 ;;
+  esac
+}
+# maven_jar <name>: the jar of a name that is a file of the Maven cache (its coordinates' path under M2), which this
+# file never builds (bench/actions/jars.sh fetch fetches them); nothing, and a failure, for any other name. jar_of
+# answers these as they are, without a lock or a fingerprint: a lookup builds nothing.
+maven_jar() {
+  case $1 in
     zio-jvm) echo "$M2/dev/zio/zio_3/2.1.26/zio_3-2.1.26.jar" ;;
     decline-jvm) echo "$M2/com/monovore/decline_3/2.6.2/decline_3-2.6.2.jar" ;;
     geny-jvm) echo "$M2/com/lihaoyi/geny_3/1.1.1/geny_3-1.1.1.jar" ;;
@@ -1519,7 +1613,7 @@ jar_of() {
     sjr-extra) echo "$M2/com/github/japgolly/scalajs-react/extra_sjs1_3/4.0.0/extra_sjs1_3-4.0.0.jar" ;;
     microlibs-compile-time) echo "$M2/com/github/japgolly/microlibs/compile-time_sjs1_3/4.2.1/compile-time_sjs1_3-4.2.1.jar" ;;
     microlibs-types) echo "$M2/com/github/japgolly/microlibs/types_sjs1_3/4.2.1/types_sjs1_3-4.2.1.jar" ;;
-    *) echo "unknown jar $1" >&2; exit 2 ;;
+    *) return 1 ;;
   esac
 }
 # A set name on a `// jars:` line stands for its jars: `scalajs-react` for the application's

@@ -497,6 +497,191 @@ for stand in "refused|no network namespace: unshare --user --map-current-user --
     echo "${stand%%|*}: exit $code, ran $([ -e "$work/mill/nons/ran-${stand%%|*}" ] && echo yes || echo no): $out" >> "$work/mill-nons.log"
 done
 check "mill-export: where no network namespace can be made, or the one made is not loopback alone, nothing runs and the helper says why" "$work/mill-nons.log" eval '[ ! -s "$work/mill-nons.log" ]'
+# tests/support/jars.sh builds a jar once however many ask for it at once, from the inputs as they stand, and the same
+# bytes for the same contents. On a tree of its own (its tests/support: jars.sh and a planted builder's input, which the
+# builder reads and writes into its jar's one entry, counting its builds; JARS_PLANT_WAIT holds a build between its read
+# of the input and its publication, until a file appears; each asker leaves a mark before it asks, and the cells wait
+# for the marks, not for a time, so that a loaded machine cannot change what they see):
+# - eight workers asking one missing jar at once (the build held until all eight ask): one path, one build, the entry
+#   the input's content;
+# - two jars of two names asked at once build side by side (each build held until both have started: under one lock
+#   for every name the second starts only after the first ends);
+# - the input changed and the jar asked again: rebuilt, the entry the new content;
+# - a build that read the old input and publishes after the input changed (to content of the same size, its time
+#   set back to the old one's: an edit inside one tick of the file system's clock): a worker that waited for it builds anew
+#   from the new input, never taking the stale jar; the same where jar_of is asked from a directory holding none of
+#   the inputs (its fingerprint empty, which matches no build);
+# - a build that fails: the asker fails with it and nothing is handed on, a later ask builds;
+# - a cold ask under `set -e`: the jar's path, exit 0;
+# - the controls: the builder run unlocked eight times builds eight times; two plain builds a second apart differ, the
+#   published one rebuilt keeps its digest.
+jt=$work/jars-tree
+mkdir -p "$jt/tests/support" "$jt/tmp" && cp tests/support/jars.sh "$jt/tests/support/" && printf 'first\n' > "$jt/tests/support/plant-input.txt"
+cat > "$work/jars-plant.sh" << 'EOF'
+cd "$1" || exit 1
+export TMPDIR=$2
+. tests/support/jars.sh
+# JARS_PLANT_FROM: the directory the jar is asked from (the tree's by default), JARS_PLANT_INPUT the input's path
+cd "${JARS_PLANT_FROM:-.}" || exit 1
+plant_build() {  # plant_build <name> <publish or plain>: a jar of one entry, the input's content, its build counted
+  local jar=$scratch/$1.jar content
+  echo "start $1 $(date +%s%N)" >> "$TMPDIR/builds"
+  content=$(cat "${JARS_PLANT_INPUT:-tests/support/plant-input.txt}")
+  [ -z "${JARS_PLANT_WAIT:-}" ] || { : > "$TMPDIR/read"; while [ ! -e "$JARS_PLANT_WAIT" ]; do sleep 0.05; done; }
+  [ -z "${JARS_PLANT_SLEEP:-}" ] || sleep "$JARS_PLANT_SLEEP"
+  [ -z "${JARS_PLANT_FAIL:-}" ] || return 1
+  python3 -c 'import sys, time, zipfile
+with zipfile.ZipFile(sys.argv[1], "w") as z:
+    z.writestr(zipfile.ZipInfo("a/entry.txt", date_time=time.localtime()[:6]), sys.argv[2])' "$jar.$$" "$content" || return 1
+  if [ "$2" = plain ]; then mv -f "$jar.$$" "$jar"; else jar_publish "$jar.$$" "$jar"; fi
+  echo "end $1 $(date +%s%N)" >> "$TMPDIR/builds"
+  echo "$jar"
+}
+jar_of_unlocked() { case $1 in plant | plant-b) plant_build "$1" publish ;; plant-plain) plant_build plant-plain plain ;; *) echo "unknown jar $1" >&2; exit 2 ;; esac; }
+case $3 in
+  locked) : > "$TMPDIR/asking.$$"; jar_of "${4:-plant}" ;;
+  unlocked) jar_of_unlocked plant ;;
+  plain) jar_of_unlocked plant-plain ;;
+  strict) set -e; jar_of plant; echo "strict exit 0" ;;
+esac
+EOF
+entry() { python3 -c 'import sys, zipfile; print(zipfile.ZipFile(sys.argv[1]).read("a/entry.txt").decode(), end="")' "$1" 2> /dev/null; }
+asked() { bash "$work/jars-plant.sh" "$jt" "$jt/tmp" "$@"; }
+builds() { grep -c '^start ' "$jt/tmp/builds" 2> /dev/null || echo 0; }
+# until <n> <what>: wait, ten seconds at most, until n askers have left their mark (asking) or n builds have started
+until_n() {
+  local _
+  for _ in $(seq 200); do
+    case $2 in asking) [ "$(find "$jt/tmp" -maxdepth 1 -name 'asking.*' | wc -l)" -ge "$1" ] && return 0 ;; started) [ "$(builds)" -ge "$1" ] && return 0 ;; esac
+    sleep 0.05
+  done
+  return 1
+}
+: > "$work/jars-once.log"
+fresh_scratch() { rm -rf "${jt:?}/tmp" && mkdir -p "$jt/tmp"; }
+# eight at once
+fresh_scratch
+for i in 1 2 3 4 5 6 7 8; do JARS_PLANT_WAIT=$jt/tmp/go asked locked > "$jt/tmp/out.$i" 2>&1 & done
+until_n 8 asking
+sleep 1  # from an asker's mark to its first look at the jar's stamp: one statement
+touch "$jt/tmp/go"
+wait
+paths=$(cat "$jt"/tmp/out.* | sort -u | wc -l)
+jar=$(head -1 "$jt/tmp/out.1")
+[ "$paths" = 1 ] && [ "$(builds)" = 1 ] && [ "$(entry "$jar")" = first ] || echo "eight at once: $paths paths, $(builds) builds, entry '$(entry "$jar")'" >> "$work/jars-once.log"
+# two names at once, side by side
+fresh_scratch
+JARS_PLANT_WAIT=$jt/tmp/go asked locked plant > /dev/null 2>&1 &
+JARS_PLANT_WAIT=$jt/tmp/go asked locked plant-b > /dev/null 2>&1 &
+until_n 2 started
+touch "$jt/tmp/go"
+wait
+[ "$(builds)" = 2 ] && [ "$(head -2 "$jt/tmp/builds" | grep -c '^start ')" = 2 ] ||
+  echo "two names at once: $(builds) builds, not side by side: $(cut -d' ' -f1,2 "$jt/tmp/builds" | tr '\n' ',')" >> "$work/jars-once.log"
+# the input changed, the jar asked again
+printf 'second\n' > "$jt/tests/support/plant-input.txt"
+jar=$(asked locked)
+[ "$(entry "$jar")" = second ] || echo "the input changed: the jar holds '$(entry "$jar")'" >> "$work/jars-once.log"
+# race <what> [env...]: a build that read the old input, the input changed before it publishes (the same size, its time
+# set back), a worker waiting for it: the waiter builds anew and is handed the new input's jar
+race() {
+  local what=$1 holder waiter
+  shift
+  fresh_scratch
+  printf 'old\n' > "$jt/tests/support/plant-input.txt"
+  env "$@" JARS_PLANT_WAIT="$jt/tmp/release" bash "$work/jars-plant.sh" "$jt" "$jt/tmp" locked > "$jt/tmp/holder" 2>&1 &
+  holder=$!
+  for _ in $(seq 200); do [ -e "$jt/tmp/read" ] && break; sleep 0.05; done
+  touch -r "$jt/tests/support/plant-input.txt" "$jt/tmp/when"
+  printf 'new\n' > "$jt/tests/support/plant-input.txt"
+  touch -r "$jt/tmp/when" "$jt/tests/support/plant-input.txt"
+  env "$@" bash "$work/jars-plant.sh" "$jt" "$jt/tmp" locked > "$jt/tmp/waiter" 2>&1 &
+  waiter=$!
+  until_n 2 asking
+  sleep 1
+  touch "$jt/tmp/release"
+  wait "$holder" "$waiter"
+  [ "$(entry "$(cat "$jt/tmp/waiter")")" = new ] && [ "$(builds)" = 2 ] ||
+    echo "the input changed under a build ($what): the waiter's jar holds '$(entry "$(cat "$jt/tmp/waiter")")', $(builds) builds" >> "$work/jars-once.log"
+}
+race "asked from the tree"
+mkdir -p "$jt/elsewhere"
+race "asked from a directory holding none of the inputs" JARS_PLANT_FROM="$jt/elsewhere" JARS_PLANT_INPUT="$jt/tests/support/plant-input.txt"
+# a build that fails
+fresh_scratch
+JARS_PLANT_FAIL=1 asked locked > "$jt/tmp/failed" 2>&1
+failed_code=$?
+jar=$(asked locked)
+[ "$failed_code" != 0 ] && [ ! -s "$jt/tmp/failed" ] && [ "$(entry "$jar")" = new ] && [ "$(builds)" = 2 ] ||
+  echo "a failed build: exit $failed_code, it printed '$(cat "$jt/tmp/failed")'; then $(builds) builds, the entry '$(entry "$jar")'" >> "$work/jars-once.log"
+# a cold ask under set -e
+fresh_scratch
+out=$(asked strict 2>&1)
+[[ "$out" == *"strict exit 0"* ]] || echo "a cold ask under set -e: $out" >> "$work/jars-once.log"
+# the controls: unlocked, eight builds; a plain build's bytes move with its time, a published one's do not
+fresh_scratch
+for i in 1 2 3 4 5 6 7 8; do asked unlocked > /dev/null 2>&1 & done
+wait
+[ "$(builds)" = 8 ] || echo "unlocked, eight at once: $(builds) builds, not 8" >> "$work/jars-once.log"
+fresh_scratch
+jar=$(asked locked) && d1=$(sha256sum < "$jar" | cut -c1-64)
+sleep 1
+jar=$(asked locked) && d2=$(sha256sum < "$jar" | cut -c1-64)
+p1=$(asked plain) && e1=$(sha256sum < "$p1" | cut -c1-64)
+sleep 2
+p2=$(asked plain) && e2=$(sha256sum < "$p2" | cut -c1-64)
+[ -n "$d1" ] && [ "$d1" = "$d2" ] && [ -n "$e1" ] && [ "$e1" != "$e2" ] ||
+  echo "the bytes: published $d1 then $d2, plain $e1 then $e2" >> "$work/jars-once.log"
+check "jars: one build for eight askers, two names side by side, a changed input rebuilt, no waiter handed a jar of older inputs (inputs found or none), a failed build handed on to none, a cold ask under set -e, the same bytes rebuilt; unlocked eight builds" "$work/jars-once.log" \
+  eval '[ ! -s "$work/jars-once.log" ]'
+# The fingerprint reads what the builders read: every path under tests/ or src/ that a code line of jars.sh names
+# lies in one of its jar_input_paths; a copy of jars.sh with a builder line reading a path outside them (planted)
+# reports that path and no other.
+uncovered() {  # uncovered <jars.sh>: the paths under tests/ or src/ its code lines name that none of its jar_input_paths holds
+  local roots p r
+  roots=$(cd "$work" && TMPDIR=$work bash -c '. "$1" > /dev/null 2>&1 && printf "%s\n" $jar_input_paths' _ "$1") || return 1
+  [ -n "$roots" ] || { echo "(no jar_input_paths)"; return; }
+  grep -vE '^[[:space:]]*#' "$1" | grep -oE "(^|[[:space:]\"'(=])(tests|src)/[A-Za-z0-9_.\$/-]+" | sed -E "s|^[[:space:]\"'(=]||" | LC_ALL=C sort -u |
+    while read -r p; do
+      for r in $roots; do case $p in "$r" | "$r"/*) continue 2 ;; esac; done
+      echo "$p"
+    done
+}
+cp tests/support/jars.sh "$work/jars-planted.sh" && printf 'planted_reader() { cat tests/planted/input.txt src/planted.rs; }\n' >> "$work/jars-planted.sh"
+# and what a tool writes beside a source (a directory the .gitignore names: .scala-build, __pycache__) leaves the
+# fingerprint as it was, where a source added moves it (on the plant's tree, the tree's .gitignore copied in)
+fingerprint() { (cd "$jt" && bash -c '. tests/support/jars.sh > /dev/null 2>&1 && jar_inputs'); }
+cp .gitignore "$jt/.gitignore"
+f0=$(fingerprint)
+mkdir -p "$jt/tests/support/lib/.scala-build/x" "$jt/tests/support/__pycache__" && printf 'out\n' > "$jt/tests/support/lib/.scala-build/x/A.class" &&
+  printf 'out\n' > "$jt/tests/support/__pycache__/m.pyc"
+f1=$(fingerprint)
+printf 'edited\n' > "$jt/tests/support/lib/Source.scala"
+f2=$(fingerprint)
+{
+  [ -n "$f0" ] && [ "$f0" = "$f1" ] && [ "$f1" != "$f2" ] || echo "the fingerprint: $f0, with tools' outputs $f1, a source added $f2"
+  got=$(uncovered "$PWD/tests/support/jars.sh")
+  [ -z "$got" ] || echo "paths the builders read that the fingerprint does not: $(echo "$got" | tr '\n' ' ')"
+  got=$(uncovered "$work/jars-planted.sh" | tr '\n' ' ')
+  [ "$got" = "src/planted.rs tests/planted/input.txt " ] || echo "the planted copy: '$got', not its two planted paths"
+} > "$work/jars-inputs.log" 2>&1
+check "jars: the inputs' fingerprint reads every path under tests/ or src/ that the builders name (a planted path outside it reported), not a tool's outputs beside them" "$work/jars-inputs.log" eval '[ ! -s "$work/jars-inputs.log" ]'
+# A real jar the same bytes wherever it is built: reflect-lib (tests/support/reflect_lib.scala for Scala.js, whose IR
+# records its sources by URI) built in two scratch directories of their own, one digest, its entries whole.
+: > "$work/jars-real.log"
+command -v scala-cli > /dev/null 2>&1 || echo "scala-cli is not on PATH: reflect-lib cannot be built" >> "$work/jars-real.log"
+for k in 1 2; do
+  mkdir -p "$work/jars-real/t$k"
+  (TMPDIR=$work/jars-real/t$k timeout 400 bash -c '. tests/support/jars.sh && jar_of reflect-lib') > "$work/jars-real/p$k" 2>&1
+done
+r1=$(head -1 "$work/jars-real/p1") r2=$(head -1 "$work/jars-real/p2")
+for k in 1 2; do
+  [ -f "$(head -1 "$work/jars-real/p$k")" ] || echo "reflect-lib could not be built (scratch $k): $(tail -3 "$work/jars-real/p$k" | tr '\n' ' ')" >> "$work/jars-real.log"
+done
+n1=$(python3 -c 'import sys, zipfile; print(sum(1 for n in zipfile.ZipFile(sys.argv[1]).namelist() if n.endswith(".sjsir")))' "$r1" 2> /dev/null)
+[ -f "$r1" ] && [ -f "$r2" ] && [ "$r1" != "$r2" ] && [ "$(sha256sum < "$r1")" = "$(sha256sum < "$r2")" ] && [ "${n1:-0}" -gt 0 ] ||
+  echo "reflect-lib built twice: '$r1' and '$r2', $n1 IR files, digests $(sha256sum < "$r1" 2> /dev/null | cut -c1-16) and $(sha256sum < "$r2" 2> /dev/null | cut -c1-16)" >> "$work/jars-real.log"
+check "jars: the real Scala.js jar reflect-lib built in two scratch directories is the same bytes" "$work/jars-real.log" eval '[ ! -s "$work/jars-real.log" ]'
 
 # The gate's want-of rule: what is skipped by design passes, what is skipped for want of something fails.
 : > "$work/skips.log"
