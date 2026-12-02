@@ -10,6 +10,8 @@
 #   overerrors  tests/modules.sh over givenrankambiguous with a teq whose build of module b over scalac's module a
 #            prints that case's over-scalac-errors.txt (the case passes) and one that prints another refusal (the case
 #            fails, the check's difference printed), whether tests/pending/modules.txt lists the case or not.
+#   operands tests/java-reader.sh's --sample with no value, with an option for its value, or 0: refused at once with
+#            exit 2 and its words, each under a bound, so that a run that waits on the operand fails here.
 #   parts    tests/tasty-exec.scala over six programs of its closure with a java whose first part of the
 #            regenerations is killed at once: the suite fails, naming the part, its status and its stderr, and keeps
 #            its work directory.
@@ -242,6 +244,13 @@ source <(sed -n '/^skips=/,/^lacking()/p' tests/gate.sh)
 
 if piece_has early; then
 piece_ran early
+# An option's missing value is refused before anything runs: a shift past it looped, so each run is bounded.
+for a in "--sample" "--sample --allow-missing" "--sample 0"; do
+  timeout 20 tests/java-reader.sh $a > "$work/operand.log" 2>&1
+  code=$?
+  check "operands: java-reader.sh $a refused at once (exit 2)" "$work/operand.log" \
+    eval '[ $code = 2 ] && grep -q "^java-reader: --sample needs a positive count" "$work/operand.log"'
+done
 # The module oracle: a negative check passes on scalac's refusal alone.
 stand_in "$work/timeout" 'echo "stand-in: the oracle ran out of time" >&2; exit 124'
 stand_in "$work/killed" 'kill -9 $$'

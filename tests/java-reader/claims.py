@@ -5,6 +5,8 @@ scalac's output, else against scala-library alone), then by the two binaries: `c
 over the .java against the build, `java Main`. -> <out>/claims.tsv, a line per program: scalac's, javac's, the
 binary's and the base's; and the count of programs whose verdict (built, or refused) is scalac's on each binary."""
 import glob, os, shutil, subprocess, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'support'))
+import jvm  # noqa: E402
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'claims')
 OUT = sys.argv[3]
 M2 = os.path.expanduser('~/.cache/coursier/v1/https/repo1.maven.org/maven2/')
@@ -33,13 +35,13 @@ for name in sorted(os.listdir(SRC)):
     java = [s for s in srcs if s.endswith('.java')]
     w = os.path.join(OUT, 'w', name); shutil.rmtree(w, ignore_errors=True); os.makedirs(w)
     sd = os.path.join(w, 'scalac'); os.makedirs(sd)
-    e, t = run(['java', '-XX:-UsePerfData', '-Xmx1g', '-cp', SC, 'dotty.tools.dotc.Main', '-color:never', '-classpath', SL, '-d', sd] + srcs)
+    e, t = run(jvm.java('-Xmx1g', '-cp', SC, 'dotty.tools.dotc.Main', '-color:never', '-classpath', SL, '-d', sd, *srcs))
     scalac = 'accepts' if e == 0 else f'refuses: {first(t, d)}'
     jd = os.path.join(w, 'javac'); os.makedirs(jd)
-    e2, t2 = run(['javac', '-J-XX:-UsePerfData', '-nowarn', '-cp', f'{sd}:{SL}', '-d', jd] + java)
+    e2, t2 = run(jvm.javac('-nowarn', '-cp', f'{sd}:{SL}', '-d', jd, *java))
     javac = 'accepts' if e2 == 0 else f'refuses: {first(t2, d)}'
     if e == 0 and e2 == 0:
-        e3, t3 = run(['java', '-XX:-UsePerfData', '-cp', f'{sd}:{jd}:{SL}', 'Main'], 60)
+        e3, t3 = run(jvm.java('-cp', f'{sd}:{jd}:{SL}', 'Main'), 60)
         scalac += f'; runs {e3}: {t3.splitlines()[0][:60] if t3 else ""}'
     row = [name, scalac, javac]
     for tag, b in HEADS:
@@ -47,10 +49,10 @@ for name in sorted(os.listdir(SRC)):
         e, t = run([b, 'compiler', 'build'] + srcs + ['--no-cache', '--std', 'scala-library', '--classpath', SL, '--target', 'jvm', '--all-mains', '-o', o])
         if e != 0:
             row.append(f'refuses: {first(t, d)}'); continue
-        e2, t2 = run(['javac', '-J-XX:-UsePerfData', '-nowarn', '-cp', f'{o}:{SL}', '-d', o] + java)
+        e2, t2 = run(jvm.javac('-nowarn', '-cp', f'{o}:{SL}', '-d', o, *java))
         if e2 != 0:
             row.append(f'builds; javac refuses: {first(t2, d)}'); continue
-        e3, t3 = run(['java', '-XX:-UsePerfData', '-cp', f'{o}:{SL}', 'Main'], 60)
+        e3, t3 = run(jvm.java('-cp', f'{o}:{SL}', 'Main'), 60)
         row.append(f'builds; runs {e3}: ' + ' | '.join(t3.splitlines()[:2])[:120])
     rows.append(row)
     shutil.rmtree(w, ignore_errors=True)

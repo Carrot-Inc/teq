@@ -8,12 +8,14 @@ decides for scalac. With --check it writes nothing. Under the table's own JDK (t
 this file, which --list writes on that JDK. A difference with no list, a stale list, or a list for a JDK with none
 apart fails."""
 import os, re, subprocess, sys, tempfile
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'support'))
+import jvm  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 OUT = os.path.join(ROOT, 'src', 'java', 'ident.rs')
 with tempfile.TemporaryDirectory() as d:
-    subprocess.run(['javac', '-d', d, os.path.join(HERE, 'Ident.java')], check=True)
-    lines = subprocess.run(['java', '-cp', d, 'Ident'], check=True, capture_output=True, text=True).stdout.splitlines()
+    subprocess.run(jvm.javac('-d', d, os.path.join(HERE, 'Ident.java')), check=True)
+    lines = subprocess.run(jvm.java('-cp', d, 'Ident'), check=True, capture_output=True, text=True).stdout.splitlines()
 version = lines[0].lstrip('# ').strip()
 ranges = {'start': [], 'part': []}
 for l in lines[1:]:

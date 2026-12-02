@@ -30,6 +30,8 @@ The whole run (the four corpora, six jobs) takes about ten minutes on a 16-core 
 import collections, concurrent.futures, hashlib, json, os, random, re, shutil, subprocess, sys, zipfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import classfile  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'support'))
+import jvm  # noqa: E402
 FLAGS = {'class': 0x0611, 'field': 0x001f, 'method': 0x049f}
 TEQ, OUT = sys.argv[1], sys.argv[2]
 JOBS = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].isdigit() else 6
@@ -354,8 +356,8 @@ def one_info(u):
                      env=dict(os.environ, TEQ_THREADS=THREADS))
     te = next((l for l in err.splitlines() if ': error: ' in l), '').replace(w + '/', '')
     sd = os.path.join(w, 'scalac'); os.makedirs(sd)
-    se, sso, serr = run(['java', '-XX:-UsePerfData', '-Xmx1g', '-cp', SC, 'dotty.tools.dotc.Main', '-color:never', '-classpath', SL, '-d', sd,
-                         os.path.join(w, rest), os.path.join(w, 'FenceMain.scala')], 300)
+    se, sso, serr = run(jvm.java('-Xmx1g', '-cp', SC, 'dotty.tools.dotc.Main', '-color:never', '-classpath', SL, '-d', sd,
+                         os.path.join(w, rest), os.path.join(w, 'FenceMain.scala')), 300)
     sx = next((l for l in (sso + serr).splitlines() if 'Error' in l or 'error' in l), '').replace(w + '/', '')
     if PLANT == 'info':
         e = 0 if e else 1  # the planted fault of this corpus: teq's outcome turned over
@@ -411,7 +413,7 @@ def one_dotty(u):
     # the oracle: javac alone, else scalac over the directory's sources (its .scala files at the tag) then javac
     jd = os.path.join(w, 'javac'); os.makedirs(jd)
     java = [os.path.join(sroot, s) for s in srcs]
-    je, _, jerr = run(['javac', '-J-XX:-UsePerfData', '-encoding', 'UTF-8', '-nowarn', '-cp', SL, '-d', jd] + java)
+    je, _, jerr = run(jvm.javac('-encoding', 'UTF-8', '-nowarn', '-cp', SL, '-d', jd, *java))
     how = 'javac'
     if je != 0:
         if ':' in ident:
@@ -421,8 +423,8 @@ def one_dotty(u):
         else:
             scala = [os.path.join(dp, f) for dp, _, fs in os.walk(root) for f in fs if f.endswith('.scala')] if os.path.isdir(root) else []
         sd = os.path.join(w, 'scalac'); os.makedirs(sd)
-        se, _, _ = run(['java', '-XX:-UsePerfData', '-Xmx1g', '-cp', SC, 'dotty.tools.dotc.Main', '-color:never', '-classpath', SL, '-d', sd] + scala + java, 600)
-        je, _, jerr = run(['javac', '-J-XX:-UsePerfData', '-encoding', 'UTF-8', '-nowarn', '-cp', f'{sd}:{SL}', '-d', jd] + java)
+        se, _, _ = run(jvm.java('-Xmx1g', '-cp', SC, 'dotty.tools.dotc.Main', '-color:never', '-classpath', SL, '-d', sd, *scala, *java), 600)
+        je, _, jerr = run(jvm.javac('-encoding', 'UTF-8', '-nowarn', '-cp', f'{sd}:{SL}', '-d', jd, *java))
         how = 'scalac+javac' if je == 0 else 'none'
     classes = {}
     for dp, _, fs in os.walk(jd):

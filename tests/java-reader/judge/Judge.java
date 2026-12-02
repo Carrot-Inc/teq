@@ -30,10 +30,13 @@ public class Judge {
         crash = t.getClass().getName();
       }
       if (r.hasErrors()) {
-        Diagnostic.Error e = r.allErrors().head();
+        // The reporter keeps its errors last first (Reporter.scala 115-122, 185: each one prepended): reversed, they
+        // stand in the order scalac reports them.
+        scala.collection.immutable.List<Diagnostic.Error> errs = r.allErrors().reverse();
+        Diagnostic.Error e = errs.head();
         String msg = e.message().split("\n", 2)[0].trim();
         StringBuilder all = new StringBuilder();
-        scala.collection.Iterator<Diagnostic.Error> it = r.allErrors().iterator();
+        scala.collection.Iterator<Diagnostic.Error> it = errs.iterator();
         while (it.hasNext()) {
           Diagnostic.Error x = it.next();
           if (all.length() > 0) all.append(',');

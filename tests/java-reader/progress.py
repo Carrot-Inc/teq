@@ -19,7 +19,11 @@ that reaches the class. A listed row the head does not build fails the run (the 
 file does not hold fails it too (judge.py writes it again).
 --sample N checks every N-th input (the gate's line); --extra DIR adds the .java files of DIR, each an input as it is
 and judged by nothing; --no-judge checks every input for its end alone (a corpus other than the tag's, which
-judged.tsv does not hold). -> <out>/progress.tsv, and a line of counts."""
+judged.tsv does not hold). Where judging, the corpus is checked first: a tag checkout at another commit, or another set
+of .java files under its tests/ than judged.tsv was judged for (corpus.py), is refused by what differs and nothing is
+checked; so are rows that are not the inputs generated now, each row against its input's bytes, before the sample is
+cut (a row of other bytes, a row with no input, an input with no row: corpus.binding_faults).
+-> <out>/progress.tsv, and a line of counts."""
 import concurrent.futures, glob, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus
@@ -27,23 +31,61 @@ import corpus
 args = sys.argv[1:]
 TEQ, OUT = args[0], args[1]
 def opt(name, default):
-    return args[args.index(name) + 1] if name in args else default
-SAMPLE, JOBS, EXTRA = int(opt('--sample', '1')), int(opt('--jobs', str(os.cpu_count() or 4))), opt('--extra', None)
+    """An option's value; a missing one is refused before anything runs (exit 2)."""
+    if name not in args:
+        return default
+    i = args.index(name) + 1
+    if i >= len(args) or args[i].startswith('--'):
+        sys.exit(f'progress: {name} needs a value')
+    return args[i]
+def count(name, default):
+    v = opt(name, default)
+    if not v.isdigit() or int(v) < 1:
+        sys.exit(f'progress: {name} needs a positive count, not {v!r}')
+    return int(v)
+SAMPLE, JOBS, EXTRA = count('--sample', '1'), count('--jobs', str(os.cpu_count() or 4)), opt('--extra', None)
 JUDGE = '--no-judge' not in args
 TAG = corpus.tag()
 SL = subprocess.run(['bash', '-c', '. tests/support/jars.sh; jar_of scala-library'], capture_output=True, text=True, cwd=corpus.ROOT).stdout.strip()
 files, inputs, broken = corpus.generated(TAG)
 if not files:
     sys.exit(f'progress: no .java file under {TAG}/tests (set SCALA3_TAG)')
+# The corpus judged.tsv was judged for (its commit and the set the sample is drawn from): another is refused by what
+# differs, before any input is checked, never judged and never a pass.
+corpus.self_test()
+judged = {}
+if JUDGE:
+    JUDGED_TEXT = open(os.path.join(corpus.HERE, 'judged.tsv'), encoding='utf-8').read()
+    LISTED_NAMES = [l for l in open(corpus.CORPUS, encoding='utf-8').read().splitlines() if l and not l.startswith('#')] if os.path.exists(corpus.CORPUS) else None
+    other = corpus.corpus_faults(JUDGED_TEXT, LISTED_NAMES, corpus.commit_of(TAG), corpus.drawn_from(TAG))
+    if other:
+        for f in other:
+            print(f'progress: REFUSED: {f}')
+        sys.exit(f'progress: {TAG} and judged-corpus.txt are not the corpus judged.tsv was judged for; nothing checked')
+    # Each row judges its input's bytes (corpus.binding_faults): every row against every input generated now, before
+    # the sample is cut; a row of other bytes, a row with no input or an input with no row is refused, nothing checked.
+    bound, apart = {}, []
+    for n, l in enumerate(JUDGED_TEXT.split('\n'), 1):
+        if not l or l.startswith('#'):
+            continue
+        f = l.split('\t')
+        if len(f) != 8:
+            apart.append(f'judged.tsv:{n}: {len(f)} fields, not 8')
+            continue
+        k, master, scalac, errors, listed, twin, matched, digest = f
+        if k in bound:
+            apart.append(f'{k}: a row twice')
+        judged[k] = (master, scalac, listed, twin)
+        bound[k] = digest
+    apart += corpus.binding_faults(bound, inputs)
+    if apart:
+        for f in apart[:20]:
+            print(f'progress: REFUSED: {f}')
+        sys.exit(f'progress: {len(apart)} rows of judged.tsv are not the inputs generated now (judge.py writes it again); nothing checked')
 if EXTRA:
     for f in sorted(glob.glob(os.path.join(EXTRA, '**', '*.java'), recursive=True)):
         inputs.append((f'extra:{os.path.relpath(f, EXTRA)}', os.path.basename(f), corpus.read(f)))
 inputs = inputs[::SAMPLE]
-judged = {}
-for l in open(os.path.join(corpus.HERE, 'judged.tsv'), encoding='utf-8'):
-    if not l.startswith('#'):
-        k, master, scalac, errors, listed, twin, matched = l.rstrip('\n').split('\t')
-        judged[k] = (master, scalac, listed, twin)
 
 LOCATED = re.compile(r'^\S+\.(java|scala):\d+:\d+: error', re.M)
 NOT_UTF8 = 'not UTF-8, refused naming the file'

@@ -3,7 +3,13 @@
 progress.py's inputs (corpus.py's), a line an input:
   key, master's verdict with the files named (`compiler check J.java Main.scala --target jvm`: builds, or refuses),
   scalac 3.8.4's over the same two files (accepts, `refuses: <line>:<column>: <its first error>`, or `crashes: <the
-  exception>`), scalac's errors (`<id>@<file>:<line>:<column>`, by commas), the listed class, and the reached twin.
+  exception>`), scalac's errors (`<id>@<file>:<line>:<column>`, by commas), the listed class, the reached twin, the
+  places it matched, and the input's digest (corpus.input_digest: the bytes the row judges).
+Every input gets each verdict or nothing is written: a Judge JVM that ends by other than 0, or leaves an input of its
+list without a line, names its list and the run stops (a JVM that could not start or died is no scalac crash), as does
+a teq binary whose --version is not teq's. Before the corpus, Judge runs over a planted source with two errors and is
+to give them first one first, the verdict naming the first (dotty's reporter keeps its errors last first), or nothing
+is written.
 A row the head builds and scalac refuses is listed where scalac's own errors say so, never by a file's name or a list:
   - "annotation names" or "unreached class's names": scalac's errors hold a MissingIdent (E006) or a NotAMember (E008),
     and EVERY error scalac gives stands in the Java source, at a place of one of these kinds: in an annotation ("annotation names":
@@ -24,10 +30,13 @@ the place, of an "annotation names" row to build; a "scalac crashes" row is to b
 refuses and scalac accepts is a turned row.
 Run it by hand when the inputs change (dotty's tag, corpus.py, tests/java-reader/broken): some five minutes on a
 16-core machine (one scalac JVM a job, judge/Judge.java). It needs javac, scala-library's and scalac 3.8.4's jars in
-the coursier cache, master's binary and the head's."""
+the coursier cache, master's binary and the head's. --jobs J bounds the scalac JVMs and the teq checks at once (half
+the CPUs by default)."""
 import concurrent.futures, os, re, shutil, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'support'))
+import jvm  # noqa: E402
 
 M2 = os.environ.get('COURSIER_CACHE', os.path.expanduser('~/.cache/coursier/v1')) + '/https/repo1.maven.org/maven2/'
 SL = M2 + 'org/scala-lang/scala-library/3.8.4/scala-library-3.8.4.jar'
@@ -165,15 +174,44 @@ def package_of(text):
     return m.group(1) if m else ''
 
 
+ORDER_SOURCE = 'public class J {\n  Missing1 a;\n\n  Missing2 b;\n}\n'
+
+
+def judge_order(work, classes):
+    """Judge over a planted source with two errors, at 2:2 and 4:2 (the column 0-based): its verdict is to name the
+    first and its errors to stand in that order. A fault's words, or None."""
+    d = os.path.join(work, 'order-plant')
+    os.makedirs(d)
+    corpus.write(os.path.join(d, 'J.java'), ORDER_SOURCE)
+    corpus.write(os.path.join(d, 'Main.scala'), corpus.MAIN)
+    lst = os.path.join(work, 'order-list')
+    open(lst, 'w').write(d + '\n')
+    r = subprocess.run(jvm.java('-Xmx1g', '-cp', SC + ':' + classes, 'Judge', SL, lst),
+                       capture_output=True, text=True, errors='replace', timeout=300)
+    v = r.stdout.strip().partition('\t')[2]
+    places = [x.partition('@')[2] for x in v.partition('\t')[2].split(',')]
+    if r.returncode != 0 or not v.startswith('refuses: 2:2: ') or places != ['J.java:2:2', 'J.java:4:2']:
+        return f'the planted two errors are not judged first one first (exit {r.returncode}: {v[:160]!r})'
+    return None
+
+
 def main():
     args = sys.argv[1:]
     master_teq, head_teq = os.path.abspath(args[0]), os.path.abspath(args[1])
-    jobs = int(args[args.index('--jobs') + 1]) if '--jobs' in args else max(1, (os.cpu_count() or 4) // 2)
+    jobs = max(1, (os.cpu_count() or 4) // 2)
+    if '--jobs' in args:
+        v = args[args.index('--jobs') + 1] if args.index('--jobs') + 1 < len(args) else ''
+        if not v.isdigit() or int(v) < 1:
+            sys.exit(f'judge: --jobs needs a positive count, not {v!r}')
+        jobs = int(v)
     files, inputs, broken = corpus.generated(corpus.tag())
     if not files:
         sys.exit(f'judge: no .java file under {corpus.tag()}/tests (set SCALA3_TAG)')
     version = subprocess.run([master_teq, '--version'], capture_output=True, text=True).stdout.strip()
     head_version = subprocess.run([head_teq, '--version'], capture_output=True, text=True).stdout.strip()
+    for b, v in ((master_teq, version), (head_teq, head_version)):
+        if not v.startswith('teq '):
+            sys.exit(f'judge: {b} --version says {v!r}, not teq\'s; nothing written')
     work = tempfile.mkdtemp(prefix='teq-java-judge.')
     try:
         dirs = {}
@@ -196,33 +234,46 @@ def main():
             r = subprocess.run([head_teq, 'compiler', 'check', w, '--target', 'jvm', '--classpath', SL, '--threads', '1'],
                                capture_output=True, timeout=60)
             return key, r.returncode == 0
-        with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 4) as ex:
+        with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
             masters = dict(ex.map(master, keys))
             builds = dict(ex.map(head, keys))
 
         classes = os.path.join(work, 'judge-classes')
-        subprocess.run(['javac', '-nowarn', '-cp', SC, '-d', classes, os.path.join(corpus.HERE, 'judge', 'Judge.java')], check=True)
+        subprocess.run(jvm.javac('-nowarn', '-cp', SC, '-d', classes, os.path.join(corpus.HERE, 'judge', 'Judge.java')), check=True)
+        order_fault = judge_order(work, classes)
+        if order_fault:
+            sys.exit(f'judge: {order_fault}; nothing written')
         chunks = [keys[i::jobs] for i in range(jobs)]
 
         def scalac(i):
             lst = os.path.join(work, f'list-{i}')
             open(lst, 'w').write(''.join(dirs[k][0] + '\n' for k in chunks[i]))
-            r = subprocess.run(['java', '-XX:-UsePerfData', '-Xmx1g', '-Xss512m', '-cp', SC + ':' + classes, 'Judge', SL, lst],
+            r = subprocess.run(jvm.java('-Xmx1g', '-Xss512m', '-cp', SC + ':' + classes, 'Judge', SL, lst),
                                capture_output=True, text=True, errors='replace')
             back = {}
             for l in r.stdout.splitlines():
                 d, _, v = l.partition('\t')
                 if v:
                     back[d] = v
-            return {k: back.get(dirs[k][0], 'crashes: no verdict (Judge ended early)') for k in chunks[i]}
-        scalacs = {}
+            missing = [k for k in chunks[i] if dirs[k][0] not in back]
+            if r.returncode != 0 or missing:
+                last = (r.stderr.strip().splitlines() or [''])[-1][:200]
+                return {}, f'list {i}: Judge ended by {r.returncode}, {len(missing)} of its {len(chunks[i])} inputs without a verdict ({last})'
+            return {k: back[dirs[k][0]] for k in chunks[i]}, None
+        scalacs, ended = {}, []
         with concurrent.futures.ThreadPoolExecutor(jobs) as ex:
-            for part in ex.map(scalac, range(jobs)):
+            for part, fault in ex.map(scalac, range(jobs)):
                 scalacs.update(part)
+                if fault:
+                    ended.append(fault)
+        if ended:
+            for f in ended:
+                print(f'judge: FAULT {f}')
+            sys.exit('judge: scalac gave no verdict for every input; nothing written')
 
         def javac(key):
             w, name = dirs[key]
-            r = subprocess.run(['javac', '-J-Xss512m', '-nowarn', '-proc:none', '-d', os.path.join(w, 'javac-out'), os.path.join(w, name)],
+            r = subprocess.run(jvm.javac('-J-Xss512m', '-nowarn', '-proc:none', '-d', os.path.join(w, 'javac-out'), os.path.join(w, name)),
                                capture_output=True, timeout=300)
             return 'javac accepts' if r.returncode == 0 else 'javac refuses'
         rows = []
@@ -237,12 +288,17 @@ def main():
                 # alone listed, scalac reading the source being wrong on it
                 if not tag and errors and all(os.path.basename(x.partition('@')[2].rsplit(':', 2)[0]) == name for x in errors.split(',')) and javac(key) == 'javac accepts':
                     tag = 'javac accepts'
-            rows.append((key, masters[key], verdict, errors, tag, twin, matched))
+            rows.append((key, masters[key], verdict, errors, tag, twin, matched, corpus.input_digest(text)))
     finally:
         shutil.rmtree(work, ignore_errors=True)
+    # The corpus the rows are judged for: the tag checkout's commit and the set its sample is drawn from (corpus.py).
+    names = corpus.drawn_from(corpus.tag())
+    with open(corpus.CORPUS, 'w', encoding='utf-8') as fh:
+        fh.write('# The .java files under the tag checkout\'s tests/ that judged.tsv\'s sample is drawn from (corpus.py).\n' + ''.join(n + '\n' for n in names))
     with open(os.path.join(corpus.HERE, 'judged.tsv'), 'w', encoding='utf-8') as fh:
         fh.write(f'# progress.py\'s inputs: key, master\'s verdict with the files named ({version}), scalac 3.8.4\'s, its errors, '
-                 f'the listed class, its reached twin and the places it matched (by {head_version}). Written by judge.py.\n')
+                 f'the listed class, its reached twin, the places it matched (by {head_version}) and the input\'s digest. Written by judge.py.\n')
+        fh.write(corpus.corpus_line(corpus.commit_of(corpus.tag()), names) + '\n')
         for r in rows:
             fh.write('\t'.join(r) + '\n')
     count = lambda pred: sum(1 for r in rows if pred(r))
