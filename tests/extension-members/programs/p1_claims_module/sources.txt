@@ -1,0 +1,3 @@
+p1/claims/module
+p2/claim-module/src
+p3/claim_module/src

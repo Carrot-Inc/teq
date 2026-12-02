@@ -1,0 +1,46 @@
+classfile_retained_inline	declares B.f(java.lang.String)	refused
+classfile_retained_inline_plain	declares B.f(java.lang.String)	wrong value declared
+diag_extension_over_normal	diagnostics	wrong value 1644ba7ee126
+diag_hidden_extension	diagnostics	wrong value 4f53cda18c2b
+diag_normal_over_extension	diagnostics	wrong value 1644ba7ee126
+diag_receiver_default	diagnostics	wrong value bf5da813073d
+mod_abstract_overload_across	sclib.interp	wrong value c42b4b6c1a7c
+mod_abstract_overload_across	sclib.js	wrong value c42b4b6c1a7c
+mod_abstract_overload_across	sclib.jvm	right
+mod_abstract_overload_across	teqlib.interp	wrong value c42b4b6c1a7c
+mod_abstract_overload_across	teqlib.js	wrong value c42b4b6c1a7c
+mod_abstract_overload_across	teqlib.jvm	right
+mod_abstract_overload_across	teqlib.scalac	right
+mod_override_across	sclib.interp	wrong value b6dcea04d898
+mod_override_across	sclib.js	right
+mod_override_across	sclib.jvm	right
+mod_override_across	teqlib.interp	wrong value b6dcea04d898
+mod_override_across	teqlib.js	right
+mod_override_across	teqlib.jvm	right
+mod_override_across	teqlib.scalac	right
+sjs_constant_getter_over_method	js-dev	right
+sjs_constant_getter_over_method	js-release	right
+sjs_export_all_two_clauses	js-dev	refused
+sjs_export_all_two_clauses	js-release	refused
+sjs_export_extension	js-dev	right
+sjs_export_extension	js-release	right
+sjs_export_name_over_base_method	js-dev	wrong value c35b5b5b011b
+sjs_export_name_over_base_method	js-release	wrong value c35b5b5b011b
+sjs_export_ordinary_two_clauses	js-dev	wrong value 819738269f2d
+sjs_export_ordinary_two_clauses	js-release	wrong value 819738269f2d
+sjs_export_overload_pair	js-dev	wrong value 30dba563265a
+sjs_export_overload_pair	js-release	wrong value 30dba563265a
+sjs_export_overload_pair_plain	js-dev	right
+sjs_export_overload_pair_plain	js-release	right
+sjs_export_override_in_subclass	js-dev	wrong value 819738269f2d
+sjs_export_override_in_subclass	js-release	wrong value 819738269f2d
+sjs_export_public_name	js-dev	wrong value 976a77bf7756
+sjs_export_public_name	js-release	wrong value 976a77bf7756
+sjs_export_val_over_method	js-dev	wrong value 819738269f2d
+sjs_export_val_over_method	js-release	wrong value 819738269f2d
+sjs_export_var_over_method	js-dev	wrong value 819738269f2d
+sjs_export_var_over_method	js-release	wrong value 819738269f2d
+sjs_js_class_override	js-dev	right
+sjs_js_class_override	js-release	right
+watch_export_added	session-vs-fresh	right
+watch_export_removed	session-vs-fresh	right

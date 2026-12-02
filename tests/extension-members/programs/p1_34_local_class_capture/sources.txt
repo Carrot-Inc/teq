@@ -1,0 +1,1 @@
+p1/programs/34_local_class_capture

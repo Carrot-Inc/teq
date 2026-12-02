@@ -1,0 +1,1 @@
+design/own/36_mixin_ordinary

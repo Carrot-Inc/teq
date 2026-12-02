@@ -1,0 +1,1 @@
+design/own/45_inline_factory

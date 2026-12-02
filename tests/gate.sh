@@ -295,6 +295,9 @@ machine=(
   "gate-scripts ./tests/gate-scripts.sh"
 )
 # excluded: prop  outside the gate, as tests/all.sh says (its crates are fetched apart); the GitHub gate runs it
+# excluded: extension-members  its run (the cells' scalac batch, three legs, the twins, Scala.js's export cells) takes about
+#   ten minutes on an eight, past what one gate line may take; a part that turns its cells runs it in its lists, and a line
+#   comes when its seconds fit
 # The suites the machines run as pieces (tests/support/pieces.sh), `<suite>:<n>`: each piece is a line of the plan
 # of its own, `<suite>.<k>/<n>`, the suite's command with `--piece <k>/<n>`, dealt by its own time in
 # tests/gate-times.txt (else the suite's divided by n, else 120), and the suite's row of the table merges the pieces'

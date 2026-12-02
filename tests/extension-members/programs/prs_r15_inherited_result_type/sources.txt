@@ -1,0 +1,1 @@
+prs/r15_inherited_result_type

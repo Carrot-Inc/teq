@@ -1,0 +1,1187 @@
+design_own_01_direct	interp	right
+design_own_01_direct	js	right
+design_own_01_direct	jvm	right
+design_own_01_direct	twin_js	right
+design_own_01_direct	twin_jvm	right
+design_own_02_given	interp	wrong value b6dcea04d898
+design_own_02_given	js	right
+design_own_02_given	jvm	right
+design_own_02_given	twin_js	wrong value b6dcea04d898
+design_own_02_given	twin_jvm	wrong value b6dcea04d898
+design_own_03_context_bound	interp	wrong value b6dcea04d898
+design_own_03_context_bound	js	right
+design_own_03_context_bound	jvm	right
+design_own_03_context_bound	twin_js	wrong value b6dcea04d898
+design_own_03_context_bound	twin_jvm	wrong value b6dcea04d898
+design_own_04_bounds	interp	right
+design_own_04_bounds	js	wrong value 98c3512a5ac3
+design_own_04_bounds	jvm	wrong value 819738269f2d
+design_own_04_bounds	twin_js	right
+design_own_04_bounds	twin_jvm	right
+design_own_05_plain_overload	interp	refused
+design_own_05_plain_overload	js	refused
+design_own_05_plain_overload	jvm	refused
+design_own_05_plain_overload	twin_js	refused
+design_own_05_plain_overload	twin_jvm	refused
+design_own_06_val_overload	interp	refused
+design_own_06_val_overload	js	refused
+design_own_06_val_overload	jvm	refused
+design_own_06_val_overload	twin_js	refused
+design_own_06_val_overload	twin_jvm	refused
+design_own_07_inline_trait	interp	right
+design_own_07_inline_trait	js	right
+design_own_07_inline_trait	jvm	right
+design_own_07_inline_trait	twin_js	right
+design_own_07_inline_trait	twin_jvm	right
+design_own_08_enum	interp	right
+design_own_08_enum	js	right
+design_own_08_enum	jvm	right
+design_own_08_enum	twin_js	right
+design_own_08_enum	twin_jvm	right
+design_own_09_object	interp	right
+design_own_09_object	js	right
+design_own_09_object	jvm	right
+design_own_09_object	twin_js	right
+design_own_09_object	twin_jvm	right
+design_own_10_nested	interp	right
+design_own_10_nested	js	right
+design_own_10_nested	jvm	right
+design_own_10_nested	twin_js	right
+design_own_10_nested	twin_jvm	right
+design_own_11_local	interp	right
+design_own_11_local	js	right
+design_own_11_local	jvm	right
+design_own_11_local	twin_js	right
+design_own_11_local	twin_jvm	right
+design_own_12_opaque	interp	right
+design_own_12_opaque	js	right
+design_own_12_opaque	jvm	right
+design_own_12_opaque	twin_js	right
+design_own_12_opaque	twin_jvm	right
+design_own_13_value_receiver	interp	right
+design_own_13_value_receiver	js	right
+design_own_13_value_receiver	jvm	right
+design_own_13_value_receiver	twin_js	right
+design_own_13_value_receiver	twin_jvm	right
+design_own_14_right_assoc	interp	refused as scalac
+design_own_14_right_assoc	js	refused as scalac
+design_own_14_right_assoc	jvm	refused as scalac
+design_own_15_defaults	interp	refused
+design_own_15_defaults	js	refused
+design_own_15_defaults	jvm	refused
+design_own_15_defaults	twin_js	refused
+design_own_15_defaults	twin_jvm	refused
+design_own_16_super	interp	refused
+design_own_16_super	js	refused
+design_own_16_super	jvm	refused
+design_own_16_super	twin_js	refused
+design_own_16_super	twin_jvm	refused
+design_own_17_anon	interp	right
+design_own_17_anon	js	right
+design_own_17_anon	jvm	right
+design_own_17_anon	twin_js	right
+design_own_17_anon	twin_jvm	right
+design_own_18_sam	interp	refused
+design_own_18_sam	js	refused
+design_own_18_sam	jvm	refused
+design_own_18_sam	twin_js	refused
+design_own_18_sam	twin_jvm	refused
+design_own_19_export	interp	right
+design_own_19_export	js	right
+design_own_19_export	jvm	right
+design_own_19_export	twin_js	right
+design_own_19_export	twin_jvm	right
+design_own_20_unapply	interp	refused
+design_own_20_unapply	js	refused
+design_own_20_unapply	jvm	refused
+design_own_20_unapply	twin_js	refused
+design_own_20_unapply	twin_jvm	refused
+design_own_21_apply	interp	right
+design_own_21_apply	js	right
+design_own_21_apply	jvm	right
+design_own_21_apply	twin_js	right
+design_own_21_apply	twin_jvm	right
+design_own_22_structural	interp	refused
+design_own_22_structural	js	refused
+design_own_22_structural	jvm	refused
+design_own_22_structural	twin_js	refused
+design_own_22_structural	twin_jvm	refused
+design_own_23_byname_this	interp	right
+design_own_23_byname_this	js	right
+design_own_23_byname_this	jvm	right
+design_own_23_byname_this	twin_js	right
+design_own_23_byname_this	twin_jvm	right
+design_own_24_missing_abstract	interp	refused as scalac
+design_own_24_missing_abstract	js	refused as scalac
+design_own_24_missing_abstract	jvm	refused as scalac
+design_own_25_plain_impl	interp	refused as scalac
+design_own_25_plain_impl	js	refused as scalac
+design_own_25_plain_impl	jvm	refused as scalac
+design_own_26_ext_impl	interp	refused as scalac
+design_own_26_ext_impl	js	refused as scalac
+design_own_26_ext_impl	jvm	refused as scalac
+design_own_27_plain_plain	interp	right
+design_own_27_plain_plain	js	right
+design_own_27_plain_plain	jvm	right
+design_own_27_plain_plain	twin_js	right
+design_own_27_plain_plain	twin_jvm	right
+design_own_28_given_search	interp	right
+design_own_28_given_search	js	right
+design_own_28_given_search	jvm	right
+design_own_28_given_search	twin_js	right
+design_own_28_given_search	twin_jvm	right
+design_own_29_alias	interp	wrong value b6dcea04d898
+design_own_29_alias	js	right
+design_own_29_alias	jvm	right
+design_own_29_alias	twin_js	wrong value b6dcea04d898
+design_own_29_alias	twin_jvm	wrong value b6dcea04d898
+design_own_30_derives	interp	refused as scalac
+design_own_30_derives	js	refused as scalac
+design_own_30_derives	jvm	refused as scalac
+design_own_31_equal_erasure	interp	wrong acceptance
+design_own_31_equal_erasure	js	wrong acceptance
+design_own_31_equal_erasure	jvm	wrong acceptance
+design_own_32_abstract_ext_ext	interp	right
+design_own_32_abstract_ext_ext	js	right
+design_own_32_abstract_ext_ext	jvm	right
+design_own_32_abstract_ext_ext	twin_js	right
+design_own_32_abstract_ext_ext	twin_jvm	right
+design_own_33_inline_neighbor	interp	right
+design_own_33_inline_neighbor	js	right
+design_own_33_inline_neighbor	jvm	right
+design_own_33_inline_neighbor	twin_js	right
+design_own_33_inline_neighbor	twin_jvm	right
+design_own_34_export_default	interp	right
+design_own_34_export_default	js	right
+design_own_34_export_default	jvm	right
+design_own_34_export_default	twin_js	right
+design_own_34_export_default	twin_jvm	right
+design_own_35_null_ordinary	interp	right
+design_own_35_null_ordinary	js	wrong value 819738269f2d
+design_own_35_null_ordinary	jvm	wrong value 819738269f2d
+design_own_35_null_ordinary	twin_js	right
+design_own_35_null_ordinary	twin_jvm	right
+design_own_36_mixin_ordinary	interp	right
+design_own_36_mixin_ordinary	js	right
+design_own_36_mixin_ordinary	jvm	right
+design_own_36_mixin_ordinary	twin_js	wrong value 98c3512a5ac3
+design_own_36_mixin_ordinary	twin_jvm	wrong value 98c3512a5ac3
+design_own_37_right_assoc_valid	interp	wrong value 0be14494bf69
+design_own_37_right_assoc_valid	js	right
+design_own_37_right_assoc_valid	jvm	right
+design_own_37_right_assoc_valid	twin_js	wrong value 0be14494bf69
+design_own_37_right_assoc_valid	twin_jvm	wrong value 0be14494bf69
+design_own_38_right_assoc_collision	interp	wrong acceptance
+design_own_38_right_assoc_collision	js	wrong acceptance
+design_own_38_right_assoc_collision	jvm	wrong acceptance
+design_own_39_census_inherit	interp	right
+design_own_39_census_inherit	js	wrong value 98c3512a5ac3
+design_own_39_census_inherit	jvm	right
+design_own_39_census_inherit	twin_js	right
+design_own_39_census_inherit	twin_jvm	right
+design_own_40_same_owner_collision	interp	wrong acceptance
+design_own_40_same_owner_collision	js	wrong acceptance
+design_own_40_same_owner_collision	jvm	wrong acceptance
+design_own_41_eta_member	interp	right
+design_own_41_eta_member	js	right
+design_own_41_eta_member	jvm	right
+design_own_41_eta_member	twin_js	right
+design_own_41_eta_member	twin_jvm	right
+design_own_42_macro_reflection	interp	wrong value 1b6c1d0fb801
+design_own_42_macro_reflection	js	wrong value 1b6c1d0fb801
+design_own_42_macro_reflection	jvm	wrong value 1b6c1d0fb801
+design_own_43_dependent_receiver	interp	right
+design_own_43_dependent_receiver	js	right
+design_own_43_dependent_receiver	jvm	right
+design_own_43_dependent_receiver	twin_js	right
+design_own_43_dependent_receiver	twin_jvm	right
+design_own_44_context_result	interp	right
+design_own_44_context_result	js	right
+design_own_44_context_result	jvm	right
+design_own_44_context_result	twin_js	right
+design_own_44_context_result	twin_jvm	right
+design_own_45_inline_factory	interp	wrong value b6dcea04d898
+design_own_45_inline_factory	js	right
+design_own_45_inline_factory	jvm	right
+design_own_45_inline_factory	twin_js	wrong value b6dcea04d898
+design_own_45_inline_factory	twin_jvm	wrong value b6dcea04d898
+design_own_46_receiver_default	interp	refused
+design_own_46_receiver_default	js	refused
+design_own_46_receiver_default	jvm	refused
+design_own_46_receiver_default	twin_js	refused
+design_own_46_receiver_default	twin_jvm	refused
+design_own_48_value_owner	interp	right
+design_own_48_value_owner	js	right
+design_own_48_value_owner	jvm	right
+design_own_48_value_owner	twin_js	right
+design_own_48_value_owner	twin_jvm	right
+design_own_49_hidden_warning	interp	right
+design_own_49_hidden_warning	js	right
+design_own_49_hidden_warning	jvm	right
+design_own_49_hidden_warning	twin_js	right
+design_own_49_hidden_warning	twin_jvm	right
+design_own_50_context_override	interp	refused as scalac
+design_own_50_context_override	js	refused as scalac
+design_own_50_context_override	jvm	refused as scalac
+design_own_51_pair_not_rank	interp	wrong value f13e1a2b3899
+design_own_51_pair_not_rank	js	wrong value f13e1a2b3899
+design_own_51_pair_not_rank	jvm	right
+design_own_51_pair_not_rank	twin_js	wrong value f13e1a2b3899
+design_own_51_pair_not_rank	twin_jvm	wrong value f13e1a2b3899
+design_own_52_derived_given	interp	refused
+design_own_52_derived_given	js	refused
+design_own_52_derived_given	jvm	refused
+design_own_52_derived_given	twin_js	refused
+design_own_52_derived_given	twin_jvm	refused
+design_own_53_inline_plain_control	interp	right
+design_own_53_inline_plain_control	js	right
+design_own_53_inline_plain_control	jvm	right
+design_own_53_inline_plain_control	twin_js	right
+design_own_53_inline_plain_control	twin_jvm	right
+design_own_54_widened_bound	interp	refused
+design_own_54_widened_bound	js	refused
+design_own_54_widened_bound	jvm	refused
+design_own_54_widened_bound	twin_js	refused
+design_own_54_widened_bound	twin_jvm	refused
+design_own_55_using_override	interp	refused
+design_own_55_using_override	js	refused
+design_own_55_using_override	jvm	refused
+design_own_55_using_override	twin_js	refused
+design_own_55_using_override	twin_jvm	refused
+p1_01_abstract_overload	interp	wrong value c42b4b6c1a7c
+p1_01_abstract_overload	js	wrong value c42b4b6c1a7c
+p1_01_abstract_overload	jvm	right
+p1_01_abstract_overload	twin_js	wrong value c42b4b6c1a7c
+p1_01_abstract_overload	twin_jvm	wrong value c42b4b6c1a7c
+p1_02_reabstract	interp	wrong value 8a8cbded525e
+p1_02_reabstract	js	right
+p1_02_reabstract	jvm	right
+p1_02_reabstract	twin_js	wrong value 8a8cbded525e
+p1_02_reabstract	twin_jvm	wrong value 8a8cbded525e
+p1_03_abstract_plain_impl	interp	refused as scalac
+p1_03_abstract_plain_impl	js	refused as scalac
+p1_03_abstract_plain_impl	jvm	refused as scalac
+p1_04_abstract_ext_impl	interp	refused as scalac
+p1_04_abstract_ext_impl	js	refused as scalac
+p1_04_abstract_ext_impl	jvm	refused as scalac
+p1_05_receiver_overload	interp	right
+p1_05_receiver_overload	js	wrong value 1c84c8bc1925
+p1_05_receiver_overload	jvm	right
+p1_05_receiver_overload	twin_js	right
+p1_05_receiver_overload	twin_jvm	right
+p1_06_argument_overload	interp	right
+p1_06_argument_overload	js	wrong value 1c84c8bc1925
+p1_06_argument_overload	jvm	right
+p1_06_argument_overload	twin_js	right
+p1_06_argument_overload	twin_jvm	right
+p1_07_arity_overload	interp	right
+p1_07_arity_overload	js	wrong value 1c84c8bc1925
+p1_07_arity_overload	jvm	right
+p1_07_arity_overload	twin_js	right
+p1_07_arity_overload	twin_jvm	right
+p1_08_plain_name	interp	right
+p1_08_plain_name	js	wrong value 1c84c8bc1925
+p1_08_plain_name	jvm	right
+p1_08_plain_name	twin_js	right
+p1_08_plain_name	twin_jvm	right
+p1_09_val_name	interp	right
+p1_09_val_name	js	wrong value 819738269f2d
+p1_09_val_name	jvm	right
+p1_09_val_name	twin_js	right
+p1_09_val_name	twin_jvm	right
+p1_10_function_val_name	interp	right
+p1_10_function_val_name	js	wrong value f3071504b466
+p1_10_function_val_name	jvm	right
+p1_10_function_val_name	twin_js	right
+p1_10_function_val_name	twin_jvm	right
+p1_11_object_name	interp	right
+p1_11_object_name	js	wrong value 819738269f2d
+p1_11_object_name	jvm	right
+p1_11_object_name	twin_js	right
+p1_11_object_name	twin_jvm	right
+p1_12_order_reverse	interp	wrong value a71bfb2f8020
+p1_12_order_reverse	js	wrong value ab4dabfc526b
+p1_12_order_reverse	jvm	right
+p1_12_order_reverse	twin_js	wrong value a71bfb2f8020
+p1_12_order_reverse	twin_jvm	wrong value a71bfb2f8020
+p1_13_partial_override	interp	wrong value a71bfb2f8020
+p1_13_partial_override	js	wrong value 8b94f64e0e63
+p1_13_partial_override	jvm	right
+p1_13_partial_override	twin_js	wrong value a71bfb2f8020
+p1_13_partial_override	twin_jvm	wrong value a71bfb2f8020
+p1_14_neighbor_plain_base	interp	refused
+p1_14_neighbor_plain_base	js	refused
+p1_14_neighbor_plain_base	jvm	refused
+p1_14_neighbor_plain_base	twin_js	refused
+p1_14_neighbor_plain_base	twin_jvm	refused
+p1_15_neighbor_plain_child	interp	wrong value b6dcea04d898
+p1_15_neighbor_plain_child	js	wrong value 1ee93585066e
+p1_15_neighbor_plain_child	jvm	right
+p1_15_neighbor_plain_child	twin_js	wrong value b6dcea04d898
+p1_15_neighbor_plain_child	twin_jvm	wrong value b6dcea04d898
+p1_16_targetname	interp	right
+p1_16_targetname	js	wrong value 1c84c8bc1925
+p1_16_targetname	jvm	right
+p1_16_targetname	twin_js	right
+p1_16_targetname	twin_jvm	right
+p1_17_targetname_sameowner	interp	right
+p1_17_targetname_sameowner	js	right
+p1_17_targetname_sameowner	jvm	right
+p1_17_targetname_sameowner	twin_js	right
+p1_17_targetname_sameowner	twin_jvm	right
+p1_18_scoped_private	interp	wrong value b6dcea04d898
+p1_18_scoped_private	js	right
+p1_18_scoped_private	jvm	right
+p1_18_scoped_private	twin_js	wrong value b6dcea04d898
+p1_18_scoped_private	twin_jvm	wrong value b6dcea04d898
+p1_19_private_neighbor	interp	right
+p1_19_private_neighbor	js	right
+p1_19_private_neighbor	jvm	wrong value bcb35dd8aa25
+p1_19_private_neighbor	twin_js	right
+p1_19_private_neighbor	twin_jvm	right
+p1_20_protected	interp	wrong value b6dcea04d898
+p1_20_protected	js	right
+p1_20_protected	jvm	right
+p1_20_protected	twin_js	wrong value b6dcea04d898
+p1_20_protected	twin_jvm	wrong value b6dcea04d898
+p1_21_export_rename	interp	wrong value b6dcea04d898
+p1_21_export_rename	js	right
+p1_21_export_rename	jvm	right
+p1_21_export_rename	twin_js	wrong value b6dcea04d898
+p1_21_export_rename	twin_jvm	wrong value b6dcea04d898
+p1_22_import_alias	interp	wrong value b6dcea04d898
+p1_22_import_alias	js	right
+p1_22_import_alias	jvm	right
+p1_22_import_alias	twin_js	wrong value b6dcea04d898
+p1_22_import_alias	twin_jvm	wrong value b6dcea04d898
+p1_23_eta	interp	wrong value b9e79bf77d5a
+p1_23_eta	js	right
+p1_23_eta	jvm	right
+p1_23_eta	twin_js	wrong value b9e79bf77d5a
+p1_23_eta	twin_jvm	wrong value b9e79bf77d5a
+p1_24_selftype	interp	refused
+p1_24_selftype	js	refused
+p1_24_selftype	jvm	refused
+p1_24_selftype	twin_js	refused
+p1_24_selftype	twin_jvm	refused
+p1_25_covariant_result	interp	wrong value 0715e4e0bae6
+p1_25_covariant_result	js	right
+p1_25_covariant_result	jvm	right
+p1_25_covariant_result	twin_js	wrong value 0715e4e0bae6
+p1_25_covariant_result	twin_jvm	wrong value 0715e4e0bae6
+p1_26_generic_alias	interp	wrong value b6dcea04d898
+p1_26_generic_alias	js	right
+p1_26_generic_alias	jvm	right
+p1_26_generic_alias	twin_js	wrong value b6dcea04d898
+p1_26_generic_alias	twin_jvm	wrong value b6dcea04d898
+p1_27_intersection	interp	wrong value b6dcea04d898
+p1_27_intersection	js	right
+p1_27_intersection	jvm	right
+p1_27_intersection	twin_js	wrong value b6dcea04d898
+p1_27_intersection	twin_jvm	wrong value b6dcea04d898
+p1_28_polymorphic_site	interp	wrong value efa82df26152
+p1_28_polymorphic_site	js	right
+p1_28_polymorphic_site	jvm	right
+p1_28_polymorphic_site	twin_js	wrong value efa82df26152
+p1_28_polymorphic_site	twin_jvm	wrong value efa82df26152
+p1_29_receiver_effect	interp	wrong value 39052f9939bf
+p1_29_receiver_effect	js	right
+p1_29_receiver_effect	jvm	right
+p1_29_receiver_effect	twin_js	wrong value 39052f9939bf
+p1_29_receiver_effect	twin_jvm	wrong value 39052f9939bf
+p1_30_varargs	interp	wrong value b6dcea04d898
+p1_30_varargs	js	right
+p1_30_varargs	jvm	right
+p1_30_varargs	twin_js	wrong value b6dcea04d898
+p1_30_varargs	twin_jvm	wrong value b6dcea04d898
+p1_31_byname_arg	interp	wrong value f3e22b39f0c2
+p1_31_byname_arg	js	right
+p1_31_byname_arg	jvm	right
+p1_31_byname_arg	twin_js	wrong value f3e22b39f0c2
+p1_31_byname_arg	twin_jvm	wrong value f3e22b39f0c2
+p1_32_null_owner	interp	right
+p1_32_null_owner	js	wrong value 819738269f2d
+p1_32_null_owner	jvm	wrong value 819738269f2d
+p1_32_null_owner	twin_js	right
+p1_32_null_owner	twin_jvm	right
+p1_33_mixin_overloads	interp	right
+p1_33_mixin_overloads	js	wrong value 98c3512a5ac3
+p1_33_mixin_overloads	jvm	wrong value 819738269f2d
+p1_33_mixin_overloads	twin_js	right
+p1_33_mixin_overloads	twin_jvm	right
+p1_34_local_class_capture	interp	wrong value b6dcea04d898
+p1_34_local_class_capture	js	right
+p1_34_local_class_capture	jvm	right
+p1_34_local_class_capture	twin_js	wrong value b6dcea04d898
+p1_34_local_class_capture	twin_jvm	wrong value b6dcea04d898
+p1_35_nested_object	interp	wrong value b6dcea04d898
+p1_35_nested_object	js	right
+p1_35_nested_object	jvm	right
+p1_35_nested_object	twin_js	wrong value b6dcea04d898
+p1_35_nested_object	twin_jvm	wrong value b6dcea04d898
+p1_36_opaque_receiver	interp	right
+p1_36_opaque_receiver	js	wrong value 1c84c8bc1925
+p1_36_opaque_receiver	jvm	right
+p1_36_opaque_receiver	twin_js	right
+p1_36_opaque_receiver	twin_jvm	right
+p1_37_nested_type_receiver	interp	right
+p1_37_nested_type_receiver	js	right
+p1_37_nested_type_receiver	jvm	right
+p1_37_nested_type_receiver	twin_js	right
+p1_37_nested_type_receiver	twin_jvm	right
+p1_38_overload_generic_bounds	interp	right
+p1_38_overload_generic_bounds	js	wrong value 1c84c8bc1925
+p1_38_overload_generic_bounds	jvm	wrong value 819738269f2d
+p1_38_overload_generic_bounds	twin_js	right
+p1_38_overload_generic_bounds	twin_jvm	right
+p1_39_plain_method_override	interp	refused as scalac
+p1_39_plain_method_override	js	refused as scalac
+p1_39_plain_method_override	jvm	refused as scalac
+p1_40_extension_method_override	interp	refused as scalac
+p1_40_extension_method_override	js	refused as scalac
+p1_40_extension_method_override	jvm	refused as scalac
+p1_41_inherited_default	interp	wrong value dae913359b2b
+p1_41_inherited_default	js	wrong value 1b6c1d0fb801
+p1_41_inherited_default	jvm	right
+p1_41_inherited_default	twin_js	wrong value dae913359b2b
+p1_41_inherited_default	twin_jvm	wrong value dae913359b2b
+p1_42_overloaded_default	interp	wrong acceptance
+p1_42_overloaded_default	js	wrong acceptance
+p1_42_overloaded_default	jvm	wrong acceptance
+p1_43_default_override	interp	wrong value dae913359b2b
+p1_43_default_override	js	right
+p1_43_default_override	jvm	right
+p1_43_default_override	twin_js	wrong value dae913359b2b
+p1_43_default_override	twin_jvm	wrong value dae913359b2b
+p1_44_stacked_overload	interp	refused
+p1_44_stacked_overload	js	refused
+p1_44_stacked_overload	jvm	refused
+p1_44_stacked_overload	twin_js	refused
+p1_44_stacked_overload	twin_jvm	refused
+p1_45_package_object	interp	right
+p1_45_package_object	js	right
+p1_45_package_object	jvm	right
+p1_45_package_object	twin_js	right
+p1_45_package_object	twin_jvm	right
+p1_46_companion	interp	right
+p1_46_companion	js	right
+p1_46_companion	jvm	right
+p1_46_companion	twin_js	right
+p1_46_companion	twin_jvm	right
+p1_47_inherited_final_overload	interp	right
+p1_47_inherited_final_overload	js	wrong value 1c84c8bc1925
+p1_47_inherited_final_overload	jvm	right
+p1_47_inherited_final_overload	twin_js	right
+p1_47_inherited_final_overload	twin_jvm	right
+p1_48_static_subclass	interp	refused
+p1_48_static_subclass	js	refused
+p1_48_static_subclass	jvm	refused
+p1_48_static_subclass	twin_js	refused
+p1_48_static_subclass	twin_jvm	refused
+p1_49_more_args	interp	right
+p1_49_more_args	js	wrong value 1b6c1d0fb801
+p1_49_more_args	jvm	right
+p1_49_more_args	twin_js	right
+p1_49_more_args	twin_jvm	right
+p1_50_nested_args	interp	right
+p1_50_nested_args	js	wrong value 1b6c1d0fb801
+p1_50_nested_args	jvm	right
+p1_50_nested_args	twin_js	right
+p1_50_nested_args	twin_jvm	right
+p1_51_accessor_function	interp	right
+p1_51_accessor_function	js	wrong value 819738269f2d
+p1_51_accessor_function	jvm	right
+p1_51_accessor_function	twin_js	right
+p1_51_accessor_function	twin_jvm	right
+p1_52_private_child	interp	right
+p1_52_private_child	js	wrong value 1c84c8bc1925
+p1_52_private_child	jvm	right
+p1_52_private_child	twin_js	right
+p1_52_private_child	twin_jvm	right
+p1_53_generic_overload	interp	right
+p1_53_generic_overload	js	wrong value 1c84c8bc1925
+p1_53_generic_overload	jvm	wrong value 819738269f2d
+p1_53_generic_overload	twin_js	right
+p1_53_generic_overload	twin_jvm	right
+p1_54_std_ordering	interp	wrong acceptance
+p1_54_std_ordering	js	wrong acceptance
+p1_54_std_ordering	jvm	refused as scalac
+p1_55_std_numeric	interp	wrong acceptance
+p1_55_std_numeric	js	wrong acceptance
+p1_55_std_numeric	jvm	refused as scalac
+p1_56_macro_overload	interp	right
+p1_56_macro_overload	js	right
+p1_56_macro_overload	jvm	right
+p1_57_macro_field	interp	right
+p1_57_macro_field	js	right
+p1_57_macro_field	jvm	right
+p1_58_macro_args	interp	right
+p1_58_macro_args	js	right
+p1_58_macro_args	jvm	right
+p1_59_default_samebody	interp	right
+p1_59_default_samebody	js	wrong value 1b6c1d0fb801
+p1_59_default_samebody	jvm	right
+p1_59_default_samebody	twin_js	right
+p1_59_default_samebody	twin_jvm	right
+p1_60_default_explicit_twin	interp	right
+p1_60_default_explicit_twin	js	right
+p1_60_default_explicit_twin	jvm	right
+p1_60_default_explicit_twin	twin_js	right
+p1_60_default_explicit_twin	twin_jvm	right
+p1_61_default_plain_twin	interp	right
+p1_61_default_plain_twin	js	right
+p1_61_default_plain_twin	jvm	right
+p1_61_default_plain_twin	twin_js	right
+p1_61_default_plain_twin	twin_jvm	right
+p1_62_default_inherited	interp	right
+p1_62_default_inherited	js	right
+p1_62_default_inherited	jvm	right
+p1_62_default_inherited	twin_js	right
+p1_62_default_inherited	twin_jvm	right
+p1_63_default_two_clauses	interp	right
+p1_63_default_two_clauses	js	wrong value 1b6c1d0fb801
+p1_63_default_two_clauses	jvm	right
+p1_63_default_two_clauses	twin_js	right
+p1_63_default_two_clauses	twin_jvm	right
+p1_64_default_sideeffect	interp	right
+p1_64_default_sideeffect	js	wrong value f833efa28291
+p1_64_default_sideeffect	jvm	right
+p1_64_default_sideeffect	twin_js	right
+p1_64_default_sideeffect	twin_jvm	right
+p1_65_macro_default	interp	right
+p1_65_macro_default	js	right
+p1_65_macro_default	jvm	right
+p1_claims_macro	interp	wrong value 8a8cbded525e
+p1_claims_macro	js	wrong value 8a8cbded525e
+p1_claims_macro	jvm	wrong value 8a8cbded525e
+p1_claims_module	interp	wrong value 8a8cbded525e
+p1_claims_module	js	right
+p1_claims_module	jvm	right
+p1_claims_plain	interp	wrong value 99e86df12041
+p1_claims_plain	js	right
+p1_claims_plain	jvm	right
+p1_claims_plain	twin_js	wrong value 99e86df12041
+p1_claims_plain	twin_jvm	wrong value 99e86df12041
+p2_p01_receiver_overload	interp	right
+p2_p01_receiver_overload	js	wrong value 1b6c1d0fb801
+p2_p01_receiver_overload	jvm	right
+p2_p01_receiver_overload	twin_js	right
+p2_p01_receiver_overload	twin_jvm	right
+p2_p02_arity_overload	interp	right
+p2_p02_arity_overload	js	wrong value a8af845f1158
+p2_p02_arity_overload	jvm	right
+p2_p02_arity_overload	twin_js	right
+p2_p02_arity_overload	twin_jvm	right
+p2_p03_ordinary_neighbor	interp	right
+p2_p03_ordinary_neighbor	js	wrong value 1c84c8bc1925
+p2_p03_ordinary_neighbor	jvm	right
+p2_p03_ordinary_neighbor	twin_js	right
+p2_p03_ordinary_neighbor	twin_jvm	right
+p2_p04_ordinary_overload_neighbor	interp	right
+p2_p04_ordinary_overload_neighbor	js	wrong value 1c84c8bc1925
+p2_p04_ordinary_overload_neighbor	jvm	right
+p2_p04_ordinary_overload_neighbor	twin_js	right
+p2_p04_ordinary_overload_neighbor	twin_jvm	right
+p2_p05_same_owner_overloads	interp	right
+p2_p05_same_owner_overloads	js	right
+p2_p05_same_owner_overloads	jvm	right
+p2_p05_same_owner_overloads	twin_js	right
+p2_p05_same_owner_overloads	twin_jvm	right
+p2_p06_reordered_overrides	interp	wrong value a71bfb2f8020
+p2_p06_reordered_overrides	js	wrong value 62ee3643bcb4
+p2_p06_reordered_overrides	jvm	right
+p2_p06_reordered_overrides	twin_js	wrong value a71bfb2f8020
+p2_p06_reordered_overrides	twin_jvm	wrong value a71bfb2f8020
+p2_p07_target_name	interp	wrong value 0c159b5e2abc
+p2_p07_target_name	js	wrong value 95f1b40aadff
+p2_p07_target_name	jvm	right
+p2_p07_target_name	twin_js	wrong value 0c159b5e2abc
+p2_p07_target_name	twin_jvm	wrong value 0c159b5e2abc
+p2_p08_private_unrelated_overload	interp	right
+p2_p08_private_unrelated_overload	js	wrong value 1c84c8bc1925
+p2_p08_private_unrelated_overload	jvm	right
+p2_p08_private_unrelated_overload	twin_js	right
+p2_p08_private_unrelated_overload	twin_jvm	right
+p2_p09_private_owner	interp	right
+p2_p09_private_owner	js	right
+p2_p09_private_owner	jvm	wrong value 1c84c8bc1925
+p2_p09_private_owner	twin_js	right
+p2_p09_private_owner	twin_jvm	right
+p2_p10_scoped_private	interp	wrong value 0be14494bf69
+p2_p10_scoped_private	js	right
+p2_p10_scoped_private	jvm	right
+p2_p10_scoped_private	twin_js	wrong value 0be14494bf69
+p2_p10_scoped_private	twin_jvm	wrong value 0be14494bf69
+p2_p11_protected_extension	interp	wrong value b6dcea04d898
+p2_p11_protected_extension	js	right
+p2_p11_protected_extension	jvm	right
+p2_p11_protected_extension	twin_js	wrong value b6dcea04d898
+p2_p11_protected_extension	twin_jvm	wrong value b6dcea04d898
+p2_p12_final_overload	interp	right
+p2_p12_final_overload	js	wrong value bcb35dd8aa25
+p2_p12_final_overload	jvm	right
+p2_p12_final_overload	twin_js	right
+p2_p12_final_overload	twin_jvm	right
+p2_p13_eta_expansion	interp	wrong value 8a8cbded525e
+p2_p13_eta_expansion	js	right
+p2_p13_eta_expansion	jvm	right
+p2_p13_eta_expansion	twin_js	wrong value 8a8cbded525e
+p2_p13_eta_expansion	twin_jvm	wrong value 8a8cbded525e
+p2_p14_import_alias	interp	wrong value 8a8cbded525e
+p2_p14_import_alias	js	right
+p2_p14_import_alias	jvm	right
+p2_p14_import_alias	twin_js	wrong value 8a8cbded525e
+p2_p14_import_alias	twin_jvm	wrong value 8a8cbded525e
+p2_p15_export_forwarding	interp	wrong value 8a8cbded525e
+p2_p15_export_forwarding	js	right
+p2_p15_export_forwarding	jvm	right
+p2_p15_export_forwarding	twin_js	wrong value 8a8cbded525e
+p2_p15_export_forwarding	twin_jvm	wrong value 8a8cbded525e
+p2_p16_repeated_args	interp	wrong value 3df4ddfb2a76
+p2_p16_repeated_args	js	right
+p2_p16_repeated_args	jvm	right
+p2_p16_repeated_args	twin_js	wrong value 3df4ddfb2a76
+p2_p16_repeated_args	twin_jvm	wrong value 3df4ddfb2a76
+p2_p17_null_receiver	interp	wrong value 78594510f33e
+p2_p17_null_receiver	js	right
+p2_p17_null_receiver	jvm	right
+p2_p17_null_receiver	twin_js	wrong value 78594510f33e
+p2_p17_null_receiver	twin_jvm	wrong value 78594510f33e
+p2_p18_null_owner	interp	right
+p2_p18_null_owner	js	wrong value 819738269f2d
+p2_p18_null_owner	jvm	wrong value 819738269f2d
+p2_p18_null_owner	twin_js	right
+p2_p18_null_owner	twin_jvm	right
+p2_p19_owner_eval_count	interp	wrong value 5ec5ec2c5cf1
+p2_p19_owner_eval_count	js	right
+p2_p19_owner_eval_count	jvm	right
+p2_p19_owner_eval_count	twin_js	wrong value 5ec5ec2c5cf1
+p2_p19_owner_eval_count	twin_jvm	wrong value 5ec5ec2c5cf1
+p2_p20_lazy_owner	interp	wrong value a5a6fee00e2e
+p2_p20_lazy_owner	js	right
+p2_p20_lazy_owner	jvm	right
+p2_p20_lazy_owner	twin_js	wrong value a5a6fee00e2e
+p2_p20_lazy_owner	twin_jvm	wrong value a5a6fee00e2e
+p2_p21_empty_argument_clause	interp	wrong value 8a8cbded525e
+p2_p21_empty_argument_clause	js	right
+p2_p21_empty_argument_clause	jvm	right
+p2_p21_empty_argument_clause	twin_js	wrong value 8a8cbded525e
+p2_p21_empty_argument_clause	twin_jvm	wrong value 8a8cbded525e
+p2_p22_byname_argument	interp	wrong value 478dd57363b1
+p2_p22_byname_argument	js	right
+p2_p22_byname_argument	jvm	right
+p2_p22_byname_argument	twin_js	wrong value 478dd57363b1
+p2_p22_byname_argument	twin_jvm	wrong value 478dd57363b1
+p2_p23_context_function	interp	wrong value 8a8cbded525e
+p2_p23_context_function	js	right
+p2_p23_context_function	jvm	right
+p2_p23_context_function	twin_js	wrong value 8a8cbded525e
+p2_p23_context_function	twin_jvm	wrong value 8a8cbded525e
+p2_p24_exception_dispatch	interp	wrong value 8a8cbded525e
+p2_p24_exception_dispatch	js	right
+p2_p24_exception_dispatch	jvm	right
+p2_p24_exception_dispatch	twin_js	wrong value 8a8cbded525e
+p2_p24_exception_dispatch	twin_jvm	wrong value 8a8cbded525e
+p2_p25_recursive_extension	interp	right
+p2_p25_recursive_extension	js	right
+p2_p25_recursive_extension	jvm	right
+p2_p25_recursive_extension	twin_js	right
+p2_p25_recursive_extension	twin_jvm	right
+p2_p26_mutual_recursion	interp	wrong value b4e0ed9569ed
+p2_p26_mutual_recursion	js	right
+p2_p26_mutual_recursion	jvm	right
+p2_p26_mutual_recursion	twin_js	wrong value b4e0ed9569ed
+p2_p26_mutual_recursion	twin_jvm	wrong value b4e0ed9569ed
+p2_p27_self_type	interp	right
+p2_p27_self_type	js	right
+p2_p27_self_type	jvm	right
+p2_p27_self_type	twin_js	right
+p2_p27_self_type	twin_jvm	right
+p2_p28_intersection_owner	interp	wrong value 8a8cbded525e
+p2_p28_intersection_owner	js	right
+p2_p28_intersection_owner	jvm	right
+p2_p28_intersection_owner	twin_js	wrong value 8a8cbded525e
+p2_p28_intersection_owner	twin_jvm	wrong value 8a8cbded525e
+p2_p29_local_class_capture	interp	wrong value 8a8cbded525e
+p2_p29_local_class_capture	js	right
+p2_p29_local_class_capture	jvm	right
+p2_p29_local_class_capture	twin_js	wrong value 8a8cbded525e
+p2_p29_local_class_capture	twin_jvm	wrong value 8a8cbded525e
+p2_p30_local_trait_owner	interp	right
+p2_p30_local_trait_owner	js	right
+p2_p30_local_trait_owner	jvm	right
+p2_p30_local_trait_owner	twin_js	right
+p2_p30_local_trait_owner	twin_jvm	right
+p2_p31_nested_object_owner	interp	right
+p2_p31_nested_object_owner	js	right
+p2_p31_nested_object_owner	jvm	right
+p2_p31_nested_object_owner	twin_js	right
+p2_p31_nested_object_owner	twin_jvm	right
+p2_p32_package_object_owner	interp	right
+p2_p32_package_object_owner	js	right
+p2_p32_package_object_owner	jvm	right
+p2_p32_package_object_owner	twin_js	right
+p2_p32_package_object_owner	twin_jvm	right
+p2_p33_companion_owner	interp	right
+p2_p33_companion_owner	js	right
+p2_p33_companion_owner	jvm	right
+p2_p33_companion_owner	twin_js	right
+p2_p33_companion_owner	twin_jvm	right
+p2_p34_generic_owner_overload	interp	right
+p2_p34_generic_owner_overload	js	wrong value bcb35dd8aa25
+p2_p34_generic_owner_overload	jvm	wrong value 819738269f2d
+p2_p34_generic_owner_overload	twin_js	right
+p2_p34_generic_owner_overload	twin_jvm	right
+p2_p35_generic_method_overload	interp	right
+p2_p35_generic_method_overload	js	wrong value bcb35dd8aa25
+p2_p35_generic_method_overload	jvm	right
+p2_p35_generic_method_overload	twin_js	right
+p2_p35_generic_method_overload	twin_jvm	right
+p2_p36_abstract_redeclaration	interp	wrong value b6dcea04d898
+p2_p36_abstract_redeclaration	js	right
+p2_p36_abstract_redeclaration	jvm	right
+p2_p36_abstract_redeclaration	twin_js	wrong value b6dcea04d898
+p2_p36_abstract_redeclaration	twin_jvm	wrong value b6dcea04d898
+p2_p37_abstract_override_super	interp	refused
+p2_p37_abstract_override_super	js	refused
+p2_p37_abstract_override_super	jvm	refused
+p2_p37_abstract_override_super	twin_js	refused
+p2_p37_abstract_override_super	twin_jvm	refused
+p2_p38_overload_two_traits	interp	right
+p2_p38_overload_two_traits	js	wrong value bcb35dd8aa25
+p2_p38_overload_two_traits	jvm	wrong value 819738269f2d
+p2_p38_overload_two_traits	twin_js	right
+p2_p38_overload_two_traits	twin_jvm	right
+p2_p39_regular_member_in_owner	interp	refused
+p2_p39_regular_member_in_owner	js	refused
+p2_p39_regular_member_in_owner	jvm	refused
+p2_p39_regular_member_in_owner	twin_js	refused
+p2_p39_regular_member_in_owner	twin_jvm	refused
+p2_p40_regular_member_added_to_override	interp	wrong value 0be14494bf69
+p2_p40_regular_member_added_to_override	js	wrong value 1c84c8bc1925
+p2_p40_regular_member_added_to_override	jvm	right
+p2_p40_regular_member_added_to_override	twin_js	wrong value 0be14494bf69
+p2_p40_regular_member_added_to_override	twin_jvm	wrong value 0be14494bf69
+p2_p41_macro_overload	interp	right
+p2_p41_macro_overload	js	right
+p2_p41_macro_overload	jvm	right
+p2_p42_std_ordering_overload	interp	wrong acceptance
+p2_p42_std_ordering_overload	js	wrong acceptance
+p2_p42_std_ordering_overload	jvm	refused as scalac
+p2_p43_std_numeric_overload	interp	refused as scalac
+p2_p43_std_numeric_overload	js	refused as scalac
+p2_p43_std_numeric_overload	jvm	refused as scalac
+p2_p44_top_level_collision	interp	wrong value c439ddba2926
+p2_p44_top_level_collision	js	wrong value c439ddba2926
+p2_p44_top_level_collision	jvm	right
+p2_p44_top_level_collision	twin_js	wrong value c439ddba2926
+p2_p44_top_level_collision	twin_jvm	wrong value c439ddba2926
+p2_p45_local_def_collision	interp	right
+p2_p45_local_def_collision	js	right
+p2_p45_local_def_collision	jvm	right
+p2_p45_local_def_collision	twin_js	right
+p2_p45_local_def_collision	twin_jvm	right
+p2_p46_macro_reordered	interp	wrong value b6dcea04d898
+p2_p46_macro_reordered	js	wrong value b6dcea04d898
+p2_p46_macro_reordered	jvm	wrong value b6dcea04d898
+p3_p01_overload	interp	right
+p3_p01_overload	js	wrong value 1b6c1d0fb801
+p3_p01_overload	jvm	right
+p3_p01_overload	twin_js	right
+p3_p01_overload	twin_jvm	right
+p3_p02_overload	interp	right
+p3_p02_overload	js	wrong value 1ee93585066e
+p3_p02_overload	jvm	right
+p3_p02_overload	twin_js	right
+p3_p02_overload	twin_jvm	right
+p3_p03_overload	interp	right
+p3_p03_overload	js	wrong value 1ee93585066e
+p3_p03_overload	jvm	right
+p3_p03_overload	twin_js	right
+p3_p03_overload	twin_jvm	right
+p3_p04_overload	interp	right
+p3_p04_overload	js	wrong value 1ee93585066e
+p3_p04_overload	jvm	right
+p3_p04_overload	twin_js	right
+p3_p04_overload	twin_jvm	right
+p3_p05_overload	interp	right
+p3_p05_overload	js	wrong value 1ee93585066e
+p3_p05_overload	jvm	right
+p3_p05_overload	twin_js	right
+p3_p05_overload	twin_jvm	right
+p3_p06_overload	interp	refused
+p3_p06_overload	js	refused
+p3_p06_overload	jvm	refused
+p3_p06_overload	twin_js	refused
+p3_p06_overload	twin_jvm	refused
+p3_p07_overload	interp	wrong value b4e0ed9569ed
+p3_p07_overload	js	wrong value 01def64c95c1
+p3_p07_overload	jvm	right
+p3_p07_overload	twin_js	wrong value b4e0ed9569ed
+p3_p07_overload	twin_jvm	wrong value b4e0ed9569ed
+p3_p08_overload	interp	wrong value b4e0ed9569ed
+p3_p08_overload	js	wrong value 1ee93585066e
+p3_p08_overload	jvm	right
+p3_p08_overload	twin_js	wrong value b4e0ed9569ed
+p3_p08_overload	twin_jvm	wrong value b4e0ed9569ed
+p3_p09_overload	interp	right
+p3_p09_overload	js	wrong value 1ee93585066e
+p3_p09_overload	jvm	right
+p3_p09_overload	twin_js	right
+p3_p09_overload	twin_jvm	right
+p3_p10_overload	interp	right
+p3_p10_overload	js	wrong value 1ee93585066e
+p3_p10_overload	jvm	right
+p3_p10_overload	twin_js	right
+p3_p10_overload	twin_jvm	right
+p3_p11_overload	interp	right
+p3_p11_overload	js	wrong value 1ee93585066e
+p3_p11_overload	jvm	right
+p3_p11_overload	twin_js	right
+p3_p11_overload	twin_jvm	right
+p3_p12_overload	interp	right
+p3_p12_overload	js	wrong value 1b6c1d0fb801
+p3_p12_overload	jvm	right
+p3_p12_overload	twin_js	right
+p3_p12_overload	twin_jvm	right
+p3_p13_eta	interp	wrong value b4e0ed9569ed
+p3_p13_eta	js	right
+p3_p13_eta	jvm	right
+p3_p13_eta	twin_js	wrong value b4e0ed9569ed
+p3_p13_eta	twin_jvm	wrong value b4e0ed9569ed
+p3_p14_import_alias	interp	wrong value b4e0ed9569ed
+p3_p14_import_alias	js	right
+p3_p14_import_alias	jvm	right
+p3_p14_import_alias	twin_js	wrong value b4e0ed9569ed
+p3_p14_import_alias	twin_jvm	wrong value b4e0ed9569ed
+p3_p15_export	interp	wrong value b4e0ed9569ed
+p3_p15_export	js	right
+p3_p15_export	jvm	right
+p3_p15_export	twin_js	wrong value b4e0ed9569ed
+p3_p15_export	twin_jvm	wrong value b4e0ed9569ed
+p3_p16_type_alias	interp	wrong value b4e0ed9569ed
+p3_p16_type_alias	js	right
+p3_p16_type_alias	jvm	right
+p3_p16_type_alias	twin_js	wrong value b4e0ed9569ed
+p3_p16_type_alias	twin_jvm	wrong value b4e0ed9569ed
+p3_p17_generic_owner	interp	wrong value b4e0ed9569ed
+p3_p17_generic_owner	js	right
+p3_p17_generic_owner	jvm	right
+p3_p17_generic_owner	twin_js	wrong value b4e0ed9569ed
+p3_p17_generic_owner	twin_jvm	wrong value b4e0ed9569ed
+p3_p18_intersection	interp	wrong value b4e0ed9569ed
+p3_p18_intersection	js	right
+p3_p18_intersection	jvm	right
+p3_p18_intersection	twin_js	wrong value b4e0ed9569ed
+p3_p18_intersection	twin_jvm	wrong value b4e0ed9569ed
+p3_p19_cache	interp	wrong value cf775e62f483
+p3_p19_cache	js	right
+p3_p19_cache	jvm	right
+p3_p19_cache	twin_js	wrong value cf775e62f483
+p3_p19_cache	twin_jvm	wrong value cf775e62f483
+p3_p20_lazy_owner	interp	wrong value 45d1bc2b09ec
+p3_p20_lazy_owner	js	right
+p3_p20_lazy_owner	jvm	right
+p3_p20_lazy_owner	twin_js	wrong value 45d1bc2b09ec
+p3_p20_lazy_owner	twin_jvm	wrong value 45d1bc2b09ec
+p3_p21_varargs	interp	wrong value 77e0364a1d56
+p3_p21_varargs	js	right
+p3_p21_varargs	jvm	right
+p3_p21_varargs	twin_js	wrong value 77e0364a1d56
+p3_p21_varargs	twin_jvm	wrong value 77e0364a1d56
+p3_p22_named	interp	wrong value 3ed736343347
+p3_p22_named	js	right
+p3_p22_named	jvm	right
+p3_p22_named	twin_js	wrong value 3ed736343347
+p3_p22_named	twin_jvm	wrong value 3ed736343347
+p3_p23_targetname	interp	wrong value b4e0ed9569ed
+p3_p23_targetname	js	right
+p3_p23_targetname	jvm	right
+p3_p23_targetname	twin_js	wrong value b4e0ed9569ed
+p3_p23_targetname	twin_jvm	wrong value b4e0ed9569ed
+p3_p24_opaque	interp	wrong value 34477f3c638d
+p3_p24_opaque	js	right
+p3_p24_opaque	jvm	right
+p3_p24_opaque	twin_js	wrong value 34477f3c638d
+p3_p24_opaque	twin_jvm	wrong value 34477f3c638d
+p3_p25_recursive	interp	refused
+p3_p25_recursive	js	refused
+p3_p25_recursive	jvm	refused
+p3_p25_recursive	twin_js	refused
+p3_p25_recursive	twin_jvm	refused
+p3_p26_local_capture	interp	wrong value f85f66596b7d
+p3_p26_local_capture	js	right
+p3_p26_local_capture	jvm	right
+p3_p26_local_capture	twin_js	wrong value f85f66596b7d
+p3_p26_local_capture	twin_jvm	wrong value f85f66596b7d
+p3_p27_nested_capture	interp	wrong value f85f66596b7d
+p3_p27_nested_capture	js	right
+p3_p27_nested_capture	jvm	right
+p3_p27_nested_capture	twin_js	wrong value f85f66596b7d
+p3_p27_nested_capture	twin_jvm	wrong value f85f66596b7d
+p3_p28_empty_args	interp	wrong value f85f66596b7d
+p3_p28_empty_args	js	right
+p3_p28_empty_args	jvm	right
+p3_p28_empty_args	twin_js	wrong value f85f66596b7d
+p3_p28_empty_args	twin_jvm	wrong value f85f66596b7d
+p3_p29_default_override	interp	wrong value b4e0ed9569ed
+p3_p29_default_override	js	right
+p3_p29_default_override	jvm	right
+p3_p29_default_override	twin_js	wrong value b4e0ed9569ed
+p3_p29_default_override	twin_jvm	wrong value b4e0ed9569ed
+p3_p30_default_inherited	interp	wrong value b4e0ed9569ed
+p3_p30_default_inherited	js	wrong value 1b6c1d0fb801
+p3_p30_default_inherited	jvm	right
+p3_p30_default_inherited	twin_js	wrong value b4e0ed9569ed
+p3_p30_default_inherited	twin_jvm	wrong value b4e0ed9569ed
+p3_p31_byname_argument	interp	wrong value 3df4ddfb2a76
+p3_p31_byname_argument	js	right
+p3_p31_byname_argument	jvm	right
+p3_p31_byname_argument	twin_js	wrong value 3df4ddfb2a76
+p3_p31_byname_argument	twin_jvm	wrong value 3df4ddfb2a76
+p3_p32_byname_receiver	interp	wrong value 3df4ddfb2a76
+p3_p32_byname_receiver	js	right
+p3_p32_byname_receiver	jvm	right
+p3_p32_byname_receiver	twin_js	wrong value 3df4ddfb2a76
+p3_p32_byname_receiver	twin_jvm	wrong value 3df4ddfb2a76
+p3_p33_generic_receiver	interp	wrong value c73a6efed4a8
+p3_p33_generic_receiver	js	right
+p3_p33_generic_receiver	jvm	right
+p3_p33_generic_receiver	twin_js	wrong value c73a6efed4a8
+p3_p33_generic_receiver	twin_jvm	wrong value c73a6efed4a8
+p3_p34_generic_trait	interp	wrong value f85f66596b7d
+p3_p34_generic_trait	js	right
+p3_p34_generic_trait	jvm	right
+p3_p34_generic_trait	twin_js	wrong value f85f66596b7d
+p3_p34_generic_trait	twin_jvm	wrong value f85f66596b7d
+p3_p35_scoped_private	interp	wrong value b4e0ed9569ed
+p3_p35_scoped_private	js	right
+p3_p35_scoped_private	jvm	right
+p3_p35_scoped_private	twin_js	wrong value b4e0ed9569ed
+p3_p35_scoped_private	twin_jvm	wrong value b4e0ed9569ed
+p3_p36_private_namesake	interp	right
+p3_p36_private_namesake	js	right
+p3_p36_private_namesake	jvm	wrong value dfddbef564be
+p3_p36_private_namesake	twin_js	right
+p3_p36_private_namesake	twin_jvm	right
+p3_p37_unrelated_trait	interp	right
+p3_p37_unrelated_trait	js	wrong value 1ee93585066e
+p3_p37_unrelated_trait	jvm	wrong value 819738269f2d
+p3_p37_unrelated_trait	twin_js	right
+p3_p37_unrelated_trait	twin_jvm	right
+p3_p38_mixin_order	interp	right
+p3_p38_mixin_order	js	right
+p3_p38_mixin_order	jvm	right
+p3_p38_mixin_order	twin_js	right
+p3_p38_mixin_order	twin_jvm	right
+p3_p39_value_neighbour	interp	right
+p3_p39_value_neighbour	js	wrong value 819738269f2d
+p3_p39_value_neighbour	jvm	right
+p3_p39_value_neighbour	twin_js	right
+p3_p39_value_neighbour	twin_jvm	right
+p3_p40_function_result	interp	wrong value b4e0ed9569ed
+p3_p40_function_result	js	right
+p3_p40_function_result	jvm	right
+p3_p40_function_result	twin_js	wrong value b4e0ed9569ed
+p3_p40_function_result	twin_jvm	wrong value b4e0ed9569ed
+p3_p41_bound_in_object	interp	right
+p3_p41_bound_in_object	js	wrong value 1ee93585066e
+p3_p41_bound_in_object	jvm	right
+p3_p41_bound_in_object	twin_js	right
+p3_p41_bound_in_object	twin_jvm	right
+p3_p42_final_owner	interp	refused
+p3_p42_final_owner	js	refused
+p3_p42_final_owner	jvm	refused
+p3_p42_final_owner	twin_js	refused
+p3_p42_final_owner	twin_jvm	refused
+p3_p43_protected	interp	wrong value b4e0ed9569ed
+p3_p43_protected	js	right
+p3_p43_protected	jvm	right
+p3_p43_protected	twin_js	wrong value b4e0ed9569ed
+p3_p43_protected	twin_jvm	wrong value b4e0ed9569ed
+p3_p44_null_owner	interp	right
+p3_p44_null_owner	js	wrong value 819738269f2d
+p3_p44_null_owner	jvm	right
+p3_p44_null_owner	twin_js	right
+p3_p44_null_owner	twin_jvm	right
+p3_p45_inline_wrapper	interp	wrong value b4e0ed9569ed
+p3_p45_inline_wrapper	js	right
+p3_p45_inline_wrapper	jvm	right
+p3_p45_inline_wrapper	twin_js	wrong value b4e0ed9569ed
+p3_p45_inline_wrapper	twin_jvm	wrong value b4e0ed9569ed
+p3_p46_mutable_receiver	interp	wrong value 45d1bc2b09ec
+p3_p46_mutable_receiver	js	right
+p3_p46_mutable_receiver	jvm	right
+p3_p46_mutable_receiver	twin_js	wrong value 45d1bc2b09ec
+p3_p46_mutable_receiver	twin_jvm	wrong value 45d1bc2b09ec
+p3_p47_generic_overload	interp	right
+p3_p47_generic_overload	js	wrong value 1ee93585066e
+p3_p47_generic_overload	jvm	right
+p3_p47_generic_overload	twin_js	right
+p3_p47_generic_overload	twin_jvm	right
+p3_p48_no_override_default	interp	wrong acceptance
+p3_p48_no_override_default	js	wrong acceptance
+p3_p48_no_override_default	jvm	wrong acceptance
+p3_p49_macro_receiver	interp	right
+p3_p49_macro_receiver	js	right
+p3_p49_macro_receiver	jvm	right
+p3_p50_macro_arity	interp	right
+p3_p50_macro_arity	js	right
+p3_p50_macro_arity	jvm	right
+p3_p51_macro_ordinary	interp	right
+p3_p51_macro_ordinary	js	right
+p3_p51_macro_ordinary	jvm	right
+p3_p52_macro_final	interp	right
+p3_p52_macro_final	js	right
+p3_p52_macro_final	jvm	right
+p3_p53_package_object	interp	right
+p3_p53_package_object	js	right
+p3_p53_package_object	jvm	right
+p3_p53_package_object	twin_js	refused as scalac
+p3_p53_package_object	twin_jvm	refused as scalac
+p3_p54_companion	interp	right
+p3_p54_companion	js	right
+p3_p54_companion	jvm	right
+p3_p54_companion	twin_js	right
+p3_p54_companion	twin_jvm	right
+p3_p55_local_extension	interp	right
+p3_p55_local_extension	js	right
+p3_p55_local_extension	jvm	right
+p3_p55_local_extension	twin_js	right
+p3_p55_local_extension	twin_jvm	right
+p3_p56_top_level_alias	interp	right
+p3_p56_top_level_alias	js	right
+p3_p56_top_level_alias	jvm	right
+p3_p56_top_level_alias	twin_js	right
+p3_p56_top_level_alias	twin_jvm	right
+p3_p57_implicit_class	interp	right
+p3_p57_implicit_class	js	right
+p3_p57_implicit_class	jvm	right
+p3_p57_implicit_class	twin_js	right
+p3_p57_implicit_class	twin_jvm	right
+p3_p58_inline_extension	interp	right
+p3_p58_inline_extension	js	right
+p3_p58_inline_extension	jvm	right
+p3_p58_inline_extension	twin_js	right
+p3_p58_inline_extension	twin_jvm	right
+p3_p59_std_ordering	interp	right
+p3_p59_std_ordering	js	right
+p3_p59_std_ordering	jvm	right
+p3_p59_std_ordering	twin_js	right
+p3_p59_std_ordering	twin_jvm	right
+p3_p60_std_numeric	interp	right
+p3_p60_std_numeric	js	right
+p3_p60_std_numeric	jvm	right
+p3_p60_std_numeric	twin_js	right
+p3_p60_std_numeric	twin_jvm	right
+p3_p61_package_private	interp	right
+p3_p61_package_private	js	wrong value 1ee93585066e
+p3_p61_package_private	jvm	right
+p3_p61_package_private	twin_js	right
+p3_p61_package_private	twin_jvm	right
+p3_p62_typeparam_overload	interp	right
+p3_p62_typeparam_overload	js	wrong value 1ee93585066e
+p3_p62_typeparam_overload	jvm	wrong value 819738269f2d
+p3_p62_typeparam_overload	twin_js	right
+p3_p62_typeparam_overload	twin_jvm	right
+p3_p63_local_overload	interp	right
+p3_p63_local_overload	js	right
+p3_p63_local_overload	jvm	right
+p3_p63_local_overload	twin_js	right
+p3_p63_local_overload	twin_jvm	right
+p3_p64_nested_overload	interp	refused
+p3_p64_nested_overload	js	refused
+p3_p64_nested_overload	jvm	refused
+p3_p64_nested_overload	twin_js	refused
+p3_p64_nested_overload	twin_jvm	refused
+p3_p65_default_equal	interp	right
+p3_p65_default_equal	js	wrong value 1b6c1d0fb801
+p3_p65_default_equal	jvm	right
+p3_p65_default_equal	twin_js	right
+p3_p65_default_equal	twin_jvm	right
+p3_p66_default_equal_explicit	interp	right
+p3_p66_default_equal_explicit	js	right
+p3_p66_default_equal_explicit	jvm	right
+p3_p66_default_equal_explicit	twin_js	right
+p3_p66_default_equal_explicit	twin_jvm	right
+p3_p67_macro_default	interp	right
+p3_p67_macro_default	js	right
+p3_p67_macro_default	jvm	right
+p3_p68_default_plain_twin	interp	right
+p3_p68_default_plain_twin	js	right
+p3_p68_default_plain_twin	jvm	right
+p3_p68_default_plain_twin	twin_js	right
+p3_p68_default_plain_twin	twin_jvm	right
+p3_p69_default_equal_local	interp	wrong value 819738269f2d
+p3_p69_default_equal_local	js	right
+p3_p69_default_equal_local	jvm	right
+p3_p69_default_equal_local	twin_js	refused
+p3_p69_default_equal_local	twin_jvm	refused
+p3_p70_default_equal_generic	interp	right
+p3_p70_default_equal_generic	js	wrong value 1b6c1d0fb801
+p3_p70_default_equal_generic	jvm	right
+p3_p70_default_equal_generic	twin_js	right
+p3_p70_default_equal_generic	twin_jvm	right
+prs_r01_deferred_over_concrete	interp	wrong value 8a8cbded525e
+prs_r01_deferred_over_concrete	js	right
+prs_r01_deferred_over_concrete	jvm	right
+prs_r01_deferred_over_concrete	twin_js	wrong value 8a8cbded525e
+prs_r01_deferred_over_concrete	twin_jvm	wrong value 8a8cbded525e
+prs_r01p_deferred_over_concrete_plain	interp	right
+prs_r01p_deferred_over_concrete_plain	js	right
+prs_r01p_deferred_over_concrete_plain	jvm	right
+prs_r01p_deferred_over_concrete_plain	twin_js	right
+prs_r01p_deferred_over_concrete_plain	twin_jvm	right
+prs_r01q_deferred_type_over_concrete_plain	interp	refused as scalac
+prs_r01q_deferred_type_over_concrete_plain	js	refused as scalac
+prs_r01q_deferred_type_over_concrete_plain	jvm	refused as scalac
+prs_r05p54_widened_bound_plain	interp	refused
+prs_r05p54_widened_bound_plain	js	refused
+prs_r05p54_widened_bound_plain	jvm	refused
+prs_r05p54_widened_bound_plain	twin_js	refused
+prs_r05p54_widened_bound_plain	twin_jvm	refused
+prs_r05p55_using_override_plain	interp	refused
+prs_r05p55_using_override_plain	js	refused
+prs_r05p55_using_override_plain	jvm	refused
+prs_r05p55_using_override_plain	twin_js	refused
+prs_r05p55_using_override_plain	twin_jvm	refused
+prs_r06_seen_from_generic_base	interp	right
+prs_r06_seen_from_generic_base	js	right
+prs_r06_seen_from_generic_base	jvm	right
+prs_r06_seen_from_generic_base	twin_js	right
+prs_r06_seen_from_generic_base	twin_jvm	right
+prs_r11p_bounds_bridge_plain	interp	right
+prs_r11p_bounds_bridge_plain	js	right
+prs_r11p_bounds_bridge_plain	jvm	right
+prs_r11p_bounds_bridge_plain	twin_js	right
+prs_r11p_bounds_bridge_plain	twin_jvm	right
+prs_r15_inherited_result_type	interp	right
+prs_r15_inherited_result_type	js	right
+prs_r15_inherited_result_type	jvm	right
+prs_r15_inherited_result_type	twin_js	right
+prs_r15_inherited_result_type	twin_jvm	right
+prs_r15p_inherited_result_type_plain	interp	right
+prs_r15p_inherited_result_type_plain	js	right
+prs_r15p_inherited_result_type_plain	jvm	right
+prs_r15p_inherited_result_type_plain	twin_js	right
+prs_r15p_inherited_result_type_plain	twin_jvm	right
+prs_r17_retained_inline	interp	refused
+prs_r17_retained_inline	js	refused
+prs_r17_retained_inline	jvm	refused
+prs_r17_retained_inline	twin_js	refused
+prs_r17_retained_inline	twin_jvm	refused
+prs_r17p_retained_inline_plain	interp	refused
+prs_r17p_retained_inline_plain	js	refused
+prs_r17p_retained_inline_plain	jvm	right
+prs_r17p_retained_inline_plain	twin_js	refused
+prs_r17p_retained_inline_plain	twin_jvm	refused
+prs_r19_evidence_override	interp	wrong value b4e0ed9569ed
+prs_r19_evidence_override	js	right
+prs_r19_evidence_override	jvm	right
+prs_r19_evidence_override	twin_js	wrong value b4e0ed9569ed
+prs_r19_evidence_override	twin_jvm	wrong value b4e0ed9569ed
+prs_r19p_evidence_override_plain	interp	right
+prs_r19p_evidence_override_plain	js	right
+prs_r19p_evidence_override_plain	jvm	right
+prs_r19p_evidence_override_plain	twin_js	right
+prs_r19p_evidence_override_plain	twin_jvm	right

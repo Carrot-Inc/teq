@@ -1,0 +1,3 @@
+p1/claims/plain
+p2/claim-direct/src
+p3/claim/src

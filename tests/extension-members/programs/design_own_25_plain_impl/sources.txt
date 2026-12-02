@@ -1,0 +1,1 @@
+design/own/25_plain_impl

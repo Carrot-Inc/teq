@@ -1,0 +1,1 @@
+design/own/40_same_owner_collision

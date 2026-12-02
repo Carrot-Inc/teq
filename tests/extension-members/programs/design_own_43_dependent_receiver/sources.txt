@@ -1,0 +1,1 @@
+design/own/43_dependent_receiver

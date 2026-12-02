@@ -159,6 +159,15 @@ jobs:
             suites: java-enum-table
             minutes: 15
             jars: true
+          # The extension-members table (tests/extension-members): scalac 3.8.4 in one JVM over its 265 programs and
+          # their twins, teq's three legs, Scala.js's own run of the export cells; out of the landing gate for its
+          # length, about ten minutes on eight cores. scala-cli fetches scala3-compiler and Scala.js's linker where the
+          # jars' cache lacks them (EXTENSION_MEMBERS_ONLINE).
+          - group: extension-members
+            suites: extension-members
+            minutes: 40
+            jars: true
+            online: true
           - group: inline-match
             suites: inline-match
             minutes: 15
@@ -406,6 +415,7 @@ jobs:
       - run: |
           export COURSIER_CACHE="$HOME/.cache/coursier/v1"
           export SCALA3="$HOME/teq-ref/scala3"
+          if [ "${{ matrix.online }}" = true ]; then export EXTENSION_MEMBERS_ONLINE=1; fi
           tests/all.sh ${{ matrix.suites }}
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

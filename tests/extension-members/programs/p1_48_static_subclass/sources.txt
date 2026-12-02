@@ -1,0 +1,1 @@
+p1/programs/48_static_subclass
