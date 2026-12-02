@@ -1,0 +1,32 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   4,
+   14,
+   "E133",
+   "Refinements cannot introduce overloaded definitions"
+  ],
+  [
+   "error",
+   "Probe.scala",
+   5,
+   25,
+   "",
+   "Structural access not allowed on method f because it is polymorphic"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "2 errors found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

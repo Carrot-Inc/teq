@@ -1,0 +1,131 @@
+# The cases: each program's origin (the design read or the programme's cell it was written for) and the programme's rows it
+# bears on, tagged from its name and the read's ledger line (provenance; no kind is read from this file).
+case	origin	rows	note
+c01_transparent_invariant	the constraint programme's design read: own-cases 01_transparent_invariant	c-dropTransparentTraits	-
+c02_transparent_bound	the constraint programme's design read: own-cases 02_transparent_bound	c-dropTransparentTraits	-
+c03_transparent_alias	the constraint programme's design read: own-cases 03_transparent_alias	c-dropTransparentTraits	-
+c04_transparent_local	the constraint programme's design read: own-cases 04_transparent_local	c-dropTransparentTraits	-
+c05_transparent_override	the constraint programme's design read: own-cases 05_transparent_override	c-dropTransparentTraits,c-widenInferred	-
+c06_union_override	the constraint programme's design read: own-cases 06_union_override	12,13,c-widenInferred	-
+c07_union_type_parameter	the constraint programme's design read: own-cases 07_union_type_parameter	12,13	-
+c08_union_eta	the constraint programme's design read: own-cases 08_union_eta	12,13	-
+c09_union_given	the constraint programme's design read: own-cases 09_union_given	12,13,7	-
+c10_selected_lower	the constraint programme's design read: own-cases 10_selected_lower	c-instantiateSelected,9	-
+c11_selected_upper	the constraint programme's design read: own-cases 11_selected_upper	c-instantiateSelected,9	-
+c12_eligibility_poly	the constraint programme's design read: own-cases 12_eligibility_poly	7	-
+c13_eligibility_match	the constraint programme's design read: own-cases 13_eligibility_match	7,6	-
+c14_eligibility_reject	the constraint programme's design read: own-cases 14_eligibility_reject	7	-
+c15_gadt_equality	the constraint programme's design read: own-cases 15_gadt_equality	15,8	-
+c16_gadt_branch_restore	the constraint programme's design read: own-cases 16_gadt_branch_restore	15	-
+c17_gadt_union	the constraint programme's design read: own-cases 17_gadt_union	12,13,15	-
+c18_gadt_hk	the constraint programme's design read: own-cases 18_gadt_hk	15,10	row 15's public seed
+c19_fullydefined_invariant	the constraint programme's design read: own-cases 19_fullydefined_invariant	c-isFullyDefined	-
+c20_interpolation_order	the constraint programme's design read: own-cases 20_interpolation_order	c-interpolateTypeVars,3	-
+c21_hard_union_invariant	the constraint programme's design read: own-cases 21_hard_union_invariant	12,13,c-widenInferred	-
+c22_soft_union_invariant	the constraint programme's design read: own-cases 22_soft_union_invariant	12,13,c-widenInferred	-
+c23_nested_hk_alias	the constraint programme's design read: own-cases 23_nested_hk_alias	10	-
+c24_ordering_transitive	the constraint programme's design read: own-cases 24_ordering_transitive	3	-
+c25_java_generic	the constraint programme's design read: own-cases 25_java_generic	boundary	-
+c26_overload_cached_argument	the constraint programme's design read: own-cases 26_overload_cached_argument	C0	-
+c27_expected_union_result	the constraint programme's design read: own-cases 27_expected_union_result	12,13,c-constrainResult	-
+c28_transparent_type_parameter	the constraint programme's design read: own-cases 28_transparent_type_parameter	c-dropTransparentTraits	-
+c29_implicit_result_union	the constraint programme's design read: own-cases 29_implicit_result_union	12,13,c-constrainResult,7	-
+c30_lambda_escape	the constraint programme's design read: own-cases 30_lambda_escape	2	-
+c31_eligibility_hiding	the constraint programme's design read: more-cases 31_eligibility_hiding	7	row 7's public seed
+c32_eligibility_hiding_given	the constraint programme's design read: more-cases 32_eligibility_hiding_given	7	-
+c33_eligibility_hiding_inherited	the constraint programme's design read: more-cases 33_eligibility_hiding_inherited	7	-
+c34_fully_defined_improve	the constraint programme's design read: more-cases 34_fully_defined_improve	c-isFullyDefined	-
+c35_gadt_same_alternatives	the constraint programme's design read: more-cases 35_gadt_same_alternatives	12,13,15	-
+c36_gadt_disjoint_alternatives	the constraint programme's design read: more-cases 36_gadt_disjoint_alternatives	12,13,15	-
+c37_gadt_literal_union	the constraint programme's design read: more-cases 37_gadt_literal_union	12,13,15	-
+c38_constrain_contravariant	the constraint programme's design read: more-cases 38_constrain_contravariant	c-constrainResult,12	-
+c39_selected_chain	the constraint programme's design read: more-cases 39_selected_chain	c-instantiateSelected	-
+c40_selected_two_bounds	the constraint programme's design read: more-cases 40_selected_two_bounds	c-instantiateSelected	-
+c41_extension_merge	the constraint programme's design read: more-cases 41_extension_merge	C0	-
+c42_legal_bound_bad_bounds	the constraint programme's design read: more-cases 42_legal_bound_bad_bounds	2	-
+c43_deep_alias_interpolation	the constraint programme's design read: more-cases 43_deep_alias_interpolation	c-interpolateTypeVars	the passing-wrong exact-type case
+c44_hard_union_gadt	the constraint programme's design read: more-cases 44_hard_union_gadt	12,13,15,c-widenInferred	-
+c45_implicit_nested_refine	the constraint programme's design read: more-cases 45_implicit_nested_refine	7	-
+c46_cached_transparent	the constraint programme's design read: last-cases 46_cached_transparent	c-dropTransparentTraits,C0	-
+c47_fullydefined_order	the constraint programme's design read: last-cases 47_fullydefined_order	c-isFullyDefined,3	-
+c48_fullydefined_nested	the constraint programme's design read: last-cases 48_fullydefined_nested	c-isFullyDefined	-
+c49_selected_union_overload	the constraint programme's design read: last-cases 49_selected_union_overload	12,13,c-instantiateSelected,C0	-
+c50_implicit_result_dependent	the constraint programme's design read: last-cases 50_implicit_result_dependent	c-constrainResult,12,7	-
+c51_selected_bound_transparent	the constraint programme's design read: last-cases 51_selected_bound_transparent	c-dropTransparentTraits,c-instantiateSelected	-
+c52_expected_union_alias	the constraint programme's design read: last-cases 52_expected_union_alias	12,13,c-constrainResult	-
+c53_override_inferred_transparent	the constraint programme's design read: last-cases 53_override_inferred_transparent	c-dropTransparentTraits,c-widenInferred	-
+c54_constrain_result_poly	the constraint programme's design read: last-cases 54_constrain_result_poly	c-constrainResult,12	-
+c55_nested_box_empty	the constraint programme's design read: last-cases 55_nested_box_empty	c-isFullyDefined	-
+f01_upper_expected	the frozen relation's design read: 01_upper_expected	9	-
+f02_lower_right	the frozen relation's design read: 02_lower_right	9	-
+f03_ordered_vars	the frozen relation's design read: 03_ordered_vars	3	-
+f04_covariant	the frozen relation's design read: 04_covariant	-	-
+f05_contravariant	the frozen relation's design read: 05_contravariant	-	-
+f06_invariant	the frozen relation's design read: 06_invariant	-	-
+f07_union_inference	the frozen relation's design read: 07_union_inference	12,13	-
+f08_instantiated	the frozen relation's design read: 08_instantiated	4	-
+f09_alias_hk	the frozen relation's design read: 09_alias_hk	10	-
+f10_hk_infer_alias	the frozen relation's design read: 10_hk_infer_alias	10	-
+f11_local	the frozen relation's design read: 11_local	-	-
+f12_nested	the frozen relation's design read: 12_nested	-	-
+f13_override	the frozen relation's design read: 13_override	c-widenInferred	-
+f14_match_binder	the frozen relation's design read: 14_match_binder	6	-
+f15_match_abstract	the frozen relation's design read: 15_match_abstract	6	-
+f16_gadt	the frozen relation's design read: 16_gadt	15	-
+f17_wildcard_capture	the frozen relation's design read: 17_wildcard_capture	14	-
+f18_meet_method	the frozen relation's design read: 18_meet_method	13	-
+f19_meet_poly	the frozen relation's design read: 19_meet_poly	13	-
+f20_refined_method	the frozen relation's design read: 20_refined_method	-	-
+f21_bounds_meet	the frozen relation's design read: 21_bounds_meet	13	-
+f22_alias_within	the frozen relation's design read: 22_alias_within	8	-
+f23_union_order	the frozen relation's design read: 23_union_order	12,13,3	-
+f24_lambda_level	the frozen relation's design read: 24_lambda_level	2	-
+f25_implicit_equality	the frozen relation's design read: 25_implicit_equality	8,7	-
+f26_soft_hard	the frozen relation's design read: 26_soft_hard	13,c-widenInferred	-
+f27_invariant_union	the frozen relation's design read: 27_invariant_union	12,13	-
+f28_hk_bounds	the frozen relation's design read: 28_hk_bounds	10	-
+f29_dependent_meet	the frozen relation's design read: 29_dependent_meet	13	-
+f30_bad_bounds_local	the frozen relation's design read: 30_bad_bounds_local	2	-
+f31_union_weaker	the frozen relation's design read: 31_union_weaker	12,13	-
+f32_union_weaker_co	the frozen relation's design read: 32_union_weaker_co	12,13	-
+f33_union_weaker_contra	the frozen relation's design read: 33_union_weaker_contra	12,13	-
+f34_union_two_open	the frozen relation's design read: 34_union_two_open	12,13	-
+f35_union_alias	the frozen relation's design read: 35_union_alias	12,13	-
+f36_union_nested	the frozen relation's design read: 36_union_nested	12,13	-
+f37_lower_invariant	the frozen relation's design read: 37_lower_invariant	9	-
+f38_path_retry	the frozen relation's design read: 38_path_retry	9,5	-
+f39_upper_poly_lambda	the frozen relation's design read: 39_upper_poly_lambda	2,9	-
+f40_ordered_lambda	the frozen relation's design read: 40_ordered_lambda	3	-
+f41_invariant_retry	the frozen relation's design read: 41_invariant_retry	9,5	-
+f42_hk_union	the frozen relation's design read: 42_hk_union	12,13,10	-
+f43_meet_parameter_names	the frozen relation's design read: 43_meet_parameter_names	13	-
+f44_method_implicit	the frozen relation's design read: 44_method_implicit	7	-
+f45_refined_nominal	the frozen relation's design read: 45_refined_nominal	-	-
+f46_f_bound	the frozen relation's design read: 46_f_bound	-	-
+f47_poly_dependent_bounds	the frozen relation's design read: 47_poly_dependent_bounds	-	-
+f48_refined_dependent_bounds	the frozen relation's design read: 48_refined_dependent_bounds	-	-
+f49_meet_implicit	the frozen relation's design read: 49_meet_implicit	13,7	-
+f50_meet_curried	the frozen relation's design read: 50_meet_curried	13	-
+f51_poly_bound_reverse	the frozen relation's design read: 51_poly_bound_reverse	-	-
+f52_named_structural	the frozen relation's design read: 52_named_structural	-	-
+f53_applied_brief	the frozen relation's design read: 53_applied_brief	-	-
+f54_array_brief	the frozen relation's design read: 54_array_brief	-	-
+f55_refinement_brief	the frozen relation's design read: 55_refinement_brief	-	-
+f56_wildcard_capture	the frozen relation's design read: 56_wildcard_capture	14	-
+na1_instantiated_and_origin	new: the programme's cell (a)	4	-
+nb1_poly_lambda_binder	new: the programme's cell (b)	2	-
+nb2_local_class_in_lambda	new: the programme's cell (b)	2	-
+nc1_far_lower	new: the programme's cell (c)	3,9	-
+nc2_far_upper	new: the programme's cell (c)	3,9	-
+nd1_unify_outer_first	new: the programme's cell (d)	3	-
+nd2_unify_reversed_edge	new: the programme's cell (d)	3	-
+t01_transparent	the constraint programme's design read: type-cases 01_transparent	c-dropTransparentTraits	-
+t31_union	the constraint programme's design read: type-cases 31_union	12,13	-
+t40_ordered	the constraint programme's design read: type-cases 40_ordered	3	-
+t47_forced	the constraint programme's design read: type-cases 47_forced	c-isFullyDefined	-
+t49_selected	the constraint programme's design read: type-cases 49_selected	c-instantiateSelected	-
+x-java-classfile	the constraint programme's design read: its extra programs	boundary	-
+x-legacy	the constraint programme's design read: its extra programs	6	-
+x-library	the constraint programme's design read: its extra programs	c-dropTransparentTraits	the separate-library witness
+x-target	the constraint programme's design read: its extra programs	c-dropTransparentTraits	-
+x-source-given	new: the source version's reach (README.md, rule 4)	boundary	-

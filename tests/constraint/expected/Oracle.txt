@@ -1,0 +1,36 @@
+-- ordinary upper
+true
+constraint unchanged = true
+-- ordinary lower
+true
+constraint unchanged = true
+-- path retry
+whole frozen = true
+lower only frozen = false
+ordinary = true
+constraint unchanged = true
+-- ordered variables
+ordinary order = true
+frozen order = true
+constraint unchanged = true
+-- HK open
+frozen List[String] <: F[String] = false
+constraint unchanged = true
+ordinary List[String] <: F[String] = true
+-- failed equality
+same = false
+constraint unchanged = true
+after frozen CharSequence <: T = false
+-- instantiated TypeVar and bare origin
+TypeVar <: CharSequence frozen = true
+origin <: CharSequence frozen = false
+-- frozen restoration after throw
+canConstrain restored = true
+-- bounds meet
+meet upper same String = false
+constraint unchanged = true
+after frozen String <: T = false
+-- alias within
+meet upper same String = false
+constraint unchanged = true
+after frozen String <: T = false

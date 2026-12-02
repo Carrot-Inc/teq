@@ -1,0 +1,331 @@
+diff --git a/src/main.rs b/src/main.rs
+index b54fce1d1f..bd3540fd57 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1928,6 +1928,8 @@ fn raise_open_files_limit() {
+ fn raise_open_files_limit() {}
+ 
+ fn main() {
++    // the constraint census's counters: read the switch once, so that a run reaching no hook still prints its zeros
++    typer::ccount::on();
+     raise_open_files_limit();
+     argfile::init();
+     if let Some(msg) = types::overlays_switch_error().or_else(typer::reach_mode_error) {
+diff --git a/src/typer/ccount.rs b/src/typer/ccount.rs
+new file mode 100644
+index 0000000000..ee9c42fcfb
+--- /dev/null
++++ b/src/typer/ccount.rs
+@@ -0,0 +1,88 @@
++//! The constraint programme's census counters, a probe never landed: with `TEQ_CONSTRAINT_COUNTERS=1` each count is a
++//! process-wide atomic (the trail's depth under `frozen_sub` a thread-local), printed on stderr when the process exits.
++//! Unset, a hook costs one relaxed load. They write nothing but stderr: no product moves.
++use std::cell::Cell;
++use std::collections::HashMap;
++use std::sync::atomic::{AtomicU64, AtomicU8, Ordering::Relaxed};
++use std::sync::Mutex;
++
++static STATE: AtomicU8 = AtomicU8::new(0);
++
++pub static VARS: AtomicU64 = AtomicU64::new(0);
++pub static UPPER: AtomicU64 = AtomicU64::new(0);
++pub static LOWER: AtomicU64 = AtomicU64::new(0);
++pub static LINKS: AtomicU64 = AtomicU64::new(0);
++pub static SNAPSHOTS: AtomicU64 = AtomicU64::new(0);
++pub static ROLLBACKS: AtomicU64 = AtomicU64::new(0);
++pub static ROLLBACK_TO: AtomicU64 = AtomicU64::new(0);
++pub static SET_ASIDES: AtomicU64 = AtomicU64::new(0);
++pub static RESTORES: AtomicU64 = AtomicU64::new(0);
++pub static MAX_TRAIL: AtomicU64 = AtomicU64::new(0);
++pub static GADT: AtomicU64 = AtomicU64::new(0);
++pub static RIGHT_VAR: AtomicU64 = AtomicU64::new(0);
++pub static RIGHT_VAR_FROZEN: AtomicU64 = AtomicU64::new(0);
++pub static UNION_OPEN: AtomicU64 = AtomicU64::new(0);
++pub static UNION_OPEN_CHANGED: AtomicU64 = AtomicU64::new(0);
++static SITES: Mutex<Option<HashMap<(&'static str, &'static str, u32), u64>>> = Mutex::new(None);
++
++thread_local! {
++    pub static FROZEN: Cell<u32> = const { Cell::new(0) };
++}
++
++#[inline]
++pub fn on() -> bool {
++    match STATE.load(Relaxed) {
++        1 => false,
++        2 => true,
++        _ => init(),
++    }
++}
++
++extern "C" {
++    fn atexit(cb: extern "C" fn()) -> i32;
++}
++
++#[cold]
++fn init() -> bool {
++    let on = std::env::var_os("TEQ_CONSTRAINT_COUNTERS").is_some_and(|v| v == "1");
++    if STATE.compare_exchange(0, if on { 2 } else { 1 }, Relaxed, Relaxed).is_ok() && on {
++        unsafe {
++            atexit(dump);
++        }
++    }
++    STATE.load(Relaxed) == 2
++}
++
++#[inline]
++pub fn add(c: &AtomicU64) {
++    c.fetch_add(1, Relaxed);
++}
++
++pub fn site(op: &'static str, at: &'static std::panic::Location<'static>) {
++    let mut s = SITES.lock().unwrap();
++    *s.get_or_insert_with(HashMap::new).entry((op, at.file(), at.line())).or_insert(0) += 1;
++}
++
++pub fn trail(len: usize) {
++    MAX_TRAIL.fetch_max(len as u64, Relaxed);
++}
++
++extern "C" fn dump() {
++    let g = |c: &AtomicU64| c.load(Relaxed);
++    let (rv, rvf) = (g(&RIGHT_VAR), g(&RIGHT_VAR_FROZEN));
++    eprintln!(
++        "teq constraint counters: vars {}; bounds {} (upper {}, lower {}); ordering links {}; snapshots {}; rollbacks {}; \
++         rollback_to {}; set_asides {}; restores {}; largest trail {}; gadt entries {}; right-var comparisons {} (under \
++         frozen_sub {}, outside {}; assumedTrue: none in teq); unions met with an open variable {} (the first success \
++         changed the constraint {})",
++        g(&VARS), g(&UPPER) + g(&LOWER), g(&UPPER), g(&LOWER), g(&LINKS), g(&SNAPSHOTS), g(&ROLLBACKS), g(&ROLLBACK_TO),
++        g(&SET_ASIDES), g(&RESTORES), g(&MAX_TRAIL), g(&GADT), rv, rvf, rv - rvf, g(&UNION_OPEN), g(&UNION_OPEN_CHANGED)
++    );
++    if let Some(s) = SITES.lock().unwrap().as_ref() {
++        let mut v: Vec<_> = s.iter().collect();
++        v.sort();
++        for ((op, file, line), n) in v {
++            eprintln!("teq constraint site: {op} {file}:{line} {n}");
++        }
++    }
++}
+diff --git a/src/typer/mod.rs b/src/typer/mod.rs
+index dd913da54d..6e2971f288 100644
+--- a/src/typer/mod.rs
++++ b/src/typer/mod.rs
+@@ -71,6 +71,7 @@ mod signature;
+ pub(crate) mod site;
+ mod space;
+ mod state;
++pub mod ccount;
+ mod tree_text;
+ pub mod stdlib;
+ mod subtype;
+diff --git a/src/typer/pat.rs b/src/typer/pat.rs
+index ccbf6c89d3..a61db2eac2 100644
+--- a/src/typer/pat.rs
++++ b/src/typer/pat.rs
+@@ -1337,6 +1337,9 @@ impl<'a> Worker<'a> {
+                 }
+                 self.syms.tparams[p.idx()].upper = known;
+                 self.syms.tparams[p.idx()].lower = known;
++                if super::ccount::on() {
++                    super::ccount::add(&super::ccount::GADT);
++                }
+                 self.gadt.push((p, known, 0));
+                 continue;
+             }
+@@ -1350,6 +1353,9 @@ impl<'a> Worker<'a> {
+                     u = self.types.inter(u, declared);
+                 }
+                 self.syms.tparams[p.idx()].upper = u;
++                if super::ccount::on() {
++                    super::ccount::add(&super::ccount::GADT);
++                }
+                 self.gadt.push((p, u, -1));
+             }
+             if let Some(&first) = lower.first() {
+@@ -1361,6 +1367,9 @@ impl<'a> Worker<'a> {
+                     l = self.lub(stated_lower, l);
+                 }
+                 self.syms.tparams[p.idx()].lower = l;
++                if super::ccount::on() {
++                    super::ccount::add(&super::ccount::GADT);
++                }
+                 self.gadt.push((p, l, 1));
+             }
+         }
+@@ -1733,6 +1742,9 @@ impl<'a> Worker<'a> {
+             if uk == s || known == ERROR || says_nothing || self.types.has_vars(known) {
+                 continue;
+             }
++            if super::ccount::on() {
++                super::ccount::add(&super::ccount::GADT);
++            }
+             self.gadt.push((p, known, variance));
+         }
+     }
+diff --git a/src/typer/resolve.rs b/src/typer/resolve.rs
+index 608a0b88a4..0e0d3c1c3a 100644
+--- a/src/typer/resolve.rs
++++ b/src/typer/resolve.rs
+@@ -5899,6 +5899,9 @@ impl<'a> Worker<'a> {
+             let gadt_mark = self.gadt.len();
+             for &(p, t, v) in &check.gadt {
+                 if let Type::Param(p) = self.types.get(p) {
++                    if super::ccount::on() {
++                        super::ccount::add(&super::ccount::GADT);
++                    }
+                     self.gadt.push((p, t, v));
+                 }
+             }
+diff --git a/src/typer/state.rs b/src/typer/state.rs
+index 9ee89f662a..79cf53b69a 100644
+--- a/src/typer/state.rs
++++ b/src/typer/state.rs
+@@ -1737,7 +1737,12 @@ impl<'a> Worker<'a> {
+ 
+     /// The attempt is taken out whole, for `restore` to put back: dotty's failed state kept
+     /// aside while another attempt is tried, then committed after all.
++    #[track_caller]
+     pub(super) fn set_aside(&mut self, m: Mark) -> SetAside {
++        if super::ccount::on() {
++            super::ccount::add(&super::ccount::SET_ASIDES);
++            super::ccount::site("set_aside", std::panic::Location::caller());
++        }
+         let redo = self.set_aside_trail(m.trail as usize, m.vars as usize);
+         let error_nodes = self.error_nodes - m.error_nodes;
+         self.error_nodes = m.error_nodes;
+@@ -1802,7 +1807,12 @@ impl<'a> Worker<'a> {
+     }
+ 
+     /// Puts back what `set_aside` took out, into the attempt open now.
++    #[track_caller]
+     pub(super) fn restore(&mut self, s: SetAside) {
++        if super::ccount::on() {
++            super::ccount::add(&super::ccount::RESTORES);
++            super::ccount::site("restore", std::panic::Location::caller());
++        }
+         self.replay(s.redo);
+         let base = self.diags.items.len() as u32;
+         self.attempts.late.extend(s.late.iter().map(|&i| base + i));
+diff --git a/src/typer/subtype.rs b/src/typer/subtype.rs
+index 2a60969a19..f9d6685af3 100644
+--- a/src/typer/subtype.rs
++++ b/src/typer/subtype.rs
+@@ -57,6 +57,9 @@ impl Drop for TrailMark {
+ 
+ impl<'a> Worker<'a> {
+     pub fn fresh_var(&mut self) -> TypeId {
++        if super::ccount::on() {
++            super::ccount::add(&super::ccount::VARS);
++        }
+         let index = self.tvars.len();
+         let v = self.tvars.id(index);
+         let place = match self.var_frames.last() {
+@@ -76,8 +79,14 @@ impl<'a> Worker<'a> {
+     /// A mark of the trail, which `rollback` returns to while it is held: the outermost one held is the floor
+     /// (`Worker::mark_floor`) below which no rollback reopens an instance (`permanent_instance`).
+     #[inline]
++    #[track_caller]
+     pub fn snapshot(&self) -> TrailMark {
+         let at = self.trail.len();
++        if super::ccount::on() {
++            super::ccount::add(&super::ccount::SNAPSHOTS);
++            super::ccount::site("snapshot", std::panic::Location::caller());
++            super::ccount::trail(at);
++        }
+         let floor = &*self.mark_floor;
+         let outer = if floor.get() == usize::MAX {
+             floor.set(at);
+@@ -90,12 +99,21 @@ impl<'a> Worker<'a> {
+ 
+     /// Undoes the trail down to `mark`, which stays held.
+     #[inline]
++    #[track_caller]
+     pub fn rollback(&mut self, mark: &TrailMark) {
++        if super::ccount::on() {
++            super::ccount::add(&super::ccount::ROLLBACKS);
++            super::ccount::site("rollback", std::panic::Location::caller());
++        }
+         self.rollback_to(mark.at);
+     }
+ 
+     /// Undoes the trail down to the position `mark`, one a mark still held is at.
+     pub fn rollback_to(&mut self, mark: usize) {
++        if super::ccount::on() {
++            super::ccount::add(&super::ccount::ROLLBACK_TO);
++            super::ccount::trail(self.trail.len());
++        }
+         if self.profile.on && self.inline.depth > 0 && self.trail.len() > mark {
+             self.profile.inline.rollbacks += 1;
+             self.profile.inline.rollback_entries += (self.trail.len() - mark) as u64;
+@@ -903,6 +921,12 @@ impl<'a> Worker<'a> {
+     }
+ 
+     fn add_upper(&mut self, v: TVarId, b: TypeId) -> bool {
++        if super::ccount::on() {
++            super::ccount::add(&super::ccount::UPPER);
++            if let Type::Var(_) = self.types.get(b) {
++                super::ccount::add(&super::ccount::LINKS);
++            }
++        }
+         if self.bound_recorded(v, b, true) {
+             return true;
+         }
+@@ -1087,6 +1111,9 @@ impl<'a> Worker<'a> {
+             let v_ty = self.types.mk(Type::Var(v));
+             return self.add_upper(w, v_ty);
+         }
++        if super::ccount::on() {
++            super::ccount::add(&super::ccount::LOWER);
++        }
+         if self.bound_recorded(v, a, false) {
+             return true;
+         }
+@@ -1327,6 +1354,12 @@ impl<'a> Worker<'a> {
+                 return self.add_upper(v, b);
+             }
+             (_, Type::Var(v)) => {
++                if super::ccount::on() {
++                    super::ccount::add(&super::ccount::RIGHT_VAR);
++                    if super::ccount::FROZEN.with(|f| f.get()) > 0 {
++                        super::ccount::add(&super::ccount::RIGHT_VAR_FROZEN);
++                    }
++                }
+                 // A bound recorded already (a path's alias) is not narrowed by its underlying type.
+                 if self.bound_recorded(v, a, false) {
+                     return true;
+@@ -1360,11 +1393,21 @@ impl<'a> Worker<'a> {
+             // conforms to `?T | Other` without becoming a bound of `?T`, and `X | Other` binds
+             // `?T` to `X` alone.
+             let mark = self.snapshot();
++            let open = super::ccount::on() && (self.types.has_vars(a) || self.types.has_vars(b));
+             if self.is_sub_union_member(a, b, false, mark.at())
+                 || (self.types.has_vars(b) && self.is_sub_union_member(a, b, true, mark.at()))
+             {
++                if open {
++                    super::ccount::add(&super::ccount::UNION_OPEN);
++                    if self.trail.len() > mark.at() {
++                        super::ccount::add(&super::ccount::UNION_OPEN_CHANGED);
++                    }
++                }
+                 return true;
+             }
++            if open {
++                super::ccount::add(&super::ccount::UNION_OPEN);
++            }
+         }
+         if let Type::Inter(x, y) = ta {
+             // `b` one of the parts: no comparison (`A & B & C <: B`), but for an unknown argument
+@@ -6775,7 +6818,14 @@ impl<'a> Worker<'a> {
+             return true;
+         }
+         let mark = self.snapshot();
++        let counting = super::ccount::on();
++        if counting {
++            super::ccount::FROZEN.with(|f| f.set(f.get() + 1));
++        }
+         let sub = self.is_sub(a, b) && self.trail.len() == mark.at();
++        if counting {
++            super::ccount::FROZEN.with(|f| f.set(f.get() - 1));
++        }
+         self.rollback(&mark);
+         sub
+     }

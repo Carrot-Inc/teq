@@ -1,0 +1,32 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   4,
+   36,
+   "E172",
+   "Cannot prove that (Main.y._1 : List[Any]) <:< List[Nothing]."
+  ],
+  [
+   "error",
+   "Probe.scala",
+   5,
+   36,
+   "E172",
+   "Cannot prove that (Main.y._2 : List[Any]) <:< List[Nothing]."
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "2 errors found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

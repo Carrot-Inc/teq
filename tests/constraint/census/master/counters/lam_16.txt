@@ -1,0 +1,5 @@
+input lam_16 exit 0 seconds 0
+teq constraint counters: vars 20000; bounds 0 (upper 0, lower 0); ordering links 0; snapshots 340000; rollbacks 320000; rollback_to 320000; set_asides 0; restores 0; largest trail 19999; gadt entries 0; right-var comparisons 0 (under frozen_sub 0, outside 0; assumedTrue: none in teq); unions met with an open variable 0 (the first success changed the constraint 0)
+teq constraint site: rollback src/typer/overload.rs:3297 320000
+teq constraint site: snapshot src/typer/overload.rs:3295 320000
+teq constraint site: snapshot src/typer/overload.rs:4468 20000

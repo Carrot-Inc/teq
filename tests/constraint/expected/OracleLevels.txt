@@ -1,0 +1,28 @@
+-- T (level 1) made first, T <: U first
+first edge = true; second edge = true
+T level 1: in the constraint = true, entry 
+U level 2: in the constraint = false, stands for T
+String <: U = true
+T level 1: in the constraint = true, entry  >: String
+U level 2: in the constraint = false, stands for T
+-- T (level 1) made first, U <: T first
+first edge = true; second edge = true
+T level 1: in the constraint = true, entry 
+U level 2: in the constraint = false, stands for T
+String <: U = true
+T level 1: in the constraint = true, entry  >: String
+U level 2: in the constraint = false, stands for T
+-- U (level 2) made first, T <: U first
+first edge = true; second edge = true
+T level 1: in the constraint = true, entry 
+U level 2: in the constraint = false, stands for T
+String <: U = true
+T level 1: in the constraint = true, entry  >: String
+U level 2: in the constraint = false, stands for T
+-- U (level 2) made first, U <: T first
+first edge = true; second edge = true
+T level 1: in the constraint = true, entry 
+U level 2: in the constraint = false, stands for T
+String <: U = true
+T level 1: in the constraint = true, entry  >: String
+U level 2: in the constraint = false, stands for T

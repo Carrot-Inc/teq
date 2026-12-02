@@ -1,0 +1,28 @@
+                         1 the store                                                    U1 x26, (fields) x1
+                         2 levels and insertion                                         U1 x7, U14 x1
+                         3 ordering                                                     U1 x3, U25 x1, U80 x1
+                         4 a variable against its origin                                U1 x5, U34 x1, U40 x1
+                         5 the frozen scope                                             U1 x3
+                         6 the case exception                                           U1 x5
+                         7 eligibility                                                  U1 x1, U99 x1
+                         8 equality                                                     U1 x2
+                         9 the constrained parameter                                    U1 x2
+                        10 applied parameters                                           U1 x6, U1 (rule O) x2
+                        11 approximation and root                                       U1 x4, U1 (rule O) x3
+                        12 alternatives                                                 U1 x5
+                        13 unions                                                       U1 x5
+                        14 arguments                                                    U1 x6, U1 (rule O) x2
+                        15 GADT                                                         U1 x28
+                        cc capture checking (a named boundary)                          U1 x3, outside the closure, no owner x2
+                     guard the comparer's recursion guard                               U1 x4, (fields) x1
+   c-dropTransparentTraits consumer: dropTransparentTraits                              U1 x3, U75 x1
+     c-interpolateTypeVars consumer: interpolateTypeVars                                U134 x1, U133 x1, U126 x1, U133 (rule O) x1, U132 x1, U131 x1, U129 x1, U130 x1, U128 x1, U127 x1
+          c-isFullyDefined consumer: isFullyDefined and instDecision                    U1 x7, U1 (rule O) x4
+     c-instantiateSelected consumer: instantiateSelected                                U43 x1, U43 (rule O) x1, U2 x1, U192 x1
+         c-constrainResult consumer: constrainResult                                    U47 x1
+              c-wildApprox consumer: wildApprox and resultTypeApprox                    U3 x3, U1 x2, U105 x1
+           c-widenInferred consumer: widenInferred with hardness, instanceType          U1 x13, U36 x1, U35 x1
+ c-necessaryGadtConstraint consumer: necessaryGadtConstraint                            U174 x1
+                      mr13 match reducer row 13: constrained, inFrozenConstraint, canCo U1 x18
+                      mr14 match reducer row 14: the full bounds and approximation      U1 x4
+                      mr22 match reducer row 22: the comparer's recursion guard         U1 x4, (fields) x1

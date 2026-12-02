@@ -1,0 +1,70 @@
+# The reasons `tests/constraint.sh --update` gives the cells master gets wrong: the first row whose `cells` (an fnmatch over
+# CASE/CELL) matches and whose `difference` (blank: any; else the cell's computed difference class, pending.tsv's
+# `difference` column) is the cell's. Each reason says scalac's verdict, dotty's place and master's.
+cells	difference	reason
+*/type:*	alias identity only	alias identity, not a constraint mechanism: scalac's pickle keeps the standard library's alias (scala.Predef.String, scala.package.List) where teq's types keep none; the type representation's item Under --std=scala-library (2 Dec, master 1338326ca) teq's observation of every one of the 36 is unchanged: the alias is absent from teq's types, not only from the lean std (the type representation's applied alias, burn-down N5).
+*/client:*	client: alias identity only	alias identity, not a constraint mechanism: the client's type keeps (scalac) or drops (teq) the standard library's alias of the type read from the product Under --std=scala-library (2 Dec, master 1338326ca) teq's observation of every one of the 36 is unchanged: the alias is absent from teq's types, not only from the lean std (the type representation's applied alias, burn-down N5).
+c01_transparent_invariant/*		scalac drops the transparent trait Tag from the inferred Base & Tag (dropTransparentTraits, CH 599-636, through widenInferred, CH 698): Box[Base]; master keeps Box[Base & Tag] (none at subtype.rs 3532) and its assertion fails
+c04_transparent_local/*		scalac drops the transparent trait Tag in the local definition's inferred type (dropTransparentTraits, CH 599-636): Box[Base]; master keeps Base & Tag and refuses the assertion
+t01_transparent/*		scalac drops the transparent trait Tag (dropTransparentTraits, CH 599-636): y is Box[Base]; master pickles Box[Base & Tag]
+x-library/*		the separate-library witness: scalac's Lib.inferred is Box[Base] (dropTransparentTraits, CH 599-636), master's Box[Base & Tag]; scalac's client refuses master's library, teq's client accepts scalac's
+x-target/*		scalac drops the transparent trait (dropTransparentTraits, CH 599-636) and the program prints ok on the JVM; master keeps Base & Tag and refuses on every target
+c07_union_type_parameter/*		scalac's either keeps the weaker alternative of A | B with B >: String (TypeComparer.either, TC 2001-2062): List[Nothing]; master's first-success union member selection (subtype.rs 2205) binds A
+c08_union_eta/*		scalac's either keeps the weaker alternative (TC 2001-2062) under eta-expansion: String => List[Nothing]; master binds A through its first-success union selection (subtype.rs 2205)
+c29_implicit_result_union/*		scalac's either keeps the weaker alternative before the using clause (TC 2001-2062): List[Nothing]; master binds A (subtype.rs 2205)
+c49_selected_union_overload/*		scalac's either keeps the weaker alternative, so pick yields Box[Nothing] and the String overload applies (TC 2001-2062); master obtains Box[String] (subtype.rs 2205) and refuses
+t49_selected/*		scalac's either (TC 2001-2062) makes pick's A Nothing and selects the Int-taking overload; master binds A to String (subtype.rs 2205) and refuses
+t31_union/*		scalac's either keeps the weaker alternative (TC 2001-2062): (List[Nothing], List[String]); master binds A (subtype.rs 2205): (List[String], List[String])
+f31_union_weaker/*		scalac's either keeps the weaker alternative of a union with open variables (TC 2001-2062); master's first-success union selection (subtype.rs 2205) refuses
+f32_union_weaker_co/*		scalac's either keeps the weaker alternative in a covariant position (TC 2001-2062); master's first-success union selection (subtype.rs 2205) refuses
+f33_union_weaker_contra/*		scalac's either keeps the weaker alternative in a contravariant position (TC 2001-2062); master's type differs
+f34_union_two_open/*		scalac's either over two open alternatives (TC 2001-2062); master's first-success union selection (subtype.rs 2205) refuses
+f35_union_alias/*		scalac's either through an alias of the union (TC 2001-2062); master refuses
+f36_union_nested/*		scalac's either over a nested union (TC 2001-2062); master refuses
+f42_hk_union/*		scalac solves an applied variable against a union (TC 1245-1278 with either, 2001-2062); master refuses (app_var_instance, subtype.rs 5684)
+c27_expected_union_result/*		scalac compares the expected result in necessary mode (constrainResult, ProtoTypes 86-111; necessaryEither, TC 2115-2147) and accepts; master's interpolation compares ordinarily (subtype.rs 4598-4606) and refuses
+c38_constrain_contravariant/*		scalac's necessary expected-result inference through a contravariant intersection (ProtoTypes 86-111; TC 2115-2147) accepts; master refuses
+c52_expected_union_alias/*		scalac's constrainResult in necessary mode through an alias of the union (ProtoTypes 86-111; TC 2115-2147) accepts; master refuses
+c54_constrain_result_poly/*		scalac's constrainResult in necessary mode through a method type parameter (ProtoTypes 86-111; TC 2115-2147) accepts; master refuses
+c18_gadt_hk/*		row 15's public seed: scalac uses the applied GADT bounds of F (TC 1351-1365, 1515-1520) and accepts; master consults the parameter's bounds (subtype.rs 1623) and refuses
+c44_hard_union_gadt/*		scalac's GADT narrowing obtains only a lower bound for A from a union pattern type and refuses (GadtConstraint 174-307); master accepts
+c31_eligibility_hiding/*		row 7's public seed: scalac's eligibility under TypevarsMissContext (Implicits 239-260; CH 818-819) lets the local evidence[A] shadow the imported one, then the search fails; master tests candidates by ordinary comparison (implicits.rs 4103) and accepts
+c32_eligibility_hiding_given/*		scalac's eligibility under TypevarsMissContext (Implicits 239-260) shadows the imported given, then refuses; master accepts (implicits.rs 4103)
+c33_eligibility_hiding_inherited/*		scalac's eligibility under TypevarsMissContext (Implicits 239-260) shadows the inherited candidate, then refuses; master accepts (implicits.rs 4103)
+c43_deep_alias_interpolation/*		the passing-wrong exact-type case: scalac's interpolation instantiates A and B >: A from the lambda to Any (interpolateTypeVars, Inferencing 664-837): Out[Any, Any]; master pickles Out[Nothing, Nothing] (subtype.rs 4529-4606) and the subtype assertion passes on both
+t40_ordered/*		scalac's interpolation instantiates the lambda's A, B >: A to Any (Inferencing 664-837); master pickles (List[Nothing], List[Nothing]) (subtype.rs 4529-4606)
+f40_ordered_lambda/*		scalac's interpolation gives (List[Any], List[Any]) and refuses the assertions on List[Nothing] (Inferencing 664-837); master minimises to Nothing and accepts
+c47_fullydefined_order/*		scalac's isFullyDefined and instDecision maximise A, B >: A to Any (Inferencing 30-34, 164-274, 435-468): Box[(Any, Any)]; master's fully_defined (subtype.rs 4337-4476) gives Box[(Nothing, Nothing)] and refuses
+c48_fullydefined_nested/*		as c47, nested locally: scalac Box[(Any, Any)] (Inferencing 164-274, 435-468); master refuses
+t47_forced/*		scalac's isFullyDefined maximises (Inferencing 164-274): Box[(Any, Any)]; master pickles Box[(Nothing, Nothing)]
+c45_implicit_nested_refine/*		scalac keeps the dependent result's path through the given (Aux[String]#Out: resultTypeApprox, ProtoTypes 899-910; wildApprox 1000-1017); master dealiases it to List[String]
+f17_wildcard_capture/*		scalac keeps the captured path type b.A (approximation and root, TC 168-232); master widens to String, and its client cannot write the captured parameter
+f56_wildcard_capture/*		scalac keeps the captured path type b.A (TC 168-232); master widens to String, and its client cannot write the captured parameter
+f41_invariant_retry/*		scalac's either keeps the weaker alternative of I[A] | B with B >: I[String] (TC 2001-2062; the brief's case 41): List[Nothing]; master binds A to String and refuses the assertion
+f44_method_implicit/*		scalac meets the two refinements' f (a using and a plain clause) and accepts; master's member meet finds no f on the intersection and refuses (the comparer's meet of method types, row 13)
+f52_named_structural/*		scalac selects f of the intersection of two refinements by its named argument (right) and accepts; master finds no parameter named right: the meet of the two method types (row 13)
+f30_bad_bounds_local/*		scalac accepts the local definition under bad bounds (untrusted bounds, CH 116-130, 277-295); master refuses and cannot write its product
+nb1_poly_lambda_binder/*		cell (b): scalac avoids the polymorphic lambda's binder X in T's lower bound (LevelAvoidMap, CH 200-275: the per-variable level): y is Any; master lets X escape and cannot write the product
+nb2_local_class_in_lambda/*		cell (b): scalac avoids the lambda's local class L (LevelAvoidMap, CH 200-275): y is Object; master pickles L, a class outside its scope, which scalac's client cannot read (unresolved symbols)
+nd1_unify_outer_first/*		cell (d): T and U unified at unequal levels keep T, the outer level's (CH 432-474), and the local class is avoided: Inv[Any]; master pickles Inv[L], the class escaping
+nd2_unify_reversed_edge/*		cell (d), the edges added in the other order: scalac Inv[Any] (CH 432-474, the lower level kept); master Inv[L]
+na1_instantiated_and_origin/*		cell (a): scalac's B joins A's instance and Int as Int | String (the bound added to the origin, then the instance, OC 258-328); master's join orders it String | Int
+c23_nested_hk_alias/*	client	teq reads scalac's Main.Id[scala.Predef.String] as <empty>.Main.Id[java.lang.String]: the module class's member prefix and the alias, not a constraint mechanism
+f09_alias_hk/*	client	teq reads scalac's Main.Id[scala.Predef.String] as <empty>.Main.Id[java.lang.String]: the module class's member prefix and the alias, not a constraint mechanism
+f04_covariant/*	client	teq reads scalac's Main.Co as <empty>.Main.Co where scalac reads Main.this.Co: the reading of a module class's member prefix, not a constraint mechanism
+f05_contravariant/*	client	teq reads scalac's member class's prefix as <empty>.Main where scalac reads Main.this: the reading of a module class's member prefix, not a constraint mechanism
+f06_invariant/*	client	teq reads scalac's member class's prefix as <empty>.Main where scalac reads Main.this: the reading of a module class's member prefix, not a constraint mechanism
+f37_lower_invariant/*	client	teq reads scalac's member class's prefix as <empty>.Main where scalac reads Main.this: the reading of a module class's member prefix, not a constraint mechanism
+f28_hk_bounds/*	client	teq reads scalac's [X] =>> List[X] argument as List (an eta-reduced type lambda), with <empty>.Main as the prefix: the reading of the product, not a constraint mechanism
+f16_gadt/*	client	scalac reading teq's product meets a cyclic reference on teq's module class jvm$package$: the product's form, not a constraint mechanism
+f24_lambda_level/*	client	scalac's own client crashes on y's type, which names the local class Local (unresolved symbols when pickling); teq refuses the read (unknown tag): both fail, differently
+c25_java_generic/diagnostics		teq prints a note that the Java source is read for typing and not compiled; scalac prints nothing: the tool's note, not a constraint mechanism
+c14_eligibility_reject/diagnostics		both refuse; scalac's message explains the candidate it found and why it does not match, teq's stops at the first sentence: the message's text
+c36_gadt_disjoint_alternatives/diagnostics		both refuse at the same place; scalac's Found names the literal's type, (42 : Int), teq's the literal, 42
+c37_gadt_literal_union/diagnostics		both refuse; the messages' texts differ
+c42_legal_bound_bad_bounds/diagnostics		both refuse; the messages' texts differ
+c50_implicit_result_dependent/diagnostics		both refuse; the messages' texts differ
+f15_match_abstract/diagnostics		both refuse; scalac's message names X's bounds (where:), teq's adds the match type reduction's trace: the messages' texts differ
+f20_refined_method/diagnostics		both refuse; the places (scalac at the refinement's start, teq at its name) and the texts differ
+f45_refined_nominal/diagnostics		both refuse; scalac reports two errors (the overloaded refinement and the structural access), teq the first at another column
+f48_refined_dependent_bounds/diagnostics		both refuse; the places or texts differ

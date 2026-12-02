@@ -311,6 +311,8 @@ machine=(
 # excluded: extension-members  its run (the cells' scalac batch, three legs, the twins, Scala.js's export cells) takes about
 #   ten minutes on an eight, past what one gate line may take; a part that turns its cells runs it in its lists, and a line
 #   comes when its seconds fit
+# excluded: constraint  a minute with scala-cli; runs hosted and as a required pre-check at a stack's head that carries
+#   compiler source
 # excluded: release-actions  about eleven minutes, more than a shard's share; the GitHub gate runs it, a job of its own
 # excluded: release-scripts  about eleven minutes, more than a shard's share; the GitHub gate runs it, a job of its own
 # The suites the machines run as pieces (tests/support/pieces.sh), `<suite>:<n>`: each piece is a line of the plan

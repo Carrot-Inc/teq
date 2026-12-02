@@ -1,0 +1,24 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   7,
+   25,
+   "E172",
+   "No given instance of type TC[Int, String] was found for parameter x of method summon in object Predef.\nI found:\n\n    evidence[A]\n\nBut given instance evidence does not match type TC[Int, String].\n\nThe following import might fix the problem:\n\n  import Outer.evidence\n\n"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

@@ -1,0 +1,27 @@
+# teq's implementations today (master 1338326ca), by the programme's row, read in the tree. The deleting commit of a
+# row inside U1 is the commit landing U1; of a reader, the commit landing its unit.
+row	teq today (file:line at 1338326ca)
+1	src/typer/subtype.rs 43-171 (TrailMark, the trail, fresh_var 59, snapshot 79, rollback 93, replay 123, permanent_instance 153, instantiate 163); src/typer/mod.rs 558 (TVars), 1022 (Undo)
+2	src/typer/subtype.rs 5197 (fix_levels), 890 (bound_recorded); src/typer/mod.rs 2177 (lambda_levels: a per-lambda record, not the per-variable level); src/typer/subtype.rs 4631 (settle_param_vars: settles dependent paths in scope for want of the level)
+3	src/typer/subtype.rs 1067 (unifiable), 1075 (unify_vars), 1115 (upper_bounds_through_vars), 1123 (bounds_through_vars), 180-265 (the dependency records)
+4	src/typer/subtype.rs 272 (deref: one Var), 283 (deref_canonical), 153 (permanent_instance)
+5	src/typer/subtype.rs 6773 (frozen_sub: the trail's length)
+6	none (the match reducer's binders in the shared constraint: src/typer/matchtypes.rs)
+7	src/typer/implicits.rs 4103 (fits_target: the candidate through ordinary comparison), 3524 (fits_target_in_pass)
+8	src/typer/subtype.rs 764 (is_same: leaves state, 36 call lines); src/typer/expr.rs 7428 (is_same_type: restores, five call lines)
+9	src/typer/subtype.rs 1322-1336 (the Var arms of is_sub 1183), 905 (add_upper), 1085 (add_lower)
+10	src/typer/subtype.rs 5684 (app_var_instance), 2503 (app_param_upper), 2517 (app_param_lower), the AppVar arms of is_sub
+11	src/typer/subtype.rs 2651 (dependent_underlying), 2678 (capture_wildcards), the path arms of is_sub
+12	src/typer/subtype.rs 2205 (is_sub_union_member: first-success selection), 2937 (is_sub_inter_necessary), 1385 (necessary_either's test); src/typer/mod.rs 1747 (necessary_either); src/typer/apply.rs 7172-7195 (sets necessary_either)
+13	src/typer/subtype.rs 2951 (lub), 3224 (soft_lub), 3206 (union_join), 3012 (join), 4248 (glb), 4201 (merged_lub), 4228 (drop_if_sub)
+14	src/typer/subtype.rs 1570-1630 (the argument loop of is_sub), 2678 (capture_wildcards), 2436 (contained_args), 2449 (same_args)
+15	src/typer/subtype.rs 835 (gadt_known), 2223 (is_sub_by_gadt), 2229 (is_sub_by_gadt_bound), 2231 (the in-use mark)
+guard	src/typer/matchtypes.rs 17 (MAX_DEPTH 512), the 16-step and 24-level caps (the match reducer's row 22 names them)
+c-dropTransparentTraits	none at src/typer/subtype.rs 3532 (widen_inferred keeps every component); 3105 (is_transparent_trait_type) and 2998 (transparent_join) are another context (the join's transparent bases)
+c-interpolateTypeVars	src/typer/subtype.rs 4529 (interp_variances), 4590 (interpolate_open), 3781 (instantiate_vars), 3923 (leave_vars_open)
+c-isFullyDefined	src/typer/subtype.rs 4337 (fully_defined), 4350 (inst_direction), 4374 (define_vars_in), 4405 (can_define_further), 4445 (fully_define)
+c-instantiateSelected	src/typer/subtype.rs 5394 (solve_selected_in), 5340 (solve_maximized_in)
+c-constrainResult	src/typer/apply.rs 7172-7195 (the expected result with necessary_either), 7043 (solve_application_vars); src/typer/subtype.rs 4598-4606 (interpolate_open compares ordinarily)
+c-wildApprox	src/typer/implicits.rs 5056 (wild_approx), 5143 (wild_approx_form); src/typer/conversions.rs 2230 (wild_approx_vars); burn-down line 11 (path_approx)
+c-widenInferred	src/typer/subtype.rs 3532 (widen_inferred), 3611 (widen_union), 3574 (widen_or), 3324 (solve_var), 3358 (solve_var_inner)
+c-necessaryGadtConstraint	none

@@ -1,0 +1,18 @@
+input gview_1 exit 0 seconds 0
+teq constraint counters: vars 20003; bounds 20006 (upper 4, lower 20002); ordering links 2; snapshots 60017; rollbacks 4; rollback_to 4; set_asides 0; restores 0; largest trail 40012; gadt entries 0; right-var comparisons 20007 (under frozen_sub 0, outside 20007; assumedTrue: none in teq); unions met with an open variable 0 (the first success changed the constraint 0)
+teq constraint site: rollback src/typer/anon.rs:1999 1
+teq constraint site: rollback src/typer/anon.rs:2008 1
+teq constraint site: rollback src/typer/apply.rs:14168 1
+teq constraint site: rollback src/typer/apply.rs:14886 1
+teq constraint site: snapshot src/typer/anon.rs:1988 1
+teq constraint site: snapshot src/typer/anon.rs:2006 1
+teq constraint site: snapshot src/typer/apply.rs:5993 1
+teq constraint site: snapshot src/typer/apply.rs:7176 4
+teq constraint site: snapshot src/typer/apply.rs:14164 1
+teq constraint site: snapshot src/typer/apply.rs:14883 1
+teq constraint site: snapshot src/typer/conversions.rs:1433 20000
+teq constraint site: snapshot src/typer/conversions.rs:1448 20000
+teq constraint site: snapshot src/typer/expr.rs:1211 4
+teq constraint site: snapshot src/typer/overload.rs:4468 1
+teq constraint site: snapshot src/typer/subtype.rs:3486 20002
+teq constraint site: snapshot src/typer/subtype.rs:4642 1

@@ -1,0 +1,31 @@
+# The constraint programme's rows (its mechanisms and its consumers) and the match reducer's (P) rows, each with the lines of dotty
+# 3.8.4 the row cites. rows.py places every definition overlapping a cited range in its landing unit.
+row	label	ranges
+1	the store	core/OrderingConstraint.scala:131-154,258-328,588-631,678-820
+2	levels and insertion	core/ConstraintHandling.scala:138-164,277-356
+3	ordering	core/ConstraintHandling.scala:405-474;core/OrderingConstraint.scala:588-631
+4	a variable against its origin	core/Types.scala:5032-5136;core/TypeComparer.scala:137-137
+5	the frozen scope	core/ConstraintHandling.scala:482-495
+6	the case exception	core/ConstraintHandling.scala:811-819;core/TypeComparer.scala:3905-3949
+7	eligibility	core/ConstraintHandling.scala:818-819;typer/Implicits.scala:239-260
+8	equality	core/TypeComparer.scala:2188-2193,2463-2474
+9	the constrained parameter	core/TypeComparer.scala:455-465,628-648
+10	applied parameters	core/TypeComparer.scala:1245-1278,1338-1342,1464-1473,1505-1520
+11	approximation and root	core/TypeComparer.scala:168-232
+12	alternatives	core/TypeComparer.scala:2043-2062,2115-2147;core/ConstraintHandling.scala:763-780
+13	unions	core/TypeComparer.scala:537-542,2670-2670;core/Types.scala:5159-5174
+14	arguments	core/TypeComparer.scala:1807-1945;core/ConstraintHandling.scala:843-860
+15	GADT	core/TypeComparer.scala:2359-2369;core/GadtConstraint.scala:19-43,174-307
+cc	capture checking (a named boundary)	core/TypeComparer.scala:2926-2966
+guard	the comparer's recursion guard	core/TypeComparer.scala:61-61,257-299,1625-1641
+c-dropTransparentTraits	consumer: dropTransparentTraits	core/ConstraintHandling.scala:599-636;typer/Applications.scala:1697-1697
+c-interpolateTypeVars	consumer: interpolateTypeVars	typer/Inferencing.scala:664-837
+c-isFullyDefined	consumer: isFullyDefined and instDecision	typer/Inferencing.scala:30-34,164-274,435-468
+c-instantiateSelected	consumer: instantiateSelected	typer/Inferencing.scala:61-67;typer/ProtoTypes.scala:539-545;typer/Typer.scala:4505-4511
+c-constrainResult	consumer: constrainResult	typer/ProtoTypes.scala:86-111
+c-wildApprox	consumer: wildApprox and resultTypeApprox	typer/ProtoTypes.scala:899-910,1000-1017;typer/Implicits.scala:1286-1289
+c-widenInferred	consumer: widenInferred with hardness, instanceType	core/ConstraintHandling.scala:576-751;core/Types.scala:5159-5174;core/OrderingConstraint.scala:759-763,812-812
+c-necessaryGadtConstraint	consumer: necessaryGadtConstraint	core/TypeComparer.scala:2175-2186
+mr13	match reducer row 13: constrained, inFrozenConstraint, canConstrain, assumedTrue, necessarySubType	typer/ProtoTypes.scala:804-849;core/ConstraintHandling.scala:482-491,811-819;core/TypeComparer.scala:152-156,922-985,3905-3945,3997-3997
+mr14	match reducer row 14: the full bounds and approximation	core/ConstraintHandling.scala:174-195,576-590
+mr22	match reducer row 22: the comparer's recursion guard	core/TypeComparer.scala:61-61,257-299,1625-1641

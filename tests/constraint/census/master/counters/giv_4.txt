@@ -1,0 +1,14 @@
+input giv_4 exit 0 seconds 0
+teq constraint counters: vars 68; bounds 68 (upper 32, lower 36); ordering links 0; snapshots 60070; rollbacks 40053; rollback_to 40053; set_asides 0; restores 0; largest trail 118; gadt entries 0; right-var comparisons 44 (under frozen_sub 0, outside 44; assumedTrue: none in teq); unions met with an open variable 0 (the first success changed the constraint 0)
+teq constraint site: rollback src/typer/apply.rs:14886 40000
+teq constraint site: rollback src/typer/implicits.rs:3487 45
+teq constraint site: rollback src/typer/implicits.rs:4716 8
+teq constraint site: snapshot src/typer/apply.rs:5993 20000
+teq constraint site: snapshot src/typer/apply.rs:7176 1
+teq constraint site: snapshot src/typer/apply.rs:7240 6
+teq constraint site: snapshot src/typer/apply.rs:14883 40000
+teq constraint site: snapshot src/typer/expr.rs:1211 5
+teq constraint site: snapshot src/typer/implicits.rs:3459 45
+teq constraint site: snapshot src/typer/implicits.rs:4703 8
+teq constraint site: snapshot src/typer/subtype.rs:3486 4
+teq constraint site: snapshot src/typer/subtype.rs:4642 1

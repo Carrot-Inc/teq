@@ -1,0 +1,40 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   3,
+   12,
+   "E117",
+   "Polymorphic refinement method f without matching type in parent class Object is no longer allowed"
+  ],
+  [
+   "error",
+   "Probe.scala",
+   4,
+   12,
+   "E117",
+   "Polymorphic refinement method f without matching type in parent class Object is no longer allowed"
+  ],
+  [
+   "error",
+   "Probe.scala",
+   5,
+   29,
+   "",
+   "Structural access not allowed on method f because it is polymorphic"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "3 errors found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

@@ -1,0 +1,9 @@
+input gcx_64 exit 0 seconds 0
+teq constraint counters: vars 19970; bounds 19972 (upper 2, lower 19970); ordering links 0; snapshots 59908; rollbacks 4; rollback_to 4; set_asides 0; restores 0; largest trail 39937; gadt entries 0; right-var comparisons 19970 (under frozen_sub 0, outside 19970; assumedTrue: none in teq); unions met with an open variable 0 (the first success changed the constraint 0)
+teq constraint site: rollback src/typer/implicits.rs:3487 2
+teq constraint site: rollback src/typer/implicits.rs:4716 2
+teq constraint site: snapshot src/typer/expr.rs:1211 19968
+teq constraint site: snapshot src/typer/implicits.rs:3459 2
+teq constraint site: snapshot src/typer/implicits.rs:4703 2
+teq constraint site: snapshot src/typer/subtype.rs:3486 19968
+teq constraint site: snapshot src/typer/subtype.rs:3605 19968

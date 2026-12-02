@@ -1,0 +1,4 @@
+<teq::typer::Worker>::is_sub -> <teq::typer::Worker>::add_lower: 22437
+<teq::typer::Worker>::is_sub'2 -> <teq::typer::Worker>::add_lower: 8977
+<teq::typer::Worker>::is_sub'2 -> <teq::typer::Worker>::add_upper: 14589
+total subtype-to-bound-addition calls: 46003

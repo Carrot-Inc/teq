@@ -1,0 +1,40 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   3,
+   12,
+   "E117",
+   "Polymorphic refinement method f without matching type in parent class Object is no longer allowed"
+  ],
+  [
+   "error",
+   "Probe.scala",
+   4,
+   12,
+   "E117",
+   "Polymorphic refinement method f without matching type in parent class Object is no longer allowed"
+  ],
+  [
+   "error",
+   "Probe.scala",
+   5,
+   29,
+   "E051",
+   "Ambiguous overload. The overloaded alternatives of method [T <: CharSequence](x: T): CharSequence with types\n [T <: CharSequence](x: T): CharSequence\n [T <: String](x: T): String\nboth match arguments ((\"ok\" : String))\n\nNote: Overloaded definitions introduced by refinements cannot be resolved"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "3 errors found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

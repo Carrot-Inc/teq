@@ -1,0 +1,24 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   8,
+   21,
+   "E172",
+   "No given instance of type Ev[String] was found for parameter x of method summon in object Predef.\nI found:\n\n    ev(/* missing */summon[T])\n\nBut no implicit values were found that match type T."
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

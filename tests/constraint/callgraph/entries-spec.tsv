@@ -1,0 +1,50 @@
+# The closure's entries (the brief's item 1), expanded by closure.py into node ids. kind "file": every definition of
+# that file; kind "node": one definition by its id (nodes.tsv). why: the brief's words.
+kind	value	why
+file	core/ConstraintHandling.scala	every function of ConstraintHandling
+file	core/OrderingConstraint.scala	every function of OrderingConstraint
+file	core/Constraint.scala	every function of Constraint (OrderingConstraint's interface)
+file	core/TyperState.scala	every function of TyperState
+file	core/GadtConstraint.scala	every function of GadtConstraint and GadtState
+node	TypeComparer.recur.secondTry.compareTypeParamRef@455	isSubType's arm on a type parameter (left), TC 455-465
+node	TypeComparer.recur.compareTypeParamRef@628	isSubType's arm on a type parameter (right), TC 628-648
+node	TypeComparer.typeVarInstance@137	a type variable against its origin, TC 137
+node	TypeComparer.either@2001	either
+node	TypeComparer.sufficientEither@2043	either's sufficient mode, TC 2043-2062
+node	TypeComparer.necessaryEither@2115	necessaryEither, TC 2115-2147
+node	TypeComparer.lub@2572	lub
+node	TypeComparer.glb@2525	glb
+node	TypeComparer.lubArgs@2624	lubArgs
+node	TypeComparer.glbArgs@2656	glbArgs
+node	TypeComparer.isSameType@2463	equality, TC 2463-2474
+node	TypeComparer.rollbackConstraintsUnless@2188	equality's and the alternatives' rollback, TC 2188-2193
+node	TypeComparer.isSubArgs@1807	isSubArgs, TC 1807-1945
+node	TypeComparer.comparingTypeLambdas@212	compared lambdas
+node	TypeComparer.narrowGADTBounds@2359	the GADT path, TC 2359-2369
+node	TypeComparer.gadtBounds@134	the GADT path
+node	TypeComparer.gadtAddBound@135	the GADT path
+node	TypeComparer.recur.thirdTryNamed.compareGADT@580	the GADT path
+node	TypeComparer.recur.fourthTry.compareGADT@979	the GADT path
+node	TypeComparer.recur.compareAppliedType2.byGadtBounds@1453	the GADT path (applied bounds, TC 1351-1365)
+node	TypeComparer.recur.compareAppliedType1.byGadtBounds@1516	the GADT path (applied bounds, TC 1515-1520)
+node	TypeComparer.necessaryGadtConstraint@2175	necessaryGadtConstraint (consumer, programme section 4)
+node	TypeComparer.necessarySubType@152	necessarySubType (match reducer row 13)
+node	TypeComparer.recur.monitoredIsSubType@257	the comparer's recursion guard (match reducer row 22)
+node	TypeComparer.recur@255	the comparer's recursion and its guard, TC 257-299, 1625-1641
+node	ConstraintHandling.dropTransparentTraits@599	dropTransparentTraits (consumer)
+node	Inferencing.interpolateTypeVars@664	interpolateTypeVars (consumer)
+node	Inferencing$.isFullyDefined@30	isFullyDefined (consumer)
+node	Inferencing$.instDecision@451	instDecision (consumer)
+node	Inferencing$.instantiateSelected@61	instantiateSelected (consumer)
+node	ProtoTypes$.Compatibility.constrainResult@86	constrainResult (consumer)
+node	ProtoTypes$.Compatibility.constrainResult@122	constrainResult (consumer)
+node	ProtoTypes$.wildApprox@968	wildApprox (consumer)
+node	ProtoTypes$.wildApprox@1081	wildApprox (consumer)
+node	ProtoTypes$.resultTypeApprox@899	resultTypeApprox (consumer)
+node	ConstraintHandling.widenInferred@673	widenInferred with hardness (consumer)
+node	ConstraintHandling.instanceType@735	instanceType (consumer)
+node	Applications.widenEnumCase@1689	widenEnumCase, Applications 1697 (dropTransparentTraits' second caller)
+node	Implicits$.ImplicitRefs.filterMatching@123	the eligibility, Implicits 239-260
+node	Implicits$.ContextualImplicits.uncachedEligible@359	the eligibility, Implicits 340-364
+node	Implicits.ImplicitSearch.wildProto@1287	the implicit search's wildProto, Implicits 1286-1289
+node	Implicits.ImplicitSearch.searchImplicit.disambiguate@1406	the retained candidate states merged, Implicits 1429-1432

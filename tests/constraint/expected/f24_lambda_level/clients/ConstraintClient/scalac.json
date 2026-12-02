@@ -1,0 +1,7 @@
+{
+ "exit": 3,
+ "crash": "java.lang.AssertionError: assertion failed: unresolved symbols: class Local in object Main (line -1) # when pickling ConstraintClient.scala",
+ "diagnostics": [],
+ "main": null,
+ "output": null
+}

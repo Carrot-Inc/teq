@@ -1,0 +1,960 @@
+name	calls	class	reenters	defined_at	first_callers
+ctx	296	contexts, modes and settings	-	core/Contexts.scala:64	Run.scala:366; Run.scala:370; Run.scala:382
+symbol	152	symbols and denotations | the type layer | trees	-	ast/Trees.scala:150, core/Annotations.scala:25, core/Symbols.scala:314, core/Types.scala:2416	core/Constants.scala:153; core/ConstraintHandling.scala:204; core/ConstraintHandling.scala:204
+tpe	124	trees | utilities and the rest	-	ast/Trees.scala:76, core/Constants.scala:39	core/TypeComparer.scala:414; core/TypeComparer.scala:414; core/TypeComparer.scala:1740
+i	106	utilities and the rest	-	core/Decorators.scala:314	core/ConstraintHandling.scala:392; core/ConstraintHandling.scala:402; core/ConstraintHandling.scala:391
+is	102	contexts, modes and settings | phases | symbols and denotations | trees | utilities and the rest	-	ast/untpd.scala:259, ast/untpd.scala:260, core/Flags.scala:60, core/Flags.scala:68 ...	core/ConstraintHandling.scala:91; core/ConstraintHandling.scala:224; core/ConstraintHandling.scala:225
+defn	66	symbols and denotations	-	core/Symbols.scala:560	Run.scala:570; core/ConstraintHandling.scala:301; core/ConstraintHandling.scala:393
+origin	61	capture checking (the named boundary) | the type layer	origin	cc/Capability.scala:294, core/Types.scala:5055	core/ConstraintHandling.scala:162; core/ConstraintHandling.scala:212; core/ConstraintHandling.scala:240
+resultType	59	the type layer	resultType	core/Types.scala:1875, core/Types.scala:3815, core/Types.scala:3866, core/Types.scala:4078	core/OrderingConstraint.scala:831; core/TypeApplications.scala:561; core/TypeComparer.scala:676
+info	53	symbols and denotations | the type layer | utilities and the rest	-	core/Denotations.scala:188, core/Names.scala:183, core/Types.scala:2467, semanticdb/PPrint.scala:289	core/Constants.scala:153; core/Constants.scala:154; core/Denotations.scala:421
+srcPos	49	symbols and denotations | trees	-	ast/Positioned.scala:60, core/Symbols.scala:396	inlines/Inliner.scala:910; inlines/Inlines.scala:458; transform/PostTyper.scala:503
+widen	49	the type layer	resultType,underlying,widen	core/Types.scala:1380	core/ConstraintHandling.scala:309; core/ConstraintHandling.scala:709; core/TypeComparer.scala:132
+name	44	reporting and printing | symbols and denotations | the type layer | trees | utilities and the rest	-	ast/Trees.scala:280, classpath/ClassPath.scala:42, classpath/ClassPath.scala:49, classpath/ClassPath.scala:79 ...	core/Definitions.scala:1970; core/GadtConstraint.scala:187; core/TypeComparer.scala:340
+parent	44	the type layer	-	core/Types.scala:3262	core/ConstraintHandling.scala:713; core/ConstraintHandling.scala:715; core/OrderingConstraint.scala:569
+paramInfos	40	the type layer	-	core/Types.scala:3862	core/Constants.scala:160; core/ConstraintHandling.scala:849; core/Denotations.scala:561
+underlying	40	the type layer	instanceOpt,origin,ref,underlying	core/Types.scala:2186, core/Types.scala:2977, core/Types.scala:3032, core/Types.scala:3141 ...	core/ConstraintHandling.scala:376; core/OrderingConstraint.scala:562; core/OrderingConstraint.scala:563
+prefix	39	symbols and denotations	-	core/Denotations.scala:598	core/ConstraintHandling.scala:204; core/ConstraintHandling.scala:519; core/ConstraintHandling.scala:532
+tp1	39	the type layer	-	core/Types.scala:3527	core/ConstraintHandling.scala:304; core/ConstraintHandling.scala:372; core/ConstraintHandling.scala:711
+tp2	39	the type layer	-	core/Types.scala:3528	core/ConstraintHandling.scala:304; core/ConstraintHandling.scala:373; core/ConstraintHandling.scala:711
+unapply	39	capture checking (the named boundary) | phases | symbols and denotations | the type layer | trees | utilities and the rest	dealias,decompose,isRef,resultType,tparams	ast/TreeInfo.scala:1231, ast/Trees.scala:1851, ast/Trees.scala:1856, ast/tpd.scala:1447 ...	core/Definitions.scala:1965; core/OrderingConstraint.scala:564; core/OrderingConstraint.scala:645
+classSymbol	37	symbols and denotations | the type layer | utilities and the rest	entry	core/SymDenotations.scala:1939, core/Types.scala:629, core/classfile/ClassfileParser.scala:1242	core/Constants.scala:158; core/PatternTypeConstrainer.scala:80; core/PatternTypeConstrainer.scala:81
+dealias	37	the type layer	dealias	core/Types.scala:1578	core/Constants.scala:152; core/Definitions.scala:1962; core/OrderingConstraint.scala:856
+fresh	36	contexts, modes and settings	fresh,freshOver	core/Contexts.scala:511, core/Contexts.scala:960	Run.scala:565; core/Contexts.scala:521; core/Contexts.scala:857
+mode	35	contexts, modes and settings	-	core/Contexts.scala:143	core/ConstraintHandling.scala:91; core/ConstraintHandling.scala:261; core/ConstraintHandling.scala:819
+owner	34	capture checking (the named boundary) | contexts, modes and settings | phases | symbols and denotations	-	cc/CaptureSet.scala:88, core/Contexts.scala:144, core/SymDenotations.scala:2676, core/SymDenotations.scala:63 ...	core/Contexts.scala:436; core/Contexts.scala:436; core/Contexts.scala:437
+paramRefs	31	the type layer	recur	core/Types.scala:3877	core/ConstraintHandling.scala:792; core/GadtConstraint.scala:40; core/GadtConstraint.scala:219
+paramNames	30	the type layer	-	core/Types.scala:3861	core/Denotations.scala:566; core/Denotations.scala:566; core/OrderingConstraint.scala:71
+isClass	28	symbols and denotations | utilities and the rest	-	classpath/FileUtils.scala:18, classpath/FileUtils.scala:54, core/SymDenotations.scala:594, core/Symbols.scala:194 ...	core/Constants.scala:153; core/PatternTypeConstrainer.scala:113; core/PatternTypeConstrainer.scala:118
+toText	28	reporting and printing	fullBounds,level,ref,symbols,toText	printing/PlainPrinter.scala:119, printing/PlainPrinter.scala:702, printing/PlainPrinter.scala:741, printing/PlainPrinter.scala:743 ...	core/GadtConstraint.scala:152; core/OrderingConstraint.scala:999; core/TypeComparer.scala:3616
+bounds	27	the type layer	bounds	core/Types.scala:1913	core/Constants.scala:154; core/ConstraintHandling.scala:448; core/ConstraintHandling.scala:450
+cls	27	the type layer	-	core/Types.scala:3136	core/Denotations.scala:551; core/Denotations.scala:551; core/PatternTypeConstrainer.scala:232
+widenExpr	27	the type layer	-	core/Types.scala:1418	core/Denotations.scala:582; core/TypeComparer.scala:646; core/TypeComparer.scala:738
+derivesFrom	24	symbols and denotations | the type layer	loop	core/SymDenotations.scala:870, core/SymDenotations.scala:882, core/Types.scala:283	core/PatternTypeConstrainer.scala:83; core/PatternTypeConstrainer.scala:84; core/PatternTypeConstrainer.scala:86
+show	24	reporting and printing	toText	printing/Showable.scala:23	core/OrderingConstraint.scala:362; core/OrderingConstraint.scala:969; core/OrderingConstraint.scala:971
+superType	24	the type layer | utilities and the rest	underlying	core/Types.scala:2193, core/Types.scala:3178, core/Types.scala:4742, semanticdb/generated/Type.scala:368 ...	core/ConstraintHandling.scala:645; core/PatternTypeConstrainer.scala:150; core/PatternTypeConstrainer.scala:233
+span	23	trees | utilities and the rest	-	ast/Trees.scala:1047, ast/Trees.scala:1075, util/SourcePosition.scala:109	inlines/Inliner.scala:884; transform/PostTyper.scala:497; transform/PostTyper.scala:626
+error	22	utilities and the rest	msg,reporter	parsing/CharArrayReader.scala:18, report.scala:70, report.scala:75, report.scala:78 ...	inlines/Inlines.scala:458; transform/PostTyper.scala:618; transform/PostTyper.scala:677
+TypedSplice	21	trees	-	ast/untpd.scala:748	transform/YCheckPositions.scala:31; typer/Applications.scala:1951; typer/Applications.scala:2986
+withType	21	trees	reporter	ast/Trees.scala:94	inlines/Inliner.scala:898; transform/PostTyper.scala:544; transform/PostTyper.scala:681
+hiBound	20	the type layer	-	core/Types.scala:1931	core/Definitions.scala:1964; core/GadtConstraint.scala:100; core/TypeComparer.scala:2211
+loBound	20	the type layer	-	core/Types.scala:1925	core/GadtConstraint.scala:108; core/TypeComparer.scala:2634; core/TypeComparer.scala:2634
+typeParams	20	symbols and denotations | the type layer | utilities and the rest	record,tparams	core/SymDenotations.scala:1549, core/TypeApplications.scala:170, parsing/JavaParsers.scala:535	core/NamerOps.scala:298; core/OrderingConstraint.scala:320; core/PatternTypeConstrainer.scala:261
+AnyType	19	symbols and denotations	-	core/Definitions.scala:290	core/ConstraintHandling.scala:606; core/GadtConstraint.scala:216; core/OrderingConstraint.scala:556
+em	19	utilities and the rest	-	core/Decorators.scala:320	core/ConstraintHandling.scala:164; core/Types.scala:2607; transform/PostTyper.scala:619
+exists	19	contexts, modes and settings | symbols and denotations | the type layer	-	core/Denotations.scala:84, core/Phases.scala:31, core/Types.scala:156	core/OrderingConstraint.scala:689; core/PatternTypeConstrainer.scala:153; core/SymDenotations.scala:2252
+stripTypeVar	19	the type layer	stripTypeVar	core/Types.scala:1341, core/Types.scala:5892	core/Constants.scala:152; core/Definitions.scala:1962; core/OrderingConstraint.scala:679
+transform	19	trees	constr,record,ref,tparams,transform	ast/Trees.scala:1541, ast/Trees.scala:1660	transform/PostTyper.scala:489; transform/PostTyper.scala:504; transform/PostTyper.scala:578
+ref	18	the typer outside the programme | trees	dealias,ref	ast/tpd.scala:475, ast/tpd.scala:499, typer/Implicits.scala:55	inlines/Inliner.scala:884; reporting/messages.scala:3172; transform/PostTyper.scala:668
+foldOver	16	the type layer | trees	applyToPrefix,bounds,constr,record,ref,refs	ast/Trees.scala:1687, core/Types.scala:6947	core/GadtConstraint.scala:145; core/Types.scala:7114; core/Types.scala:7118
+subst	16	the type layer	subst	core/Types.scala:1969, core/Types.scala:1984	core/Denotations.scala:559; core/Denotations.scala:567; core/TypeComparer.scala:676
+value	16	contexts, modes and settings | reporting and printing | utilities and the rest	level	config/CliCommand.scala:149, config/Settings.scala:346, config/Settings.scala:37, reporting/MessageRendering.scala:356 ...	Run.scala:382; Run.scala:574; core/OrderingConstraint.scala:973
+paramNum	15	the type layer	-	core/Types.scala:4881	core/Constants.scala:160; core/OrderingConstraint.scala:90; core/OrderingConstraint.scala:98
+resType	15	the type layer	-	core/Types.scala:3810, core/Types.scala:3863	core/ConstraintHandling.scala:717; core/Denotations.scala:559; core/Denotations.scala:559
+settings	15	contexts, modes and settings	-	core/Contexts.scala:551	Run.scala:382; Run.scala:574; core/OrderingConstraint.scala:973
+source	15	contexts, modes and settings | phases | symbols and denotations | trees | utilities and the rest	-	ast/Positioned.scala:52, classpath/ClassPath.scala:50, classpath/ClassPath.scala:81, classpath/ClassPath.scala:88 ...	core/Contexts.scala:633; core/TypeComparer.scala:3982; transform/PostTyper.scala:569
+Apply	14	phases | the typer outside the programme | trees	assignType,reporter,widen	ast/Trees.scala:1298, ast/tpd.scala:43, ast/untpd.scala:402, ast/untpd.scala:490 ...	inlines/Inliner.scala:941; typer/Applications.scala:1717; typer/Applications.scala:2986
+hasErrors	14	phases | reporting and printing	restore	reporting/Reporter.scala:110, transform/init/Semantic.scala:438	core/TyperState.scala:176; typer/Applications.scala:1736; typer/Applications.scala:1758
+erasedTypes	13	contexts, modes and settings	-	core/Contexts.scala:363, core/Phases.scala:485	core/TypeComparer.scala:351; core/TypeComparer.scala:335; core/TypeComparer.scala:1905
+inContext	13	contexts, modes and settings	-	core/Contexts.scala:67	core/TypeOps.scala:776; core/TyperState.scala:229; transform/TreeChecker.scala:117
+isSoft	13	the type layer	-	core/Types.scala:3635	core/OrderingConstraint.scala:551; core/TypeComparer.scala:537; core/TypeComparer.scala:809
+stripLazyRef	13	the type layer	ref	core/Types.scala:1367	core/TypeComparer.scala:2562; core/TypeComparer.scala:2562; core/TypeComparer.scala:2614
+typeRef	13	symbols and denotations | utilities and the rest	-	core/SymDenotations.scala:1554, core/SymDenotations.scala:2022, semanticdb/generated/Type.scala:365	core/NamerOps.scala:299; core/SymDenotations.scala:2380; transform/TypeTestsCasts.scala:275
+withSpan	13	trees | utilities and the rest	-	ast/Positioned.scala:67, util/SourcePosition.scala:65	inlines/Inliner.scala:618; inlines/Inliner.scala:884; transform/PostTyper.scala:497
+append	12	reporting and printing | utilities and the rest	-	printing/Texts.scala:64, reporting/Message.scala:462, util/CharBuffer.scala:12	core/TypeComparer.scala:4020; core/TypeComparer.scala:4022; core/TypeComparer.scala:4033
+appliedTo	12	the type layer | trees	bounds,instantiate,record,ref,stripTypeVar	ast/tpd.scala:991, ast/tpd.scala:995, core/TypeApplications.scala:374, core/TypeApplications.scala:443 ...	core/TypeComparer.scala:1271; core/TypeComparer.scala:1276; core/TypeComparer.scala:2822
+baseType	12	the type layer	record	core/Types.scala:1289	core/PatternTypeConstrainer.scala:132; core/PatternTypeConstrainer.scala:252; core/PatternTypeConstrainer.scala:253
+member	12	the type layer	record	core/Types.scala:786	core/TypeComparer.scala:694; core/TypeComparer.scala:1875; core/TypeComparer.scala:2221
+withMode	12	contexts, modes and settings	-	core/Contexts.scala:104	core/Types.scala:5323; printing/PlainPrinter.scala:348; reporting/Reporter.scala:173
+Select	11	the typer outside the programme | trees	assignType	ast/Trees.scala:1277, ast/tpd.scala:28, ast/tpd.scala:31, ast/untpd.scala:398 ...	inlines/Inliner.scala:888; inlines/Inliner.scala:898; typer/Typer.scala:833
+captureSet	11	utilities and the rest	-	parsing/Parsers.scala:1694	core/TypeComparer.scala:441; core/TypeComparer.scala:441; core/TypeComparer.scala:549
+compilationUnit	11	contexts, modes and settings	-	core/Contexts.scala:204	core/Phases.scala:412; inlines/Inliner.scala:952; transform/PostTyper.scala:547
+isStable	11	the type layer | the typer outside the programme	resultType,stripTypeVar	core/Types.scala:175, core/Types.scala:7215, typer/RefChecks.scala:36	core/TypeComparer.scala:311; core/TypeComparer.scala:437; core/TypeComparer.scala:615
+paramVarianceSign	11	utilities and the rest	-	core/ParamInfo.scala:44	core/PatternTypeConstrainer.scala:262; core/PatternTypeConstrainer.scala:240; core/TypeComparer.scala:1830
+scope	11	contexts, modes and settings	-	core/Contexts.scala:146	core/Contexts.scala:437; core/Contexts.scala:441; core/Contexts.scala:630
+termRef	11	symbols and denotations	-	core/SymDenotations.scala:1557	core/TypeErasure.scala:884; core/TypeOps.scala:774; transform/patmat/Space.scala:683
+isAny	10	the type layer	isRef	core/Types.scala:230	core/ConstraintHandling.scala:798; core/GadtConstraint.scala:112; core/TypeComparer.scala:494
+isError	10	phases | symbols and denotations | the type layer | utilities and the rest	stripTypeVar	core/SymDenotations.scala:603, core/Types.scala:409, semanticdb/generated/Diagnostic.scala:122, transform/localopt/FormatChecker.scala:160	core/TypeComparer.scala:3719; core/TypeComparer.scala:3743; typer/Applications.scala:663
+isRefining	10	the type layer	-	core/Types.scala:5905	core/TypeComparer.scala:373; core/TypeComparer.scala:565; core/TypeComparer.scala:903
+mapOver	10	the type layer	fresh,isImport,mapArgs,record,ref,refs	core/TypeOps.scala:134, core/Types.scala:6429, core/Types.scala:6544, core/Types.scala:6546 ...	core/GadtConstraint.scala:120; core/TypeComparer.scala:3816; core/TypeOps.scala:173
+phase	10	contexts, modes and settings	-	core/Contexts.scala:356	core/TypeComparer.scala:479; core/TypeComparer.scala:1772; core/TypeComparer.scala:2720
+tpes	10	trees	-	ast/tpd.scala:1370	transform/PostTyper.scala:660; typer/Inferencing.scala:397; typer/ProtoTypes.scala:624
+tpt	10	trees	-	ast/Trees.scala:422	transform/PostTyper.scala:584; transform/PostTyper.scala:585; transform/PostTyper.scala:591
+derivedLambdaType	9	the type layer	-	core/Types.scala:3954	core/ConstraintHandling.scala:717; core/Denotations.scala:561; core/Denotations.scala:569
+hasSameLengthAs	9	utilities and the rest	loop	core/Decorators.scala:199	core/Denotations.scala:566; core/TypeComparer.scala:675; core/TypeComparer.scala:1071
+isImplicitMethod	9	the type layer	-	core/Types.scala:533	core/Denotations.scala:558; core/Denotations.scala:558; core/TypeComparer.scala:829
+isLambdaSub	9	the type layer	-	core/TypeApplications.scala:243	core/ConstraintHandling.scala:644; core/TypeComparer.scala:610; core/TypeComparer.scala:861
+msg	9	reporting and printing | the type layer | the typer outside the programme	msg	core/Types.scala:5979, reporting/Message.scala:381, typer/Implicits.scala:551, typer/Implicits.scala:611	core/Types.scala:873; printing/PlainPrinter.scala:288; typer/Applications.scala:1712
+parents	9	phases | the type layer | trees	subst	ast/Trees.scala:1000, ast/untpd.scala:58, core/Types.scala:1818, transform/OverridingPairs.scala:45	core/PatternTypeConstrainer.scala:115; core/PatternTypeConstrainer.scala:122; core/TypeOps.scala:424
+run	9	contexts, modes and settings	-	core/Contexts.scala:207, core/Phases.scala:394	core/OrderingConstraint.scala:171; core/OrderingConstraint.scala:171; core/Phases.scala:406
+superTypeNormalized	9	the type layer	-	core/Types.scala:2198	core/TypeComparer.scala:1384; core/TypeComparer.scala:1384; core/TypeComparer.scala:1448
+typeOpt	9	trees	-	ast/Trees.scala:139	inlines/Inliner.scala:898; printing/RefinedPrinter.scala:966; typer/ProtoTypes.scala:455
+Ident	8	trees	assignType	ast/Trees.scala:1273, ast/tpd.scala:25, ast/untpd.scala:396	inlines/Inliner.scala:877; typer/Checking.scala:1644; typer/QuotesAndSplices.scala:115
+NothingType	8	symbols and denotations	-	core/Definitions.scala:479	core/ConstraintHandling.scala:301; core/OrderingConstraint.scala:487; core/OrderingConstraint.scala:556
+derivedTypeBounds	8	the type layer	-	core/Types.scala:5733, core/Types.scala:6293	core/ConstraintHandling.scala:195; core/ConstraintHandling.scala:329; core/ConstraintHandling.scala:330
+foreachBinding	8	utilities and the rest	-	util/SimpleIdentityMap.scala:16	core/OrderingConstraint.scala:880; core/OrderingConstraint.scala:885; core/OrderingConstraint.scala:901
+isAfterTyper	8	contexts, modes and settings	-	core/Contexts.scala:369	core/ConstraintHandling.scala:150; core/ConstraintHandling.scala:557; core/TypeComparer.scala:1873
+isEmpty	8	symbols and denotations | trees | utilities and the rest	-	ast/Trees.scala:1072, ast/Trees.scala:1094, ast/Trees.scala:794, core/Names.scala:146 ...	transform/YCheckPositions.scala:31; typer/Applications.scala:1713; typer/Implicits.scala:1117
+isPermanentlyInstantiated	8	the type layer	-	core/Types.scala:5121	core/OrderingConstraint.scala:318; core/OrderingConstraint.scala:718; core/OrderingConstraint.scala:784
+isSingleton	8	the type layer	dealias	core/Types.scala:342	core/TypeComparer.scala:551; core/TypeComparer.scala:951; core/TypeComparer.scala:2515
+mapconserve	8	utilities and the rest	loop	core/Decorators.scala:91	core/TypeComparer.scala:1267; typer/Applications.scala:1961; typer/Applications.scala:1832
+nestingLevel	8	contexts, modes and settings	nestingLevel	core/Contexts.scala:254	core/Types.scala:5219; inlines/Inlines.scala:425; typer/Inferencing.scala:730
+signature	8	the type layer	signature	core/Types.scala:2058, core/Types.scala:2375, core/Types.scala:3818, core/Types.scala:4049	core/TypeComparer.scala:344; core/TypeComparer.scala:344; core/TypeComparer.scala:827
+addMode	7	contexts, modes and settings	-	core/Contexts.scala:815, core/Contexts.scala:819	Run.scala:572; Run.scala:575; core/TypeOps.scala:776
+argInfos	7	the type layer	underlying	core/TypeApplications.scala:552	core/TypeApplications.scala:562; core/TypeComparer.scala:1909; core/TypeComparer.scala:1924
+asClass	7	symbols and denotations	-	core/SymDenotations.scala:600, core/Symbols.scala:195	core/PatternTypeConstrainer.scala:131; core/PatternTypeConstrainer.scala:126; core/TypeComparer.scala:3192
+changePrec	7	reporting and printing	-	printing/Printer.scala:72	printing/PlainPrinter.scala:262; printing/PlainPrinter.scala:264; printing/PlainPrinter.scala:266
+derivedAppliedType	7	the type layer	-	core/Types.scala:4838	core/PatternTypeConstrainer.scala:242; core/TypeComparer.scala:1719; core/TypeComparer.scala:3080
+derivedOrType	7	the type layer	-	core/Types.scala:3715	core/ConstraintHandling.scala:722; core/ConstraintHandling.scala:723; core/GadtConstraint.scala:198
+derivedRefinedType	7	the type layer	-	core/Types.scala:3292	core/ConstraintHandling.scala:713; core/TypeComparer.scala:1978; core/TypeComparer.scala:2835
+derivedSelect	7	the type layer	reduced	core/Types.scala:2831	core/TypeComparer.scala:3802; core/TypeComparer.scala:3808; core/TypeComparer.scala:3810
+echo	7	utilities and the rest	msg,reporter	report.scala:17	core/TypeComparer.scala:2979; core/TypeComparer.scala:2991; core/TypeComparer.scala:2981
+empty	7	the type layer | utilities and the rest	-	core/Types.scala:5846, core/Types.scala:7172, util/SimpleIdentityMap.scala:45	core/OrderingConstraint.scala:236; core/PatternTypeConstrainer.scala:240; core/TyperState.scala:109
+fail	7	the type layer | the typer outside the programme	msg	core/TypeOps.scala:253, typer/Applications.scala:572, typer/Typer.scala:224	core/TypeOps.scala:287; core/TypeOps.scala:292; core/TypeOps.scala:293
+isType	7	symbols and denotations | trees | utilities and the rest	-	ast/Trees.scala:153, ast/Trees.scala:238, ast/Trees.scala:274, ast/Trees.scala:287 ...	core/NamerOps.scala:284; core/TypeErasure.scala:877; inlines/Inliner.scala:900
+isValueType	7	the type layer | trees	-	ast/tpd.scala:872, core/Types.scala:162	core/TypeComparer.scala:1874; typer/Applications.scala:1695; typer/ProtoTypes.scala:267
+level	7	inlining and macros | the typer outside the programme	level	staging/StagingLevel.scala:23, typer/Implicits.scala:101, typer/Implicits.scala:56	typer/Implicits.scala:263; typer/Implicits.scala:324; typer/Implicits.scala:325
+paramInfo	7	the type layer | utilities and the rest	-	core/ParamInfo.scala:24, core/Types.scala:4883	core/ConstraintHandling.scala:874; core/ConstraintHandling.scala:874; core/TypeComparer.scala:760
+paramName	7	the type layer | utilities and the rest	-	core/ParamInfo.scala:21, core/Types.scala:4882	core/ConstraintHandling.scala:235; core/ConstraintHandling.scala:224; core/ConstraintHandling.scala:225
+sourceVersion	7	contexts, modes and settings	-	config/Feature.scala:186	core/TypeComparer.scala:2517; core/TypeComparer.scala:2817; core/TypeComparer.scala:3955
+typer	7	contexts, modes and settings	-	core/Contexts.scala:533	inlines/Inlines.scala:435; typer/Checking.scala:1644; typer/ProtoTypes.scala:418
+unusableForInference	7	the type layer	refs,resultType,underlying,unusableForInference	core/Types.scala:424	typer/Implicits.scala:1120; typer/Implicits.scala:1121; typer/ProtoTypes.scala:295
+Function	6	trees	-	ast/untpd.scala:670	typer/Migrations.scala:73; typer/ProtoTypes.scala:475; typer/Typer.scala:1850
+Tuple	6	trees	-	ast/untpd.scala:698	typer/ProtoTypes.scala:601; typer/ProtoTypes.scala:602; typer/Typer.scala:2019
+atoms	6	the type layer	dealias,underlying	core/Types.scala:1507, core/Types.scala:3701	core/TypeComparer.scala:1788; core/TypeComparer.scala:1790; core/TypeComparer.scala:1783
+close	6	reporting and printing | the type layer | utilities and the rest	current,subst,underlying	core/TypeOps.scala:450, interactive/InteractiveDriver.scala:199, printing/Texts.scala:32, profile/ChromeTrace.scala:57 ...	core/TypeOps.scala:456; core/TypeOps.scala:457; printing/PlainPrinter.scala:250
+derivedAndType	6	the type layer	-	core/Types.scala:3562	core/ConstraintHandling.scala:711; core/GadtConstraint.scala:196; core/OrderingConstraint.scala:494
+errorsReported	6	reporting and printing	-	reporting/Reporter.scala:136	core/TypeComparer.scala:2315; core/TyperState.scala:68; core/TyperState.scala:259
+implicitName	6	the type layer	-	core/Types.scala:2960	typer/Implicits.scala:319; typer/Implicits.scala:343; typer/Implicits.scala:347
+isAtLeast	6	contexts, modes and settings	-	config/SourceVersion.scala:37	core/TypeComparer.scala:3955; core/Types.scala:5412; typer/Implicits.scala:1827
+isContextFunctionType	6	symbols and denotations	asContextFunctionType	core/Definitions.scala:1974	typer/Implicits.scala:1192; typer/ProtoTypes.scala:52; typer/Typer.scala:1691
+isExactlyNothing	6	the type layer	-	core/Types.scala:246	core/TypeComparer.scala:3125; core/TypeComparer.scala:3125; core/Types.scala:2597
+log	6	utilities and the rest	msg	report.scala:121	core/ConstraintHandling.scala:397; core/ConstraintHandling.scala:504; core/TypeComparer.scala:260
+outer	6	capture checking (the named boundary) | contexts, modes and settings | phases | utilities and the rest	-	cc/CheckCaptures.scala:75, core/Contexts.scala:133, parsing/Scanners.scala:1610, transform/ExplicitOuter.scala:378 ...	core/Contexts.scala:436; typer/Implicits.scala:1132; typer/Namer.scala:866
+showLocated	6	symbols and denotations	-	core/Symbols.scala:438	core/Denotations.scala:500; core/Denotations.scala:500; core/TypeComparer.scala:3420
+stripped	6	the type layer	stripTypeVar	core/Types.scala:1349, core/Types.scala:5196, core/Types.scala:5900	core/ConstraintHandling.scala:301; core/TypeComparer.scala:1839; core/TypeComparer.scala:1840
+substParams	6	capture checking (the named boundary) | the type layer	-	cc/CaptureSet.scala:445, core/Types.scala:2004	typer/ProtoTypes.scala:909; typer/ProtoTypes.scala:906; typer/Synthesizer.scala:603
+typedExpr	6	the typer outside the programme	typed	typer/Typer.scala:4133	transform/TreeChecker.scala:131; typer/Typer.scala:1943; typer/Typer.scala:2387
+upper	6	the type layer	upper	core/Types.scala:5858	core/ConstraintHandling.scala:236; transform/PostTyper.scala:640; typer/ProtoTypes.scala:893
+CaseDef	5	trees	assignType	ast/Trees.scala:1346, ast/Trees.scala:1491, ast/tpd.scala:135, ast/untpd.scala:416	typer/Typer.scala:2019; typer/Typer.scala:2377; typer/Typer.scala:2403
+annot	5	utilities and the rest	-	parsing/Parsers.scala:3598	core/OrderingConstraint.scala:569; core/TypeComparer.scala:904; core/TypeComparer.scala:1724
+assignType	5	the typer outside the programme	assignType,bounds,instantiate,ref,reporter,resultType	typer/TypeAssigner.scala:206, typer/TypeAssigner.scala:209, typer/TypeAssigner.scala:212, typer/TypeAssigner.scala:226 ...	typer/Typer.scala:1522; typer/Typer.scala:2403; typer/Typer.scala:2433
+baseClasses	5	symbols and denotations | the type layer	record,recur	core/SymDenotations.scala:2037, core/SymDenotations.scala:3122, core/Types.scala:3488, core/Types.scala:3544 ...	core/TypeComparer.scala:1426; core/TypeComparer.scala:1969; core/TypeComparer.scala:3231
+dealiasKeepRefiningAnnots	5	the type layer	dealias	core/Types.scala:1587	core/OrderingConstraint.scala:759; core/TypeComparer.scala:509; core/TypeComparer.scala:797
+deepenProto	5	the type layer	deepenProto	core/Types.scala:1946	typer/Implicits.scala:1159; typer/ProtoTypes.scala:301; typer/ProtoTypes.scala:638
+deepenProtoTrans	5	the type layer	deepenProtoTrans	core/Types.scala:1951	typer/ProtoTypes.scala:182; typer/ProtoTypes.scala:304; typer/ProtoTypes.scala:641
+derivedAnnotatedType	5	the type layer	-	core/Types.scala:5887	core/OrderingConstraint.scala:569; core/TypeComparer.scala:1724; core/TypeOps.scala:180
+existsPart	5	the type layer	-	core/Types.scala:582	core/ConstraintHandling.scala:339; core/OrderingConstraint.scala:989; core/TypeComparer.scala:1773
+isAnyKind	5	the type layer	isRef	core/Types.scala:232	core/TypeComparer.scala:623; core/TypeComparer.scala:2529; core/TypeComparer.scala:2530
+isErroneous	5	the type layer	isErroneous,widen	core/Types.scala:414	typer/ProtoTypes.scala:292; typer/ProtoTypes.scala:624; typer/ProtoTypes.scala:691
+isExtension	5	the typer outside the programme	-	typer/Implicits.scala:63	typer/Implicits.scala:1232; typer/Implicits.scala:1244; typer/Implicits.scala:1269
+isFunctionType	5	symbols and denotations	-	core/Definitions.scala:1859	core/TypeComparer.scala:692; core/Types.scala:935; core/Types.scala:1903
+isPrimitiveValueClass	5	symbols and denotations	-	core/SymDenotations.scala:665	core/Constants.scala:158; core/TypeErasure.scala:868; transform/TypeTestsCasts.scala:269
+isResultDependent	5	the type layer	-	core/Types.scala:3868	transform/PostTyper.scala:514; transform/patmat/Space.scala:617; typer/ProtoTypes.scala:900
+isStatic	5	symbols and denotations | utilities and the rest	initial	core/SymDenotations.scala:754, core/Symbols.scala:217, core/classfile/ClassfileParser.scala:1321, semanticdb/Scala3.scala:448 ...	core/ConstraintHandling.scala:204; core/TypeOps.scala:137; printing/RefinedPrinter.scala:967
+isTyper	5	contexts, modes and settings	id	core/Contexts.scala:371, core/Phases.scala:332, core/Phases.scala:445	core/Denotations.scala:453; core/Denotations.scala:454; core/TypeComparer.scala:479
+migrateTo3	5	contexts, modes and settings	-	config/Feature.scala:195	core/TypeComparer.scala:758; core/TypeComparer.scala:2566; typer/Implicits.scala:322
+normalized	5	the type layer	tryNormalize	core/Types.scala:1625	core/Types.scala:356; core/Types.scala:1631; core/Types.scala:5325
+occursIn	5	the type layer	-	core/Types.scala:461	core/ConstraintHandling.scala:309; core/ConstraintHandling.scala:311; core/ConstraintHandling.scala:579
+reason	5	the type layer | the typer outside the programme	findMember	core/TypeErrors.scala:62, typer/Implicits.scala:454	reporting/messages.scala:351; typer/Implicits.scala:1165; typer/Implicits.scala:1789
+recheck	5	phases	-	transform/Recheck.scala:608	transform/Recheck.scala:432; transform/Recheck.scala:481; transform/Recheck.scala:492
+rhs	5	trees	-	ast/Trees.scala:424	transform/PostTyper.scala:587; typer/ProtoTypes.scala:452; typer/Typer.scala:3156
+select	5	phases | the type layer | trees	ref,refs,reporter	ast/tpd.scala:950, ast/tpd.scala:956, ast/tpd.scala:960, ast/tpd.scala:967 ...	core/TypeComparer.scala:2240; core/TypeComparer.scala:3852; core/TypeComparer.scala:3858
+substParam	5	the type layer	-	core/Types.scala:2000	core/ConstraintHandling.scala:448; core/ConstraintHandling.scala:450; core/GadtConstraint.scala:43
+testCls	5	phases	widen	transform/TypeTestsCasts.scala:206	transform/TypeTestsCasts.scala:269; transform/TypeTestsCasts.scala:271; transform/TypeTestsCasts.scala:272
+thatReducesUsingGadt	5	the type layer	-	core/Types.scala:5359	core/TypeComparer.scala:570; core/TypeComparer.scala:821; core/TypeComparer.scala:960
+typedType	5	the typer outside the programme	fresh,newPatternBoundSymbol,typed	typer/Typer.scala:4136	typer/ProtoTypes.scala:479; typer/Typer.scala:2422; typer/Typer.scala:2429
+unsplice	5	trees	-	ast/TreeInfo.scala:23	typer/ProtoTypes.scala:1093; typer/Typer.scala:1918; typer/Typer.scala:2209
+warning	5	utilities and the rest	msg,origin	parsing/Parsers.scala:291, report.scala:58, report.scala:61, report.scala:64 ...	core/TypeComparer.scala:3992; transform/TypeTestsCasts.scala:261; typer/Typer.scala:3170
+ObjectType	4	symbols and denotations	-	core/Definitions.scala:331	core/TypeErasure.scala:872; core/Types.scala:869; typer/Namer.scala:476
+UnitClass	4	symbols and denotations	-	core/Definitions.scala:598	transform/patmat/Space.scala:680; typer/ProtoTypes.scala:62; typer/ProtoTypes.scala:81
+ValDef	4	trees	assignType	ast/Trees.scala:1444, ast/Trees.scala:1497, ast/tpd.scala:231, ast/untpd.scala:441	transform/PostTyper.scala:585; typer/Typer.scala:1851; typer/Typer.scala:2045
+allErrors	4	reporting and printing	-	reporting/Reporter.scala:122	inlines/Inlines.scala:433; inlines/Inlines.scala:455; typer/Implicits.scala:1262
+applyIfParameterized	4	the type layer	-	core/TypeApplications.scala:446	core/TypeComparer.scala:1435; core/TypeComparer.scala:1449; core/TypeComparer.scala:1512
+checkRealizable	4	the typer outside the programme	msg	typer/Checking.scala:223	transform/PostTyper.scala:503; transform/PostTyper.scala:515; transform/PostTyper.scala:654
+classSymbols	4	the type layer	-	core/Types.scala:681	core/TypeComparer.scala:1418; core/TypeComparer.scala:1958; core/TypeComparer.scala:3278
+dealiasKeepAnnots	4	the type layer	dealias	core/Types.scala:1584	core/OrderingConstraint.scala:571; core/OrderingConstraint.scala:679; core/Types.scala:2597
+denot	4	symbols and denotations | the type layer | trees	record	ast/Trees.scala:147, core/Symbols.scala:106, core/Types.scala:2472	core/Types.scala:830; printing/PlainPrinter.scala:233; typer/Typer.scala:1514
+derivedAndOrType	4	the type layer	-	core/Types.scala:3530	core/ConstraintHandling.scala:304; core/ConstraintHandling.scala:374; core/TypeComparer.scala:2683
+derivedFlexibleType	4	the type layer	-	core/Types.scala:3483	core/ConstraintHandling.scala:719; core/OrderingConstraint.scala:567; core/Types.scala:1477
+derivedSingleDenotation	4	symbols and denotations	-	core/Denotations.scala:633	core/Types.scala:916; core/Types.scala:920; core/Types.scala:937
+finalResultType	4	the type layer	resultType	core/Types.scala:1880	transform/patmat/Space.scala:619; typer/Inferencing.scala:597; typer/Synthesizer.scala:594
+guard	4	utilities and the rest	-	parsing/Parsers.scala:3078	inlines/InlineReducer.scala:394; inlines/InlineReducer.scala:395; typer/Typer.scala:2207
+hasErasedParams	4	the type layer | trees	-	ast/untpd.scala:84, core/Types.scala:539	core/TypeComparer.scala:2431; core/TypeComparer.scala:2431; core/TypeErasure.scala:839
+id	4	contexts, modes and settings	id	core/Phases.scala:479	core/TypeComparer.scala:1125; core/TypeComparer.scala:1905; core/TypeComparer.scala:1922
+info_=	4	symbols and denotations	-	core/SymDenotations.scala:178, core/SymDenotations.scala:1969	typer/Inferencing.scala:518; typer/Namer.scala:873; typer/Namer.scala:881
+inlineIfNeeded	4	inlining and macros	simplify	inlines/Inliner.scala:1066	inlines/Inliner.scala:880; inlines/Inliner.scala:908; inlines/Inliner.scala:943
+instantiate	4	the type layer | the typer outside the programme	instantiate,instantiateSelected,replaceSingletons,resultType	core/Types.scala:3893, typer/Typer.scala:4507	transform/patmat/Space.scala:579; transform/patmat/Space.scala:583; typer/ProtoTypes.scala:857
+isBottomType	4	the type layer	-	core/Types.scala:272	core/TypeComparer.scala:904; transform/TypeTestsCasts.scala:260; typer/Applications.scala:1934
+isContextualMethod	4	the type layer	-	core/Types.scala:536	core/Definitions.scala:1965; printing/PlainPrinter.scala:298; printing/PlainPrinter.scala:299
+isInlineMethod	4	symbols and denotations	-	core/SymDenotations.scala:1047	inlines/Inliner.scala:907; transform/PostTyper.scala:556; typer/Typer.scala:3154
+isPatternBound	4	symbols and denotations	-	core/Symbols.scala:206	core/GadtConstraint.scala:100; core/GadtConstraint.scala:108; core/PatternTypeConstrainer.scala:266
+isStaticOwner	4	symbols and denotations	-	core/SymDenotations.scala:759	core/TypeComparer.scala:336; core/TypeComparer.scala:382; core/TypeComparer.scala:471
+isTerm	4	phases | symbols and denotations | trees | utilities and the rest	-	ast/Trees.scala:156, core/Denotations.scala:201, core/SymDenotations.scala:2674, core/Symbols.scala:181 ...	core/TypeComparer.scala:3259; core/TypeComparer.scala:3988; core/TypeOps.scala:774
+isTypeAlias	4	the type layer	-	core/Types.scala:530	core/Types.scala:7121; core/Types.scala:7154; printing/PlainPrinter.scala:351
+issueErrors	4	the typer outside the programme	msg	typer/Typer.scala:4614	typer/Typer.scala:4658; typer/Typer.scala:4671; typer/Typer.scala:4672
+migrationWarning	4	utilities and the rest	msg	report.scala:29	typer/Implicits.scala:924; typer/Implicits.scala:1164; typer/Typer.scala:843
+needsPatch	4	contexts, modes and settings	-	config/MigrationVersion.scala:40	typer/Applications.scala:1428; typer/Migrations.scala:68; typer/Migrations.scala:98
+next	4	contexts, modes and settings	fresh,next	core/Contexts.scala:966	core/Contexts.scala:829; core/Contexts.scala:840; core/Contexts.scala:854
+paramErasureStatuses	4	the type layer	-	core/Types.scala:4252	core/TypeComparer.scala:2431; core/TypeComparer.scala:2431; core/TypeErasure.scala:842
+profiler	4	contexts, modes and settings	-	core/Contexts.scala:210	Run.scala:366; core/Phases.scala:403; typer/Implicits.scala:1113
+runId	4	contexts, modes and settings	-	core/Contexts.scala:357, core/Periods.scala:71	core/Types.scala:928; typer/Namer.scala:870; typer/Namer.scala:871
+searchHistory	4	contexts, modes and settings	-	core/Contexts.scala:150	core/Contexts.scala:632; typer/Implicits.scala:1179; typer/Implicits.scala:1319
+showing	4	utilities and the rest	-	core/Decorators.scala:272	core/ConstraintHandling.scala:402; core/GadtConstraint.scala:227; core/GadtConstraint.scala:272
+sourceModule	4	symbols and denotations	-	core/SymDenotations.scala:1136, core/SymDenotations.scala:2823	core/ConstraintHandling.scala:703; core/TypeErasure.scala:884; transform/patmat/Space.scala:727
+start	4	capture checking (the named boundary) | contexts, modes and settings | utilities and the rest	-	cc/CCState.scala:60, core/Phases.scala:482, util/SourceFile.scala:148, util/SourcePosition.scala:55 ...	core/Phases.scala:404; typer/Migrations.scala:99; typer/Typer.scala:3777
+startPos	4	utilities and the rest	-	util/SourcePosition.scala:110, util/Spans.scala:115	typer/Implicits.scala:1188; typer/Implicits.scala:1824; typer/Typer.scala:4831
+stripNamedTuple	4	the type layer	dealias	core/TypeUtils.scala:164	transform/patmat/Space.scala:619; transform/patmat/Space.scala:640; typer/Applications.scala:1720
+stripNull	4	utilities and the rest	-	core/NullOpsDecorator.scala:17	core/Constants.scala:152; core/ConstraintHandling.scala:721; core/Types.scala:1456
+toString	4	capture checking (the named boundary) | symbols and denotations | the type layer | the typer outside the programme	-	cc/CaptureSet.scala:1609, cc/CaptureSet.scala:1622, cc/CaptureSet.scala:1630, cc/CaptureSet.scala:1656 ...	core/OrderingConstraint.scala:1003; core/TypeComparer.scala:2363; core/TypeComparer.scala:4091
+toTermName	4	symbols and denotations | utilities and the rest	-	core/Decorators.scala:20, core/Names.scala:46	core/ConstraintHandling.scala:235; inlines/Inlines.scala:420; transform/PostTyper.scala:633
+toTypeName	4	symbols and denotations | utilities and the rest	-	core/Decorators.scala:23, core/Names.scala:43	core/ConstraintHandling.scala:235; core/GadtConstraint.scala:187; typer/Applications.scala:1756
+traverse	4	phases | the type layer	constr,dealias,traverse,underlying	core/TypeOps.scala:794, core/Types.scala:5278, transform/TreeChecker.scala:220	core/TypeOps.scala:814; core/Types.scala:5298; core/Types.scala:5300
+tree	4	contexts, modes and settings | phases | symbols and denotations | the typer outside the programme | trees	-	ast/tpd.scala:1390, core/Annotations.scala:23, core/Contexts.scala:145, transform/init/Cache.scala:160 ...	core/Contexts.scala:629; reporting/messages.scala:3190; typer/Typer.scala:3123
+tryCompiletimeConstantFold	4	the type layer	-	core/Types.scala:4808	core/TypeComparer.scala:1562; core/TypeComparer.scala:3095; core/TypeComparer.scala:3096
+typedUnadapted	4	the typer outside the programme	asContextFunctionType,isErroneous,msg,record,simplify,stripTypeVar	typer/Typer.scala:3800	typer/ProtoTypes.scala:563; typer/Typer.scala:1444; typer/Typer.scala:1533
+Alternative	3	trees	assignType	ast/Trees.scala:1436, ast/tpd.scala:223, ast/untpd.scala:439	typer/TypeAssigner.scala:540; typer/Typer.scala:2984; typer/Typer.scala:3005
+ArrayClass	3	symbols and denotations	-	core/Definitions.scala:584	core/TypeComparer.scala:1021; core/TypeComparer.scala:1022; core/TypeErasure.scala:775
+Assign	3	phases | trees	assignType	ast/Trees.scala:1323, ast/tpd.scala:81, ast/untpd.scala:408, transform/ReifiedReflect.scala:55	typer/Typer.scala:1430; typer/Typer.scala:1522; typer/Typer.scala:3767
+DefDef	3	trees	assignType,recur,ref,resultType	ast/Trees.scala:1448, ast/Trees.scala:1499, ast/tpd.scala:237, ast/tpd.scala:252 ...	transform/PostTyper.scala:593; typer/Typer.scala:3110; typer/Typer.scala:3218
+Error	3	reporting and printing	msg	reporting/Diagnostic.scala:28, reporting/Diagnostic.scala:29	typer/Applications.scala:1401; typer/Applications.scala:1409; typer/Applications.scala:1424
+ImplicitScrutineeTypeRef	3	symbols and denotations	-	core/Definitions.scala:492	typer/Typer.scala:1356; typer/Typer.scala:1364; typer/Typer.scala:2424
+TypeApply	3	phases | trees	assignType,reporter	ast/Trees.scala:1303, ast/tpd.scala:52, ast/untpd.scala:403, transform/ReifiedReflect.scala:48	inlines/Inliner.scala:948; transform/PostTyper.scala:564; typer/Typer.scala:1438
+UnApply	3	trees	-	ast/Trees.scala:1440, ast/Trees.scala:1495	transform/PostTyper.scala:541; typer/Applications.scala:1956; typer/Applications.scala:1962
+atPrec	3	reporting and printing	-	printing/Printer.scala:42	printing/PlainPrinter.scala:262; printing/PlainPrinter.scala:264; printing/PlainPrinter.scala:273
+checkPolyFunctionType	3	the typer outside the programme	traverse	typer/Checking.scala:973	transform/PostTyper.scala:584; transform/PostTyper.scala:591; transform/PostTyper.scala:703
+className	3	utilities and the rest	-	core/Decorators.scala:295	core/TypeComparer.scala:4057; core/TypeComparer.scala:4057; transform/patmat/Space.scala:355
+companionRefs	3	the typer outside the programme	-	typer/Implicits.scala:109	typer/Implicits.scala:252; typer/Implicits.scala:266; typer/Implicits.scala:296
+comparing	3	contexts, modes and settings	record	core/Contexts.scala:892	core/TyperState.scala:229; typer/Inferencing.scala:738; typer/Typer.scala:830
+consistentParams	3	utilities and the rest	loop	core/Signature.scala:59	core/TypeComparer.scala:827; core/TypeComparer.scala:838; core/TypeComparer.scala:2267
+constant	3	phases	constant	transform/Erasure.scala:269	transform/TypeTestsCasts.scala:257; transform/TypeTestsCasts.scala:267; transform/TypeTestsCasts.scala:272
+containsUninhabitedField	3	phases	dealias	transform/patmat/Space.scala:730	transform/patmat/Space.scala:739; transform/patmat/Space.scala:740; transform/patmat/Space.scala:741
+derivedAlias	3	the type layer	-	core/Types.scala:5809	core/GadtConstraint.scala:119; core/TypeOps.scala:160; typer/ProtoTypes.scala:994
+derivesFromStateful	3	capture checking (the named boundary)	-	cc/Capability.scala:600	core/TypeComparer.scala:2946; core/TypeComparer.scala:2946; printing/PlainPrinter.scala:282
+doHash	3	utilities and the rest	-	core/Hashable.scala:103, core/Hashable.scala:109, core/Hashable.scala:115, core/Hashable.scala:91 ...	typer/ProtoTypes.scala:204; typer/ProtoTypes.scala:311; typer/ProtoTypes.scala:709
+elimByNamePhase	3	contexts, modes and settings	-	core/Phases.scala:575	core/TypeComparer.scala:1905; core/TypeComparer.scala:1922; core/TypeComparer.scala:2720
+evaluating	3	the type layer	-	core/Types.scala:3249	core/TypeComparer.scala:279; core/TypeComparer.scala:370; core/TypeComparer.scala:495
+explicitNulls	3	contexts, modes and settings	-	core/Contexts.scala:487	core/TypeComparer.scala:1000; core/TypeComparer.scala:1003; core/Types.scala:1455
+free	3	contexts, modes and settings	-	core/Contexts.scala:979	core/Contexts.scala:833; core/Contexts.scala:848; core/Contexts.scala:855
+hashStr	3	reporting and printing	-	printing/PlainPrinter.scala:399	printing/PlainPrinter.scala:246; printing/PlainPrinter.scala:316; printing/PlainPrinter.scala:320
+inlineContext	3	trees	fresh	ast/tpd.scala:1478	transform/PostTyper.scala:570; transform/YCheckPositions.scala:45; transform/YCheckPositions.scala:53
+intValue	3	utilities and the rest	-	core/Constants.scala:105	core/TyperState.scala:129; typer/Inferencing.scala:737; typer/Inferencing.scala:737
+intersection	3	phases	-	transform/patmat/Space.scala:357	transform/patmat/Space.scala:365; transform/patmat/Space.scala:366; transform/patmat/Space.scala:368
+isAccessibleFrom	3	symbols and denotations	-	core/SymDenotations.scala:929	typer/Implicits.scala:1250; typer/Implicits.scala:1254; typer/ProtoTypes.scala:264
+isAllOf	3	symbols and denotations | trees	-	ast/untpd.scala:263, core/Flags.scala:86, core/Flags.scala:96, core/SymDenotations.scala:131 ...	core/TypeComparer.scala:3085; transform/patmat/Space.scala:683; typer/Typer.scala:4817
+isAlwaysEmpty	3	capture checking (the named boundary)	-	cc/CaptureSet.scala:81	core/TypeComparer.scala:687; core/TypeComparer.scala:874; core/TypeComparer.scala:2854
+isFunctionNType	3	symbols and denotations	-	core/Definitions.scala:1851	core/Definitions.scala:1970; typer/Implicits.scala:230; typer/Migrations.scala:58
+isHidden	3	reporting and printing | symbols and denotations	-	core/Denotations.scala:449, reporting/Reporter.scala:273	core/Denotations.scala:453; core/Denotations.scala:454; reporting/Reporter.scala:171
+isMatchAlias	3	the type layer	-	core/Types.scala:548	core/TypeComparer.scala:1447; core/TypeOps.scala:149; typer/ProtoTypes.scala:145
+isOverloaded	3	symbols and denotations | the type layer	-	core/Denotations.scala:204, core/Types.scala:2283	core/TypeComparer.scala:2488; core/TypeComparer.scala:2492; printing/PlainPrinter.scala:233
+isPrimaryConstructor	3	symbols and denotations	-	core/SymDenotations.scala:854	core/NamerOps.scala:282; typer/Typer.scala:3151; typer/Typer.scala:3181
+isProvisional	3	symbols and denotations | the type layer	-	core/SymDenotations.scala:714, core/Types.scala:118	core/SymDenotations.scala:2254; core/Types.scala:3681; typer/ProtoTypes.scala:246
+isTupleNType	3	symbols and denotations	dealias	core/Definitions.scala:1813	core/TypeComparer.scala:1479; core/Types.scala:5477; core/Types.scala:7113
+isTypeName	3	symbols and denotations	-	core/Names.scala:164, core/Names.scala:37, core/Names.scala:428	core/Symbols.scala:803; core/Types.scala:904; transform/PostTyper.scala:502
+isValueTypeOrLambda	3	the type layer	-	core/Types.scala:165	core/ConstraintHandling.scala:829; core/OrderingConstraint.scala:682; core/TypeComparer.scala:1012
+join	3	the type layer	-	core/Types.scala:3661	core/TypeComparer.scala:526; core/TypeComparer.scala:515; core/Types.scala:3679
+lookup	3	contexts, modes and settings | symbols and denotations | utilities and the rest	next,record	classpath/DirectoryClassPath.scala:160, core/Contexts.scala:289, core/Scopes.scala:128, util/LRUCache.scala:33 ...	core/SymDenotations.scala:2268; core/TypeComparer.scala:2466; typer/Typer.scala:2353
+mayDeriveFrom	3	symbols and denotations	-	core/SymDenotations.scala:879	core/TypeComparer.scala:3234; core/TypeComparer.scala:3275; core/TypeComparer.scala:3275
+nameSpan	3	trees	-	ast/Trees.scala:382, ast/Trees.scala:461	inlines/Inliner.scala:890; typer/ProtoTypes.scala:288; typer/Typer.scala:3112
+origMatchCase	3	the type layer	-	core/Types.scala:5406	core/TypeComparer.scala:3876; core/TypeComparer.scala:3723; core/TypeComparer.scala:3906
+outersIterator	3	contexts, modes and settings	current	core/Contexts.scala:136	core/Contexts.scala:436; typer/Typer.scala:283; typer/Typer.scala:3138
+paramInfoAsSeenFrom	3	utilities and the rest	-	core/ParamInfo.scala:31	core/TypeComparer.scala:2806; core/TypeComparer.scala:2807; core/TypeComparer.scala:2791
+paramsText	3	reporting and printing	-	printing/PlainPrinter.scala:380	printing/PlainPrinter.scala:300; printing/PlainPrinter.scala:316; printing/PlainPrinter.scala:320
+pattern	3	utilities and the rest	location	parsing/Parsers.scala:3310	core/TypeComparer.scala:3694; core/TypeComparer.scala:3695; core/TypeComparer.scala:3888
+period	3	contexts, modes and settings	-	core/Contexts.scala:142	core/Contexts.scala:626; core/Types.scala:3675; core/Types.scala:3681
+phaseId	3	contexts, modes and settings	-	core/Contexts.scala:358	core/TypeComparer.scala:1125; core/TypeComparer.scala:1905; core/TypeComparer.scala:1922
+prev	3	contexts, modes and settings	id	core/Phases.scala:519	Run.scala:400; transform/TreeChecker.scala:114; transform/TreeChecker.scala:135
+provided	3	reporting and printing	-	printing/Texts.scala:162	printing/PlainPrinter.scala:298; printing/PlainPrinter.scala:299; printing/PlainPrinter.scala:329
+reassignmentToVal	3	the typer outside the programme	typed,widen	typer/Typer.scala:1447	typer/Typer.scala:1508; typer/Typer.scala:1535; typer/Typer.scala:1540
+rebase	3	the type layer	subst	core/Types.scala:2588	core/Types.scala:2597; core/Types.scala:2598; core/Types.scala:2599
+rebind	3	the type layer	-	core/Types.scala:3394	core/ConstraintHandling.scala:715; core/TypeComparer.scala:2842; core/Types.scala:1473
+refs	3	the typer outside the programme	refs	typer/Implicits.scala:104	typer/Implicits.scala:252; typer/Implicits.scala:267; typer/Implicits.scala:268
+registerIfHasMacroAnnotations	3	phases	-	transform/PostTyper.scala:728	transform/PostTyper.scala:583; transform/PostTyper.scala:590; transform/PostTyper.scala:596
+registerNeedsInlining	3	phases	-	transform/PostTyper.scala:723	transform/PostTyper.scala:494; transform/PostTyper.scala:501; transform/PostTyper.scala:548
+removeAttachment	3	utilities and the rest	next	util/Attachment.scala:78	transform/PostTyper.scala:485; transform/PostTyper.scala:586; typer/Typer.scala:4811
+searchImplicit	3	the typer outside the programme	msg,searchImplicit	typer/Implicits.scala:1341	typer/Implicits.scala:1787; typer/Implicits.scala:1802; typer/Implicits.scala:1826
+selectionType	3	the typer outside the programme	findMember,isErroneous	typer/TypeAssigner.scala:128	inlines/Inliner.scala:896; typer/Typer.scala:834; typer/Typer.scala:903
+selector	3	utilities and the rest	-	parsing/Parsers.scala:1329	inlines/InlineReducer.scala:403; inlines/InlineReducer.scala:403; transform/Recheck.scala:432
+setOwner	3	contexts, modes and settings	record	core/Contexts.scala:654	Run.scala:570; core/Contexts.scala:854; core/Contexts.scala:857
+sourcePos	3	utilities and the rest	-	parsing/Scanners.scala:129, util/SourceFile.scala:71, util/SourcePosition.scala:108	transform/PostTyper.scala:566; typer/Typer.scala:3166; typer/Typer.scala:3215
+stripRefinement	3	the type layer	-	core/TypeUtils.scala:235	core/PatternTypeConstrainer.scala:180; core/PatternTypeConstrainer.scala:187; transform/PostTyper.scala:615
+substRecThis	3	the type layer	-	core/Types.scala:1996	core/TypeComparer.scala:734; core/TypeComparer.scala:738; core/TypeComparer.scala:1977
+thisType	3	symbols and denotations | utilities and the rest	-	core/SymDenotations.scala:1552, semanticdb/generated/Type.scala:367	core/TypeComparer.scala:383; core/TypeComparer.scala:472; core/TypeOps.scala:431
+toNestedPairs	3	the type layer	-	core/TypeUtils.scala:123	core/TypeComparer.scala:1480; core/Types.scala:5478; core/Types.scala:7114
+toTextCapturing	3	reporting and printing	refs	printing/PlainPrinter.scala:216	printing/PlainPrinter.scala:284; printing/PlainPrinter.scala:328; printing/PlainPrinter.scala:333
+toTextGlobal	3	reporting and printing	toText	printing/Printer.scala:187	printing/PlainPrinter.scala:258; printing/PlainPrinter.scala:316; printing/PlainPrinter.scala:322
+toTextLocal	3	reporting and printing	toText	printing/Printer.scala:183	printing/PlainPrinter.scala:250; printing/PlainPrinter.scala:254; printing/PlainPrinter.scala:337
+transformAnnotsIn	3	phases	-	transform/PostTyper.scala:220	transform/PostTyper.scala:544; transform/PostTyper.scala:648; transform/PostTyper.scala:681
+traverseChildren	3	the type layer	-	core/Types.scala:7055	core/OrderingConstraint.scala:361; typer/Implicits.scala:690; typer/Implicits.scala:692
+typeTree	3	the typer outside the programme	-	typer/Typer.scala:1678	typer/Typer.scala:1706; typer/Typer.scala:1719; typer/Typer.scala:1723
+typed	3	the typer outside the programme	adapt,assertPositioned,record,typed,typedUnadapted	typer/Typer.scala:4007	typer/Typer.scala:4022; typer/Typer.scala:4668; typer/Typer.scala:4811
+unapplySeq	3	the typer outside the programme	fallback	typer/Applications.scala:212	transform/patmat/Space.scala:625; typer/Applications.scala:1841; typer/Applications.scala:1845
+underlyingClassRef	3	the type layer | the typer outside the programme	dealias,underlying	core/Types.scala:1680, typer/Deriving.scala:32	core/TypeComparer.scala:949; core/TypeComparer.scala:2263; typer/Inferencing.scala:476
+unique	3	utilities and the rest	-	core/Uniques.scala:33	typer/ProtoTypes.scala:218; typer/ProtoTypes.scala:334; typer/ProtoTypes.scala:718
+units	3	utilities and the rest	-	Run.scala:165	Run.scala:380; Run.scala:383; Run.scala:393
+validFor	3	symbols and denotations | utilities and the rest	id	core/DenotTransformers.scala:26, core/Denotations.scala:232	core/Denotations.scala:496; core/Denotations.scala:496; core/Types.scala:5745
+variancesConform	3	the type layer	-	core/Variances.scala:60	core/TypeComparer.scala:762; core/TypeComparer.scala:1257; core/TypeComparer.scala:1962
+widenDealias	3	the type layer	dealias,widen	core/Types.scala:1643, core/Types.scala:1648	core/ConstraintHandling.scala:310; core/TypeComparer.scala:696; core/TypeComparer.scala:961
+widenSingleton	3	the type layer | the typer outside the programme	underlying	core/Types.scala:1397, typer/Implicits.scala:114	typer/ProtoTypes.scala:65; typer/ProtoTypes.scala:409; typer/ProtoTypes.scala:930
+widenTermRefExpr	3	the type layer	stripTypeVar	core/Types.scala:1408	inlines/Inlines.scala:409; typer/Namer.scala:2243; typer/QuotesAndSplices.scala:135
+withSource	3	contexts, modes and settings	fresh,record	core/Contexts.scala:313	transform/PostTyper.scala:569; transform/YCheckPositions.scala:45; transform/YCheckPositions.scala:53
+withoutMode	3	contexts, modes and settings	-	core/Contexts.scala:107	core/Types.scala:1274; typer/Implicits.scala:1708; typer/Typer.scala:4344
+BooleanClass	2	symbols and denotations	isRef	core/Definitions.scala:601	transform/patmat/Space.scala:622; transform/patmat/Space.scala:679
+ListType	2	symbols and denotations	-	core/Definitions.scala:539	transform/patmat/Space.scala:629; transform/patmat/Space.scala:632
+Match	2	trees	assignType	ast/Trees.scala:1340, ast/tpd.scala:138, ast/untpd.scala:413	typer/TypeAssigner.scala:467; typer/Typer.scala:2019
+NamedArg	2	trees	assignType	ast/tpd.scala:78, ast/untpd.scala:407	typer/Typer.scala:4651; typer/Typer.scala:4682
+NullType	2	symbols and denotations	-	core/Definitions.scala:485	core/ConstraintHandling.scala:722; core/Types.scala:1460
+Parens	2	trees	-	ast/untpd.scala:694	typer/Typer.scala:3763; typer/Typer.scala:3769
+PostfixOp	2	trees	-	ast/untpd.scala:686	typer/Migrations.scala:56; typer/Migrations.scala:57
+Separate	2	capture checking (the named boundary)	-	cc/CaptureSet.scala:1634	core/TypeComparer.scala:888; core/TypeOps.scala:167
+SplicePattern	2	trees	-	ast/Trees.scala:1396, ast/tpd.scala:186, ast/untpd.scala:427	typer/QuotesAndSplices.scala:110; typer/QuotesAndSplices.scala:146
+TypeTree	2	trees	-	ast/untpd.scala:428	typer/Typer.scala:1726; typer/Typer.scala:2071
+accessBoundary	2	symbols and denotations	-	core/Denotations.scala:443	core/Denotations.scala:473; core/Denotations.scala:474
+actions	2	reporting and printing	-	reporting/Message.scala:489	reporting/Reporter.scala:181; typer/Migrations.scala:70
+adapt	2	phases | the typer outside the programme	adapt,next,record	transform/Erasure.scala:1051, typer/Typer.scala:4395	typer/ProtoTypes.scala:566; typer/Typer.scala:4404
+addendum	2	reporting and printing	bounds,isErroneous	reporting/Message.scala:183	reporting/Message.scala:193; reporting/Message.scala:202
+alternatives	2	the type layer	-	core/Types.scala:2984	core/TypeComparer.scala:2489; core/TypeComparer.scala:2493
+annotateExperimentalCompanion	2	phases	-	transform/PostTyper.scala:737	transform/PostTyper.scala:582; transform/PostTyper.scala:600
+app1	2	phases	transform	transform/PostTyper.scala:516	transform/PostTyper.scala:535; transform/PostTyper.scala:537
+apply	2	the type layer	-	core/Types.scala:6283	core/ConstraintHandling.scala:256; core/ConstraintHandling.scala:258
+applyAction	2	utilities and the rest	replacement	rewrites/Rewrites.scala:123	reporting/Reporter.scala:181; typer/Migrations.scala:72
+args	2	phases | utilities and the rest	-	core/classfile/ClassfileParser.scala:822, transform/ExplicitOuter.scala:413	typer/ProtoTypes.scala:416; typer/ProtoTypes.scala:420
+asSeenFrom	2	the type layer	record	core/Types.scala:1189	typer/Inferencing.scala:480; typer/Typer.scala:1521
+asSingleDenotation	2	symbols and denotations	-	core/Denotations.scala:516	core/Types.scala:916; core/Types.scala:920
+assign	2	the typer outside the programme	assignType	typer/Typer.scala:2594	typer/Typer.scala:2600; typer/Typer.scala:2612
+atSpan	2	utilities and the rest	underlying	parsing/Parsers.scala:122, parsing/Parsers.scala:138, util/SourceFile.scala:150	core/TypeComparer.scala:3982; typer/Implicits.scala:1167
+balanced	2	the type layer	-	core/Types.scala:3591, core/Types.scala:3745	core/TypeComparer.scala:2755; core/TypeComparer.scala:2778
+beats	2	the typer outside the programme	-	typer/Typer.scala:69	typer/Implicits.scala:345; typer/Typer.scala:279
+boxedType	2	symbols and denotations	-	core/Definitions.scala:2132	transform/TypeTestsCasts.scala:255; transform/TypeTestsCasts.scala:275
+canDropAlias	2	the type layer	-	core/Types.scala:3021	core/TypeComparer.scala:316; core/TypeComparer.scala:324
+ccEnabledSomewhere	2	contexts, modes and settings	-	config/Feature.scala:179	Run.scala:399; printing/PlainPrinter.scala:327
+ccVerbose	2	reporting and printing	-	printing/PlainPrinter.scala:34	printing/PlainPrinter.scala:278; printing/PlainPrinter.scala:332
+checkCapturesPhase	2	contexts, modes and settings	-	core/Phases.scala:586	Run.scala:400; Run.scala:401
+checkClassType	2	phases	-	transform/PostTyper.scala:525	transform/PostTyper.scala:529; transform/PostTyper.scala:533
+checkGoodBounds	2	the typer outside the programme	-	typer/Checking.scala:89	transform/PostTyper.scala:629; transform/PostTyper.scala:646
+checkInstantiable	2	the typer outside the programme	-	typer/Checking.scala:205	transform/PostTyper.scala:534; transform/PostTyper.scala:651
+checkLambda	2	the typer outside the programme	bounds	typer/VarianceChecker.scala:31	transform/PostTyper.scala:638; transform/PostTyper.scala:640
+checkNotPackage	2	phases	-	transform/PostTyper.scala:380	transform/PostTyper.scala:492; transform/PostTyper.scala:504
+checkSimpleKinded	2	the typer outside the programme	-	typer/Checking.scala:1421	typer/Typer.scala:2422; typer/Typer.scala:3128
+checkUsableAsValue	2	phases	-	transform/PostTyper.scala:357	transform/PostTyper.scala:495; transform/PostTyper.scala:506
+checkedSuperType	2	the type layer	-	core/TypeErasure.scala:901	core/TypeErasure.scala:769; core/TypeErasure.scala:779
+classDenot	2	symbols and denotations	-	core/Symbols.scala:540	core/TypeComparer.scala:3231; core/TypeComparer.scala:3232
+classInfo	2	symbols and denotations	-	core/SymDenotations.scala:1942	core/TypeComparer.scala:1171; core/TypeComparer.scala:1172
+companionModule	2	symbols and denotations	-	core/SymDenotations.scala:1327	core/TypeComparer.scala:333; typer/Inferencing.scala:478
+compilationUnits	2	inlining and macros	-	inlines/Inlines.scala:413	inlines/Inlines.scala:439; inlines/Inlines.scala:443
+containsFromJavaObject	2	the type layer	underlying	core/Types.scala:321	core/Types.scala:5760; core/Types.scala:5764
+containsFunctionType	2	the typer outside the programme	dealias	typer/Typer.scala:1975	typer/Typer.scala:1983; typer/Typer.scala:1983
+covers	2	capture checking (the named boundary) | reporting and printing	recur	cc/Capability.scala:879, cc/CaptureSet.scala:1415, cc/CaptureSet.scala:1539, reporting/Message.scala:61	core/TypeComparer.scala:3372; core/TypeComparer.scala:3373
+decls	2	symbols and denotations	-	core/SymDenotations.scala:2822	core/TypeOps.scala:427; transform/PostTyper.scala:632
+denotationIsCurrent	2	the type layer	-	core/Types.scala:2434	core/TypeOps.scala:139; printing/PlainPrinter.scala:228
+dropDependentRefinement	2	the type layer	dealias	core/Types.scala:1665	core/TypeApplications.scala:562; typer/Typer.scala:1690
+effectiveBounds	2	the type layer	bounds	core/Types.scala:6011	core/ConstraintHandling.scala:263; core/TypeComparer.scala:3109
+eligible	2	the typer outside the programme	eligibleCache,record	typer/Implicits.scala:367	typer/Implicits.scala:1711; typer/Implicits.scala:1712
+enablesDistributeAnd	2	contexts, modes and settings	-	config/SourceVersion.scala:49	core/TypeComparer.scala:2517; core/TypeComparer.scala:2817
+endPos	2	utilities and the rest	-	util/SourcePosition.scala:111, util/Spans.scala:118	typer/Applications.scala:1943; typer/Typer.scala:2075
+ensureAccessible	2	inlining and macros | the typer outside the programme	-	inlines/Inliner.scala:855, typer/TypeAssigner.scala:107	inlines/Inliner.scala:910; typer/Typer.scala:1531
+enter	2	symbols and denotations | utilities and the rest	id	core/ContextOps.scala:19, core/Scopes.scala:278, core/SymDenotations.scala:2119, core/tasty/DottyUnpickler.scala:85 ...	Run.scala:568; typer/Typer.scala:2353
+eraseDerivedValueClass	2	the type layer	reporter,resultType,underlying,widen	core/TypeErasure.scala:973	core/TypeErasure.scala:770; core/TypeErasure.scala:778
+erasedGlb	2	the type layer	-	core/TypeErasure.scala:481	core/TypeComparer.scala:2732; core/TypeErasure.scala:814
+errorCount	2	reporting and printing	-	reporting/Reporter.scala:104	typer/Typer.scala:4821; typer/Typer.scala:4823
+errorOrMigrationWarning	2	utilities and the rest	msg	report.scala:103	typer/Migrations.scala:67; typer/Migrations.scala:94
+errorTree	2	the typer outside the programme	msg	typer/ErrorReporting.scala:23, typer/ErrorReporting.scala:26, typer/ErrorReporting.scala:29	typer/ProtoTypes.scala:574; typer/Typer.scala:4818
+errorType	2	the typer outside the programme	msg	typer/ErrorReporting.scala:32, typer/ErrorReporting.scala:37	typer/Typer.scala:2063; typer/Typer.scala:2432
+flush	2	reporting and printing | utilities and the rest	reporter,underlying	profile/FileUtils.scala:136, profile/FileUtils.scala:65, reporting/Reporter.scala:297, semanticdb/internal/SemanticdbOutputStream.scala:233	core/TyperState.scala:179; typer/Applications.scala:1744
+foundClasses	2	phases	transform	transform/TypeTestsCasts.scala:402	transform/TypeTestsCasts.scala:175; transform/TypeTestsCasts.scala:263
+functionPrefixSuffix	2	the typer outside the programme	-	typer/Migrations.scala:77	typer/Migrations.scala:81; typer/Migrations.scala:83
+getAnnotation	2	symbols and denotations	-	core/SymDenotations.scala:274	typer/Typer.scala:3120; typer/Typer.scala:3212
+getAttachment	2	utilities and the rest	next	util/Attachment.scala:22	typer/Inferencing.scala:862; typer/Typer.scala:2026
+hasAltWithInline	2	symbols and denotations	-	core/Denotations.scala:267	core/TypeComparer.scala:2308; typer/ProtoTypes.scala:270
+hasAnyKind	2	the type layer	loop,underlying	core/Types.scala:371	core/ConstraintHandling.scala:876; core/ConstraintHandling.scala:877
+hasAttachment	2	utilities and the rest	next	util/Attachment.scala:30	transform/PostTyper.scala:705; typer/Typer.scala:3161
+hasUnreportedErrors	2	reporting and printing	-	reporting/Reporter.scala:281	typer/Inferencing.scala:705; typer/ProtoTypes.scala:488
+hasWildcardArg	2	the type layer	-	core/Types.scala:4836	core/ConstraintHandling.scala:644; typer/Inferencing.scala:614
+hkResult	2	the type layer	dealias,origin,resultType	core/TypeApplications.scala:269	core/ConstraintHandling.scala:875; core/ConstraintHandling.scala:875
+ignoreSelectionProto	2	the type layer	ignoreSelectionProto	core/Types.scala:1962	typer/ProtoTypes.scala:644; typer/ProtoTypes.scala:762
+importInfo	2	contexts, modes and settings	-	core/Contexts.scala:216	typer/Implicits.scala:337; typer/Typer.scala:284
+indexPattern	2	the typer outside the programme	-	typer/Typer.scala:2344	typer/Typer.scala:2386; typer/Typer.scala:2428
+initialize	2	contexts, modes and settings	-	core/Contexts.scala:558	Run.scala:562; Run.scala:576
+inlineCall	2	inlining and macros	transform	inlines/Inlines.scala:103	inlines/Inlines.scala:367; typer/Typer.scala:4822
+inlinedFromOuterScope	2	trees	-	ast/Trees.scala:696	transform/PostTyper.scala:565; transform/YCheckPositions.scala:41
+instantiateMatchTypeProto	2	the typer outside the programme	-	typer/Typer.scala:2368	typer/Typer.scala:2220; typer/Typer.scala:2382
+integrate	2	inlining and macros | the type layer	subst,tparams	core/Types.scala:3906, inlines/Inliner.scala:612	core/TypeComparer.scala:2806; core/TypeComparer.scala:2807
+isAmbiguous	2	the typer outside the programme	-	typer/Implicits.scala:453	typer/Implicits.scala:1158; typer/Typer.scala:4346
+isAnyRef	2	the type layer	isRef	core/Types.scala:231	core/TypeComparer.scala:1122; core/TypeErasure.scala:873
+isApplicableType	2	the typer outside the programme	resultType	typer/Applications.scala:2012, typer/Applications.scala:2020	typer/ProtoTypes.scala:412; typer/ProtoTypes.scala:676
+isAsConcrete	2	symbols and denotations	-	core/SymDenotations.scala:997	core/Denotations.scala:467; core/Denotations.scala:468
+isByNameFunction	2	symbols and denotations	-	core/Definitions.scala:1415	core/TypeComparer.scala:1906; core/TypeComparer.scala:1923
+isCheckable	2	phases	-	transform/PostTyper.scala:158	transform/PostTyper.scala:522; transform/PostTyper.scala:650
+isCompiletimeAppliedType	2	symbols and denotations	-	core/Definitions.scala:1495	core/TypeComparer.scala:1472; core/TypeComparer.scala:1522
+isCompiletime_S	2	symbols and denotations	-	core/Definitions.scala:1449	core/TypeComparer.scala:1560; core/Types.scala:5486
+isConstructorName	2	symbols and denotations	-	core/NameOps.scala:68	typer/ProtoTypes.scala:342; typer/Typer.scala:4336
+isDeclaredVarianceLambda	2	the type layer	-	core/Types.scala:572	core/TypeComparer.scala:2801; core/TypeComparer.scala:2801
+isDerivedValueClass	2	symbols and denotations	initial	core/SymUtils.scala:82	core/TypeErasure.scala:770; core/TypeErasure.scala:778
+isDirectRef	2	the type layer	stripTypeVar	core/Types.scala:222	core/TypeComparer.scala:3144; core/TypeComparer.scala:3144
+isExactlyAny	2	the type layer	-	core/Types.scala:257	core/Types.scala:2598; core/Types.scala:7148
+isInlineable	2	inlining and macros	-	inlines/Inlines.scala:62	inlines/Inlines.scala:367; typer/ProtoTypes.scala:135
+isJava	2	contexts, modes and settings | the type layer | utilities and the rest	-	CompilationUnit.scala:30, core/Contexts.scala:366, core/TypeErasure.scala:20, core/tasty/Attributes.scala:16 ...	core/TypeErasure.scala:777; core/TypeErasure.scala:806
+isMutableVarOrAccessor	2	symbols and denotations	-	core/SymDenotations.scala:828	core/TypeComparer.scala:2292; typer/QuotesAndSplices.scala:133
+isNonRefinedFunction	2	symbols and denotations	dealias,isRef	core/Definitions.scala:1831	typer/Typer.scala:1701; typer/Typer.scala:1708
+isNullType	2	the type layer	isRef	core/Types.scala:1869	transform/patmat/Space.scala:360; transform/patmat/Space.scala:360
+isNumericValueClass	2	symbols and denotations	-	core/SymDenotations.scala:669	transform/patmat/Space.scala:363; transform/patmat/Space.scala:363
+isOneOf	2	symbols and denotations | trees	-	ast/untpd.scala:261, core/Flags.scala:73, core/SymDenotations.scala:115	transform/PostTyper.scala:602; transform/PostTyper.scala:628
+isPrimToBox	2	phases	-	transform/patmat/Space.scala:537	transform/patmat/Space.scala:366; transform/patmat/Space.scala:366
+isPrimitiveValueType	2	the type layer	-	core/TypeUtils.scala:23	transform/TypeTestsCasts.scala:255; typer/ProtoTypes.scala:128
+isProperlyContainedIn	2	symbols and denotations	-	core/SymDenotations.scala:750	core/Denotations.scala:475; core/Denotations.scala:476
+isRefinedFunction	2	symbols and denotations	-	core/Definitions.scala:1844	core/TypeComparer.scala:952; core/TypeComparer.scala:1058
+isRefinedMethod	2	symbols and denotations	-	core/Denotations.scala:601	core/Denotations.scala:496; core/Denotations.scala:496
+isScala2	2	contexts, modes and settings | the type layer	-	config/SourceVersion.scala:41, core/TypeErasure.scala:21	core/TypeErasure.scala:808; core/TypeErasure.scala:824
+isScala2Macro	2	symbols and denotations	-	core/SymDenotations.scala:1060	typer/Typer.scala:3158; typer/Typer.scala:4825
+isSynthetic	2	phases | utilities and the rest	-	transform/CheckUnused.scala:1112, util/Spans.scala:96	typer/Applications.scala:1397; typer/Typer.scala:2020
+isTransparent	2	the type layer	-	core/TypeUtils.scala:188	core/ConstraintHandling.scala:678; typer/Inferencing.scala:194
+isValueSubType	2	the type layer	dealias	core/Types.scala:1221	core/Types.scala:1232; typer/ProtoTypes.scala:53
+keywordText	2	reporting and printing	-	printing/PlainPrinter.scala:879	printing/PlainPrinter.scala:298; printing/PlainPrinter.scala:299
+makeOverrideTypeDeclared	2	phases	-	transform/PostTyper.scala:392	transform/PostTyper.scala:585; transform/PostTyper.scala:593
+mapBufferedMessages	2	reporting and printing	-	reporting/Reporter.scala:294	typer/Applications.scala:1400; typer/Applications.scala:1423
+matchNullaryLoosely	2	symbols and denotations	test	core/SymDenotations.scala:1090	core/Denotations.scala:481; core/Denotations.scala:481
+megaPhase	2	contexts, modes and settings	-	core/Phases.scala:522	transform/TreeChecker.scala:114; transform/TreeChecker.scala:135
+mergeParamNames	2	symbols and denotations	-	core/Denotations.scala:532	core/Denotations.scala:561; core/Denotations.scala:570
+message	2	reporting and printing	msg	reporting/Diagnostic.scala:119, reporting/MessageKind.scala:33	printing/PlainPrinter.scala:288; reporting/Reporter.scala:177
+namedPartsWith	2	the type layer	-	core/Types.scala:599	transform/PostTyper.scala:615; typer/Inferencing.scala:78
+nestedFailure	2	the typer outside the programme	-	typer/Typer.scala:4313	typer/Typer.scala:4333; typer/Typer.scala:4355
+nonPrivateMember	2	the type layer	record	core/Types.scala:792	typer/ProtoTypes.scala:262; typer/Typer.scala:1691
+notAnExtractor	2	the typer outside the programme	isErroneous	typer/Applications.scala:1722	typer/Applications.scala:1960; typer/Applications.scala:1738
+notNullInfo	2	the typer outside the programme	-	typer/Nullables.scala:343	typer/Typer.scala:2400; typer/Typer.scala:2402
+notNullInfoIf	2	the typer outside the programme	-	typer/Nullables.scala:355	typer/Typer.scala:2389; typer/Typer.scala:2401
+paramVariance	2	utilities and the rest	-	core/ParamInfo.scala:39	core/TypeComparer.scala:2802; core/TypeComparer.scala:2802
+phaseName	2	contexts, modes and settings	-	core/Phases.scala:32, core/Phases.scala:344	Run.scala:370; Run.scala:388
+phases	2	utilities and the rest	-	Compiler.scala:29	Run.scala:563; inlines/Inlines.scala:400
+pos	2	phases	-	transform/init/Errors.scala:21, transform/init/Errors.scala:42	typer/Applications.scala:1409; typer/Applications.scala:1431
+processValOrDefDef	2	phases	signature	transform/PostTyper.scala:241	transform/PostTyper.scala:588; transform/PostTyper.scala:594
+propagatedFailure	2	the typer outside the programme	-	typer/Typer.scala:4603	typer/Typer.scala:4633; typer/Typer.scala:4670
+qualifier	2	trees	-	ast/Trees.scala:286	inlines/Inliner.scala:890; inlines/Inliner.scala:910
+readaptSimplified	2	the typer outside the programme	simplify	typer/Typer.scala:4410	typer/Typer.scala:4684; typer/Typer.scala:4823
+recAbstractTypeConstructor	2	the type layer	recArgPatterns	core/Types.scala:5539	core/Types.scala:5497; core/Types.scala:5512
+recheckCase	2	phases	-	transform/Recheck.scala:436	transform/Recheck.scala:433; transform/Recheck.scala:480
+record	2	utilities and the rest	entries,fresh,record	core/MatchTypeTrace.scala:29	core/Contexts.scala:689; core/TyperState.scala:116
+recoverWith	2	the typer outside the programme	-	typer/Implicits.scala:432	typer/Implicits.scala:1787; typer/Implicits.scala:1802
+rememberSearchFailure	2	the typer outside the programme	-	typer/Typer.scala:130	typer/Typer.scala:4331; typer/Typer.scala:4354
+rename	2	trees	-	ast/Trees.scala:1839	typer/Applications.scala:1756; typer/Typer.scala:1532
+retractMode	2	contexts, modes and settings	-	core/Contexts.scala:816, core/Contexts.scala:820	typer/ProtoTypes.scala:559; typer/ProtoTypes.scala:560
+searchContext	2	the typer outside the programme	fresh	typer/Implicits.scala:1277	typer/Implicits.scala:1321; typer/Implicits.scala:1440
+selectionProto	2	the typer outside the programme	-	typer/Typer.scala:4278	typer/Typer.scala:4332; typer/Typer.scala:4338
+selectionString	2	reporting and printing	-	printing/PlainPrinter.scala:432	printing/PlainPrinter.scala:237; printing/PlainPrinter.scala:239
+selfType	2	the type layer | utilities and the rest	-	core/Types.scala:5597, parsing/Parsers.scala:4897	core/TypeComparer.scala:1171; core/TypeComparer.scala:1172
+seq	2	the typer outside the programme	-	typer/Nullables.scala:69	typer/Typer.scala:2401; typer/Typer.scala:2402
+setNewScope	2	contexts, modes and settings	record	core/Contexts.scala:669	typer/Typer.scala:2409; typer/Typer.scala:2435
+setScope	2	contexts, modes and settings	-	core/Contexts.scala:665	Run.scala:567; core/Contexts.scala:441
+setTyper	2	contexts, modes and settings	-	core/Contexts.scala:684	Run.scala:571; inlines/Inlines.scala:425
+showExtendedLocation	2	symbols and denotations	-	core/Symbols.scala:439	reporting/Message.scala:202; typer/Typer.scala:844
+showNestingLevel	2	reporting and printing	-	printing/PlainPrinter.scala:46	printing/PlainPrinter.scala:242; printing/RefinedPrinter.scala:966
+singleton	2	trees	dealias,ref	ast/tpd.scala:525	typer/ProtoTypes.scala:821; typer/ProtoTypes.scala:822
+stripAnnots	2	the type layer	-	core/Types.scala:1345	core/TypeComparer.scala:3082; typer/Typer.scala:2057
+stripExtension	2	the typer outside the programme	ref	typer/Implicits.scala:1417	typer/Implicits.scala:1419; typer/Implicits.scala:1420
+stripTyped	2	inlining and macros	-	inlines/Inlines.scala:357	inlines/Inlines.scala:365; inlines/Inlines.scala:367
+subCaptures	2	capture checking (the named boundary)	subCaptures	cc/CaptureSet.scala:304	core/TypeComparer.scala:2932; core/TypeComparer.scala:2957
+substApprox	2	the type layer	-	core/Types.scala:2016	core/TypeComparer.scala:1814; typer/Inferencing.scala:616
+suchThat	2	symbols and denotations	-	core/Denotations.scala:257	core/TypeOps.scala:433; typer/Typer.scala:1514
+targetName	2	symbols and denotations	-	core/SymDenotations.scala:2682, core/SymDenotations.scala:577	core/TypeErasure.scala:880; core/TypeErasure.scala:881
+toBounds	2	the type layer	-	core/TypeApplications.scala:465	core/ConstraintHandling.scala:263; typer/ProtoTypes.scala:906
+toSynthetic	2	utilities and the rest	-	util/SourcePosition.scala:70, util/Spans.scala:136	typer/ProtoTypes.scala:456; typer/ProtoTypes.scala:456
+toTextCaret	2	reporting and printing	toText	printing/PlainPrinter.scala:341	printing/PlainPrinter.scala:343; printing/PlainPrinter.scala:351
+toTextRHS	2	reporting and printing	resultType,toText,tparams	printing/PlainPrinter.scala:543, printing/PlainPrinter.scala:591	printing/PlainPrinter.scala:226; printing/PlainPrinter.scala:290
+toTextRef	2	reporting and printing	toText	printing/PlainPrinter.scala:438	printing/PlainPrinter.scala:232; printing/PlainPrinter.scala:234
+topType	2	the type layer	resultType	core/TypeApplications.scala:257	core/ConstraintHandling.scala:236; core/OrderingConstraint.scala:488
+trace	2	the type layer	-	core/TypeErrors.scala:231	transform/YCheckPositions.scala:39; typer/Implicits.scala:1140
+transformSelect	2	phases	transform	transform/PostTyper.scala:293	transform/PostTyper.scala:507; transform/PostTyper.scala:561
+translateFromRepeated	2	the type layer	-	core/TypeApplications.scala:506	core/TypeErasure.scala:777; typer/Typer.scala:2074
+treeSize	2	trees	-	ast/Trees.scala:177	Run.scala:394; typer/Implicits.scala:1808
+tryConversionForSelection	2	the typer outside the programme	isMatchedBy,reporter	typer/Implicits.scala:1224	typer/Implicits.scala:1235; typer/Implicits.scala:1245
+tryExtMethod	2	the typer outside the programme	extMethodApply,ref	typer/Typer.scala:4284	typer/Typer.scala:4287; typer/Typer.scala:4293
+tryExtension	2	the typer outside the programme	extMethodApply,tryExtension	typer/Implicits.scala:1221	typer/Implicits.scala:1234; typer/Implicits.scala:1244
+tryType	2	the typer outside the programme	assignType	typer/Typer.scala:799	typer/Typer.scala:835; typer/Typer.scala:903
+tryWithProto	2	the typer outside the programme	reporter	typer/Applications.scala:1798	typer/Applications.scala:1820; typer/Applications.scala:1824
+tyconTypeParams	2	the type layer	tparams,tyconTypeParams	core/Types.scala:4831	core/OrderingConstraint.scala:322; core/OrderingConstraint.scala:323
+typedPattern	2	the typer outside the programme	typed	typer/Typer.scala:4154	typer/Typer.scala:2216; typer/Typer.scala:2406
+typedSelectWithAdapt	2	the typer outside the programme	tryExt,tryGadt,tryLiftToThis	typer/Typer.scala:793	typer/Typer.scala:1034; typer/Typer.scala:4344
+unbind	2	trees	-	ast/TreeInfo.scala:338	typer/Typer.scala:2209; typer/Typer.scala:2217
+underlyingRef	2	the type layer	-	core/Types.scala:2961	typer/Implicits.scala:259; typer/Implicits.scala:1715
+uniqueId	2	trees	ids	ast/Positioned.scala:30	transform/YCheckPositions.scala:36; typer/Typer.scala:76
+unlinkPhaseAsDenotTransformer	2	contexts, modes and settings	id	core/Phases.scala:228	Run.scala:400; Run.scala:401
+variance	2	symbols and denotations	-	core/SymDenotations.scala:1636	core/ConstraintHandling.scala:292; core/ConstraintHandling.scala:292
+verbose	2	contexts, modes and settings	-	core/Contexts.scala:474	core/TypeComparer.scala:2969; core/TypeComparer.scala:4056
+widenIfUnstable	2	the type layer	resultType,stripTypeVar,underlying	core/Types.scala:1424	core/TypeComparer.scala:2606; typer/Inferencing.scala:860
+widenNullaryMethod	2	the type layer	-	core/Types.scala:1500	core/Types.scala:1246; core/Types.scala:1247
+withAttachment	2	utilities and the rest	-	util/Attachment.scala:115	typer/Typer.scala:4810; typer/Typer.scala:4863
+withGlobalCapAsRoot	2	capture checking (the named boundary)	-	cc/CCState.scala:145	core/TypeComparer.scala:440; core/TypeComparer.scala:596
+withNoCheckNews	2	phases	-	transform/PostTyper.scala:152	transform/PostTyper.scala:535; transform/PostTyper.scala:573
+withOwner	2	contexts, modes and settings	fresh	core/Contexts.scala:517	inlines/Inlines.scala:427; typer/Typer.scala:4861
+Annotated	1	trees	-	ast/Trees.scala:1472	transform/PostTyper.scala:657
+Block	1	trees	assignType	ast/tpd.scala:84, ast/untpd.scala:409, ast/untpd.scala:487	typer/Typer.scala:4681
+FunctionType	1	symbols and denotations	-	core/Definitions.scala:1619	core/TypeErasure.scala:790
+Inlined	1	trees	-	ast/Trees.scala:1375	transform/PostTyper.scala:570
+Literal	1	phases | trees	assignType,constant	ast/Trees.scala:1307, ast/tpd.scala:61, ast/untpd.scala:404, transform/ReifiedReflect.scala:67	typer/ProtoTypes.scala:1092
+MatchTypeTree	1	trees	-	ast/Trees.scala:1420	transform/PostTyper.scala:695
+NoOp	1	utilities and the rest	-	profile/Profiler.scala:34	core/Contexts.scala:786
+PolyFunctionType	1	symbols and denotations	-	core/Definitions.scala:1623	core/TypeOps.scala:435
+SeqLiteral	1	trees	assignType	ast/Trees.scala:1366, ast/tpd.scala:165, ast/untpd.scala:421	typer/Typer.scala:2587
+Super	1	trees	assignType	ast/Trees.scala:1294, ast/tpd.scala:37, ast/tpd.scala:40, ast/untpd.scala:401	inlines/Inliner.scala:910
+Try	1	trees	assignType	ast/Trees.scala:1362, ast/Trees.scala:1493, ast/tpd.scala:162, ast/untpd.scala:420	typer/TypeAssigner.scala:479
+TupleClass	1	symbols and denotations	-	core/Definitions.scala:976	typer/Typer.scala:2011
+TupleXXLModule	1	symbols and denotations	-	core/Definitions.scala:988	typer/Typer.scala:3746
+Typed	1	trees	assignType	ast/Trees.scala:1315, ast/tpd.scala:75, ast/untpd.scala:406	typer/Typer.scala:2212
+adaptToSubType	1	the typer outside the programme	adapt,id,inferView,isMatchableBound,isRef,typed	typer/Typer.scala:4951	typer/Typer.scala:4850
+addAnnotation	1	symbols and denotations	-	core/SymDenotations.scala:290, core/SymDenotations.scala:294	transform/PostTyper.scala:626
+addBeanMethods	1	phases	-	transform/BeanProperties.scala:19	transform/PostTyper.scala:576
+addBinders	1	the typer outside the programme	-	typer/Applications.scala:1911	typer/Applications.scala:1944
+addDelta	1	utilities and the rest	-	core/Hashable.scala:118	typer/ProtoTypes.scala:311
+addNotNullInfo	1	contexts, modes and settings	-	core/Contexts.scala:801	typer/Typer.scala:2389
+addSyntheticMembers	1	phases	-	transform/SyntheticMembers.scala:728	transform/PostTyper.scala:575
+addUnreported	1	reporting and printing	-	reporting/Reporter.scala:155	reporting/Reporter.scala:169
+adjust	1	the typer outside the programme	adjust,stripTypeVar	typer/Implicits.scala:907	typer/Implicits.scala:920
+adjustSingletonArg	1	the typer outside the programme	-	typer/Implicits.scala:209	typer/Implicits.scala:241
+advanceUnit	1	utilities and the rest	-	Run.scala:702	core/Phases.scala:419
+allInRun	1	contexts, modes and settings	-	core/Periods.scala:200	core/Types.scala:928
+allowsImplicitSearch	1	contexts, modes and settings	-	core/Phases.scala:370	typer/Implicits.scala:1116
+annotation	1	utilities and the rest	id	parsing/JavaParsers.scala:378	core/TypeComparer.scala:3054
+appendExplanation	1	reporting and printing	-	reporting/Message.scala:472	typer/Applications.scala:1409
+applyKind	1	trees	applyKind	ast/Trees.scala:533	typer/Typer.scala:1942
+argCtx	1	the typer outside the programme	thisCallArgContext	typer/Applications.scala:1283	typer/Typer.scala:4693
+argType	1	phases | the typer outside the programme	-	transform/localopt/FormatChecker.scala:28, typer/Applications.scala:1062	typer/ProtoTypes.scala:687
+argTypesHi	1	the type layer	-	core/TypeApplications.scala:571	typer/QuotesAndSplices.scala:145
+argsText	1	reporting and printing	-	printing/PlainPrinter.scala:148	printing/PlainPrinter.scala:250
+argumentConstantString	1	symbols and denotations	-	core/Annotations.scala:50	typer/Typer.scala:3121
+arrowText	1	reporting and printing	ref,refs	printing/PlainPrinter.scala:306	printing/PlainPrinter.scala:313
+ascription	1	the typer outside the programme	assignType,isRef,typed	typer/Typer.scala:1300	typer/Typer.scala:1360
+assertSelectWrapsNew	1	phases	-	transform/TreeChecker.scala:144	transform/TreeChecker.scala:120
+atPhaseNoLater	1	contexts, modes and settings	-	core/Contexts.scala:95	core/Types.scala:5259
+avoid	1	the type layer	-	core/TypeOps.scala:566	core/TypeOps.scala:446
+block	1	utilities and the rest	simplify	parsing/Parsers.scala:3064	inlines/Inlines.scala:431
+canAssign	1	the typer outside the programme	-	typer/Typer.scala:1455	typer/Typer.scala:1516
+cancelInterrupted	1	utilities and the rest	-	Run.scala:247	Run.scala:381
+caseCompanion	1	the typer outside the programme	-	typer/Typer.scala:4791	typer/Typer.scala:4800
+caseContext	1	the typer outside the programme	ref	typer/Nullables.scala:216	typer/Typer.scala:2408
+caseText	1	utilities and the rest	resultType	core/MatchTypeTrace.scala:90, core/MatchTypeTrace.scala:93	core/TypeComparer.scala:3685
+casesText	1	reporting and printing	-	printing/PlainPrinter.scala:272	printing/PlainPrinter.scala:274
+cast	1	trees	-	ast/tpd.scala:1067, ast/tpd.scala:1070	typer/Typer.scala:3755
+ccEnabled	1	contexts, modes and settings	-	config/Feature.scala:158	transform/PostTyper.scala:556
+check	1	the typer outside the programme	check,traverse	typer/VarianceChecker.scala:24	transform/PostTyper.scala:599
+checkAppliedType	1	the typer outside the programme	bounds,instantiate,tparams	typer/Checking.scala:113	transform/PostTyper.scala:666
+checkBounds	1	the typer outside the programme	-	typer/Checking.scala:86	transform/PostTyper.scala:554
+checkCapturesPresent	1	the type layer	-	core/Types.scala:5441	core/Types.scala:5417
+checkConstraint	1	phases	-	transform/patmat/Space.scala:811	transform/patmat/Space.scala:824
+checkDivergence	1	the typer outside the programme	loop,record	typer/Implicits.scala:1856	typer/Implicits.scala:1314
+checkImplicitConversionDefOK	1	the typer outside the programme	-	typer/Checking.scala:1255	typer/Typer.scala:3127
+checkImplicitConversionUseOK	1	the typer outside the programme	isErroneous	typer/Checking.scala:1267	typer/Typer.scala:4343
+checkInferredWellFormed	1	phases	reporter	transform/PostTyper.scala:281	transform/PostTyper.scala:551
+checkMacroAnnotation	1	phases	-	transform/PostTyper.scala:733	transform/PostTyper.scala:601
+checkMatchable	1	the typer outside the programme	-	typer/Checking.scala:1717	typer/Typer.scala:1368
+checkNoForwardDependencies	1	the typer outside the programme	id	typer/Checking.scala:1447	typer/Typer.scala:3126
+checkNonCyclicInherited	1	the typer outside the programme	bounds,qualifies,reportErrors	typer/Checking.scala:496	transform/PostTyper.scala:660
+checkNonRootName	1	the typer outside the programme	-	typer/Checking.scala:1220	typer/Typer.scala:3112
+checkPolyFunctionExtension	1	the typer outside the programme	-	typer/Checking.scala:997	transform/PostTyper.scala:572
+checkRef	1	the typer outside the programme	-	typer/CrossVersionChecks.scala:190	transform/PostTyper.scala:567
+checkRefsLegal	1	the typer outside the programme	traverse	typer/Checking.scala:1484	typer/Typer.scala:3191
+checkResolutionChange	1	the typer outside the programme	msg,ref,searchImplicit	typer/Implicits.scala:1746	typer/Implicits.scala:1786
+checkSensical	1	phases	check	transform/TypeTestsCasts.scala:234	transform/TypeTestsCasts.scala:264
+checkStableSelection	1	phases	check	transform/PostTyper.scala:370	transform/PostTyper.scala:587
+checkSuspendedUnits	1	utilities and the rest	reporter	Run.scala:176	core/Phases.scala:423
+checkThisConstrCall	1	the typer outside the programme	-	typer/Typer.scala:3193	typer/Typer.scala:3207
+checkTraitInheritance	1	the typer outside the programme	-	typer/Checking.scala:241	transform/PostTyper.scala:607
+children	1	symbols and denotations | utilities and the rest	buf	core/SymDenotations.scala:1757, core/tasty/TreeUnpickler.scala:1886	transform/patmat/Space.scala:683
+closureBody	1	trees	-	ast/TreeInfo.scala:927	reporting/messages.scala:3190
+comesTooLate	1	the typer outside the programme	ref	typer/Implicits.scala:1723	typer/Implicits.scala:1743
+compareAlternatives	1	the typer outside the programme	disambiguate,level,msg,ref	typer/Implicits.scala:1369	typer/Implicits.scala:1408
+compareAlts	1	the typer outside the programme	dealias	typer/Typer.scala:1007	typer/Typer.scala:1039
+completeAnnotations	1	the typer outside the programme	-	typer/Typer.scala:3030	typer/Typer.scala:3113
+completeInCreationContext	1	the typer outside the programme	checkWellFormed	typer/Namer.scala:1009	typer/Namer.scala:876
+computeAndOrType	1	symbols and denotations	record,recur	core/SymDenotations.scala:2356	core/SymDenotations.scala:2377
+computeApplied	1	symbols and denotations	record,recur,tparams	core/SymDenotations.scala:2322	core/SymDenotations.scala:2334
+computeAssignNullable	1	the typer outside the programme	ref	typer/Nullables.scala:433	typer/Typer.scala:1523
+computeTypeProxy	1	symbols and denotations	record,recur	core/SymDenotations.scala:2343	core/SymDenotations.scala:2353
+computeTypeRef	1	symbols and denotations	record,recur	core/SymDenotations.scala:2287	core/SymDenotations.scala:2319
+computedVariance	1	the type layer	-	core/Types.scala:7196	typer/Inferencing.scala:735
+concretize	1	the type layer	-	core/Types.scala:2582	core/Types.scala:2586
+contains	1	utilities and the rest	-	util/ReadOnlySet.scala:14	core/TypeComparer.scala:3118
+containsParamRef	1	the typer outside the programme	-	typer/Typer.scala:1887	typer/Typer.scala:1936
+containsPhase	1	utilities and the rest	-	core/Decorators.scala:255	Run.scala:382
+containsTerminalCapability	1	capture checking (the named boundary)	-	cc/CaptureSet.scala:128	printing/PlainPrinter.scala:281
+containsWildcardTypes	1	the type layer	-	core/Types.scala:575	core/OrderingConstraint.scala:651
+controlled	1	reporting and printing	-	printing/PlainPrinter.scala:50	printing/PlainPrinter.scala:223
+copySymDenotation	1	symbols and denotations	-	core/SymDenotations.scala:1689	transform/PostTyper.scala:648
+defDef	1	the typer outside the programme	-	typer/Migrations.scala:194	typer/Typer.scala:3220
+defaultParamType	1	the typer outside the programme	widen	typer/Namer.scala:2161	typer/Namer.scala:2224
+defaultState	1	contexts, modes and settings	-	config/Settings.scala:393	core/Contexts.scala:783
+defineBynameImplicit	1	the typer outside the programme	-	typer/Implicits.scala:1966	typer/Implicits.scala:1326
+definitions	1	contexts, modes and settings	-	core/Contexts.scala:552	Run.scala:568
+derivedClassInfo	1	the type layer	-	core/Types.scala:5633, core/Types.scala:5637	core/Denotations.scala:551
+derivedCons	1	utilities and the rest	-	core/Decorators.scala:308	typer/Inferencing.scala:772
+derivedRecType	1	the type layer	-	core/Types.scala:3390	typer/Inferencing.scala:626
+derivedTree	1	phases	-	transform/TypeTestsCasts.scala:196	transform/TypeTestsCasts.scala:277
+derivesAnnotWith	1	the type layer	-	core/Types.scala:452	core/TypeComparer.scala:904
+derivesFromCapability	1	capture checking (the named boundary)	-	cc/Capability.scala:599	printing/PlainPrinter.scala:280
+descr	1	capture checking (the named boundary)	-	cc/Capability.scala:63	reporting/Message.scala:210
+designator	1	the type layer	-	core/Types.scala:2339	core/TypeComparer.scala:3014
+doAdvancePhase	1	utilities and the rest	-	Run.scala:253	Run.scala:405
+doEnterPhase	1	utilities and the rest	-	Run.scala:242	Run.scala:374
+doReport	1	reporting and printing	-	reporting/Reporter.scala:73	reporting/Reporter.scala:173
+dropAnnot	1	the type layer	stripTypeVar	core/Types.scala:2061	typer/Applications.scala:1935
+dropInlineIfError	1	inlining and macros	reporter	inlines/PrepareInlineable.scala:264	typer/Typer.scala:3157
+dropRepeatedAnnot	1	the type layer	-	core/Types.scala:2069	core/ConstraintHandling.scala:705
+elemType	1	the type layer	-	core/TypeApplications.scala:589	typer/Typer.scala:2588
+elems	1	capture checking (the named boundary)	-	cc/CaptureSet.scala:53	core/TypeComparer.scala:551
+elimOpaquePhase	1	contexts, modes and settings	-	core/Phases.scala:576	core/Types.scala:5259
+emitDictionary	1	the typer outside the programme	-	typer/Implicits.scala:1970	typer/Implicits.scala:1179
+emptyRange	1	the type layer	-	core/Types.scala:6619	core/ConstraintHandling.scala:245
+emptyScrutinee	1	utilities and the rest	-	core/MatchTypeTrace.scala:73	core/TypeComparer.scala:3978
+enabledBySetting	1	contexts, modes and settings	-	config/Feature.scala:103	Run.scala:574
+enablingOption	1	reporting and printing	-	reporting/Diagnostic.scala:73	reporting/Reporter.scala:168
+enrichErrorMessage	1	utilities and the rest	-	Run.scala:714, report.scala:153	core/Phases.scala:417
+enrichedErrorMessage	1	utilities and the rest	-	Run.scala:713	core/Phases.scala:416
+ensureAcyclic	1	symbols and denotations	-	core/SymDenotations.scala:2260	core/SymDenotations.scala:2270
+ensureConforms	1	trees	-	ast/tpd.scala:1079	typer/Typer.scala:2399
+ensureNoLocalRefs	1	the typer outside the programme	fullyDefinedType,isErroneous,isFullyDefined	typer/Typer.scala:1587	typer/Typer.scala:2388
+ensureValueTypeOrWildcard	1	the typer outside the programme	reporter	typer/Typer.scala:2986	typer/Typer.scala:2998
+enterUnit	1	utilities and the rest	-	Run.scala:692	core/Phases.scala:406
+entryText	1	reporting and printing	entryText,toText	printing/PlainPrinter.scala:833	printing/PlainPrinter.scala:848
+eraseArray	1	the type layer	-	core/TypeErasure.scala:926	core/TypeErasure.scala:775
+eraseNormalClassRef	1	the type layer	-	core/TypeErasure.scala:1010	core/TypeErasure.scala:772
+erasePair	1	the type layer	-	core/TypeErasure.scala:940	core/TypeErasure.scala:776
+eraseParent	1	the type layer	dealias,isRef	core/TypeErasure.scala:863	core/TypeErasure.scala:869
+eraseRefinedFunctionApply	1	the type layer	-	core/TypeErasure.scala:580	core/TypeErasure.scala:792
+eraseResult	1	the type layer	-	core/TypeErasure.scala:1016	core/TypeErasure.scala:847
+erasedLub	1	the type layer	isRef,lub	core/TypeErasure.scala:411	core/TypeComparer.scala:2777
+err	1	the typer outside the programme	-	typer/ErrorReporting.scala:307	typer/Implicits.scala:1118
+etaExpand	1	the type layer | the typer outside the programme	dealias,ids,resultType,tparams	core/TypeApplications.scala:319, typer/EtaExpansion.scala:294	core/TypeOps.scala:936
+excludeDeferredGiven	1	the typer outside the programme	typed	typer/Typer.scala:3061	typer/Typer.scala:3156
+expectedDefaultArgType	1	the typer outside the programme	wildApprox	typer/Namer.scala:2196	typer/Namer.scala:2225
+explore	1	contexts, modes and settings	exploreInFreshCtx	core/Contexts.scala:823	typer/ProtoTypes.scala:77
+expr	1	utilities and the rest	location,tparams	parsing/Parsers.scala:2464	typer/Typer.scala:4681
+fallbackToText	1	reporting and printing	-	printing/Showable.scala:20	printing/PlainPrinter.scala:363
+filteredScope	1	symbols and denotations	-	core/Scopes.scala:167	core/TypeErasure.scala:876
+findDefaultArgument	1	the typer outside the programme	-	typer/Typer.scala:4520	typer/Typer.scala:4655
+findMember	1	symbols and denotations	findMember	core/Denotations.scala:280	core/Types.scala:831
+findRef	1	the typer outside the programme	-	typer/Typer.scala:218	typer/Typer.scala:4282
+finished	1	utilities and the rest	-	profile/Profiler.scala:87	Run.scala:407
+flagsString	1	symbols and denotations	-	core/Flags.scala:152, core/SymDenotations.scala:73	transform/YCheckPositions.scala:36
+flattenSpreads	1	phases	-	transform/PostTyper.scala:443	transform/PostTyper.scala:706
+flattenedParents	1	utilities and the rest	-	core/unpickleScala2/Scala2Erasure.scala:243	core/TypeErasure.scala:809
+forallBinding	1	utilities and the rest	-	util/SimpleIdentityMap.scala:17	core/OrderingConstraint.scala:875
+forwardParamAccessors	1	phases	widen	transform/PostTyper.scala:164	transform/PostTyper.scala:574
+fromParams	1	the type layer	bounds,resultType	core/Types.scala:4565	core/TypeOps.scala:455
+functionArity	1	symbols and denotations	functionArgInfos	core/Definitions.scala:1953	typer/Typer.scala:1922
+functionTypeErasure	1	symbols and denotations	-	core/Definitions.scala:1704	core/TypeErasure.scala:771
+functionWithUnknownParamType	1	trees	-	ast/TreeInfo.scala:446	typer/ProtoTypes.scala:474
+genConstraint	1	phases	signature	transform/patmat/Space.scala:799	transform/patmat/Space.scala:824
+getAppliedClass	1	phases	-	transform/patmat/Space.scala:710	transform/patmat/Space.scala:715
+getChildren	1	phases	-	transform/patmat/Space.scala:716	transform/patmat/Space.scala:724
+gettersPhase	1	contexts, modes and settings	-	core/Phases.scala:579	core/TypeComparer.scala:1125
+goAnd	1	the type layer	-	core/Types.scala:996	core/Types.scala:865
+goApplied	1	the type layer	-	core/Types.scala:942	core/Types.scala:843
+goOr	1	the type layer	findMember	core/Types.scala:999	core/Types.scala:867
+goRec	1	the type layer	-	core/Types.scala:877	core/Types.scala:852
+goSuper	1	the type layer	underlying	core/Types.scala:989	core/Types.scala:856
+goThis	1	the type layer	findMember,qualifies,underlying	core/Types.scala:946	core/Types.scala:848
+hasAltWith	1	symbols and denotations	-	core/Denotations.scala:265	typer/ProtoTypes.scala:737
+hasAnnotation	1	symbols and denotations | utilities and the rest	-	core/SymDenotations.scala:245, core/classfile/ClassfileParser.scala:1322	transform/PostTyper.scala:631
+hasAnonymousChild	1	symbols and denotations	-	core/SymUtils.scala:348	core/TypeComparer.scala:3255
+hasDefaultParams	1	the typer outside the programme	-	typer/Typer.scala:4519	typer/Typer.scala:4643
+hasExtensionMethodNamed	1	the typer outside the programme	qualifies,resultType	typer/Applications.scala:2037	typer/ProtoTypes.scala:679
+hasStickyErrors	1	reporting and printing	-	reporting/Reporter.scala:131	typer/Typer.scala:137
+hasTargetName	1	symbols and denotations	-	core/SymDenotations.scala:573	core/TypeComparer.scala:2302
+hasType	1	trees	-	ast/Trees.scala:137	printing/RefinedPrinter.scala:965
+hasUnreportedMessages	1	reporting and printing	-	reporting/Reporter.scala:287	core/TyperState.scala:169
+hasWarnings	1	reporting and printing	-	reporting/Reporter.scala:113	core/TyperState.scala:176
+homogenize	1	reporting and printing	dealias,instanceOpt,isInstantiated,ref	printing/PlainPrinter.scala:62	printing/PlainPrinter.scala:224
+homogenizedView	1	reporting and printing	-	printing/PlainPrinter.scala:59	printing/PlainPrinter.scala:229
+ignored	1	reporting and printing	-	printing/SyntaxHighlighting.scala:94	typer/ProtoTypes.scala:207
+illegalPatternText	1	utilities and the rest	explanation	core/MatchTypeTrace.scala:140	core/TypeComparer.scala:3956
+implicitArgs	1	the typer outside the programme	deepenProtoTrans,tryConstrainResult	typer/Typer.scala:4526	typer/Typer.scala:4632
+implicitScope	1	the typer outside the programme	-	typer/Implicits.scala:1833	typer/Implicits.scala:1712
+implicits	1	contexts, modes and settings	outerImplicits	core/Contexts.scala:223	typer/Implicits.scala:1826
+improve	1	the typer outside the programme	improve	typer/Namer.scala:466	typer/Namer.scala:473
+inInlineMethod	1	inlining and macros	-	inlines/Inlines.scala:58	typer/Typer.scala:4817
+inMacroExpansion	1	phases	-	transform/Splicer.scala:241	typer/Implicits.scala:1261
+inMatch	1	phases	-	transform/TypeTestsCasts.scala:199	transform/TypeTestsCasts.scala:256
+inNewExistentialScope	1	capture checking (the named boundary)	-	cc/CCState.scala:129	printing/PlainPrinter.scala:303
+inferredFromTarget	1	the typer outside the programme	isFullyDefined,widen	typer/Typer.scala:1747	typer/Typer.scala:2061
+informTime	1	utilities and the rest	msg	report.scala:128	Run.scala:391
+inlineCallTrace	1	inlining and macros	ref	inlines/Inlines.scala:343	transform/PostTyper.scala:569
+inlinedUnapplyFnAndApp	1	the typer outside the programme	rec	typer/Applications.scala:1878	typer/Applications.scala:1952
+inliningPhase	1	contexts, modes and settings	-	core/Phases.scala:273, core/Phases.scala:569	inlines/Inlines.scala:444
+installAfter	1	symbols and denotations	current,id,next	core/Denotations.scala:898	transform/PostTyper.scala:648
+instantiatableTypeVar	1	the typer outside the programme	dealias,isConstrainedByFunctionType	typer/Typer.scala:1959	typer/Typer.scala:1994
+interpolateWildcards	1	the typer outside the programme	-	typer/Typer.scala:1682	typer/Typer.scala:1706
+intersectionDominator	1	utilities and the rest	next	core/unpickleScala2/Scala2Erasure.scala:223	core/TypeErasure.scala:809
+isAbstract	1	phases	dealias	transform/TypeTestsCasts.scala:64	transform/TypeTestsCasts.scala:141
+isAccessible	1	the typer outside the programme	isAccessible,ref	typer/Implicits.scala:120	typer/Implicits.scala:224
+isAfterLastJavaPhase	1	contexts, modes and settings	-	core/Phases.scala:382	core/Phases.scala:402
+isAliasType	1	symbols and denotations	-	core/SymDenotations.scala:695	core/TypeComparer.scala:1381
+isAnchor	1	the typer outside the programme	-	typer/Implicits.scala:648	typer/Implicits.scala:668
+isAnonymousFunction	1	symbols and denotations	initial	core/SymDenotations.scala:650	typer/ProtoTypes.scala:972
+isApplyProto	1	the typer outside the programme	resultType,revealIgnored	typer/Typer.scala:4158	typer/Typer.scala:4801
+isBestEffort	1	contexts, modes and settings	-	core/Contexts.scala:496	Run.scala:370
+isBootstrappedPredefWithPatchedMethods	1	phases	-	transform/YCheckPositions.scala:64	transform/YCheckPositions.scala:51
+isCancelled	1	utilities and the rest	-	interactive/InteractiveDriver.scala:50	typer/Implicits.scala:1184
+isCompleted	1	symbols and denotations	-	core/SymDenotations.scala:381	typer/Namer.scala:877
+isConstructor	1	symbols and denotations | utilities and the rest	matches	core/SymDenotations.scala:848, semanticdb/Scala3.scala:417, semanticdb/Scala3.scala:462, semanticdb/generated/SymbolInformation.scala:267	core/TypeComparer.scala:124
+isContextBoundCompanion	1	symbols and denotations | the type layer	widen	core/SymUtils.scala:90, core/Types.scala:483	transform/PostTyper.scala:634
+isContextFunction	1	symbols and denotations	-	core/NameOps.scala:269	core/Definitions.scala:1970
+isContextualClosure	1	trees	-	ast/TreeInfo.scala:472	typer/Typer.scala:4790
+isConversion	1	the typer outside the programme	-	typer/Implicits.scala:64	typer/Implicits.scala:1232
+isDecomposableToChildren	1	phases	-	transform/patmat/Space.scala:756	transform/patmat/Space.scala:693
+isEffectivelySingleton	1	the type layer	dealias	core/Types.scala:347	core/TypeComparer.scala:1040
+isEnumApply	1	the typer outside the programme	-	typer/Applications.scala:1692	typer/Applications.scala:1693
+isEnumCase	1	symbols and denotations | trees	-	ast/DesugarEnums.scala:54, ast/untpd.scala:338, core/SymUtils.scala:320	typer/Applications.scala:1694
+isEnumCopy	1	the typer outside the programme	-	typer/Applications.scala:1691	typer/Applications.scala:1693
+isExcluded	1	the typer outside the programme	-	typer/Implicits.scala:641	typer/Implicits.scala:674
+isFromJavaObject	1	the type layer	isRef	core/Types.scala:318	core/TypeComparer.scala:351
+isFunctionWithUnknownParamType	1	trees	-	ast/TreeInfo.scala:463	typer/Typer.scala:1985
+isImportContext	1	contexts, modes and settings	-	core/Contexts.scala:378	typer/Typer.scala:284
+isInaccessibleChildOf	1	symbols and denotations	isAccessible	core/SymUtils.scala:338	transform/TypeTestsCasts.scala:175
+isInferred	1	trees	-	ast/Trees.scala:797, ast/Trees.scala:820	transform/PostTyper.scala:680
+isInlineContext	1	contexts, modes and settings	-	core/Contexts.scala:388	typer/Typer.scala:4807
+isInlineVal	1	symbols and denotations	-	core/SymUtils.scala:162	typer/Namer.scala:2248
+isInstance	1	symbols and denotations | trees	dealias,isRef,widen	ast/tpd.scala:1048, core/Definitions.scala:1359	inlines/Inlines.scala:401
+isLocal	1	inlining and macros | phases | utilities and the rest	-	core/unpickleScala2/Scala2Unpickler.scala:295, inlines/PrepareInlineable.scala:254, interactive/Interactive.scala:32, semanticdb/Scala3.scala:414 ...	transform/TypeTestsCasts.scala:175
+isMacro	1	phases	-	transform/YCheckPositions.scala:69	transform/YCheckPositions.scala:50
+isMatchedBy	1	the type layer	isMatchedBy	core/Types.scala:2310	core/TypeComparer.scala:2352
+isNamedTupleType	1	the type layer	-	core/TypeUtils.scala:159	typer/Typer.scala:2010
+isNoValue	1	symbols and denotations	-	core/SymUtils.scala:69	typer/Typer.scala:4317
+isNotNull	1	the type layer	underlying	core/Types.scala:385	transform/TypeTestsCasts.scala:257
+isNothingType	1	the type layer	isRef	core/Types.scala:1872	core/ConstraintHandling.scala:891
+isNullStripped	1	the type layer	-	core/TypeErasure.scala:821	core/TypeErasure.scala:824
+isNullableClass	1	symbols and denotations	-	core/SymDenotations.scala:897	core/TypeComparer.scala:993
+isOldStyleFunctionConversion	1	the typer outside the programme	-	typer/Implicits.scala:913	typer/Implicits.scala:923
+isOpaqueAlias	1	symbols and denotations	-	core/SymDenotations.scala:705	transform/PostTyper.scala:639
+isParamDependent	1	the type layer	-	core/Types.scala:3869	core/TypeComparer.scala:2414
+isParamOrAccessor	1	symbols and denotations	-	core/SymUtils.scala:75	typer/ProtoTypes.scala:972
+isParamRef	1	the typer outside the programme	id	typer/Typer.scala:2015	typer/Typer.scala:2020
+isParameterless	1	the type layer	-	core/Types.scala:1863	typer/ProtoTypes.scala:62
+isPrecise	1	the type layer	isPrecise	core/Types.scala:3280, core/Types.scala:3330	core/Types.scala:919
+isPrefixDependentMemberRef	1	the type layer	-	core/Types.scala:2728	core/TypeComparer.scala:342
+isReadOnly	1	capture checking (the named boundary)	-	cc/Capability.scala:398, cc/CaptureSet.scala:146	printing/PlainPrinter.scala:282
+isRealClass	1	symbols and denotations	-	core/SymDenotations.scala:597	typer/Namer.scala:471
+isRecording	1	utilities and the rest	-	core/MatchTypeTrace.scala:43	core/Types.scala:5316
+isRefinable	1	the type layer	-	core/TypeOps.scala:425	core/TypeOps.scala:427
+isRefinementClass	1	symbols and denotations | utilities and the rest	-	core/SymDenotations.scala:679, core/unpickleScala2/Scala2Unpickler.scala:292	typer/Typer.scala:3211
+isRepeatedParam	1	the type layer	-	core/Types.scala:469	core/TypeErasure.scala:777
+isRunnable	1	contexts, modes and settings	reporter	core/Phases.scala:354	Run.scala:375
+isStableMember	1	symbols and denotations	-	core/SymDenotations.scala:803	core/TypeComparer.scala:2305
+isSummarizedConditional	1	reporting and printing	-	reporting/Diagnostic.scala:60, reporting/Diagnostic.scala:97	reporting/Reporter.scala:167
+isSyntheticFunctionClass	1	symbols and denotations	-	core/Definitions.scala:1688	core/TypeErasure.scala:771
+isTermName	1	symbols and denotations	-	core/Names.scala:40	typer/Typer.scala:886
+isTerminalCapability	1	capture checking (the named boundary)	-	cc/Capability.scala:447	reporting/Message.scala:221
+isTopOfSomeKind	1	the type layer	dealias	core/Types.scala:268	core/Types.scala:5186
+isTracked	1	capture checking (the named boundary)	-	cc/Capability.scala:455	core/TypeComparer.scala:1049
+isTupleClass	1	symbols and denotations	-	core/Definitions.scala:1691	typer/Typer.scala:2012
+isTypeTest	1	the type layer	-	core/Types.scala:5376	core/Types.scala:5491
+isUncachable	1	capture checking (the named boundary)	-	cc/CapturingType.scala:89	core/SymDenotations.scala:2254
+isUnderspecified	1	the typer outside the programme	isRef,stripTypeVar,widen	typer/Implicits.scala:1687	typer/Implicits.scala:1701
+isUpperBoundedAbstract	1	phases	-	transform/patmat/Space.scala:765	transform/patmat/Space.scala:747
+isValueTypeOrWildcard	1	the type layer	-	core/Types.scala:168	typer/ProtoTypes.scala:904
+isVarPattern	1	symbols and denotations	-	core/NameOps.scala:99	typer/Typer.scala:5236
+isWildcardImport	1	the typer outside the programme	-	typer/ImportInfo.scala:89	typer/Implicits.scala:337
+keepAnnotationsCarrying	1	symbols and denotations	-	core/SymDenotations.scala:263	transform/PostTyper.scala:603
+keywordStr	1	reporting and printing	-	printing/PlainPrinter.scala:878	printing/PlainPrinter.scala:274
+kindString	1	symbols and denotations | the type layer	-	core/SymDenotations.scala:1646, core/Types.scala:4901	reporting/Message.scala:202
+lastKnownDenotation	1	symbols and denotations	-	core/Symbols.scala:143	core/TypeErasure.scala:879
+lhs1	1	the typer outside the programme	adapt	typer/Typer.scala:1445	typer/Typer.scala:1522
+linearScore	1	symbols and denotations	-	core/Denotations.scala:427	core/Denotations.scala:470
+lines	1	reporting and printing	-	printing/Texts.scala:159	printing/PlainPrinter.scala:866
+lookupAll	1	symbols and denotations	-	core/Scopes.scala:135	transform/PostTyper.scala:633
+lower	1	the type layer	lower	core/Types.scala:5859	typer/Typer.scala:1521
+lowerBound	1	the type layer	stripTypeVar	core/Types.scala:4817	core/TypeComparer.scala:1494
+make	1	the type layer	-	core/Types.scala:3620	core/Types.scala:3630
+makeCaseLambda	1	trees	-	ast/Desugar.scala:1998	typer/Typer.scala:2030
+makeClosure	1	trees	tparams	ast/Desugar.scala:1978	typer/Typer.scala:2079
+makeTupledFunction	1	trees	-	ast/Desugar.scala:2025	typer/Typer.scala:2013
+map	1	the type layer	mapArgs	core/Types.scala:4765	core/TypeOps.scala:153
+mapValuesNow	1	utilities and the rest	-	util/SimpleIdentityMap.scala:15	core/OrderingConstraint.scala:771
+mapWild	1	the type layer	bounds,mapWild	core/Types.scala:6919	core/ConstraintHandling.scala:261
+markInferred	1	phases	id	transform/PostTyper.scala:348	transform/PostTyper.scala:557
+markReported	1	reporting and printing	-	reporting/Reporter.scala:276	reporting/Reporter.scala:194
+massage	1	the type layer	-	core/TypeOps.scala:665	core/TypeOps.scala:673
+matchArgs	1	the typer outside the programme	harmonic,matchArgs,msg,typedArg,typedArgs	typer/Applications.scala:816	typer/Applications.scala:661
+meet	1	symbols and denotations	-	core/Denotations.scala:402	core/Types.scala:927
+migrate	1	the typer outside the programme	-	typer/Typer.scala:205	typer/Typer.scala:3220
+missingArgs	1	the typer outside the programme	resultType	typer/Typer.scala:4412	typer/Typer.scala:4846
+moduleClass	1	symbols and denotations	resultType	core/SymDenotations.scala:1114, core/SymDenotations.scala:2826	core/TypeComparer.scala:1711
+moreProperties	1	contexts, modes and settings	-	core/Contexts.scala:156	core/Contexts.scala:634
+mutability	1	capture checking (the named boundary)	-	cc/CaptureSet.scala:58	core/TypeComparer.scala:874
+namedImportRef	1	the typer outside the programme	recur	typer/Typer.scala:382	typer/Typer.scala:284
+needsConcreteScrutInVariantPos	1	the type layer	-	core/Types.scala:5379	core/Types.scala:5482
+needsInlining	1	inlining and macros	level	inlines/Inlines.scala:66	typer/Typer.scala:4819
+needsSelect	1	trees	-	ast/tpd.scala:465	inlines/Inliner.scala:882
+needsWrapperClass	1	phases	-	transform/ExpandSAMs.scala:37	transform/PostTyper.scala:700
+nest	1	the typer outside the programme	-	typer/Implicits.scala:1959	typer/Implicits.scala:1319
+nestedMapConserve	1	utilities and the rest	-	core/Decorators.scala:235	typer/Typer.scala:3114
+nestedPairs	1	the type layer	-	core/TypeOps.scala:972	typer/Typer.scala:3754
+newErrorSymbol	1	symbols and denotations	msg	core/Symbols.scala:904	core/Types.scala:873
+newLikeThis	1	the type layer	subst	core/Types.scala:3960, core/Types.scala:4486	core/OrderingConstraint.scala:831
+newPart	1	phases	-	transform/PostTyper.scala:114	transform/PostTyper.scala:573
+newSymbol	1	symbols and denotations	nestingLevel	core/Symbols.scala:572	core/Symbols.scala:802
+newTransformer	1	phases	-	transform/MacroTransform.scala:23	inlines/Inlines.scala:446
+newTypeBinding	1	inlining and macros	-	inlines/InlineReducer.scala:207	inlines/InlineReducer.scala:277
+nextRunId	1	utilities and the rest	-	Compiler.scala:160	Run.scala:566
+noInstance	1	utilities and the rest	-	core/MatchTypeTrace.scala:67	core/TypeComparer.scala:3966
+noMatches	1	utilities and the rest	-	core/MatchTypeTrace.scala:57	core/TypeComparer.scala:3994
+noMatchesText	1	utilities and the rest	-	core/MatchTypeTrace.scala:134	core/TypeComparer.scala:3981
+normalizePt	1	the typer outside the programme	-	typer/Applications.scala:2973	typer/Applications.scala:2983
+normalizeTypeArgs	1	phases	decompose,widen	transform/PostTyper.scala:309	transform/PostTyper.scala:549
+notNullInfos	1	contexts, modes and settings	-	core/Contexts.scala:213	typer/ProtoTypes.scala:560
+notes	1	the typer outside the programme	-	typer/Implicits.scala:489	typer/Typer.scala:4353
+of	1	the type layer	-	core/Types.scala:3257	core/OrderingConstraint.scala:829
+ok_=	1	the typer outside the programme	-	typer/Applications.scala:611	typer/Applications.scala:663
+onImplicitSearch	1	utilities and the rest	-	profile/Profiler.scala:111	typer/Implicits.scala:1113
+onPhase	1	utilities and the rest	snapshot	profile/Profiler.scala:89	Run.scala:379
+onTypedDef	1	utilities and the rest	-	profile/Profiler.scala:104	typer/Typer.scala:3110
+onUnit	1	utilities and the rest	-	profile/Profiler.scala:97	core/Phases.scala:403
+opaqueAlias	1	symbols and denotations	recur	core/SymDenotations.scala:1398	transform/PostTyper.scala:640
+openForMutations	1	symbols and denotations	-	core/Scopes.scala:187	transform/PostTyper.scala:635
+paramErasure	1	the type layer	-	core/TypeErasure.scala:837	core/TypeErasure.scala:846
+paramIndices	1	the typer outside the programme	loop	typer/Typer.scala:1871	typer/Typer.scala:1929
+paramSymss	1	symbols and denotations	-	core/SymDenotations.scala:336	typer/Typer.scala:3212
+patternsToParams	1	trees	-	ast/Desugar.scala:2060	typer/Typer.scala:2025
+pendingMessages	1	reporting and printing	-	reporting/Reporter.scala:305	typer/Applications.scala:1710
+platform	1	contexts, modes and settings	-	core/Contexts.scala:553	transform/TypeTestsCasts.scala:271
+postProcessInfo	1	the typer outside the programme	-	typer/Typer.scala:3230	typer/Typer.scala:3222
+postTyperPhase	1	contexts, modes and settings	-	core/Phases.scala:268, core/Phases.scala:565	inlines/Inlines.scala:436
+precise	1	the type layer	-	core/Types.scala:3344	core/Types.scala:5166
+prepend	1	reporting and printing	-	reporting/Message.scala:463	typer/Implicits.scala:1166
+previousPhases	1	phases	-	transform/TreeChecker.scala:885	transform/TreeChecker.scala:129
+primaryConstructor	1	symbols and denotations	-	core/SymDenotations.scala:1528	transform/PostTyper.scala:552
+printCtx	1	utilities and the rest	fresh,next	Run.scala:384	Run.scala:386
+printTree	1	utilities and the rest	-	Run.scala:495	Run.scala:386
+printer	1	contexts, modes and settings	-	core/Contexts.scala:196	reporting/Message.scala:202
+processMemberDef	1	phases	-	transform/PostTyper.scala:227	transform/PostTyper.scala:642
+property	1	contexts, modes and settings	-	core/Contexts.scala:158	core/TypeComparer.scala:1028
+protoFormal	1	the typer outside the programme	-	typer/Typer.scala:2001	typer/Typer.scala:2049
+ptIsCorrectProduct	1	the typer outside the programme	isFullyDefined	typer/Applications.scala:2771	typer/Typer.scala:2008
+putAttachment	1	utilities and the rest	next	util/Attachment.scala:62	typer/Typer.scala:2397
+quotePatternSpliceContext	1	the typer outside the programme	-	typer/QuotesAndSplices.scala:340	typer/QuotesAndSplices.scala:143
+rawParamss	1	symbols and denotations	-	core/SymDenotations.scala:320	core/NamerOps.scala:283
+readOnly	1	capture checking (the named boundary)	-	cc/CaptureSet.scala:452	core/TypeComparer.scala:2947
+recThis	1	the type layer	-	core/Types.scala:3383	core/TypeComparer.scala:733
+recordConstraintSize	1	utilities and the rest	-	core/ConstraintRunInfo.scala:11	core/OrderingConstraint.scala:171
+recordLocalVariance	1	the type layer	-	core/Types.scala:7180	typer/Inferencing.scala:564
+recursiveRef	1	the typer outside the programme	loop	typer/Implicits.scala:1908	typer/Implicits.scala:1822
+reduceInlineMatch	1	inlining and macros	fresh,recur,ref,transform	inlines/InlineReducer.scala:172	inlines/InlineReducer.scala:403
+reducePattern	1	inlining and macros	addTypeBindings,ref,registerAsGadtSyms,searchImplicit,widen	inlines/InlineReducer.scala:192	inlines/InlineReducer.scala:391
+reduceProjection	1	the type layer	dealias,reduced,stripTypeVar	core/Types.scala:2741	core/TypeOps.scala:140
+refinementChain	1	reporting and printing	stripTypeVar	printing/PlainPrinter.scala:154	printing/PlainPrinter.scala:253
+registerIfChildInCreationContext	1	the typer outside the programme	-	typer/Namer.scala:972	typer/Namer.scala:877
+registerInlineInfo	1	inlining and macros	-	inlines/PrepareInlineable.scala:281	typer/Typer.scala:3172
+reinitializedCopy	1	contexts, modes and settings	-	config/Settings.scala:50	inlines/Inlines.scala:371
+relativePath	1	utilities and the rest	normalize	util/SourceFile.scala:276	transform/PostTyper.scala:625
+rememberNonLocalAssignToPrivate	1	the typer outside the programme	-	typer/Typer.scala:1467	typer/Typer.scala:1517
+removeBufferedMessages	1	reporting and printing	-	reporting/Reporter.scala:291	typer/Implicits.scala:1266
+reset	1	capture checking (the named boundary) | contexts, modes and settings | phases | reporting and printing | the typer outside the programme | utilities and the rest	next,ref	Compiler.scala:164, cc/CaptureRunInfo.scala:22, core/ConstraintRunInfo.scala:23, core/Contexts.scala:1117 ...	core/Contexts.scala:832
+resolveTypes	1	reporting and printing	fullyDefinedType	reporting/messages.scala:3176	reporting/messages.scala:3192
+retainedType	1	capture checking (the named boundary)	-	cc/RetainingAnnotation.scala:41	printing/PlainPrinter.scala:328
+retractDefDef	1	the typer outside the programme	-	typer/Typer.scala:3100	typer/Typer.scala:3110
+retractMutables	1	the typer outside the programme	-	typer/Nullables.scala:258	typer/ProtoTypes.scala:560
+revealIgnored	1	the type layer	revealIgnored	core/Types.scala:1954	typer/Typer.scala:4687
+rewrite	1	the typer outside the programme	replace	typer/Applications.scala:1417	typer/Applications.scala:1430
+safeDealias	1	the type layer	stripTypeVar	core/TypeApplications.scala:308	core/TypeComparer.scala:731
+safeSubstParam	1	the typer outside the programme	widen	typer/TypeAssigner.scala:280	transform/patmat/Space.scala:618
+sameAnnotation	1	symbols and denotations	-	core/Annotations.scala:103	core/TypeComparer.scala:904
+scala2LibPatch	1	phases	-	transform/PostTyper.scala:743	transform/PostTyper.scala:642
+searchTooLarge	1	the typer outside the programme	-	typer/Implicits.scala:1294	typer/Implicits.scala:1316
+selfRecName	1	reporting and printing	-	printing/PlainPrinter.scala:100	printing/PlainPrinter.scala:258
+seqLiteralElemProto	1	phases	bounds	transform/Recheck.scala:484	transform/Recheck.scala:493
+setApplyKind	1	trees	-	ast/Trees.scala:526	typer/Typer.scala:4663
+setCompilationUnit	1	contexts, modes and settings	-	core/Contexts.scala:715	core/Phases.scala:404
+setMode	1	contexts, modes and settings	record	core/Contexts.scala:649	typer/Implicits.scala:258
+setOrigin	1	the type layer	-	core/Types.scala:5060	core/TyperState.scala:210
+setPeriod	1	contexts, modes and settings	record	core/Contexts.scala:643	Run.scala:566
+setPhase	1	contexts, modes and settings	-	core/Contexts.scala:760, core/Contexts.scala:761	core/Phases.scala:404
+setPhasePlan	1	contexts, modes and settings	-	core/Phases.scala:70	Run.scala:563
+setRootTreePhase	1	contexts, modes and settings	-	core/Phases.scala:272	inlines/Inlines.scala:440
+setRun	1	contexts, modes and settings	-	core/Contexts.scala:726	Run.scala:580
+setSearchHistory	1	contexts, modes and settings	record	core/Contexts.scala:695	typer/Implicits.scala:1321
+setSettings	1	contexts, modes and settings	-	core/Contexts.scala:725	inlines/Inlines.scala:423
+setSource	1	contexts, modes and settings	record	core/Contexts.scala:700	inlines/Inlines.scala:426
+setUnion	1	utilities and the rest	-	core/Decorators.scala:218	core/OrderingConstraint.scala:642
+setterName	1	symbols and denotations	-	core/NameOps.scala:396	typer/Typer.scala:1526
+settingsState	1	contexts, modes and settings	-	core/Contexts.scala:201	inlines/Inlines.scala:371
+showAsList	1	the typer outside the programme	-	typer/Implicits.scala:2195	typer/Implicits.scala:296
+showFullName	1	symbols and denotations	-	core/Symbols.scala:443	typer/Typer.scala:4832
+showPrefixSafely	1	the type layer	stripTypeVar	core/Types.scala:1026	core/Types.scala:1033
+showSummary	1	reporting and printing	fresh	printing/Showable.scala:34	typer/Inferencing.scala:255
+showUniqueIds	1	reporting and printing	-	printing/PlainPrinter.scala:45	printing/RefinedPrinter.scala:965
+simpleApply	1	the typer outside the programme	deepenProtoTrans,isFullyDefined,isRef,resultType,typedArgs,widen	typer/Applications.scala:1340	typer/Applications.scala:1381
+singletonCaptureSet	1	capture checking (the named boundary)	-	cc/Capability.scala:154, cc/Capability.scala:605	core/TypeComparer.scala:1050
+skipIfJava	1	contexts, modes and settings	-	core/Phases.scala:380	core/Phases.scala:402
+specializeEq	1	inlining and macros	-	inlines/Inliner.scala:1078	inlines/Inliner.scala:943
+store	1	contexts, modes and settings	-	core/Contexts.scala:166	core/Contexts.scala:635
+stripAnnotated	1	trees	-	ast/TreeInfo.scala:104	typer/Typer.scala:1918
+stripBlock	1	trees	-	ast/TreeInfo.scala:93	typer/Typer.scala:3168
+stripPoly	1	the type layer	-	core/Types.scala:1361	core/TypeComparer.scala:2281
+strippedDealias	1	the type layer	dealias	core/Types.scala:1351	typer/Typer.scala:1689
+stuck	1	utilities and the rest	-	core/MatchTypeTrace.scala:64	core/TypeComparer.scala:3963
+subCapturesRange	1	capture checking (the named boundary)	subCaptures	cc/CaptureSet.scala:1376	core/TypeComparer.scala:1913
+substBindings	1	inlining and macros	subst	inlines/InlineReducer.scala:383	inlines/InlineReducer.scala:392
+substTypeParams	1	the type layer	subst	core/TypeApplications.scala:221	core/TypeComparer.scala:1267
+success	1	the typer outside the programme	-	typer/Applications.scala:668	typer/Applications.scala:661
+superOrThisCallContext	1	contexts, modes and settings	fresh,next	core/Contexts.scala:453	core/Contexts.scala:437
+testNotNull	1	trees	-	ast/tpd.scala:1085	transform/TypeTestsCasts.scala:258
+toFunctionType	1	the type layer	-	core/Types.scala:2026	typer/Typer.scala:1714
+toSetter	1	the typer outside the programme	ref	typer/Typer.scala:1475	typer/Typer.scala:1507
+toTextPrefixOf	1	reporting and printing	-	printing/PlainPrinter.scala:514	printing/PlainPrinter.scala:239
+toTextRefinement	1	reporting and printing	-	printing/PlainPrinter.scala:127	printing/PlainPrinter.scala:254
+toTextSingleton	1	reporting and printing	underlying	printing/PlainPrinter.scala:367	printing/PlainPrinter.scala:248
+topLevelClass	1	symbols and denotations | utilities and the rest	entry	core/SymDenotations.scala:1300, core/classfile/ClassfileParser.scala:1227	transform/YCheckPositions.scala:49
+transformAnnotTree	1	phases	transform	transform/PostTyper.scala:199	transform/PostTyper.scala:657
+transformIgnoringBoundsCheck	1	phases	transform	transform/PostTyper.scala:693	transform/PostTyper.scala:698
+transformSub	1	trees	transform	ast/Trees.scala:1662, ast/Trees.scala:1664	transform/PostTyper.scala:570
+transformUnit	1	phases	-	transform/MegaPhase.scala:120, transform/MegaPhase.scala:479	inlines/Inlines.scala:451
+translucentSuperType	1	the type layer	tryNormalize,underlying	core/Types.scala:2209, core/Types.scala:3034, core/Types.scala:4758	typer/Typer.scala:841
+tryConversion	1	the typer outside the programme	adapt,ref,typed	typer/Implicits.scala:1204	typer/Implicits.scala:1247
+tryInlineArg	1	inlining and macros	-	inlines/Inliner.scala:834	inlines/Inliner.scala:879
+tryNormalize	1	the type layer	tryNormalize	core/Types.scala:4792	core/SymDenotations.scala:2277
+trySmallGenericTuple	1	the typer outside the programme	-	typer/Typer.scala:874	typer/Typer.scala:904
+tryWithTypeTest	1	the typer outside the programme	dealias	typer/Typer.scala:1382	typer/Typer.scala:1362
+tuple	1	trees	ref	ast/Desugar.scala:1836	typer/Typer.scala:3730
+tupleElementTypes	1	the type layer	-	core/TypeUtils.scala:56	typer/Typer.scala:3735
+typeArgss	1	trees	loop	ast/TreeInfo.scala:128	reporting/messages.scala:3191
+typeAssigner	1	contexts, modes and settings	-	core/Contexts.scala:219	transform/patmat/Space.scala:618
+typeMightBeSubtypeAtRuntime	1	contexts, modes and settings	-	config/Platform.scala:64	transform/TypeTestsCasts.scala:271
+typeMismatch	1	the typer outside the programme	normalize	typer/ErrorReporting.scala:171	typer/Typer.scala:4353
+typeParamSymbols	1	the type layer	tparams	core/TypeApplications.scala:231	typer/Inferencing.scala:615
+typedAheadRhs	1	the typer outside the programme	-	typer/Namer.scala:2215	typer/Namer.scala:2226
+typedApply	1	the typer outside the programme	commit,tryEither,typedApply,widen	typer/Applications.scala:1297	inlines/Inliner.scala:943
+typedAsJava	1	utilities and the rest	-	CompilationUnit.scala:33	core/Phases.scala:408
+typedDynamicAssign	1	the typer outside the programme	-	typer/Dynamic.scala:131	typer/Typer.scala:1538
+typedIdent	1	the typer outside the programme	isExtensionApplyProto,record,ref,typed,typedIdent	typer/Typer.scala:616	typer/Typer.scala:1920
+typedPatterns	1	the typer outside the programme	typed	typer/Applications.scala:289	typer/Applications.scala:1955
+typedScala2MacroBody	1	the typer outside the programme	typedIdent,typedSelect,typedTypeApply	typer/Typer.scala:5294	typer/Typer.scala:3158
+typedTpt	1	the typer outside the programme	-	typer/Typer.scala:1353	typer/Typer.scala:1355
+typedTypeApply	1	the typer outside the programme	assignType,ignoreSelectionProto,record,typedArgs,typedTypeApply,widen	typer/Applications.scala:1591	inlines/Inliner.scala:950
+unapplyImplicits	1	the typer outside the programme	loop	typer/Applications.scala:1896	typer/Applications.scala:1956
+unapplySeqInfo	1	phases	widen	transform/patmat/Space.scala:440	transform/patmat/Space.scala:628
+underlyingLambda	1	phases	-	transform/TypeTestsCasts.scala:80	transform/TypeTestsCasts.scala:84
+underlyingNormalizable	1	the type layer	-	core/Types.scala:1638	core/Types.scala:1630
+underlyingOfTermRef	1	the type layer	resultType,widen	core/TypeErasure.scala:922	core/TypeErasure.scala:781
+unforcedAnnotation	1	symbols and denotations	-	core/SymDenotations.scala:283	core/TypeErasure.scala:879
+units_=	1	utilities and the rest	-	Run.scala:167	Run.scala:380
+unlink	1	symbols and denotations	-	core/Scopes.scala:324, core/Scopes.scala:347	transform/PostTyper.scala:635
+updateIn	1	contexts, modes and settings	-	config/Settings.scala:138	inlines/Inlines.scala:371
+userDefinedErrorString	1	reporting and printing	-	reporting/messages.scala:3017	reporting/messages.scala:3193
+valueTypeCandidateKind	1	the typer outside the programme	-	typer/Implicits.scala:197	typer/Implicits.scala:231
+viewCandidateKind	1	the typer outside the programme	ref,resultType,wildApprox	typer/Implicits.scala:132	typer/Implicits.scala:228
+virtual	1	utilities and the rest	replace	util/SourceFile.scala:262, util/SourceFile.scala:269	inlines/Inlines.scala:412
+warnIfImplicitFromInaccessibleCompanion	1	the typer outside the programme	companionRef,ref	typer/Implicits.scala:1093	typer/Implicits.scala:1156
+warnOnImplausiblePattern	1	the typer outside the programme	-	typer/Linter.scala:76	typer/Typer.scala:5240
+widenSkolem	1	the type layer	underlying	core/Types.scala:1431	core/TypeComparer.scala:1106
+withAddedFlags	1	trees	-	ast/Trees.scala:309	typer/Typer.scala:2078
+withAttachmentsFrom	1	utilities and the rest	current,next	util/Attachment.scala:106	typer/Typer.scala:3730
+withCollapsedLocalCaps	1	capture checking (the named boundary)	-	cc/CCState.scala:162	core/Types.scala:923
+withDenot	1	the type layer	-	core/Types.scala:2875	core/Types.scala:5745
+withInvalidCurrentClass	1	phases	-	transform/SuperAccessors.scala:51	transform/PostTyper.scala:701
+withNotNullInfo	1	the typer outside the programme	-	typer/Nullables.scala:324	typer/Typer.scala:2403
+withNotNullInfos	1	contexts, modes and settings	fresh	core/Contexts.scala:807	typer/ProtoTypes.scala:560
+withPrefix	1	the type layer	-	core/Types.scala:2904	core/TypeComparer.scala:1714
+withProperty	1	contexts, modes and settings	fresh	core/Contexts.scala:526	core/Denotations.scala:485
+withRootImports	1	the typer outside the programme	fresh,ref	typer/ImportInfo.scala:38, typer/ImportInfo.scala:41	core/Phases.scala:404
+withTypeUnchecked	1	trees	-	ast/Trees.scala:123	typer/ProtoTypes.scala:1092
+wrapDefDef	1	phases	-	transform/SuperAccessors.scala:227	transform/PostTyper.scala:594
+wrapInTypeTree	1	the type layer	-	core/Types.scala:5204	typer/Inferencing.scala:370
+wrapRHS	1	inlining and macros	-	inlines/PrepareInlineable.scala:258	typer/Typer.scala:3171
+wrapTemplate	1	phases	-	transform/SuperAccessors.scala:211	transform/PostTyper.scala:577

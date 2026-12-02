@@ -1,0 +1,84 @@
+# References resolved by reading at the tag 3.8.4, applied before every rule of extract.py (RULES.md, rule R).
+# callee: the definitions reached, comma separated (node ids as nodes.tsv writes them); "-": no definition of the
+# universe or the boundary is called (a field, a library or JDK call, an Int or flag operation, a string's text).
+file	line	name	callee	how
+core/TypeComparer.scala	3446	&	-	Int bit operation on ApproxState.Repr
+core/TypeComparer.scala	3447	&	-	Int bit operation on ApproxState.Repr
+core/TypeComparer.scala	3448	|	-	Int bit operation on ApproxState.Repr
+core/TypeComparer.scala	3449	|	-	Int bit operation on ApproxState.Repr
+core/Denotations.scala	496	&	-	Period.& on validFor
+core/Symbols.scala	802	|	-	FlagSet.|
+typer/ProtoTypes.scala	310	|	-	Int bit operation
+core/ConstraintHandling.scala	466	&	Types$.TypeBounds.&@5750	operands are TypeBounds (boundKept, boundRemoved): the TypeBounds overload
+core/TypeComparer.scala	2806	&	Types$.TypeBounds.&@5750	operands are .bounds (TypeBounds): the TypeBounds overload
+typer/ProtoTypes.scala	1025	&	Types$.TypeBounds.&@5750	wildBounds returns TypeBounds: the TypeBounds overload
+typer/ProtoTypes.scala	1035	|	Types$.TypeBounds.|@5771	operands are .bounds (TypeBounds): the TypeBounds overload
+core/TypeComparer.scala	2181	constraint	GadtConstraint.constraint@26	weakest, c and preGadt are GadtConstraints (necessaryGadtConstraint's parameters)
+core/TypeComparer.scala	2183	constraint	GadtConstraint.constraint@26	weakest, c and preGadt are GadtConstraints
+core/GadtConstraint.scala	42	entry	Constraint.entry@33	constr is the GadtConstraint's Constraint
+core/Types.scala	5164	upper	Constraint.upper@47	constr is ctx.typerState.constraint (TypeVar.isPrecise)
+core/OrderingConstraint.scala	379	traverse	OrderingConstraint.Adjuster.traverse@349	adjuster: Adjuster
+core/OrderingConstraint.scala	538	checkWellFormed	Constraint.checkWellFormed@218	on the OrderingConstraint built by the chain
+core/OrderingConstraint.scala	667	checkWellFormed	Constraint.checkWellFormed@218	updateEntry returns the constraint
+core/OrderingConstraint.scala	670	checkWellFormed	Constraint.checkWellFormed@218	order returns the constraint
+core/OrderingConstraint.scala	776	checkWellFormed	Constraint.checkWellFormed@218	on the constraint built by the chain
+core/OrderingConstraint.scala	691	at	OrderingConstraint.at@275	the extension on ReverseDeps
+core/OrderingConstraint.scala	692	at	OrderingConstraint.at@275	the extension on ReverseDeps
+core/Contexts.scala	682	setReporter	TyperState.setReporter@60	on typerState.fresh()
+core/Contexts.scala	996	setReporter	TyperState.setReporter@60	on TyperState()
+core/TyperState.scala	24	setReporter	TyperState.setReporter@60	on TyperState()
+core/TyperState.scala	118	setReporter	TyperState.setReporter@60	on TyperState()
+transform/TreeChecker.scala	126	setReporter	Contexts$.FreshContext.setReporter@681	on ctx.fresh
+core/Contexts.scala	440	fresh	-	Context.fresh (a FreshContext copy; the boundary of Contexts)
+transform/TreeChecker.scala	125	fresh	-	Context.fresh
+Run.scala	569	fresh	-	Context.fresh
+core/Contexts.scala	436	next	-	an Iterator
+typer/Typer.scala	1046	commit	TyperState.commit@163	bestState: TyperState
+typer/Inferencing.scala	31	process	Inferencing$.IsFullyDefinedAccumulator.process@258	new IsFullyDefinedAccumulator(...)
+typer/Inferencing.scala	67	process	Inferencing$.IsFullyDefinedAccumulator.process@258	new IsFullyDefinedAccumulator(...)
+core/ConstraintHandling.scala	31	constr	-	config.Printers.constr, a val
+core/ConstraintHandling.scala	519	nestingLevel	-	Symbol's nesting level (SymDenotation), not the constraint's
+core/ConstraintHandling.scala	204	nestingLevel	-	Symbol's nesting level (SymDenotation), not the constraint's
+inlines/Inlines.scala	365	underlying	-	a tree's
+reporting/Message.scala	193	constraint	-	a string's text
+reporting/Message.scala	202	bounds	-	a string's text
+core/OrderingConstraint.scala	976	traverse	OrderingConstraint.checkWellFormed.checkForward.traverse@932	the anonymous TypeTraverser checkForward returns
+typer/Inferencing.scala	363	traverse	Inferencing$.replaceSingletons.traverse@346	tr is the anonymous TypeTraverser defined above in replaceSingletons
+typer/Implicits.scala	1151	commit	TyperState.commit@163	result.tstate: TyperState (SearchSuccess, Implicits 446)
+typer/Implicits.scala	1155	constraint	TyperState.constraint@64	result.tstate: TyperState, read in a printer's message
+typer/Implicits.scala	1426	constraint	TyperState.constraint@64	alt1.tstate: TyperState
+typer/Implicits.scala	1427	constraint	TyperState.constraint@64	alt2.tstate: TyperState
+typer/Implicits.scala	1429	fresh	TyperState.fresh@114	alt.tstate: TyperState
+core/TypeOps.scala	167	subCaptures	-	CaptureSet.subCaptures: the capture-checking boundary (rule B-cc)
+inlines/Inliner.scala	899	reduceProjection	-	InlineReducer.reduceProjection, outside the universe (the inliner's boundary)
+inlines/Inlines.scala	443	runOn	-	a phase's run (the phase boundary)
+inlines/Inlines.scala	446	transform	-	a phase's tree transformer (the phase boundary)
+printing/PlainPrinter.scala	244	nestingLevel	Types$.TypeVar.nestingLevel@5107	tvar.asInstanceOf[TypeVar]
+printing/RefinedPrinter.scala	965	id	-	a symbol's id
+printing/RefinedPrinter.scala	967	nestingLevel	-	a symbol's nesting level
+transform/PostTyper.scala	659	andType	-	defn.andType, a symbol
+transform/PostTyper.scala	663	orType	-	defn.orType, a symbol
+typer/Applications.scala	1760	ref	-	untpd.ref, a tree builder
+typer/Implicits.scala	1188	ref	-	tpd.ref, a tree builder
+typer/Implicits.scala	1824	ref	-	tpd.ref, a tree builder
+typer/Typer.scala	1032	ref	-	tpd.ref, a tree builder
+typer/Typer.scala	3746	ref	-	untpd.ref, a tree builder
+typer/Namer.scala	882	complete	-	a symbol's completer: the Namer boundary (rule B)
+typer/Nullables.scala	603	transform	-	a tree map
+typer/Typer.scala	2386	transform	-	a tree map (indexPattern)
+typer/Typer.scala	2428	transform	-	a tree map (indexPattern)
+core/Types.scala	5325	matchCases	MatchReducer.matchCases@3634	cmp is the MatchReducer reduceMatchWith passes (TC 3365-3366, 3576-3577)
+typer/ProtoTypes.scala	430	typedArg	-	state.typedArg: FunProtoState's map field (ProtoTypes 368-397), no call
+typer/ProtoTypes.scala	472	typedArg	-	state.typedArg: FunProtoState's map field (ProtoTypes 368-397), no call
+typer/ProtoTypes.scala	492	typedArg	-	state.typedArg: FunProtoState's map field (ProtoTypes 368-397), no call
+typer/ProtoTypes.scala	587	typedArg	-	state.typedArg: FunProtoState's map field (ProtoTypes 368-397), no call
+typer/ProtoTypes.scala	593	typedArg	-	state.typedArg: FunProtoState's map field (ProtoTypes 368-397), no call
+typer/ProtoTypes.scala	813	constraint	TyperState.constraint@64	state = ctx.typerState (constrained, ProtoTypes 804-815)
+typer/ProtoTypes.scala	815	constraint	TyperState.constraint@64	state = ctx.typerState
+core/Types.scala	1534	&	-	Atoms.& on .atoms (Atoms), outside the universe
+core/ConstraintHandling.scala	467	replace	Constraint.replace@118	constraint.replace(...) continued from line 466 (unify)
+typer/Implicits.scala	343	ref	-	cand.ref: an ImplicitRef's field (TermRef), no call
+typer/Implicits.scala	347	ref	-	cand.ref: an ImplicitRef's field (TermRef), no call
+typer/Implicits.scala	349	ref	-	cand.ref: an ImplicitRef's field (TermRef), no call
+typer/Implicits.scala	353	ref	-	cand.ref: an ImplicitRef's field (TermRef), no call
+typer/Implicits.scala	357	ref	-	cand.ref: an ImplicitRef's field (TermRef), no call

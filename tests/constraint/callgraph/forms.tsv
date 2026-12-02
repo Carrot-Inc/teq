@@ -1,0 +1,19 @@
+form	count	first place	its line at the tag	recorded
+a call of a def with a using/implicit clause: its contextual arguments are not in the text; an edge is missing only where the argument the search finds is a given def or conversion that computes (a Context is passed as a value): an upper bound, counted	34091	Run.scala:366	val profiler = ctx.profiler	Contexts$.ctx@64
+a call of an inline def: an edge to it (its body's calls are its own edges)	3122	Run.scala:366	val profiler = ctx.profiler	Contexts$.ctx@64
+a case class pattern: the synthetic unapply reads the fields (no edge)	1835	core/Constants.scala:157	case TypeBounds(lo, hi) =>	none: counted
+a for comprehension: its map/flatMap/withFilter/foreach are not in the text (no edge)	215	Run.scala:373	for phase <- allPhases do	none: counted
+a name several classes define, its receiver not read: every candidate, listed in ambiguous.tsv	60	core/OrderingConstraint.scala:971	s"cyclic bound for $param: ${inst.show} in ${this.show}")	SepCheck$.ConsumedSet.show@96,Decorators$.show@248,Phases$.Phase.show@428 ...
+a pattern's @ binder: a local, no call (no edge)	657	core/ConstraintHandling.scala:644	case tp @ AppliedType(tycon, _) if tycon.isLambdaSub && tp.hasWildcardArg =>	none
+a reference to a def that takes parameters with no argument list after it on its line (an eta-expansion, an application continued on the next line, or a name a def with parameters shares): the edge the name rules give	8985	Run.scala:382	if (ctx.settings.Vprint.value.containsPhase(phase))	CliCommand.value@149,Settings$.SettingsState.value@37,Settings$.Setting$.value@346 ...
+a right-associative operator (the library's): no edge, counted	403	core/ConstraintHandling.scala:410	val down1 = p1 :: constraint.exclusiveLower(p1, p2)	none: counted
+a super call: the parents' definition	152	core/ConstraintHandling.scala:256	case _ => super.apply(tp)	Types$.TypeMap.apply@6283
+a typed pattern or a pattern's type: no call (no edge)	9581	core/Constants.scala:153	case tref: TypeRef if !tref.symbol.isClass && tref.info.exists =>	none
+an alphanumeric method written infix: an edge to it	126	core/ConstraintHandling.scala:629	if (tpw eq tp) || dropped.forall(_ frozen_<:< tpw) then	Types$.Type.frozen_<:<@1204
+an assignment to a member: its setter	176	Run.scala:380	try units = phase.runOn(units)	Run.units_=@167
+an extractor pattern with an explicit unapply: an edge to it	242	core/Definitions.scala:1965	case tp1 @ PolyFunctionOf(mt: MethodType) if mt.isContextualMethod =>	Definitions.PolyFunctionOf$.unapply@1309
+an infix operator of the relation's set: an edge to it	386	core/ConstraintHandling.scala:179	loParams.foldLeft(nonParamBounds(param).lo)(_ | _)	Types$.Type.|@1331,Types$.TypeBounds.|@5781
+an operator outside the relation's set (the library's): no edge, counted	9754	Run.scala:370	if (ctx.isBestEffort && phases.exists(_.phaseName == "typer")) Some("typer")	none: counted
+an overloaded name resolved by its argument count alone	2915	Run.scala:568	rootScope.enter(ctx.definitions.RootPackage)(using bootstrap)	ContextOps$.enter@19,Scopes$.MutableScope.enter@278,SymDenotations$.ClassDenotation.enter@2119
+apply by sugar on a value (`f(x)`, f a parameter or local): no edge, counted	303	core/ConstraintHandling.scala:235	val name = nameKind(oldParam.paramName.toTermName).toTypeName	none: counted
+update by sugar on a value (`x(i) = v`): no edge, counted	4	core/TypeComparer.scala:3642	insts(n) =	none: counted
