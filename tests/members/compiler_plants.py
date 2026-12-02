@@ -61,7 +61,7 @@ def compiler_plants(work):
             plant(case, "check", "compiler check", mode, reason)
 
     records = suite / "expected.tsv"
-    # The review's two programs (owner-shared/reviews/code-rules-members-suite.md): a record rewritten to `no oracle`
+    # The members suite's review's two programs: a record rewritten to `no oracle`
     # over a compiler that panics on that cell, and the oracle's header naming another compiler.
     rows = records.read_text().splitlines()
     for mode, planted, reason in (
@@ -99,7 +99,7 @@ def compiler_plants(work):
                         ("js-library", "--std=scala-library"), ("jvm", "--target jvm")):
         plant(passing, leg, option, "panic", f"{passing}/{leg}\tpanic")
 
-    # The adaptation review's wrapper (owner-shared/reviews/code-rules-adaptation-tests.md): every warm trial at eight
+    # The adaptation tests' review's wrapper: every warm trial at eight
     # threads refused with a diagnostic, an ordinary status the controls once counted without its oracle.
     refusing = work / "refusing-teq"
     refusing.write_text("""#!/usr/bin/env python3

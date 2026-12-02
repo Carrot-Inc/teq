@@ -48,7 +48,7 @@ def compiler_plants(work, teq, library):
     for workers in (1, 8):
         plant(passing, "panic", "compiler panic", workers)
 
-    # The review's wrapper (owner-shared/reviews/code-rules-ref-form-suite.md): this compiler's trees of a listed
+    # The ref-form suite's review's wrapper: this compiler's trees of a listed
     # cell replaced by an unrelated module's, a difference of another kind than its line's.
     unrelated = work / "unrelated-teq"
     unrelated.write_text("""#!/usr/bin/env bash

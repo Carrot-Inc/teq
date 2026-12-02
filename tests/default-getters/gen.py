@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""tests/default-getters/gen.py <out>: the cells of the default getters' table (the local traits' port's Step 0,
-owner-shared/packs/ltd-port/step0): <out>/cells/<cell>/Test.scala (the program), Twin.scala (its member twin, where it
+"""tests/default-getters/gen.py <out>: the cells of the default getters' table (the local traits' port's Step 0):
+<out>/cells/<cell>/Test.scala (the program), Twin.scala (its member twin, where it
 has one) or Lib.scala and Main.scala (a library and its client, the split leg's), and <out>/cells.tsv: the cell, its
 family, then its marks: `twin` (it has a member twin), `lifted` (the enumerated lifted-override family, by its rule as
 coded below: an A-typed call, A's getter reading the block's val, a winner that is a class or a trait whose getter reads
@@ -21,10 +21,10 @@ FAMILIES, generated or read from programs/:
   pass on the neighbours, a call through a receiver of the trait's type, an alias, a val or a parameter, with an explicit
   argument against the class's own; an earlier list's parameter in a default; an anonymous override; the default
   through `super`).
-- NATIVE: the native session's cells placed with the port (programs/native: a captured default an override drops,
+- NATIVE: the cells placed with the port (programs/native: a captured default an override drops,
   and a local trait overriding one alternative of an overloaded method).
 - WITNESS: the design read's witnesses (programs/witness/<name>-local.scala, its member twin <name>-member.scala).
-- OVERRIDE: the rules session's six escape cases, a local trait's method reading its block overridden by an anonymous
+- OVERRIDE: six escape cases, a local trait's method reading its block overridden by an anonymous
   class (programs/override: a library, its client, the member twin).
 - SPLIT: AXIS cells with no overload, called directly or through super, as a library (the hierarchy in Lib.value's
   body) and a client; and the design read's two-module witness (programs/split/products-local).
@@ -174,7 +174,7 @@ for f in sorted(os.listdir(os.path.join(P, 'witness'))):
     raw = open(os.path.join(P, 'witness', f)).read()
     put('WITNESS-' + name, 'WITNESS', files, twin='Twin.scala' in files, lifted=base == 'lift' and name.endswith('-local'),
         moves=base in ('repeat', 'init', 'lazybyname'), unforwarded=diamond.unforwarded_diamond(raw))
-# OVERRIDE: the first family's member form (the rules session's six escape cases): a local trait's method reading its
+# OVERRIDE: the first family's member form (its six escape cases): a local trait's method reading its
 # block, overridden by an anonymous class; a library, its client, and the member twin (both made one file).
 op = os.path.join(P, 'override')
 for d in sorted(os.listdir(op)):

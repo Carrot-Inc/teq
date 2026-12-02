@@ -123,7 +123,7 @@ object JarNamesOracle {
     val desc = plain("scala-native/scala-native.properties")
     val jk = plain("scala-native/jk.c")
     val base = Seq(desc, jk)
-    // The cut check's eighteen (owner-shared/reviews/cut-native-build/mkjars.py and mkjars2.py), their entries' data
+    // The cut check's eighteen (its two jar makers'), their entries' data
     // the table's.
     val review: Seq[(String, Seq[Row])] = Seq(
       "review-ok" -> base,

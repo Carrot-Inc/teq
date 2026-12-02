@@ -98,7 +98,7 @@ elif os.environ["PLANT"] == "program":
 sys.stderr.write(err)
 sys.exit(p.returncode)
 """
-# The review's wrapper (owner-shared/reviews/code-rules-library-vals-tests.md), whole: a run-time effect and stderr
+# The library-vals tests' review's wrapper, whole: a run-time effect and stderr
 # added before the same overflow (PLANT=runtime), or a second error after the same refusal (PLANT=diagnostic).
 REVIEW_WRAPPER = r"""#!/usr/bin/env python3
 import json, os, subprocess, sys

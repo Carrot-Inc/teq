@@ -3,7 +3,10 @@
 # kinds of hit. An absolute path of a machine: a home directory with its login (Linux's `/home/<login>/`, macOS's
 # and Windows's `Users/<login>` under the root or a drive) or a session's temporary directory (`/tmp/tmp.<random>`,
 # macOS's `/var/folders/<xx>/`, `/tmp/claude-<n>`). The tree is public: such a path says where a recording was
-# made, and a generated list that holds one changes with the machine that writes it.
+# made, and a generated list that holds one changes with the machine that writes it. The working hub's paths are
+# hits of the same kind (an absolute path under `/srv/`, the hub's directories by their names: owner-shared,
+# owner-inbox, owner-setup): a citation of the hub points at what no reader of the tree has; a comment says what the
+# cited page showed instead.
 # A script's first line is read the same way: one that names bash by a path of its own (`#!/bin/` + `bash`) runs
 # under whatever one machine keeps there (macOS's is 3.2, and the tree's scripts use the forms of 4 and later),
 # whatever the PATH holds; a script names bash through `env`. One script is left, by its path (SHELL_KEPT below).
@@ -38,6 +41,9 @@ PATTERN = re.compile(
     r"|/tmp/tmp\.[A-Za-z0-9]{6,}"
     r"|/var/folders/[A-Za-z0-9_]{2}/"
     r"|/tmp/claude-[0-9]"
+    # the working hub: an absolute path under /srv, and the hub's directories by their names wherever they stand
+    r"|(?<![A-Za-z0-9_.-])/srv/[A-Za-z0-9_.-]"
+    r"|\bowner-(?:shared|inbox|setup)\b"
 )
 # The workflow's words, each written in two pieces where it is a plain word, so that this file is no hit of a grep
 # for it. Case is ignored.
@@ -63,11 +69,10 @@ WORDS = re.compile(
     r"|\b[0-9]{1,2}:[0-9]{2}(?::[0-9]{2})? ?(?:UTC|PST|PDT|PT|GMT|CET|CEST|EST|EDT)\b",
     re.IGNORECASE,
 )
-# A listed line names the part that owns it by its mechanism, never by the session that works on it: in a list (a
-# pending or known list, a board suite's rows, the scripts check's list) a session's name is a hit, `the <name>
-# session`, the names of the sessions that work on the tree. Only that form: a program's own words recorded in a
-# list (its output, `parallel sessions share one cache`) name no session.
-LISTED = re.compile(r"^tests/(?:pending/.*|.*/(?:known|pending)[^/]*\.(?:tsv|txt)|board/suites/[^/]*\.tsv|support/script-runners\.txt)$")
+# A part is named by its mechanism, never by the session that works on it: in any tracked file (a listed line, a
+# comment, a string, a document) a session's name is a hit, `the <name> session`, the names of the sessions that work
+# on the tree. Only that form: a session of the compiler's own ("a watching session", "a session's build") is none
+# of them, and neither are a program's own words (its output, `parallel sessions share one cache`).
 SESSION = re.compile(
     r"\bthe (?:app|board|cost-(?:bodies|engines|symbols)|fixes|integration|lazy|native|operator|parallel|prs"
     r"|regress-(?:backend|diag|tasty|tools|typer)|rows|rules|sort) sessions?(?:'s)?\b",
@@ -106,6 +111,8 @@ ALLOWED = {
     "tests/cases/tuple_xxl.scala": [r"la" r"ne"],
     "tests/classpath/js/zio_json_xxl.scala": [r"la" r"ne"],
     "tests/classpath/js/zio_json_xxl.expected": [r"la" r"ne"],
+    # a test program's own path, joined under /srv by its facade (tests/interop/multi/app.scala), in its output
+    "tests/interop/multi.expected": [r"/srv/[ab]"],
     # the output of a test program's own class of that name, `println(s"Ledger $id")`
     "tests/cases/inherit_init_order.expected": [r"Led" r"ger [0-9]"],
     # a zone offset printed beside a zone's name, `+02:00` and then the zone
@@ -137,13 +144,12 @@ def hits(path, name):
     first = text.split("\n", 1)[0]
     if SHELL.match(first) and not SHELL_BY_ENV.match(first) and name not in SHELL_KEPT:
         out.append((1, first.strip() + " (a script names bash through env)"))
-    listed = LISTED.match(name) is not None
     # Most files hold nothing: one search of the whole text, its lines joined as below, before the lines are read.
-    if not PATTERN.search(text) and not WORDS.search(JOINS.sub(" ", text)) and not (listed and SESSION.search(text)):
+    if not PATTERN.search(text) and not WORDS.search(JOINS.sub(" ", text)) and not SESSION.search(text):
         return out
     lines = text.splitlines()
     for n, line in enumerate(lines, 1):
-        found = list(PATTERN.finditer(line)) + list(WORDS.finditer(line)) + (list(SESSION.finditer(line)) if listed else [])
+        found = list(PATTERN.finditer(line)) + list(WORDS.finditer(line)) + list(SESSION.finditer(line))
         # A phrase parted by a line's end: the line joined to the next one, the next one's comment prefix
         # dropped; only a match that crosses the join counts here (one inside a line is that line's), and no
         # clock time: a time that ends a line and a zone that begins the next are two things a program printed.
@@ -176,11 +182,17 @@ def self_test():
               "// (the ru" + "ling of 27 Oct)", "// as ru" + "led", "// the closure adver" + "sary's probe", "// the pass on 97f0" + "487ac (round 24)",
               "// 4f95a" + "8370's pass, finding 3", "// (the review of 1888" + "ac4df)", "// (the push pass of 9afa" + "287f3, its probe)",
               "// and the 4c8b" + "a8586 pass's pairs", "// the pass's probe on 39ba" + "4cf2d", "// (the review on b047" + "da41b)", "// led" + "ger 54's pins", "// se" + "am 1, the alias kept", "// la" + "ne P's summary",
-              "// on the M2e re" + "fold", "the table of ~/re" + "ports/board.md", "the end state (09:55 " + "PT)", "at 11:27 " + "UTC"]
+              "// on the M2e re" + "fold", "the table of ~/re" + "ports/board.md", "the end state (09:55 " + "PT)", "at 11:27 " + "UTC",
+              # the working hub: a path under /srv in a .py, a .sh, a .md and a .scala line, and its directories by name
+              'GATE = ("/s' + 'rv/hub.git/x/gate-wanted",)', 'while [ -e /s' + 'rv/x/gate-running ]; do sleep 5; done',
+              "The plan is owner" + "-shared/prs/x/page.md.", "    // The cut check's eighteen (owner" + "-shared/reviews/x/a.py)",
+              "a message to owner" + "-inbox/coordinator", "the owner" + "-setup directory"]
     quiet = ["/home/.cache/coursier", "/root/.sbt", "$HOME/x", "~/notes/x.md", "tests/errors/a.scala:3:4",
              "the gate's lines", "a stream of events", "two coordinates", "gate-keeper", "id-1234", "d-12",
              "is ru" + "led out", "ru" + "ling out the rest", "a rule of the language", "a pass over the tree", "the pass on its way", "a review of the grammar",
-             "the kernel's ledger", "seamless", "planes", "folded twice", "~/.cache/coursier", "at 14:37", "ratio 16:9 PTS"]
+             "the kernel's ledger", "seamless", "planes", "folded twice", "~/.cache/coursier", "at 14:37", "ratio 16:9 PTS",
+             # a relative path holding srv, a word ending in srv, an owner's other words
+             "srv/teq/x", "a/srv/b", "the coowner-shared", "owners shared the setup", "the owner's inbox"]
     # The two plain words are found inside a longer word too, as a grep for them finds them: a name built on
     # one is a hit until its file is allowed.
     with tempfile.TemporaryDirectory() as d:
@@ -204,13 +216,25 @@ def self_test():
         if [n for n, _ in hits(x, "parted.rs")] != [1]:
             print("tree-paths: the self-test's phrase parted by a line's end is not reported at its first line alone")
             return 1
-        s = os.path.join(d, "listed.txt")
-        open(s, "w").write("a_case\tfails as listed (the native session's cast table)\nb_case\tfails as listed (the cast table)\n"
-                           "p\t< parallel sessions share one cache\nq\tfail\t-\t< the parallel session's build is the cache's\n")
-        if [n for n, _ in hits(s, "tests/pending/cases.txt")] != [1, 4] or hits(s, "tests/default-getters/gen.py"):
-            print("tree-paths: the self-test's listed lines naming a session (and one recording a program's words) are not "
-                  "reported as `the <name> session` alone, in a list alone")
-            return 1
+        # a session's name wherever it stands (a listed line, a comment in a .scala, a string in a .py, a line of a
+        # document), and a session of the compiler's own, or a program's words, left alone
+        for fname, text in (("tests/pending/cases.txt", "a_case\tfails as listed (the native session's cast table)\n"),
+                            ("tests/cases/x.scala", "// the rules session's escape case\nobject X\n"),
+                            ("tests/x/gen.py", "NOTE = 'the lazy session asked for it'\n"),
+                            ("docs/DEVELOPING.md", "The prs session writes the eraser.\n"),
+                            ("tests/board/suites/pending-cases.tsv", "q\tfail\t-\t< the parallel session's build is the cache's\n")):
+            s = os.path.join(d, "session.txt")
+            open(s, "w").write(text)
+            if [n for n, _ in hits(s, fname)] != [1]:
+                print(f"tree-paths: the self-test's session name in {fname} is not reported")
+                return 1
+        s = os.path.join(d, "quiet-session.txt")
+        open(s, "w").write("// a watching session keeps its state\n// a session's build ends\n// the language server's session\n"
+                           "p\t< parallel sessions share one cache\n")
+        for fname in ("src/watch.rs", "tests/pending/pending-cases.txt", "tests/pending-cases/p.scala"):
+            if hits(s, fname):
+                print(f"tree-paths: the self-test's sessions of the compiler's own, or a program's words, are reported in {fname}")
+                return 1
         w = os.path.join(d, "engine.rs")
         open(w, "w").write("/// Tells the coordi" + "nator of a worker that panicked.\n")
         if hits(w, "src/fix/engine.rs") or not hits(w, "src/typer/mod.rs"):

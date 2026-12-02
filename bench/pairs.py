@@ -198,7 +198,7 @@ def version_of(teq):
     return out.stdout.strip() or f"(no version: exit {out.returncode})"
 
 
-# The budget line's CPUs (owner-shared PAGE of 1 Dec, section 2): under `--affinity given` the children run on the
+# The budget line's CPUs (the affinity measurement of 1 Dec): under `--affinity given` the children run on the
 # CPUs the process was given; under `--affinity cores` on one thread of each core of them, the lowest allowed CPU of
 # each group of siblings, every child (master's and the head's, warm-up and measured) started under that set and
 # pairs.py's own process left as it is. Where nothing can be changed the line says why and measures as given.
@@ -944,7 +944,7 @@ def run_control(red, control, opts, tolerances, limit, started):
 
 def aggregate_means(runs, cells):
     """Per complete cycle of the first attempt, the sum over the cells of the head's faster run over the sum of
-    master's (owner-shared budget-affinity/aggregate.py's rule)."""
+    master's (the affinity measurement's aggregate rule)."""
     by = {}
     for r in runs:
         if r["cycle"] >= 0 and r.get("attempt", 1) == 1 and "type" in r["values"]:

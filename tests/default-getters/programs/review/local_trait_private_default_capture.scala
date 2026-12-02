@@ -1,4 +1,4 @@
-// A local trait's private member whose default reads a value of the block (the native session's grid, 25 Nov): the
+// A local trait's private member whose default reads a value of the block (a cell of the grid placed with the port): the
 // call of the member in the trait takes the default from its getter, which reads the captured value, on every target,
 // as scalac 3.8.4 prints it. teq's JVM output declared the private member's getter under the member's expanded name
 // in the trait and implemented it under the plain one in the anonymous class mixing the trait in, so the trait's
