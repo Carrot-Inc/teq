@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# A stand-in teq for the gate's app-export cells (tests/gate-scripts.sh), with no application: `--version` and
+# `compiler --help` answer; `compiler build ... --split <dir> [--diagnostics <file>]`, where STAND_REFUSAL names a refused
+# build's account (a record a diagnostic and its outcome, as teq's --diagnostics writes them), writes that account to
+# <file>, prints each record's shown text and exits 1; with none, it writes one module into <dir>, an outcome of no
+# errors to <file>, and exits 0. A copy named *master* reads STAND_MASTER_REFUSAL instead, so one cell's master and
+# head differ. Its version names STAND_REVISION where set (a revision of the landing, which the gate resolves a
+# --master binary's to).
+case $1 in
+  --version) echo "teq 0.1.8 ${STAND_REVISION:-stand-in-$(basename "$0")}"; exit 0 ;;
+esac
+[ "$1" = compiler ] && [ "$2" = --help ] && exit 0
+[ "$1" = compiler ] && [ "$2" = build ] || { echo "stand-in teq: not a build: $*" >&2; exit 2; }
+case $(basename "$0") in *master*) refusal=${STAND_MASTER_REFUSAL:-} ;; *) refusal=${STAND_REFUSAL:-} ;; esac
+split= diagnostics=
+while [ $# -gt 0 ]; do
+  case $1 in
+    --split) split=$2; shift ;;
+    --diagnostics) diagnostics=$2; shift ;;
+  esac
+  shift
+done
+# STAND_STALE (STAND_MASTER_STALE for a *master* copy): the refusal's account written with the planted file's own time
+# (cp -p), an account older than the launch
+case $(basename "$0") in *master*) stale=${STAND_MASTER_STALE:-} ;; *) stale=${STAND_STALE:-} ;; esac
+if [ -n "$stale" ]; then
+  [ -z "$diagnostics" ] || cp -p "$stale" "$diagnostics"
+  exit 1
+fi
+if [ -n "$refusal" ]; then
+  [ -z "$diagnostics" ] || cp "$refusal" "$diagnostics"
+  python3 -c 'import json, sys
+for line in open(sys.argv[1]):
+    r = json.loads(line)
+    if r.get("shown"): sys.stderr.write(r["shown"])' "$refusal"
+  exit 1
+fi
+[ -n "$split" ] || { echo "stand-in teq: no --split" >&2; exit 2; }
+mkdir -p "$split" && echo "export const main = 1;" > "$split/main.js"
+[ -z "$diagnostics" ] || echo '{"severity":"outcome","ok":true,"errors":0,"failed":null,"why":null,"ms":null}' > "$diagnostics"
+echo "  total                                                      1.00 ms" >&2

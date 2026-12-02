@@ -838,6 +838,108 @@ wait "$holder"
   echo "a recording that could not take the lock (exit $code): $(tail -2 "$wm/locked.log" | tr '\n' ' ')" >> "$work/wm-recording.log"
 check "watch-memory: a judging run ends a recording whatever its end, RECORD=max reads the mark under the lock, a recording without the lock records nothing" "$work/wm-recording.log" \
   eval '[ ! -s "$work/wm-recording.log" ]'
+# The app-export line's listed refusals (bench/app/export-identity.sh, APP_EXPECTED_REFUSALS, bench/app/refusals.py),
+# on a copy of bench/app in the cell's own tree (master's saved build goes under its out/), with no application: the
+# stand-in teq of tests/gate-agent/app, whose refused build writes tests/gate-agent/app/refused.jsonl as its account
+# (`--diagnostics`: invented library members, as teq records a library body's errors), and a list written from that
+# account by refusals.py write. Each case is held to its exit and its last line, the wording of the unset and empty
+# cases the base's own. The reader's own self-test runs first.
+timeout 60 python3 bench/app/refusals.py --self-test > "$work/refusals-self.log" 2>&1
+refusals_code=$?
+check "app-export: the refusals reader's self-test exits 0, its plants counted" "$work/refusals-self.log" eval \
+  '[ $refusals_code = 0 ] && [[ $(tail -1 "$work/refusals-self.log") =~ ^refusals\ self-test:\ 0\ failed\;\ plants:\ red\ [1-9][0-9]*,\ green\ [1-9][0-9]*$ ]]'
+ar=$work/app-refusals
+fixture=$PWD/tests/gate-agent/app/refused.jsonl
+mkdir -p "$ar/tree/bench/app" && cp bench/app/export-identity.sh bench/app/export-build.mjs bench/app/refusals.py "$ar/tree/bench/app/" &&
+  cp -R tests/gate-agent/app "$ar/app" && cp tests/gate-agent/app/teq "$ar/head-teq" && cp tests/gate-agent/app/teq "$ar/master-teq"
+python3 bench/app/refusals.py write "$fixture" "ends with the plant's typed bodies" > "$ar/list.txt"
+# the accounts the cases plant, each made from the fixture's records: one refusal more, one less, another message at a
+# listed place, an error in a file whose name holds a space, a tab or a no-break space, and a count that disagrees
+python3 - "$fixture" "$ar" <<'PY'
+import json, sys
+fixture, ar = sys.argv[1], sys.argv[2]
+recs = [json.loads(l) for l in open(fixture)]
+errors, outcome = [r for r in recs if r["severity"] == "error"], recs[-1]
+def account(name, errs, count=None):
+    out = [json.dumps(r) for r in errs] + [json.dumps(dict(outcome, errors=len(errs) if count is None else count))]
+    open(f"{ar}/{name}.jsonl", "w").write("\n".join(out) + "\n")
+def error(file, line, col, message):
+    return {"severity": "error", "file": file, "line": line, "col": col, "message": message, "shown": ""}
+account("more", errors + [error("lib-d_sjs1_3-1.0.jar!d/D.scala", 1, 1, "too many type arguments (in the body of d.D.loop)")])
+account("less", [r for r in errors if not r["file"].endswith("b/C.scala")])
+account("other", [dict(r, message=r["message"].replace("Required: Y", "Required: Z")) for r in errors])
+for tag, name in (("space", "Bad Name.scala"), ("tab", "Bad\tName.scala"), ("nbsp", "Bad Name.scala")):
+    account(f"named-{tag}", errors + [error(name, 1, 1, "Not found: x")])
+account("count", errors, count=len(errors) + 1)
+open(f"{ar}/nooutcome.jsonl", "w").write("\n".join(json.dumps(r) for r in errors) + "\n")
+PY
+cp "$fixture" "$ar/stale.jsonl" && touch -d '2001-01-01 00:00:00' "$ar/stale.jsonl"
+{ cat "$ar/list.txt"; grep -v '^#' "$ar/list.txt" | head -1; } > "$ar/twice.txt"
+: > "$ar/empty.txt"
+# identity <name> <list or -> <head's refusal or -> <master's refusal or -> [env...]: export-identity.sh on the
+# stand-ins, its exit and its output in <name>.code and <name>.log; master's saved build removed first, but under
+# keep_tree (a priming run's files left for the next)
+identity() {
+  local name=$1 list=$2 head=$3 master=$4
+  shift 4
+  rm -rf "$ar/out-$name"
+  [ -n "${keep_tree:-}" ] || rm -rf "$ar/tree/out"
+  (cd "$ar/tree" && env $([ "$list" = - ] || echo "APP_EXPECTED_REFUSALS=$list") STAND_REFUSAL=$([ "$head" = - ] || echo "$head") \
+    STAND_MASTER_REFUSAL=$([ "$master" = - ] || echo "$master") "$@" timeout 120 bash bench/app/export-identity.sh "$ar/app/build.json" "$ar/head-teq" "$ar/master-teq" "$ar/out-$name") > "$ar/$name.log" 2>&1
+  echo $? > "$ar/$name.code"
+}
+said() { [ "$(cat "$ar/$1.code")" = "$2" ] && tail -1 "$ar/$1.log" | grep -q -- "$3"; }
+identity listed "$ar/list.txt" "$fixture" -
+identity master-listed "$ar/list.txt" "$fixture" "$fixture"
+identity more "$ar/list.txt" "$ar/more.jsonl" -
+identity less "$ar/list.txt" "$ar/less.jsonl" -
+identity other "$ar/list.txt" "$ar/other.jsonl" -
+for tag in space tab nbsp; do identity "named-$tag" "$ar/list.txt" "$ar/named-$tag.jsonl" -; done
+identity count "$ar/list.txt" "$ar/count.jsonl" -
+identity nooutcome "$ar/list.txt" "$ar/nooutcome.jsonl" -
+identity stale "$ar/list.txt" "$fixture" - STAND_STALE="$ar/stale.jsonl"
+identity builds "$ar/list.txt" - -
+identity unset - "$fixture" -
+identity empty "$ar/empty.txt" "$fixture" -
+identity twice "$ar/twice.txt" "$fixture" -
+identity nofile "$ar/no-such-list.txt" "$fixture" -
+identity master-other "$ar/list.txt" "$fixture" "$ar/other.jsonl"
+identity unset-builds - - -
+# a launcher that fails before the compiler starts, after a priming run left a refused account on that side: the
+# head's side (its out dir's account), then master's (no saved build under its key, so it is built again)
+identity primed "$ar/list.txt" "$fixture" -
+cp "$ar/primed.log" "$ar/primed-first.log"
+keep_tree=1 identity primed "$ar/list.txt" "$fixture" - NODE_OPTIONS=--require=/no/such/module.cjs
+identity primed-master "$ar/list.txt" "$fixture" "$fixture"
+keep_tree=1 identity primed-master "$ar/list.txt" "$fixture" "$fixture" NODE_OPTIONS=--require=/no/such/module.cjs
+: > "$work/app-refusals.log"
+for row in \
+  'listed|4|^export-identity: REFUSED AS LISTED: 3 members, 4 errors: a.A.mounted (1), b.B.fromFlat (2), b.C.unsafe (1); ends with the plant.s typed bodies (master.s build: built)$' \
+  'master-listed|4|(master.s build: refused as listed)$' \
+  'more|1|^export-identity: the build failed, not as .* lists: not listed: lib-d_sjs1_3-1.0.jar!d/D.scala:1:1: too many type arguments (in the body of d.D.loop)$' \
+  'less|1|^export-identity: the build failed, not as .* lists: listed, not refused: lib-b_sjs1_3-2.0.jar!core/shared/src/main/scala/b/C.scala:30:1' \
+  'other|1|not listed: lib-a_sjs1_3-1.0.jar!core/src/main/scala/a/A.scala:10:5: Found:    (x : X) (in the body of a.A.mounted); listed, not refused: lib-a_sjs1_3-1.0.jar!core/src/main/scala/a/A.scala:10:5' \
+  'named-space|1|not listed: Bad.*Name.scala:1:1: Not found: x$' \
+  'named-tab|1|not listed: Bad.*Name.scala:1:1: Not found: x$' \
+  'named-nbsp|1|not listed: Bad.*Name.scala:1:1: Not found: x$' \
+  'count|1|the account cannot be read whole: the compiler counts 5 errors and its account holds 4 error records$' \
+  'nooutcome|1|the account cannot be read whole: the account holds no outcome record: the compiler.s own count of its errors is missing$' \
+  'stale|1|^export-identity: the build failed, not as .* lists: the account .* is no newer than this build.s launch: not this run.s$' \
+  'builds|1|^export-identity: the build succeeds while .* lists 4 refusals (master.s build: built): the list ends where the refusals do$' \
+  'unset|1|^export-identity: the build failed: root .*; exit 1; ' \
+  'empty|1|^export-identity: the build failed: root .*; exit 1; ' \
+  'twice|1|^export-identity: APP_EXPECTED_REFUSALS: .*: the refusal of line [0-9]* again: the list refused whole$' \
+  'nofile|1|^export-identity: APP_EXPECTED_REFUSALS names .*no-such-list.txt, which is no file$' \
+  'master-other|1|^export-identity: master.s build failed, not as .* lists: not listed: ' \
+  'unset-builds|0|^export-identity: 1 files identical to master.s build ' \
+  'primed|1|^export-identity: the build failed, not as .* lists: the build ended with 1 and teq wrote no account of it' \
+  'primed-master|1|^export-identity: master.s build failed, not as .* lists: the build ended with 1 and teq wrote no account of it'; do
+  IFS='|' read -r name want says <<< "$row"
+  said "$name" "$want" "$says" || echo "$name: exit $(cat "$ar/$name.code"), $want wanted: $(tail -1 "$ar/$name.log")" >> "$work/app-refusals.log"
+done
+grep -q "^export-identity: REFUSED AS LISTED: " "$ar/primed-first.log" || echo "primed: its priming run was not refused as listed: $(tail -1 "$ar/primed-first.log")" >> "$work/app-refusals.log"
+check "app-export: a build refused exactly as listed is its own state; one refusal more, one less, another message, an error in a file named with white space, a count the account does not hold, an account with no count, an account older than the launch, a launcher that never started teq after a priming run (each side), a list over a build that succeeds, a list given twice or naming no file, master refused otherwise: failed by name; unset or empty: a failed build as ever" "$work/app-refusals.log" \
+  eval '[ ! -s "$work/app-refusals.log" ]'
 
 fi
 if piece_has pieces-lists; then
@@ -1503,7 +1605,8 @@ gate() {
     env -u JOBS TMPDIR="$agent/tmp" REMOTE_AGENT="${remote_agent:-$scripts}" GATE_AGENT_ROOT="$agent" GATE_AGENT_TEQ="$TEQ" GATE_POLL_SECONDS=2 \
     GATE_CLAIM_WAIT=6 GATE_CLAIM_SECONDS=6 GATE_HEAD_WAIT=120 ${suite_seconds:+GATE_SUITE_SECONDS=$suite_seconds} \
     ${compare_stall:+GATE_COMPARE_STALL=$compare_stall} ${compare_target:+GATE_COMPARE_TARGET=$compare_target} \
-    ${compare_machines:+GATE_COMPARE_MACHINES=$compare_machines} timeout 300 "${driver:-.}/tests/gate.sh" "$landing" "$@") > "$log" 2>&1
+    ${compare_machines:+GATE_COMPARE_MACHINES=$compare_machines} ${expected_refusals:+APP_EXPECTED_REFUSALS=$expected_refusals} \
+    ${app_cypress:+APP_CYPRESS=$app_cypress} timeout 300 "${driver:-.}/tests/gate.sh" "$landing" "$@") > "$log" 2>&1
 }
 row() { grep -E "^$1 +$2 " "$3"; }
 if piece_has driver-ship; then
@@ -1759,6 +1862,58 @@ code=$?
 log=$work/driver-filter-local.log
 check "driver: a local line under a gate whose environment sets TEQ_ERRORS reads red, the filter named, nothing built for it" "$log" eval '[ $code != 0 ] &&
   row tree-paths local "$log" | grep -q "a filter of the programs is set in the gate.s environment (TEQ_ERRORS=y)" && ! row build local "$log"'
+# The application's lines when the head's frontend build is refused exactly as APP_EXPECTED_REFUSALS lists: app-export
+# REFUSED, app-export-accept and app-cypress NOT-RUN (the end-to-end script never started), the gate not red, its last
+# lines saying not all passed; the stand-in teq of tests/gate-agent/app as master's binary and as the head's, in the
+# landing's target/release, naming the landing's head, so that the reference machine's half builds nothing (its
+# `build` row absent; the stand-in cargo first on the PATH all the same). Its control, the head refused with one
+# refusal more: app-export FAIL, the gate red, and app-cypress run.
+ga=$work/gate-app
+mkdir -p "$ga" "$landing/target/release" && cp -R tests/gate-agent/app "$ga/app" && cp tests/gate-agent/app/teq "$ga/master-teq" &&
+  cp tests/gate-agent/app/teq "$landing/target/release/teq"
+landing_rev=$(git -C "$landing" rev-parse --short HEAD)
+python3 bench/app/refusals.py write tests/gate-agent/app/refused.jsonl "ends with the plant's typed bodies" > "$ga/list.txt"
+python3 - tests/gate-agent/app/refused.jsonl "$ga/more.jsonl" <<'PY'
+import json, sys
+recs = [json.loads(l) for l in open(sys.argv[1])]
+errors = [r for r in recs if r["severity"] == "error"]
+errors.append({"severity": "error", "file": "lib-d_sjs1_3-1.0.jar!d/D.scala", "line": 1, "col": 1,
+               "message": "too many type arguments (in the body of d.D.loop)", "shown": ""})
+out = [json.dumps(r) for r in errors] + [json.dumps(dict(recs[-1], errors=len(errors)))]
+open(sys.argv[2], "w").write("\n".join(out) + "\n")
+PY
+printf '#!/bin/sh\ntouch "%s/cypress-ran"\n' "$ga" > "$ga/cypress.sh" && chmod +x "$ga/cypress.sh"
+PATH=$agent/bin:$PATH STAND_REVISION=$landing_rev STAND_REFUSAL=$PWD/tests/gate-agent/app/refused.jsonl expected_refusals=$ga/list.txt app_cypress=$ga/cypress.sh \
+  gate "$work/driver-app.log" "m1 free" --only app-export,app-export-accept,app-cypress --app "$ga/app/build.json" --master "$ga/master-teq"
+code=$?
+log=$work/driver-app.log
+check "driver: a frontend build refused exactly as listed is app-export REFUSED, the two lines needing its build NOT-RUN, the gate not red, not all passed said" "$log" eval '[ $code = 0 ] && ! row build local "$log" &&
+  row app-export local "$log" | grep -q " REFUSED .*REFUSED AS LISTED: 3 members, 4 errors" &&
+  row app-export-accept local "$log" | grep -q " NOT-RUN no export build: the frontend.s build is refused, as app-export says" &&
+  row app-cypress local "$log" | grep -q " NOT-RUN no export build" && [ ! -e "$ga/cypress-ran" ] &&
+  grep -q "^gate: NOT ALL PASSED: REFUSED AS LISTED: app-export; NOT RUN: app-export-accept app-cypress; the gate is not red for them, and none of them passed$" "$log"'
+PATH=$agent/bin:$PATH STAND_REVISION=$landing_rev STAND_REFUSAL=$ga/more.jsonl expected_refusals=$ga/list.txt app_cypress=$ga/cypress.sh \
+  gate "$work/driver-app-more.log" "m1 free" --only app-export,app-export-accept,app-cypress --app "$ga/app/build.json" --master "$ga/master-teq"
+code=$?
+log=$work/driver-app-more.log
+# the table cuts a result to 150 characters: the refusal named is read whole from the line's own log
+gate_logs=$landing/$(sed -n 's/^gate: .*; logs in \(out\/gate\/[^ ;]*\)$/\1/p' "$log" | head -1)
+check "driver: a frontend build refused with one refusal more than listed is app-export FAIL, the gate red, app-cypress run" "$log" eval '[ $code = 1 ] && ! row build local "$log" &&
+  row app-export local "$log" | grep -q " FAIL  export-identity: the build failed, not as " &&
+  tail -1 "$gate_logs/app-export.log" | grep -q "not listed: lib-d_sjs1_3-1.0.jar!d/D.scala:1:1: too many type arguments (in the body of d.D.loop)$" &&
+  [ -e "$ga/cypress-ran" ] && ! grep -q "^gate: NOT ALL PASSED" "$log"'
+# A line that exits 4 without export-identity.sh's own words reads FAIL, never REFUSED: a driver copy whose
+# export-identity.sh exits 4 saying something else.
+rm -rf "${work:?}/driver-four"
+cp -r "$landing" "$work/driver-four" && printf '#!/usr/bin/env bash\necho "export-identity: four without the words"\nexit 4\n' > "$work/driver-four/bench/app/export-identity.sh"
+rm -f "$ga/cypress-ran"
+driver=$work/driver-four PATH=$agent/bin:$PATH STAND_REVISION=$landing_rev expected_refusals=$ga/list.txt app_cypress=$ga/cypress.sh \
+  gate "$work/driver-app-four.log" "m1 free" --only app-export,app-export-accept,app-cypress --app "$ga/app/build.json" --master "$ga/master-teq"
+code=$?
+log=$work/driver-app-four.log
+check "driver: a line exiting 4 without the words of a listed refusal is FAIL, the gate red, nothing NOT-RUN" "$log" eval '[ $code = 1 ] &&
+  row app-export local "$log" | grep -q " FAIL  export-identity: four without the words" && ! grep -q " NOT-RUN " "$log" && ! grep -q "^gate: NOT ALL PASSED" "$log"'
+rm -f "$landing/target/release/teq"
 fi
 if piece_has driver-off; then
 piece_ran driver-off

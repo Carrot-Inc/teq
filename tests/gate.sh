@@ -101,7 +101,11 @@
 # quiet; the resident sessions' memory over edits against the budgets this machine recorded (tests/watch-memory.sh as
 # the line memory; a crossed budget on another machine says nothing, the footprints being the allocator's and the
 # kernel's); and with --app, which names the application's export build file, the export's identity against master's
-# saved build (bench/app/export-identity.sh), the API check against master's diagnostics (bench/app/api-check.sh,
+# saved build (bench/app/export-identity.sh; with APP_EXPECTED_REFUSALS, a list kept outside the repository of the
+# refusals the build is expected to meet, a side whose build fails exactly as listed makes the line REFUSED AS
+# LISTED, a state of its own, and app-export-accept and app-cypress NOT RUN, each naming why; the table counts both
+# apart from ok, FAIL and skip, they leave the gate not red, and its last lines name them), the API check against
+# master's diagnostics (bench/app/api-check.sh,
 # app-api) and the check of the API's test configuration over each binary's own build of the main lists' products,
 # against master's the same way (api-check.sh --test, app-api-test), the API's diagnostics and exit at one typer worker
 # against the default count's and, where that typed nothing on an attached worker or gave way, every item's on one, for
@@ -489,6 +493,9 @@ results=$out/results
 : > "$results"
 # result <name> <where> <seconds> <exit or skip> <line>
 result() { printf '%s\t%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" "$5" >> "${6:-$results}"; }
+# export_refused: app-export's result is a build refused as listed (app-export-accept and app-cypress, which need its
+# build, are then not run).
+export_refused() { awk -F'\t' '$1 == "app-export" && $4 == "refused" { found = 1 } END { exit !found }' "$out/local.results" 2> /dev/null; }
 echo "gate: $head $(git -C "$wt" log -1 --format=%s "$full" | cut -c1-80)${master:+, master $mhash}${crev:+, timing lines against master $crev and reference $refrev}; logs in ${out#$root/}"
 
 # A claim is recorded in $tmp/claim.<machine> (a shard's), $tmp/cclaim.<machine> (the comparison's) or
@@ -631,11 +638,18 @@ local_line() {
       else
         timeout 900 "$root/bench/app/export-identity.sh" "$app" "$bin" "$master" "$out/app-export" > "$out/app-export.log" 2>&1
         code=$?
+        # export-identity.sh's 4 with its own words is a build refused exactly as listed (its header): the line's state
+        # of its own, never a pass; a 4 without those words is a failure
+        if [ $code = 4 ]; then
+          if tail -1 "$out/app-export.log" | grep -q "^export-identity: REFUSED AS LISTED: "; then code=refused; else code=1; fi
+        fi
         result app-export local $(($(now) - s)) $code "$(tail -1 "$out/app-export.log")" "$file"
       fi
       ;;
     app-export-accept)
-      if [ -z "$manifest" ] && [ -n "$app" ] && [ -n "$master" ] && grep -q "identical to master's build" "$out/app-export.log" 2>/dev/null; then
+      if export_refused; then
+        result app-export-accept local 0 notrun "no export build: the frontend's build is refused, as app-export says" "$file"
+      elif [ -z "$manifest" ] && [ -n "$app" ] && [ -n "$master" ] && grep -q "identical to master's build" "$out/app-export.log" 2>/dev/null; then
         result app-export-accept local 0 0 "no manifest: the export is identical to master's" "$file"
       elif [ -z "$app" ] || [ -z "$master" ] || [ -z "$manifest" ]; then
         result app-export-accept local 0 skip "needs --app, --master and --export-manifest" "$file"
@@ -688,6 +702,8 @@ local_line() {
     app-cypress)
       if [ -z "$app" ] || [ -z "${APP_CYPRESS:-}" ]; then
         result app-cypress local 0 skip "needs --app and APP_CYPRESS, the application's end-to-end suite script" "$file"
+      elif export_refused; then
+        result app-cypress local 0 notrun "no export build: the frontend's build is refused, as app-export says" "$file"
       else
         timeout 7200 "$APP_CYPRESS" "$bin" "$out/app-cypress" > "$out/app-cypress.log" 2>&1
         code=$?
@@ -1796,6 +1812,8 @@ done
 # the comparison, the projects' lines, the reference machine's lines.
 status=0
 recordable=1
+refused_lines=
+notrun_lines=
 printf '\n%-18s %-9s %6s  %-5s %s\n' line where secs exit result
 # shard_steps: the steps a shard writes beside its suites (tests/gate-shard.sh's `step <name>` lines): its build of
 # the head and the native suites' zig. A step it writes under another name is a result of no line the gate declares.
@@ -1813,6 +1831,9 @@ for name in $order; do
     case $code in
       0) mark=ok ;;
       skip) mark=skip ;;
+      # a build refused exactly as listed, and the lines that need its build: neither passed, neither red
+      refused) mark=REFUSED; refused_lines="$refused_lines $name" ;;
+      notrun) mark=NOT-RUN; notrun_lines="$notrun_lines $name" ;;
       3) mark="INCONCLUSIVE"; status=1; [[ " $compare " == *" $name "* ]] || recordable=0 ;;
       *) mark="FAIL"; status=1; recordable=0 ;;
     esac
@@ -1831,10 +1852,11 @@ for name in $(cut -f1 "$results" | sort -u); do
 done
 # The times of the suites, of the pieces of those run as pieces (never the merged rows) and of the comparison's lines
 # are recorded from a run whose every line passed, or whose only lines not passed are timing lines inconclusive (none
-# over), whose durations do not depend on their verdicts; from no other run. A piece's row under another number of
-# pieces of its suite goes. They are written into the landing worktree's tests/gate-times.txt, the tree the caller
-# holds, as the project lines' records are: the driver's own tree is a snapshot under a branch's driver, removed
-# after the run.
+# over), whose durations do not depend on their verdicts, or the reference machine's lines refused as listed or not
+# run for that (app-export and the two that need its build), which are never recorded; from no other run. A piece's
+# row under another number of pieces of its suite goes. They are written into the landing worktree's
+# tests/gate-times.txt, the tree the caller holds, as the project lines' records are: the driver's own tree is a
+# snapshot under a branch's driver, removed after the run.
 if [ $record = 1 ] && [ $recordable = 1 ]; then
   python3 - "$results" "$wt/tests/gate-times.txt" "$(cut -d' ' -f1 "$tmp/want") $compare $(for p in $projects; do project_lines_of "$p"; done)" "$compare" "$tmp/host-cpus" "$tmp/host-pressure" <<'PY'
 import os, re, sys
@@ -1903,6 +1925,10 @@ printf "machines' half %dm%02ds on %d machines, the comparison %dm%02ds, the pro
   $(((local_ended - local_started) / 60)) $(((local_ended - local_started) % 60)) "${out#$root/}"
 total=$((gate_ended - gate_started))
 [ -z "$synced" ] || echo "gate: $synced"
+# Lines refused as listed or not run are said in words of their own: the gate is not red for them, and not all passed.
+if [ -n "$refused_lines$notrun_lines" ]; then
+  echo "gate: NOT ALL PASSED: REFUSED AS LISTED:${refused_lines:- none}; NOT RUN:${notrun_lines:- none}; the gate is not red for them, and none of them passed"
+fi
 if [ $total -gt 1800 ]; then
   printf "gate: %dm%02ds from its first command to its last: FLAG, over the thirty minutes the owner's rule allows\n" $((total / 60)) $((total % 60))
 else
