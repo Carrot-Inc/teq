@@ -1688,17 +1688,6 @@ impl Symbols {
         declared.iter().find(|&&(b, concrete)| concrete && !overridden(b)).map(|&(b, _)| b)
     }
 
-    /// An inheritable getter of the same name as `member` declared in `class`.
-    pub fn getter_in(&self, class: ClassId, member: SymId) -> Option<SymId> {
-        let &entry = self.class(class).members.get(&self.sym(member).name)?;
-        self.alternatives(entry).unwrap_or(&[entry]).iter().copied().find(|&s| {
-            let info = self.sym(s);
-            info.owner == Owner::Class(class) && (info.mods & crate::ast::mods::PRIVATE == 0 || info.scoped_private)
-                && !info.is_extension && matches!(info.kind, SymKind::Def | SymKind::Val | SymKind::Var | SymKind::Param)
-                && info.sig.as_ref().is_some_and(|sig| sig.clauses.iter().all(|cl| cl.params.is_empty()))
-        })
-    }
-
     /// The name under which the output defines and calls `s`: its own, unless it is an
     /// alternative of an overloaded method.
     #[inline]

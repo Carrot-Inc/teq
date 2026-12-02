@@ -72,7 +72,7 @@ concretesetter	pass	-
 constant_chain	pass	-	
 constantpickle	pass	-	
 constantproducts	pass	-	
-constantreceivers	pass	-	
+constantreceivers	fail	-	constantreceivers js-run
 contextresultbridge	pass	-	
 copyextractors	pass	-	
 ctoraccess	fail	-	ctoraccess bundle

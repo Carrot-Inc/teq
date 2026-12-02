@@ -177,7 +177,6 @@ pub struct Emitter<'a> {
     /// The properties `storage_name` allocated, and the classes whose storage it has allocated.
     storage: crate::intern::FxMap<(SymId, bool), Rc<str>>,
     storage_done: crate::intern::FxMap<ClassId, ()>,
-    trait_getters: &'a TraitGetters,
     /// For a class, the classes that extend it (`names_below`), made once.
     below: Option<crate::intern::FxMap<ClassId, Vec<ClassId>>>,
     /// For a class, its vals whose own initialiser reads a flag (`guarded_vals`), made once.
@@ -427,46 +426,6 @@ const PARALLEL_THRESHOLD_EXPRS: usize = 200_000;
 /// text depends on its own definitions alone and a large package still spreads over the cores.
 const SPLIT_CHUNK_ITEMS: usize = 64;
 
-/// The constant getters of newly mixed traits, with the method their virtual call selects.
-pub type TraitGetters = crate::intern::FxMap<ClassId, Vec<TraitGetter>>;
-
-pub struct TraitGetter {
-    member: SymId,
-    target: SymId,
-    literal: TExprId,
-}
-
-pub fn trait_getters(typer: &mut crate::typer::Worker, reach: &reach::Reach) -> TraitGetters {
-    let mut traits: crate::intern::FxMap<ClassId, Vec<(SymId, TExprId)>> = Default::default();
-    if reach.constant_vals.is_empty() {
-        return Default::default();
-    }
-    for tc in &typer.prog.classes {
-        if !tc.constants().is_empty() && typer.syms.class(tc.id).kind == ClassKind::Trait {
-            traits.insert(tc.id, tc.constants().to_vec());
-        }
-    }
-    let mut getters = TraitGetters::default();
-    if traits.is_empty() {
-        return getters;
-    }
-    for i in 0..typer.prog.classes.len() {
-        let c = typer.prog.classes[i].id;
-        let info = typer.syms.class(c);
-        if info.kind == ClassKind::Trait || !reach.classes[c.idx()] {
-            continue;
-        }
-        let parent = info.superclass.map(|p| typer.syms.class(p));
-        let members: Vec<_> = info.base_types.iter().filter(|&&(b, _)| !parent.as_ref().is_some_and(|p| p.base_types.iter().any(|&(k, _)| k == b)))
-            .flat_map(|(b, _)| traits.get(b).into_iter().flatten().copied()).collect();
-        for (member, literal) in members {
-            let target = typer.effective_constant_getter(c, member);
-            getters.entry(c).or_default().push(TraitGetter { member, target, literal });
-        }
-    }
-    getters
-}
-
 pub fn emit(
     prog: &Program,
     syms: &Symbols,
@@ -475,7 +434,6 @@ pub fn emit(
     array_seq: Option<ClassId>,
     admitted: Admitted<'_>,
     split: Option<Split>,
-    trait_getters: TraitGetters,
     options: Options<'_>,
     mut cache: Option<&mut Cache>,
 ) -> (Output, Option<String>) {
@@ -486,7 +444,6 @@ pub fn emit(
     let size_report = size_report.is_some();
     let runtime = runtime::Runtime::parse(RUNTIME, release);
     let mut layout = layout::Layout::new(prog, syms, types, interner);
-    layout.trait_getters = trait_getters;
     layout.lower_closures(prog, syms, reach);
     lap.done("closures lowered", layout.closure_anons.len());
     if outline {
@@ -1119,7 +1076,6 @@ impl<'a> Emitter<'a> {
             sym_quals: Default::default(),
             storage: Default::default(),
             storage_done: Default::default(),
-            trait_getters: &layout.trait_getters,
             below: None,
             guarded: Default::default(),
             class_quals: Default::default(),
@@ -2169,20 +2125,13 @@ impl<'a> Emitter<'a> {
 
     /// Whether the constructor parameter `s`, a field, is kept in a copy of its own besides (`storage_name`): its class's
     /// body reads it (dotty's `Constructors.intoConstr` reads the parameter where an identifier names its accessor)
-    /// and a subclass overrides it with a parameter that writes the shared property before `$body`, or
-    /// with a field-less constant whose getter already answers the constant in the parent constructor.
+    /// and a subclass's parameter overrides it, whose constructor writes the property they share before the body runs
+    /// (`$body`).
     fn param_copy(&self, s: SymId) -> bool {
         let info = self.syms.sym(s);
-        let Owner::Class(c) = info.owner else { return false };
-        if !self.reach.init_read[s.idx()] || !self.syms.class(c).ctor_syms.iter().any(|clause| clause.contains(&s)) {
-            return false;
-        }
-        let below = |k: ClassId| self.syms.class(k).base_types.iter().skip(1).any(|&(b, _)| b == c);
-        info.overridden_by_param || !info.needs_accessor && (
-            self.reach.constant_vals.iter().any(|&v| self.syms.sym(v).name == info.name
-                && matches!(self.syms.sym(v).owner, Owner::Class(k) if below(k) && self.syms.getter_in(c, v) == Some(s)))
-            || self.trait_getters.iter().any(|(&k, members)| below(k) && members.iter().any(|g| g.member == g.target && self.syms.getter_in(c, g.member) == Some(s)))
-        )
+        info.overridden_by_param
+            && self.reach.init_read[s.idx()]
+            && matches!(info.owner, Owner::Class(c) if self.syms.class(c).ctor_syms.iter().any(|clause| clause.contains(&s)))
     }
 
     /// The access to the field of `this` that holds the member `s`.
@@ -3112,14 +3061,16 @@ impl<'a> Emitter<'a> {
             self.close("}");
         }
         let fields = tc.init.iter().filter_map(|i| match *i {
-            TInit::Field(s, _) => Some(s),
+            TInit::Field(s, e) => Some((s, Some(e))),
             _ => None,
         });
-        for p in tc.ctor_params.iter().copied().chain(fields) {
+        for (p, init) in tc.ctor_params.iter().map(|&p| (p, None)).chain(fields) {
             if self.syms.sym(p).needs_accessor {
                 let n = self.sym_name(p);
                 self.line();
-                match tc.constant_getter(p) {
+                // `Memoize`'s getter of a constant val answers the constant, which no field holds.
+                let constant = tc.constants().iter().find(|&&(s, _)| s == p).map(|&(_, lit)| lit);
+                match init.and(constant).filter(|_| self.reach.constant_vals.binary_search(&p).is_ok()) {
                     Some(e) => {
                         let _ = write!(self.out, "{}() {{ return ", n);
                         self.emit_value(e);
@@ -3136,25 +3087,6 @@ impl<'a> Emitter<'a> {
                     let field = self.storage_name(p, false);
                     let _ = write!(self.out, "{}(v) {{ this.{} = v; }}", setter, field);
                 }
-            }
-        }
-        for &(s, lit) in tc.constants() {
-            if !self.syms.sym(s).needs_accessor && self.has_parent_getter(tc.id, s) {
-                self.emit_constant_accessor(s, lit, self.assigns_base_field(tc.id, s));
-            }
-        }
-        for getter in self.trait_getters.get(&tc.id).into_iter().flatten() {
-            let s = getter.member;
-            let Owner::Class(owner) = self.syms.sym(s).owner else { continue };
-            if s != getter.target || self.syms.sym(s).needs_accessor {
-                continue;
-            }
-            let setter = self.assigns_base_field(tc.id, s);
-            // The implementing class can bring the declaration or the assigning initializer
-            // from a different parent than the trait that supplies the constant.
-            let contributed = !self.has_parent_getter(owner, s) && self.syms.class(tc.id).base_types.iter().any(|&(b, _)| b != owner && self.syms.getter_in(b, s).is_some());
-            if contributed || setter && !self.assigns_base_field(owner, s) {
-                self.emit_constant_accessor(s, getter.literal, setter);
             }
         }
         // A lazy val is a getter that replaces itself with the computed value; a given object of
@@ -3425,7 +3357,7 @@ impl<'a> Emitter<'a> {
                 // on the prototype or in the getter (`emit_registration`), whatever the
                 // constructors have run; a right side that is no literal runs here for its
                 // effects (`Constructors`).
-                TInit::Field(sym, e) if tc.constant_getter(*sym).is_some() => {
+                TInit::Field(sym, e) if self.reach.constant_vals.binary_search(sym).is_ok() => {
                     if !layout::is_literal_init(self.prog, *e) {
                         self.emit_stmt(*e, &Ctx::Discard);
                     }
@@ -3856,31 +3788,6 @@ impl<'a> Emitter<'a> {
         }
     }
 
-    fn has_parent_getter(&self, c: ClassId, s: SymId) -> bool {
-        let info = self.syms.sym(s);
-        (info.mods & mods::PRIVATE == 0 || info.scoped_private) && self.syms.class(c).base_types.iter().skip(1).any(|&(b, _)| self.syms.getter_in(b, s).is_some())
-    }
-
-    fn assigns_base_field(&self, c: ClassId, s: SymId) -> bool {
-        self.syms.class(c).base_types.iter().skip(1).filter_map(|&(b, _)| self.syms.getter_in(b, s)).any(|m| {
-            let info = self.syms.sym(m);
-            matches!(info.kind, SymKind::Val | SymKind::Var | SymKind::Param) && !info.needs_accessor && info.mods & mods::LAZY == 0
-                && !self.reach.is_abstract(self.syms, m) && self.reach.constant_vals.binary_search(&m).is_err()
-        })
-    }
-
-    fn emit_constant_accessor(&mut self, s: SymId, lit: TExprId, setter: bool) {
-        let field = self.field_name(s);
-        self.line();
-        let _ = write!(self.out, "get {}() {{ return ", field);
-        self.emit_value(lit);
-        self.out.push_str("; }");
-        if setter {
-            self.line();
-            let _ = write!(self.out, "set {}(v) {{}}", field);
-        }
-    }
-
     fn emit_registration(&mut self, idx: usize) {
         let prog = self.prog;
         let tc = &prog.classes[idx];
@@ -3977,25 +3884,11 @@ impl<'a> Emitter<'a> {
         // which takes a trait's members).
         for &(s, lit) in tc.constants() {
             let read = self.reach.fields_read[s.idx()] || self.reach.init_read[s.idx()];
-            if read && !self.syms.sym(s).needs_accessor && !self.has_parent_getter(tc.id, s) {
+            if read && self.reach.constant_vals.binary_search(&s).is_ok() {
                 let field = self.field_access(s);
                 let _ = write!(self.out, "{}.prototype{} = ", name, field);
                 self.emit_value(lit);
                 self.out.push_str("; ");
-            }
-        }
-        // A trait constant the superclass chain's getter wins over (`effective_constant_getter`): the registration's copy
-        // of the trait's accessor goes, as an inherited synthetic member's does below.
-        let mut skipped: Vec<String> = Vec::new();
-        for getter in self.trait_getters.get(&tc.id).into_iter().flatten() {
-            let s = getter.member;
-            if s != getter.target {
-                let n = if self.syms.sym(s).needs_accessor { self.sym_name(s).to_string() } else { self.field_name(s) };
-                let mut quoted = String::new();
-                js_string(&n, &mut quoted);
-                if !skipped.contains(&quoted) {
-                    skipped.push(quoted);
-                }
             }
         }
         let _ = write!(self.out, "$cls({}, ", name);
@@ -4079,9 +3972,6 @@ impl<'a> Emitter<'a> {
             let _ = write!(self.out, ", {}", if arg.is_empty() { *empty } else { arg.as_str() });
         }
         self.out.push_str(");");
-        for n in &skipped {
-            let _ = write!(self.out, " delete {}.prototype[{}];", name, n);
-        }
         if Some(tc.id) == self.reach.product {
             let _ = write!(self.out, " $productBase({});", name);
         }

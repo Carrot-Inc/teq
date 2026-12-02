@@ -8208,31 +8208,6 @@ Here are two possible ways to resolve this:
         self.known_abstract_member(sym)
     }
 
-    /// Mixin leaves a trait's constant getter in the interface (Mixin.scala:276). The class's
-    /// bridge, if any, calls that getter virtually (Bridges.scala:170-176).
-    pub(crate) fn effective_constant_getter(&mut self, receiver: ClassId, constant: SymId) -> SymId {
-        let Owner::Class(owner) = self.syms.sym(constant).owner else { return constant };
-        if self.syms.class(owner).kind != ClassKind::Trait || receiver == owner {
-            return constant;
-        }
-        let signature = self.sig_of(constant).ret;
-        let erased = self.library_sig_name(signature, "", true);
-        let mut bases = vec![receiver];
-        if let Some(p) = self.syms.class(receiver).superclass {
-            bases.extend(self.syms.class(p).base_types.iter().map(|&(b, _)| b));
-        }
-        for b in bases {
-            let Some(member) = self.syms.getter_in(b, constant) else { continue };
-            if member != constant && !self.known_abstract_member(member) {
-                let ret = self.sig_of(member).ret;
-                if erased.is_some() && self.library_sig_name(ret, "", true) == erased {
-                    return member;
-                }
-            }
-        }
-        constant
-    }
-
     pub(crate) fn known_abstract_member(&self, sym: SymId) -> bool {
         let s = self.syms.sym(sym);
         let declared_abstract = || {

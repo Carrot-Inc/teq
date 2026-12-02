@@ -234,7 +234,7 @@ extension-specificity2.scala	pass	interp:pass
 extmethod-overload.scala	pass	interp:pass	
 extmethods2.scala	pass	interp:pass	
 extra-implicits.scala	pass	interp:pass	
-final-fields.scala	pass	interp:pass	
+final-fields.scala	pass	interp:fail	
 final-var.scala	pass	interp:pass	
 finally.scala	pass	interp:pass	
 flat-flat-flat.scala	pass	interp:pass	

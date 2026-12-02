@@ -195,7 +195,7 @@ extension-specificity2.scala	pass	lean:pass
 extmethod-overload.scala	pass	lean:pass	
 extmethods2.scala	pass	lean:pass	
 extra-implicits.scala	pass	lean:pass	
-final-fields.scala	pass	lean:pass	
+final-fields.scala	fail	lean:fail	output: line 5: the .check has '3 2 3 -4', the program printed '-1 -2 -3 -4'
 final-var.scala	pass	lean:pass	
 finally.scala	pass	lean:pass	
 flat-flat-flat.scala	pass	lean:pass	
@@ -1114,7 +1114,7 @@ t4656.scala	pass	lean:fail
 t4660.scala	pass	lean:pass	
 t4697.scala	pass	lean:pass	
 t4709.scala	pass	lean:pass	
-t4742.scala	pass	lean:pass	
+t4742.scala	fail	lean:fail	run: exit 1: AssertionError [java.lang.AssertionError]: assertion failed
 t4750.scala	pass	lean:pass	
 t4753.scala	pass	lean:pass	
 t4770.scala	pass	lean:pass	

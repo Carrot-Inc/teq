@@ -245,7 +245,7 @@ extension-specificity2	pass	-
 extmethod-overload	pass	-	
 extmethods2	pass	-	
 extra-implicits	pass	-	
-final-fields	pass	-	
+final-fields	fail	-	wrong-output
 final-var	pass	-	
 finally	pass	-	
 flat-flat-flat	pass	-	
@@ -1432,7 +1432,7 @@ t4656	fail	-	compile-error: value prependToList is not a member of ListBuffer[In
 t4660	pass	-	
 t4697	pass	-	
 t4709	pass	-	
-t4742	pass	-	
+t4742	fail	-	run-error: Error: AssertionError: assertion failed
 t4750	pass	-	
 t4753	pass	-	
 t4770	pass	-	
@@ -1492,7 +1492,7 @@ t5729	pass	-
 t5733	pass	-	
 t5830	pass	-	
 t5856	pass	-	
-t5857	fail	-	run-error: Error: AssertionError: assertion failed: 7886
+t5857	fail	-	run-error: Error: AssertionError: assertion failed: 7203
 t5866	fail	-	wrong-output
 t5867	fail	-	compile-error: UnrolledBuffer is not a member of the package
 t5879	fail	-	compile-error: value merged is not a member of HashMap[Int, String]

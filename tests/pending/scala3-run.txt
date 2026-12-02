@@ -108,6 +108,7 @@ exceptions-2	compile-error: expected an expression, found ';'
 exceptions-nest	wrong-output
 export-in-extension	run-error: Error: AssertionError: assertion failed
 exports	wrong-output
+final-fields	wrong-output
 forwarder	compile-error: value getModifiers is not a member of Method
 forwarder-java-package-private	compile-error: test contains Java sources
 fragables-extension	compile-error: missing parameter type
@@ -611,6 +612,7 @@ t4535	compile-error: type ArrayStack not found
 t4536	compile-error: type Dynamic not found
 t4570	compile-error: type Enumeration not found
 t4656	compile-error: value prependToList is not a member of ListBuffer[Int]
+t4742	run-error: Error: AssertionError: assertion failed
 t4813	compile-error: value transform is not a member of ArrayBuffer[Int]
 t4859	wrong-output
 t4871	compile-error: not found: classOf

@@ -96,20 +96,6 @@ impl<'a, 't> Interp<'a, 't> {
         self.typer.prog.class_bodies.get(&c).map(|&i| i as usize)
     }
 
-    /// A class's index where it is checked already, in this worker's view or another's published body; a class not
-    /// checked yet is not checked here (`tclass_index` checks it).
-    fn checked_tclass_index(&mut self, c: ClassId) -> Option<usize> {
-        if self.tclass_of.get(c.idx()).map_or(true, |&i| i == u32::MAX) {
-            self.refresh_tclasses();
-        }
-        if let Some(&i) = self.tclass_of.get(c.idx()).filter(|&&i| i != u32::MAX) {
-            return Some(i as usize);
-        }
-        let i = *self.typer.prog.class_bodies.get(&c)?;
-        crate::typer::bundle::entered_at(&self.typer.prog.classes, i, crate::typer::bundle::Entry::Class);
-        Some(i as usize)
-    }
-
     pub(super) fn tclass_field<T>(&mut self, c: ClassId, f: impl Fn(&TClass) -> T) -> Option<T> {
         let i = self.tclass_index(c)?;
         Some(f(&self.prog().classes[i]))
@@ -697,14 +683,13 @@ impl<'a, 't> Interp<'a, 't> {
     /// Runs the primary constructor of `c` on `obj`: the parameters become fields, the
     /// superclass is constructed, the body runs.
     fn construct(&mut self, obj: &Rc<Object>, c: ClassId, args: Vec<Value>) -> R<()> {
-        // An object's classes are checked at its class's first construction, in linearisation order, as the constant
-        // slots this replaced did on the way: a macro's run reaches classes in that order, and every constant a read
-        // of the object meets is in a checked class (`constant_getter` checks none).
-        if obj.class == c && !self.bases_checked[c.idx()] {
-            self.bases_checked[c.idx()] = true;
-            let bases: Vec<ClassId> = self.syms().class(c).base_types.iter().map(|&(b, _)| b).collect();
-            for b in bases {
-                let _ = self.tclass_index(b);
+        // dotty's `Memoize`: a constant val's getter answers the constant whatever the
+        // constructors have run (a trait's body reading it first), so the instance holds it
+        // before the first of them.
+        if obj.class == c {
+            let this = Value::Obj(obj.clone());
+            for (key, v) in self.constant_slots(c).iter() {
+                self.write_slot(&this, *key, v.clone());
             }
         }
         let ti = self.tclass_index(c);
@@ -980,11 +965,7 @@ impl<'a, 't> Interp<'a, 't> {
                 (0, s, e, _) => {
                     // A lazy val is read on demand; a val a constructor parameter overrides keeps
                     // the parameter's value.
-                    if self.prog().classes[ti].constant_getter(s).is_some() {
-                        if !crate::emit::layout::is_literal_init(self.prog(), e) {
-                            self.eval(e, frame, cx)?;
-                        }
-                    } else if self.syms().sym(s).mods & mods::LAZY == 0 {
+                    if self.syms().sym(s).mods & mods::LAZY == 0 {
                         let field = self.field_key(s);
                         let v = self.eval(e, frame, cx)?;
                         // A marked val keeps a parameter's value where a class more derived than this one, in the
@@ -1394,14 +1375,6 @@ impl<'a, 't> Interp<'a, 't> {
         match &recv {
             Value::Obj(o) => {
                 let key = self.field_key(s);
-                if let Some(getter) = self.constant_getter(o.class, key) {
-                    let m = self.getter_member(getter);
-                    if let Member::Field(field) = m {
-                        let value = self.read_slot(&recv, field);
-                        return Ok(if matches!(value, Value::Absent) { self.field_zero(getter) } else { value });
-                    }
-                    return self.invoke_member(recv, m, key.0, Vec::new());
-                }
                 let v = self.read_slot(&recv, key);
                 if !matches!(v, Value::Absent) {
                     return Ok(v);
@@ -1456,10 +1429,7 @@ impl<'a, 't> Interp<'a, 't> {
         if let Some(m) = self.members.get(&(c, name)) {
             return m.clone();
         }
-        let mut m = match self.constant_getter(c, FieldKey(name, 0)) {
-            Some(getter) => self.getter_member(getter),
-            None => self.resolve_member(c, name),
-        };
+        let mut m = self.resolve_member(c, name);
         if matches!(m, Member::Missing) {
             m = self.var_setter(c, name);
         }
@@ -1878,27 +1848,33 @@ impl<'a, 't> Interp<'a, 't> {
         }
     }
 
-    pub(super) fn constant_getter(&mut self, c: ClassId, key: FieldKey) -> Option<SymId> {
-        if self.constant_getters[c.idx()].is_none() {
-            let bases: Vec<ClassId> = self.syms().class(c).base_types.iter().map(|&(b, _)| b).collect();
-            let mut getters = Vec::new();
-            for b in bases {
-                let Some(i) = self.checked_tclass_index(b) else { continue };
-                for (s, _) in self.prog().classes[i].constants().to_vec() {
-                    let field = self.field_key(s);
-                    if !getters.iter().any(|&(k, _)| k == field) {
-                        getters.push((field, self.typer.effective_constant_getter(c, s)));
-                    }
-                }
-            }
-            self.constant_getters[c.idx()] = Some(getters.into_boxed_slice());
+    /// The constant vals of `c` and its bases with their constants (`Interp::constant_slots`).
+    fn constant_slots(&mut self, c: ClassId) -> Rc<[(FieldKey, Value)]> {
+        if let Some(s) = &self.constant_slots[c.idx()] {
+            return s.clone();
         }
-        self.constant_getters[c.idx()].as_ref()?.iter().find(|&&(k, _)| k == key).map(|&(_, s)| s)
-    }
-
-    fn getter_member(&mut self, s: SymId) -> Member {
-        let Owner::Class(owner) = self.syms().sym(s).owner else { unreachable!() };
-        self.own_member(owner, self.syms().dispatch_name(s))
+        let bases: Vec<ClassId> = self.syms().class(c).base_types.iter().map(|&(b, _)| b).collect();
+        let mut slots = Vec::new();
+        for b in bases {
+            let Some(ti) = self.tclass_index(b) else { continue };
+            let constants = self.prog().classes[ti].constants().to_vec();
+            for (s, e) in constants {
+                let v = match self.prog().expr(e) {
+                    TExpr::Int(v) => Value::Int(v),
+                    TExpr::Long(v) => Value::Long(v),
+                    TExpr::Double(v) => Value::Double(v),
+                    TExpr::Bool(v) => Value::Bool(v),
+                    TExpr::Char(v) => Value::Char(v),
+                    TExpr::Str(id) => Value::Str(self.string_lit(id)),
+                    _ => continue,
+                };
+                let key = self.field_key(s);
+                slots.push((key, v));
+            }
+        }
+        let slots: Rc<[(FieldKey, Value)]> = Rc::from(slots);
+        self.constant_slots[c.idx()] = Some(slots.clone());
+        slots
     }
 
     fn shape_member(&mut self, c: ClassId, name: Name) -> Option<Member> {
@@ -2145,9 +2121,6 @@ impl<'a, 't> Interp<'a, 't> {
             return Member::Builtin(b, qualified);
         }
         if let Some(ti) = self.tclass_index(k) {
-            if let Some(e) = self.prog().classes[ti].constants().iter().find(|&&(s, _)| self.syms().dispatch_name(s) == name).map(|&(_, e)| e) {
-                return Member::Constant(self.literal_node(e));
-            }
             let bridges = self.prog().classes[ti].bridges.clone();
             for (at, (declared, implementation)) in bridges.into_iter().enumerate() {
                 // A bridge the class's inherited pairs made answers JavaScript's name; the interpreter
@@ -2448,7 +2421,6 @@ impl<'a, 't> Interp<'a, 't> {
                 self.recycle_vec(all);
                 r
             }
-            Member::Constant(value) => Ok(value),
             Member::Field(key) => {
                 let v = self.read_slot(&recv, key);
                 Ok(if let Value::Absent = v { Value::Null } else { v })

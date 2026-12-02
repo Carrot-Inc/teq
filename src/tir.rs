@@ -900,7 +900,7 @@ pub enum ConstVal {
 /// initialiser that is no literal running for its effects alone. The constant type is the literal
 /// one the val declares (or a pickle's), or the literal an untyped val is initialised with, to
 /// which the typer folds its reads (`Worker::constant_step`). A member of a JavaScript type keeps
-/// its field (`sjsNeedsField`). The initialiser is typed and the val's signature is complete, before erasure.
+/// its field (`sjsNeedsField`).
 pub fn constant_val(prog: &Program, syms: &crate::symbols::Symbols, types: &crate::types::TypeStore, asts: &crate::ast::Asts, s: SymId, init: TExprId) -> Option<ConstVal> {
     use crate::ast::mods;
     use crate::symbols::{JsKind, Owner, SymKind};
@@ -1181,10 +1181,6 @@ impl TClass {
 
     pub fn constants(&self) -> &[(SymId, TExprId)] {
         self.lists.as_deref().map_or(&[], |l| &l.constants)
-    }
-
-    pub fn constant_getter(&self, s: SymId) -> Option<TExprId> {
-        self.constants().iter().find(|&&(member, _)| member == s).map(|&(_, lit)| lit)
     }
 
     pub fn mirror_members(&self) -> &[FunId] {

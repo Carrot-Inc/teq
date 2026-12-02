@@ -24,7 +24,14 @@ ORACLES = ("scalac", "scalajs")
 ORACLE_HEADER = "Scala 3.8.4 / Scala.js 1.22.0 oracle status"
 NAMED = ("Mix", "Both", "Traits", "Columns", "Concrete", "Dispatch", "DispatchBridge",
          "DispatchNoBridge", "DispatchSplit", "AbstractRedeclared", "TraitInherited", "ConstructorReads", "Effects", "Exported", "Folding",
-         "JSClass", "Owners", "OwnFields", "ParentlessReflected", "Reflected", "Invisible", "Page", "OverrideFinal", "ValueMember")
+         "JSClass", "Owners", "OwnFields", "ParentlessReflected", "Reflected", "Invisible", "Page", "OverrideFinal", "ValueMember",
+         "ProductReaders", "InlineReads", "FloatConstructor")
+# Programs whose read runs inside a macro, at compile time, beside the same read at run time: a macro file and a main,
+# under tests/constant-val-reads/macros/<name>/.
+MACROS = ("MacroProductElement", "MacroPolymorphicNamesake", "MacroOverloadNamesake", "MacroProductReaders", "MacroOverloadCall",
+          "FloatConstructorMacro")
+# The line of a macro program that reads at run time; its others read inside the macro.
+RUN_TIME_LINE = {"MacroProductElement": "2", "MacroPolymorphicNamesake": "2", "MacroOverloadNamesake": "2", "MacroOverloadCall": "2"}
 DISPATCH = ("DispatchBridge", "DispatchNoBridge", "DispatchSplit")
 ANCESTORS = {"AncestorK": "K", "AncestorT1K": "T1 with K", "AncestorKT1": "K with T1"}
 INTEROP = {"Exported", "OwnFields", "JSClass"}
@@ -85,6 +92,8 @@ def sources(root):
         result[name] = [src]
     for name in NAMED:
         result[name] = [FIXTURES / (name + ".scala")]
+    for name in MACROS:
+        result[name] = [FIXTURES / "macros" / name / file for file in ("Macro.scala", "Main.scala")]
     for name, parents in ANCESTORS.items():
         d = root / name
         d.mkdir()
@@ -311,7 +320,7 @@ def oracles(root, programs):
     with ThreadPoolExecutor(max_workers=4) as pool:
         for leg in ORACLES:
             jobs.append((None, leg, pool.submit(oracle_batch, root, generated, leg)))
-        for name in (*NAMED, *ANCESTORS, "Products", "Parentless", "ParentlessProducts", "WatchBefore", "WatchAfter"):
+        for name in (*NAMED, *MACROS, *ANCESTORS, "Products", "Parentless", "ParentlessProducts", "WatchBefore", "WatchAfter"):
             main = ("boundary.main" if name == "Products" else "parentless.main" if name in ("Parentless", "ParentlessProducts")
                     else "session.main" if name.startswith("Watch")
                     else "run" if name in ANCESTORS else "main")
@@ -638,9 +647,24 @@ def validate_pending(expected, pending):
 RIGHT_FROM_SCALAJS = {"AbstractRedeclared": "scalac's class files throw AbstractMethodError; the right answer is 4"}
 
 
+# The cells of a Float constant read by a parent's constructor (the revert's review, 2 Dec): the slot made before the
+# constructors run holds a Double, in the interpreter and in a macro's evaluation, which bakes it into every target.
+FLOAT_SLOT = {"FloatConstructor", "FloatConstructorMacro"}
+
+
 def reason(name, label, leg, want, actual):
     if name in RIGHT_FROM_SCALAJS and leg == "jvm":
         return RIGHT_FROM_SCALAJS[name]
+    if name in FLOAT_SLOT and actual[0] == "ran":
+        return (("a read inside a macro, at compile time: " if name in MACROS else "")
+                + "a Float constant's slot holds a Double before the constructors run"
+                + " (P2, the constant accessor and its literal from the typed constant's value)")
+    if name in MACROS and actual[0] == "ran":
+        part = "P3, the overriding relation" if name == "MacroOverloadCall" else "P2, the field-less getter an ordinary member"
+        return ("the same read at run time" if RUN_TIME_LINE.get(name) == label else "a read inside a macro, at compile time") + f" ({part})"
+    if name == "ProductReaders" and actual[0] == "ran":
+        return "a case class's reader takes the constructor's field, not the overriding constant (" + (
+            "the JVM's case-class readers, native's part)" if leg == "jvm" else "P2, the field-less getter an ordinary member)")
     if actual[0] == "refused":
         return "different refusal diagnostic" if want[0] == "refused" else "compiler refusal"
     if name == "JSClass" and leg == "interp" and actual[0] == "throws":
@@ -650,16 +674,16 @@ def reason(name, label, leg, want, actual):
     if name in ("Both", "Dispatch") or "_widened_" in name or "_nonconstant_" in name:
         return "constructor read before field initialization"
     if leg == "interp" and (name == "Mix" or name == "Concrete" and label in ("7", "9")):
-        return "interpreter selects the trait constant over the class getter"
+        return "interpreter selects the trait constant over the class getter (the forwarder part: scalac answers by the class chain)"
     if (name == "Columns" and label == "5") or (name == "Concrete" and label in ("4", "5", "7")):
         return "constructor read before field initialization"
     if leg == "interp" and ("_concrete_val_" in name or name in ("Columns", "Concrete", *ANCESTORS)):
-        return "constructor reads the concrete parent slot"
+        return "constructor reads the concrete parent slot (P2, the field-less getter an ordinary member)"
     if name.startswith("Parentless"):
-        return "parentless constant read"
+        return "parentless constant read (P2, the field-less getter an ordinary member)"
     if want[0] != "ran":
         return "accepted where oracle " + want[0]
-    return "parent val read misses the effective constant getter"
+    return "a read through the parent's member misses the field-less constant (P2, the field-less getter an ordinary member)"
 
 
 def recorded(root, recording, expected, skipped):
@@ -731,7 +755,7 @@ def recorded(root, recording, expected, skipped):
                     got = exported(directory, name, directory / "x.js", results[leg], observation)
                     values = export_lines(name, got)
                     for label, want in export_lines(name, export_refs[name]).items():
-                        why = "own property representation" if name == "OwnFields" else "export reads the constant property"
+                        why = "own property representation (P2, the field-less getter an ordinary member)" if name == "OwnFields" else "export reads the constant property (P2, the field-less getter an ordinary member)"
                         yield row(name + "." + label, leg, want, values[label], why, observation)
             if name in READS:
                 labels = [*READS[name], *(".".join(rule[:3]) for rule in DESCRIPTORS.get(name, []))]
@@ -745,7 +769,7 @@ def recorded(root, recording, expected, skipped):
                         observation.append(checks)
                     for label in labels:
                         actual = ("text", checks[label]) if result[0] == "ran" else result
-                        why = "emitted reader" if label in READS[name] else "prototype descriptor"
+                        why = "emitted reader (P2, the field-less getter an ordinary member)" if label in READS[name] else "prototype descriptor (P2, the field-less getter an ordinary member)"
                         yield row(name + "." + label, text_leg, ("text", "present"), actual, why, observation)
     for name, legs in (("Products", ("js-lean",)), ("ParentlessProducts", LEGS)):
         stages = {}

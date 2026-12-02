@@ -245,7 +245,7 @@ extension-specificity2	pass	-
 extmethod-overload	pass	-	
 extmethods2	pass	-	
 extra-implicits	pass	-	
-final-fields	pass	-	
+final-fields	fail	-	wrong-output
 final-var	pass	-	
 finally	pass	-	
 flat-flat-flat	pass	-	

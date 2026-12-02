@@ -1,5 +1,5 @@
 # test	verdict	the other ways	the first line of the difference
-# passed	804
+# passed	806
 export_export_extension_member_has_defaults	fail	-	2 workers write other products than one: diff: out/workers/export_export_extension_member_has_defaults.one: No such file or directory diff: out/workers/export_export_extension_member_has_defaults.2: N
 export_export_extension_shifted_defaults	fail	-	2 workers write other products than one: diff: out/workers/export_export_extension_shifted_defaults.one: No such file or directory diff: out/workers/export_export_extension_shifted_defaults.2: No such
 export_right_assoc_read_poly_export	fail	-	2 workers write other products than one: diff: out/workers/export_right_assoc_read_poly_export.one: No such file or directory diff: out/workers/export_right_assoc_read_poly_export.2: No such file or d
@@ -7,6 +7,7 @@ export_right_assoc_swap_export_colon	fail	-	2 workers write other products than 
 export_right_assoc_swap_export_in_extension	fail	-	2 workers write other products than one: diff: out/workers/export_right_assoc_swap_export_in_extension.one: No such file or directory diff: out/workers/export_right_assoc_swap_export_in_extension.2: N
 export_right_assoc_swap_export_plain	fail	-	2 workers write other products than one: diff: out/workers/export_right_assoc_swap_export_plain.one: No such file or directory diff: out/workers/export_right_assoc_swap_export_plain.2: No such file or
 export_right_assoc_swap_export_selected	fail	-	2 workers write other products than one: diff: out/workers/export_right_assoc_swap_export_selected.one: No such file or directory diff: out/workers/export_right_assoc_swap_export_selected.2: No such f
+macro_reads_mixed_constant	fail	-	one worker's output is not scalac's: < x,1 < x,1
 phase_fork_export_export_extension_member_has_defaults	fail	-	2 workers write other products than one: diff: out/workers/phase_fork_export_export_extension_member_has_defaults.one: No such file or directory diff: out/workers/phase_fork_export_export_extension_me
 phase_fork_export_export_extension_shifted_defaults	fail	-	2 workers write other products than one: diff: out/workers/phase_fork_export_export_extension_shifted_defaults.one: No such file or directory diff: out/workers/phase_fork_export_export_extension_shift
 phase_fork_export_right_assoc_read_poly_export	fail	-	2 workers write other products than one: diff: out/workers/phase_fork_export_right_assoc_read_poly_export.one: No such file or directory diff: out/workers/phase_fork_export_right_assoc_read_poly_expor
