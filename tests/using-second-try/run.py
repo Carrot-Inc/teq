@@ -10,8 +10,10 @@ leg that is not scalac's is unlisted, or a listed one now is. The compiler's own
 that leg's result, judged and listed like a wrong value.
 The run FAILS CLOSED on its own records: a malformed captured line, a cell captured twice, a captured cell gen.py does
 not make, a scalac record that is no run and no refusal (the oracle's own timeout or crash: no expectation), a cell
-gen.py makes that has no captured line, and a leg without a result each fail it. The judge's self-test of planted
-results and records runs first. Writes under <out dir> alone; the last line gives the counts."""
+gen.py makes that has no captured line, and a leg without a result each fail it. So does a record that is not bound
+to its cell's sources as they are (inputs.tsv, tests/support/inputs.py): a source changed with its record kept
+fails the run before a leg is judged. The judge's self-test of planted results and records, and the binding's,
+run first. Writes under <out dir> alone; the last line gives the counts."""
 import concurrent.futures, hashlib, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,12 +22,17 @@ sys.path.insert(0, os.path.join(REPO, 'tests', 'right-assoc'))
 import lines  # noqa: E402
 sys.path.insert(0, os.path.join(REPO, 'tests', 'board'))
 import dotty  # noqa: E402
+sys.path.insert(0, os.path.join(REPO, 'tests', 'support'))
+import inputs  # noqa: E402
+sys.path.insert(0, HERE)
+from capture import ORACLE  # noqa: E402
 
 LEGS = ('check', 'js', 'interp', 'jvm')
 PLACE = re.compile(r'^(\d+):(\d+): (.*)$')
 # teq's refusal: exit 1 and a diagnostic line, never the text alone (a panic's or a crash's message).
 DIAG = re.compile(r'^\S*?:\d+:\d+: error: ', re.M)
 PENDING = os.path.join(REPO, 'tests', 'pending', 'using-second-try.txt')
+INPUTS = os.path.join(HERE, 'inputs.tsv')
 
 
 def bounded(cmd, cwd, timeout, env=None):
@@ -215,7 +222,7 @@ def main():
     teq, sl, out = os.path.abspath(a[0]), a[1], os.path.abspath(a[2])
     mode = [x for x in a[3:] if x in ('--update', '--add')]
     only = [a[i + 1] for i, x in enumerate(a) if x == '--only']
-    n = self_test()
+    n = self_test() + inputs.self_test()
     print(f'using-second-try: self-test: {n} of {n} planted results and records judged as planted')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
@@ -226,6 +233,14 @@ def main():
     all_cells = [l.split('\t')[0] for l in open(os.path.join(out, 'table', 'cells.tsv')) if l.strip()]
     cells = [c for c in all_cells if any(c.startswith(p) for p in only)] if only else all_cells
     expected_text = open(os.path.join(HERE, 'expected.tsv')).read()
+    # Every record is bound to its cell's sources (inputs.tsv): a record captured from other sources fails the run
+    # before a leg is judged.
+    stale = inputs.faults(open(INPUTS).read() if os.path.exists(INPUTS) else '', expected_text, os.path.join(out, 'table'), ORACLE)
+    if stale:
+        for f in stale:
+            print(f'using-second-try: FAULT {f}')
+        print(f'using-second-try: {len(stale)} faults in the records\' binding to their sources and oracle; no leg judged')
+        return 1
     expected = {l.split('\t')[0]: l for l in expected_text.splitlines() if l and not l.startswith('#')}
     legs_by_cell = {}
     with concurrent.futures.ThreadPoolExecutor(int(os.environ.get('JOBS', '8'))) as ex:

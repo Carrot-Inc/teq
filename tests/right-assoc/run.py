@@ -10,14 +10,18 @@ descriptors.tsv, captured by tests/right-assoc/capture.sh), each bounded (a teq 
   workers  the interpreter at 8 workers (TEQ_TYPER_THRESHOLD=0), the line of scalac's run, or its refusal;
   desc     the descriptors of the split build's products for the cell's definitions, scalac's.
 A leg is `<cell>.<leg>` in tests/pending/right-assoc.txt (tests/support/pending.py): the suite fails where a leg that
-is not scalac's is unlisted, or a listed one now is. A cell without a captured line is skipped and named. The judge's
-self-test of planted results runs first. Writes under <out dir> alone; the last line gives the counts."""
+is not scalac's is unlisted, or a listed one now is. A cell without a captured line is skipped and named. A record not
+bound to its cell's sources as they are (inputs.tsv, tests/support/inputs.py: a source changed with its record kept)
+fails the run before a leg is judged. The judge's and the binding's self-tests of planted results run first. Writes under <out dir> alone; the last line gives the counts."""
 import concurrent.futures, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import lines  # noqa: E402
+sys.path.insert(0, os.path.join(REPO, 'tests', 'support'))
+import inputs  # noqa: E402
+INPUTS = os.path.join(HERE, 'inputs.tsv')
 
 LEGS = ('check', 'js', 'interp', 'jvm', 'split', 'workers', 'desc')
 
@@ -148,13 +152,21 @@ def main():
     teq, sl, out = os.path.abspath(a[0]), a[1], os.path.abspath(a[2])
     mode = [x for x in a[3:] if x in ('--update', '--add')]
     only = [a[i + 1] for i, x in enumerate(a) if x == '--only']
-    n = self_test()
+    n = self_test() + inputs.self_test()
     print(f'right-assoc: self-test: {n} of {n} planted results judged as planted')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
     r = subprocess.run([sys.executable, os.path.join(HERE, 'gen.py'), os.path.join(out, 'table')], capture_output=True, text=True)
     if r.returncode != 0:
         print(r.stdout + r.stderr)
+        return 1
+    # Every record is bound to its cell's sources (inputs.tsv; descriptors.tsv's cells are expected.tsv's): a record
+    # captured from other sources fails the run before a leg is judged.
+    stale = inputs.faults(open(INPUTS).read() if os.path.exists(INPUTS) else '', open(os.path.join(HERE, 'expected.tsv')).read(), os.path.join(out, 'table'), lines.ORACLE)
+    if stale:
+        for f in stale:
+            print(f'right-assoc: FAULT {f}')
+        print(f'right-assoc: {len(stale)} faults in the records\' binding to their sources and oracle; no leg judged')
         return 1
     cells = [l.split('\t')[0] for l in open(os.path.join(out, 'table', 'cells.tsv')) if l.strip()]
     if only:

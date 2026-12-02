@@ -24,14 +24,20 @@ crash or a timeout has no expectation: skipped, named; but one ENUMERATED second
 getter of which neither derives from the other, where scalac's JVM throws IncompatibleClassChangeError), is judged by
 its member twin where the twin runs, a class of its own too ("scalac's lifted getters get no forwarder").
 A leg is `<cell>.<leg>` in tests/pending/default-getters.txt (tests/support/pending.py): the run fails where a leg that
-is not its oracle's is unlisted, or a listed one now is. The oracle's and the judge's self-tests of planted records run
-first. Writes under <out dir> alone; the last line gives the counts."""
+is not its oracle's is unlisted, or a listed one now is. A record not bound to its cell's sources as they are
+(inputs.tsv, tests/support/inputs.py: a source changed with its record kept) fails the run before a leg is judged.
+The oracle's, the judge's and the binding's self-tests of planted records run first. Writes under <out dir> alone; the last line gives the counts."""
 import concurrent.futures, hashlib, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(REPO, 'tests', 'right-assoc'))
 import lines  # noqa: E402
+sys.path.insert(0, os.path.join(REPO, 'tests', 'support'))
+import inputs  # noqa: E402
+sys.path.insert(0, HERE)
+from capture import ORACLE  # noqa: E402
+INPUTS = os.path.join(HERE, 'inputs.tsv')
 
 TWIN_CLASS = "scalac's lifted getters lose the override: judged by the member twin"
 TWIN2_CLASS = "scalac's lifted getters get no forwarder: judged by the member twin"
@@ -210,7 +216,7 @@ def main():
     only = [a[i + 1] for i, x in enumerate(a) if x == '--only']
     jobs = int(a[a.index('--jobs') + 1]) if '--jobs' in a else 8
     mode = [x for x in a[3:] if x in ('--update', '--add')]
-    n = self_test()
+    n = self_test() + inputs.self_test()
     print(f'default-getters: self-test: {n} of {n} planted records judged as planted')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
@@ -220,6 +226,14 @@ def main():
         print(r.stdout + r.stderr)
         sys.exit(1)
     print('default-getters: ' + r.stdout.strip())
+    # Every record is bound to its cell's sources (inputs.tsv): a record captured from other sources fails the run
+    # before a leg is judged.
+    stale = inputs.faults(open(INPUTS).read() if os.path.exists(INPUTS) else '', open(os.path.join(HERE, 'expected.tsv')).read(), table, ORACLE)
+    if stale:
+        for f in stale:
+            print(f'default-getters: FAULT {f}')
+        print(f'default-getters: {len(stale)} faults in the records\' binding to their sources and oracle; no leg judged')
+        sys.exit(1)
     exp = {}
     for l in open(os.path.join(HERE, 'expected.tsv')):
         if l.startswith('#') or not l.strip():

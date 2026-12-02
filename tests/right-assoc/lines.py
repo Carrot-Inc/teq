@@ -12,11 +12,20 @@
                       operators' encoded names
   merge <out> <expected.tsv> <descriptors.tsv> [prefix ...]: the capture's lines into the two files, keeping the
                       lines of the cells the prefixes leave out
+  oracle, oracle-version, oracle-options, oracle-main   the capture's oracle (ORACLE), as JSON or its parts
   --self-test         the parsers on planted inputs"""
-import os, re, sys
+import json, os, re, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'scala3-typing'))
 import harness  # noqa: E402
+
+# The capture's oracle, defined once: scalac's version and the library's, the options capture.sh gives scalac, the main
+# class it runs. capture.sh reads them (`oracle-version`, `oracle-options`, `oracle-main`); inputs.tsv's header records
+# them (`oracle`, tests/support/inputs.py).
+SCALAC = '3.8.4'
+OPTIONS = ['-color:never']
+MAIN = 'run'
+ORACLE = {'scalac': SCALAC, 'library': SCALAC, 'options': OPTIONS, 'main': MAIN}
 
 OPS = ('$plus$colon', '$colon$colon', 'x_$colon', '$hash$colon', '$times$colon', '$plus$eq$colon', '$div$colon')
 
@@ -134,6 +143,14 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['--self-test']:
         print(f'lines: self-test: {self_test()} of 12 planted inputs read as planted')
+    elif a[0] == 'oracle':
+        print(json.dumps(ORACLE, sort_keys=True, separators=(',', ':')))
+    elif a[0] == 'oracle-version':
+        print(SCALAC)
+    elif a[0] == 'oracle-options':
+        print(' '.join(OPTIONS))
+    elif a[0] == 'oracle-main':
+        print(MAIN)
     elif a[0] == 'run':
         code = a[2] if len(a) > 2 else '0'
         print(run_line(a[1], sys.stdin.read(), code if code == 'timeout' else int(code)))

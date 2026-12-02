@@ -7,7 +7,8 @@ or `Main`; its line by tests/right-assoc/lines.py (the repository's one place a 
 output's lines joined by ` | `, `crash <exit>` or `timeout`, or `refused` with the first error's line, column and
 message. Written to tests/default-getters/expected.tsv as `<cell>\\t<kind>\\t<line>`, the twin's as `<cell>~twin`;
 for a split cell also scalac's class files of its library alone, their default getters' descriptors (desc.py) as
-`<cell>~desc`. With `--only <prefix>`, only those cells are captured again and the file's other lines kept.
+`<cell>~desc`. With `--only <prefix>`, only those cells are captured again and the file's other lines kept, each bound to its
+cell's sources as they are (inputs.tsv beside it, tests/support/inputs.py: every record's cell, by its files' bytes).
 SCALA_LIBRARY and SCALAC_CLASSPATH stand for coursier's answers. Writes under out/default-getters-capture."""
 import concurrent.futures, os, re, shutil, subprocess, sys
 
@@ -15,6 +16,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(REPO, 'tests', 'right-assoc'))
 import lines  # noqa: E402
+sys.path.insert(0, os.path.join(REPO, 'tests', 'support'))
+import inputs  # noqa: E402
+INPUTS = os.path.join(HERE, 'inputs.tsv')
+# The oracle, defined once: scalac's version and the library's, the options the capture gives scalac, the main classes
+# it runs (a cell's `run`, a split cell's `Main`). The capture's commands read these; inputs.tsv's header records them
+# (tests/support/inputs.py).
+SCALAC = '3.8.4'
+OPTIONS = ['-color:never']
+RUN_MAIN, OBJECT_MAIN = 'run', 'Main'
+ORACLE = {'scalac': SCALAC, 'library': SCALAC, 'options': OPTIONS, 'main': [RUN_MAIN, OBJECT_MAIN]}
 
 
 def fetch(env, args):
@@ -36,13 +47,13 @@ def bounded(cmd, t, cwd=None):
 def main_class(files):
     """`run` for an `@main def run`, else `Main`, in its file's package."""
     texts = [open(f).read() for f in files]
-    if any('@main def run()' in x for x in texts):
-        return 'run'
+    if any(f'@main def {RUN_MAIN}()' in x for x in texts):
+        return RUN_MAIN
     for x in texts:
-        if re.search(r'^object Main\b', x, re.M):
+        if re.search(rf'^object {OBJECT_MAIN}\b', x, re.M):
             m = re.search(r'^package ([\w.]+)', x, re.M)
-            return m.group(1) + '.Main' if m else 'Main'
-    return 'Main'
+            return m.group(1) + '.' + OBJECT_MAIN if m else OBJECT_MAIN
+    return OBJECT_MAIN
 
 
 FAILED = 'FAILED'
@@ -63,7 +74,7 @@ def capture(sc, sl, work, key, files):
     # From the cell's own directory, its files by their names: scalac's error header names the file short, as teq's
     # legs do (a long path drops the header's dashes, which the line's parser reads).
     cwd = os.path.dirname(files[0])
-    code, out, err = bounded(['java', '-XX:-UsePerfData', '-cp', sc, 'dotty.tools.dotc.Main', '-color:never', '-classpath', sl, '-d', d]
+    code, out, err = bounded(['java', '-XX:-UsePerfData', '-cp', sc, 'dotty.tools.dotc.Main'] + OPTIONS + ['-classpath', sl, '-d', d]
                              + [os.path.basename(f) for f in files], 300, cwd)
     if code != 0:
         return refused_or_failed(key, code, out + err)
@@ -76,7 +87,7 @@ def capture_desc(sc, sl, work, key, lib):
     d = os.path.join(work, key.replace('~', '_'))
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
-    code, out, err = bounded(['java', '-XX:-UsePerfData', '-cp', sc, 'dotty.tools.dotc.Main', '-color:never', '-classpath', sl, '-d', d, lib], 300)
+    code, out, err = bounded(['java', '-XX:-UsePerfData', '-cp', sc, 'dotty.tools.dotc.Main'] + OPTIONS + ['-classpath', sl, '-d', d, lib], 300)
     if code != 0:
         r = refused_or_failed(key, code, out + err)
         return r if r.startswith(FAILED) else f'{key}\trefused\t'
@@ -97,17 +108,33 @@ assert unwritten(['a'], ['a\trun\t1']) == []
 
 
 def main():
+    # A record is scalac's answer, not the JVM environment's: options a JVM takes from the environment (a log to stdout
+    # among them) reach neither scalac nor a run.
+    for v in ('JAVA_TOOL_OPTIONS', '_JAVA_OPTIONS', 'JDK_JAVA_OPTIONS'):
+        os.environ.pop(v, None)
     jobs = int(sys.argv[sys.argv.index('--jobs') + 1]) if '--jobs' in sys.argv else 8
     only = [sys.argv[i + 1] for i, x in enumerate(sys.argv) if x == '--only']
-    sl = fetch('SCALA_LIBRARY', ['--intransitive', 'org.scala-lang:scala-library:3.8.4'])
-    sc = fetch('SCALAC_CLASSPATH', ['org.scala-lang:scala3-compiler_3:3.8.4'])
+    sl = fetch('SCALA_LIBRARY', ['--intransitive', f'org.scala-lang:scala-library:{SCALAC}'])
+    sc = fetch('SCALAC_CLASSPATH', [f'org.scala-lang:scala3-compiler_3:{SCALAC}'])
     if not sl or not sc:
-        sys.exit('default-getters capture: no scalac 3.8.4 from coursier')
+        sys.exit(f'default-getters capture: no scalac {SCALAC} from coursier')
+    wrong = inputs.compiler_faults(ORACLE, sc, sl)
+    if wrong:
+        sys.exit('default-getters capture: ' + '; '.join(wrong) + '; nothing written')
     out = os.path.join(REPO, 'out', 'default-getters-capture')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
     table = os.path.join(out, 'table')
     subprocess.run([sys.executable, os.path.join(HERE, 'gen.py'), table], check=True)
+    # A kept record (one the prefixes leave out) must be bound to its cell's sources as they are now: one whose
+    # sources moved is captured again, never carried.
+    path = os.path.join(HERE, 'expected.tsv')
+    if only and os.path.exists(path):
+        stale = inputs.faults(open(INPUTS).read() if os.path.exists(INPUTS) else '', open(path).read(), table, ORACLE, tuple(only))
+        if stale:
+            for f in stale[:20]:
+                print(f'default-getters capture: FAULT {f}')
+            sys.exit(f'default-getters capture: {len(stale)} kept records not bound to their sources; nothing written')
     work = os.path.join(out, 'work')
     jobs_list = []
     descs = []
@@ -144,8 +171,9 @@ def main():
         path = os.path.join(HERE, 'expected.tsv')
         old = [l.rstrip('\n') for l in open(path) if not l.startswith('#') and l.strip()] if os.path.exists(path) else []
         got += [l for l in old if l.split('\t')[0] not in keys]
-    head = '# tests/default-getters/capture.py writes this file: scalac 3.8.4\'s line of each cell of tests/default-getters/gen.py and of its member twin.\n'
-    open(os.path.join(HERE, 'expected.tsv'), 'w').write(head + ''.join(g + '\n' for g in sorted(got)))
+    head = f'# tests/default-getters/capture.py writes this file: scalac {SCALAC}\'s line of each cell of tests/default-getters/gen.py and of its member twin.\n'
+    # The records and their binding are written as one step (inputs.write_staged): a failure writes neither.
+    inputs.write_staged(os.path.join(HERE, 'expected.tsv'), head + ''.join(g + '\n' for g in sorted(got)), INPUTS, table, ORACLE)
     kinds = {}
     for g in got:
         k = g.split('\t')[1].split(' ')[0]
