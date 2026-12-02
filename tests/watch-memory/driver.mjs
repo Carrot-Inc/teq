@@ -25,13 +25,22 @@
 // such answer holds no use in a std method's body (`List.from(suffix)` of collections.scala).
 //
 // The memory is the physical footprint on macOS (the kernel's ledger, compressed pages
-// included, as `footprint`, `top` and Activity Monitor show it) and the resident size plus swap
-// of `smaps_rollup` on Linux; the peak is the ledger's lifetime maximum and `VmHWM`. The language
-// server's own process is measured on Linux by its anonymous memory plus swap (`Anonymous` and
-// `Swap` of `smaps_rollup`): it types nothing, and the rest of its resident size is the binary's
-// file-backed pages, which follow the file's page-cache state and not the revision (its child, a
-// resident check, keeps the resident size). A line names the metric its memory is in (`metric`),
-// which its budget's row has to name. Beside it
+// included, as `footprint`, `top` and Activity Monitor show it) and, on Linux, per mapping of
+// `/proc/<pid>/smaps` (`Anonymous+SharedWritable+Swap`): a shared writable mapping's resident pages
+// (shared anonymous memory, a file written through its mapping), every other mapping's anonymous
+// pages, and the swap of all, every process's, the language server's and its child's included.
+// What it leaves out is the binary's own pages, mapped from its file and never written, which follow
+// where the file is and its page-cache state and not the revision (one binary's sessions ended 10.1
+// to 13.7 MB apart in their resident size from a tmpfs and from a zfs, and at most 2.0 MB apart in
+// their anonymous memory); from a tmpfs those pages read as dirty, so dirtiness is not the key, the
+// mapping's perms are. Every field read is required: one missing fails the session by name. Printed
+// beside it, deciding nothing: the
+// resident size at the end (`rss_end_mb`) and its file and shared pages (`file_end_mb`, RssFile
+// and RssShmem of `status`). The peak is the ledger's lifetime maximum and `VmHWM`, the resident
+// size's high-water mark, which the kernel keeps for no part of it alone: on Linux it carries the
+// file pages, so a line says the filesystem the binary is on (`placement`, `stat -f`'s type) and
+// a peak's row names the placement it was recorded at (judge.py). A line names the metric its
+// memory is in (`metric`), which its budget's row has to name, and its peak's (`peak_metric`). Beside it
 // the session's own account (`stats`) every `WATCH_MEMORY_STATS_EVERY` edits (default 10, 0 for
 // a binary without the command). Prints one line of name and value pairs per process; exits
 // non-zero when the session fails to answer or a build answers otherwise than its edit has to
@@ -380,7 +389,7 @@ class Server {
   }
   processes() {
     const children = spawnSync("pgrep", ["-P", String(this.child.pid)], { encoding: "utf-8" }).stdout.split("\n").filter(Boolean)
-    return [{ name, pid: this.child.pid, metric: SERVER_RETAINED }, ...children.map((pid) => ({ name: `${name}-child`, pid: Number(pid), metric: RETAINED }))]
+    return [{ name, pid: this.child.pid, metric: RETAINED }, ...children.map((pid) => ({ name: `${name}-child`, pid: Number(pid), metric: RETAINED }))]
   }
   stop() {
     if (this.stopping) return
@@ -413,12 +422,18 @@ class Server {
 }
 
 // What `peak` is on this platform: the kernel's lifetime maximum of the footprint, or the
-// resident size's high-water mark.
+// resident size's high-water mark, the binary's file pages included.
 const PEAK_METRIC = process.platform === "darwin" ? "phys_footprint_peak" : "VmHWM"
-// What a process's memory is: the footprint, or the resident size plus swap; the language
-// server's own process, the footprint, or its anonymous memory plus swap.
-const RETAINED = process.platform === "darwin" ? "phys_footprint" : "Rss+Swap"
-const SERVER_RETAINED = process.platform === "darwin" ? "phys_footprint" : "Anonymous+Swap"
+// What a process's memory is: the footprint, or the mappings' memory the header names.
+const RETAINED = process.platform === "darwin" ? "phys_footprint" : "Anonymous+SharedWritable+Swap"
+// The filesystem the binary is on, one word (`stat -f -c %T`, its last newlines dropped and every
+// other white space character made `_`; `unread` where stat answers nothing), on Linux, whose
+// high-water mark counts the binary's pages; tests/watch-memory.sh's `fs_of` spells it the same.
+function placementOf(path) {
+  const r = spawnSync("stat", ["-f", "-c", "%T", path], { encoding: "utf-8" })
+  return (r.status === 0 && r.stdout.replace(/\n+$/, "").replace(/\s/g, "_")) || "unread"
+}
+const PLACEMENT = process.platform === "linux" ? ` placement ${placementOf(teq)}` : ""
 
 // The workers' log checked against the session's full builds once the session has ended: what
 // the line adds, or a failure. A line is `<pid> <parent's pid> <k> <how>` for a process's k-th
@@ -468,8 +483,8 @@ function workersJoined(session, fullBuilds) {
   return ` workers ${wanted} joined ${builds.length}`
 }
 
-// A process's memory in a metric and its peak so far, in KB.
-function memory(pid, metric = RETAINED) {
+// A process's memory in a metric, its peak so far and, on Linux, its file and shared pages, in KB.
+function memory(pid, metric) {
   if (process.platform === "darwin") {
     const json = join(scratch, "footprint.json")
     spawnSync("footprint", ["-f", "bytes", "-j", json, String(pid)], { encoding: "utf-8" })
@@ -479,18 +494,42 @@ function memory(pid, metric = RETAINED) {
     } catch {
       fail(`process ${pid} of the session is gone`)
     }
+    for (const key of ["phys_footprint", "phys_footprint_peak"])
+      if (typeof ledger?.[key] !== "number") fail(`process ${pid}'s footprint holds no ${key}: its memory cannot be measured`)
     return { kb: ledger.phys_footprint / 1024, peak: ledger.phys_footprint_peak / 1024 }
   }
-  const field = (text, key) => Number(new RegExp(`^${key}:\\s+(\\d+) kB`, "m").exec(text)?.[1] ?? 0)
-  let rollup, status
+  // Linux, RETAINED, per mapping of /proc/<pid>/smaps: a mapping shared and writable (perms rw-s: shared anonymous
+  // memory, a file written through a shared mapping) counts its resident pages, every other mapping its anonymous
+  // pages, and every mapping its swap. The binary's own code, mapped from its file and never written, counts nothing
+  // wherever the binary lies: from tmpfs its text reads as dirty (16 MB Private_Dirty, 2 Dec), so dirtiness is no key.
+  // Every field is required: a mapping or a status without one fails the session by name, never reads as zero, and
+  // so does a smaps of no mapping.
+  if (metric !== RETAINED) fail(`process ${pid}'s memory asked in ${metric}, which the driver does not measure (${RETAINED})`)
+  let smaps, status
   try {
-    rollup = readFileSync(`/proc/${pid}/smaps_rollup`, "utf-8")
+    smaps = readFileSync(`/proc/${pid}/smaps`, "utf-8")
     status = readFileSync(`/proc/${pid}/status`, "utf-8")
   } catch {
     fail(`process ${pid} of the session is gone`)
   }
-  const resident = metric === "Anonymous+Swap" ? field(rollup, "Anonymous") : field(rollup, "Rss")
-  return { kb: resident + field(rollup, "Swap"), peak: field(status, "VmHWM") }
+  const field = (text, key, where) => {
+    const found = new RegExp(`^${key}:\\s+(\\d+) kB`, "m").exec(text)
+    if (!found) fail(`process ${pid}'s ${where} holds no ${key}: its memory in ${RETAINED} cannot be measured`)
+    return Number(found[1])
+  }
+  let kb = 0
+  let mappings = 0
+  for (const block of smaps.split(/^(?=[0-9a-f]+-[0-9a-f]+ )/m)) {
+    const head = /^([0-9a-f]+-[0-9a-f]+) (\S+)/.exec(block)
+    if (!head) continue
+    mappings++
+    const where = `/proc/${pid}/smaps, at ${head[1]} (${head[2]}),`
+    const sharedWritable = head[2][1] === "w" && head[2][3] === "s"
+    kb += field(block, sharedWritable ? "Rss" : "Anonymous", where) + field(block, "Swap", where)
+  }
+  if (mappings === 0) fail(`process ${pid}'s /proc/${pid}/smaps holds no mapping: its memory in ${RETAINED} cannot be measured`)
+  const at = `/proc/${pid}/status`
+  return { kb, peak: field(status, "VmHWM", at), file: field(status, "RssFile", at) + field(status, "RssShmem", at) }
 }
 
 function residentKb(pid) {
@@ -516,12 +555,12 @@ const session = watchArgs[0] === "lsp" ? new Server() : new Watch()
 try {
   const first = await session.first()
   if (!first.ok) fail(`the first build failed: ${JSON.stringify(first.errors ?? first).slice(0, 300)}`)
-  const processes = session.processes().map((p) => ({ ...p, first: memory(p.pid, p.metric).kb, samples: [], peak: 0 }))
+  const processes = session.processes().map((p) => ({ ...p, first: memory(p.pid, p.metric).kb, samples: [], peak: 0, file: 0 }))
   if (WORKLOAD === "peak") {
     const mb = (kb) => (kb / 1024).toFixed(1)
     const out = processes.map((p) => {
-      const sample = memory(p.pid)
-      return `${p.name} workload peak edits 0 metric ${PEAK_METRIC} memory_first_mb ${mb(sample.kb)} peak_mb ${mb(sample.peak)} first_build_ms ${(first.ms?.total ?? 0).toFixed(1)}`
+      const sample = memory(p.pid, p.metric)
+      return `${p.name} workload peak edits 0 metric ${PEAK_METRIC} memory_first_mb ${mb(sample.kb)} memory_metric ${p.metric} peak_mb ${mb(sample.peak)}${PLACEMENT} first_build_ms ${(first.ms?.total ?? 0).toFixed(1)}`
     })
     await session.stopAndWait()
     const joined = workersJoined(session, 1)
@@ -551,8 +590,10 @@ try {
     held = account ?? held
     for (const p of processes) {
       const sample = memory(p.pid, p.metric)
-      // The kernel keeps no high-water mark of the anonymous memory: the samples' largest.
-      p.peak = p.metric === "Anonymous+Swap" ? Math.max(p.peak, p.first, sample.kb) : sample.peak
+      // The kernel's high-water mark, of the resident size on Linux: it keeps none of the anonymous memory alone, and
+      // the samples' largest would be no peak.
+      p.peak = sample.peak
+      p.file = sample.file
       p.samples.push([i, sample.kb, p === processes[0] ? account : undefined])
     }
   }
@@ -588,8 +629,8 @@ try {
     const account = p === processes[0] ? ` reserved_mb ${mb(allocator.reserved / 1024)} live_mb ${mb(allocator.live / 1024)} large_mb ${mb(allocator.large / 1024)}` : ""
     out.push(
       `${p.name} workload ${WORKLOAD} metric ${p.metric} edits ${edits} incremental ${incremental} full ${edits - incremental} failed ${failed} queries ${queries} ` +
-        `memory_first_mb ${mb(p.first)} memory_warm_mb ${mb(warm[0][1])}${hundredth} memory_end_mb ${mb(p.samples.at(-1)[1])} peak_mb ${mb(p.peak)} ` +
-        `growth_kb_per_edit ${slope(warm).toFixed(1)}${account}${p === processes[0] ? pages : ""} rss_end_mb ${mb(residentKb(p.pid))} ` +
+        `memory_first_mb ${mb(p.first)} memory_warm_mb ${mb(warm[0][1])}${hundredth} memory_end_mb ${mb(p.samples.at(-1)[1])} peak_mb ${mb(p.peak)} peak_metric ${PEAK_METRIC} ` +
+        `growth_kb_per_edit ${slope(warm).toFixed(1)}${account}${p === processes[0] ? pages : ""} rss_end_mb ${mb(residentKb(p.pid))}${PLACEMENT ? ` file_end_mb ${mb(p.file)}${PLACEMENT}` : ""} ` +
         `first_build_ms ${(first.ms?.total ?? 0).toFixed(1)} build_ms_median ${median(times).toFixed(1)} build_ms_max ${Math.max(...times).toFixed(1)}`,
     )
   }

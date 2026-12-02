@@ -47,9 +47,20 @@
 # `VmHWM`), their rows Linux's alone (`only`), `@8` and `@16` held as ratios of `@1`.
 # Selecting a ratio row runs its baseline too.
 #
-# The memory is the physical footprint on macOS and the resident size plus swap on Linux, where the
-# language server's own process is measured by its anonymous memory plus swap, its other pages
-# being the binary's (the driver's header). A budget holds two numbers per session and platform
+# The memory is the physical footprint on macOS and, on Linux, every mapping's anonymous pages, a
+# shared writable mapping's resident pages and the swap of all (Anonymous+SharedWritable+Swap), every
+# process's: the rest of a process's resident size is the binary's own file pages, which follow
+# the filesystem the binary is on and not the revision (the driver's header; the resident size and
+# those pages are printed beside it). A peak on Linux, the resident size's high-water mark, carries
+# them: a peak's row names the filesystem it was recorded at (`placement`), a ratio row its
+# baseline's, and a peak session whose binary is on another kind fails before it starts, naming
+# both, while the other sessions run (judge.py's `accepts`, by PLACEMENT, the binary's
+# filesystem read here). The two-placements plant (`placements`, below) holds the metric to that:
+# one binary copied fresh to a tmpfs and to a filesystem of another kind, a resident check over
+# forty body edits run from each in turn, twice, whose larger memory at the end of each has to
+# agree within judge.py's PLACEMENT_BOUND_MB, run again once after the load falls where it does
+# not; skipped by name where the machine has no such two places, and on macOS,
+# whose footprint counts no clean file page. A budget holds two numbers per session and platform
 # in the metric its row names: the growth per edit (least squares over the samples once the
 # session is warm) and the memory at the end. A session fails when its memory at the end is more
 # than TOLERANCE percent (default 15) over its budget, when its growth is more than GROWTH_SLACK KB
@@ -68,7 +79,11 @@
 # to the run's numbers where they are larger, which the rows at 2, 8 and 16 workers took from
 # eight runs: a parallel full build's footprint moves with its workers' mappings, and their growth
 # over twenty edits spread from 0.5 to 6.9 MB per edit with the live heap flat (a worker's heap left
-# behind each build was 8 MB per worker, 64 MB per edit at eight). WATCH_MEMORY_EDITS sets the edits per session (default 40; 3000 is the long run; a session
+# behind each build was 8 MB per worker, 64 MB per edit at eight). RECORD=max raises only inside
+# one recording: a RECORD=1 run leaves a mark, out/watch-memory-recording (the platform, the
+# binary's placement and version, the sessions it ran), a judging run removes it, and a RECORD=max
+# of any session the mark's RECORD=1 did not run, by another binary, at another placement or with
+# no mark, records nothing and starts no session (judge.py's `recording`). WATCH_MEMORY_EDITS sets the edits per session (default 40; 3000 is the long run; a session
 # of full builds runs half of them). A session is judged by its own count
 # (tests/watch-memory/judge.py): at the count its budget was recorded at its memory at the end
 # is held to the budget; at 200 edits and more to the memory after its hundredth edit, which
@@ -96,7 +111,61 @@ jobs=${WATCH_MEMORY_JOBS:-4}
 budgets=tests/watch-memory/budgets.txt
 platform=$(uname -s)-$(uname -m)
 work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
+# The plant's copies of the binary, outside the work directory (`placements`).
+place_dirs=()
+trap 'rm -rf "$work" "${place_dirs[@]}"' EXIT
+# The filesystem a path is on, one word (`stat -f -c %T`, its last newlines dropped and every other white space
+# character made `_`; `unread` where stat answers nothing), as the driver spells a binary's `placement`.
+fs_of() {
+  local t
+  t=$(stat -f -c %T "$1" 2> /dev/null)
+  t=${t//[[:space:]]/_}
+  echo "${t:-unread}"
+}
+placement=""
+[ "$(uname -s)" = Linux ] && placement=$(fs_of "$TEQ")
+version=$("$TEQ" --version)
+# A recording's mark (judge.py's `recording`): left by RECORD=1, read by RECORD=max, removed by a judging run as the
+# run starts, before anything else, whatever its own end.
+mark=$PWD/out/watch-memory-recording
+[ -n "$WATCH_MEMORY_RECORD" ] || rm -f "$mark"
+# One run of the suite at a time on the machine, from its start: a second run, of another gate or by hand, waits
+# for the first to end (an exclusive lock on WATCH_MEMORY_LOCK, by default /tmp/teq-watch-memory.lock, which the
+# sessions do not inherit), at most WATCH_MEMORY_LOCK_SECONDS (default 900), and then a judging run runs beside it and
+# says so, while a recording (RECORD=1 or max) records nothing: a recording runs alone.
+lock=${WATCH_MEMORY_LOCK:-/tmp/teq-watch-memory.lock}
+if exec 9>> "$lock"; then
+  python3 -c '
+import fcntl, sys, time
+end = time.time() + float(sys.argv[1])
+while True:
+    try:
+        fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        sys.exit(0)
+    except BlockingIOError:
+        if time.time() > end:
+            sys.exit(1)
+        time.sleep(1)' "${WATCH_MEMORY_LOCK_SECONDS:-900}" ||
+    if [ -n "$WATCH_MEMORY_RECORD" ]; then
+      echo "watch-memory: nothing recorded: another run of the suite held $lock for ${WATCH_MEMORY_LOCK_SECONDS:-900} s, and a recording runs alone"
+      exit 1
+    else
+      echo "watch-memory: another run of the suite held $lock for ${WATCH_MEMORY_LOCK_SECONDS:-900} s; running beside it"
+    fi
+else
+  if [ -n "$WATCH_MEMORY_RECORD" ]; then
+    echo "watch-memory: nothing recorded: no lock at $lock, and a recording runs alone"
+    exit 1
+  fi
+  echo "watch-memory: no lock at $lock; running beside any other run of the suite"
+fi
+# RECORD=max raises only inside a recording: its mark is read under the lock, which this run holds to its end, so a
+# judging run that removed it while this one waited leaves nothing to raise; the sessions it names are held to the
+# mark's again once chosen.
+if [ "$WATCH_MEMORY_RECORD" = max ] && ! why=$(PLATFORM=$platform PLACEMENT=$placement TEQ_VERSION=$version python3 tests/watch-memory/judge.py recording raise "$mark"); then
+  echo "watch-memory: nothing recorded, RECORD=max raises only inside one recording begun by RECORD=1 ($mark): $why"
+  exit 1
+fi
 
 timeout 60 python3 bench/gen.py "$work/core" 51 22 > /dev/null || { echo "FAIL the core corpus"; exit 1; }
 cp=""
@@ -110,7 +179,7 @@ if [ "$cp" != missing ]; then
   timeout 120 python3 bench/app/gen.py "$work/app" > /dev/null || { echo "FAIL the application corpus"; exit 1; }
 fi
 
-export BUDGETS=$budgets PLATFORM=$platform RECORD=$WATCH_MEMORY_RECORD TOLERANCE=${TOLERANCE:-15} GROWTH_SLACK=${GROWTH_SLACK:-1500} FACTOR=${WATCH_MEMORY_FACTOR:-1.5}
+export BUDGETS=$budgets PLATFORM=$platform PLACEMENT=$placement RECORD=$WATCH_MEMORY_RECORD TOLERANCE=${TOLERANCE:-15} GROWTH_SLACK=${GROWTH_SLACK:-1500} FACTOR=${WATCH_MEMORY_FACTOR:-1.5}
 pass=0
 fail=0
 # The judge first: whether it fails what it has to.
@@ -213,6 +282,7 @@ seconds_of() {
   echo $bound
 }
 chosen=()
+refused=0
 for line in "${sessions[@]}"; do
   set -- $line
   if [ -n "$only" ] && [[ " $only " != *" $1 "* ]]; then continue; fi
@@ -225,6 +295,13 @@ for line in "${sessions[@]}"; do
       echo "skipped (a budget of one platform): $why"
       continue
       ;;
+    3)
+      # A peak whose binary is on another filesystem than its row's: it fails here, naming both, and the other
+      # sessions run.
+      echo "FAIL $why"
+      refused=$((refused + 1))
+      continue
+      ;;
     *)
       echo "FAIL $why"
       fail=$((fail + 1))
@@ -234,31 +311,19 @@ for line in "${sessions[@]}"; do
   chosen+=("$line")
 done
 if [ $fail -gt 0 ]; then
-  echo "$pass passed, $fail failed (no session started)"
+  echo "$pass passed, $((fail + refused)) failed (no session started)"
+  exit 1
+fi
+fail=$refused
+chosen_names=()
+for line in "${chosen[@]}"; do
+  chosen_names+=("${line%% *}")
+done
+if [ "$WATCH_MEMORY_RECORD" = max ] && ! why=$(TEQ_VERSION=$version python3 tests/watch-memory/judge.py recording raise "$mark" "${chosen_names[@]}"); then
+  echo "watch-memory: nothing recorded, RECORD=max raises only inside one recording begun by RECORD=1 ($mark): $why"
   exit 1
 fi
 
-# One run of the suite at a time on the machine: a second run, of another gate or by hand, waits for the
-# first to end (an exclusive lock on WATCH_MEMORY_LOCK, by default /tmp/teq-watch-memory.lock, which the
-# sessions do not inherit), at most WATCH_MEMORY_LOCK_SECONDS (default 900), and then runs beside it and
-# says so.
-lock=${WATCH_MEMORY_LOCK:-/tmp/teq-watch-memory.lock}
-if exec 9>> "$lock"; then
-  python3 -c '
-import fcntl, sys, time
-end = time.time() + float(sys.argv[1])
-while True:
-    try:
-        fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        sys.exit(0)
-    except BlockingIOError:
-        if time.time() > end:
-            sys.exit(1)
-        time.sleep(1)' "${WATCH_MEMORY_LOCK_SECONDS:-900}" ||
-    echo "watch-memory: another run of the suite held $lock for ${WATCH_MEMORY_LOCK_SECONDS:-900} s; running beside it"
-else
-  echo "watch-memory: no lock at $lock; running beside any other run of the suite"
-fi
 
 # start <session> <directory>: the session started in the background, on a copy of its corpus under the
 # directory, its line and its errors there.
@@ -288,11 +353,13 @@ start() {
   count=$(edits_of "$workload")
   if [ "$workload" = fixpeak ]; then
     # A one-shot process, which the driver (resident sessions alone) does not run: its peak resident size, the child's
-    # `ru_maxrss` (the kernel's `VmHWM` on Linux, in KB), written as the driver writes a peak session's line.
+    # `ru_maxrss` (the kernel's `VmHWM` on Linux, in KB, the binary's file pages included), written as the driver
+    # writes a peak session's line, with the binary's filesystem (`placement`).
     printf '%s\n' "$fix_conf" > "$dir/fix.conf"
-    env -u TEQ_THREADS -u TEQ_SESSION_WORKERS -u TEQ_FORK TEQ_NO_CACHE=1 timeout 600 python3 - "$name" "$TEQ" "$dir/fix.conf" "${args[@]}" > "$dir/line" 2> "$dir/err" 9>&- <<'EOF' &
+    env -u TEQ_THREADS -u TEQ_SESSION_WORKERS -u TEQ_FORK TEQ_NO_CACHE=1 timeout 600 python3 - "$name" "$TEQ" "$placement" "$dir/fix.conf" "${args[@]}" > "$dir/line" 2> "$dir/err" 9>&- <<'EOF' &
 import resource, subprocess, sys, time
-name, teq, conf, args = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4:]
+name, teq, placement, conf, args = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5:]
+placed = f" placement {placement}" if placement else ""
 start = time.time()
 r = subprocess.run([teq, "compiler", "fix", *args, "--config", conf, "--check"], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 ms = (time.time() - start) * 1000
@@ -300,7 +367,7 @@ if r.returncode not in (0, 1):
     sys.stderr.write(r.stderr.decode(errors="replace")[-2000:])
     sys.exit(1)
 peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024
-print(f"{name} workload peak edits 0 metric VmHWM memory_first_mb {peak:.1f} peak_mb {peak:.1f} first_build_ms {ms:.1f}")
+print(f"{name} workload peak edits 0 metric VmHWM memory_first_mb {peak:.1f} memory_metric VmHWM peak_mb {peak:.1f}{placed} first_build_ms {ms:.1f}")
 EOF
     return
   fi
@@ -376,5 +443,104 @@ if [ -z "$WATCH_MEMORY_RECORD" ]; then
     fi
   done
 fi
+# The two-placements plant (judge.py placements): one binary copied fresh to a tmpfs and to a filesystem of another
+# kind (the worktree's out/, or the user's cache directory), a resident check over the core corpus's forty body edits
+# run from each in turn, twice (A B A B), once the suite's sessions and their runs again have ended. Each placement's
+# larger end agrees with the other's within the judge's bound; their resident size, which counts the binary's own
+# pages, ended 10.1 to 13.7 MB apart on a zfs (1 Dec, 22 pairs). A session's end dips under load, so a plant that fails
+# runs again once, as a session past its budget does: after the load falls (quiet), judged by that run.
+placements() {
+  local tmpfs="" disk="" d f round
+  for d in /dev/shm /tmp ${TMPDIR:+"$TMPDIR"}; do
+    if [ -d "$d" ] && [ -w "$d" ] && [ "$(fs_of "$d")" = tmpfs ]; then tmpfs=$d; break; fi
+  done
+  for d in "$PWD/out" "${XDG_CACHE_HOME:-$HOME/.cache}"; do
+    mkdir -p "$d" 2> /dev/null
+    f=$(fs_of "$d")
+    if [ -d "$d" ] && [ -w "$d" ] && [ "$f" != tmpfs ] && [ "$f" != unread ]; then disk=$d; break; fi
+  done
+  if [ -z "$tmpfs" ] || [ -z "$disk" ]; then
+    echo "skipped (no two placements here): the two-placements plant, a tmpfs ${tmpfs:-not found} and a filesystem of another kind ${disk:-not found}"
+    return 0
+  fi
+  place_dirs=()
+  for d in "$tmpfs" "$disk"; do
+    d=$(mktemp -d "$d/teq-placement.XXXXXX") || return 1
+    place_dirs+=("$d")
+    cp "$TEQ" "$d/teq" || return 1
+  done
+  : > "$work/placements"
+  for round in 1 2; do
+    for d in "${place_dirs[@]}"; do
+      rm -rf "${work:?}/placement-src"
+      cp -R "$work/core" "$work/placement-src"
+      env -u TEQ_THREADS -u TEQ_SESSION_WORKERS -u TEQ_SESSION_THREADS -u TEQ_FORK -u TEQ_SESSION_WORKERS_LOG -u WATCH_MEMORY_WORKERS TEQ_SESSION_WORKERS=1 WATCH_MEMORY_WORKLOAD=body TEQ_NO_CACHE=1 \
+        timeout 300 node tests/watch-memory/driver.mjs "placement-$(fs_of "$d")" "$d/teq" 40 "$work/placement-src" -- --check "$work/placement-src" >> "$work/placements" 2> "$work/placements.err" 9>&- ||
+        { echo "FAIL the two-placements plant's session from $d: $(tail -2 "$work/placements.err" | tr '\n' ' ')"; return 1; }
+    done
+  done
+  rm -rf "${place_dirs[@]}"
+  place_dirs=()
+  python3 tests/watch-memory/judge.py placements "$work/placements"
+}
+if [ "$(uname -s)" = Linux ]; then
+  placements > "$work/placements.out" 2>&1
+  code=$?
+  cat "$work/placements.out"
+  if [ $code != 0 ] && ! grep -q '^FAIL the two-placements plant.s session' "$work/placements.out"; then
+    echo "watch-memory: the two-placements plant runs again $(quiet)"
+    placements > "$work/placements.out" 2>&1
+    code=$?
+    cat "$work/placements.out"
+  fi
+  if [ $code != 0 ]; then
+    fail=$((fail + 1))
+  elif ! grep -q '^skipped' "$work/placements.out"; then
+    pass=$((pass + 1))
+  fi
+else
+  echo "skipped (another system's): the two-placements plant is Linux's, whose resident size counts the binary's own file pages"
+fi
+# The measurement's own plants (Linux, the driver's smaps). A session that keeps 5 MB per build in each of two shared
+# kinds, anonymous memory and a file written through its mapping (tests/watch-memory/allocating.py, which runs teq
+# as its child), is seen growing by both, 10240 KB per edit, at least 9000 read; and with the Anonymous field missing
+# from every smaps it reads (tests/watch-memory/without-field.mjs) the driver fails, naming the field, never measuring
+# a zero.
+measured() {
+  local o=$work/measured grown
+  mkdir -p "$o"
+  printf 'object Main {\n  def main(args: Array[String]): Unit = println("hello")\n}\n' > "$o/Main.scala"
+  ALLOCATING_TEQ=$TEQ ALLOCATING_KIND="shared file" ALLOCATING_MB=5 WATCH_MEMORY_WORKLOAD=body WATCH_MEMORY_STATS_EVERY=0 \
+    timeout 120 node tests/watch-memory/driver.mjs check-body "$PWD/tests/watch-memory/allocating.py" 8 "$o/Main.scala" -- --check "$o/Main.scala" > "$o/grown.line" 2> "$o/grown.err" 9>&-
+  grown=$(sed -n 's/.* growth_kb_per_edit \([0-9.]*\) .*/\1/p' "$o/grown.line")
+  if [ -n "$grown" ] && python3 -c 'import sys; sys.exit(0 if float(sys.argv[1]) >= 9000 else 1)' "$grown"; then
+    echo "the measurement's plant: 10 MB kept per build in shared memory and a shared file's pages read as $grown KB per edit"
+  else
+    echo "FAIL the measurement's plant: 10 MB kept per build in shared memory and a shared file's pages read as ${grown:-no growth} KB per edit: $(tail -2 "$o/grown.err" | tr '\n' ' ')"
+    return 1
+  fi
+  NODE_OPTIONS="--import=$PWD/tests/watch-memory/without-field.mjs" ALLOCATING_TEQ=$TEQ ALLOCATING_KIND=private ALLOCATING_MB=5 WATCH_MEMORY_WORKLOAD=body WATCH_MEMORY_STATS_EVERY=0 \
+    timeout 120 node tests/watch-memory/driver.mjs check-body "$PWD/tests/watch-memory/allocating.py" 8 "$o/Main.scala" -- --check "$o/Main.scala" > "$o/missing.line" 2> "$o/missing.err" 9>&-
+  if [ $? != 0 ] && grep -q "holds no Anonymous: its memory in .* cannot be measured" "$o/missing.err" && [ ! -s "$o/missing.line" ]; then
+    echo "the measurement's plant: a smaps without its Anonymous field fails the session by name"
+  else
+    echo "FAIL the measurement's plant: a smaps without its Anonymous field: $(cat "$o/missing.line") $(tail -2 "$o/missing.err" | tr '\n' ' ')"
+    return 1
+  fi
+}
+if [ "$(uname -s)" = Linux ]; then
+  if measured; then pass=$((pass + 1)); else fail=$((fail + 1)); fi
+else
+  echo "skipped (another system's): the measurement's plant reads Linux's smaps"
+fi
 [ -n "$WATCH_MEMORY_KEEP" ] && cp "$work/lines" "$WATCH_MEMORY_KEEP"
-FAILED=$fail PASSED=$pass TEQ_VERSION=$("$TEQ" --version) python3 tests/watch-memory/judge.py lines "$work/lines"
+FAILED=$fail PASSED=$pass TEQ_VERSION=$version python3 tests/watch-memory/judge.py lines "$work/lines"
+code=$?
+if [ -z "$WATCH_MEMORY_RECORD" ]; then
+  rm -f "$mark"
+elif [ "$WATCH_MEMORY_RECORD" != max ] && [ $code = 0 ]; then
+  mkdir -p "$(dirname "$mark")"
+  TEQ_VERSION=$version python3 tests/watch-memory/judge.py recording begin "$mark" "${chosen_names[@]}" || code=1
+  echo "watch-memory: a recording begun, RECORD=max may raise these sessions until a judging run ($mark)"
+fi
+exit $code

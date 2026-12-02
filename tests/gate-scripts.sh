@@ -596,6 +596,63 @@ for row in "|0|1 documents" "NO_RECORD=1|1|wrote no record" "|0|1 documents" "SK
 done
 check "appfix: the check teq fix --check alone, a failing check, coverage or fixture failing the line, no record or an empty one failing it, the copy removed, the checkout untouched" "$work/appfix.log" \
   eval '! grep -q ": exit " "$work/appfix.log"'
+# watch-memory's recording (tests/watch-memory.sh). A judging run ends a recording as it starts, whatever its own end;
+# a RECORD=max reads its mark under the suite's lock, so that a mark a judging run removed while it waited leaves
+# nothing to raise; a recording that cannot take the lock records nothing. On a copy of the suite's scripts in a
+# directory of its own (its out/ holds the mark, the lock is a file there), a mark planted as RECORD=1 leaves it,
+# for the binary's platform, placement and version. The copies lack the corpora's generator, so a run that goes on
+# past these steps fails there, never reaching a session.
+wm=$work/wm
+mkdir -p "$wm/tests/support" "$wm/out" && cp tests/watch-memory.sh "$wm/tests/" && cp -R tests/watch-memory "$wm/tests/" &&
+  cp tests/support/jars.sh "$wm/tests/support/"
+wm_place=
+if [ "$(uname -s)" = Linux ]; then wm_place=$(stat -f -c %T "$TEQ" 2> /dev/null); wm_place=${wm_place//[[:space:]]/_}; wm_place=${wm_place:-unread}; fi
+wm_mark() { PLATFORM=$(uname -s)-$(uname -m) PLACEMENT=$wm_place TEQ_VERSION=$("$TEQ" --version) python3 tests/watch-memory/judge.py recording begin "$wm/out/watch-memory-recording" peak-core@1; }
+: > "$work/wm-recording.log"
+# a judging run, which fails at its corpora: the mark is gone all the same
+wm_mark
+WATCH_MEMORY_RECORD= WATCH_MEMORY_LOCK=$wm/lock WATCH_MEMORY_ONLY=peak-core@1 timeout 60 bash "$wm/tests/watch-memory.sh" > "$wm/judging.log" 2>&1
+code=$?
+[ $code != 0 ] && [ ! -e "$wm/out/watch-memory-recording" ] || echo "a judging run that failed (exit $code) left the mark: $(tail -2 "$wm/judging.log" | tr '\n' ' ')" >> "$work/wm-recording.log"
+# RECORD=max waiting on the lock while a judging run removes the mark: a stand-in holds the lock until told
+wm_mark
+rm -f "$wm/held" "$wm/release"
+python3 -c 'import fcntl, os, sys, time
+f = open(sys.argv[1], "a"); fcntl.flock(f, fcntl.LOCK_EX); open(sys.argv[2], "w").close()
+end = time.time() + 60
+while not os.path.exists(sys.argv[3]) and time.time() < end: time.sleep(0.05)' "$wm/lock" "$wm/held" "$wm/release" &
+holder=$!
+for _ in $(seq 200); do [ -e "$wm/held" ] && break; sleep 0.05; done
+WATCH_MEMORY_RECORD=max WATCH_MEMORY_LOCK=$wm/lock WATCH_MEMORY_LOCK_SECONDS=60 WATCH_MEMORY_ONLY=peak-core@1 timeout 90 bash "$wm/tests/watch-memory.sh" > "$wm/max.log" 2>&1 &
+max=$!
+# its wait on the lock: the suite's own waiter, a child of the suite's shell (timeout's child)
+wm_waiting() { local sh; for sh in $(pgrep -P "$max"); do pgrep -P "$sh" -f 'fcntl.flock' > /dev/null && return 0; done; return 1; }
+for _ in $(seq 400); do wm_waiting && break; kill -0 "$max" 2> /dev/null || break; sleep 0.05; done
+waited=$(wm_waiting && echo yes || echo no)
+rm -f "$wm/out/watch-memory-recording"
+touch "$wm/release"
+wait "$max"
+code=$?
+wait "$holder"
+[ "$waited" = yes ] && [ $code = 1 ] && grep -q "^watch-memory: nothing recorded, RECORD=max raises only inside one recording begun by RECORD=1 .*no RECORD=1 began" "$wm/max.log" ||
+  echo "RECORD=max past a mark removed while it waited (waited on the lock: $waited, exit $code): $(tail -2 "$wm/max.log" | tr '\n' ' ')" >> "$work/wm-recording.log"
+# a recording that cannot take the lock: nothing recorded
+wm_mark
+rm -f "$wm/held" "$wm/release"
+python3 -c 'import fcntl, os, sys, time
+f = open(sys.argv[1], "a"); fcntl.flock(f, fcntl.LOCK_EX); open(sys.argv[2], "w").close()
+end = time.time() + 60
+while not os.path.exists(sys.argv[3]) and time.time() < end: time.sleep(0.05)' "$wm/lock" "$wm/held" "$wm/release" &
+holder=$!
+for _ in $(seq 200); do [ -e "$wm/held" ] && break; sleep 0.05; done
+WATCH_MEMORY_RECORD=max WATCH_MEMORY_LOCK=$wm/lock WATCH_MEMORY_LOCK_SECONDS=2 WATCH_MEMORY_ONLY=peak-core@1 timeout 60 bash "$wm/tests/watch-memory.sh" > "$wm/locked.log" 2>&1
+code=$?
+touch "$wm/release"
+wait "$holder"
+[ $code = 1 ] && grep -q "^watch-memory: nothing recorded: another run of the suite held $wm/lock for 2 s, and a recording runs alone" "$wm/locked.log" ||
+  echo "a recording that could not take the lock (exit $code): $(tail -2 "$wm/locked.log" | tr '\n' ' ')" >> "$work/wm-recording.log"
+check "watch-memory: a judging run ends a recording whatever its end, RECORD=max reads the mark under the lock, a recording without the lock records nothing" "$work/wm-recording.log" \
+  eval '[ ! -s "$work/wm-recording.log" ]'
 
 fi
 if piece_has pieces-lists; then
