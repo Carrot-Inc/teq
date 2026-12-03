@@ -190,6 +190,8 @@ java_enum_thread_state_typed	output
 java_enum_time_unit_declaring	compile
 java_enum_time_unit_direct	output
 java_enum_time_unit_typed	output
+java_list_iterator_next	compile
+java_list_of_list_miss	compile
 java_varargs_spread_unimported	compile
 jdk_abstract_members_jvm	compile
 jdk_enum_stable_values	compile

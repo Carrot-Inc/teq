@@ -1633,6 +1633,7 @@ inline_constant_readers	pass	-
 inline_constant_readers_held	pass	-	
 inline_context_arg_anon_inner_parent	pass	-	
 inline_context_arg_anon_inner_parent_bare	pass	-	
+inline_copy_p2_control	fail	-	error: type P not found
 inline_copy_private_defaults	pass	-	
 inline_ctor_closures	pass	-	
 inline_ctor_expansion_classes	pass	-	
@@ -1961,6 +1962,8 @@ java_identity_map_entry_set	pass	-
 java_interface_abstract	pass	-	
 java_io_streams	fail	-	RangeError: Maximum call stack size exceeded
 java_layer_interface_implemented	pass	-	
+java_list_iterator_next	fail	-	error: not supported on JavaScript: method listIterator of java.util.ArrayList (a Java definition without an implementation in the std's pla
+java_list_of_list_miss	fail	-	error: not supported on JavaScript: method lastIndexOf of java.util.List (a Java definition without an implementation in the std's platform
 java_map_compute	pass	-	
 java_math	pass	-	
 java_member_class_depth	fail	-	error: cannot resolve import: nest not found
@@ -2335,6 +2338,7 @@ macro_by_name_views	fail	-	output differs
 macro_byte_buffer	pass	-	
 macro_cast_char	pass	-	
 macro_char_buffer	pass	-	
+macro_charset_name	pass	-	
 macro_closure_over_method	pass	-	
 macro_closure_receiver_once	pass	-	
 macro_constant_tags	pass	-	
@@ -2457,6 +2461,7 @@ macro_sys_props	pass	-
 macro_system_zone	pass	-	
 macro_target_name_alias	pass	-	
 macro_target_name_dispatch	pass	-	
+macro_time_zone	pass	-	
 macro_top_object_owner	pass	-	
 macro_tree_map_enum_case	pass	-	
 macro_treemap_clauses	pass	-	

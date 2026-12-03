@@ -1940,6 +1940,8 @@ cases/java_identity_map_entry_set	pass	-
 cases/java_interface_abstract	pass	-	
 cases/java_io_streams	pass	-	
 cases/java_layer_interface_implemented	pass	-	
+cases/java_list_iterator_next	pass	-	
+cases/java_list_of_list_miss	pass	-	
 cases/java_map_compute	pass	-	
 cases/java_math	pass	-	
 cases/java_nested_and_defaults	pass	-	
@@ -2334,6 +2336,7 @@ cases/macro_by_name_views	pass	-
 cases/macro_byte_buffer	pass	-	
 cases/macro_cast_char	pass	-	
 cases/macro_char_buffer	pass	-	
+cases/macro_charset_name	pass	-	
 cases/macro_closure_over_method	pass	-	
 cases/macro_closure_receiver_once	pass	-	
 cases/macro_constant_tags	pass	-	
@@ -2447,6 +2450,7 @@ cases/macro_sys_props	pass	-
 cases/macro_system_zone	pass	-	
 cases/macro_target_name_alias	pass	-	
 cases/macro_target_name_dispatch	pass	-	
+cases/macro_time_zone	pass	-	
 cases/macro_top_object_owner	pass	-	
 cases/macro_tree_map_enum_case	pass	-	
 cases/macro_treemap_clauses	pass	-	
@@ -3439,7 +3443,7 @@ cases/std_math_queue_breaks	pass	-
 cases/std_method_beside_namesake_parameter	pass	-	
 cases/std_method_beside_other_result	pass	-	
 cases/std_method_beside_target_named	pass	-	
-cases/std_method_joined_and_called	fail	-	jvm @243: the record's pair Ver.compareTo(o: Ver): Int > java.lang.Comparable.compareTo(that: T): Int differs in descriptor and the walk does not bridge it (not-overriding)
+cases/std_method_joined_and_called	fail	-	jvm @244: the record's pair Ver.compareTo(o: Ver): Int > java.lang.Comparable.compareTo(that: T): Int differs in descriptor and the walk does not bridge it (not-overriding)
 cases/std_method_joined_by_class	pass	-	
 cases/std_method_joined_implemented	pass	-	
 cases/std_method_under_two_names	pass	-	

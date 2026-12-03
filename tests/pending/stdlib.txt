@@ -216,6 +216,7 @@ infix_alphanumeric_exempt	error: cannot resolve import: cats not found
 init_field_zero	TypeError: Cannot read properties of undefined (reading 'charCodeAt')
 inline_bodies_scalac_product	error: cannot resolve import: inlinebodies not found
 inline_case_renewed_import	error: not found: render
+inline_copy_p2_control	error: type P not found
 inline_default_this_receiver	TypeError: Cannot read properties of undefined (reading 's')
 inline_definition_gaps	error: type mismatch: found IArray[AnyRef], required AnyRef. Note that implicit conversions were not tried because the result of an implicit
 inline_final_block_argument	TypeError: (intermediate value).getOrElse is not a function
@@ -318,6 +319,8 @@ java_enum_time_unit_declaring	error: not supported on JavaScript: method getDecl
 java_enum_time_unit_direct	output differs
 java_enum_time_unit_typed	output differs
 java_io_streams	RangeError: Maximum call stack size exceeded
+java_list_iterator_next	error: not supported on JavaScript: method listIterator of java.util.ArrayList (a Java definition without an implementation in the std's pla
+java_list_of_list_miss	error: not supported on JavaScript: method lastIndexOf of java.util.List (a Java definition without an implementation in the std's platform
 java_member_class_depth	error: cannot resolve import: nest not found
 java_parens	error: not supported on JavaScript: method random of java.lang.Math (a Java definition without an implementation in the std's platform layer
 java_stand_ins	error: not found: println

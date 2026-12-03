@@ -56,7 +56,7 @@ size	1	no record	every program directory proved by a run record: a record of the
 source-version	1	no record	every program directory proved by a run record: a record of the names it runs
 split	20	rows	every program directory proved by a run record: the rule from its rows' names to its directories
 super-accessors	27	no record	every program directory proved by a run record: a record of the names it runs
-support	78	no record	every program directory proved by a run record: a record of the names it runs
+support	81	no record	every program directory proved by a run record: a record of the names it runs
 tasty	133	rows	every program directory proved by a run record: the rule from its rows' names to its directories
 tests	1	no record	every program directory proved by a run record: a record of the names it runs
 using	5	rows	every program directory proved by a run record: the rule from its rows' names to its directories

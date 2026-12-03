@@ -78,6 +78,7 @@ implicit_migration_negation	missing '22:30: migration warning: Ambiguous implici
 impure_function_alias_missing_class	missing '7:27: error: Cyclic reference involving type ImpureFunction01'
 infix_after_hidden_overload	missing '7:19: error: Alphanumeric method f is not declared infix; it should not be used as infix operator.'
 inherited_abstract_type_member_cycle	exit code 0
+inline_copy_incomplete_class	exit code 0
 inline_definition_failed	missing '22:20: error: type mismatch: found Int, required String'
 inline_definition_splice	missing '8:26: error: type mismatch: found Expr[String], required Expr[Int]'
 inline_library_summon_from	present '(in the body of'

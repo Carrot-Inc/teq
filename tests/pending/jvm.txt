@@ -121,6 +121,7 @@ java_enum_rounding_mode_compare	compile
 java_enum_rounding_mode_declaring	compile
 java_enum_rounding_mode_typed	compile
 java_enum_serializable	compile
+java_list_iterator_next	verify
 java_stand_ins	compile
 java_tree_map	output
 java_tree_map_views	output

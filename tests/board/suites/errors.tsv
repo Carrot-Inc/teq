@@ -633,6 +633,7 @@ inline_constant_kept_branch_held	pass	-
 inline_constant_readers	pass	-	
 inline_constant_readers_held	pass	-	
 inline_constants	pass	-	
+inline_copy_incomplete_class	fail	-	exit code 0
 inline_definition_bounds	pass	-	
 inline_definition_errors	pass	-	
 inline_definition_failed	fail	-	missing '22:20: error: Found: Int'
