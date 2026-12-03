@@ -205,6 +205,10 @@ jobs:
             suites: inline-match
             minutes: 15
             jars: true
+          - group: resolved-annotations
+            suites: resolved-annotations
+            minutes: 15
+            jars: true
           - group: getclass-receiver
             suites: getclass-receiver
             minutes: 15

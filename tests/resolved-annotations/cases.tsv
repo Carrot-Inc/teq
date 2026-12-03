@@ -1,0 +1,52 @@
+# name	the design read's journal program it reproduces	listed reason (a leg differing from scalac's record is listed under it)
+a01_unused_bad_argument	01_unused_bad_argument	step 3: the mandatory completion and validation of a source annotation at its definition
+a02_unused_missing_argument	02_unused_missing_argument	step 3: the mandatory completion and validation of a source annotation at its definition
+a03_type_parameter_reference	03_type_parameter_reference	step 3: the mandatory completion and validation of a source annotation at its definition (its arguments in the definition's context)
+a04_local_deprecated	04_local_deprecated	
+a05_nested_environment	05_nested_environment	
+a06_subclass_deprecated	06_subclass_deprecated	step 5: the deprecated family (CrossVersionChecks), by the class's derivation
+a07_own_deprecated	07_own_deprecated	step 5: the deprecated family (CrossVersionChecks), by the class symbol not its name
+a08_alias_deprecated	08_alias_deprecated	step 5: the deprecated family (CrossVersionChecks), by the class symbol not its name
+a09_renamed_deprecated	09_renamed_deprecated	step 5: the deprecated family (CrossVersionChecks), by the class symbol not its name
+a10_own_tailrec	10_own_tailrec	step 5: the tailrec family, by the class symbol not its name
+a11_renamed_tailrec	11_renamed_tailrec	step 5: the tailrec family, by the class symbol not its name
+a12_own_main	12_own_main	
+a13_own_jsglobal	13_own_jsglobal	step 5: the Scala.js family, by the class symbol not its name
+a14_missing_jvm	14_missing_jvm	step 3: source entry, an annotation whose class does not exist (E006), with step 2's declarations
+a15_cto_reference	15_cto_reference	step 5: the compileTimeOnly family
+a16_cto_constant_cast	16_cto_constant_cast	step 5: the compileTimeOnly family
+a17_cto_getter	17_cto_getter	step 3: meta-annotation targets on the occurrence (@getter)
+a18_cto_param	18_cto_param	step 3: meta-annotation targets on the occurrence (@param)
+a19_cto_ctor_param	19_cto_ctor_param	step 3: meta-annotation targets, then step 5's compileTimeOnly
+a20_cto_override	20_cto_override	
+a21_varargs_override	21_varargs_override	
+a22_enum_case	22_enum_case	step 5: the deprecated family (CrossVersionChecks)
+a23_given	23_given	step 5: the deprecated family (CrossVersionChecks)
+a24_extension_param	24_extension_param	step 3: the mandatory completion and validation of a source annotation at its definition (an extension's parameter)
+a25_self_type	25_self_type	step 3: the mandatory completion and validation of a source annotation at its definition (a self type's, with the annotated types' dependency)
+a26_type_parameter	26_type_parameter	step 3: the mandatory completion and validation of a source annotation at its definition (a type parameter's)
+a27_later_class	27_later_class	
+a28_cyclic_pair	28_cyclic_pair	step 3: the arguments typed at the definition, over step 2's typed constants (the deprecation's message and since from a non-literal argument)
+a29_named_arguments	29_named_arguments	step 3: the arguments typed at the definition, over step 2's typed constants (the deprecation's message and since from a non-literal argument)
+a30_default_argument	30_default_argument	
+a31_renamed_nowarn	31_renamed_nowarn	step 5, last: the nowarn family, by the class symbol not its name
+a32_alias_unchecked	32_alias_unchecked	step 5, last: the unchecked family, by the class symbol not its name
+a33_package_object	33_package_object	step 3: the mandatory completion and validation of a source annotation at its definition (a package object's; the read counts this program as weak evidence)
+a34_deprecated_getter	34_deprecated_getter	step 3: meta-annotation targets on the occurrence (@getter), then CrossVersionChecks
+a35_deprecated_setter	35_deprecated_setter	step 3: meta-annotation targets on the occurrence (@setter), then CrossVersionChecks
+a36_companion_argument	36_companion_argument	step 3: the arguments typed at the definition, over step 2's typed constants (the deprecation's message and since from a non-literal argument)
+a37_inline_constant	37_inline_constant	step 3: the arguments typed at the definition, over step 2's typed constants (the deprecation's message and since from a non-literal argument)
+a38_widened_string	38_widened_string	step 5: the compileTimeOnly family, over step 2's typed constants
+a39_meta_alias	39_meta_alias	
+a40_target_named	40_target_named	step 5: the targetName family whole, with its gate
+a41_alias_parameter_scope	41_alias_parameter_scope	
+a42_later_argument	42_later_argument	step 3: the arguments typed at the definition, over step 2's typed constants (the deprecation's message and since from a non-literal argument)
+a43_renamed_main	43_renamed_main	
+a44_alias_tailrec	44_alias_tailrec	step 5: the tailrec family, by the class symbol not its name
+a45_plain_nonannotation	45_plain_nonannotation	step 3: the mandatory completion and validation of a source annotation at its definition (an ordinary class used as an annotation: checkAnnotClass)
+a46_annotation_statement	46_annotation_statement	
+a47_cto_inline	47_cto_inline	step 5: the compileTimeOnly family
+a48_package_object_valid	48_package_object_valid	step 5: the deprecated family (CrossVersionChecks), its message's owner (a package object's member)
+a49_varargs_conflict	49_varargs_conflict	step 5: ElimRepeated's own mechanism over the record (an inherited varargs forwarder)
+a50_static_lazy	50_static_lazy	step 5: CheckStatic's own mechanism over the record
+a51_use_param	51_use_param	step 5: the capture checking family (scala.caps.use)

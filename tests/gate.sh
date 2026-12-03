@@ -286,6 +286,7 @@ machine=(
   "inline-placeholder ./tests/support/inline-placeholder.sh --check"
   "java-enum-table ./tests/support/java-enum-table.sh --check"
   "inline-match ./tests/support/inline-match.sh --check"
+  "resolved-annotations ./tests/support/resolved-annotations.sh --check"
   "default-getters ./tests/default-getters/run.sh"
   "using-second-try ./tests/using-second-try/run.sh"
   "interp ./tests/run_interp.sh"

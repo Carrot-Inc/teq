@@ -42,6 +42,7 @@ planted	1	no record	every program directory proved by a run record: a record of 
 qualified-super	38	no record	every program directory proved by a run record: a record of the names it runs
 ref-form	49	rows	every program directory proved by a run record: the rule from its rows' names to its directories
 reporter-contract	62	no record	every program directory proved by a run record: a record of the names it runs
+resolved-annotations	1	no record	every program directory proved by a run record: a record of the names it runs
 right-assoc	2	rows	every program directory proved by a run record: the rule from its rows' names to its directories
 root-members	43	no record	every program directory proved by a run record: a record of the names it runs
 scala3	1	rows	every program directory proved by a run record: the rule from its rows' names to its directories

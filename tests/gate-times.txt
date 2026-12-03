@@ -493,3 +493,7 @@ split-watch@guest 577
 modules.2/2@guest 428
 analysis-bytes@guest 486
 stdlib@guest 561
+# measured: resolved-annotations' --check on a quiet sixteen-CPU host, two runs (15 s cold, 3 s warm), the larger for
+# both kinds until a gate measures it
+resolved-annotations 15
+resolved-annotations@16 15
