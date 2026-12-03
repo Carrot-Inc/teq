@@ -1,0 +1,24 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   39,
+   34,
+   "E170",
+   "cells.Defs.MC[A] is not a class type\n\nNote: a match type could not be fully reduced:\n\n  trying to reduce  cells.Defs.MC[A]\n  failed since selector A\n  does not match  case Int => cells.Defs.C\n  and cannot be shown to be disjoint from it either."
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

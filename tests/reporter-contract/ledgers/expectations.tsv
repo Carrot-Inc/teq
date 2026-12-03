@@ -117,6 +117,7 @@ tests/fix/Suppression/Issue507/expected.txt	9	fix-lint
 tests/fix/TypelevelAs/AsTests/expected.txt	3	fix-lint
 tests/interop/overloads_rejected.check	2	active
 tests/java-sources/java_enum_not_extended/refused.txt	2	capture
+tests/match-reducer/probe/master/loop-stderr.txt	2	capture
 tests/modules/caseapplyrefused/expect-errors.txt	4	active
 tests/modules/ctoraccessrefused/expect-errors.txt	7	active
 tests/modules/implicitnotfound/expect-errors.txt	4	active

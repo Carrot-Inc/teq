@@ -1,0 +1,24 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Main.scala",
+   5,
+   13,
+   "E191",
+   "The match type contains an illegal case:\n    case Probe.K[a] => a\nThe pattern contains a type alias `K`.\n(this error can be ignored for now with `-source:3.3`)"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

@@ -1,0 +1,2 @@
+//> using options -source:3.3
+object Lib { type Aux[A] = { type T = A }; class C { type T = String }; type M[X] = X match { case Aux[a] => a } }

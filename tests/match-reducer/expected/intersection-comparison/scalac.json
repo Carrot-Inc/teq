@@ -1,0 +1,24 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   5,
+   53,
+   "E007",
+   "Found:    (x : Probe.M[String & Probe.Mark])\nRequired: Probe.R[String & Probe.Mark]"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

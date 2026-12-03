@@ -1,0 +1,40 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "warning",
+   "Probe.scala",
+   2,
+   64,
+   "E184",
+   "Match type reduction failed since selector String\nmatches none of the cases\n\n    case Int => String"
+  ],
+  [
+   "warning",
+   "Probe.scala",
+   2,
+   91,
+   "E184",
+   "Match type reduction failed since selector String\nmatches none of the cases\n\n    case Int => String"
+  ],
+  [
+   "error",
+   "",
+   0,
+   0,
+   "",
+   "No warnings can be incurred under -Werror"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "2 warnings found\n1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

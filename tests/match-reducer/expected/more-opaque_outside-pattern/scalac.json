@@ -1,0 +1,24 @@
+{
+ "exit": 0,
+ "crash": null,
+ "diagnostics": [
+  [
+   "warning",
+   "Probe.scala",
+   4,
+   46,
+   "E092",
+   "the type test for Probe.M[Defs.O] cannot be checked at runtime because it refers to an abstract type member or type parameter"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 warning found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

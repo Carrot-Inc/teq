@@ -1,0 +1,24 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Consumer.scala",
+   1,
+   35,
+   "E007",
+   "Found:    Probe.M[Defs.O]\nRequired: String\n\nNote: a match type could not be fully reduced:\n\n  trying to reduce  Probe.M[Defs.O]\n  failed since selector Defs.O\n  does not match  case String => String\n  and cannot be shown to be disjoint from it either.\n  Therefore, reduction cannot advance to the remaining case\n\n    case Any => Int"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

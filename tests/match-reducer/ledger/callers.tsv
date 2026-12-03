@@ -1,0 +1,41 @@
+# Section 7b of the design (LEDGER.md): every caller of teq's `normalize` and `reduce_head` outside the reducer at master
+# db20974a83, its dotty COUNTERPART site read at the tag 3.8.4 (the place in dotty that does the same job) and the
+# operation dotty uses there: OUTER (`tryNormalize` / `normalized`, Types.scala 1625-1633), DEEP (`Type.simplified`,
+# TypeOps.simplify 133-203, which reduces as it maps) or FOLD (compiletime folding, `tryCompiletimeConstantFold`,
+# TypeEval.scala). Checked by ledger.py: a row is its call, found by its file, its function, the call's name and its
+# ordinal among that function's calls of that name; the line in `site` is a reader's and never compared.
+site	function	call	ordinal	dotty counterpart	operation
+src/typer/members.rs:2484	param_bound_past	reduce_head	1	core/Types.scala:1630-1633 tryNormalize (an alias's match body reduced at the head while a bound is read past it)	OUTER
+src/typer/members.rs:2883	refined_alternatives_at	reduce_head	1	core/Types.scala:1630-1633 tryNormalize (a refined type's alias reduced at the head)	OUTER
+src/typer/site.rs:650	stable_erasure_of	reduce_head	1	core/Types.scala:1630-1633 tryNormalize (the erasure of a match alias: TypeErasure reads the type's underlying, a match type's `reduced`)	OUTER
+src/typer/subtype.rs:777	dealias	reduce_head	1	core/Types.scala:4782-4795 AppliedType.tryNormalize (a compiletime application folded at its head)	OUTER
+src/typer/subtype.rs:823	reduced_seen_through	reduce_head	1	core/TypeComparer.scala:567-570, 818-821 (a match type compared: `tp1.reduced`, `tp2.reduced`)	OUTER
+src/typer/subtype.rs:1713	is_sub_reducible	reduce_head	1	core/TypeComparer.scala:1448, 1523 (`superTypeNormalized`, Types.scala 2198)	OUTER
+src/typer/subtype.rs:1713	is_sub_reducible	reduce_head	2	core/TypeComparer.scala:1448, 1523 (`superTypeNormalized`, Types.scala 2198)	OUTER
+src/typer/subtype.rs:2542	is_sub_through_base	reduce_head	1	core/TypeComparer.scala:958-960, 1448, 1523 (tryBaseType's `isSubType(base, tp2)`, an applied base then reduced by `superTypeNormalized`)	OUTER
+src/typer/subtype.rs:2665	dependent_underlying	reduce_head	1	core/Types.scala:4762 translucentSuperType (`tryNormalize.orElse(superType)`)	OUTER
+src/typer/subtype.rs:6640	denotation_refined_by	reduce_head	1	core/Types.scala:839, 858 (findMember's `tp.tryNormalize` on an applied type)	OUTER
+src/typer/expr.rs:7042	derives_poly_function_walk	reduce_head	1	core/Types.scala:1630-1633 tryNormalize (a type's head reduced while its base is sought)	OUTER
+src/typer/implicits.rs:2374	resolve_given_searching	reduce_head	1	core/Types.scala:1630-1633 tryNormalize (the searched type's head reduced)	OUTER
+src/typer/subtype.rs:4119	simplified	normalize	1	core/Types.scala:2125-2140 simplified, core/TypeOps.scala:133-203 simplify	DEEP
+src/interp/quoted.rs:6066	install_types	normalize	1	quoted's TypeRepr.simplified: core/Types.scala:2125-2140 simplified	DEEP
+src/typer/expr.rs:1803	convert_constant	normalize	1	typer/Typer.scala:4953 (adaptToSubType: `tree.tpe.widenTermRefExpr.normalized`)	OUTER
+src/typer/substitution.rs:2592	resolved	normalize	1	typer/Typer.scala:3931-3933, 3943-3951 (the kept call's tree typed, then `simplify`: `tree.tpe.simplified`)	DEEP
+src/typer/substitution.rs:2734	resolved_type_arg	normalize	1	typer/Typer.scala:3931-3933, 3943-3951 (a type argument's tree retyped by the inliner's typer, then `simplify`)	DEEP
+src/typer/inline.rs:1764	bind_inline_call	normalize	1	inlines/Inliner.scala:276-281 paramBindingDef (`arg.tpe.dealiasKeepAnnots...widen`: no operation at the binding; the argument's type is what Typer.simplify left at its typing, 3943-3951)	DEEP
+src/typer/inline.rs:4355	fold_type	normalize	1	core/TypeEval.scala:19-20 fixForEvaluation (`tp.normalized.dealias`) for an operand; core/TypeComparer.scala:1737-1744 constValue (a frozen comparison with a constant type)	FOLD
+src/typer/inline.rs:5925	type_level_op	normalize	1	typer/Typer.scala:3931-3933 (a written `1 + 2` typed, then `simplify`), core/TypeOps.scala:147-152 (an applied type's `tryNormalize`: `tryCompiletimeConstantFold`)	FOLD
+src/typer/inline_definition.rs:1261	inferred_at_call	normalize	1	typer/Typer.scala:3931-3933, 3943-3951 (the inline call's tree typed, then `simplify`)	DEEP
+src/typer/implicits.rs:4887	type_size	normalize	1	core/Types.scala:7115-7117 TypeSizeAccumulator (`tp.tryNormalize` of an applied type, then its size)	OUTER
+src/typer/resolve.rs:3862	resolved_type_at	normalize	1	typer/Typer.scala:3931-3933, 3943-3951 (a type tree typed, then `simplify`)	DEEP
+src/typer/resolve.rs:4638	resolve_type_ctor	normalize	1	typer/Typer.scala:3931-3933, 3943-3951 (a type selection's qualifier typed, then `simplify`)	DEEP
+src/typer/import_check.rs:644	is_concrete	normalize	1	core/MatchTypes.scala:22 (`tp.normalized`)	OUTER
+src/typer/prims.rs:3064	constant_of_type	normalize	1	core/Annotations.scala:48, typer/Checking.scala:1556 (`widenTermRefExpr.normalized`)	OUTER
+src/typer/prims.rs:3085	constant_of_simplified	normalize	1	typer/ConstFold.scala:71 (`widenTermRefExpr.normalized.simplified`)	OUTER, then DEEP
+src/typer/prims.rs:3102	simplify_constant	normalize	1	core/TypeOps.scala:147-152, 181-183 (simplify's `tryNormalize` of an applied type and of a match type)	OUTER (inside the DEEP walk)
+src/typer/apply.rs:6034	apply_method_in_now	normalize	1	typer/Typer.scala:3931-3933, 3943-3951 (the application's tree typed, then `simplify`)	DEEP
+src/typer/apply.rs:6684	apply_method_in_now	normalize	2	typer/Typer.scala:3931-3933, 3943-3951 (the kept inline call's tree typed, then `simplify`)	DEEP
+src/typer/apply.rs:6706	apply_method_in_now	normalize	3	typer/Typer.scala:3931-3933, 3943-3951 (the kept inline call's tree typed, then `simplify`)	DEEP
+src/typer/quoted.rs:2262	expand_deferred_inlines	normalize	1	typer/Typer.scala:3931-3933, 3943-3951 (a transparent macro's result retyped by the inliner's typer, its kept call typed, then `simplify`)	DEEP
+src/typer/derive.rs:696	scala_mirror_given	normalize	1	typer/Synthesizer.scala:425-427 (the mirrored type's MatchType: `tp.tryNormalize`, else refused as an unreducible match type)	OUTER
+src/typer/expr.rs:1342	adapt_typed	match_type_note	1	typer/ErrorReporting.scala:65-73 matchReductionAddendum (`MatchTypeTrace.record(tp.tryNormalize)` over found and expected), reporting/messages.scala:63-65 ShowMatchTrace	the whole ordered record (row 21)

@@ -1,0 +1,24 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   1,
+   89,
+   "",
+   "Recursion limit exceeded.\nMaybe there is an illegal cyclic reference?\nIf that's not the case, you could also try to increase the stacksize using the -Xss JVM option.\nFor the unprocessed stack trace, compile with -Xno-enrich-error-messages.\nA recurring operation is (inner to outer):\n\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  ...\n\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ...\n  reduce type  String match ..."
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

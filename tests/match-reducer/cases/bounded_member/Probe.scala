@@ -1,0 +1,1 @@
+trait Has { type T <: CharSequence }; object Probe { type Aux[A <: String] = Has { type T = A }; type M[X] = X match { case Aux[a] => a }; class C extends Has { type T = String }; val x: M[C] = "ok" }

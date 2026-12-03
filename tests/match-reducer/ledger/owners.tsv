@@ -1,0 +1,85 @@
+# Computed by ledger.py (LEDGER.md): each node of the ledger's rows, its unit and owner in the constraint
+# programme's map, the (P) row of units.md that names it, this ledger's disposition, and whether both claim it.
+row	node	unit	map owner	units.md	this ledger	claim
+1	Types$.Type.tryNormalize@1630	U1	the programme: the core unit	-	PORTED HERE	both claim
+2	Types$.MatchType.reduced@5259	U1	the programme: the core unit	-	PORTED HERE	both claim
+2	Types$.MatchType.reduced.contextInfo@5261	U1	the programme: the core unit	-	PORTED HERE	both claim
+2	Types$.MatchType.reduced.setReductionContext@5273	U1	the programme: the core unit	-	PORTED HERE	both claim
+2	Types$.MatchType.reduced.changedReductionContext@5307	U1	the programme: the core unit	-	PORTED HERE	both claim
+4	TypeComparer.reduceMatchWith@3365	-	outside the map's closure	-	PORTED HERE	-
+4	TypeComparer.inSubComparer@3352	-	outside the map's closure	-	PORTED HERE	-
+4	TypeComparer.matchReducer@3350	-	outside the map's closure	-	PORTED HERE	-
+4	TypeComparer$.reduceMatchWith@3576	-	outside the map's closure	-	PORTED HERE	-
+4	MatchReducer.matchReducer@3632	-	outside the map's closure	-	PORTED HERE	-
+5	Types$.MatchTypeCaseSpec$.analyze@5410	U34	the programme: below U1, lands with or before it	-	PORTED HERE	both claim
+6	Types$.MatchTypeCaseSpec$.tryConvertToSpecPattern@5465	U33	the programme: below U1, lands with or before it	-	PORTED HERE over teq's type nodes	both claim
+6	Types$.MatchTypeCaseSpec$.tryConvertToSpecPattern.rec@5468	U7	the programme: below U1, lands with or before it	-	PORTED HERE over teq's type nodes	both claim
+6	Types$.MatchTypeCaseSpec$.tryConvertToSpecPattern.recArgPatterns@5545	U7	the programme: below U1, lands with or before it	-	PORTED HERE over teq's type nodes	both claim
+8	MatchReducer.matchCases.matchCase@3685	U1	the programme: the core unit	-	PORTED HERE	both claim
+8	MatchReducer.matchCases.matchSubTypeTest@3693	U1	the programme: the core unit	-	PORTED HERE	both claim
+8	MatchReducer.matchCases.matchSpeccedPatMat@3707	U1	the programme: the core unit	-	PORTED HERE	both claim
+8	MatchReducer.matchCases.matchLegacyPatMat@3905	U1	the programme: the core unit	mr13	PORTED HERE	both claim
+8	MatchReducer.matchCases.matchLegacyPatMat.matches@3911	U1	the programme: the core unit	mr13	PORTED HERE	both claim
+8	MatchReducer.matchCases.matchLegacyPatMat.redux@3924	U1	the programme: the core unit	mr13	PORTED HERE	both claim
+8	MatchReducer.matchCases.matchMissingCaptures@3951	-	outside the map's closure	-	PORTED HERE	-
+8	MatchReducer.matchCases.recur@3954	U1	the programme: the core unit	-	PORTED HERE	both claim
+8	MatchReducer.matchCases@3634	U1	the programme: the core unit	mr13	PORTED HERE	both claim
+9	MatchReducer.matchCases.matchSpeccedPatMat.rec@3711	U1	the programme: the core unit	-	PORTED HERE	both claim
+9	MatchReducer.matchCases.matchSpeccedPatMat.matchArgs@3868	U1	the programme: the core unit	-	PORTED HERE	both claim
+9	MatchReducer.matchCases.matchSpeccedPatMat.tryDisjoint@3882	-	outside the map's closure	-	PORTED HERE	-
+10	MatchReducer.matchCases.matchSpeccedPatMat.rec.DropSkolemMap.apply@3786	-	outside the map's closure	-	PORTED HERE	-
+10	MatchReducer.matchCases.matchSpeccedPatMat.rec.dropSkolem@3823	-	outside the map's closure	-	PORTED HERE	-
+10	MatchReducer.matchCases.matchSpeccedPatMat.rec.adaptToTriggerNotSpecific@3842	-	outside the map's closure	-	PORTED HERE	-
+11	MatchReducer.matchCases.paramInstances@3639	U1	the programme: the core unit	-	PORTED HERE	both claim
+11	MatchReducer.matchCases.paramInstances.apply@3640	U1	the programme: the core unit	-	PORTED HERE	both claim
+11	MatchReducer.matchCases.instantiateParams@3657	-	outside the map's closure	-	PORTED HERE	-
+11	MatchReducer.matchCases.instantiateParams.range@3660	-	outside the map's closure	-	PORTED HERE	-
+11	MatchReducer.matchCases.instantiateParams.apply@3667	U139	the programme: a reader above U1	-	PORTED HERE	both claim
+11	MatchReducer.matchCases.instantiateParamsSpec@3674	U32	the programme: below U1, lands with or before it	-	PORTED HERE	both claim
+11	MatchReducer.matchCases.instantiateParamsSpec.apply@3677	U140	the programme: a reader above U1	-	PORTED HERE	both claim
+13	ProtoTypes$.constrained@804	U1	the programme: the core unit	mr13	(P)	agree: (P)
+13	ProtoTypes$.constrained.preciseConstrainedRefs@817	U1	the programme: the core unit	mr13	(P)	agree: (P)
+13	ProtoTypes$.constrained.newTypeVars@830	U1	the programme: the core unit	mr13	(P)	agree: (P)
+13	ProtoTypes$.constrained@846	U152	the programme: a reader above U1	mr13	(P)	agree: (P)
+13	ConstraintHandling.inFrozenConstraint@482	U1	the programme: the core unit	mr13	(P)	agree: (P)
+13	ConstraintHandling.canConstrain@811	U1	the programme: the core unit	mr13	(P)	agree: (P)
+13	ConstraintHandling.assumedTrue@818	U1	the programme: the core unit	mr13	(P)	agree: (P)
+13	TypeComparer.necessarySubType@152	U1	the programme: the core unit	mr13	(P)	agree: (P)
+13	TypeComparer.recur.widenAbstractOKFor@930	U1	the programme: the core unit	mr13	(P)	agree: (P)
+13	TypeComparer.recur.widenAbstractOKFor.apply@932	U1	the programme: the core unit	mr13	(P)	agree: (P)
+13	TypeComparer.recur.tryBaseType@944	U1	the programme: the core unit	mr13	(P)	agree: (P)
+13	TypeComparer.recur.tryBaseType.checkBase@958	U1	the programme: the core unit	mr13	(P)	agree: (P)
+13	TypeComparer.recur.fourthTry@975	U1	the programme: the core unit	mr13	(P)	agree: (P)
+13	TypeComparer.recur.fourthTry.compareGADT@979	U1	the programme: the core unit	mr13	(P)	agree: (P)
+14	ConstraintHandling.fullLowerBound@174	U1	the programme: the core unit	mr14	(P)	agree: (P)
+14	ConstraintHandling.fullUpperBound@182	U1	the programme: the core unit	mr14	(P)	agree: (P)
+14	ConstraintHandling.fullBounds@194	U1	the programme: the core unit	mr14	(P)	agree: (P)
+14	ConstraintHandling.approximation@576	U1	the programme: the core unit	mr14	(P)	agree: (P)
+15	Types$.Type.simplified@2125	U1	the programme: the core unit	-	STEP 3	both claim
+15	TypeOps$.simplify@133	U1	the programme: the core unit	-	STEP 3	both claim
+15	TypeOps$.simplify.apply@188	U1	the programme: the core unit	-	STEP 3	both claim
+16	TypeComparer.provablyDisjoint@3046	U1	the programme: the core unit	-	PORTED HERE	both claim
+16	TypeComparer.provablyDisjoint@3049	U1	the programme: the core unit	-	PORTED HERE	both claim
+16	TypeComparer.provablyDisjoint.disjointnessBoundary@3055	U1	the programme: the core unit	-	PORTED HERE	both claim
+16	TypeComparer$.provablyDisjoint@3523	-	outside the map's closure	-	PORTED HERE	-
+17	TypeComparer.provablyDisjoint.isBaseTypeWithDisjointArguments@3195	U1	the programme: the core unit	-	PORTED HERE	both claim
+17	TypeComparer.provablyDisjoint.typeArgsMatch@3207	-	outside the map's closure	-	PORTED HERE	-
+17	TypeComparer.provablyDisjoint.existsCommonBaseTypeWithDisjointArguments@3213	U1	the programme: the core unit	-	PORTED HERE	both claim
+17	TypeComparer.provablyDisjoint.existsCommonBaseTypeWithDisjointArguments.isAncestorOfOtherBaseClass@3233	-	outside the map's closure	-	PORTED HERE	-
+18	TypeComparer.provablyDisjointClasses@3253	-	outside the map's closure	-	PORTED HERE	-
+18	TypeComparer.provablyDisjointClasses.isDecomposable@3254	-	outside the map's closure	-	PORTED HERE	-
+18	TypeComparer.provablyDisjointClasses.decompose@3257	-	outside the map's closure	-	PORTED HERE	-
+18	TypeComparer.provablyDisjointClasses.eitherDerivesFromOther@3274	-	outside the map's closure	-	PORTED HERE	-
+18	TypeComparer.provablyDisjointClasses.smallestNonTraitBase@3277	-	outside the map's closure	-	PORTED HERE	-
+19	TypeComparer.typeparamCorrespondsToField@3011	-	outside the map's closure	-	PORTED HERE	-
+19	TypeComparer.provablyDisjointTypeArgs@3304	U1	the programme: the core unit	-	PORTED HERE	both claim
+19	TypeComparer.provablyDisjointTypeArgs.cannotBeNothing@3307	U1	the programme: the core unit	-	PORTED HERE	both claim
+19	TypeComparer.provablyDisjointTypeArgs.covariantDisjoint@3317	U1	the programme: the core unit	-	PORTED HERE	both claim
+19	TypeComparer.provablyDisjointTypeArgs.invariantDisjoint@3329	U1	the programme: the core unit	-	PORTED HERE	both claim
+20	MatchReducer.matchCases.recur@3954	U1	the programme: the core unit	-	PORTED HERE	both claim
+22	TypeComparer.recur.monitoredIsSubType@257	U1	the programme: the core unit	mr22	(P)	agree: (P)
+22	TypeComparer.recur.monitoredIsSubType.apply@273	U1	the programme: the core unit	mr22	(P)	agree: (P)
+22	TypeComparer.recur.firstTry@298	U1	the programme: the core unit	mr22	(P)	agree: (P)
+22	TypeComparer.recur.restore@1622	U1	the programme: the core unit	mr22	(P)	agree: (P)
+23	TypeComparer.recur.fourthTry.compareMatch@1099	U1	the programme: the core unit	-	ANOTHER PART	-
+23	TypeComparer.recur.fourthTry.compareMatch.checkScrutinee@1107	U1	the programme: the core unit	-	ANOTHER PART	-

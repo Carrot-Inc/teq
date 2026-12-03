@@ -1,0 +1,8 @@
+{
+ "exit": null,
+ "unobserved": "scalac did not finish within 300 seconds",
+ "crash": null,
+ "diagnostics": [],
+ "main": null,
+ "output": null
+}

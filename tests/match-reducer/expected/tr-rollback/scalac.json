@@ -1,0 +1,56 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   4,
+   31,
+   "E007",
+   "Found:    (x : Int)\nRequired: Probe.Outer[Int]\n\nNote: a match type could not be fully reduced:\n\n  trying to reduce  Probe.Outer[Int]\n  failed since selector String\n  matches none of the cases\n\n    case Boolean => Int"
+  ],
+  [
+   "warning",
+   "Probe.scala",
+   4,
+   7,
+   "E184",
+   "Match type reduction failed since selector String\nmatches none of the cases\n\n    case Boolean => Int"
+  ],
+  [
+   "warning",
+   "Probe.scala",
+   4,
+   7,
+   "E184",
+   "Match type reduction failed since selector String\nmatches none of the cases\n\n    case Boolean => Int"
+  ],
+  [
+   "warning",
+   "Probe.scala",
+   4,
+   7,
+   "E184",
+   "Match type reduction failed since selector Probe.Inner[X]\nmatches none of the cases\n\n    case Boolean => Int"
+  ],
+  [
+   "warning",
+   "Probe.scala",
+   4,
+   7,
+   "E184",
+   "Match type reduction failed since selector Probe.Inner[X]\nmatches none of the cases\n\n    case Boolean => Int"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "4 warnings found\n1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

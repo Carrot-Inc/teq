@@ -31,6 +31,7 @@ jvm-expected	1	no record	every program directory proved by a run record: a recor
 library-members	94	no record	every program directory proved by a run record: a record of the names it runs
 library-vals	3	rows	every program directory proved by a run record: the rule from its rows' names to its directories
 lsp	20	no record	every program directory proved by a run record: a record of the names it runs
+match-reducer	230	no record	every program directory proved by a run record: a record of the names it runs
 members	224	rows	every program directory proved by a run record: the rule from its rows' names to its directories
 mill-export	31	no record	every program directory proved by a run record: a record of the names it runs
 modules-scalac-split	1	no record	every program directory proved by a run record: a record of the names it runs

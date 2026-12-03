@@ -1,0 +1,5 @@
+# The clients held to scalac's front end reading this compiler's product, where scalac reading its own product does not
+# reach the front end's decision (README.md, the held clients): case/client, a tab, why. record.py records each one's
+# held.json; run.py holds this compiler's client to it against both libraries.
+client	why
+sep-library-33/ConsumerDefault	the caller's source decides (Feature 183-189): at the default source the legacy case Aux[a] is E191 (TC 3955-3957), which scalac's front end reports reading this compiler's product; reading its own product scalac fails in its back end (an unexpected type representation), its own failure, recorded and kept

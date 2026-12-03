@@ -1,0 +1,32 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   4,
+   13,
+   "E191",
+   "The match type contains an illegal case:\n    case Probe.K[a] => a\nThe pattern contains a type alias `K`.\n(this error can be ignored for now with `-source:3.3`)"
+  ],
+  [
+   "error",
+   "Probe.scala",
+   5,
+   55,
+   "E172",
+   "No ClassTag available for Probe.N[String]"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "2 errors found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

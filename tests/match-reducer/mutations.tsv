@@ -1,0 +1,14 @@
+# The cases each mutation check names (README.md, "The three mutation checks"; the design read's table): by cases.tsv's
+# shapes and askers (comma lists), or by case name (fnmatch patterns, comma-separated). The trace check names none: it
+# borrows a trace for every case whose teq output carries one.
+mutation	what	shapes	askers	cases
+legacy	the class askers	wild_cov,wild_contra	classof,classtag	
+legacy	the wildcard inferred outcomes	wild_cov,wild_contra	inferred	
+legacy	the wildcard comparison outcomes	wild_cov,wild_contra	comparison	
+legacy	the downstream pickle assignments	wild_cov,wild_contra	pickle	
+legacy	the contravariant pattern (its run, and its unreachable case at compile time)			rt-wild_contra,wild_contra-pattern
+disjoint	a proven-disjoint first case followed by an applicable one			dj-first-disjoint,dj-sealed-children
+disjoint	the product-selector probe			dj-product-selector
+disjoint	the long-bound probe			dj-long-bound
+disjoint	the deep-argument probe			dj-deep-argument
+disjoint	the empty selector			dj-empty-selector,tr-empty-scrutinee

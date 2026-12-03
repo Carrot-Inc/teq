@@ -1,0 +1,40 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   2,
+   74,
+   "E172",
+   "No ClassTag available for Defs.MC[String]\n\nNote: a match type could not be fully reduced:\n\n  trying to reduce  Defs.MC[String]\n  failed since selector String\n  matches none of the cases\n\n    case Int => Int"
+  ],
+  [
+   "warning",
+   "Probe.scala",
+   2,
+   20,
+   "E184",
+   "Match type reduction failed since selector String\nmatches none of the cases\n\n    case Int => Int"
+  ],
+  [
+   "warning",
+   "Probe.scala",
+   2,
+   20,
+   "E184",
+   "Match type reduction failed since selector String\nmatches none of the cases\n\n    case Int => Int"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "2 warnings found\n1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

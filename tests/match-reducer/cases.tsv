@@ -1,0 +1,211 @@
+# The cases: each program's origin (the design read's program, by its path under the read's probe directory, or
+# this suite's own cell), its asker and shape, whether scalac records it in a batch of its own, and the ledger's
+# rows it bears on (LEDGER.md). Provenance and selection only: no kind is read from this file.
+case	group	asker	shape	batch	origin	rows
+abstract_co	own	typecheck	abstract_co	shared	the read: own/abstract_co/Probe.scala	9,11
+abstract_contra	own	typecheck	abstract_contra	shared	the read: own/abstract_contra/Probe.scala	9,11
+abstract_ctor	extra	typecheck	abstract_ctor	shared	the read: extra/abstract_ctor/Probe.scala	6,9
+abstract_inv	own	typecheck	abstract_inv	shared	the read: own/abstract_inv/Probe.scala	9,11
+actualmissing-classof	matrix	classof	actualmissing	shared	the read: matrix/actualmissing-classof/Probe.scala	5
+actualmissing-classtag	matrix	classtag	actualmissing	shared	the read: matrix/actualmissing-classtag/Probe.scala	5
+actualmissing-comparison	matrix	comparison	actualmissing	shared	the read: matrix/actualmissing-comparison/Probe.scala	5
+actualmissing-inferred	matrix	inferred	actualmissing	shared	the read: matrix/actualmissing-inferred/Probe.scala	5
+actualmissing-pattern	matrix	pattern	actualmissing	shared	the read: matrix/actualmissing-pattern/Probe.scala	5
+actualmissing-pickle	matrix	pickle	actualmissing	shared	the read: matrix/actualmissing-pickle/Probe.scala	5
+alias_local	own	typecheck	alias_local	shared	the read: own/alias_local/Probe.scala	24
+annotated	extra	typecheck	annotated	shared	the read: extra/annotated/Probe.scala	24
+bound_chain	own	typecheck	bound_chain	shared	the read: own/bound_chain/Probe.scala	16
+bounded_class_capture	extra	typecheck	bounded_class_capture	shared	the read: extra/bounded_class_capture/Probe.scala	6,11
+bounded_member	extra	typecheck	bounded_member	shared	the read: extra/bounded_member/Probe.scala	6,11
+case_product	extra	typecheck	case_product	shared	the read: extra/case_product/Probe.scala	19
+class_constructor-classof	matrix	classof	class_constructor	shared	the read: matrix/class_constructor-classof/Probe.scala	6,8
+class_constructor-classtag	matrix	classtag	class_constructor	shared	the read: matrix/class_constructor-classtag/Probe.scala	6,8
+class_constructor-comparison	matrix	comparison	class_constructor	shared	the read: matrix/class_constructor-comparison/Probe.scala	6,8
+class_constructor-inferred	matrix	inferred	class_constructor	shared	the read: matrix/class_constructor-inferred/Probe.scala	6,8
+class_constructor-pattern	matrix	pattern	class_constructor	shared	the read: matrix/class_constructor-pattern/Probe.scala	6,8
+class_constructor-pickle	matrix	pickle	class_constructor	shared	the read: matrix/class_constructor-pickle/Probe.scala	6,8
+contravariant-classof	matrix	classof	contravariant	shared	the read: matrix/contravariant-classof/Probe.scala	8,11
+contravariant-classtag	matrix	classtag	contravariant	shared	the read: matrix/contravariant-classtag/Probe.scala	8,11
+contravariant-comparison	matrix	comparison	contravariant	shared	the read: matrix/contravariant-comparison/Probe.scala	8,11
+contravariant-inferred	matrix	inferred	contravariant	shared	the read: matrix/contravariant-inferred/Probe.scala	8,11
+contravariant-pattern	matrix	pattern	contravariant	shared	the read: matrix/contravariant-pattern/Probe.scala	8,11
+contravariant-pickle	matrix	pickle	contravariant	shared	the read: matrix/contravariant-pickle/Probe.scala	8,11
+covariant-classof	matrix	classof	covariant	shared	the read: matrix/covariant-classof/Probe.scala	8,11
+covariant-classtag	matrix	classtag	covariant	shared	the read: matrix/covariant-classtag/Probe.scala	8,11
+covariant-comparison	matrix	comparison	covariant	shared	the read: matrix/covariant-comparison/Probe.scala	8,11
+covariant-inferred	matrix	inferred	covariant	shared	the read: matrix/covariant-inferred/Probe.scala	8,11
+covariant-pattern	matrix	pattern	covariant	shared	the read: matrix/covariant-pattern/Probe.scala	8,11
+covariant-pickle	matrix	pickle	covariant	shared	the read: matrix/covariant-pickle/Probe.scala	8,11
+ctor_field	extra	typecheck	ctor_field	shared	the read: extra/ctor_field/Probe.scala	19
+deep_disjoint	extra	typecheck	deep_disjoint	shared	the read: extra/deep_disjoint/Probe.scala	16,17
+defs-A-classof	brief	classof	brief-reconstructed	shared	the read: brief/defs-A-classof/Probe.scala	1
+defs-A-classtag	brief	classtag	brief-reconstructed	shared	the read: brief/defs-A-classtag/Probe.scala	1
+defs-String-classof	brief	classof	brief-reconstructed	shared	the read: brief/defs-String-classof/Probe.scala	1
+defs-String-classtag	brief	classtag	brief-reconstructed	shared	the read: brief/defs-String-classtag/Probe.scala	1
+dj-deep-argument	disjointness	typecheck	disjointness	shared	this suite: disjoint arguments three levels down an invariant class	16,17,19
+dj-empty-selector	disjointness	typecheck	disjointness	shared	this suite: an intersection of disjoint classes as the selector	16
+dj-first-disjoint	disjointness	typecheck	disjointness	shared	this suite: a proven-disjoint first case before an applicable one	16
+dj-long-bound	disjointness	typecheck	disjointness	shared	this suite: a short chain of upper bounds before a disjoint class	16
+dj-product-selector	disjointness	typecheck	disjointness	shared	this suite: a case class's field selector in a covariant argument	19
+dj-sealed-children	disjointness	typecheck	disjointness	shared	this suite: a sealed trait's final children	18
+down_40	extra	typecheck	down_40	shared	the read: extra/down_40/Probe.scala	22
+down_520	extra	typecheck	down_520	own	the read: extra/down_520/Probe.scala	22
+early_before_legacy	extra	typecheck	early_before_legacy	shared	the read: extra/early_before_legacy/Probe.scala	7,8
+empty	own	typecheck	empty	shared	the read: own/empty/Probe.scala	8,16
+exact-classOf--match-enum	brief	classof	exact brief cell	shared	the read: brief/exact-classOf--match-enum/Probe.scala	1,20
+exact-classOf--match-enum-33	brief	classof	exact brief cell	shared	the read: brief/exact-classOf--match-enum-33/Probe.scala	1,20
+exact-classOf--match-nocase	brief	classof	exact brief cell	shared	the read: brief/exact-classOf--match-nocase/Probe.scala	1,20
+exact-classOf--match-stuck	brief	classof	exact brief cell	shared	the read: brief/exact-classOf--match-stuck/Probe.scala	1,20
+exact-summon--match-nocase	brief	classtag	MC same definitions missing asker added	shared	the read: brief/exact-summon--match-nocase/Probe.scala	1
+exact-summon--match-stuck	brief	classof	exact brief cell	shared	the read: brief/exact-summon--match-stuck/Probe.scala	1,20
+field_method	own	typecheck	field_method	shared	the read: own/field_method/Probe.scala	16,19
+g-plant	plant	plant	plant	shared	this suite: the suite's green plant (README.md, rule 5)	-
+g-source	plant	plant	plant	shared	this suite: the --source drop's case (README.md, rule 4)	-
+g-werror	plant	plant	plant	shared	this suite: the --werror drop's case (README.md, rule 4)	-
+gadt	own	typecheck	gadt	shared	the read: own/gadt/Probe.scala	3,13
+gadt-classof	matrix	classof	gadt_context	shared	the read: matrix/gadt-classof/Probe.scala	3,13
+gadt-classtag	matrix	classtag	gadt_context	shared	the read: matrix/gadt-classtag/Probe.scala	3,13
+gadt-comparison	matrix	comparison	gadt_context	shared	the read: matrix/gadt-comparison/Probe.scala	3,13
+gadt-inferred	matrix	inferred	gadt_context	shared	the read: matrix/gadt-inferred/Probe.scala	3,13
+gadt-pattern	matrix	pattern	gadt_context	shared	the read: matrix/gadt-pattern/Probe.scala	3,13
+gadt-pickle	matrix	pickle	gadt_context	shared	the read: matrix/gadt-pickle/Probe.scala	3,13
+i15155	brief	classof	brief	shared	the read: brief/i15155/Probe.scala	7,9
+i15155-33	brief	classof	brief	shared	the read: brief/i15155-33/Probe.scala	7,9
+inference	own	typecheck	inference	shared	the read: own/inference/Probe.scala	2,13
+intersection-classof	matrix	classof	intersection	shared	the read: matrix/intersection-classof/Probe.scala	8,9,16
+intersection-classtag	matrix	classtag	intersection	shared	the read: matrix/intersection-classtag/Probe.scala	8,9,16
+intersection-comparison	matrix	comparison	intersection	shared	the read: matrix/intersection-comparison/Probe.scala	8,9,16
+intersection-inferred	matrix	inferred	intersection	shared	the read: matrix/intersection-inferred/Probe.scala	8,9,16
+intersection-pattern	matrix	pattern	intersection	shared	the read: matrix/intersection-pattern/Probe.scala	8,9,16
+intersection-pickle	matrix	pickle	intersection	shared	the read: matrix/intersection-pickle/Probe.scala	8,9,16
+invariant-classof	matrix	classof	invariant	shared	the read: matrix/invariant-classof/Probe.scala	8,11
+invariant-classtag	matrix	classtag	invariant	shared	the read: matrix/invariant-classtag/Probe.scala	8,11
+invariant-comparison	matrix	comparison	invariant	shared	the read: matrix/invariant-comparison/Probe.scala	8,11
+invariant-inferred	matrix	inferred	invariant	shared	the read: matrix/invariant-inferred/Probe.scala	8,11
+invariant-pattern	matrix	pattern	invariant	shared	the read: matrix/invariant-pattern/Probe.scala	8,11
+invariant-pickle	matrix	pickle	invariant	shared	the read: matrix/invariant-pickle/Probe.scala	8,11
+java_generic	own	typecheck	java_generic	shared	the read: own/java_generic/Probe.scala	16,24
+legacy	own	typecheck	legacy	shared	the read: own/legacy/Probe.scala	7,20
+legacy33	own	typecheck	legacy33	shared	the read: own/legacy33/Probe.scala	7,8
+match_compare	extra	comparison	unequal cases	shared	the read: extra/match_compare/Probe.scala	23
+member_capture-classof	matrix	classof	member_capture	shared	the read: matrix/member_capture-classof/Probe.scala	6,8
+member_capture-classtag	matrix	classtag	member_capture	shared	the read: matrix/member_capture-classtag/Probe.scala	6,8
+member_capture-comparison	matrix	comparison	member_capture	shared	the read: matrix/member_capture-comparison/Probe.scala	6,8
+member_capture-inferred	matrix	inferred	member_capture	shared	the read: matrix/member_capture-inferred/Probe.scala	6,8
+member_capture-pattern	matrix	pattern	member_capture	shared	the read: matrix/member_capture-pattern/Probe.scala	6,8
+member_capture-pickle	matrix	pickle	member_capture	shared	the read: matrix/member_capture-pickle/Probe.scala	6,8
+member_dependent	own	typecheck	member_dependent	shared	the read: own/member_dependent/Probe.scala	10
+member_stable	own	typecheck	member_stable	shared	the read: own/member_stable/Probe.scala	10
+missing-classof	matrix	classof	missing	shared	the read: matrix/missing-classof/Probe.scala	5,8
+missing-classtag	matrix	classtag	missing	shared	the read: matrix/missing-classtag/Probe.scala	5,8
+missing-comparison	matrix	comparison	missing	shared	the read: matrix/missing-comparison/Probe.scala	5,8
+missing-inferred	matrix	inferred	missing	shared	the read: matrix/missing-inferred/Probe.scala	5,8
+missing-pattern	matrix	pattern	missing	shared	the read: matrix/missing-pattern/Probe.scala	5,8
+missing-pickle	matrix	pickle	missing	shared	the read: matrix/missing-pickle/Probe.scala	5,8
+more-deep_520-classof	matrix	classof	deep_520	own	the read: matrix/more-deep_520-classof/Probe.scala	22
+more-deep_520-classtag	matrix	classtag	deep_520	own	the read: matrix/more-deep_520-classtag/Probe.scala	22
+more-deep_520-comparison	matrix	comparison	deep_520	own	the read: matrix/more-deep_520-comparison/Probe.scala	22
+more-deep_520-inferred	matrix	inferred	deep_520	own	the read: matrix/more-deep_520-inferred/Probe.scala	22
+more-deep_520-pattern	matrix	pattern	deep_520	own	the read: matrix/more-deep_520-pattern/Probe.scala	22
+more-deep_520-pickle	matrix	pickle	deep_520	own	the read: matrix/more-deep_520-pickle/Probe.scala	22
+more-legacy_33-classof	matrix	classof	legacy_33	shared	the read: matrix/more-legacy_33-classof/Probe.scala	7,8,11
+more-legacy_33-classtag	matrix	classtag	legacy_33	shared	the read: matrix/more-legacy_33-classtag/Probe.scala	7,8,11
+more-legacy_33-comparison	matrix	comparison	legacy_33	shared	the read: matrix/more-legacy_33-comparison/Probe.scala	7,8,11
+more-legacy_33-inferred	matrix	inferred	legacy_33	shared	the read: matrix/more-legacy_33-inferred/Probe.scala	7,8,11
+more-legacy_33-pattern	matrix	pattern	legacy_33	shared	the read: matrix/more-legacy_33-pattern/Probe.scala	7,8,11
+more-legacy_33-pickle	matrix	pickle	legacy_33	shared	the read: matrix/more-legacy_33-pickle/Probe.scala	7,8,11
+more-legacy_default-classof	matrix	classof	legacy_default	shared	the read: matrix/more-legacy_default-classof/Probe.scala	7,20
+more-legacy_default-classtag	matrix	classtag	legacy_default	shared	the read: matrix/more-legacy_default-classtag/Probe.scala	7,20
+more-legacy_default-comparison	matrix	comparison	legacy_default	shared	the read: matrix/more-legacy_default-comparison/Probe.scala	7,20
+more-legacy_default-inferred	matrix	inferred	legacy_default	shared	the read: matrix/more-legacy_default-inferred/Probe.scala	7,20
+more-legacy_default-pattern	matrix	pattern	legacy_default	shared	the read: matrix/more-legacy_default-pattern/Probe.scala	7,20
+more-legacy_default-pickle	matrix	pickle	legacy_default	shared	the read: matrix/more-legacy_default-pickle/Probe.scala	7,20
+more-opaque_inside-classof	matrix	classof	opaque_inside	shared	the read: matrix/more-opaque_inside-classof/Probe.scala	16,24
+more-opaque_inside-classtag	matrix	classtag	opaque_inside	shared	the read: matrix/more-opaque_inside-classtag/Probe.scala	16,24
+more-opaque_inside-comparison	matrix	comparison	opaque_inside	shared	the read: matrix/more-opaque_inside-comparison/Probe.scala	16,24
+more-opaque_inside-inferred	matrix	inferred	opaque_inside	shared	the read: matrix/more-opaque_inside-inferred/Probe.scala	16,24
+more-opaque_inside-pattern	matrix	pattern	opaque_inside	shared	the read: matrix/more-opaque_inside-pattern/Probe.scala	16,24
+more-opaque_inside-pickle	matrix	pickle	opaque_inside	shared	the read: matrix/more-opaque_inside-pickle/Probe.scala	16,24
+more-opaque_outside-classof	matrix	classof	opaque_outside	shared	the read: matrix/more-opaque_outside-classof/Probe.scala	9,16,24
+more-opaque_outside-classtag	matrix	classtag	opaque_outside	shared	the read: matrix/more-opaque_outside-classtag/Probe.scala	9,16,24
+more-opaque_outside-comparison	matrix	comparison	opaque_outside	shared	the read: matrix/more-opaque_outside-comparison/Probe.scala	9,16,24
+more-opaque_outside-inferred	matrix	inferred	opaque_outside	shared	the read: matrix/more-opaque_outside-inferred/Probe.scala	9,16,24
+more-opaque_outside-pattern	matrix	pattern	opaque_outside	shared	the read: matrix/more-opaque_outside-pattern/Probe.scala	9,16,24
+more-opaque_outside-pickle	matrix	pickle	opaque_outside	shared	the read: matrix/more-opaque_outside-pickle/Probe.scala	9,16,24
+more-param_invariant-classof	matrix	classof	param_invariant	shared	the read: matrix/more-param_invariant-classof/Probe.scala	9,11
+more-param_invariant-classtag	matrix	classtag	param_invariant	shared	the read: matrix/more-param_invariant-classtag/Probe.scala	9,11
+more-param_invariant-comparison	matrix	comparison	param_invariant	shared	the read: matrix/more-param_invariant-comparison/Probe.scala	9,11
+more-param_invariant-inferred	matrix	inferred	param_invariant	shared	the read: matrix/more-param_invariant-inferred/Probe.scala	9,11
+more-param_invariant-pattern	matrix	pattern	param_invariant	shared	the read: matrix/more-param_invariant-pattern/Probe.scala	9,11
+more-param_invariant-pickle	matrix	pickle	param_invariant	shared	the read: matrix/more-param_invariant-pickle/Probe.scala	9,11
+more-param_invariant-pickle-product	matrix	pickle	param_invariant	shared	the read: matrix/more-param_invariant-pickle/Product.scala	9,11
+more-param_singleton-classof	matrix	classof	param_singleton	shared	the read: matrix/more-param_singleton-classof/Probe.scala	9
+more-param_singleton-classtag	matrix	classtag	param_singleton	shared	the read: matrix/more-param_singleton-classtag/Probe.scala	9
+more-param_singleton-comparison	matrix	comparison	param_singleton	shared	the read: matrix/more-param_singleton-comparison/Probe.scala	9
+more-param_singleton-inferred	matrix	inferred	param_singleton	shared	the read: matrix/more-param_singleton-inferred/Probe.scala	9
+more-param_singleton-pattern	matrix	pattern	param_singleton	shared	the read: matrix/more-param_singleton-pattern/Probe.scala	9
+more-param_singleton-pickle	matrix	pickle	param_singleton	shared	the read: matrix/more-param_singleton-pickle/Probe.scala	9
+more-param_singleton-pickle-product	matrix	pickle	param_singleton	shared	the read: matrix/more-param_singleton-pickle/Product.scala	9
+nested_550	own	typecheck	nested_550	own	the read: own/nested_550/Probe.scala	22
+nested_trace	own	typecheck	nested_trace	shared	the read: own/nested_trace/Probe.scala	21
+no_cases_warn	extra	typecheck	no_cases_warn	shared	the read: extra/no_cases_warn/Probe.scala	20
+opaque_inside	own	typecheck	opaque_inside	shared	the read: own/opaque_inside/Probe.scala	16,24
+opaque_outside	own	typecheck	opaque_outside	shared	the read: own/opaque_outside/Probe.scala	9,16,24
+override	own	typecheck	override	shared	the read: own/override/Probe.scala	24
+param_chain	extra	typecheck	param_chain	shared	the read: extra/param_chain/Probe.scala	16
+parameter_singleton	own	typecheck	parameter_singleton	shared	the read: own/parameter_singleton/Probe.scala	9
+phantom	own	typecheck	phantom	shared	the read: own/phantom/Probe.scala	16,19
+product_selector	extra	typecheck	product_selector	shared	the read: extra/product_selector/Probe.scala	19
+recursive	own	typecheck	recursive	own	the read: own/recursive/Probe.scala	22
+rt-covariant	runtime	runtime	covariant	shared	the read: runtime/covariant/Main.scala	8,11
+rt-deep_520	runtime	runtime	deep_520	own	the read: runtime/deep_520/Main.scala	22
+rt-i15155-33	runtime	runtime	i15155-33	shared	the read: runtime/i15155-33/Main.scala	7,9
+rt-intersection	runtime	runtime	intersection	shared	the read: runtime/intersection/Main.scala	8,11
+rt-missing	runtime	runtime	missing	shared	the read: runtime/missing/Main.scala	8,11
+rt-wild_contra	runtime	runtime	wild_contra	shared	the read: runtime/wild_contra/Main.scala	8,11
+rt-wild_cov	runtime	runtime	wild_cov	shared	the read: runtime/wild_cov/Main.scala	8,11
+rt-wild_inv	runtime	runtime	wild_inv	shared	the read: runtime/wild_inv/Main.scala	8,11
+s2-seed-repeated	section2	typecheck	no_cases_warn	shared	this suite: E184 repeated over a warm cache: one failing reduction asked at three sites	2,20
+s2-seed-werror	section2	typecheck	no_cases_warn	shared	this suite: E184's seed under -Werror (scalac refuses)	20
+sep-java-generic	separate	separate	java generic	shared	the read: separate/java/Probe.scala, JBox.java	16,24
+sep-library-33	separate	separate	source mode	shared	the read: separate/Lib.scala (and its eight Consumer.scala)	7
+singleton-classof	matrix	classof	singleton	shared	the read: matrix/singleton-classof/Probe.scala	8,9
+singleton-classtag	matrix	classtag	singleton	shared	the read: matrix/singleton-classtag/Probe.scala	8,9
+singleton-comparison	matrix	comparison	singleton	shared	the read: matrix/singleton-comparison/Probe.scala	8,9
+singleton-inferred	matrix	inferred	singleton	shared	the read: matrix/singleton-inferred/Probe.scala	8,9
+singleton-pattern	matrix	pattern	singleton	shared	the read: matrix/singleton-pattern/Probe.scala	8,9
+singleton-pickle	matrix	pickle	singleton	shared	the read: matrix/singleton-pickle/Probe.scala	8,9
+tr-cached-failure	trace	comparison	trace	shared	this suite: the trace recorded after the same reduction failed outside a message	2,21
+tr-empty-scrutinee	trace	comparison	trace	shared	this suite: the trace of an empty selector	16,21
+tr-nested	trace	comparison	trace	shared	this suite: the nested trace of a stuck inner reduction	21
+tr-no-instance	trace	comparison	trace	shared	this suite: the trace of a covariant capture's bounds	11,21
+tr-no-instance-contra	trace	comparison	trace	shared	this suite: the trace of a contravariant capture's bounds	11,21
+tr-no-matches	trace	comparison	trace	shared	this suite: the trace of a selector no case matches	16,21
+tr-rollback	trace	comparison	trace	shared	this suite: the trace after a successful inner reduction (its entry rolled back)	21
+tr-stuck-last	trace	comparison	trace	shared	this suite: the trace of a stuck case with one remaining case	21
+tr-stuck-remaining	trace	comparison	trace	shared	this suite: the trace of a stuck case with two remaining cases	21
+union-classof	matrix	classof	union	shared	the read: matrix/union-classof/Probe.scala	8,9,16
+union-classtag	matrix	classtag	union	shared	the read: matrix/union-classtag/Probe.scala	8,9,16
+union-comparison	matrix	comparison	union	shared	the read: matrix/union-comparison/Probe.scala	8,9,16
+union-inferred	matrix	inferred	union	shared	the read: matrix/union-inferred/Probe.scala	8,9,16
+union-pattern	matrix	pattern	union	shared	the read: matrix/union-pattern/Probe.scala	8,9,16
+union-pickle	matrix	pickle	union	shared	the read: matrix/union-pickle/Probe.scala	8,9,16
+warning	own	typecheck	warning	shared	the read: own/warning/Probe.scala	20
+wild_contra-classof	matrix	classof	wild_contra	shared	the read: matrix/wild_contra-classof/Probe.scala	6,8,11,12
+wild_contra-classtag	matrix	classtag	wild_contra	shared	the read: matrix/wild_contra-classtag/Probe.scala	6,8,11,12
+wild_contra-comparison	matrix	comparison	wild_contra	shared	the read: matrix/wild_contra-comparison/Probe.scala	6,8,11,12
+wild_contra-inferred	matrix	inferred	wild_contra	shared	the read: matrix/wild_contra-inferred/Probe.scala	6,8,11,12
+wild_contra-pattern	matrix	pattern	wild_contra	shared	the read: matrix/wild_contra-pattern/Probe.scala	6,8,11,12
+wild_contra-pickle	matrix	pickle	wild_contra	shared	the read: matrix/wild_contra-pickle/Probe.scala	6,8,11,12
+wild_cov-classof	matrix	classof	wild_cov	shared	the read: matrix/wild_cov-classof/Probe.scala	6,8,11,12
+wild_cov-classtag	matrix	classtag	wild_cov	shared	the read: matrix/wild_cov-classtag/Probe.scala	6,8,11,12
+wild_cov-comparison	matrix	comparison	wild_cov	shared	the read: matrix/wild_cov-comparison/Probe.scala	6,8,11,12
+wild_cov-inferred	matrix	inferred	wild_cov	shared	the read: matrix/wild_cov-inferred/Probe.scala	6,8,11,12
+wild_cov-pattern	matrix	pattern	wild_cov	shared	the read: matrix/wild_cov-pattern/Probe.scala	6,8,11,12
+wild_cov-pickle	matrix	pickle	wild_cov	shared	the read: matrix/wild_cov-pickle/Probe.scala	6,8,11,12
+wild_inv-classof	matrix	classof	wild_inv	shared	the read: matrix/wild_inv-classof/Probe.scala	6,8,11,12
+wild_inv-classtag	matrix	classtag	wild_inv	shared	the read: matrix/wild_inv-classtag/Probe.scala	6,8,11,12
+wild_inv-comparison	matrix	comparison	wild_inv	shared	the read: matrix/wild_inv-comparison/Probe.scala	6,8,11,12
+wild_inv-inferred	matrix	inferred	wild_inv	shared	the read: matrix/wild_inv-inferred/Probe.scala	6,8,11,12
+wild_inv-pattern	matrix	pattern	wild_inv	shared	the read: matrix/wild_inv-pattern/Probe.scala	6,8,11,12
+wild_inv-pickle	matrix	pickle	wild_inv	shared	the read: matrix/wild_inv-pickle/Probe.scala	6,8,11,12

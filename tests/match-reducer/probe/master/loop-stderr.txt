@@ -1,0 +1,13 @@
+Loop.scala:1:21: error: Recursion limit exceeded.
+Maybe there is an illegal cyclic reference?
+If that's not the case, you could try to increase the fuel and stack size: https://docs.scala-lang.org/overviews/compiler-options/compiling-deeply-nested-code.html
+A recurring operation is (inner to outer):
+
+  reduce match type Loop[String]
+  object Probe { type Loop[X] = X match { case String => Loop[X]; case _ => Int }; val x: Loop[String] = "ok" }
+                      ^^^^
+Loop.scala:1:104: error: Found:    "ok"
+Required: Loop[String]
+  object Probe { type Loop[X] = X match { case String => Loop[X]; case _ => Int }; val x: Loop[String] = "ok" }
+                                                                                                         ^^^^
+2 errors found

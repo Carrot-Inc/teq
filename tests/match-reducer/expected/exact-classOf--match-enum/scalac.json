@@ -1,0 +1,32 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   40,
+   38,
+   "E191",
+   "The match type contains an illegal case:\n    case cells.Cell.Aux[a] => a\nThe pattern contains an abstract type member `Value` that does not refine a member in its parent.\n(this error can be ignored for now with `-source:3.3`)"
+  ],
+  [
+   "error",
+   "Probe.scala",
+   41,
+   73,
+   "E170",
+   "cells.Cell.EnumValue[E] is not a class type\n\nwhere:    E is a type in method ask with bounds <: Enumeration\n"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "2 errors found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

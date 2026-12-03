@@ -1,0 +1,32 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "an unexpected type representation reached the compiler backend while compiling ConsumerDefault.scala: dotty.tools.dotc.core.Types$PreviousErrorType@18bb1b88. If possible, please file a bug on https:issues"
+  ],
+  [
+   "error",
+   "ConsumerDefault.scala",
+   1,
+   1,
+   "",
+   "Error while emitting ConsumerDefault.scala\ndotty.tools.dotc.core.Types$PreviousErrorType@18bb1b88 (of class dotty.tools.dotc.core.Types$PreviousErrorType)"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 warning found\n1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

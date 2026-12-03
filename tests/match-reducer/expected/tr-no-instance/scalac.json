@@ -1,0 +1,24 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   4,
+   40,
+   "E007",
+   "Found:    (x : Int)\nRequired: Probe.M[Probe.Box[? <: String]]\n\nNote: a match type could not be fully reduced:\n\n  trying to reduce  Probe.M[Probe.Box[? <: String]]\n  failed since selector Probe.Box[? <: String]\n  does not match  case Probe.Box[a] => a\n  and cannot be shown to be disjoint from it either."
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

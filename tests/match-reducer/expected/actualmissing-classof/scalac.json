@@ -1,0 +1,24 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   4,
+   22,
+   "E170",
+   "Probe.N[String] is not a class type\n\nNote: a match type could not be fully reduced:\n\n  trying to reduce  Probe.N[String]\n  trying to reduce  Probe.M[[a] =>> Int, String]\n  failed since selector String\n  does not match  case Int => a\n  and cannot be shown to be disjoint from it either.\n  Therefore, reduction cannot advance to the remaining case\n\n    case _ => String"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

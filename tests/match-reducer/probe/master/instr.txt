@@ -1,0 +1,10 @@
+masterA core-only teq-0.1.11-273a831a51 2466888832 20 exit 0 seconds 20
+masterA depth_1 teq-0.1.11-273a831a51 299881687 3 exit 0 seconds 4
+masterA gview_1 teq-0.1.11-273a831a51 605888217 6 exit 0 seconds 7
+masterA realistic-api teq-0.1.11-273a831a51 5795577014 47 exit 0 seconds 48
+masterA realistic-frontend teq-0.1.11-273a831a51 12223220822 91 exit 0 seconds 91
+masterB core-only teq-0.1.11-273a831a51 2466888722 20 exit 0 seconds 21
+masterB depth_1 teq-0.1.11-273a831a51 299881693 4 exit 0 seconds 4
+masterB gview_1 teq-0.1.11-273a831a51 605888120 6 exit 0 seconds 6
+masterB realistic-api teq-0.1.11-273a831a51 5795582754 47 exit 0 seconds 47
+masterB realistic-frontend teq-0.1.11-273a831a51 12223221739 90 exit 0 seconds 90

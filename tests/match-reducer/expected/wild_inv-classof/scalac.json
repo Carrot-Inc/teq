@@ -1,0 +1,24 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   4,
+   22,
+   "E170",
+   "Probe.M[Probe.Inv[? <: String]] is not a class type\n\nNote: a match type could not be fully reduced:\n\n  trying to reduce  Probe.M[Probe.Inv[? <: String]]\n  failed since selector Probe.Inv[? <: String]\n  does not uniquely determine parameter a in\n    case Probe.Inv[a] => a\n  The computed bounds for the parameter are:\n    a <: String"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

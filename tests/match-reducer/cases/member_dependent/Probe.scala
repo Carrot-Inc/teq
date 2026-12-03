@@ -1,0 +1,1 @@
+trait Has { type T }; class Outer extends Has { class Inner; type T = Inner }; object Probe { type Aux[A] = Has { type T = A }; type M[X] = X match { case Aux[a] => a }; val x: M[Outer] = ???; val y: String = x }

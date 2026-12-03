@@ -98,6 +98,7 @@ suite inline-bindings ./tests/inline-bindings.sh
 suite eval-order ./tests/eval-order.sh
 suite extension-members ./tests/extension-members/run.sh
 suite constraint   ./tests/constraint.sh
+suite match-reducer ./tests/match-reducer.sh
 suite errors        ./tests/run_errors.sh
 suite parser        ./tests/parser.sh
 suite interop       ./tests/run_interop.sh

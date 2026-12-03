@@ -1,0 +1,32 @@
+Down520 stack own exit 0 seconds 0 last: 
+Down1000 stack own exit 0 seconds 1 last: 
+Down2000 stack own exit 0 seconds 0 last: 
+Down4000 stack own exit 0 seconds 0 last: 
+Down8000 stack own exit 0 seconds 0 last: 
+Down16000 stack own exit 0 seconds 0 last: 
+Down32000 stack own exit 0 seconds 0 last: 
+Down64000 stack own exit 0 seconds 1 last: 
+Down128000 stack own exit 0 seconds 5 last: 
+Down256000 stack own exit 0 seconds 18 last: 
+Down512000 stack own exit 0 seconds 83 last: 
+Down50000 stack 67108864 exit 0 seconds 1 last: 
+Down100000 stack 67108864 exit 0 seconds 3 last: 
+Down200000 stack 67108864 exit 0 seconds 11 last: 
+tests/match-reducer/probe/stack.sh: line 26: 3112713 Aborted                    env TEQ_THREADS=1 TEQ_MATCH_MAX_DEPTH=$(( n * 4 + 1024 )) TEQ_MATCH_DISJOINT_CAPS=off ${stack:+TEQ_MATCH_STACK=$stack} timeout 1800 "$probe" compiler check "$out/$name.scala" > "$out/$name.stdout" 2> "$out/$name.stderr"
+Down400000 stack 67108864 exit 134 seconds 24 last: fatal runtime error: stack overflow, aborting
+tests/match-reducer/probe/stack.sh: line 26: 3112774 Aborted                    env TEQ_THREADS=1 TEQ_MATCH_MAX_DEPTH=$(( n * 4 + 1024 )) TEQ_MATCH_DISJOINT_CAPS=off ${stack:+TEQ_MATCH_STACK=$stack} timeout 1800 "$probe" compiler check "$out/$name.scala" > "$out/$name.stdout" 2> "$out/$name.stderr"
+Down300000 stack 67108864 exit 134 seconds 23 last: fatal runtime error: stack overflow, aborting
+Down250000 stack 67108864 exit 0 seconds 18 last: 
+Down275000 stack 67108864 exit 0 seconds 21 last: 
+tests/match-reducer/probe/stack.sh: line 26: 3112958 Aborted                    env TEQ_THREADS=1 TEQ_MATCH_MAX_DEPTH=$(( n * 4 + 1024 )) TEQ_MATCH_DISJOINT_CAPS=off ${stack:+TEQ_MATCH_STACK=$stack} timeout 1800 "$probe" compiler check "$out/$name.scala" > "$out/$name.stdout" 2> "$out/$name.stderr"
+Down287500 stack 67108864 exit 134 seconds 24 last: fatal runtime error: stack overflow, aborting
+tests/match-reducer/probe/stack.sh: line 26: 3113018 Aborted                    env TEQ_THREADS=1 TEQ_MATCH_MAX_DEPTH=$(( n * 4 + 1024 )) TEQ_MATCH_DISJOINT_CAPS=off ${stack:+TEQ_MATCH_STACK=$stack} timeout 1800 "$probe" compiler check "$out/$name.scala" > "$out/$name.stdout" 2> "$out/$name.stderr"
+Down281250 stack 67108864 exit 134 seconds 23 last: fatal runtime error: stack overflow, aborting
+Down278125 stack 67108864 exit 0 seconds 24 last: 
+tests/match-reducer/probe/stack.sh: line 26: 3113138 Aborted                    env TEQ_THREADS=1 TEQ_MATCH_MAX_DEPTH=$(( n * 4 + 1024 )) TEQ_MATCH_DISJOINT_CAPS=off ${stack:+TEQ_MATCH_STACK=$stack} timeout 1800 "$probe" compiler check "$out/$name.scala" > "$out/$name.stdout" 2> "$out/$name.stderr"
+Down279687 stack 67108864 exit 134 seconds 24 last: fatal runtime error: stack overflow, aborting
+small stack 67108864: Down[278125] passes, Down[279687] dies
+Down1079125 stack 268435456 exit 0 seconds 386 last: 
+tests/match-reducer/probe/stack.sh: line 26: 3113997 Aborted                    env TEQ_THREADS=1 TEQ_MATCH_MAX_DEPTH=$(( n * 4 + 1024 )) TEQ_MATCH_DISJOINT_CAPS=off ${stack:+TEQ_MATCH_STACK=$stack} timeout 1800 "$probe" compiler check "$out/$name.scala" > "$out/$name.stdout" 2> "$out/$name.stderr"
+Down1152310 stack 268435456 exit 134 seconds 410 last: fatal runtime error: stack overflow, aborting
+Loop stack own exit 1 seconds 0 last: 2 errors found

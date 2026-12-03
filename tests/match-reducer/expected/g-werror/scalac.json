@@ -1,0 +1,32 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "warning",
+   "Probe.scala",
+   5,
+   18,
+   "E129",
+   "A pure expression does nothing in statement position"
+  ],
+  [
+   "error",
+   "",
+   0,
+   0,
+   "",
+   "No warnings can be incurred under -Werror"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 warning found\n1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

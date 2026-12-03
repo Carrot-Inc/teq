@@ -1,0 +1,24 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   4,
+   54,
+   "E170",
+   "Probe.M[(xs : List[String])] is not a class type\n\nNote: a match type could not be fully reduced:\n\n  trying to reduce  Probe.M[(xs : List[String])]\n  failed since selector (xs : List[String])\n  does not uniquely determine parameter a in\n    case List[a] => a\n  The computed bounds for the parameter are:\n    a <: String"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

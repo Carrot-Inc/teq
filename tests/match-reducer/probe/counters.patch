@@ -1,0 +1,545 @@
+diff --git a/src/alloc.rs b/src/alloc.rs
+index 882f1bcaaf..66398d3713 100644
+--- a/src/alloc.rs
++++ b/src/alloc.rs
+@@ -1644,7 +1644,7 @@ where
+     T: Send + 'scope,
+ {
+     std::thread::Builder::new()
+-        .stack_size(DEEP_STACK)
++        .stack_size(crate::typer::mcount::deep_stack())
+         .spawn_scoped(scope, move || {
+             enter();
+             f()
+@@ -2031,6 +2031,9 @@ pub fn thread_free() -> usize {
+ unsafe impl GlobalAlloc for TeqAlloc {
+     #[inline]
+     unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
++        if crate::typer::mcount::counting() {
++            crate::typer::mcount::alloc(layout.size());
++        }
+         if !is_small(layout.size(), layout.align()) {
+             return alloc_system(layout);
+         }
+@@ -2049,6 +2052,9 @@ unsafe impl GlobalAlloc for TeqAlloc {
+ 
+     #[inline]
+     unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, new_size: usize) -> *mut u8 {
++        if crate::typer::mcount::counting() {
++            crate::typer::mcount::alloc(new_size);
++        }
+         let small_before = is_small(layout.size(), layout.align());
+         let small_after = is_small(new_size, layout.align());
+         if !small_before && !small_after {
+diff --git a/src/main.rs b/src/main.rs
+index 8d666a273d..c4c41cb70d 100644
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -1928,6 +1928,8 @@ fn raise_open_files_limit() {
+ fn raise_open_files_limit() {}
+ 
+ fn main() {
++    // the match reducer's probe: read its switches once, so that a run reaching no hook still prints its zeros
++    typer::mcount::on();
+     raise_open_files_limit();
+     argfile::init();
+     if let Some(msg) = types::overlays_switch_error().or_else(typer::reach_mode_error) {
+@@ -1947,7 +1949,7 @@ fn main() {
+     }
+     // The typer recurses over expressions and through the definitions they name; a library's
+     // bodies nest deeper than the default stack allows for.
+-    let compiler = std::thread::Builder::new().stack_size(alloc::DEEP_STACK).spawn(compile).expect("cannot start the compiler thread");
++    let compiler = std::thread::Builder::new().stack_size(typer::mcount::deep_stack()).spawn(compile).expect("cannot start the compiler thread");
+     let code = compiler.join().unwrap_or(2);
+     interp::code_stats_report();
+     std::process::exit(code);
+diff --git a/src/typer/matchtypes.rs b/src/typer/matchtypes.rs
+index 2cccf10c4c..e474ec2da4 100644
+--- a/src/typer/matchtypes.rs
++++ b/src/typer/matchtypes.rs
+@@ -14,6 +14,8 @@ use crate::symbols::*;
+ use crate::types::*;
+ 
+ /// How deep reductions nest through the types they produce before the recursion is reported.
++// The cap is the probe's to raise (TEQ_MATCH_MAX_DEPTH, `mcount::max_depth`), 512 unset.
++#[allow(dead_code)]
+ const MAX_DEPTH: usize = 512;
+ const MAX_DISJOINT_DEPTH: u32 = 24;
+ 
+@@ -251,6 +253,9 @@ impl<'a> Worker<'a> {
+     }
+ 
+     pub fn alias_expansion(&mut self, a: AliasId, args: TList) -> Option<TypeId> {
++        if super::mcount::on() {
++            super::mcount::add(&super::mcount::ALIAS_EXPANSIONS);
++        }
+         if let Some(&t) = self.matches.expansions.get(&(a, args)) {
+             // A cached expansion is a read of the alias all the same: a demand of its completion,
+             // and a suspension where a macro of the run suspended it (`alias_read_done`).
+@@ -259,6 +264,9 @@ impl<'a> Worker<'a> {
+             }
+             return Some(t);
+         }
++        if super::mcount::on() {
++            super::mcount::add(&super::mcount::ALIAS_MISSES);
++        }
+         let t = self.alias_expansion_uncached(a, args)?;
+         self.matches.expansions.insert((a, args), t);
+         Some(t)
+@@ -325,19 +333,48 @@ impl<'a> Worker<'a> {
+     pub fn reduce_match(&mut self, t: TypeId, shown: TypeId) -> Option<TypeId> {
+         let t = self.canon(t);
+         let Type::Match(scrut, m) = self.types.get(t) else { return None };
++        let counting = super::mcount::on();
++        if counting {
++            super::mcount::add(&super::mcount::REQUESTS);
++        }
+         let cacheable = !self.types.has_vars(t) && self.gadt.is_empty() && !self.matches.recording;
+         if cacheable {
+             if let Some(&r) = self.matches.cache.get(&t) {
++                if counting {
++                    super::mcount::add(&super::mcount::CACHE_HITS);
++                }
+                 return r;
+             }
+         }
+-        if self.matches.stack.iter().any(|&(open, _)| open == t) || self.matches.stack.len() >= MAX_DEPTH {
++        if counting {
++            use super::mcount::*;
++            add(if cacheable {
++                &MISS_INITIAL
++            } else if self.types.has_vars(t) {
++                &MISS_VARS
++            } else if !self.gadt.is_empty() {
++                &MISS_GADT
++            } else {
++                &MISS_TRACE
++            });
++        }
++        if self.matches.stack.iter().any(|&(open, _)| open == t) || self.matches.stack.len() >= super::mcount::max_depth() {
++            if counting {
++                super::mcount::add(&super::mcount::RECURSION_REPORTS);
++            }
+             self.report_match_recursion(shown);
+             return None;
+         }
+         let prof = self.prof(super::profile::Kind::MatchType, Span::default(), super::profile::About::Type(shown));
+         self.matches.stack.push((t, shown));
++        if counting {
++            super::mcount::add(&super::mcount::COMPUTED);
++            super::mcount::enter();
++        }
+         let result = self.reduce_cases(scrut, m, shown);
++        if counting {
++            super::mcount::exit();
++        }
+         self.matches.stack.pop();
+         if let Some(p) = prof {
+             let outcome = if result.is_some() { super::profile::Outcome::Found } else { super::profile::Outcome::NotFound };
+@@ -456,6 +493,10 @@ impl<'a> Worker<'a> {
+         for t in [expected, found] {
+             let mark = self.snapshot();
+             self.normalize(t);
++            if super::mcount::on() {
++                super::mcount::add(&super::mcount::NOTE_SNAPSHOTS);
++                super::mcount::add_n(&super::mcount::NOTE_UNDONE, (self.trail.len() - mark.at()) as u64);
++            }
+             self.rollback(&mark);
+             if self.matches.trace.is_some() {
+                 break;
+@@ -505,6 +546,11 @@ impl<'a> Worker<'a> {
+                 _ => None,
+             })
+             .collect();
++        let counting = super::mcount::on();
++        if counting {
++            super::mcount::add(&super::mcount::CASES_TRIED);
++            super::mcount::add(&super::mcount::SNAPSHOTS);
++        }
+         let mark = self.snapshot();
+         let vars: Vec<TypeId> = binders.iter().map(|_| self.fresh_var()).collect();
+         let fresh: Subst = binders.iter().copied().zip(vars.iter().copied()).collect();
+@@ -515,6 +561,9 @@ impl<'a> Worker<'a> {
+             // A scrutinee that matches a pattern it is also disjoint from has no values
+             // (`(Nothing, String)`), and reducing past it would be unsound.
+             if self.provably_disjoint(scrut, boundary) {
++                if counting {
++                    super::mcount::add_n(&super::mcount::UNDONE, (self.trail.len() - mark.at()) as u64);
++                }
+                 self.rollback(&mark);
+                 return CaseResult::Empty;
+             }
+@@ -530,12 +579,18 @@ impl<'a> Worker<'a> {
+             // The instances are read before the variables they were solved from are undone.
+             let insts: Subst = insts.into_iter().map(|(b, t)| (b, self.zonk(t))).collect();
+             let fails: Vec<(Name, TypeId, TypeId)> = fails.into_iter().map(|(n, lo, hi)| (n, self.zonk(lo), self.zonk(hi))).collect();
++            if counting {
++                super::mcount::add_n(&super::mcount::UNDONE, (self.trail.len() - mark.at()) as u64);
++            }
+             self.rollback(&mark);
+             if !fails.is_empty() {
+                 return CaseResult::NoInstance(fails);
+             }
+             return CaseResult::Reduced(self.types.subst(case.body, &insts));
+         }
++        if counting {
++            super::mcount::add_n(&super::mcount::UNDONE, (self.trail.len() - mark.at()) as u64);
++        }
+         self.rollback(&mark);
+         if self.provably_disjoint(scrut, boundary) {
+             CaseResult::Disjoint
+@@ -618,11 +673,30 @@ impl<'a> Worker<'a> {
+     /// inside its own comparison (an F-bounded base such as `SeqOps[A, CC, C]`) proves nothing.
+     /// A match type reduced for a boundary starts queries of its own.
+     pub fn provably_disjoint(&mut self, a: TypeId, b: TypeId) -> bool {
+-        self.disjoint_at(a, b, 0, &mut Vec::new())
++        if super::mcount::disjoint_false() {
++            super::mcount::add(&super::mcount::FORCED_FALSE);
++            return false;
++        }
++        let counting = super::mcount::on();
++        if counting {
++            super::mcount::add(&super::mcount::DISJOINT_QUERIES);
++            super::mcount::enter();
++        }
++        let out = self.disjoint_at(a, b, 0, &mut Vec::new());
++        if counting {
++            super::mcount::exit();
++        }
++        out
+     }
+ 
+     fn disjoint_at(&mut self, a: TypeId, b: TypeId, depth: u32, pending: &mut Vec<(TypeId, TypeId)>) -> bool {
+-        if depth > MAX_DISJOINT_DEPTH {
++        if super::mcount::on() {
++            super::mcount::add(&super::mcount::DISJOINT_PAIRS);
++        }
++        if depth > MAX_DISJOINT_DEPTH && !super::mcount::caps_off() {
++            if super::mcount::on() {
++                super::mcount::add(&super::mcount::DISJOINT_DEPTH_CAPPED);
++            }
+             return false;
+         }
+         let a = self.disjointness_boundary(a);
+@@ -631,6 +705,9 @@ impl<'a> Worker<'a> {
+             return true;
+         }
+         if pending.contains(&(a, b)) {
++            if super::mcount::on() {
++                super::mcount::add(&super::mcount::PENDING_HITS);
++            }
+             return false;
+         }
+         let (ta, tb) = (self.types.get(a), self.types.get(b));
+@@ -698,6 +775,9 @@ impl<'a> Worker<'a> {
+     /// Whether some common base class, not an ancestor of another common one, sees the two
+     /// types with arguments no value has both of.
+     fn common_base_with_disjoint_args(&mut self, a: TypeId, b: TypeId, c1: ClassId, c2: ClassId, depth: u32, pending: &mut Vec<(TypeId, TypeId)>) -> bool {
++        if super::mcount::on() {
++            super::mcount::add(&super::mcount::COMMON_BASE_QUERIES);
++        }
+         self.complete_class(c1);
+         self.complete_class(c2);
+         let mut bases2: Vec<ClassId> = self.syms.class(c2).base_types.iter().map(|&(b, _)| b).collect();
+@@ -712,6 +792,9 @@ impl<'a> Worker<'a> {
+             if self.syms.class(bc).tparams.is_empty() || common.iter().any(|&other| other != bc && self.class_derives(other, bc)) {
+                 continue;
+             }
++            if super::mcount::on() {
++                super::mcount::add(&super::mcount::COMMON_BASES);
++            }
+             let (Some(x), Some(y)) = (self.base_type(a, bc), self.base_type(b, bc)) else { continue };
+             if let (Type::Class(_, xs), Type::Class(_, ys)) = (self.types.get(x), self.types.get(y)) {
+                 if self.disjoint_args(bc, xs, ys, depth, pending) {
+@@ -755,6 +838,9 @@ impl<'a> Worker<'a> {
+ 
+     /// Whether a constructor parameter of the class has exactly the type parameter as its type.
+     fn param_is_field(&mut self, c: ClassId, p: TParamId) -> bool {
++        if super::mcount::on() {
++            super::mcount::add(&super::mcount::FIELD_QUERIES);
++        }
+         self.complete_class(c);
+         let param = self.types.param(p);
+         self.syms.class(c).ctor.iter().any(|clause| clause.params.iter().any(|f| self.same_type(f.ty, param)))
+@@ -824,10 +910,19 @@ impl<'a> Worker<'a> {
+     /// through its value.
+     fn disjointness_boundary(&mut self, t: TypeId) -> TypeId {
+         let mut t = self.deref(t);
+-        for _ in 0..16 {
++        let steps = if super::mcount::caps_off() { usize::MAX } else { 16 };
++        for _ in 0..steps {
++            if super::mcount::on() {
++                super::mcount::add(&super::mcount::BOUNDARY_STEPS);
++            }
+             let next = match self.types.get(t) {
+                 Type::Param(p) => self.syms.tparam(p).upper,
+-                Type::Member(..) | Type::AppMember(..) | Type::Decl(_) => self.member_upper(t),
++                Type::Member(..) | Type::AppMember(..) | Type::Decl(_) => {
++                    if super::mcount::on() {
++                        super::mcount::add(&super::mcount::MEMBER_UPPER);
++                    }
++                    self.member_upper(t)
++                }
+                 Type::This(_) | Type::Term(_) | Type::Select(..) => self.path_underlying(t),
+                 Type::Refined(parent, _) => parent,
+                 Type::Rec(body) => body,
+@@ -855,6 +950,9 @@ impl<'a> Worker<'a> {
+             }
+             t = self.deref(next);
+         }
++        if super::mcount::on() {
++            super::mcount::add(&super::mcount::BOUNDARY_CAPPED);
++        }
+         t
+     }
+ 
+@@ -864,9 +962,15 @@ impl<'a> Worker<'a> {
+     /// operation on literals by its value and every `h *: t` with a known tail by the tuple.
+     pub fn normalize(&mut self, t: TypeId) -> TypeId {
+         if !self.types.is_reducible(t) {
++            if super::mcount::on() {
++                super::mcount::add(&super::mcount::NORMALIZE_SKIPS);
++            }
+             return t;
+         }
+-        if self.matches.stack.len() >= MAX_DEPTH {
++        if super::mcount::on() {
++            super::mcount::add(&super::mcount::NORMALIZE_VISITS);
++        }
++        if self.matches.stack.len() >= super::mcount::max_depth() {
+             return t;
+         }
+         let t = self.deref(t);
+@@ -973,7 +1077,10 @@ impl<'a> Worker<'a> {
+     /// a reduction that comes back to it is reported and stops.
+     fn after_reduction(&mut self, t: TypeId, shown: TypeId, r: TypeId, deep: bool) -> TypeId {
+         let t = self.canon(t);
+-        if self.matches.stack.iter().any(|&(open, _)| open == t) || self.matches.stack.len() >= MAX_DEPTH {
++        if self.matches.stack.iter().any(|&(open, _)| open == t) || self.matches.stack.len() >= super::mcount::max_depth() {
++            if super::mcount::on() {
++                super::mcount::add(&super::mcount::RECURSION_REPORTS);
++            }
+             self.report_match_recursion(shown);
+             return shown;
+         }
+@@ -987,6 +1094,9 @@ impl<'a> Worker<'a> {
+     /// application to its right-hand side, an operation on literals to its value, `h *: t` with
+     /// a known tail to the tuple. None where the head stays as it is.
+     pub fn reduce_head(&mut self, t: TypeId) -> Option<TypeId> {
++        if super::mcount::on() {
++            super::mcount::add(&super::mcount::REDUCE_HEAD);
++        }
+         match self.types.get(t) {
+             Type::Match(..) => {
+                 let r = self.reduce_match(t, t)?;
+diff --git a/src/typer/mcount.rs b/src/typer/mcount.rs
+new file mode 100644
+index 0000000000..d655e89313
+--- /dev/null
++++ b/src/typer/mcount.rs
+@@ -0,0 +1,180 @@
++//! The match reducer's baseline counters and switches, a probe never landed (tests/match-reducer/probe/counters.patch).
++//! Each is read from the environment once; unset, a hook costs one relaxed load.
++//! - `TEQ_MATCH_COUNTERS=1`: every count a process-wide atomic (the reduction's nesting a thread-local), printed on
++//!   stderr when the process exits. They write nothing but stderr: no product moves.
++//! - `TEQ_MATCH_DISJOINT_FALSE=1`: the disjointness mutation, `provably_disjoint` answering false; the number of
++//!   answers it forced is printed on stderr at exit (`teq match-reducer: provably_disjoint forced false N times`).
++//! - `TEQ_MATCH_MAX_DEPTH=<n>`: the reduction's nesting cap (`MAX_DEPTH`, 512) raised to n; `TEQ_MATCH_DISJOINT_CAPS=off`:
++//!   the disjointness caps (the 24 levels and the boundary's 16 steps) lifted; `TEQ_MATCH_STACK=<bytes>`: the compiler's
++//!   and the typer's thread stacks (`alloc::DEEP_STACK`, 1 GiB) set to that size. For the stack's number only.
++use std::cell::Cell;
++use std::sync::atomic::{AtomicU64, AtomicU8, AtomicUsize, Ordering::Relaxed};
++
++static STATE: AtomicU8 = AtomicU8::new(0);
++const COUNT: u8 = 1;
++const FALSE: u8 = 2;
++const CAPS_OFF: u8 = 4;
++const READ: u8 = 128;
++static MAX_DEPTH: AtomicUsize = AtomicUsize::new(512);
++
++macro_rules! counters {
++    ($($name:ident),* $(,)?) => { $(pub static $name: AtomicU64 = AtomicU64::new(0);)* };
++}
++counters!(
++    REQUESTS, CACHE_HITS, COMPUTED, MISS_INITIAL, MISS_VARS, MISS_GADT, MISS_TRACE, RECURSION_REPORTS, CASES_TRIED,
++    SNAPSHOTS, UNDONE, NOTE_SNAPSHOTS, NOTE_UNDONE, ALIAS_EXPANSIONS, ALIAS_MISSES, NORMALIZE_VISITS, NORMALIZE_SKIPS,
++    REDUCE_HEAD, DISJOINT_QUERIES, DISJOINT_PAIRS, DISJOINT_DEPTH_CAPPED, PENDING_HITS, BOUNDARY_STEPS, BOUNDARY_CAPPED,
++    COMMON_BASE_QUERIES, COMMON_BASES, FIELD_QUERIES, MEMBER_UPPER, ALLOCS, ALLOC_BYTES, FORCED_FALSE, MAX_NESTING,
++    MAX_STACK_BYTES,
++);
++
++thread_local! {
++    /// How many reductions (`reduce_match`) and disjointness queries (`provably_disjoint`) this thread is inside.
++    pub static INSIDE: Cell<u32> = const { Cell::new(0) };
++    /// The stack's address at the outermost of them: the stack a nesting takes is measured from it.
++    static OUTERMOST: Cell<usize> = const { Cell::new(0) };
++}
++
++/// An address on the current frame, for the depth of the stack below the outermost reduction.
++#[inline(never)]
++fn stack_address() -> usize {
++    let x = 0u8;
++    std::hint::black_box(&x) as *const u8 as usize
++}
++
++/// The typer's stack (`alloc::DEEP_STACK`, 1 GiB), or `TEQ_MATCH_STACK` bytes for the stack's number.
++pub fn deep_stack() -> usize {
++    std::env::var("TEQ_MATCH_STACK").ok().and_then(|v| v.parse::<usize>().ok()).unwrap_or(crate::alloc::DEEP_STACK)
++}
++
++#[inline]
++fn state() -> u8 {
++    match STATE.load(Relaxed) {
++        0 => init(),
++        s => s,
++    }
++}
++
++#[inline]
++pub fn on() -> bool {
++    state() & COUNT != 0
++}
++
++/// The allocator's hook: whether to count (read without initialising: the allocator runs before `main`).
++#[inline]
++pub fn counting() -> bool {
++    STATE.load(Relaxed) & COUNT != 0
++}
++
++#[inline]
++pub fn disjoint_false() -> bool {
++    state() & FALSE != 0
++}
++
++#[inline]
++pub fn caps_off() -> bool {
++    state() & CAPS_OFF != 0
++}
++
++#[inline]
++pub fn max_depth() -> usize {
++    state();
++    MAX_DEPTH.load(Relaxed)
++}
++
++extern "C" {
++    fn atexit(cb: extern "C" fn()) -> i32;
++}
++
++#[cold]
++pub fn init() -> u8 {
++    let is = |k: &str, v: &str| std::env::var(k).is_ok_and(|x| x == v);
++    let mut s = READ;
++    if is("TEQ_MATCH_COUNTERS", "1") {
++        s |= COUNT;
++    }
++    if is("TEQ_MATCH_DISJOINT_FALSE", "1") {
++        s |= FALSE;
++    }
++    if is("TEQ_MATCH_DISJOINT_CAPS", "off") {
++        s |= CAPS_OFF;
++    }
++    if let Some(n) = std::env::var("TEQ_MATCH_MAX_DEPTH").ok().and_then(|v| v.parse::<usize>().ok()) {
++        MAX_DEPTH.store(n, Relaxed);
++    }
++    if STATE.compare_exchange(0, s, Relaxed, Relaxed).is_ok() && s & (COUNT | FALSE) != 0 {
++        unsafe {
++            atexit(dump);
++        }
++    }
++    STATE.load(Relaxed)
++}
++
++#[inline]
++pub fn add(c: &AtomicU64) {
++    c.fetch_add(1, Relaxed);
++}
++
++#[inline]
++pub fn add_n(c: &AtomicU64, n: u64) {
++    c.fetch_add(n, Relaxed);
++}
++
++pub fn enter() {
++    let sp = stack_address();
++    INSIDE.with(|d| {
++        if d.get() == 0 {
++            OUTERMOST.with(|o| o.set(sp));
++        }
++        d.set(d.get() + 1);
++        MAX_NESTING.fetch_max(d.get() as u64, Relaxed);
++    });
++    let top = OUTERMOST.with(|o| o.get());
++    MAX_STACK_BYTES.fetch_max(top.saturating_sub(sp) as u64, Relaxed);
++}
++
++pub fn exit() {
++    INSIDE.with(|d| d.set(d.get() - 1));
++}
++
++/// An allocation of `bytes`, counted where this thread is inside a reduction or a disjointness query.
++#[inline]
++pub fn alloc(bytes: usize) {
++    if INSIDE.with(|d| d.get()) > 0 {
++        ALLOCS.fetch_add(1, Relaxed);
++        ALLOC_BYTES.fetch_add(bytes as u64, Relaxed);
++    }
++}
++
++fn peak_rss_kb() -> u64 {
++    std::fs::read_to_string("/proc/self/status")
++        .ok()
++        .and_then(|s| s.lines().find(|l| l.starts_with("VmHWM:")).and_then(|l| l.split_whitespace().nth(1)?.parse().ok()))
++        .unwrap_or(0)
++}
++
++extern "C" fn dump() {
++    let g = |c: &AtomicU64| c.load(Relaxed);
++    if STATE.load(Relaxed) & FALSE != 0 {
++        eprintln!("teq match-reducer: provably_disjoint forced false {} times", g(&FORCED_FALSE));
++    }
++    if STATE.load(Relaxed) & COUNT == 0 {
++        return;
++    }
++    let misses = g(&MISS_INITIAL) + g(&MISS_VARS) + g(&MISS_GADT) + g(&MISS_TRACE);
++    eprintln!(
++        "teq match counters: requests {}; cache hits {}; computed {} (misses {}: initial {}, open variables {}, gadt {}, \
++         recording a trace {}); context footprint: none in teq (the cache key is the match type alone); recursion reports {}; \
++         deepest nesting {}; cases tried {}; snapshots {} (undo entries {}); note snapshots {} (undo entries {}); alias \
++         expansions {} (computed {}); normalize visits {} (skipped as irreducible {}); head reductions {}; disjointness \
++         queries {} (pairs {}, depth cap met {}, pending pairs met {}); boundary steps {} (step cap met {}); common-base \
++         queries {} (bases compared {}); field queries {}; member upper bounds {}; allocations {} ({} bytes) inside a \
++         reduction or a disjointness query; peak rss {} kB; the stack below the outermost reduction at its deepest {} bytes",
++        g(&REQUESTS), g(&CACHE_HITS), g(&COMPUTED), misses, g(&MISS_INITIAL), g(&MISS_VARS), g(&MISS_GADT),
++        g(&MISS_TRACE), g(&RECURSION_REPORTS), g(&MAX_NESTING), g(&CASES_TRIED), g(&SNAPSHOTS), g(&UNDONE),
++        g(&NOTE_SNAPSHOTS), g(&NOTE_UNDONE), g(&ALIAS_EXPANSIONS), g(&ALIAS_MISSES), g(&NORMALIZE_VISITS),
++        g(&NORMALIZE_SKIPS), g(&REDUCE_HEAD), g(&DISJOINT_QUERIES), g(&DISJOINT_PAIRS), g(&DISJOINT_DEPTH_CAPPED),
++        g(&PENDING_HITS), g(&BOUNDARY_STEPS), g(&BOUNDARY_CAPPED), g(&COMMON_BASE_QUERIES), g(&COMMON_BASES),
++        g(&FIELD_QUERIES), g(&MEMBER_UPPER), g(&ALLOCS), g(&ALLOC_BYTES), peak_rss_kb(), g(&MAX_STACK_BYTES)
++    );
++}
+diff --git a/src/typer/mod.rs b/src/typer/mod.rs
+index dd913da54d..077babf146 100644
+--- a/src/typer/mod.rs
++++ b/src/typer/mod.rs
+@@ -37,6 +37,7 @@ mod substitution;
+ mod interop;
+ pub mod loader;
+ mod matchtypes;
++pub mod mcount;
+ mod measured;
+ mod merge;
+ pub mod thread;
+diff --git a/src/typer/thread.rs b/src/typer/thread.rs
+index 504850b1ce..69eaa565b0 100644
+--- a/src/typer/thread.rs
++++ b/src/typer/thread.rs
+@@ -45,7 +45,7 @@ thread_local! {
+ fn start() -> Mutex<TypingThread> {
+     let (jobs, inbox) = channel::<Job>();
+     let (finished, done) = channel::<()>();
+-    let thread = std::thread::Builder::new().name("teq-typer".to_string()).stack_size(crate::alloc::DEEP_STACK);
++    let thread = std::thread::Builder::new().name("teq-typer".to_string()).stack_size(crate::typer::mcount::deep_stack());
+     thread
+         .spawn(move || {
+             crate::alloc::enter();

@@ -1,0 +1,32 @@
+{
+ "exit": 0,
+ "crash": null,
+ "diagnostics": [
+  [
+   "warning",
+   "Probe.scala",
+   3,
+   7,
+   "E184",
+   "Match type reduction failed since selector String\nmatches none of the cases\n\n    case Int => String"
+  ],
+  [
+   "warning",
+   "Probe.scala",
+   4,
+   7,
+   "E184",
+   "Match type reduction failed since selector String\nmatches none of the cases\n\n    case Int => String"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "2 warnings found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

@@ -1,0 +1,24 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Consumer.scala",
+   1,
+   36,
+   "E007",
+   "Found:    Probe.M[String | Int]\nRequired: Boolean\n\nNote: a match type could not be fully reduced:\n\n  trying to reduce  Probe.M[String | Int]\n  failed since selector String | Int\n  does not match  case Int => Int\n  and cannot be shown to be disjoint from it either.\n  Therefore, reduction cannot advance to the remaining cases\n\n    case String => String\n    case Any => Boolean"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

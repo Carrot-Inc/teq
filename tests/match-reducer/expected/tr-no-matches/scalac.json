@@ -1,0 +1,40 @@
+{
+ "exit": 1,
+ "crash": null,
+ "diagnostics": [
+  [
+   "error",
+   "Probe.scala",
+   3,
+   33,
+   "E007",
+   "Found:    (x : String)\nRequired: Probe.M[String]\n\nNote: a match type could not be fully reduced:\n\n  trying to reduce  Probe.M[String]\n  failed since selector String\n  matches none of the cases\n\n    case Int => String\n    case Boolean => Long"
+  ],
+  [
+   "warning",
+   "Probe.scala",
+   3,
+   7,
+   "E184",
+   "Match type reduction failed since selector String\nmatches none of the cases\n\n    case Int => String\n    case Boolean => Long"
+  ],
+  [
+   "warning",
+   "Probe.scala",
+   3,
+   7,
+   "E184",
+   "Match type reduction failed since selector String\nmatches none of the cases\n\n    case Int => String\n    case Boolean => Long"
+  ],
+  [
+   "warning",
+   "",
+   0,
+   0,
+   "",
+   "2 warnings found\n1 error found"
+  ]
+ ],
+ "main": null,
+ "output": null
+}

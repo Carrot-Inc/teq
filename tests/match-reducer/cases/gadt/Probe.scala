@@ -1,0 +1,1 @@
+enum Tag[A] { case Str extends Tag[String]; case Num extends Tag[Int] }; object Probe { type M[X] = X match { case String => String; case _ => Int }; def f[A](t: Tag[A], x: M[A]): A = t match { case Tag.Str => x; case Tag.Num => x } }

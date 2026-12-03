@@ -333,6 +333,8 @@ machine=(
 #   at a host load of 42 to 66); runs hosted and as a required pre-check at a stack's head that carries compiler source
 # excluded: inline-bindings  the inline receiver tables (13,554 legs) and scalac 3.8.4 compiling the receiver table's 487
 #   libraries, about eight minutes (master's release, 462 s on a sixteen at a host load of 84 to 100); runs hosted
+# excluded: match-reducer  12 to 23 seconds with scala-cli (its self-test 44); runs hosted and as a required pre-check at a stack's head
+#   that carries compiler source
 # excluded: release-actions  about eleven minutes, more than a shard's share; the GitHub gate runs it, a job of its own
 # excluded: release-scripts  about eleven minutes, more than a shard's share; the GitHub gate runs it, a job of its own
 # The suites the machines run as pieces (tests/support/pieces.sh), `<suite>:<n>`: each piece is a line of the plan

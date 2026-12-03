@@ -205,6 +205,15 @@ jobs:
             minutes: 40
             jars: true
             online: true
+          # The match reducer suite (tests/match-reducer): the design read's 175 programs and the reduction's cells held to
+          # scalac 3.8.4's records (exit, diagnostics with their traces, codes, the exact type in the pickle, each product
+          # read by the other compiler, runs on three targets); out of the landing gate (12 to 23 seconds with scala-cli, its self-test 44)
+          # and a required pre-check at a stack's head that carries compiler source.
+          - group: match-reducer
+            suites: match-reducer
+            minutes: 20
+            jars: true
+            online: true
           - group: inline-match
             suites: inline-match
             minutes: 15
