@@ -1385,7 +1385,7 @@ impl<'a> Worker<'a> {
             if let Some(super::Frame::Locals { tparams, .. }) = self.env.frames.last_mut() {
                 tparams.push((n, p));
             }
-            self.case_binders.push((n, pt));
+            self.cmp.case_binders.push((n, pt));
             let ty = self.quoted_type_of(pt);
             let given_name = self.interner.intern(&format!("{}$Type", self.name_ref(n)));
             let given = self.new_local(given_name, SymKind::Val, ty, span);

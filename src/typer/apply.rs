@@ -7174,7 +7174,7 @@ impl<'a> Worker<'a> {
         if let Some(exp) = self.concrete_expected(expected) {
             if self.canon(exp) != self.b.t_unit && exp != ANY {
                 let mark = self.snapshot();
-                let outer = std::mem::replace(&mut self.necessary_either, true);
+                let outer = std::mem::replace(&mut self.cmp.necessary_either, true);
                 let compared = self.normalized_for_proto(ret_ty, exp);
                 let mut ok = self.is_sub(compared, exp);
                 if !ok && self.types.has_vars(exp) {
@@ -7189,7 +7189,7 @@ impl<'a> Worker<'a> {
                         *ret = captured;
                     }
                 }
-                self.necessary_either = outer;
+                self.cmp.necessary_either = outer;
                 if !ok {
                     self.rollback(&mark);
                 }

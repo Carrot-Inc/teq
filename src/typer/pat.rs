@@ -62,7 +62,7 @@ impl<'a> Worker<'a> {
         for c in &clauses {
             self.push_scope();
             let gadt_mark = self.gadt.len();
-            let binders_mark = self.case_binders.len();
+            let binders_mark = self.cmp.case_binders.len();
             let was_open = std::mem::replace(&mut self.gadt_open, true);
             let was_dead = std::mem::replace(&mut self.dead_case, caught_all);
             let pat = self.type_pattern(c.pat, pty);
@@ -87,7 +87,7 @@ impl<'a> Worker<'a> {
                 }
             };
             self.gadt.truncate(gadt_mark);
-            self.case_binders.truncate(binders_mark);
+            self.cmp.case_binders.truncate(binders_mark);
             self.pop_scope();
             out.push(TCase { pat, guard, body });
             body_types.push(bty);
@@ -174,7 +174,7 @@ impl<'a> Worker<'a> {
         let mut shaped = true;
         for (c, &mc) in clauses.iter().zip(&mcases) {
             self.push_scope();
-            let binders_mark = self.case_binders.len();
+            let binders_mark = self.cmp.case_binders.len();
             let was_open = std::mem::replace(&mut self.gadt_open, true);
             self.type_pattern(c.pat, sty);
             self.gadt_open = was_open;
@@ -185,7 +185,7 @@ impl<'a> Worker<'a> {
                 },
                 _ => self.types.items(mc.binders).is_empty() && self.is_same(mc.pattern, ANY),
             };
-            self.case_binders.truncate(binders_mark);
+            self.cmp.case_binders.truncate(binders_mark);
             self.pop_scope();
             if !fits {
                 shaped = false;
@@ -200,7 +200,7 @@ impl<'a> Worker<'a> {
     /// bound since `binders_mark`, in order: its pattern and its body.
     fn instantiated_case(&mut self, mc: MatchCase, binders_mark: usize) -> Option<(TypeId, TypeId)> {
         let binders: Vec<TypeId> = self.types.items(mc.binders).to_vec();
-        let bound: Vec<TypeId> = self.case_binders[binders_mark..].iter().map(|&(_, t)| t).collect();
+        let bound: Vec<TypeId> = self.cmp.case_binders[binders_mark..].iter().map(|&(_, t)| t).collect();
         if binders.len() != bound.len() {
             return None;
         }
@@ -606,11 +606,11 @@ impl<'a> Worker<'a> {
                 // (`testNotNull`), which no type pattern takes, whatever the type a stored body's
                 // abstract pattern type comes to at an expansion.
                 let mark = self.snapshot();
-                let held_before = super::members::held_through_bound();
+                let held_before = self.cmp.held_through_bound;
                 let conforms = self.is_sub(sty, t) && self.trail.len() == mark.at();
                 // The scrutinee conforms by a member that a refinement of a type parameter's
                 // bound declares, and by nothing written on its own type.
-                let conforms_through_bound = conforms && super::members::held_through_bound() != held_before;
+                let conforms_through_bound = conforms && self.cmp.held_through_bound != held_before;
                 self.rollback(&mark);
                 self.refine_gadt(t, sty);
                 let always = conforms && !self.scrutinee_may_be_null(sty);
@@ -1242,7 +1242,7 @@ impl<'a> Worker<'a> {
             let p = self.syms.new_tparam(n, 0);
             self.note_pattern_tparam(p);
             let t = self.types.param(p);
-            self.case_binders.push((n, t));
+            self.cmp.case_binders.push((n, t));
             // The case's own scope, where the body names the variable as a type.
             if let Some(super::Frame::Locals { tparams, .. }) = self.env.frames.last_mut() {
                 tparams.push((n, p));
@@ -3562,7 +3562,7 @@ impl<'a> Worker<'a> {
     /// A type variable the pattern of the case binds (`case l: List[t]`), which a type test
     /// leaves undetermined as it does a wildcard.
     fn is_case_binder(&self, t: TypeId) -> bool {
-        self.case_binders.iter().any(|&(_, b)| b == t)
+        self.cmp.case_binders.iter().any(|&(_, b)| b == t)
     }
 }
 

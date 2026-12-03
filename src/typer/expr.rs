@@ -7432,23 +7432,23 @@ impl<'a> Worker<'a> {
         if a == b {
             return true;
         }
-        if self.sames.as_ref().is_some_and(|m| m.get(&self.canon(a)) == Some(&self.canon(b))) {
+        if self.cmp.sames.as_ref().is_some_and(|m| m.get(&self.canon(a)) == Some(&self.canon(b))) {
             return true;
         }
-        self.same_level += 1;
-        let saved = if self.same_level >= 3 { Some(self.sames.replace(FxMap::default())) } else { None }; // dotty's startSameTypeTrackingLevel
+        self.cmp.same_level += 1;
+        let saved = if self.cmp.same_level >= 3 { Some(self.cmp.sames.replace(FxMap::default())) } else { None }; // dotty's startSameTypeTrackingLevel
         let mark = self.snapshot();
         let res = self.is_sub(a, b) && self.is_sub(b, a);
         if !res {
             self.rollback(&mark);
         }
-        self.same_level -= 1;
+        self.cmp.same_level -= 1;
         if let Some(saved) = saved {
-            self.sames = saved;
+            self.cmp.sames = saved;
         }
         if res {
             let (ub, ua) = (self.canon(b), self.canon(a));
-            if let Some(m) = self.sames.as_mut() {
+            if let Some(m) = self.cmp.sames.as_mut() {
                 m.insert(ub, ua);
             }
         }

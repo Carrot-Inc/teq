@@ -80,7 +80,7 @@ impl<'a> Worker<'a> {
         let mut caught_all = false;
         for c in ast.case_list(t.cases).to_vec() {
             self.push_scope();
-            let binders_mark = self.case_binders.len();
+            let binders_mark = self.cmp.case_binders.len();
             let was_open = std::mem::replace(&mut self.gadt_open, true);
             let was_dead = std::mem::replace(&mut self.dead_case, caught_all);
             let pat = self.type_pattern(c.pat, throwable);
@@ -89,7 +89,7 @@ impl<'a> Worker<'a> {
             self.gadt_open = was_open;
             let guard = c.guard.map(|g| self.check_expr(g, self.b.t_boolean));
             let (te, ty) = branch(self, c.body);
-            self.case_binders.truncate(binders_mark);
+            self.cmp.case_binders.truncate(binders_mark);
             self.pop_scope();
             cases.push(TCase { pat, guard, body: te });
             branches.push((te, ty));

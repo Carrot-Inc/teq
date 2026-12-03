@@ -539,6 +539,11 @@ companion_mirror_order	pass	-
 companion_ref_quoted_class	pass	-	
 companion_unapply_through_prefix	pass	-	
 comparable_boxes	pass	-	
+comparer_frozen_nested_lookup	pass	-	
+comparer_restore_case_binders	pass	-	
+comparer_restore_kind_walk	pass	-	
+comparer_restore_match_reducer	pass	-	
+comparer_restore_singleton_bound	pass	-	
 compiletime_string_ops	fail	-	error: Found: "urge"
 compound_assignment_lifted	pass	-	
 concat_order	pass	-	

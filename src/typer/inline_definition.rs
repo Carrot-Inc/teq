@@ -636,7 +636,7 @@ impl<'a> Worker<'a> {
         let sig = self.sig_arc(sym);
         let marks = (self.diags.items.len(), self.deferred_matches.len(), self.deferred_bounds.len());
         let notes = Notes { sym, tparams: sig.tparams.clone(), pattern_tparams: Vec::new(), reducible: Vec::new(), deferred: Vec::new(), type_args: Vec::new(), type_trees: Vec::new(), splices: Vec::new(), leaf_tests: Vec::new(), imports: Vec::new(), hoisted: Vec::new(), lifted_args: Vec::new(), pending_imports: Vec::new(), unplaced_aliases: Vec::new(), pending_aliases: Vec::new(), aliases: Vec::new(), classes: Vec::new(), class_bodies: Vec::new(), blocks: Vec::new(), inline_vals: Vec::new(), inferred_vals: Vec::new(), pickle_inferred_vals: Vec::new(), written_targs: Vec::new(), held: None };
-        let case_binders = std::mem::take(&mut self.case_binders);
+        let case_binders = std::mem::take(&mut self.cmp.case_binders);
         self.outside_annotation(|t| {
             t.outside_search(|t| {
                 t.outside_inline(|t| {
@@ -648,7 +648,7 @@ impl<'a> Worker<'a> {
                 })
             })
         });
-        self.case_binders = case_binders;
+        self.cmp.case_binders = case_binders;
         self.drop_reported_since(marks.0);
         self.deferred_matches.truncate(marks.1);
         self.deferred_bounds.truncate(marks.2);
@@ -670,7 +670,7 @@ impl<'a> Worker<'a> {
         let env = self.env_at(file, owner, span.start);
         let marks = (self.diags.items.len(), self.deferred_matches.len(), self.deferred_bounds.len());
         let notes = Notes { sym, tparams: sig.tparams.clone(), pattern_tparams: Vec::new(), reducible: Vec::new(), deferred: Vec::new(), type_args: Vec::new(), type_trees: Vec::new(), splices: Vec::new(), leaf_tests: Vec::new(), imports: Vec::new(), hoisted: Vec::new(), lifted_args: Vec::new(), pending_imports: Vec::new(), unplaced_aliases: Vec::new(), pending_aliases: Vec::new(), aliases: Vec::new(), classes: Vec::new(), class_bodies: Vec::new(), blocks: Vec::new(), inline_vals: Vec::new(), inferred_vals: Vec::new(), pickle_inferred_vals: Vec::new(), written_targs: Vec::new(), held: None };
-        let case_binders = std::mem::take(&mut self.case_binders);
+        let case_binders = std::mem::take(&mut self.cmp.case_binders);
         let index = self.index.take();
         let ty = self.outside_annotation(|t| {
             t.outside_search(|t| {
@@ -685,7 +685,7 @@ impl<'a> Worker<'a> {
             })
         });
         self.index = index;
-        self.case_binders = case_binders;
+        self.cmp.case_binders = case_binders;
         let failed = self.diags.items[marks.0..].iter().any(|d| !d.is_warning);
         self.drop_reported_since(marks.0);
         self.deferred_matches.truncate(marks.1);
@@ -899,7 +899,7 @@ impl<'a> Worker<'a> {
         let index = if keeps_index { None } else { self.index.take() };
         let index_mark = self.index_mark();
         let notes = Notes { sym, tparams: sig.tparams.clone(), pattern_tparams: Vec::new(), reducible: Vec::new(), deferred: Vec::new(), type_args: Vec::new(), type_trees: Vec::new(), splices: Vec::new(), leaf_tests: Vec::new(), imports: Vec::new(), hoisted: Vec::new(), lifted_args: Vec::new(), pending_imports: Vec::new(), unplaced_aliases: Vec::new(), pending_aliases: Vec::new(), aliases: Vec::new(), classes: Vec::new(), class_bodies: Vec::new(), blocks: Vec::new(), inline_vals: Vec::new(), inferred_vals: Vec::new(), pickle_inferred_vals: Vec::new(), written_targs: Vec::new(), held: None };
-        let case_binders = std::mem::take(&mut self.case_binders);
+        let case_binders = std::mem::take(&mut self.cmp.case_binders);
         // The expansion by substitution reads the type of every node of the stored body, which
         // a build that keeps no types keeps aside for the record alone.
         let aside = self.prog.keep_types_aside();
@@ -926,7 +926,7 @@ impl<'a> Worker<'a> {
             })
         });
         self.deps_leave(recorded);
-        self.case_binders = case_binders;
+        self.cmp.case_binders = case_binders;
         if keeps_index {
             self.index_keep_body(sym, index_mark, file, def_span);
         } else {

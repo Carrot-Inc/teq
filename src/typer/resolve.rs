@@ -3821,15 +3821,15 @@ impl<'a> Worker<'a> {
     pub(super) fn resolve_definition_type(&mut self, ty: TyExprId) -> TypeId {
         let mut vars: Vec<(TyExprId, Name)> = Vec::new();
         self.pattern_type_vars(ty, &mut vars);
-        let mark = self.case_binders.len();
+        let mark = self.cmp.case_binders.len();
         for (id, n) in vars {
             let span = self.cur_ast().ty_spans[id.idx()];
             let named = self.resolve_type_name(id, n, span);
             let t = self.resolved_type_at(named, id);
-            self.case_binders.push((n, t));
+            self.cmp.case_binders.push((n, t));
         }
         let t = self.resolve_type(ty);
-        self.case_binders.truncate(mark);
+        self.cmp.case_binders.truncate(mark);
         t
     }
 
@@ -4547,7 +4547,7 @@ impl<'a> Worker<'a> {
             }
             TyExpr::Wildcard => ANY,
             TyExpr::BoundedWildcard(_, hi) => self.resolve_type(hi),
-            TyExpr::TypeVar(n) => match self.case_binders.iter().rev().find(|(m, _)| *m == n) {
+            TyExpr::TypeVar(n) => match self.cmp.case_binders.iter().rev().find(|(m, _)| *m == n) {
                 Some(&(_, b)) => b,
                 None => match self.inline.pat_vars.iter().rev().find(|(m, _)| *m == n) {
                     Some(&(_, v)) => v,
@@ -5613,7 +5613,7 @@ impl<'a> Worker<'a> {
     }
 
     pub(super) fn unbound_type_var_name(&self, n: Name) -> bool {
-        !self.inline.pat_vars.iter().any(|(m, _)| *m == n) && !self.case_binders.iter().any(|(m, _)| *m == n)
+        !self.inline.pat_vars.iter().any(|(m, _)| *m == n) && !self.cmp.case_binders.iter().any(|(m, _)| *m == n)
     }
 
     /// Each argument of a type application has the kind of its parameter, by arity, and lies

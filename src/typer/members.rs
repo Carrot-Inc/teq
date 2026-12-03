@@ -8,19 +8,6 @@ use crate::intern::{FxMap, Name};
 use crate::symbols::*;
 use crate::types::*;
 
-thread_local! {
-    /// How many refinements, on this thread, held by a type parameter's bound alone: the member
-    /// a refinement of the bound declares, where no refinement written on the type and no
-    /// class's member held (`refinement_holds`). A comparison's caller reads it before and
-    /// after to learn that the comparison held that way (`held_through_bound`).
-    static HELD_THROUGH_BOUND: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
-}
-
-/// The count of refinements that held by a type parameter's bound alone on this thread.
-pub(super) fn held_through_bound() -> u64 {
-    HELD_THROUGH_BOUND.with(|n| n.get())
-}
-
 /// What a type member is through a prefix.
 #[derive(Clone, Copy, Debug)]
 pub enum MemberInfo {
@@ -2447,7 +2434,7 @@ impl<'a> Worker<'a> {
                         let sig = self.refinement_sig(r);
                         let held = self.term_member_qualifies(wanted_ref, &wanted, sig, s, ANY, name, false, parent);
                         if held {
-                            HELD_THROUGH_BOUND.with(|n| n.set(n.get() + 1));
+                            self.cmp.held_through_bound += 1;
                         }
                         held
                     }

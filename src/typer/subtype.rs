@@ -1382,7 +1382,7 @@ impl<'a> Worker<'a> {
                 }
                 self.rollback(&mark);
             }
-            if self.necessary_either && self.types.has_vars(x) && self.types.has_vars(y) {
+            if self.cmp.necessary_either && self.types.has_vars(x) && self.types.has_vars(y) {
                 if let Some(ok) = self.is_sub_inter_necessary(x, y, b, mark.at()) {
                     return ok;
                 }

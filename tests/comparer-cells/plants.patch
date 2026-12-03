@@ -1,0 +1,366 @@
+diff --git a/src/planted.rs b/src/planted.rs
+index cc9a0bec21..adc0a97dbe 100644
+--- a/src/planted.rs
++++ b/src/planted.rs
+@@ -8,6 +8,66 @@
+ use std::sync::OnceLock;
+ use std::time::{Duration, Instant};
+ 
++/// The comparer's restore cells' plants (a probe's, never landed): the state operation the named cell holds is removed.
++pub fn restore(name: &str) -> bool {
++    static PLANT: OnceLock<Option<String>> = OnceLock::new();
++    PLANT.get_or_init(|| {
++        let v = std::env::var("TEQ_PLANT_RESTORE").ok();
++        if let Some(v) = &v {
++            if !PLANTS.contains(&v.as_str()) {
++                eprintln!("teq: TEQ_PLANT_RESTORE={v} names no plant (the plants: {})", PLANTS.join(" "));
++                std::process::exit(2);
++            }
++        }
++        v
++    }).as_deref() == Some(name)
++}
++
++/// The plants' names, each removing one state operation.
++pub const PLANTS: [&str; 19] = [
++    "alias_path_not_consumed", "necessary_not_restored_at_call", "same_level_no_decrement", "singleton_no_decrement",
++    "bounds_projection", "case_binders", "case_binders_inline", "lambda_levels", "lookup_cycle", "merged_overload",
++    "path_approx", "simplifying_normal", "unchecked_top", "union_join", "gadt_in_use", "same_type", "frozen_nested_lookup",
++    "kind_walk", "match_reducer",
++];
++
++/// `TEQ_PLANT_FIRED=1`: the plant's operation changed the state here; its count is printed at each power of two.
++pub fn fired(name: &str) {
++    use std::sync::atomic::{AtomicU64, Ordering};
++    static ON: OnceLock<bool> = OnceLock::new();
++    static COUNTS: [AtomicU64; 19] = [const { AtomicU64::new(0) }; 19];
++    if !*ON.get_or_init(|| std::env::var_os("TEQ_PLANT_FIRED").is_some_and(|v| v == "1")) {
++        return;
++    }
++    let i = PLANTS.iter().position(|&p| p == name).expect("a plant's name");
++    let n = COUNTS[i].fetch_add(1, Ordering::Relaxed) + 1;
++    if n.is_power_of_two() {
++        eprintln!("teq plant fired {name} {n}");
++    }
++}
++
++/// The plant a field of the context's own class is removed under, if any.
++pub fn restore_field(field: &str) -> bool {
++    match field {
++        "simplifying_normal" => restore("simplifying_normal"),
++        "join_wild" | "soft_lub" => restore("union_join"),
++        "gadt_in_use" => restore("gadt_in_use"),
++        "sames" => restore("same_type"),
++        _ => false,
++    }
++}
++
++/// The plant of a field of the context's own class, for its fired count.
++pub fn field_plant(field: &str) -> Option<&'static str> {
++    match field {
++        "simplifying_normal" => Some("simplifying_normal"),
++        "join_wild" | "soft_lub" => Some("union_join"),
++        "gadt_in_use" => Some("gadt_in_use"),
++        "sames" => Some("same_type"),
++        _ => None,
++    }
++}
++
+ /// Leave the trailing inline map's mark in the worker's numbering for the cases-threads check.
+ pub fn for_map_mark() -> bool {
+     static PLANT: OnceLock<bool> = OnceLock::new();
+diff --git a/src/typer/apply.rs b/src/typer/apply.rs
+index f5a72b5a6b..00ec214af1 100644
+--- a/src/typer/apply.rs
++++ b/src/typer/apply.rs
+@@ -7189,7 +7189,8 @@ impl<'a> Worker<'a> {
+                         *ret = captured;
+                     }
+                 }
+-                self.cmp.necessary_either = outer;
++                if self.cmp.necessary_either != outer { crate::planted::fired("necessary_not_restored_at_call"); }
++                if !crate::planted::restore("necessary_not_restored_at_call") { self.cmp.necessary_either = outer; }
+                 if !ok {
+                     self.rollback(&mark);
+                 }
+diff --git a/src/typer/check.rs b/src/typer/check.rs
+index 0c47863db2..424894b3b1 100644
+--- a/src/typer/check.rs
++++ b/src/typer/check.rs
+@@ -2221,7 +2221,8 @@ Here are two possible ways to resolve this:
+                     Ok(KindInfo::Unknown) => Ok(KindInfo::Unknown),
+                     Err(e) => Err(e),
+                 };
+-                self.kind_walk.pop();
++                crate::planted::fired("kind_walk");
++                if !crate::planted::restore("kind_walk") { self.kind_walk.pop(); }
+                 r
+             }
+             Type::BoundedWild(_, u) | Type::Annotated(u) => self.apply_if_parameterized(u, args),
+@@ -2354,7 +2355,8 @@ Here are two possible ways to resolve this:
+                     Ok(KindInfo::Unknown) => Ok(None),
+                     Err(e) => Err(e),
+                 };
+-                self.kind_walk.pop();
++                crate::planted::fired("kind_walk");
++                if !crate::planted::restore("kind_walk") { self.kind_walk.pop(); }
+                 r
+             }
+             Type::BoundedWild(_, hi) => self.hk_result_reads(hi),
+@@ -2430,7 +2432,8 @@ Here are two possible ways to resolve this:
+                     Ok(KindInfo::Unknown) => Ok(Vec::new()),
+                     Err(e) => Err(e),
+                 };
+-                self.kind_walk.pop();
++                crate::planted::fired("kind_walk");
++                if !crate::planted::restore("kind_walk") { self.kind_walk.pop(); }
+                 r
+             }
+             Type::BoundedWild(_, hi) => self.type_params_reads(hi),
+@@ -2456,7 +2459,8 @@ Here are two possible ways to resolve this:
+         };
+         if dealiased != t && self.kind_walk_enter(t) {
+             let r = self.has_simple_kind_reads(dealiased);
+-            self.kind_walk.pop();
++            crate::planted::fired("kind_walk");
++            if !crate::planted::restore("kind_walk") { self.kind_walk.pop(); }
+             return r;
+         }
+         Ok(false)
+@@ -2479,7 +2483,8 @@ Here are two possible ways to resolve this:
+                     Ok(_) => Ok(false),
+                     Err(e) => Err(e),
+                 };
+-                self.kind_walk.pop();
++                crate::planted::fired("kind_walk");
++                if !crate::planted::restore("kind_walk") { self.kind_walk.pop(); }
+                 r
+             }
+             Type::AppParam(f, _) => {
+@@ -2498,7 +2503,8 @@ Here are two possible ways to resolve this:
+                     Ok(KindInfo::Unknown) => Ok(false),
+                     Err(e) => Err(e),
+                 };
+-                self.kind_walk.pop();
++                crate::planted::fired("kind_walk");
++                if !crate::planted::restore("kind_walk") { self.kind_walk.pop(); }
+                 r
+             }
+             Type::AppVar(v, _) => {
+diff --git a/src/typer/context.rs b/src/typer/context.rs
+index e6cb05174d..22ce426c6b 100644
+--- a/src/typer/context.rs
++++ b/src/typer/context.rs
+@@ -94,6 +94,12 @@ macro_rules! worker_fields {
+                 $(let $o = if neutral::$on(&self$(.$oc)?.$o) { None } else { Some(std::mem::take(&mut self$(.$oc)?.$o)) };)*
+                 let r = f(self);
+                 $(
++                    if let Some(plant) = crate::planted::field_plant(stringify!($o)) {
++                        if $o.is_some() || !neutral::$on(&self$(.$oc)?.$o) {
++                            crate::planted::fired(plant);
++                        }
++                    }
++                    if !crate::planted::restore_field(stringify!($o)) {
+                     match $o {
+                         Some(own) => self$(.$oc)?.$o = own,
+                         None => {
+@@ -102,6 +108,7 @@ macro_rules! worker_fields {
+                             }
+                         }
+                     }
++                    }
+                 )*
+                 $(
+                     if self$(.$sc)?.$s.len() > $s.0 {
+diff --git a/src/typer/expr.rs b/src/typer/expr.rs
+index 09d8ac18a1..f3e89d5701 100644
+--- a/src/typer/expr.rs
++++ b/src/typer/expr.rs
+@@ -7442,7 +7442,8 @@ impl<'a> Worker<'a> {
+         if !res {
+             self.rollback(&mark);
+         }
+-        self.cmp.same_level -= 1;
++        crate::planted::fired("same_level_no_decrement");
++        if !crate::planted::restore("same_level_no_decrement") { self.cmp.same_level -= 1; }
+         if let Some(saved) = saved {
+             self.cmp.sames = saved;
+         }
+diff --git a/src/typer/inline.rs b/src/typer/inline.rs
+index dc0fc5c865..4b5d3ecaa7 100644
+--- a/src/typer/inline.rs
++++ b/src/typer/inline.rs
+@@ -1307,7 +1307,8 @@ impl<'a> Worker<'a> {
+         let case_binders = std::mem::take(&mut self.cmp.case_binders);
+         // A body the source does not write has its stored record alone, no retype path.
+         if body.body.is_none() && (entry.is_err() || super::substitution::measures_copy()) {
+-            self.cmp.case_binders = case_binders;
++            if self.cmp.case_binders != case_binders { crate::planted::fired("case_binders_inline"); }
++        if !crate::planted::restore("case_binders_inline") { self.cmp.case_binders = case_binders; }
+             return None;
+         }
+         let result = self.with_env(env, |t| match &entry {
+@@ -1328,7 +1329,8 @@ impl<'a> Worker<'a> {
+                 t.expand_in_scope(call, sig, subst, args, &body, ret_ty, span, expected)
+             }
+         });
+-        self.cmp.case_binders = case_binders;
++        if self.cmp.case_binders != case_binders { crate::planted::fired("case_binders_inline"); }
++        if !crate::planted::restore("case_binders_inline") { self.cmp.case_binders = case_binders; }
+         // A plain inline method's body is ascribed its declared result (dotty's
+         // `PrepareInlineable.wrapRHS`), to which erasure adapts it: an erased result at the
+         // expansion's root, of a primitive type there, is unboxed wherever the call's value goes
+diff --git a/src/typer/matchtypes.rs b/src/typer/matchtypes.rs
+index 369b2e6b4e..10cc047f46 100644
+--- a/src/typer/matchtypes.rs
++++ b/src/typer/matchtypes.rs
+@@ -86,7 +86,8 @@ impl<'a> Worker<'a> {
+         let case_ids: Vec<TyExprId> = self.cur_ast().ty_list(cases).to_vec();
+         let outer = self.unchecked_top.replace(scrut);
+         let scrutinee = self.resolve_type(scrut);
+-        self.unchecked_top = outer;
++        if self.unchecked_top != outer { crate::planted::fired("unchecked_top"); }
++        if !crate::planted::restore("unchecked_top") { self.unchecked_top = outer; }
+         let mut out = Vec::with_capacity(case_ids.len());
+         let mut bound = NOTHING;
+         for c in case_ids {
+@@ -118,7 +119,8 @@ impl<'a> Worker<'a> {
+             self.pattern_type_depth -= 1;
+             self.match_pt = None;
+             self.env.frames.pop();
+-            self.cmp.case_binders.truncate(mark);
++            if self.cmp.case_binders.len() > mark { crate::planted::fired("case_binders"); }
++            if !crate::planted::restore("case_binders") { self.cmp.case_binders.truncate(mark); }
+             if bound != ANY {
+                 let widened: Subst = binders
+                     .iter()
+@@ -338,7 +340,8 @@ impl<'a> Worker<'a> {
+         let prof = self.prof(super::profile::Kind::MatchType, Span::default(), super::profile::About::Type(shown));
+         self.matches.stack.push((t, shown));
+         let result = self.reduce_cases(scrut, m, shown);
+-        self.matches.stack.pop();
++        crate::planted::fired("match_reducer");
++        if !crate::planted::restore("match_reducer") { self.matches.stack.pop(); }
+         if let Some(p) = prof {
+             let outcome = if result.is_some() { super::profile::Outcome::Found } else { super::profile::Outcome::NotFound };
+             self.profile.exit(p, outcome);
+@@ -979,7 +982,8 @@ impl<'a> Worker<'a> {
+         }
+         self.matches.stack.push((t, shown));
+         let out = if deep { self.normalize(r) } else { self.reduce_head(r).unwrap_or(r) };
+-        self.matches.stack.pop();
++        crate::planted::fired("match_reducer");
++        if !crate::planted::restore("match_reducer") { self.matches.stack.pop(); }
+         out
+     }
+ 
+diff --git a/src/typer/members.rs b/src/typer/members.rs
+index a139082615..3122b2f1a1 100644
+--- a/src/typer/members.rs
++++ b/src/typer/members.rs
+@@ -426,7 +426,8 @@ impl<'a> Worker<'a> {
+ 
+     fn leave_lookup(&mut self) {
+         self.dep_depth -= 1;
+-        self.lookups.pop();
++        crate::planted::fired("lookup_cycle");
++        if !crate::planted::restore("lookup_cycle") { self.lookups.pop(); }
+     }
+ 
+     /// Whether the bounds of the member `name` through `prefix` are being resolved up the stack.
+@@ -1701,7 +1702,8 @@ impl<'a> Worker<'a> {
+             return v;
+         }
+         let v = self.fresh_var();
+-        self.path_approx.push((t, v));
++        crate::planted::fired("path_approx");
++        if !crate::planted::restore("path_approx") { self.path_approx.push((t, v)); }
+         v
+     }
+ 
+diff --git a/src/typer/mod.rs b/src/typer/mod.rs
+index c4211fb5a3..a9a2f83848 100644
+--- a/src/typer/mod.rs
++++ b/src/typer/mod.rs
+@@ -4352,7 +4352,8 @@ impl<'a> Worker<'a> {
+         self.var_frames.truncate(frame);
+         if frame <= 1 {
+             self.conversion_open_vars.clear();
+-            self.lambda_levels.clear();
++            if !self.lambda_levels.is_empty() { crate::planted::fired("lambda_levels"); }
++            if !crate::planted::restore("lambda_levels") { self.lambda_levels.clear(); }
+         }
+         let Some((start, _)) = self.var_frames.pop() else { return };
+         if !self.open_vars.is_empty() {
+diff --git a/src/typer/pat.rs b/src/typer/pat.rs
+index f4c29b7b1c..1f136a7541 100644
+--- a/src/typer/pat.rs
++++ b/src/typer/pat.rs
+@@ -87,7 +87,8 @@ impl<'a> Worker<'a> {
+                 }
+             };
+             self.gadt.truncate(gadt_mark);
+-            self.cmp.case_binders.truncate(binders_mark);
++            if self.cmp.case_binders.len() > binders_mark { crate::planted::fired("case_binders"); }
++            if !crate::planted::restore("case_binders") { self.cmp.case_binders.truncate(binders_mark); }
+             self.pop_scope();
+             out.push(TCase { pat, guard, body });
+             body_types.push(bty);
+diff --git a/src/typer/resolve.rs b/src/typer/resolve.rs
+index 49a3f5eecb..de8cea755d 100644
+--- a/src/typer/resolve.rs
++++ b/src/typer/resolve.rs
+@@ -5932,7 +5932,8 @@ impl<'a> Worker<'a> {
+                 }
+             }
+             self.gadt.truncate(gadt_mark);
+-            self.bounds_projections -= 1;
++            crate::planted::fired("bounds_projection");
++            if !crate::planted::restore("bounds_projection") { self.bounds_projections -= 1; }
+         }
+         self.diags.of_bodies = outer;
+         self.diags.owner = outer_owner;
+diff --git a/src/typer/subtype.rs b/src/typer/subtype.rs
+index f1cab10af8..7e921ecdf3 100644
+--- a/src/typer/subtype.rs
++++ b/src/typer/subtype.rs
+@@ -1181,7 +1181,8 @@ impl<'a> Worker<'a> {
+     }
+ 
+     pub fn is_sub(&mut self, a: TypeId, b: TypeId) -> bool {
+-        let alias_path = std::mem::take(&mut self.alias_bound_as_path);
++        if self.alias_bound_as_path { crate::planted::fired("alias_path_not_consumed"); }
++        let alias_path = if crate::planted::restore("alias_path_not_consumed") { self.alias_bound_as_path } else { std::mem::take(&mut self.alias_bound_as_path) };
+         let a = self.deref(a);
+         let b = self.deref(b);
+         // The identities below read a retained form (`Worker::semantic`'s typing) as its canonical type; the comparison
+@@ -3271,7 +3272,8 @@ impl<'a> Worker<'a> {
+         }
+         self.singleton_depth += 1;
+         let holds = self.is_sub(upper, self.b.t_singleton);
+-        self.singleton_depth -= 1;
++        crate::planted::fired("singleton_no_decrement");
++        if !crate::planted::restore("singleton_no_decrement") { self.singleton_depth -= 1; }
+         holds
+     }
+ 
+@@ -6776,7 +6778,8 @@ impl<'a> Worker<'a> {
+         }
+         let mark = self.snapshot();
+         let sub = self.is_sub(a, b) && self.trail.len() == mark.at();
+-        self.rollback(&mark);
++        if self.trail.len() > mark.at() { crate::planted::fired("frozen_nested_lookup"); }
++        if !crate::planted::restore("frozen_nested_lookup") { self.rollback(&mark); }
+         sub
+     }
+ 
+@@ -7272,7 +7275,8 @@ impl<'a> Worker<'a> {
+         let nested = self.meets_under_way.contains(&(a, b));
+         self.meets_under_way.push((a, b));
+         let alts = self.met_alternatives(a, ta, b, tb);
+-        self.meets_under_way.pop();
++        crate::planted::fired("merged_overload");
++        if !crate::planted::restore("merged_overload") { self.meets_under_way.pop(); }
+         self.with_loader(|w| w.publish_merged_overload(a, b, alts, nested))
+     }
+ 

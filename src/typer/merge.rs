@@ -3232,7 +3232,7 @@ impl<'a> Worker<'a> {
         self.variance_checked.clear();
         // What the last typing of an item left in the working state, which the next typing sets
         // before it reads.
-        self.case_binders.clear();
+        self.cmp.case_binders.clear();
         self.last_typed_pattern = None;
         self.pattern_alternatives.clear();
         self.gadt.clear();

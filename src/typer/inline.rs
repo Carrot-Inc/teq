@@ -1304,10 +1304,10 @@ impl<'a> Worker<'a> {
         self.inline.sites.push(site);
         // The body stands in its definition's scope, where the type variables of the patterns
         // around the call are not: its own patterns bind theirs afresh.
-        let case_binders = std::mem::take(&mut self.case_binders);
+        let case_binders = std::mem::take(&mut self.cmp.case_binders);
         // A body the source does not write has its stored record alone, no retype path.
         if body.body.is_none() && (entry.is_err() || super::substitution::measures_copy()) {
-            self.case_binders = case_binders;
+            self.cmp.case_binders = case_binders;
             return None;
         }
         let result = self.with_env(env, |t| match &entry {
@@ -1328,7 +1328,7 @@ impl<'a> Worker<'a> {
                 t.expand_in_scope(call, sig, subst, args, &body, ret_ty, span, expected)
             }
         });
-        self.case_binders = case_binders;
+        self.cmp.case_binders = case_binders;
         // A plain inline method's body is ascribed its declared result (dotty's
         // `PrepareInlineable.wrapRHS`), to which erasure adapts it: an erased result at the
         // expansion's root, of a primitive type there, is unboxed wherever the call's value goes

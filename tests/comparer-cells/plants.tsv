@@ -1,0 +1,7 @@
+# plant	the program that holds it	the operation the plant removes (tests/comparer-cells/plants.patch)
+singleton_no_decrement	comparer_restore_singleton_bound	the singleton depth's decrement after a bound's check (subtype.rs bound_is_singleton)
+case_binders	comparer_restore_case_binders	a case's binders cut back at the case's end (pat.rs type_match; matchtypes.rs's cases)
+frozen_nested_lookup	comparer_frozen_nested_lookup	a frozen comparison's rollback (subtype.rs frozen_sub)
+lookup_cycle	errors/refinement_overload_kept	a member lookup's pop of the lookups under way (members.rs leave_lookup)
+kind_walk	comparer_restore_kind_walk	the kind walk's pop of the references under way (check.rs's six kind queries)
+match_reducer	comparer_restore_match_reducer	the reducer's pop of the reductions under way (matchtypes.rs reduce_match, after_reduction)

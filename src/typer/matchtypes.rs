@@ -93,14 +93,14 @@ impl<'a> Worker<'a> {
             let TyExpr::MatchCase(pat, body) = self.cur_ast().ty(c) else { continue };
             let mut names = Vec::new();
             self.collect_type_vars(pat, &mut names);
-            let mark = self.case_binders.len();
+            let mark = self.cmp.case_binders.len();
             let mut binders = Vec::with_capacity(names.len());
             let mut frame_tparams = Vec::with_capacity(names.len());
             for n in names {
                 let p = self.syms.new_tparam(n, 0);
                 let t = self.types.param(p);
                 binders.push(t);
-                self.case_binders.push((n, t));
+                self.cmp.case_binders.push((n, t));
                 frame_tparams.push((n, p));
             }
             // A case is resolved as a pattern is (`Mode.Pattern`): no wildcard's bounds checked in it.
@@ -118,7 +118,7 @@ impl<'a> Worker<'a> {
             self.pattern_type_depth -= 1;
             self.match_pt = None;
             self.env.frames.pop();
-            self.case_binders.truncate(mark);
+            self.cmp.case_binders.truncate(mark);
             if bound != ANY {
                 let widened: Subst = binders
                     .iter()

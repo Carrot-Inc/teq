@@ -8,6 +8,7 @@ pub mod capture;
 mod capture_census;
 mod force_const;
 pub mod check;
+mod comparer;
 mod complete;
 mod constructors;
 mod context;
@@ -1231,6 +1232,10 @@ pub struct Worker<'a> {
     pub syms: Symbols,
     /// The type store, one for every worker (`types.rs`: its readers take no lock).
     pub types: std::sync::Arc<TypeStore>,
+    /// The comparer's own state (`comparer::ComparerState`): what a comparison, and the lookups and reductions it
+    /// runs, set, save and restore around their own calls, each field in the class it had here
+    /// (`context::worker_fields!`).
+    pub cmp: comparer::ComparerState,
     pub diags: Diagnostics,
     pub prog: Program,
     pub b: Builtins,
@@ -1741,10 +1746,6 @@ pub struct Worker<'a> {
     /// Set while a union is joined for member selection: unrelated covariant arguments stay a
     /// union instead of widening to their base classes.
     pub soft_lub: bool,
-    /// Relating an application's result to what is expected (`constrain_result_by_expected`): an
-    /// intersection of open types conforms through either part, and when both do, only what both
-    /// imply is kept, as dotc's `necessaryEither` under `Mode.ConstrainResult`.
-    pub necessary_either: bool,
     /// The next `is_sub` compares a stable path's type as the path's: an alias at its head stays
     /// the bound of a variable it meets, as a `TermRef` bound widens to the path's declared type
     /// when the variable is instantiated (`widenInferred`'s `widenSingletons`); any other alias
@@ -2484,8 +2485,6 @@ pub struct Worker<'a> {
     /// The memos whose entries hold types in the view they were made in, of the view the worker
     /// is not in (`swap_view_memos`).
     pub other_view_memos: ViewMemos,
-    /// The type variables of the match type case being resolved, by name.
-    pub case_binders: Vec<(Name, TypeId)>,
     /// The arguments overload resolution typed ahead (`FunProto.typedArgs`) with the places they
     /// were written, innermost resolution last: the chosen alternative adapts each at its own tree.
     pub overload_arg_spans: Vec<(TExprId, crate::source::Span)>,
@@ -2515,9 +2514,6 @@ pub struct Worker<'a> {
     /// While a comprehension's trailing `map` that `markTrailingMap` marks is typed: the nodes and types the
     /// application's conversions and inline expansions made, which `DropForMap` reads (`Worker::drop_for_map`).
     pub for_map_watch: Option<Box<apply::ForMapWatch>>,
-    /// `TypeComparer.isSameType`'s nesting (`sameLevel`) and the successes it keeps from level 3 (`sames`).
-    pub same_level: u32,
-    pub sames: Option<FxMap<TypeId, TypeId>>,
     /// While the shape pass of a given class of a products directory runs (`fits_target_in_pass`): the pass's mark
     /// (`implicits::FitPass`), which a read of a signature in progress on this thread answers to.
     pub fit_pass: Option<implicits::FitPass>,
@@ -3529,7 +3525,6 @@ impl<'a> Worker<'a> {
             simplified_memo: FxMap::default(),
             simplifying_normal: false,
             join_wild: false,
-            necessary_either: false,
             alias_bound_as_path: false,
             own_receiver: None,
             plain_receivers: FxMap::default(),
@@ -3780,7 +3775,6 @@ impl<'a> Worker<'a> {
             profile: profile::Profile::default(),
             matches: matchtypes::MatchState::default(),
             other_view_memos: Default::default(),
-            case_binders: Vec::new(),
             overload_arg_spans: Vec::new(),
             match_pt: None,
             refine_scopes: Vec::new(),
@@ -3790,8 +3784,6 @@ impl<'a> Worker<'a> {
             refutable_is_error: false,
             unchecked_typed_pats: Default::default(),
             for_map_watch: None,
-            same_level: 0,
-            sames: None,
             fit_pass: None,
             completing_member: None,
             meets_under_way: Vec::new(),
@@ -3819,6 +3811,13 @@ impl<'a> Worker<'a> {
             serial: Default::default(),
             types_at_fork: 0,
             predecoded: None,
+            cmp: comparer::ComparerState {
+                case_binders: Vec::new(),
+                necessary_either: false,
+                same_level: 0,
+                sames: None,
+                held_through_bound: 0,
+            },
         }
     }
 
@@ -4037,7 +4036,6 @@ impl<'a> Worker<'a> {
             simplifying_normal: false,
             join_wild: Default::default(),
             soft_lub: Default::default(),
-            necessary_either: Default::default(),
             alias_bound_as_path: false,
             own_receiver: None,
             plain_receivers: FxMap::default(),
@@ -4268,7 +4266,6 @@ impl<'a> Worker<'a> {
             profile: profile::Profile::worker(self.profile.on, self.profile.sig_hook),
             matches: self.matches.attach(),
             other_view_memos: Default::default(),
-            case_binders: Default::default(),
             overload_arg_spans: Vec::new(),
             match_pt: None,
             refine_scopes: Default::default(),
@@ -4278,8 +4275,6 @@ impl<'a> Worker<'a> {
             refutable_is_error: false,
             unchecked_typed_pats: Default::default(),
             for_map_watch: None,
-            same_level: 0,
-            sames: None,
             fit_pass: None,
             completing_member: None,
             meets_under_way: Vec::new(),
@@ -4319,6 +4314,13 @@ impl<'a> Worker<'a> {
             tclass_settling_scopes: 0,
             tclasses_in_checks: Vec::new(),
             pending_shared: Vec::new(),
+            cmp: comparer::ComparerState {
+                case_binders: Default::default(),
+                necessary_either: Default::default(),
+                same_level: 0,
+                sames: None,
+                held_through_bound: 0,
+            },
         };
         // The worker's typing's demands are recorded as the main one's are (`Worker::begin_demands`).
         w.inlining.track_demands = self.inlining.track_demands;

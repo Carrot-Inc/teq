@@ -7,24 +7,42 @@ use crate::symbols::*;
 use crate::tir::TExprId;
 use crate::types::*;
 
+/// The guard of `worker_fields!`: the list's names read in their order, the Worker's own apart from the comparer's
+/// (`@cmp`), each set in one pattern with no `..`, the Worker's naming its `cmp` once. A field of either struct the list
+/// does not name, or a name the list gives that is no field of its struct, does not compile.
+macro_rules! every_field_named {
+    ($w:ident; [$($own:ident)*] [$($c:ident)*];) => {
+        let Worker { $($own: _,)* cmp: _ } = $w;
+        let super::comparer::ComparerState { $($c: _,)* } = &$w.cmp;
+    };
+    // The Worker's own fields up to the next of the comparer's.
+    ($w:ident; [$($own:ident)*] [$($c:ident)*]; $($x:ident,)* @cmp $y:ident, $($rest:tt)*) => {
+        every_field_named!($w; [$($own)* $($x)*] [$($c)* $y]; $($rest)*)
+    };
+    // The Worker's own fields after the comparer's last.
+    ($w:ident; [$($own:ident)*] [$($c:ident)*]; $($x:ident,)*) => {
+        every_field_named!($w; [$($own)* $($x)*] [$($c)*];)
+    };
+}
+
 /// The Worker's fields, each under its class. A field added to the Worker and not named here does not compile
 /// (`Worker::every_field_classed`), and neither does a name here that is no field. The first of each pair of classes
 /// is the list a definition's place puts up (`Worker::where_made`); the second waits: recorded, told by the doors'
 /// dump, and left as the asking code has it until a program shows it at a door.
 macro_rules! worker_fields {
     (
-        place { $($p:ident : $pt:ty),* $(,)? }
-        place_waiting { $($pw:ident : $pwt:ty),* $(,)? }
-        held { $($h:ident : $ht:ty),* $(,)? }
-        stacks { $($s:ident),* $(,)? }
-        stacks_waiting { $($sw:ident),* $(,)? }
-        own { $($o:ident is $on:ident),* $(,)? }
-        own_waiting { $($ow:ident is $own:ident),* $(,)? }
-        parts { $($part:ident),* $(,)? }
-        own_way { $($w:ident),* $(,)? }
-        store { $($st:ident),* $(,)? }
-        thread { $($th:ident),* $(,)? }
-        unread { $($u:ident),* $(,)? }
+        place { $($(@$pc:ident .)? $p:ident : $pt:ty),* $(,)? }
+        place_waiting { $($(@$pwc:ident .)? $pw:ident : $pwt:ty),* $(,)? }
+        held { $($(@$hc:ident .)? $h:ident : $ht:ty),* $(,)? }
+        stacks { $($(@$sc:ident .)? $s:ident),* $(,)? }
+        stacks_waiting { $($(@$swc:ident .)? $sw:ident),* $(,)? }
+        own { $($(@$oc:ident .)? $o:ident is $on:ident),* $(,)? }
+        own_waiting { $($(@$owc:ident .)? $ow:ident is $own:ident),* $(,)? }
+        parts { $($(@$partc:ident .)? $part:ident),* $(,)? }
+        own_way { $($(@$wc:ident .)? $w:ident),* $(,)? }
+        store { $($(@$stc:ident .)? $st:ident),* $(,)? }
+        thread { $($(@$thc:ident .)? $th:ident),* $(,)? }
+        unread { $($(@$uc:ident .)? $u:ident),* $(,)? }
     ) => {
         /// The settings of the place: a value each, the one to type under there.
         #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -53,9 +71,9 @@ macro_rules! worker_fields {
             /// What the code being typed stands in here.
             pub(super) fn standing_here(&self) -> Standing {
                 Standing {
-                    settings: Settings { $($p: self.$p,)* $($pw: self.$pw,)* $($h: self.$h,)* },
-                    lengths: Lengths { $($s: self.$s.len() as u32,)* $($sw: self.$sw.len() as u32,)* },
-                    contents: if dump_on() { Contents { $($s: content(&self.$s),)* $($sw: content(&self.$sw),)* } } else { Contents::default() },
+                    settings: Settings { $($p: self$(.$pc)?.$p,)* $($pw: self$(.$pwc)?.$pw,)* $($h: self$(.$hc)?.$h,)* },
+                    lengths: Lengths { $($s: self$(.$sc)?.$s.len() as u32,)* $($sw: self$(.$swc)?.$sw.len() as u32,)* },
+                    contents: if dump_on() { Contents { $($s: content(&self$(.$sc)?.$s),)* $($sw: content(&self$(.$swc)?.$sw),)* } } else { Contents::default() },
                     parts: self.parts_here(),
                 }
             }
@@ -66,43 +84,43 @@ macro_rules! worker_fields {
             /// with none. Only what differs is moved: a stack that stands no longer than at the place is cut nowhere,
             /// and an own value the asking code does not hold is not taken (what `f` leaves in it is dropped).
             fn in_standing<R>(&mut self, made: &Standing, f: impl FnOnce(&mut Self) -> R) -> R {
-                $(let $p = std::mem::replace(&mut self.$p, made.settings.$p);)*
+                $(let $p = std::mem::replace(&mut self$(.$pc)?.$p, made.settings.$p);)*
                 $(
                     let $s = {
-                        let n = (made.lengths.$s as usize).min(self.$s.len());
-                        (n, if n < self.$s.len() { Some(self.$s.split_off(n)) } else { None })
+                        let n = (made.lengths.$s as usize).min(self$(.$sc)?.$s.len());
+                        (n, if n < self$(.$sc)?.$s.len() { Some(self$(.$sc)?.$s.split_off(n)) } else { None })
                     };
                 )*
-                $(let $o = if neutral::$on(&self.$o) { None } else { Some(std::mem::take(&mut self.$o)) };)*
+                $(let $o = if neutral::$on(&self$(.$oc)?.$o) { None } else { Some(std::mem::take(&mut self$(.$oc)?.$o)) };)*
                 let r = f(self);
                 $(
                     match $o {
-                        Some(own) => self.$o = own,
+                        Some(own) => self$(.$oc)?.$o = own,
                         None => {
-                            if !neutral::$on(&self.$o) {
-                                self.$o = Default::default();
+                            if !neutral::$on(&self$(.$oc)?.$o) {
+                                self$(.$oc)?.$o = Default::default();
                             }
                         }
                     }
                 )*
                 $(
-                    if self.$s.len() > $s.0 {
-                        self.$s.truncate($s.0);
+                    if self$(.$sc)?.$s.len() > $s.0 {
+                        self$(.$sc)?.$s.truncate($s.0);
                     }
                     if let Some(rest) = $s.1 {
-                        self.$s.extend(rest);
+                        self$(.$sc)?.$s.extend(rest);
                     }
                 )*
-                $(self.$p = $p;)*
+                $(self$(.$pc)?.$p = $p;)*
                 r
             }
 
             /// The fields of the list in which the state here is not `made`'s: what `in_standing` changes.
             fn list_differs(&self, made: &Standing) -> Vec<&'static str> {
                 let mut out: Vec<&'static str> = Vec::new();
-                $(if self.$p != made.settings.$p { out.push(stringify!($p)); })*
-                $(if self.$s.len() as u32 != made.lengths.$s { out.push(stringify!($s)); })*
-                $(if !neutral::$on(&self.$o) { out.push(stringify!($o)); })*
+                $(if self$(.$pc)?.$p != made.settings.$p { out.push(stringify!($p)); })*
+                $(if self$(.$sc)?.$s.len() as u32 != made.lengths.$s { out.push(stringify!($s)); })*
+                $(if !neutral::$on(&self$(.$oc)?.$o) { out.push(stringify!($o)); })*
                 out
             }
 
@@ -112,17 +130,17 @@ macro_rules! worker_fields {
                 let mut out: Vec<&'static str> = Vec::new();
                 $(
                     let n = made.lengths.$s as usize;
-                    if self.$s.len() < n {
+                    if self$(.$sc)?.$s.len() < n {
                         out.push(concat!(stringify!($s), " (shorter than at the place)"));
-                    } else if n > 0 && content(&self.$s[..n]) != made.contents.$s {
+                    } else if n > 0 && content(&self$(.$sc)?.$s[..n]) != made.contents.$s {
                         out.push(concat!(stringify!($s), " (changed below the place's length)"));
                     }
                 )*
                 $(
                     let n = made.lengths.$sw as usize;
-                    if self.$sw.len() < n {
+                    if self$(.$swc)?.$sw.len() < n {
                         out.push(concat!(stringify!($sw), " (shorter than at the place)"));
-                    } else if n > 0 && content(&self.$sw[..n]) != made.contents.$sw {
+                    } else if n > 0 && content(&self$(.$swc)?.$sw[..n]) != made.contents.$sw {
                         out.push(concat!(stringify!($sw), " (changed below the place's length)"));
                     }
                 )*
@@ -133,47 +151,37 @@ macro_rules! worker_fields {
             /// a stack of another length, a value of the asking code's own that is up.
             pub(super) fn standing_differs(&self, made: &Standing) -> Vec<&'static str> {
                 let mut out = self.list_differs(made);
-                $(if self.$pw != made.settings.$pw { out.push(stringify!($pw)); })*
-                $(if self.$h != made.settings.$h { out.push(stringify!($h)); })*
-                $(if self.$sw.len() as u32 != made.lengths.$sw { out.push(stringify!($sw)); })*
-                $(if !neutral::$own(&self.$ow) { out.push(stringify!($ow)); })*
+                $(if self$(.$pwc)?.$pw != made.settings.$pw { out.push(stringify!($pw)); })*
+                $(if self$(.$hc)?.$h != made.settings.$h { out.push(stringify!($h)); })*
+                $(if self$(.$swc)?.$sw.len() as u32 != made.lengths.$sw { out.push(stringify!($sw)); })*
+                $(if !neutral::$own(&self$(.$owc)?.$ow) { out.push(stringify!($ow)); })*
                 self.parts_here().differs(&made.parts, &mut out);
                 out
             }
 
-            /// Names every field of the Worker under its class: the settings and the stacks a place records, the
+            /// Names every field of the Worker under its class, and every field of the comparer's state its `cmp` holds
+            /// (`@cmp.`) under the class the field had on the Worker: the settings and the stacks a place records, the
             /// values that are the asking code's own, the parts of a field with a function of its own, and what is no
-            /// part of a place (the stores, the thread's bookkeeping, what no body reads).
+            /// part of a place (the stores, the thread's bookkeeping, what no body reads). By class:
+            /// - `place`: a setting, the value at the place the value to type under; `place_waiting`, one that waits
+            ///   for its program, left as the asking code has it; `held`, one whose class is not settled (a depth
+            ///   compared with the thread's);
+            /// - `stacks`: a stack the place holds up to the length it had there; `stacks_waiting`, one that waits;
+            /// - `own`: the asking code's own, keyed by its depth, a span, a tree or a type, or the state of a
+            ///   comparison of its own, of which the definition starts with none; `own_waiting`, one that waits;
+            /// - `parts`: a field that holds a part of the place among other things (`Parts`);
+            /// - `own_way`: set aside by a function of its own (the environment's, a body's own entry, the index's,
+            ///   the dependencies');
+            /// - `store`: what is known of the program, whoever asks;
+            /// - `thread`: the thread's bookkeeping, what it has begun and not ended, whichever place asks;
+            /// - `unread`: read by no body.
             #[allow(dead_code)]
             fn every_field_classed(&self) {
-                let Worker {
-                    // A setting: the value at the place is the value to type under.
-                    $($p: _,)*
-                    // A setting that waits for its program: left as the asking code has it.
-                    $($pw: _,)*
-                    // A setting whose class is not settled (a depth compared with the thread's).
-                    $($h: _,)*
-                    // A stack: the place holds it up to the length it had there.
-                    $($s: _,)*
-                    // A stack that waits for its program.
-                    $($sw: _,)*
-                    // The asking code's own: keyed by its depth, a span, a tree or a type, or the state of a
-                    // comparison of its own; the definition starts with none.
-                    $($o: _,)*
-                    // The asking code's own that waits for its program.
-                    $($ow: _,)*
-                    // A field that holds a part of the place among other things (`Parts`).
-                    $($part: _,)*
-                    // Set aside by a function of its own: the environment's, a body's own entry, the index's, the
-                    // dependencies'.
-                    $($w: _,)*
-                    // A store: what is known of the program, whoever asks.
-                    $($st: _,)*
-                    // The thread's bookkeeping: what it has begun and not ended, whichever place asks.
-                    $($th: _,)*
-                    // Read by no body.
-                    $($u: _,)*
-                } = self;
+                every_field_named!(self; [] [];
+                    $($(@$pc)? $p,)* $($(@$pwc)? $pw,)* $($(@$hc)? $h,)* $($(@$sc)? $s,)* $($(@$swc)? $sw,)*
+                    $($(@$oc)? $o,)* $($(@$owc)? $ow,)* $($(@$partc)? $part,)* $($(@$wc)? $w,)* $($(@$stc)? $st,)*
+                    $($(@$thc)? $th,)* $($(@$uc)? $u,)*
+                );
             }
         }
     };
@@ -240,7 +248,7 @@ worker_fields! {
         gadt, bound_path, local_blocks,
     }
     stacks_waiting {
-        param_paths, binder_completing, case_binders, lub_in_progress, hoisted, given_stack, given_context,
+        param_paths, binder_completing, @cmp.case_binders, lub_in_progress, hoisted, given_stack, given_context,
         given_consulted, given_opened, trace_starts, failed_givens, function_targets,
     }
     own {
@@ -251,7 +259,7 @@ worker_fields! {
         interp_call is none,
         interp_parts is none,
         macro_targs is none,
-        sames is none,
+        @cmp.sames is none,
         simplifying_normal is no,
         fit_pass is none,
         lifted_list is none,
@@ -278,7 +286,7 @@ worker_fields! {
         defined_equality_only is none,
         equality_in_progress is empty,
         unentered_impls is empty,
-        necessary_either is no
+        @cmp.necessary_either is no
     }
     parts {
         given_tree, sites, quote, inline,
@@ -330,8 +338,8 @@ worker_fields! {
         export_retrying, diag_range_open, diag_rank, diag_range_from, tclasses_settling, tclass_settling_scopes,
         tclasses_in_checks, pending_shared, merging, infos, std_entered_pending, loader_done_pending, kind_walk,
         deferred_classes, declaring, declared_views, sealed_std_files, pending_mirror_parents, late_naming_from,
-        dep_depth, dep_budget, dep_root, dep_exhausted, singleton_depth, lookups, matches, same_level,
-        blocked_clauses, importing_files, completing_member, meets_under_way,
+        dep_depth, dep_budget, dep_root, dep_exhausted, singleton_depth, lookups, matches, @cmp.same_level,
+        blocked_clauses, importing_files, completing_member, meets_under_way, @cmp.held_through_bound,
     }
     unread {
         app_base, proto_vars, plain_member, kind_only_bound, binop_rhs, ref_exported, naming_late_batch,

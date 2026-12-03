@@ -535,6 +535,11 @@ cases/companion_mirror_order	pass	-
 cases/companion_ref_quoted_class	pass	-	
 cases/companion_unapply_through_prefix	pass	-	
 cases/comparable_boxes	pass	-	
+cases/comparer_frozen_nested_lookup	pass	-	
+cases/comparer_restore_case_binders	pass	-	
+cases/comparer_restore_kind_walk	pass	-	
+cases/comparer_restore_match_reducer	pass	-	
+cases/comparer_restore_singleton_bound	pass	-	
 cases/compiletime_string_ops	cannot run	-	no leg builds
 cases/compound_assignment_lifted	pass	-	
 cases/concat_order	pass	-	
