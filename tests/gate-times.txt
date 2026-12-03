@@ -1,7 +1,11 @@
-# How long each suite of tests/gate.sh and each of its comparison lines takes on a remote machine, in seconds, as
-# its last run with --record whose every line passed measured them; the gate deals the suites out to the machines by
-# these times, longest first, so that the machines end together, and spreads the comparison lines by them. A suite
-# or line missing here counts as 120. A suite the gate runs as pieces (`pieced` in tests/gate.sh) has a row for each
+# How long each suite of tests/gate.sh and each of its comparison lines takes on a remote machine, in seconds. A
+# suite's or a piece's row is the LARGEST of its seconds on the row's kind over the last four gates' logs, each a run
+# of the line that passed there, or over those of the four that ran it there where fewer did (from 3 Dec 2026: a row
+# taken from one gate, once low, dealt a line to one machine for 550 s it charged 315); these rows over gates ninety,
+# ninety-one, ninety-two and ninety-two's second run (2 and 3 Dec); the comparison lines' rows are not taken so. A
+# gate's --record writes its own run's rows in its checkout alone. The gate deals the suites out to the machines by
+# these times, longest first, so that the machines end together, and spreads the comparison lines by them. A suite or
+# line missing here counts as 120. A suite the gate runs as pieces (`pieced` in tests/gate.sh) has a row for each
 # piece, `<suite>.<k>/<n>`, which --record writes, never the suite's own row (left as it was), whose time divided by n
 # a piece without a row of its own counts; a piece's row under another n of its suite goes at the next --record.
 # A project line's row is its time on the machine holding its checkout, which the gate's dealer reads for the projects'
@@ -22,35 +26,31 @@
 # `head-wait` is no line: the seconds the shards past the builder's start their suites after the builder's shard
 # does (the builder builds the head, the others wait for its binary), by which the dealer starts their loads. It is
 # written from gates' lines (each shard's seconds less its suites'), --record keeping it as it is.
-cases 304
+cases 213
 cases@16 242
-# pending-cases (tests/run.sh --dir=tests/pending-cases): 13 s at ninety's gate on an eight; on sixteen its quiet
-# run (5.4 s, 2 Dec) until a gate measures it there; kept off the kind guest (-1) until a gate measures it there, as a
-# line new to a kind is
-pending-cases 13
+# pending-cases (tests/run.sh --dir=tests/pending-cases): on sixteen its quiet run (5.4 s, 2 Dec) until a gate
+# measures it there; kept off the kind guest (-1) until a gate measures it there, as a line new to a kind is
+pending-cases 17
 pending-cases@16 5
 pending-cases@guest -1
-# measured: cases-threads (tests/cases_threads.sh), the larger of two runs on a quiet machine of each kind, the release
-# of 206cda1940 (29 Nov): 170 and 147 s on eight CPUs, 168 and 145 on sixteen; kept off the kind guest (-1) until a
-# gate measures it there, as a line new to a kind is
-cases-threads 288
+# cases-threads (tests/cases_threads.sh): kept off the kind guest (-1) until a gate measures it there, as a line new
+# to a kind is
+cases-threads 247
 cases-threads@16 323
 cases-threads@guest -1
-# measured: for-map-inline (tests/for-map-inline.sh) with its forked count (@fork beside @1 @2 @4 @8) and its 71 cells,
-# three runs of master's release of db20974a8 (2 Dec) on a machine of sixteen CPUs, 42, 30 and 35 s, the first two
-# while its host ran at a load of 58 to 85: the larger, for both kinds, as the line before them stood near equal on
-# both in gates' logs (18 s on an eight at ninety's, 19 on a sixteen), until a gate's --record writes them; kept off
-# the kind guest (-1) until a gate measures it there
-for-map-inline 42
+# measured: for-map-inline (tests/for-map-inline.sh) with its forked count (@fork beside @1 @2 @4 @8) and its 71 cells
+# on sixteen CPUs, three runs of master's release of db20974a8 (2 Dec) on a machine of sixteen CPUs, 42, 30 and 35 s,
+# the first two while its host ran at a load of 58 to 85: the larger, until a gate measures it there; kept off the
+# kind guest (-1) until a gate measures it there
+for-map-inline 30
 for-map-inline@16 42
 for-map-inline@guest -1
-# measured: eval-order (tests/eval-order.sh) on quiet machines, 24 s on eight CPUs and 27 s on sixteen (29 Nov); kept
-# off the guest kind until measured there
+# measured: eval-order (tests/eval-order.sh) on a quiet machine of sixteen CPUs, 27 s (29 Nov), until a gate measures
+# it there; kept off the guest kind until measured there
 eval-order 29
 eval-order@16 27
 eval-order@guest -1
-errors 120
-# estimated: errors on sixteen CPUs, from its 115 s on eight by every measured line's ratio 0.89 (17 lines)
+errors 112
 errors@16 101
 parser 47
 parser@16 27
@@ -63,7 +63,7 @@ dce 1
 # estimated: dce on sixteen CPUs, from its 0 s on eight by every measured line's ratio 0.89 (17 lines)
 dce@16 0
 split 288
-split.1/2 169
+split.1/2 172
 # estimated: split.1/2 on sixteen CPUs, from its 131 s on eight by every measured line's ratio 0.89 (17 lines)
 split.1/2@16 127
 split.2/2 168
@@ -71,127 +71,113 @@ split.2/2 168
 split.2/2@16 148
 split-watch 624
 split-watch@16 450
-check-watch 29
-check-watch@16 28
+check-watch 31
+check-watch@16 25
 jvm-watch 329
-jvm-watch.1/2 308
+jvm-watch.1/2 503
 jvm-watch.1/2@16 279
-jvm-watch.2/2 315
+jvm-watch.2/2 550
 # estimated: jvm-watch.2/2 on sixteen CPUs, from its 234 s on eight by its family jvm's ratio 1.02 (1 lines)
 jvm-watch.2/2@16 239
 lsp 912
-lsp.1/4 261
+lsp.1/4 260
 # measured: lsp.1/4 on sixteen CPUs, in the gates of 25 Nov that preceded these rows
 lsp.1/4@16 262
-lsp.2/4 296
+lsp.2/4 293
 # estimated: lsp.2/4 on sixteen CPUs, from its 302 s on eight by every measured line's ratio 0.89 (17 lines)
 lsp.2/4@16 268
-lsp.3/4 241
-# estimated: lsp.3/4 on sixteen CPUs, from its 241 s on eight by every measured line's ratio 0.89 (17 lines)
-lsp.3/4@16 241
-lsp.4/4 239
+lsp.3/4 244
+lsp.3/4@16 243
+lsp.4/4 238
 # estimated: lsp.4/4 on sixteen CPUs, from its 238 s on eight by every measured line's ratio 0.89 (17 lines)
 lsp.4/4@16 238
 tasty 129
 # estimated: tasty on sixteen CPUs, from its 101 s on eight by every measured line's ratio 0.89 (17 lines)
 tasty@16 113
-init-view 32
-# estimated: init-view on sixteen CPUs, from its 30 s on eight by every measured line's ratio 0.89 (17 lines)
-init-view@16 27
+init-view 36
+init-view@16 36
 modules 392
 modules.1/2 773
-modules.1/2@16 409
+modules.1/2@16 526
 modules.2/2 695
 modules.2/2@16 471
 right-assoc 118
 right-assoc-readers 1
-# measured: root-members/run.sh --sample by the wall on quiet pool machines under Node 22 and JDK 24 at load under 1.2:
-# eight CPUs 19.3 s, sixteen 18.5 s, rounded up
-root-members 26
+root-members 24
 root-members@16 29
 root-members@guest -1
-# estimated: qualified-super on eight CPUs and on sixteen, from its 32 s on the agent host's sixteen (run.py --check 6 s,
-# products.py --check 26 s) by the kinds' ratios to that host, 1.63 and 0.79
-qualified-super 54
+# estimated: qualified-super on sixteen CPUs, from its 32 s on the agent host's sixteen (run.py --check 6 s,
+# products.py --check 26 s) by the kind's ratio to that host, 0.79
+qualified-super 47
 qualified-super@16 41
 # estimated: members (tests/members/run.sh) on sixteen CPUs as the agent host's sixteen measured it (the larger of two
-# runs, 14.7 and 16.9 s, rounded up), on eight by the kinds' ratio 1.63; kept off the kind guest (-1) until a gate
-# measures it there, as a line new to a kind is
+# runs, 14.7 and 16.9 s, rounded up); kept off the kind guest (-1) until a gate measures it there, as a line new to a
+# kind is
 members 12
 members@16 17
 members@guest -1
-# estimated: ref-form (tests/ref-form.sh --workers 8) on sixteen CPUs as the agent host's sixteen measured it (the
-# larger of two runs, 18 and 18 s, beside an implementer's builds), on eight by the kinds' ratio 1.63; kept off the
-# kind guest (-1) until a gate measures it there, as a line new to a kind is
-ref-form 8
+# ref-form (tests/ref-form.sh --workers 8): kept off the kind guest (-1) until a gate measures it there, as a line new
+# to a kind is
+ref-form 5
 ref-form@16 10
 ref-form@guest -1
-# measured: super-accessors/run.sh --sample (55 legs, the twins' product leg among them) by the wall on quiet pool machines at
-# load under 2: eight CPUs 34.0 s, sixteen 25.7 s, rounded up
-super-accessors 38
+super-accessors 37
 super-accessors@16 38
 super-accessors@guest -1
 # estimated: library-vals (tests/library-vals/run.sh) on sixteen CPUs as the agent host's sixteen measured it (the
-# larger of two runs, 37 and 50 s), on eight by the kinds' ratio 1.63; kept off the kind guest (-1) until a gate
-# measures it there, as a line new to a kind is
-library-vals 11
+# larger of two runs, 37 and 50 s); kept off the kind guest (-1) until a gate measures it there, as a line new to a
+# kind is
+library-vals 14
 library-vals@16 50
 library-vals@guest -1
-# measured: box-ancestry, getclass-receiver and inline-placeholder's --check on a remote machine of eight CPUs and on
-# one of sixteen, two runs each, the slower rounded up (eight: 23.3, 15.2 and 8.2 s; sixteen: 21.7, 13.4 and 7.7 s)
-box-ancestry 24
+# measured: getclass-receiver's --check on a remote machine of sixteen CPUs, two runs, the slower rounded up (13.4 s),
+# until a gate measures it there
+box-ancestry 31
 box-ancestry@16 33
 getclass-receiver 29
 getclass-receiver@16 14
-inline-placeholder 14
-# measured: numeric-operators' --check on this host's eight CPUs and on its sixteen, two runs each, beside another suite at a
-# load of 14 (1.19 and 1.15 s; 1.18 and 1.08 s), rounded up
-numeric-operators 1
-constant-val-reads 77
+inline-placeholder 11
+numeric-operators 2
+constant-val-reads 17
 constant-val-reads@16 17
 constant-val-reads@guest -1
 # measured: reporter-contract's --check on this host's sixteen CPUs, two runs at a load of 18 to 20 (8.1 and 7.1 s),
-# rounded up; the eight row by the kinds' ratio qualified-super's row uses (1.63), rounded up, until a gate measures
-# it; off the guest kind until measured there
+# rounded up, until a gate measures it there; off the guest kind until measured there
 reporter-contract 6
 reporter-contract@16 9
 reporter-contract@guest -1
 inline-placeholder@16 14
-# measured: java-enum-table's --check on a sixteen-CPU host at a load of about 103, two runs, 47 and 30 s; the eight
-# row by the kinds' ratio qualified-super's row uses (1.63 over the agent host), rounded up, until a gate measures it
-java-enum-table 17
+# measured: java-enum-table's --check on a sixteen-CPU host at a load of about 103, two runs, 47 and 30 s, until a
+# gate measures it there
+java-enum-table 25
 java-enum-table@16 47
-# measured: inline-match's --check on eight CPUs and on sixteen, two runs each (3.53 and 3.51 s; 3.35 and 3.32 s),
-# rounded up
 inline-match 5
-inline-match@16 4
+inline-match@16 5
 # estimated: default-getters on eight CPUs and on sixteen, from its 49 s at --jobs 6 and 27 s at --jobs 16 on the agent host
 default-getters 56
-using-second-try 15
+using-second-try 19
 # kept off the kind guest (-1) until a gate measures it there, as a line new to a kind is
 using-second-try@guest -1
 tasty-exec 72
 # estimated: tasty-exec on sixteen CPUs, from its 57 s on eight by every measured line's ratio 0.89 (17 lines)
 tasty-exec@16 66
-analysis-bytes 516
+analysis-bytes 518
 # estimated: analysis-bytes on sixteen CPUs, from its 236 s on eight by every measured line's ratio 0.89 (17 lines)
 analysis-bytes@16 210
-# estimated: analysis's three pieces and invalidation from the operator's quiet runs at master e8e8dfbf4 (1 Dec, a
-# depth-1 clone, the machine's load under 2): analysis whole 608 s on eight CPUs and 605 on sixteen, a third each;
-# invalidation 38 s on both; the guests charged by their speed until a gate measures them there
-analysis.1/3 210
+# estimated: analysis's first two pieces on sixteen CPUs from the operator's quiet runs at master e8e8dfbf4 (1 Dec, a
+# depth-1 clone, the machine's load under 2): analysis whole 605 s, a third each, until a gate measures them there
+analysis.1/3 177
 analysis.2/3 232
-analysis.3/3 195
+analysis.3/3 215
 analysis.1/3@16 202
 analysis.2/3@16 202
-analysis.3/3@16 202
-invalidation 38
+analysis.3/3@16 162
+invalidation 55
 invalidation@16 53
 classfile 43
-# estimated: classfile on sixteen CPUs, from its 34 s on eight by every measured line's ratio 0.89 (17 lines)
-classfile@16 23
-classpath 136
-classpath@16 140
+classfile@16 36
+classpath 150
+classpath@16 132
 stdlib 655
 # measured: stdlib on sixteen CPUs, in the gates of 25 Nov that preceded these rows
 stdlib@16 558
@@ -199,88 +185,32 @@ app 23
 # estimated: app on sixteen CPUs, from its 24 s on eight by every measured line's ratio 0.89 (17 lines)
 app@16 31
 jvm 187
-# estimated: jvm on sixteen CPUs, from its 122 s on eight by its family jvm's ratio 1.02 (1 lines)
-jvm@16 94
+jvm@16 88
 jvm-21 147
-# estimated: jvm-21 on sixteen CPUs, from its 86 s on eight by its family jvm's ratio 1.02 (1 lines)
 jvm-21@16 66
-# estimated: jvm-assertions, before a gate measured it: its two passes on sixteen CPUs at eight jobs (223 s by the
-# assertions binary, 40 s by the release, 25 Nov), and on eight CPUs the more for its build's minute beside them
-jvm-assertions 455
-# array-classes and erasure: measured, the gate's own commands by the wall on a quiet machine of each kind, the
-# release of f00da8dbee (29 Nov): array-classes 41.3 s on eight CPUs and 40.0 s on sixteen, startup and self-test
-# included (the suite's own clock, which starts after startup and the self-test, read 28.8 and 28.5 s there);
-# erasure 13.3 s and 11.7 s, its self-test's class-file plants (one scalac run) included. A line new to the guest
-# kind is kept off it until measured there.
-# ESTIMATED since the plants counted by kind and the option probes joined these two lines: each row is the row a gate
-# measured (array-classes 62 and 48 s, erasure 12 and 11 s) plus one second. On one machine, the same lines with and
-# without them one after the other: erasure 30.3 s without and 31.3 s with, array-classes 119 s and 111 s. To be
-# replaced by quiet seconds of each kind.
-# ESTIMATED again since each listed line is bound to its program's whole observation (the observation plants joined
-# both lines): on one quiet machine of twenty CPUs, with and without, one after the other, twice, by the wall:
-# erasure 23.7 and 23.7 s without, 25.6 and 26.4 s with (its rows three seconds up); array-classes 61.7 and 62.0 s
-# without, 51.8 and 51.7 s with (the launcher's classes are compiled once a run: its rows kept).
-# ESTIMATED again since the named cells joined both samples and the array table's self-test builds a hybrid of two
-# erasures (one more scalac run): on the same quiet machine, the same way: erasure 26.6 and 27.0 s without, 28.2 and
-# 28.2 s with (its rows two seconds up); array-classes 52.6 and 53.1 s without, 62.6 and 63.1 s with, where it took
-# 61.7 and 62.0 s before its launcher's classes were compiled once a run, the form its measured rows stand on (its
-# rows one second up).
-# ESTIMATED again since three probes of the descriptor table are read by scalac from their pickles (the reader
-# compiled once a run, one launch a probe): on one quiet machine of sixteen CPUs, the same way: erasure 21.6 and 21.3 s
-# without, 31.8 and 31.9 s with (its rows ten seconds up).
-# ESTIMATED again since the array table's self-test plants a compiler that ends by itself after 1.2 s: on one machine
-# of twenty CPUs at load 6 to 8 its self-test took 27.6, 27.8 and 31.0 s by the wall against 26.1 s without (its rows
-# two seconds up).
-# ESTIMATED again since the gate's line leaves the hybrid's two plants to the whole form (the self-test's one launch
-# of scalac) and gives each of its three waiting plants one cell (one build that waits, not three): by the wall the
-# waits are 6.4 s fewer on any machine, and the hybrid was about 7 s of the line on a quiet machine of twenty CPUs
-# (62.6 and 63.1 s with it and 33 more cells against 52.6 and 53.1 s before both). Measured only under load since
-# (twenty CPUs at 19 to 23): 116.6 and 136.2 s before, 109.2 and 109.1 s after. Its rows ten seconds down.
-# ESTIMATED again since a stage past its bound is ended with its process group and both lines plant one that keeps a
-# stream open: on one machine of twenty CPUs at a load under two, before and after, one after the other, twice, by
-# the wall: array-classes 53.6 and 53.3 s before, 55.2 and 55.1 s after (its rows two seconds up); erasure 29.3 and
-# 29.5 s before, 29.4 and 29.5 s after (its rows kept).
-# ESTIMATED again since every JVM a table starts takes its options through one helper and each line plants a JVM
-# started without them and a compile under a java that logs its arguments (two more scalac runs): on one machine of
-# sixteen CPUs at a load of two, before and after, one after the other, twice, by the wall: array-classes 58.2 and
-# 57.5 s before, 58.1 and 58.5 s after (its rows one second up); erasure 22.5 and 22.4 s before, 26.4 and 26.5 s
-# after (its rows four seconds up).
+jvm-assertions 528
+# array-classes on sixteen CPUs: a row none of the four gates measured, its account in this file's history; a line
+# new to the guest kind is kept off it until measured there
 array-classes 48
 array-classes@16 49
 array-classes@guest -1
-# estimated: worker-count (tests/worker-count/run.sh --sample), 4.8 s on the agent host at a load of 111 before any
-worker-count 1
+worker-count 2
 worker-count@guest -1
-# ESTIMATED again since the three probes read by scalac's reader, and the reader's three plants, run in the whole
-# form only (the gate's line compiles no reader): the ten seconds they added are taken off (its rows as with the
-# named cells). Then a second up on each kind by eighty-six's second gate, whose 13 s on eight stood a second above
-# the 12 these estimates were built on.
-erasure 20
-erasure@16 22
+# erasure: kept off the guest kind until measured there
+erasure 25
+erasure@16 23
 erasure@guest -1
-# library-members: the COLD run's seconds, measured: the gate's own command by the wall on a quiet machine with no
-# cache of the suite's products (the line builds scalac's products first), the first plant of each group in the
-# line, the release of f00da8dbee (29 Nov): 38.3 s. A machine may lose its cache, so the row is the cold one. Warm,
-# measured the same way: 5.7 s on eight CPUs and 5.4 s on sixteen. Kept off guest until measured there.
-# ESTIMATED since the option probes joined the line (one drop a leg in the sample, eighteen): the rows a gate
-# measured (6 and 39 s) plus one second; on eight, eighty-six's second gate's 8 s plus one second, the higher. To be
-# replaced by quiet seconds of a cold run.
-# ESTIMATED again since the line plants a JVM started without its options and a compile under a java that logs its
-# arguments: on one machine of sixteen CPUs, before and after, one after the other, by the wall: cold 48.2 s before
-# and 50.2 s after (the cold row two seconds up); warm 11.0 s before and 15.1 s after (the other row four up).
-library-members 14
+# library-members on sixteen CPUs: the COLD run's seconds (a machine may lose its cache, so the row is the cold one),
+# estimated from quiet runs as this file's history gives them, until a gate measures it there; kept off guest until
+# measured there
+library-members 36
 library-members@16 42
 library-members@guest -1
 jvm-assertions@16 112
 java-sources 13
-# measured: watch-unchanged/run.sh (its self-test included) by the wall on quiet pool machines under Node 22 and JDK 24
-# at load under 1: eight CPUs 33.2 s, sixteen 32.1 s, rounded up; kept off the kind guest (-1) until a gate measures it
-# there
-# measured: watch-unchanged/run.sh (its self-test included) by the wall on quiet pool machines under Node 22 and JDK 24
-# at load under 1, the 77 cells with the resident JavaScript cells: eight CPUs 39.5 s, sixteen 37.4 s, rounded up; kept
-# off the kind guest (-1) until a gate measures it there
+# watch-unchanged: kept off the kind guest (-1) until a gate measures it there
 watch-unchanged@16 57
-watch-unchanged 62
+watch-unchanged 57
 watch-unchanged@guest -1
 # measured: java-sources on sixteen CPUs, in the gates of 25 Nov that preceded these rows
 java-sources@16 9
@@ -291,35 +221,36 @@ interp@16 40
 fold 1
 # measured: fold on sixteen CPUs, in the gates of 25 Nov that preceded these rows
 fold@16 1
-workers 397
+workers 517
 # estimated: workers on sixteen CPUs, from its 384 s on eight by every measured line's ratio 0.89 (17 lines)
 workers@16 265
 split-determinism 57
-# measured: split-determinism on sixteen CPUs, in the gates of 25 Nov that preceded these rows
-split-determinism@16 39
+split-determinism@16 56
 scala3-run 12
 # measured: scala3-run on sixteen CPUs, in the gates of 25 Nov that preceded these rows
 scala3-run@16 11
 planted 1
 # measured: prop-scripts (tests/prop-scripts.sh, the campaign's own decisions, no campaign) under a second on the agent
-# host's sixteen CPUs (1 Dec), rounded up on both kinds; kept off the kind guest (-1) until a gate measures it there
+# host's sixteen CPUs (1 Dec), rounded up, until a gate measures it there; kept off the kind guest (-1) until a gate
+# measures it there
 prop-scripts 0
 prop-scripts@16 1
 prop-scripts@guest -1
-# products-modules (./tests/products-unique.sh --modules, the gate's own command): 191 s at ninety's gate on a pool
-# machine of eight CPUs (its quiet run alone on one was 115 s); on the kind guest, its run at eighty-nine's gate
+# products-modules (./tests/products-unique.sh --modules, the gate's own command): on the kind guest, its run at
+# eighty-nine's gate
 products-modules 191
 products-modules@guest 549
 # estimated: products-modules on sixteen and products-cases (tests/products-unique.sh over tests/modules' 642 case
 # directories and tests/cases' 424, each built at 1 and 8 workers three times), their seconds on the agent host's
-# sixteen CPUs at a host load of 16 to 18 (2 Dec), taken for every kind until the next gate's --record
+# sixteen CPUs at a host load of 16 to 18 (2 Dec), taken for sixteen CPUs and products-cases' eight until a gate
+# measures them there
 products-modules@16 215
 products-cases 178
 products-cases@16 178
-products-cases@guest 186
+products-cases@guest 194
 # measured: mill-export (tests/mill-export.sh --offline, the Mill of tests/mill-export/mill.txt warmed on every machine
-# outside a gate), its warm run on each pool machine at master (2 Dec): 44 to 49 s on the pool, the median 45.5 rounded
-# up; on the four guests 79 to 136 s, the median 92
+# outside a gate), its warm run on each pool machine at master (2 Dec), until a gate measures it on the kind: 44 to 49 s
+# on the pool, the median 45.5 rounded up, for sixteen CPUs; on the four guests 79 to 136 s, the median 92
 mill-export 71
 mill-export@16 46
 mill-export@guest 92
@@ -337,7 +268,7 @@ scala3-macros-interp@16 1
 scala3-typing 22
 # estimated: scala3-typing on sixteen CPUs, from its 19 s on eight by every measured line's ratio 0.89 (17 lines)
 scala3-typing@16 17
-cargo-test 7
+cargo-test 10
 cargo-test@16 9
 budget 180
 # estimated: budget8, the budget's programs once more as given and judged as one row, from its 268 s beside the budget
@@ -345,20 +276,20 @@ budget 180
 budget8 169
 runtime 88
 sentinel 111
-rust-warnings 0
+rust-warnings 49
 # measured: rust-warnings on sixteen CPUs, in the gates of 25 Nov that preceded these rows
 rust-warnings@16 86
 no-caps 2
-task 200
+task 201
 # estimated: task on sixteen CPUs, from its 191 s on eight by every measured line's ratio 0.89 (17 lines)
 task@16 191
 runner-classes 1
 # estimated: runner-classes on sixteen CPUs, from its 1 s on eight by every measured line's ratio 0.89 (17 lines)
 runner-classes@16 1
-lila-test-verb 41
+lila-test-verb 44
 lila-test-verb@16 40
-reference-test-verb 19
-reference-test-verb@16 16
+reference-test-verb 20
+reference-test-verb@16 18
 mill-test-verb 30
 # estimated: mill-test-verb on sixteen CPUs, from its 30 s on eight by every measured line's ratio 0.89 (17 lines)
 mill-test-verb@16 27
@@ -408,14 +339,14 @@ indigo-export 42
 indigo-compile 8
 indigo-test 1
 indigo-run 1
-fix 211
+fix 220
 fix@16 227
 interp-script 9
 # estimated: interp-script on sixteen CPUs, from its 10 s on eight by its family interp's ratio 0.64 (1 lines)
 interp-script@16 12
 std-kinds 3
 std-kinds@16 4
-java-lang-names 40
+java-lang-names 41
 # estimated: java-lang-names on sixteen CPUs, from its 53 s on eight by its family java's ratio 0.62 (1 lines)
 java-lang-names@16 21
 board-pos 71
@@ -424,15 +355,12 @@ board-pos@16 60
 board-run 88
 board-run@16 77
 board-rest 81
-# measured: board-rest on sixteen CPUs, in the gates of 25 Nov that preceded these rows
-board-rest@16 44
+board-rest@16 47
 board-run-scalajs 61
 board-run-scalajs@16 58
 conversion-matrix 4
-# estimated: scalac-rows (tests/scalac-rows/run.sh --sample), 4 s on a machine of sixteen CPUs at a load of 31
-# before any gate has run it; kept off the kind guest (-1) until a gate measures it there, as a line new to a
-# kind is
-scalac-rows 1
+# scalac-rows: kept off the kind guest (-1) until a gate measures it there, as a line new to a kind is
+scalac-rows 2
 scalac-rows@guest -1
 # estimated: conversion-matrix on sixteen CPUs, from its 5 s on eight by every measured line's ratio 0.89 (17 lines)
 conversion-matrix@16 4
@@ -442,10 +370,10 @@ kept-body-lists 25
 # estimated: kept-body-lists on sixteen CPUs, from its 34 s on eight by its family kept's ratio 0.86 (1 lines)
 kept-body-lists@16 27
 default-getters@16 30
-# estimated: native-link with its null-check classification, from its rows of 74 s on eight CPUs and 67 s on sixteen
-# by the ratio 3.3 of one run of it to one without it on one machine at load 24 (343 s, its two lowerings of a
-# listing and its classifier one after another, against 103 s); an upper bound, the suite since running them at once;
-# the next gate with --record writes the measured rows
+# estimated: native-link with its null-check classification on sixteen CPUs, from its row of 67 s there by the ratio
+# 3.3 of one run of it to one without it on one machine at load 24 (343 s, its two lowerings of a listing and its
+# classifier one after another, against 103 s); an upper bound, the suite since running them at once, until a gate
+# measures it there
 native-link 78
 native-link@16 221
 nir 1
@@ -458,9 +386,9 @@ constants 30
 # measured: the head's wait beyond the builder's build, from eighty-five's gate: its eight other shards took the
 # builder's binary 210 to 215 s after their start, its build 156 s
 head-wait 54
-# measured: native-build by tests/gate-shard.sh's own run under taskset, on eight cores (the median of nine runs, 274 to
-# 288 s) and on their sixteen threads, host load 51 to 88, not by a gate's --record (the next one writes its machine's)
-native-build 317
+# measured: native-build on sixteen CPUs by tests/gate-shard.sh's own run under taskset, on eight cores' sixteen
+# threads, host load 51 to 88, until a gate measures it there
+native-build 481
 native-build@16 194
 # measured: idna on eight CPUs, in the gates of 25 Nov that preceded these rows
 idna 9
@@ -487,30 +415,29 @@ inline-placeholder@guest -1
 java-enum-table@guest -1
 inline-match@guest -1
 numeric-operators@guest -1
-board-run@guest 94
+board-run@guest 96
 fix@guest 272
-fold@guest 1
-idna@guest 8
-interop@guest 3
-interp@guest 75
+fold@guest 2
+idna@guest 9
+interop@guest 4
+interp@guest 80
 java-sources@guest 18
-mill-test-verb@guest 34
+mill-test-verb@guest 45
 native-build@guest 233
 native-link@guest 374
-parser@guest 24
+parser@guest 25
 reference-test-verb@guest 26
 scala3-macros-interp@guest 2
 split-determinism@guest 124
 split.2/2@guest 321
-tasty@guest 154
+tasty@guest 158
 lsp.1/4@guest 273
-board-rest@guest 58
+board-rest@guest 59
 scala3-typing@guest 15
-kept-body-lists@guest 31
+kept-body-lists@guest 32
 conversion-matrix@guest 5
-# measured: the lines a guest ran in the two gates of 25 Nov that preceded these rows with no row of the kind, at their
-# seconds there (the later gate's where both ran one)
-dce@guest 1
+# the kind guest's rows of lines it first ran in the two gates of 25 Nov, with no row of the kind before
+dce@guest 2
 lsp.2/4@guest 305
 task@guest 327
 right-assoc@guest 93
@@ -519,17 +446,17 @@ nir@guest 2
 app@guest 32
 std-entered@guest 0
 jvm@guest 137
-jvm-21@guest 100
-scala3-interp@guest 46
-kept-body-cut@guest 9
-board-pos@guest 60
-gate-coverage@guest 4
-# measured: lines with no row of their machine's kind before, in the gates of 25 Nov that preceded these rows: the
-# latest gate's guests, and the products twin's pieces on eight CPUs in the gate that ran them
+jvm-21@guest 105
+scala3-interp@guest 45
+kept-body-cut@guest 10
+board-pos@guest 61
+gate-coverage@guest 7
+# rows of lines with no row of their machine's kind before the gates of 25 Nov, first measured there: the latest
+# gate's guests, and the products twin's pieces on eight CPUs in the gate that ran them
 errors@guest 382
 check-watch@guest 41
-tasty-exec@guest 57
-interp-script@guest 15
+tasty-exec@guest 60
+interp-script@guest 19
 scala3-macros@guest 1
 products-twin.1/3 235
 products-twin.2/3 216
@@ -539,26 +466,30 @@ cargo-test@guest 263
 lsp.3/4@guest 247
 jvm-watch.1/2@guest 413
 constants@guest 32
-right-assoc-readers@guest 1
-jvm-watch.2/2@guest 443
-lila-test-verb@guest 44
+right-assoc-readers@guest 2
+jvm-watch.2/2@guest 409
+lila-test-verb@guest 49
 split.1/2@guest 247
 std-kinds@guest 7
-interop-jvm@guest 7
-scala3-run@guest 12
-pairs-twin@guest 114
+interop-jvm@guest 3
+scala3-run@guest 13
+pairs-twin@guest 121
 default-getters@guest 47
-java-reader@guest 23
+java-reader@guest 29
 java-lang-names@guest 28
-using-second-try@16 9
-planted@guest 1
+using-second-try@16 15
+planted@guest 2
 rust-warnings@guest 112
-cases@guest 330
+cases@guest 346
 lsp.4/4@guest 245
-qualified-super@guest 48
-jvm-assertions@guest 129
+qualified-super@guest 53
+jvm-assertions@guest 132
 board-run-scalajs@guest 66
-analysis.2/3@guest 242
+analysis.2/3@guest 267
 analysis.1/3@guest 267
 analysis.3/3@guest 270
 invalidation@guest 74
+split-watch@guest 577
+modules.2/2@guest 428
+analysis-bytes@guest 486
+stdlib@guest 561
