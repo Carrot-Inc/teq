@@ -1287,7 +1287,7 @@ select_overload_if_receiver	pass	-
 select_overload_missing_given	pass	-	
 select_overload_only_default	pass	-	
 selector_target_name_clash	pass	-	
-self_reference	pass	-	
+self_reference	fail	-	missing '6:13: error: Recursive value b needs type'
 self_type_member	pass	-	
 self_type_private_members	pass	-	
 self_types	pass	-	

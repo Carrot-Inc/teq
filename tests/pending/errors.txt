@@ -221,6 +221,7 @@ scalajs_jsname_string_arguments	missing '22:11: error: A String argument to JSNa
 scalajs_linking_info_not_constant	exit code 0
 scalajs_package_jvm	exit code 0
 scalajs_prep_js_interop	missing '25:18: error: Concrete members of JS native types may only call js.native.'
+self_reference	missing '6:13: error: Recursive value b needs type'
 splice_conversion_ambiguous.check	< tests/errors/splice_conversion_ambiguous.scala:10:36: error: Found: X
 store_reducer_contra_member_alias	missing '16:57: error: Found: (x : h.KC[Nothing])'
 strict_equality_null_classes	missing '3:48: error: values of types Const[Any][Int] and Null cannot be compared with == or !='

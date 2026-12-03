@@ -1,4 +1,4 @@
-// expect: 6:9: error: recursive value b needs type
+// expect: 6:13: error: Recursive value b needs type
 // expect: 1 error found
 object T:
   val b = 42
