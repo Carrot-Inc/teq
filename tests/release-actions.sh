@@ -1182,6 +1182,7 @@ fi
 s=$work/ship
 mkdir -p "$s/bench/actions" "$s/tests/support" "$s/integrations/sbt/binary" "$s/src" "$work/bin" "$work/sysroot/lib/rustlib/x86_64-unknown-linux-gnu/bin"
 cp bench/ship.sh bench/ship-manifest.sh bench/ship-release.sh bench/ship-qualified.txt "$s/bench/"
+cp tests/support/compiler_inputs.py "$s/tests/support/"
 printf '[package]\nname = "teq"\nversion = "0.1.7"\n' > "$s/Cargo.toml"
 echo 'fn main() {}' > "$s/src/main.rs"
 echo 'programs="a b"; left_out=""' > "$s/bench/programs.sh"

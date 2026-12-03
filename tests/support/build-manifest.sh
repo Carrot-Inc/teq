@@ -6,10 +6,17 @@
 # .cargo/config.toml is part of its sources, so a branch that changes it is compared as it builds).
 #   build_teq <tree> <revision>        builds <tree>/target/release/teq stamped with <revision> and checks that the
 #                                      executable names it and is a plain build; the build's output on stdout
-#   manifest <tree> <revision> <source hash>  prints the manifest of that build: with the toolchain, the binary's
+#   manifest <tree> <revision>          prints the manifest of that build: its source, the key of the tree's own
+#                                      compiler inputs as built (tests/support/compiler_inputs.py key-tree: from the
+#                                      bytes, so a tree with an input edited is another source), the toolchain, the binary's
 #                                      digest and what it needs of a machine to run (its libraries, the newest
 #                                      glibc symbol it links)
 #   same_build <manifest> <manifest>   whether two manifests agree on everything but the revision and the source
+#   source_key_ok <key>                whether <key> is a sources key (compiler_inputs.py's twelve hex digits); why not
+#                                      on stdout. Every reader of a key asks it before any build is looked at: a key
+#                                      not read (python3 that cannot start, a link under an input) holds no build
+#   of_sources <manifest> <source hash>  whether the manifest's build is of a tree whose inputs are those sources (a
+#                                      revision's, `sources`); why not on stdout
 #   received <dir> <revision> <source hash> <digest>  whether <dir>/teq, shipped from the build <dir>/manifest
 #                                      describes, is that build of <revision> with that digest and runs here as a
 #                                      plain build naming <revision>; why not on stdout
@@ -45,10 +52,12 @@ build_teq() {
     { echo "refused: $tree/target/release/teq is ${v:-no build}, not a plain build of $rev"; return 1; }
 }
 manifest() {
-  local v
+  local v src
+  src=$(python3 "$(dirname "${BASH_SOURCE[0]}")/compiler_inputs.py" key-tree "$1") && source_key_ok "$src" > /dev/null ||
+    { echo "manifest: the compiler inputs of $1 were not read (tests/support/compiler_inputs.py key-tree)" >&2; return 1; }
   v=$(cd "$1" && rustc -vV)
   echo "revision $2"
-  echo "source $3"
+  echo "source $src"
   echo "rustc $(echo "$v" | sed -n 's/^release: //p') $(echo "$v" | sed -n 's/^commit-hash: //p') LLVM $(echo "$v" | sed -n 's/^LLVM version: //p')"
   echo "cargo $(cd "$1" && cargo -V)"
   echo "target $(echo "$v" | sed -n 's/^host: //p')"
@@ -63,9 +72,18 @@ manifest() {
 same_build() {
   [ "$(grep -E '^(rustc|cargo|target|profile|kind|flags|config) ' "$1")" = "$(grep -E '^(rustc|cargo|target|profile|kind|flags|config) ' "$2")" ]
 }
+source_key_ok() {
+  [[ $1 =~ ^[0-9a-f]{12}$ ]] || { echo "no sources key to hold a build to: '$1' (the compiler inputs' key was not read)"; return 1; }
+}
+of_sources() {
+  source_key_ok "$2" || return 1
+  grep -q -x "source $2" "$1" ||
+    { echo "the tree built is not of the sources $2: its compiler inputs' key is $(sed -n 's/^source //p' "$1") (tests/support/compiler_inputs.py)"; return 1; }
+}
 received() {
   local v
   [ -x "$1/teq" ] && [ -f "$1/manifest" ] || { echo "no binary or no manifest in $1"; return 1; }
+  source_key_ok "$3" || return 1
   [ "$(sha256sum "$1/teq" | cut -d' ' -f1)" = "$4" ] || { echo "its digest is not the builder's $4"; return 1; }
   grep -q -x "sha256 $4" "$1/manifest" && grep -q -x "revision $2" "$1/manifest" && grep -q -x "source $3" "$1/manifest" ||
     { echo "its manifest is not the build of $2 ($3) with the digest $4"; return 1; }

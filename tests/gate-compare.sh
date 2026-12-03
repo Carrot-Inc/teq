@@ -42,6 +42,8 @@ lines=" ${GATE_LINES:-budget budget8 runtime sentinel} "
 artifact() {
   local name=$1 rev=$2 src=$3 tree=$4 dir=$HOME/teq-bin/$3-$tail_key s tmp v
   s=$(now)
+  # no kept build is looked at for a key not read (an empty key would name ~/teq-bin/-<toolchain>)
+  v=$(source_key_ok "$src") || { step "$name" 1 $s "no kept build looked at: $v"; return 1; }
   if [ -x "$dir/teq" ] && grep -q -x "source $src" "$dir/manifest" 2> /dev/null; then
     v=$("$dir/teq" --version 2> /dev/null)
     if [ -z "$(echo "$v" | awk '{print $4}')" ] && v=$(echo "$v" | awk '{print $3}') && [ -n "$v" ] && grep -q -x "revision $v" "$dir/manifest"; then
@@ -55,20 +57,23 @@ artifact() {
     return 1
   fi
   tmp=$dir.tmp.$$
-  rm -rf "$tmp" && mkdir -p "$tmp" && cp "$tree/target/release/teq" "$tmp/teq" && manifest "$tree" "$rev" "$src" > "$tmp/manifest" &&
-    rm -rf "$dir" && mv "$tmp" "$dir" || { step "$name" 1 $s "could not keep the build in $dir"; return 1; }
+  rm -rf "$tmp" && mkdir -p "$tmp" && cp "$tree/target/release/teq" "$tmp/teq" && manifest "$tree" "$rev" > "$tmp/manifest" ||
+    { step "$name" 1 $s "could not keep the build in $dir"; return 1; }
+  v=$(of_sources "$tmp/manifest" "$src") || { rm -rf "$tmp"; step "$name" 1 $s "$tree, built from $rev: $v"; return 1; }
+  rm -rf "$dir" && mv "$tmp" "$dir" || { step "$name" 1 $s "could not keep the build in $dir"; return 1; }
   step "$name" 0 $s "cold: built $dir from $rev"
   echo "$dir"
 }
 
 # The head: a shard's build when the gate announces one, else built here, beside master's build when known at once.
 build_head() {
-  local s=$(now)
+  local s=$(now) v
   if ! build_teq . "$GATE_HEAD" > "$logs/head.build.log" 2>&1; then
     step head 1 $s "$logs/head.build.log"
     return 1
   fi
-  manifest . "$GATE_HEAD" "$GATE_HEAD_SOURCE" > "$logs/head.manifest"
+  manifest . "$GATE_HEAD" > "$logs/head.manifest" 2>> "$logs/head.build.log"
+  v=$(of_sources "$logs/head.manifest" "$GATE_HEAD_SOURCE") || { step head 1 $s "built here: $v"; return 1; }
   step head 0 $s "built here: $1"
 }
 hpid=

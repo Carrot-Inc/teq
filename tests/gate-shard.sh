@@ -50,7 +50,8 @@ if [ -n "$GATE_REF" ] && grep -q '^split-determinism ' "$list"; then
 fi
 . tests/support/build-manifest.sh
 build_here() {
-  build_teq . "$GATE_REVISION" >> $gate/build.log 2>&1 && manifest . "$GATE_REVISION" "$GATE_SOURCE" > $gate/build.manifest
+  build_teq . "$GATE_REVISION" >> $gate/build.log 2>&1 && manifest . "$GATE_REVISION" > $gate/build.manifest 2>> $gate/build.log &&
+    of_sources $gate/build.manifest "$GATE_SOURCE" >> $gate/build.log
 }
 : > $gate/build.log
 if [ -n "$GATE_HEAD_DIR" ] && [ "$GATE_BUILD" != 1 ]; then

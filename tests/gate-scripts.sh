@@ -172,7 +172,7 @@ cd "$(dirname "$0")/.." || exit 1
 # The units, in the order this script runs them: a group of cells, or one run of the gate's driver that its cells read.
 # A piece of them (--piece <k>/<n>; --pieces <n> lists them) runs its units alone, each building the trees it reads
 # (need_stand, need_driver); the gate deals the pieces as lines of their own (tests/gate.sh's `pieced`).
-suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-extra driver-extra-faults driver-pieces driver-contract board board-cap outcomes pending-cases tools members-self ref-form-self library-vals-self tail; }
+suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-extra driver-extra-faults driver-keys driver-pieces driver-contract board board-cap outcomes pending-cases tools members-self ref-form-self library-vals-self tail; }
 ! pieces_option gate-scripts "$1" "$2" || shift 2
 pieces_refuse gate-scripts "$@"
 [ $# = 0 ] || { echo "tests/gate-scripts.sh: no argument $1" >&2; pieces_usage; }
@@ -1606,7 +1606,7 @@ gate() {
   # build-go file in its home that no cell writes (the stand-in cargo marks slow-build-started and slow-build-ended there)
   for m in ${kept:-}; do
     for r in HEAD "$(awk '$1 == "reference" || $1 == "advance" {r = $2} END {print r}' "$landing/bench/reference.txt")"; do
-      k=$(git -C "$landing" ls-tree "$r" -- src std runtime build.rs Cargo.toml Cargo.lock .cargo rust-toolchain.toml | git hash-object --stdin | cut -c1-12)
+      k=$(cd "$landing" && python3 tests/support/compiler_inputs.py key "$r")
       mkdir -p "$agent/machines/$m/teq-bin/$k-planted" && : > "$agent/machines/$m/teq-bin/$k-planted/teq"
     done
   done
@@ -1654,6 +1654,57 @@ check "driver: a file whose name git quotes reaches the machines with the head's
 mirror_scratch=teq-$(printf %s "$agent/machines/m1/rw/teq" | cksum | cut -d' ' -f1)
 check "driver: a stand-in's temporary directory is the cell's own, nothing of its mirror's left beside this machine's" "$log" eval \
   '[ -d "$agent/tmp/$mirror_scratch" ] && [ ! -e "${TMPDIR:-/tmp}/$mirror_scratch" ]'
+# The build manifest's source is the key of the compiler's inputs the tree built, from their bytes
+# (tests/support/build-manifest.sh `manifest`, tests/support/compiler_inputs.py key-tree), never a hash handed in: on a
+# planted repository of a crate (its src and Cargo.toml, the two scripts, a stand-in rustc and cargo, a teq naming the
+# commit), the commit's own build is received as the build of its revision and the commit's key, and is of its
+# sources (`of_sources`, the builder's and the comparison machine's own test of what they built); the same revision
+# built from the tree with a source file edited is refused by both, by the manifest's source.
+mt=$work/manifest-tree
+mkdir -p "$mt/tests/support" "$mt/src" "$mt/target/release" "$mt/bin"
+cp tests/support/build-manifest.sh tests/support/compiler_inputs.py "$mt/tests/support/"
+printf 'fn main() {}\n' > "$mt/src/main.rs"
+printf '[package]\nname = "teq"\n' > "$mt/Cargo.toml"
+printf '#!/bin/sh\nprintf "rustc 1.0.0\\nrelease: 1.0.0\\ncommit-hash: 0\\nhost: x86_64-unknown-linux-gnu\\nLLVM version: 0\\n"\n' > "$mt/bin/rustc"
+printf '#!/bin/sh\necho "cargo 1.0.0 (stand-in)"\n' > "$mt/bin/cargo"
+chmod +x "$mt/bin/rustc" "$mt/bin/cargo"
+(cd "$mt" && git init -q && git add src Cargo.toml tests &&
+  git -c user.name=gate-scripts -c user.email=gate-scripts@localhost commit -q -m "a crate") > "$work/manifest.log" 2>&1
+mrev=$(git -C "$mt" rev-parse --short HEAD)
+printf '#!/bin/sh\necho "teq 0.1.8 %s"\n' "$mrev" > "$mt/target/release/teq" && chmod +x "$mt/target/release/teq"
+mkey=$(cd "$mt" && python3 tests/support/compiler_inputs.py key HEAD)
+# manifest_cell <name>: the tree's build and its manifest side by side in a directory, as a machine receives them, and
+# received's answer for the commit's revision and key
+manifest_cell() {
+  local d=$work/manifest-$1
+  mkdir -p "$d" && cp "$mt/target/release/teq" "$d/teq"
+  (cd "$mt" && PATH=$mt/bin:$PATH bash -c '. tests/support/build-manifest.sh && manifest . "$1"' _ "$mrev") > "$d/manifest" 2>> "$work/manifest.log"
+  (cd "$mt" && bash -c '. tests/support/build-manifest.sh && received "$@"' _ "$d" "$mrev" "$mkey" "$(sha256sum "$d/teq" | cut -d' ' -f1)") > "$d/why" 2>&1
+  echo $? > "$d/code"
+}
+manifest_cell clean
+[ "$(cat "$work/manifest-clean/code")" = 0 ] && grep -q -x "source $mkey" "$work/manifest-clean/manifest" ||
+  echo "the commit's own build: received $(cat "$work/manifest-clean/code"), $(cat "$work/manifest-clean/why"); its manifest's source $(sed -n 's/^source //p' "$work/manifest-clean/manifest"), the commit's $mkey" >> "$work/manifest.log"
+printf 'fn main() { println!("edited"); }\n' > "$mt/src/main.rs"
+manifest_cell edited
+[ "$(cat "$work/manifest-edited/code")" = 1 ] && grep -q "^its manifest is not the build of $mrev ($mkey)" "$work/manifest-edited/why" ||
+  echo "the commit's revision built from its tree with src/main.rs edited: received $(cat "$work/manifest-edited/code"), $(cat "$work/manifest-edited/why"); its manifest's source $(sed -n 's/^source //p' "$work/manifest-edited/manifest")" >> "$work/manifest.log"
+of_sources_of() { (cd "$mt" && bash -c '. tests/support/build-manifest.sh && of_sources "$1" "$2"' _ "$work/manifest-$1/manifest" "$mkey"); }
+of_sources_of clean > /dev/null || echo "the commit's own build: of_sources refuses it as the commit's sources" >> "$work/manifest.log"
+why=$(of_sources_of edited) && echo "the edited tree's build: of_sources takes it as the commit's sources" >> "$work/manifest.log"
+[[ $why == "the tree built is not of the sources $mkey: its compiler inputs' key is "* ]] || echo "of_sources' reason for the edited tree's build: $why" >> "$work/manifest.log"
+# an empty key (the inputs unread: a python3 that does not start) holds no build, even one whose manifest's source is
+# as empty: both refuse it, and a manifest is not written without its source
+mkdir -p "$work/manifest-empty" && cp "$work/manifest-clean/teq" "$work/manifest-empty/teq" &&
+  sed 's/^source .*/source /' "$work/manifest-clean/manifest" > "$work/manifest-empty/manifest"
+(cd "$mt" && bash -c '. tests/support/build-manifest.sh && of_sources "$1" ""' _ "$work/manifest-empty/manifest") > /dev/null &&
+  echo "of_sources takes a build for an empty key" >> "$work/manifest.log"
+(cd "$mt" && bash -c '. tests/support/build-manifest.sh && received "$1" "$2" "" "$3"' _ "$work/manifest-empty" "$mrev" "$(sha256sum "$work/manifest-empty/teq" | cut -d' ' -f1)") > /dev/null &&
+  echo "received takes a binary for an empty key" >> "$work/manifest.log"
+(cd "$mt" && PATH=$mt/bin:$PATH bash -c '. tests/support/build-manifest.sh && python3() { return 127; } && manifest . "$1"' _ "$mrev") > "$work/manifest-unread" 2> /dev/null &&
+  echo "a manifest written with its inputs unread: $(grep "^source" "$work/manifest-unread")" >> "$work/manifest.log"
+check "build manifests: the source is the tree's as built, so the head's revision built with a source file edited is refused" "$work/manifest.log" \
+  eval '[ ! -s "$work/manifest.log" ]'
 fi
 if piece_has driver-unheld; then
 piece_ran driver-unheld
@@ -2407,6 +2458,56 @@ check "driver: a comparison job out of time is ended before its machine is relea
   row compare m1 "$log" | grep -q -E " FAIL +the job did not end within GATE_COMPARE_SECONDS; its job ended \(pid [0-9]+\)" &&
   [ -z "$left" ] && [ ! -e "$agent/claims/m1" ]'
 git -C "$landing" reset -q --hard "$extra_base"
+fi
+if piece_has driver-keys; then
+piece_ran driver-keys
+need_driver
+# A sources key not read holds no build (tests/support/build-manifest.sh's source_key_ok), at each of its readers, with
+# python3 unable to run tests/support/compiler_inputs.py (a stand-in on the PATH that fails for that script alone):
+# - the gate stops before any claim, saying which revision's key was not read;
+# - gate-compare.sh's `artifact` looks at no kept build for an empty key, beside the planted directory an empty key would
+#   name (~/teq-bin/-<toolchain key>, the review's `-planted`), and takes a warm kept build for a key read (the control);
+# - `received` and `of_sources` refuse an empty key and a malformed one (the manifest cell of driver-ship holds the rest).
+nokey=$work/nokey
+mkdir -p "$nokey"
+printf '#!/bin/bash\nfor a in "$@"; do case $a in *compiler_inputs.py) echo "planted: python3 cannot run it" >&2; exit 1 ;; esac; done\nexec %s "$@"\n' "$(command -v python3)" > "$nokey/python3"
+chmod +x "$nokey/python3"
+PATH=$nokey:$PATH gate "$work/keys-gate.log" "$(printf 'm1 free\nm2 free')" --only fold
+keys_code=$?
+log=$work/keys-gate.log
+check "keys: a gate whose sources key cannot be read stops before any claim, naming the revision" "$log" eval '[ $keys_code = 2 ] &&
+  grep -q "^gate: the compiler inputs. key of [0-9a-f]* was not read: " "$log" && [ -z "$(ls "$agent/claims" 2> /dev/null)" ] &&
+  ! grep -q "^claim " "$log"'
+ak=$work/artifact-key
+mkdir -p "$ak/user/teq-bin/-tk" "$ak/user/teq-bin/0123456789ab-tk" "$ak/logs"
+printf '#!/bin/sh\necho "teq 0.1.8 abc1234"\n' > "$ak/user/teq-bin/-tk/teq"
+cp "$ak/user/teq-bin/-tk/teq" "$ak/user/teq-bin/0123456789ab-tk/teq"
+chmod +x "$ak/user/teq-bin/-tk/teq" "$ak/user/teq-bin/0123456789ab-tk/teq"
+printf 'source \nrevision abc1234\n' > "$ak/user/teq-bin/-tk/manifest"
+printf 'source 0123456789ab\nrevision abc1234\n' > "$ak/user/teq-bin/0123456789ab-tk/manifest"
+(
+  . tests/support/build-manifest.sh
+  eval "$(sed -n '/^artifact() {/,/^}/p' tests/gate-compare.sh)"
+  now() { date +%s; }
+  step() { echo "step $1 $2 $4"; }
+  build_teq() { echo "built"; return 1; }
+  tail_key=tk logs=$ak/logs HOME=$ak/user
+  echo "empty: $(artifact master abc1234 "" "$ak" | tr '\n' ' ')"
+  echo "read: $(artifact master abc1234 0123456789ab "$ak" | tr '\n' ' ')"
+) > "$ak/out" 2>&1
+check "keys: artifact looks at no kept build for an empty key, and takes the warm one for a key read" "$ak/out" eval '
+  grep -q -x "empty: step master 1 no kept build looked at: no sources key to hold a build to: .. (the compiler inputs. key was not read) " "$ak/out" &&
+  grep -q -x "read: step master 0 warm: $ak/user/teq-bin/0123456789ab-tk, built from abc1234 () $ak/user/teq-bin/0123456789ab-tk " "$ak/out"'
+: > "$work/keys-refuse.log"
+for k in "" xyz 0123456789abc; do
+  (. tests/support/build-manifest.sh && of_sources "$ak/user/teq-bin/0123456789ab-tk/manifest" "$k") > /dev/null &&
+    echo "of_sources takes the key '$k'" >> "$work/keys-refuse.log"
+  (. tests/support/build-manifest.sh && received "$ak/user/teq-bin/0123456789ab-tk" abc1234 "$k" "$(sha256sum "$ak/user/teq-bin/0123456789ab-tk/teq" | cut -d' ' -f1)") > /dev/null &&
+    echo "received takes the key '$k'" >> "$work/keys-refuse.log"
+done
+(. tests/support/build-manifest.sh && of_sources "$ak/user/teq-bin/0123456789ab-tk/manifest" 0123456789ab) > /dev/null ||
+  echo "of_sources refuses its manifest's own key" >> "$work/keys-refuse.log"
+check "keys: of_sources and received refuse an empty or malformed key, of_sources taking the manifest's own" "$work/keys-refuse.log" eval '[ ! -s "$work/keys-refuse.log" ]'
 fi
 if piece_has driver-pieces; then
 piece_ran driver-pieces

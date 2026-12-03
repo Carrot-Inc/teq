@@ -1099,11 +1099,11 @@ def floors(paths):
 
 
 def sources_key(rev):
-    """The gate's key of what a binary is built from (tests/gate.sh's sources): the hash of the compiler's trees at the revision."""
+    """The gate's key of what a binary is built from (tests/gate.sh's sources): the key of the compiler's inputs at the
+    revision (tests/support/compiler_inputs.py)."""
     try:
-        tree = subprocess.run(["git", "-C", ROOT, "ls-tree", rev, "--", "src", "std", "runtime", "build.rs", "Cargo.toml",
-                               "Cargo.lock", ".cargo", "rust-toolchain.toml"], capture_output=True, text=True, check=True).stdout
-        return subprocess.run(["git", "-C", ROOT, "hash-object", "--stdin"], input=tree, capture_output=True, text=True, check=True).stdout.strip()
+        return subprocess.run([sys.executable, os.path.join(ROOT, "tests/support/compiler_inputs.py"), "key", rev], cwd=ROOT,
+                              capture_output=True, text=True, check=True).stdout.strip()
     except (subprocess.CalledProcessError, OSError):
         return None
 

@@ -141,7 +141,7 @@ esac
 [ -z "$(git status --porcelain)" ] || fail "the checkout has changes; commit them or ship from a clean one"
 commit=$(git rev-parse --verify --quiet "${rev:-HEAD}^{commit}") || fail "no commit ${rev:-HEAD}"
 head=$(git rev-parse HEAD)
-git diff --quiet "$commit" "$head" -- $manifest_sources || fail "${rev:-HEAD} (${commit:0:12}) has other compiler sources than the head (${head:0:12}), which check.sh would refuse"
+[ "$commit" = "$head" ] || same_sources "$commit" "$head" || fail "${rev:-HEAD} (${commit:0:12}) has other compiler sources than the head (${head:0:12}), which check.sh would refuse"
 # The tools of the steps the run runs.
 tools="git sha256sum"
 only_suite || tools="$tools rustup cargo curl python3"

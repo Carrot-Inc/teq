@@ -178,14 +178,15 @@ record() {
   RECORD=$line
 }
 
-# stale_against <binary> <tree>: the tree's compiler inputs (src, std, build.rs, Cargo.toml, Cargo.lock) that are newer
+# stale_against <binary> <tree>: the tree's compiler inputs (tests/support/compiler_inputs.py, this checkout's) that are newer
 # than the binary, and, where the tree is a repository's top, those that differ from its commit; nothing where the
 # binary can be their build.
 stale_against() {
-  local newer changed=
-  newer=$(cd "$2" && find src std build.rs Cargo.toml Cargo.lock -type f -newer "$1" 2> /dev/null | head -3 | tr '\n' ' ')
+  local newer changed= inputs
+  inputs=$(python3 tests/support/compiler_inputs.py paths) && [ -n "$inputs" ] || { echo "no list of the compiler's inputs"; return; }
+  newer=$(cd "$2" && find $inputs -type f -newer "$1" 2> /dev/null | head -3 | tr '\n' ' ')
   if [ "$(cd "$2" && git rev-parse --show-toplevel 2> /dev/null)" = "$(cd "$2" && pwd -P)" ]; then
-    changed=$(cd "$2" && git status --porcelain -- src std build.rs Cargo.toml Cargo.lock 2> /dev/null | head -3 | cut -c4- | tr '\n' ' ')
+    changed=$(cd "$2" && git status --porcelain -- $inputs 2> /dev/null | head -3 | cut -c4- | tr '\n' ' ')
   fi
   [ -z "$newer$changed" ] || echo "${newer:+newer than it: $newer}${newer:+${changed:+; }}${changed:+differing from its commit: $changed}"
 }

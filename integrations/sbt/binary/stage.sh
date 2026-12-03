@@ -36,8 +36,7 @@ binary=${given:-../../../target/ship/teq}
 version=$("$binary" --version) || { echo "$binary does not run"; exit 1; }
 built=$(awk '{print $3}' <<< "$version")
 top=$(git rev-parse --show-toplevel)
-same_sources() { git -C "$top" diff --quiet "$built" "$head" -- $manifest_sources 2>/dev/null; }
-[ -n "$built" ] && { [[ "$head" == "$built"* ]] || same_sources; } || { echo "$binary is built from ${built:-an unknown commit} ($version), whose compiler sources are not the head's (${head:0:8}): bench/pgo.sh ship first"; exit 1; }
+[ -n "$built" ] && { [[ "$head" == "$built"* ]] || same_sources "$built" "$head" 2> /dev/null; } || { echo "$binary is built from ${built:-an unknown commit} ($version), whose compiler sources are not the head's (${head:0:8}): bench/pgo.sh ship first"; exit 1; }
 case "$version" in
   *" pgo") ;;
   *) [ -n "$TEQ_STAGE_PLAIN" ] || { echo "$binary is not built with its profile ($version): bench/pgo.sh ship first"; exit 1; } ;;

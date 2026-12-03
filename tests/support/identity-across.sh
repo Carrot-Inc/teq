@@ -26,7 +26,7 @@ built_here() {
   local hash
   hash=$(awk '{print $3}' <<< "$1")
   [[ $hash =~ ^[0-9a-f]{7,40}$ ]] && git cat-file -e "$hash^{commit}" 2> /dev/null || return 1
-  [[ $(git rev-parse HEAD) == "$hash"* ]] || git diff --quiet "$hash" HEAD -- src std runtime build.rs Cargo.toml Cargo.lock .cargo
+  [[ $(git rev-parse HEAD) == "$hash"* ]] || "$py" tests/support/compiler_inputs.py diff "$hash" HEAD > /dev/null
 }
 digest() { if command -v sha256sum > /dev/null; then sha256sum < "$1" | cut -c1-64; else shasum -a 256 < "$1" | cut -c1-64; fi; }
 # programs <kind>: the kind's programs, `<kind> <name> <source>` lines in the C locale's order.

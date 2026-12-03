@@ -37,9 +37,10 @@
 #   smoke <sha256> tests/wine.sh passed: <n> of <n> under <wine>   the smoke on those bytes, for the Windows binary
 #   run <id>                   the staging invocation, added by stage.sh to its copy
 
-# The compiler's sources: what a binary is built from, whatever its commit, the JavaScript runtime
-# src/emit embeds and the plugin version build.rs bakes in among them.
-manifest_sources="src std runtime build.rs Cargo.toml Cargo.lock .cargo integrations/sbt/plugin-version.txt"
+# The compiler's sources: what a binary is built from, whatever its commit (tests/support/compiler_inputs.py: the
+# JavaScript runtime src/emit embeds, the plugins' versions build.rs bakes in, every file the sources embed, among them).
+# same_sources <a> <b>: whether two commits build from the same inputs.
+same_sources() { (cd "$(git rev-parse --show-toplevel)" && python3 tests/support/compiler_inputs.py diff "$1" "$2" > /dev/null); }
 # The routes (a classifier's target and tools) and the glibc floor.
 [ -n "${release_known:-}" ] || . "$(dirname "${BASH_SOURCE[0]}")/ship-release.sh"
 
@@ -222,7 +223,7 @@ manifest_check() {
   [ -n "$hash" ] && [[ $commit == "$hash"* ]] || { echo "$binary's version '$version' does not name its commit ${commit:0:12}" >&2; return 1; }
   if [ "$commit" != "$head" ]; then
     # The sources by their paths from the top of the checkout, wherever the caller stands.
-    git cat-file -e "$commit^{commit}" 2> /dev/null && git -C "$(git rev-parse --show-toplevel)" diff --quiet "$commit" "$head" -- $manifest_sources ||
+    git cat-file -e "$commit^{commit}" 2> /dev/null && same_sources "$commit" "$head" ||
       { echo "$binary is built from ${commit:0:12}, whose compiler sources are not the head's (${head:0:12})" >&2; return 1; }
   fi
   case $version in

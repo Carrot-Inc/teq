@@ -399,15 +399,23 @@ now() { date +%s; }
 clock() { date +%H:%M:%S; }
 # kind <version>: the word after the hash in a `teq --version`, pgo or instrumented, nothing for a plain build.
 kind() { echo "$1" | awk '{print $4}'; }
-# sources <revision>: the hash of what a binary is built from, the key of its artifact on a machine.
-sources() {
-  git -C "$wt" ls-tree "$1" -- src std runtime build.rs Cargo.toml Cargo.lock .cargo rust-toolchain.toml | git hash-object --stdin | cut -c1-12
+# key_of <variable> <revision>: the key of what a binary is built from, its compiler inputs
+# (tests/support/compiler_inputs.py), the key of its artifact on a machine, into the variable; a key not read stops the
+# gate, by name (tests/support/build-manifest.sh's source_key_ok), before any build is looked at. Each revision's key is
+# taken once, at the top, never in a subshell where the stop would end the subshell alone.
+. tests/support/build-manifest.sh
+key_of() {
+  local k why
+  k=$(cd "$wt" && python3 tests/support/compiler_inputs.py key "$2" 2>&1) && why=$(source_key_ok "$k") ||
+    { echo "gate: the compiler inputs' key of $2 was not read: ${why:-$k}" >&2; exit 2; }
+  printf -v "$1" %s "$k"
 }
 
 # The landing.
 wt=$(git -C "$wt" rev-parse --show-toplevel 2> /dev/null) || { echo "gate: $wt is not a git working tree" >&2; exit 2; }
 head=$(git -C "$wt" rev-parse --short HEAD)
 full=$(git -C "$wt" rev-parse HEAD)
+key_of head_source "$full"
 dirty=$(git -C "$wt" status --porcelain --untracked-files=all | grep -v -E '^\?\? (\.metals|\.bsp|\.idea|\.vscode)/|\.DS_Store$')
 if [ -n "$dirty" ]; then
   echo "gate: $wt has changes outside its head; commit or remove them:" >&2
@@ -487,6 +495,8 @@ if [ $compare_selected = 1 ]; then
   [ -z "$mfull" ] || [ "$(git -C "$wt" rev-parse --short "$mfull")" = "$crev" ] || echo "gate: warning: --master's binary is $mhash and the timing lines' master $crev"
   refrev=$(awk '$1 == "reference" || $1 == "advance" {r = $2} END {print r}' "$wt/bench/reference.txt" 2> /dev/null)
   refrev=$(git -C "$wt" rev-parse --short --verify -q "$refrev^{commit}") || { echo "gate: bench/reference.txt names no revision $wt knows" >&2; exit 2; }
+  key_of master_source "$crev"
+  key_of reference_source "$refrev"
 fi
 # The records' accepted revision: master's committed records as master is now, the revision --master-rev names, by
 # default master's head (never an older merge base: the line refuses a head that does not contain it).
@@ -1047,7 +1057,7 @@ extra_machine() {
       release "$handle"
       continue
     fi
-    kept=$("$ra/run.sh" "$handle" teq -t 30 "ls ~/teq-bin/$(sources "$crev")-*/teq ~/teq-bin/$(sources "$refrev")-*/teq 2> /dev/null | wc -l" 2> /dev/null | tail -1)
+    kept=$("$ra/run.sh" "$handle" teq -t 30 "ls ~/teq-bin/$master_source-*/teq ~/teq-bin/$reference_source-*/teq 2> /dev/null | wc -l" 2> /dev/null | tail -1)
     # said before the release, so that a stop after the release never loses the line
     if [ "${kept:-0}" -lt 2 ]; then
       result compare "$host" $(($(now) - s)) 0 "not a fourth comparison machine: master's and the reference's builds are not kept there (~/teq-bin); released" "$file"
@@ -1120,7 +1130,7 @@ compare_half() {
   if ! { git clone -q --shared --no-checkout "$(git -C "$wt" rev-parse --path-format=absolute --git-common-dir)" "$tmp/compare-trees/teq-master" &&
     git -C "$tmp/compare-trees/teq-master" checkout -q -f --detach "$crev"; }; then
     echo "no clone of master at $crev" > "$tmp/compare-trees/failed"
-  elif [ "$(sources "$refrev")" != "$(sources "$crev")" ] && ! { git clone -q --shared --no-checkout "$(git -C "$wt" rev-parse --path-format=absolute --git-common-dir)" "$tmp/compare-trees/teq-reference" &&
+  elif [ "$reference_source" != "$master_source" ] && ! { git clone -q --shared --no-checkout "$(git -C "$wt" rev-parse --path-format=absolute --git-common-dir)" "$tmp/compare-trees/teq-reference" &&
     git -C "$tmp/compare-trees/teq-reference" checkout -q -f --detach "$refrev"; }; then
     echo "no clone of the reference at $refrev" > "$tmp/compare-trees/failed"
   else
@@ -1297,8 +1307,8 @@ compare_on() {
   [ -e "$tmp/shards.none" ] && from=here
   [ -e "$tmp/shards.asked" ] && [ ! -e "$tmp/shards.claimed" ] && from=here
   job=$(base64 < tests/gate-compare.sh | tr -d '\n')
-  envs="GATE_HEAD=$head GATE_HEAD_SOURCE=$(sources "$full") GATE_MASTER=$crev GATE_MASTER_SOURCE=$(sources "$crev") GATE_MASTER_TREE=../teq-master"
-  envs="$envs GATE_REFERENCE=$refrev GATE_REFERENCE_SOURCE=$(sources "$refrev") GATE_REFERENCE_TREE=$reftree GATE_LINES=$(printf %q "$lines")"
+  envs="GATE_HEAD=$head GATE_HEAD_SOURCE=$head_source GATE_MASTER=$crev GATE_MASTER_SOURCE=$master_source GATE_MASTER_TREE=../teq-master"
+  envs="$envs GATE_REFERENCE=$refrev GATE_REFERENCE_SOURCE=$reference_source GATE_REFERENCE_TREE=$reftree GATE_LINES=$(printf %q "$lines")"
   envs="$envs GATE_MEASURE_AFTER=1"
   [ -z "$from" ] || envs="$envs GATE_HEAD_FROM=here"
   "$ra/run.sh" "$handle" teq -t 60 "$earlier_job; rm -rf out/compare ../teq-head && mkdir -p out/compare && echo $job | base64 -d > out/compare/gate-compare.sh && { $envs nohup bash out/compare/gate-compare.sh > out/compare/job.out 2>&1 < /dev/null & }" > "$t/launch" 2>&1 ||
@@ -1483,7 +1493,7 @@ project_machine() {
   result projects "$host" $(($(now) - i)) 0 "sync: the head mirrored" "$file"
   # the head's origin is decided once the shards' first claim is over: theirs, or built here
   for i in $(seq 1 120); do [ -e "$tmp/shards.asked" ] && break; sleep 5; done
-  envs="GATE_REVISION=$head GATE_SOURCE=$(sources "$full") GATE_SUITE_SECONDS=3700"
+  envs="GATE_REVISION=$head GATE_SOURCE=$head_source GATE_SUITE_SECONDS=3700"
   if [ -e "$tmp/shards.claimed" ] && [ ! -e "$tmp/shards.none" ]; then envs="$envs GATE_HEAD_DIR=../teq-head"; else answered=1; fi
   runner=$(base64 < tests/gate-shard.sh | tr -d '\n')
   "$ra/run.sh" "$handle" teq -t 60 "rm -rf out/gate ../teq-head && mkdir -p out/gate && echo $runner | base64 -d > out/gate/shard.sh && echo $(printf '%s' "$list" | base64 | tr -d '\n') | base64 -d > out/gate/suites && { $envs nohup bash out/gate/shard.sh out/gate/suites > out/gate/shard.out 2>&1 < /dev/null & }" > "$tmp/projects.$host.launch" 2>&1 ||
@@ -1852,7 +1862,7 @@ PY
     i=${good[$s]}
     awk -v s=$s '$1 == s {$1 = ""; sub(/^ /, ""); print}' "$tmp/deal" > "$tmp/list.$i"
     list=$(base64 < "$tmp/list.$i" | tr -d '\n')
-    envs="GATE_SKIPS=$(printf %q "$skips") GATE_ALLOWED=$(printf %q "$allowed") GATE_REVISION=$head GATE_SOURCE=$(sources "$full")"
+    envs="GATE_SKIPS=$(printf %q "$skips") GATE_ALLOWED=$(printf %q "$allowed") GATE_REVISION=$head GATE_SOURCE=$head_source"
     if [ "$i" = "$builder" ]; then envs="$envs GATE_BUILD=1"; else envs="$envs GATE_HEAD_DIR=../teq-head"; fi
     # the settings of the suites and their bound, as the gate was given them
     [ -z "$JOBS" ] || envs="$envs JOBS=$(printf %q "$JOBS")"

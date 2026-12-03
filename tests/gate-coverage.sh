@@ -44,6 +44,13 @@ dirs=$?
 dirs_self=$(python3 tests/support/dirs_read.py --self-test)
 [ $? = 0 ] && [[ $(echo "$dirs_self" | tail -1) =~ plants:\ red\ [1-9][0-9]*,\ green\ [1-9][0-9]*$ ]] ||
   { echo "$dirs_self"; echo "FAIL tests/support/dirs_read.py --self-test"; dirs=1; }
+# The compiler's inputs (tests/support/compiler_inputs.py): every path the sources embed or build.rs reads lies under
+# one of them, and its self-test's plants (an include and a read outside them, a clean checkout's key, an edit's)
+inputs=0
+python3 tests/support/compiler_inputs.py --check || inputs=1
+inputs_self=$(python3 tests/support/compiler_inputs.py --self-test)
+[ $? = 0 ] && [[ $(tail -1 <<< "$inputs_self") =~ ^compiler-inputs\ self-test:\ 0\ failed\;\ plants:\ red\ [1-9] ]] ||
+  { echo "$inputs_self"; echo "FAIL tests/support/compiler_inputs.py --self-test"; inputs=1; }
 python3 - tests/all.sh .github/workflows/gate.yml tests/gate.sh <<'PY'
 import re, sys
 
@@ -120,4 +127,4 @@ print(f"gate-coverage: {len(suites)} suites of tests/all.sh, {len(set(selected) 
 sys.exit(1 if fails else 0)
 PY
 suites=$?
-[ $runs = 0 ] && [ $locals = 0 ] && [ $dirs = 0 ] && [ $suites = 0 ]
+[ $runs = 0 ] && [ $locals = 0 ] && [ $dirs = 0 ] && [ $inputs = 0 ] && [ $suites = 0 ]
