@@ -18,6 +18,7 @@ mod depfun;
 pub mod deprecation;
 mod deferred;
 mod derive;
+pub mod dump;
 mod dynamic;
 pub(crate) mod elaborate;
 mod exceptions;
@@ -2427,6 +2428,8 @@ pub struct Worker<'a> {
     pub show_qualified: std::cell::RefCell<Vec<ClassId>>,
     /// The `Rec` binders the type being shown is inside, which name its `RecThis` (`z1`, `z2`).
     pub show_recs: std::cell::Cell<u32>,
+    /// The type printer walks as the typed tree's dump prints a type (`show_as_held`).
+    pub show_held: std::cell::Cell<bool>,
     pub dep_budget: u32,
     /// The member the outermost lookup under way asked for, which a cycle is reported at.
     pub dep_root: (TypeId, Name),
@@ -3754,6 +3757,7 @@ impl<'a> Worker<'a> {
             show_depth: std::cell::Cell::new(0),
             show_qualified: Default::default(),
             show_recs: std::cell::Cell::new(0),
+            show_held: std::cell::Cell::new(false),
             dep_budget: 0,
             dep_root: (ERROR, crate::names::EMPTY),
             dep_exhausted: false,
@@ -4244,6 +4248,7 @@ impl<'a> Worker<'a> {
             show_depth: Default::default(),
             show_qualified: Default::default(),
             show_recs: Default::default(),
+            show_held: Default::default(),
             dep_budget: self.dep_budget,
             dep_root: (ERROR, crate::names::EMPTY),
             dep_exhausted: Default::default(),

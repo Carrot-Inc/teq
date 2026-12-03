@@ -112,6 +112,11 @@ pub fn compiler_fix(args: &[String]) -> ! {
             std::process::exit(2);
         }
     };
+    // The rules' typings never reach the build's dump of the typed tree (`compile`): its options are none of theirs.
+    if let Some(refusal) = rest.iter().find_map(|a| crate::typer::dump::refusal(a)) {
+        eprintln!("teq compiler fix: {}\n{}", refusal, USAGE);
+        std::process::exit(2);
+    }
     rest.extend(flags.threads_args());
     let job = Job { key: "compiler".to_string(), args: rest, roots: None, files: None, generated: Vec::new() };
     let code = engine::run(Setup { rules: flags.rules, check: flags.check, display: None, told: None, jobs: None }, vec![Part { conf, config_dir, jobs: vec![job] }]);

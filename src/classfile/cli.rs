@@ -207,7 +207,11 @@ fn parse_args(args: &[String]) -> Args {
                 i += 1;
                 a.release = args.get(i).and_then(|r| r.parse().ok()).or_else(|| usage());
             }
-            s if s.starts_with("--") => usage(),
+            s if s.starts_with("--") => {
+                // A reader of class files types nothing: the typed tree's dump (`compile`) is refused by name.
+                crate::typer::dump::tell_refusal([s]);
+                usage()
+            }
             s => a.rest.push(s.to_string()),
         }
         i += 1;

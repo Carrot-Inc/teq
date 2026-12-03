@@ -196,6 +196,11 @@ array-classes@16 49
 array-classes@guest -1
 worker-count 2
 worker-count@guest -1
+# estimated: typed-tree (tests/typed-tree/run.sh --sample), 21 s by an unoptimized build of the compiler at two jobs
+# on a machine of sixteen CPUs at a load of 39, before any gate has run it; kept off the kind guest (-1) until a gate
+# measures it there, as a line new to a kind is
+typed-tree 21
+typed-tree@guest -1
 # erasure: kept off the guest kind until measured there
 erasure 25
 erasure@16 23

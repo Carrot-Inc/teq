@@ -180,6 +180,10 @@ suite array-classes tests/array-classes/run.sh --whole --claim tests/array-class
 suite erasure       tests/erasure/run.sh --whole
 suite scalac-rows tests/scalac-rows/run.sh --whole
 suite worker-count tests/worker-count/run.sh --whole
+# The typed tree's dump (tests/typed-tree/run.py): its records held to expected.txt, then the first 300 one-file
+# programs of tests/cases dumped at one worker and at eight and in every mode, without a panic, and every one-file
+# program of tests/cases checked at one worker and at eight, held to workers.tsv.
+suite typed-tree tests/typed-tree/run.sh --whole
 # The cut of the kept body's clause question (tests/kept-body-cut/run.py): the programs generated from the std's
 # definitions, over lean products on two legs, held to their recorded observables.
 suite kept-body-cut python3 tests/kept-body-cut/run.py

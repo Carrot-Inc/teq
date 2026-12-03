@@ -299,7 +299,11 @@ pub fn run(args: &[String]) -> ! {
             "--full" => full_names = true,
             "--reference-kinds" => super::show::REFERENCE_KINDS.store(true, std::sync::atomic::Ordering::Relaxed),
             "--signatures" => super::show::SIGNATURES.store(true, std::sync::atomic::Ordering::Relaxed),
-            _ if a.starts_with("--") => usage(),
+            _ if a.starts_with("--") => {
+                // A reader of products types nothing: the typed tree's dump (`compile`) is refused by name.
+                crate::typer::dump::tell_refusal([a.as_str()]);
+                usage()
+            }
             _ => rest.push(a),
         }
     }

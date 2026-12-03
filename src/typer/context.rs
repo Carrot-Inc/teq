@@ -353,7 +353,7 @@ worker_fields! {
         partial_match, erroneous_args, erroneous_lambdas, wildcard_results, lambda_levels, body_node,
         variance_skip, branch_types, for_interpreter, erased_tags, declared_lost, declared_alias_hit,
         semantic_alias_ctor, poly_targs, poly_pending, walk, shadowed_object, show_depth, show_qualified,
-        show_recs, path_approx, overload_arg_spans, match_pt, last_typed_pattern, pattern_alternatives,
+        show_recs, show_held, path_approx, overload_arg_spans, match_pt, last_typed_pattern, pattern_alternatives,
         refutable_is_error, unchecked_typed_pats, for_map_watch, applied_extension, probing_forward_names,
         making_value_forwarders, predecoded,
     }

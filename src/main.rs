@@ -682,6 +682,8 @@ pub(crate) struct Options {
     /// `--sourceroot <dir>`: what the pickles' source paths are relative to, scalac's
     /// `-sourceroot`; the working directory by default.
     pub sourceroot: Option<String>,
+    /// The typed tree's dump, written once the typer has run (`typer::dump`), by a build, a check or the interpreter.
+    pub typed_tree: Option<typer::dump::Asked>,
 }
 
 impl Options {
@@ -1055,7 +1057,9 @@ pub(crate) fn parse_file_options(command: &str, args: &[String]) -> Options {
         removed: Vec::new(),
         sourceroot: None,
         analysis_version: None,
+        typed_tree: None,
     };
+    let mut dump = typer::dump::Given::default();
     let mut flags: Vec<String> = Vec::new();
     let mut max_inlines = None;
     let mut std_given = None;
@@ -1066,6 +1070,11 @@ pub(crate) fn parse_file_options(command: &str, args: &[String]) -> Options {
                 eprintln!("teq interp: {} {}", a, why);
                 std::process::exit(2);
             }
+        }
+        match dump.take(&a) {
+            Ok(true) => continue,
+            Ok(false) => {}
+            Err(()) => usage_for(command),
         }
         match a.as_str() {
             "-o" => o.output = args.next(),
@@ -1289,6 +1298,18 @@ pub(crate) fn parse_file_options(command: &str, args: &[String]) -> Options {
     if (o.inputs.is_empty() && o.products.is_none()) || (o.output.is_some() && o.split.is_some()) || (o.split.is_none() && (o.hot || !o.module_per_file.is_empty())) || (o.jvm && o.split.is_some()) {
         usage_for(command);
     }
+    // A watch session's builds never reach the dump (`compile`), nor does a run that prints the parser's definitions in
+    // the place of the typing: the dump's options are none of theirs.
+    let refused = match (command == "watch", o.dump_defs) {
+        (true, _) => dump.refusal(None),
+        (false, true) => dump.refusal(Some("without --dump-defs")),
+        (false, false) => None,
+    };
+    if let Some(refusal) = refused {
+        eprintln!("{}", refusal);
+        usage_for(command);
+    }
+    o.typed_tree = dump.asked().unwrap_or_else(|()| usage_for(command));
     if o.index && !o.check {
         eprintln!("--index belongs to `teq compiler watch --check`");
         std::process::exit(2);
@@ -2003,6 +2024,11 @@ fn compile() -> i32 {
     answer_start(t_start);
     let (paths, roots, left_out) = collect_program_paths_with_roots(&opts);
     if opts.products.is_some() && paths.is_empty() {
+        // A products run without a source writes its manifest alone and types nothing: the dump is none of its.
+        if let Some(asked) = &opts.typed_tree {
+            eprintln!("{}", asked.refusal("with sources to type"));
+            usage_for(&opts.command);
+        }
         manifest_only(&opts);
     }
     let mut program = match read_program(&opts, paths, &roots) {
@@ -2209,6 +2235,19 @@ fn compile() -> i32 {
         save_jar_caches(&mut typer);
         answer_failure(&opts);
         std::process::exit(1);
+    }
+    // The one program the interpreter, the pickles and the back ends read from here on.
+    if let Some(asked) = &opts.typed_tree {
+        if let Err(e) = typer.on_thread(|w| w.write_typed_tree(asked)) {
+            // the dump's own failure (it made what it reads, or printed less than the program holds), by its message; any
+            // other is the file's
+            if e.to_string().starts_with(typer::dump::OWN) {
+                eprintln!("{e}");
+            } else {
+                eprintln!("cannot write {}: {}", asked.to, e);
+            }
+            exit_failed(&opts, 2);
+        }
     }
     if opts.interp {
         save_jar_caches(&mut typer);

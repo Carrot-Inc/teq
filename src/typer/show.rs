@@ -68,13 +68,36 @@ impl<'a> Worker<'a> {
 
     /// An open variable without a name: `?` and its place in the typing that made it
     /// (`TVarInfo::shown`), which is the same whichever worker typed it; its index where none is
-    /// kept.
+    /// kept, and nothing more as the typed tree's dump prints it (`show_held`), which holds no id.
     fn show_var(&self, v: TVarId, out: &mut String) {
         out.push('?');
         match self.tvars[v].shown() {
+            0 if self.show_held.get() => {}
             0 => out.push_str(&v.index().to_string()),
             n => out.push_str(&(n - 1).to_string()),
         }
+    }
+
+    /// A type as the typed tree's dump prints it (`typer::dump`): as `show_into` walks it, reading an instantiated
+    /// variable's instance where the walk meets the variable, and making nothing: `show` makes the type without its
+    /// variables first (`zonk`), which adds to the store; this walk reads the store and the variables' table alone.
+    pub(super) fn show_as_held(&self, t: TypeId) -> String {
+        struct Held<'c>(&'c std::cell::Cell<bool>, bool);
+        impl Drop for Held<'_> {
+            fn drop(&mut self) {
+                self.0.set(self.1);
+            }
+        }
+        let _held = Held(&self.show_held, self.show_held.replace(true));
+        let mut out = String::new();
+        self.show_into(t, &mut out, false);
+        out
+    }
+
+    /// `canon`, but the type as it is held where the walk is the dump's (`show_held`): `canon` under semantic typing
+    /// can make the canonical type (`TypeStore::canonical`), and the dump makes nothing.
+    fn show_canon(&self, t: TypeId) -> TypeId {
+        if self.show_held.get() { t } else { self.canon(t) }
     }
 
     fn show_args(&self, args: TList, out: &mut String) {
@@ -126,11 +149,11 @@ impl<'a> Worker<'a> {
                 hi
             }
         };
-        if self.canon(lo) != NOTHING {
+        if self.show_canon(lo) != NOTHING {
             out.push_str(" >: ");
             self.show_into(lo, out, false);
         }
-        if self.canon(hi) != ANY {
+        if self.show_canon(hi) != ANY {
             out.push_str(" <: ");
             self.show_into(hi, out, false);
         }
@@ -169,11 +192,11 @@ impl<'a> Worker<'a> {
             Type::Wild => out.push('?'),
             Type::BoundedWild(lo, hi) => {
                 out.push('?');
-                if self.canon(lo) != NOTHING {
+                if self.show_canon(lo) != NOTHING {
                     out.push_str(" >: ");
                     self.show_into(lo, out, true);
                 }
-                if self.canon(hi) != ANY {
+                if self.show_canon(hi) != ANY {
                     out.push_str(" <: ");
                     self.show_into(hi, out, true);
                 }
@@ -287,14 +310,32 @@ impl<'a> Worker<'a> {
                 out.push_str("] => ");
                 self.show_into(body, out, false);
             }
-            Type::Var(v) => match self.tvars[v].name {
-                Some(n) => out.push_str(self.interner.get(n)),
-                None => self.show_var(v, out),
-            },
-            Type::AppVar(v, args) => {
-                match self.tvars[v].name {
+            // The dump's walk (`show_held`) reads an instantiated variable's instance where `show` has zonked it away.
+            Type::Var(v) => match (self.show_held.get(), self.tvars[v].inst) {
+                (true, Some(i)) => self.show_into(i, out, nested),
+                _ => match self.tvars[v].name {
                     Some(n) => out.push_str(self.interner.get(n)),
                     None => self.show_var(v, out),
+                },
+            },
+            Type::AppVar(v, args) => {
+                match (self.show_held.get(), self.tvars[v].inst) {
+                    // The instance applied to the arguments as they are held, unreduced: `zonk` makes the application
+                    // (`applied_ctor`), which the dump does not.
+                    (true, Some(i)) => {
+                        let lambda = matches!(self.types.get(i), Type::Lambda(..));
+                        if lambda {
+                            out.push('(');
+                        }
+                        self.show_into(i, out, true);
+                        if lambda {
+                            out.push(')');
+                        }
+                    }
+                    _ => match self.tvars[v].name {
+                        Some(n) => out.push_str(self.interner.get(n)),
+                        None => self.show_var(v, out),
+                    },
                 }
                 self.show_args(args, out);
             }
@@ -330,7 +371,12 @@ impl<'a> Worker<'a> {
                 }
                 LitVal::Char(c) => {
                     out.push('\'');
-                    out.push(char::from_u32(c as u32).unwrap_or('?'));
+                    match char::from_u32(c as u32) {
+                        Some(c) => out.push(c),
+                        // A code unit that is no character alone (a surrogate), by its number in the dump's walk.
+                        None if self.show_held.get() => out.push_str(&format!("\\u{:04x}", c)),
+                        None => out.push('?'),
+                    }
                     out.push('\'');
                 }
                 LitVal::Bool(b) => out.push_str(if b { "true" } else { "false" }),
@@ -410,7 +456,7 @@ impl<'a> Worker<'a> {
                         out.push_str("; ");
                     }
                     out.push_str("case ");
-                    if self.canon(c.pattern) == ANY {
+                    if self.show_canon(c.pattern) == ANY {
                         out.push('_');
                     } else {
                         self.show_into(c.pattern, out, false);
@@ -597,11 +643,11 @@ impl<'a> Worker<'a> {
             Refinement::Bounds(n, lo, hi) => {
                 out.push_str("type ");
                 out.push_str(self.interner.get(n));
-                if self.canon(lo) != NOTHING {
+                if self.show_canon(lo) != NOTHING {
                     out.push_str(" >: ");
                     self.show_into(lo, out, false);
                 }
-                if self.canon(hi) != ANY {
+                if self.show_canon(hi) != ANY {
                     out.push_str(" <: ");
                     self.show_into(hi, out, false);
                 }
@@ -627,11 +673,11 @@ impl<'a> Worker<'a> {
                             }
                             out.push_str(self.type_name_ref(self.syms.tparam(t).name));
                             let (lo, hi) = (types.next().unwrap_or(NOTHING), types.next().unwrap_or(ANY));
-                            if self.canon(lo) != NOTHING {
+                            if self.show_canon(lo) != NOTHING {
                                 out.push_str(" >: ");
                                 self.show_into(lo, out, false);
                             }
-                            if self.canon(hi) != ANY {
+                            if self.show_canon(hi) != ANY {
                                 out.push_str(" <: ");
                                 self.show_into(hi, out, false);
                             }

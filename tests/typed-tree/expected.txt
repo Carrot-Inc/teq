@@ -1,0 +1,2175 @@
+=== A check tree
+unit A.scala, package <empty>
+def A.m(x)  @A.scala:3:7
+  body
+    Local x(A.scala:3:9) : <no type>  @synthetic
+def A.local(x)  @A.scala:4:7
+  body
+    Block : <no type>  @synthetic
+      result
+        Local x(A.scala:4:13) : <no type>  @synthetic
+// nodes 3; with no type 3; Block 1/1; Local 2/2; holding an inference variable, instantiated/open 0/0
+=== A products nodes
+# unit A.scala, package <empty>
+# def A.m(x)  @A.scala:3:7
+# body
+1	0	Local	x(A.scala:3:9)	Int	3:25-3:26
+# def A.local(x)  @A.scala:4:7
+# body
+1	0	Block		Int	4:28-4:52
+2	1	Local	x(A.scala:4:13)	Int	4:45-4:46
+// nodes 3; with no type 0; Block 1/0; Local 2/0; holding an inference variable, instantiated/open 0/0
+=== A products tree
+unit A.scala, package <empty>
+def A.m(x)  @A.scala:3:7
+  body
+    Local x(A.scala:3:9) : Int  @3:25-3:26
+def A.local(x)  @A.scala:4:7
+  body
+    Block : Int  @4:28-4:52
+      result
+        Local x(A.scala:4:13) : Int  @4:45-4:46
+// nodes 3; with no type 0; Block 1/0; Local 2/0; holding an inference variable, instantiated/open 0/0
+=== C check tree
+unit C.scala, package <empty>
+def C.m(f, x, s)  @C.scala:3:7
+  body
+    CallClosure : <no type>  @synthetic
+      function
+        CallClosure : <no type>  @synthetic
+          function
+            Local f(C.scala:3:9) : <no type>  @synthetic
+          Local x(C.scala:3:37) : <no type>  @synthetic
+      Local s(C.scala:3:51) : <no type>  @synthetic
+// nodes 5; with no type 5; CallClosure 2/2; Local 3/3; holding an inference variable, instantiated/open 0/0
+=== C products nodes
+# unit C.scala, package <empty>
+# def C.m(f, x, s)  @C.scala:3:7
+# body
+1	0	CallClosure		Int	4:5-4:18
+2	1	CallClosure		<no type>	synthetic
+3	2	Local	f(C.scala:3:9)	<no type>	synthetic
+4	2	Local	x(C.scala:3:37)	Int	4:7-4:8
+5	1	Local	s(C.scala:3:51)	String	4:16-4:17
+// nodes 5; with no type 2; CallClosure 2/1; Local 3/1; holding an inference variable, instantiated/open 0/0
+=== C products tree
+unit C.scala, package <empty>
+def C.m(f, x, s)  @C.scala:3:7
+  body
+    CallClosure : Int  @4:5-4:18
+      function
+        CallClosure : <no type>  @synthetic
+          function
+            Local f(C.scala:3:9) : <no type>  @synthetic
+          Local x(C.scala:3:37) : Int  @4:7-4:8
+      Local s(C.scala:3:51) : String  @4:16-4:17
+// nodes 5; with no type 2; CallClosure 2/1; Local 3/1; holding an inference variable, instantiated/open 0/0
+=== Casts check tree
+unit Casts.scala, package <empty>
+def Casts.up(x)  @Casts.scala:3:7
+  body
+    Local x(Casts.scala:3:10) : <no type>  @synthetic
+def Casts.same(x)  @Casts.scala:4:7
+  body
+    Local x(Casts.scala:4:12) : <no type>  @synthetic
+def Casts.down(x)  @Casts.scala:5:7
+  body
+    Cast Check to String : <no type>  @synthetic
+      Local x(Casts.scala:5:12) : <no type>  @synthetic
+// nodes 4; with no type 4; Cast 1/1; Local 3/3; holding an inference variable, instantiated/open 0/0
+=== Casts products nodes
+# unit Casts.scala, package <empty>
+# def Casts.up(x)  @Casts.scala:3:7
+# body
+1	0	Local	x(Casts.scala:3:10)	Any	3:28-3:29
+# def Casts.same(x)  @Casts.scala:4:7
+# body
+1	0	Local	x(Casts.scala:4:12)	Int	4:27-4:28
+# def Casts.down(x)  @Casts.scala:5:7
+# body
+1	0	Cast	Check to String	String	5:30-5:52
+2	1	Local	x(Casts.scala:5:12)	Any	5:30-5:31
+// nodes 4; with no type 0; Cast 1/0; Local 3/0; holding an inference variable, instantiated/open 0/0
+=== Casts products tree
+unit Casts.scala, package <empty>
+def Casts.up(x)  @Casts.scala:3:7
+  body
+    Local x(Casts.scala:3:10) : Any  @3:28-3:29
+def Casts.same(x)  @Casts.scala:4:7
+  body
+    Local x(Casts.scala:4:12) : Int  @4:27-4:28
+def Casts.down(x)  @Casts.scala:5:7
+  body
+    Cast Check to String : String  @5:30-5:52
+      Local x(Casts.scala:5:12) : Any  @5:30-5:31
+// nodes 4; with no type 0; Cast 1/0; Local 3/0; holding an inference variable, instantiated/open 0/0
+=== ClassPattern check tree
+unit ClassPattern.scala, package <empty>
+def K.toString()  @ClassPattern.scala:2:12
+  body
+    Str "K" : <no type>  @synthetic
+def ClassPattern.m(k)  @ClassPattern.scala:4:7
+  body
+    Match : <no type>  @synthetic
+      case K(a)
+        Local a(ClassPattern.scala:5:12) : <no type>  @synthetic
+      case _
+        Int 0 : <no type>  @synthetic
+      scrutinee
+        Local k(ClassPattern.scala:4:9) : <no type>  @synthetic
+// nodes 5; with no type 5; Int 1/1; Local 2/2; Match 1/1; Str 1/1; holding an inference variable, instantiated/open 0/0
+=== ClassPattern products nodes
+# unit ClassPattern.scala, package <empty>
+# def K.toString()  @ClassPattern.scala:2:12
+# body
+1	0	Str	"K"	<no type>	synthetic
+# def K._1()  @ClassPattern.scala:2:14
+# body
+1	0	Field	-> K.a	Int	synthetic
+2	1	This		<no type>	synthetic
+# def ClassPattern.m(k)  @ClassPattern.scala:4:7
+# body
+1	0	Match		Int	4:24-7:4
+# case K(a)
+2	1	Local	a(ClassPattern.scala:5:12)	Int	5:18-5:19
+# case _
+3	1	Int	0	0	6:15-6:16
+4	1	Local	k(ClassPattern.scala:4:9)	Any	4:24-4:25
+// nodes 7; with no type 2; Field 1/0; Int 1/0; Local 2/0; Match 1/0; Str 1/1; This 1/1; holding an inference variable, instantiated/open 0/0
+=== ClassPattern products tree
+unit ClassPattern.scala, package <empty>
+def K.toString()  @ClassPattern.scala:2:12
+  body
+    Str "K" : <no type>  @synthetic
+def K._1()  @ClassPattern.scala:2:14
+  body
+    Field -> K.a : Int  @synthetic
+      This : <no type>  @synthetic
+def ClassPattern.m(k)  @ClassPattern.scala:4:7
+  body
+    Match : Int  @4:24-7:4
+      case K(a)
+        Local a(ClassPattern.scala:5:12) : Int  @5:18-5:19
+      case _
+        Int 0 : 0  @6:15-6:16
+      scrutinee
+        Local k(ClassPattern.scala:4:9) : Any  @4:24-4:25
+// nodes 7; with no type 2; Field 1/0; Int 1/0; Local 2/0; Match 1/0; Str 1/1; This 1/1; holding an inference variable, instantiated/open 0/0
+=== E check tree
+unit E.scala, package <empty>
+def E.f(x)  @E.scala:3:7
+  body
+    Local x(E.scala:3:9) : <no type>  @synthetic
+def E.m(x)  @E.scala:4:7
+  body
+    CallMethod -> E.f : <no type>  @synthetic
+      receiver
+        This : <no type>  @synthetic
+      Prim IntAdd : <no type>  @synthetic
+        Local x(E.scala:4:9) : <no type>  @synthetic
+        Int 1 : <no type>  @synthetic
+// nodes 6; with no type 6; CallMethod 1/1; Int 1/1; Local 2/2; Prim 1/1; This 1/1; holding an inference variable, instantiated/open 0/0
+=== E products nodes
+# unit E.scala, package <empty>
+# def E.f(x)  @E.scala:3:7
+# body
+1	0	Local	x(E.scala:3:9)	Int	3:19-3:20
+# def E.m(x)  @E.scala:4:7
+# body
+1	0	CallMethod	-> E.f	Int	4:19-4:31
+2	1	This		E	synthetic
+3	1	Prim	IntAdd	Int	4:23-4:28
+4	3	Local	x(E.scala:4:9)	Int	4:23-4:24
+5	3	Int	1	1	4:27-4:28
+// nodes 6; with no type 0; CallMethod 1/0; Int 1/0; Local 2/0; Prim 1/0; This 1/0; holding an inference variable, instantiated/open 0/0
+=== E products tree
+unit E.scala, package <empty>
+def E.f(x)  @E.scala:3:7
+  body
+    Local x(E.scala:3:9) : Int  @3:19-3:20
+def E.m(x)  @E.scala:4:7
+  body
+    CallMethod -> E.f : Int  @4:19-4:31
+      receiver
+        This : E  @synthetic
+      Prim IntAdd : Int  @4:23-4:28
+        Local x(E.scala:4:9) : Int  @4:23-4:24
+        Int 1 : 1  @4:27-4:28
+// nodes 6; with no type 0; CallMethod 1/0; Int 1/0; Local 2/0; Prim 1/0; This 1/0; holding an inference variable, instantiated/open 0/0
+=== Escapes products nodes
+# unit Escapes.scala, package <empty>
+# def Escapes.a\tb(x)  @Escapes.scala:3:7
+# body
+1	0	Prim	IntAdd	Int	3:28-3:33
+2	1	Local	x(Escapes.scala:3:13)	Int	3:28-3:29
+3	1	Int	1	1	3:32-3:33
+# def Escapes.c\\\\d()  @Escapes.scala:4:7
+# body
+1	0	CallMethod	-> Escapes.a\tb	Int	4:21-4:29
+2	1	This		Escapes	synthetic
+3	1	Int	1	1	4:27-4:28
+# def Escapes.surrogate()  @Escapes.scala:5:7
+# body
+1	0	Char	'\\ud800'	'\\ud800'	5:25-5:33
+// nodes 7; with no type 0; CallMethod 1/0; Char 1/0; Int 2/0; Local 1/0; Prim 1/0; This 1/0; holding an inference variable, instantiated/open 0/0
+=== Escapes products tree
+unit Escapes.scala, package <empty>
+def Escapes.a	b(x)  @Escapes.scala:3:7
+  body
+    Prim IntAdd : Int  @3:28-3:33
+      Local x(Escapes.scala:3:13) : Int  @3:28-3:29
+      Int 1 : 1  @3:32-3:33
+def Escapes.c\\d()  @Escapes.scala:4:7
+  body
+    CallMethod -> Escapes.a	b : Int  @4:21-4:29
+      receiver
+        This : Escapes  @synthetic
+      Int 1 : 1  @4:27-4:28
+def Escapes.surrogate()  @Escapes.scala:5:7
+  body
+    Char '\ud800' : '\ud800'  @5:25-5:33
+// nodes 7; with no type 0; CallMethod 1/0; Char 1/0; Int 2/0; Local 1/0; Prim 1/0; This 1/0; holding an inference variable, instantiated/open 0/0
+=== GuardOne check tree
+unit GuardOne.scala, package <empty>
+def Main.main(args)  @GuardOne.scala:3:7
+  body
+    Block : <no type>  @synthetic
+      val answer(GuardOne.scala:4:9)
+        Try : <no type>  @synthetic
+          try
+            Throw : <no type>  @synthetic
+              New java.lang.Exception : <no type>  @synthetic
+                Str "e" : <no type>  @synthetic
+                Default java.lang.Exception.<init> #1 : <no type>  @synthetic
+          catch _: Exception
+          guard
+              Prim RefEq : <no type>  @synthetic
+                Int 1 : <no type>  @synthetic
+                Int 2 : <no type>  @synthetic
+            Int 1 : <no type>  @synthetic
+          catch _: Throwable
+            Int 2 : <no type>  @synthetic
+      result
+        CallStatic -> scala.println : <no type>  @synthetic
+          Local answer(GuardOne.scala:4:9) : <no type>  @synthetic
+// nodes 13; with no type 13; Block 1/1; CallStatic 1/1; Default 1/1; Int 4/4; Local 1/1; New 1/1; Prim 1/1; Str 1/1; Throw 1/1; Try 1/1; holding an inference variable, instantiated/open 0/0
+=== GuardOne interp tree
+unit GuardOne.scala, package <empty>
+def Main.main(args)  @GuardOne.scala:3:7
+  body
+    Block : Unit  @3:41-9:4
+      val answer(GuardOne.scala:4:9)
+        Try : 1 | 2  @4:18-7:6
+          try
+            Throw : Nothing  @4:24-4:48
+              New java.lang.Exception : Exception  @4:30-4:48
+                Str "e" : "e"  @4:44-4:47
+                Default java.lang.Exception.<init> #1 : Throwable  @synthetic
+          catch _: Exception
+          guard
+              Prim RefEq : false  @5:28-5:34
+                Int 1 : 1  @5:28-5:29
+                Int 2 : 2  @5:33-5:34
+            Int 1 : 1  @5:38-5:39
+          catch _: Throwable
+            Int 2 : 2  @6:28-6:29
+      result
+        CallStatic -> scala.println : Unit  @8:5-8:20
+          Local answer(GuardOne.scala:4:9) : Int  @8:13-8:19
+// nodes 13; with no type 0; Block 1/0; CallStatic 1/0; Default 1/0; Int 4/0; Local 1/0; New 1/0; Prim 1/0; Str 1/0; Throw 1/0; Try 1/0; holding an inference variable, instantiated/open 0/0
+=== GuardOne js tree
+unit GuardOne.scala, package <empty>
+def Main.main(args)  @GuardOne.scala:3:7
+  body
+    Block : <no type>  @synthetic
+      val answer(GuardOne.scala:4:9)
+        Try : <no type>  @synthetic
+          try
+            Throw : <no type>  @synthetic
+              New java.lang.Exception : <no type>  @synthetic
+                Str "e" : <no type>  @synthetic
+                Default java.lang.Exception.<init> #1 : <no type>  @synthetic
+          catch _: Exception
+          guard
+              Prim RefEq : <no type>  @synthetic
+                Int 1 : <no type>  @synthetic
+                Int 2 : <no type>  @synthetic
+            Int 1 : <no type>  @synthetic
+          catch _: Throwable
+            Int 2 : <no type>  @synthetic
+      result
+        CallStatic -> scala.println : <no type>  @synthetic
+          Local answer(GuardOne.scala:4:9) : <no type>  @synthetic
+// nodes 13; with no type 13; Block 1/1; CallStatic 1/1; Default 1/1; Int 4/4; Local 1/1; New 1/1; Prim 1/1; Str 1/1; Throw 1/1; Try 1/1; holding an inference variable, instantiated/open 0/0
+=== GuardOne js-products tree
+unit GuardOne.scala, package <empty>
+def Main.main(args)  @GuardOne.scala:3:7
+  body
+    Block : Unit  @3:41-9:4
+      val answer(GuardOne.scala:4:9)
+        Try : 1 | 2  @4:18-7:6
+          try
+            Throw : Nothing  @4:24-4:48
+              New java.lang.Exception : Exception  @4:30-4:48
+                Str "e" : "e"  @4:44-4:47
+                Default java.lang.Exception.<init> #1 : Throwable  @synthetic
+          catch _: Exception
+          guard
+              Prim RefEq : false  @5:28-5:34
+                Int 1 : 1  @5:28-5:29
+                Int 2 : 2  @5:33-5:34
+            Int 1 : 1  @5:38-5:39
+          catch _: Throwable
+            Int 2 : 2  @6:28-6:29
+      result
+        CallStatic -> scala.println : Unit  @8:5-8:20
+          Local answer(GuardOne.scala:4:9) : Int  @8:13-8:19
+// nodes 13; with no type 0; Block 1/0; CallStatic 1/0; Default 1/0; Int 4/0; Local 1/0; New 1/0; Prim 1/0; Str 1/0; Throw 1/0; Try 1/0; holding an inference variable, instantiated/open 0/0
+=== GuardOne products nodes
+# unit GuardOne.scala, package <empty>
+# def Main.main(args)  @GuardOne.scala:3:7
+# body
+1	0	Block		Unit	3:41-9:4
+# val answer(GuardOne.scala:4:9)
+2	1	Try		1 | 2	4:18-7:6
+# try
+3	2	Throw	(wrapped)	Nothing	4:24-4:48
+4	3	NewVia	-> java.lang.Exception.<init>	Exception	4:30-4:48
+5	4	Str	"e"	"e"	4:44-4:47
+# catch _: Exception
+# guard
+6	2	Prim	RefEq	false	5:28-5:34
+7	6	Int	1	1	5:28-5:29
+8	6	Int	2	2	5:33-5:34
+9	2	Int	1	1	5:38-5:39
+# catch _: Throwable
+10	2	Int	2	2	6:28-6:29
+11	1	CallMethod	-> scala.Predef.println	Unit	8:5-8:20
+12	11	Module	scala.Predef	<no type>	synthetic
+13	11	Local	answer(GuardOne.scala:4:9)	Int	8:13-8:19
+// nodes 13; with no type 1; Block 1/0; CallMethod 1/0; Int 4/0; Local 1/0; Module 1/1; NewVia 1/0; Prim 1/0; Str 1/0; Throw 1/0; Try 1/0; holding an inference variable, instantiated/open 0/0
+=== GuardOne products tree
+unit GuardOne.scala, package <empty>
+def Main.main(args)  @GuardOne.scala:3:7
+  body
+    Block : Unit  @3:41-9:4
+      val answer(GuardOne.scala:4:9)
+        Try : 1 | 2  @4:18-7:6
+          try
+            Throw (wrapped) : Nothing  @4:24-4:48
+              NewVia -> java.lang.Exception.<init> : Exception  @4:30-4:48
+                Str "e" : "e"  @4:44-4:47
+          catch _: Exception
+          guard
+              Prim RefEq : false  @5:28-5:34
+                Int 1 : 1  @5:28-5:29
+                Int 2 : 2  @5:33-5:34
+            Int 1 : 1  @5:38-5:39
+          catch _: Throwable
+            Int 2 : 2  @6:28-6:29
+      result
+        CallMethod -> scala.Predef.println : Unit  @8:5-8:20
+          receiver
+            Module scala.Predef : <no type>  @synthetic
+          Local answer(GuardOne.scala:4:9) : Int  @8:13-8:19
+// nodes 13; with no type 1; Block 1/0; CallMethod 1/0; Int 4/0; Local 1/0; Module 1/1; NewVia 1/0; Prim 1/0; Str 1/0; Throw 1/0; Try 1/0; holding an inference variable, instantiated/open 0/0
+=== GuardTwo check tree
+unit GuardTwo.scala, package <empty>
+def Main.main(args)  @GuardTwo.scala:3:7
+  body
+    Block : <no type>  @synthetic
+      val answer(GuardTwo.scala:4:9)
+        Try : <no type>  @synthetic
+          try
+            Throw : <no type>  @synthetic
+              New java.lang.Exception : <no type>  @synthetic
+                Str "e" : <no type>  @synthetic
+                Default java.lang.Exception.<init> #1 : <no type>  @synthetic
+          catch _: Exception
+          guard
+              Prim RefEq : <no type>  @synthetic
+                Int 1 : <no type>  @synthetic
+                Int 1 : <no type>  @synthetic
+            Int 1 : <no type>  @synthetic
+          catch _: Throwable
+            Int 2 : <no type>  @synthetic
+      result
+        CallStatic -> scala.println : <no type>  @synthetic
+          Local answer(GuardTwo.scala:4:9) : <no type>  @synthetic
+// nodes 13; with no type 13; Block 1/1; CallStatic 1/1; Default 1/1; Int 4/4; Local 1/1; New 1/1; Prim 1/1; Str 1/1; Throw 1/1; Try 1/1; holding an inference variable, instantiated/open 0/0
+=== GuardTwo interp tree
+unit GuardTwo.scala, package <empty>
+def Main.main(args)  @GuardTwo.scala:3:7
+  body
+    Block : Unit  @3:41-9:4
+      val answer(GuardTwo.scala:4:9)
+        Try : 1 | 2  @4:18-7:6
+          try
+            Throw : Nothing  @4:24-4:48
+              New java.lang.Exception : Exception  @4:30-4:48
+                Str "e" : "e"  @4:44-4:47
+                Default java.lang.Exception.<init> #1 : Throwable  @synthetic
+          catch _: Exception
+          guard
+              Prim RefEq : true  @5:28-5:34
+                Int 1 : 1  @5:28-5:29
+                Int 1 : 1  @5:33-5:34
+            Int 1 : 1  @5:38-5:39
+          catch _: Throwable
+            Int 2 : 2  @6:28-6:29
+      result
+        CallStatic -> scala.println : Unit  @8:5-8:20
+          Local answer(GuardTwo.scala:4:9) : Int  @8:13-8:19
+// nodes 13; with no type 0; Block 1/0; CallStatic 1/0; Default 1/0; Int 4/0; Local 1/0; New 1/0; Prim 1/0; Str 1/0; Throw 1/0; Try 1/0; holding an inference variable, instantiated/open 0/0
+=== GuardTwo js tree
+unit GuardTwo.scala, package <empty>
+def Main.main(args)  @GuardTwo.scala:3:7
+  body
+    Block : <no type>  @synthetic
+      val answer(GuardTwo.scala:4:9)
+        Try : <no type>  @synthetic
+          try
+            Throw : <no type>  @synthetic
+              New java.lang.Exception : <no type>  @synthetic
+                Str "e" : <no type>  @synthetic
+                Default java.lang.Exception.<init> #1 : <no type>  @synthetic
+          catch _: Exception
+          guard
+              Prim RefEq : <no type>  @synthetic
+                Int 1 : <no type>  @synthetic
+                Int 1 : <no type>  @synthetic
+            Int 1 : <no type>  @synthetic
+          catch _: Throwable
+            Int 2 : <no type>  @synthetic
+      result
+        CallStatic -> scala.println : <no type>  @synthetic
+          Local answer(GuardTwo.scala:4:9) : <no type>  @synthetic
+// nodes 13; with no type 13; Block 1/1; CallStatic 1/1; Default 1/1; Int 4/4; Local 1/1; New 1/1; Prim 1/1; Str 1/1; Throw 1/1; Try 1/1; holding an inference variable, instantiated/open 0/0
+=== GuardTwo js-products tree
+unit GuardTwo.scala, package <empty>
+def Main.main(args)  @GuardTwo.scala:3:7
+  body
+    Block : Unit  @3:41-9:4
+      val answer(GuardTwo.scala:4:9)
+        Try : 1 | 2  @4:18-7:6
+          try
+            Throw : Nothing  @4:24-4:48
+              New java.lang.Exception : Exception  @4:30-4:48
+                Str "e" : "e"  @4:44-4:47
+                Default java.lang.Exception.<init> #1 : Throwable  @synthetic
+          catch _: Exception
+          guard
+              Prim RefEq : true  @5:28-5:34
+                Int 1 : 1  @5:28-5:29
+                Int 1 : 1  @5:33-5:34
+            Int 1 : 1  @5:38-5:39
+          catch _: Throwable
+            Int 2 : 2  @6:28-6:29
+      result
+        CallStatic -> scala.println : Unit  @8:5-8:20
+          Local answer(GuardTwo.scala:4:9) : Int  @8:13-8:19
+// nodes 13; with no type 0; Block 1/0; CallStatic 1/0; Default 1/0; Int 4/0; Local 1/0; New 1/0; Prim 1/0; Str 1/0; Throw 1/0; Try 1/0; holding an inference variable, instantiated/open 0/0
+=== GuardTwo products nodes
+# unit GuardTwo.scala, package <empty>
+# def Main.main(args)  @GuardTwo.scala:3:7
+# body
+1	0	Block		Unit	3:41-9:4
+# val answer(GuardTwo.scala:4:9)
+2	1	Try		1 | 2	4:18-7:6
+# try
+3	2	Throw	(wrapped)	Nothing	4:24-4:48
+4	3	NewVia	-> java.lang.Exception.<init>	Exception	4:30-4:48
+5	4	Str	"e"	"e"	4:44-4:47
+# catch _: Exception
+# guard
+6	2	Prim	RefEq	true	5:28-5:34
+7	6	Int	1	1	5:28-5:29
+8	6	Int	1	1	5:33-5:34
+9	2	Int	1	1	5:38-5:39
+# catch _: Throwable
+10	2	Int	2	2	6:28-6:29
+11	1	CallMethod	-> scala.Predef.println	Unit	8:5-8:20
+12	11	Module	scala.Predef	<no type>	synthetic
+13	11	Local	answer(GuardTwo.scala:4:9)	Int	8:13-8:19
+// nodes 13; with no type 1; Block 1/0; CallMethod 1/0; Int 4/0; Local 1/0; Module 1/1; NewVia 1/0; Prim 1/0; Str 1/0; Throw 1/0; Try 1/0; holding an inference variable, instantiated/open 0/0
+=== GuardTwo products tree
+unit GuardTwo.scala, package <empty>
+def Main.main(args)  @GuardTwo.scala:3:7
+  body
+    Block : Unit  @3:41-9:4
+      val answer(GuardTwo.scala:4:9)
+        Try : 1 | 2  @4:18-7:6
+          try
+            Throw (wrapped) : Nothing  @4:24-4:48
+              NewVia -> java.lang.Exception.<init> : Exception  @4:30-4:48
+                Str "e" : "e"  @4:44-4:47
+          catch _: Exception
+          guard
+              Prim RefEq : true  @5:28-5:34
+                Int 1 : 1  @5:28-5:29
+                Int 1 : 1  @5:33-5:34
+            Int 1 : 1  @5:38-5:39
+          catch _: Throwable
+            Int 2 : 2  @6:28-6:29
+      result
+        CallMethod -> scala.Predef.println : Unit  @8:5-8:20
+          receiver
+            Module scala.Predef : <no type>  @synthetic
+          Local answer(GuardTwo.scala:4:9) : Int  @8:13-8:19
+// nodes 13; with no type 1; Block 1/0; CallMethod 1/0; Int 4/0; Local 1/0; Module 1/1; NewVia 1/0; Prim 1/0; Str 1/0; Throw 1/0; Try 1/0; holding an inference variable, instantiated/open 0/0
+=== I check tree
+unit I.scala, package <empty>
+inline def I.k(x)  @I.scala:3:26
+  body
+    Local x(I.scala:3:35) : <no type>  @synthetic
+def I.a()  @I.scala:4:7
+  body
+    Int 6 : <no type>  @synthetic
+def I.b()  @I.scala:5:7
+  body
+    Int 1 : <no type>  @synthetic
+def I.c()  @I.scala:6:7
+  body
+    Throw : <no type>  @synthetic
+      New java.lang.Exception : <no type>  @synthetic
+        Default java.lang.Exception.<init> #0 : <no type>  @synthetic
+        Default java.lang.Exception.<init> #1 : <no type>  @synthetic
+// nodes 7; with no type 7; Default 2/2; Int 2/2; Local 1/1; New 1/1; Throw 1/1; holding an inference variable, instantiated/open 0/0
+=== I products nodes
+# unit I.scala, package <empty>
+# inline def I.k(x)  @I.scala:3:26
+# body
+1	0	Local	x(I.scala:3:35)	Int	3:50-3:51
+# def I.a()  @I.scala:4:7
+# body
+1	0	Int	6	6	4:20-4:25
+# def I.b()  @I.scala:5:7
+# body
+1	0	Int	1	Int	5:21-5:22
+# def I.c()  @I.scala:6:7
+# body
+1	0	Throw	(wrapped)	Int	6:20-6:39
+2	1	NewVia	-> java.lang.Exception.<init>	Exception	6:26-6:39
+// nodes 5; with no type 0; Int 2/0; Local 1/0; NewVia 1/0; Throw 1/0; holding an inference variable, instantiated/open 0/0
+=== I products tree
+unit I.scala, package <empty>
+inline def I.k(x)  @I.scala:3:26
+  body
+    Local x(I.scala:3:35) : Int  @3:50-3:51
+def I.a()  @I.scala:4:7
+  body
+    Int 6 : 6  @4:20-4:25
+def I.b()  @I.scala:5:7
+  body
+    Int 1 : Int  @5:21-5:22
+def I.c()  @I.scala:6:7
+  body
+    Throw (wrapped) : Int  @6:20-6:39
+      NewVia -> java.lang.Exception.<init> : Exception  @6:26-6:39
+// nodes 5; with no type 0; Int 2/0; Local 1/0; NewVia 1/0; Throw 1/0; holding an inference variable, instantiated/open 0/0
+=== JavaEnum check tree
+unit JavaEnum.scala, package <empty>
+class Color  @JavaEnum.scala:2:6
+  Java enum argument
+    Local _$name(JavaEnum.scala:2:6) : <no type>  @synthetic
+  Java enum argument
+    Local _$ordinal(JavaEnum.scala:2:6) : <no type>  @synthetic
+class Color.Red  @JavaEnum.scala:2:49
+  Java enum argument
+    Local $name(JavaEnum.scala:2:49) : <no type>  @synthetic
+  Java enum argument
+    Local _$ordinal(JavaEnum.scala:2:49) : <no type>  @synthetic
+class Color.Green  @JavaEnum.scala:2:54
+  Java enum argument
+    Local $name(JavaEnum.scala:2:54) : <no type>  @synthetic
+  Java enum argument
+    Local _$ordinal(JavaEnum.scala:2:54) : <no type>  @synthetic
+def Main.main(args)  @JavaEnum.scala:3:19
+  body
+    CallStatic -> scala.println : <no type>  @synthetic
+      Js "$enumOrdinal($0)" : <no type>  @synthetic
+        Static -> Color.Green : <no type>  @synthetic
+// nodes 9; with no type 9; CallStatic 1/1; Js 1/1; Local 6/6; Static 1/1; holding an inference variable, instantiated/open 0/0
+=== JavaEnum products nodes
+# unit JavaEnum.scala, package <empty>
+# class Color  @JavaEnum.scala:2:6
+# Java enum argument
+1	0	Local	_$name(JavaEnum.scala:2:6)	String	synthetic
+# Java enum argument
+2	0	Local	_$ordinal(JavaEnum.scala:2:6)	Int	synthetic
+# def Color.ordinal(x$0)  @JavaEnum.scala:2:6
+# body
+1	0	Js	"$0.$ordinal"	<no type>	synthetic
+2	1	Local	x$0(JavaEnum.scala:2:6)	<no type>	synthetic
+# class Color.Red  @JavaEnum.scala:2:49
+# Java enum argument
+1	0	Local	$name(JavaEnum.scala:2:49)	String	synthetic
+# Java enum argument
+2	0	Local	_$ordinal(JavaEnum.scala:2:49)	Int	synthetic
+# class Color.Green  @JavaEnum.scala:2:54
+# Java enum argument
+1	0	Local	$name(JavaEnum.scala:2:54)	String	synthetic
+# Java enum argument
+2	0	Local	_$ordinal(JavaEnum.scala:2:54)	Int	synthetic
+# def Main.main(args)  @JavaEnum.scala:3:19
+# body
+1	0	CallMethod	-> scala.Predef.println	Unit	3:53-3:81
+2	1	Module	scala.Predef	<no type>	synthetic
+3	1	Js	"!ordinal"	Int	3:61-3:80
+4	3	Static	-> Color.Green	Color	3:61-3:72
+// nodes 12; with no type 3; CallMethod 1/0; Js 2/1; Local 7/1; Module 1/1; Static 1/0; holding an inference variable, instantiated/open 0/0
+=== JavaEnum products tree
+unit JavaEnum.scala, package <empty>
+class Color  @JavaEnum.scala:2:6
+  Java enum argument
+    Local _$name(JavaEnum.scala:2:6) : String  @synthetic
+  Java enum argument
+    Local _$ordinal(JavaEnum.scala:2:6) : Int  @synthetic
+def Color.ordinal(x$0)  @JavaEnum.scala:2:6
+  body
+    Js "$0.$ordinal" : <no type>  @synthetic
+      Local x$0(JavaEnum.scala:2:6) : <no type>  @synthetic
+class Color.Red  @JavaEnum.scala:2:49
+  Java enum argument
+    Local $name(JavaEnum.scala:2:49) : String  @synthetic
+  Java enum argument
+    Local _$ordinal(JavaEnum.scala:2:49) : Int  @synthetic
+class Color.Green  @JavaEnum.scala:2:54
+  Java enum argument
+    Local $name(JavaEnum.scala:2:54) : String  @synthetic
+  Java enum argument
+    Local _$ordinal(JavaEnum.scala:2:54) : Int  @synthetic
+def Main.main(args)  @JavaEnum.scala:3:19
+  body
+    CallMethod -> scala.Predef.println : Unit  @3:53-3:81
+      receiver
+        Module scala.Predef : <no type>  @synthetic
+      Js "!ordinal" : Int  @3:61-3:80
+        Static -> Color.Green : Color  @3:61-3:72
+// nodes 12; with no type 3; CallMethod 1/0; Js 2/1; Local 7/1; Module 1/1; Static 1/0; holding an inference variable, instantiated/open 0/0
+=== Js check nodes
+# unit Js.scala, package <empty>
+# def Reader.read()  @Js.scala:10:7
+# body
+1	0	JsImport	"data:text/javascript,export const greeting = 'hi'" "greeting"	<no type>	synthetic
+// nodes 1; with no type 1; JsImport 1/1; holding an inference variable, instantiated/open 0/0
+=== Js check tree
+unit Js.scala, package <empty>
+def Reader.read()  @Js.scala:10:7
+  body
+    JsImport "data:text/javascript,export const greeting = 'hi'" "greeting" : <no type>  @synthetic
+// nodes 1; with no type 1; JsImport 1/1; holding an inference variable, instantiated/open 0/0
+=== N check tree
+unit N.scala, package <empty>
+def N.m()  @N.scala:2:16
+  body
+    Bool false : <no type>  @synthetic
+// nodes 1; with no type 1; Bool 1/1; holding an inference variable, instantiated/open 0/0
+=== N products nodes
+# unit N.scala, package <empty>
+# def N.m()  @N.scala:2:16
+# body
+1	0	Bool	false	false	2:31-2:36
+// nodes 1; with no type 0; Bool 1/0; holding an inference variable, instantiated/open 0/0
+=== N products tree
+unit N.scala, package <empty>
+def N.m()  @N.scala:2:16
+  body
+    Bool false : false  @2:31-2:36
+// nodes 1; with no type 0; Bool 1/0; holding an inference variable, instantiated/open 0/0
+=== OwnerOne check tree
+unit OwnerOne.scala, package <empty>
+def Main.main(args)  @OwnerOne.scala:5:7
+  body
+    CallStatic -> scala.println : <no type>  @synthetic
+      CallMethod -> a.X.f : <no type>  @synthetic
+        receiver
+          Module a.X : <no type>  @synthetic
+unit OwnerOne.scala, package a
+def a.X.f()  @OwnerOne.scala:2:28
+  body
+    Int 1 : <no type>  @synthetic
+unit OwnerOne.scala, package b
+def b.X.f()  @OwnerOne.scala:3:28
+  body
+    Int 2 : <no type>  @synthetic
+// nodes 5; with no type 5; CallMethod 1/1; CallStatic 1/1; Int 2/2; Module 1/1; holding an inference variable, instantiated/open 0/0
+=== OwnerOne interp tree
+unit OwnerOne.scala, package <empty>
+def Main.main(args)  @OwnerOne.scala:5:7
+  body
+    CallStatic -> scala.println : Unit  @5:41-5:55
+      CallMethod -> a.X.f : Int  @5:49-5:54
+        receiver
+          Module a.X : X  @5:49-5:52
+unit OwnerOne.scala, package a
+def a.X.f()  @OwnerOne.scala:2:28
+  body
+    Int 1 : 1  @2:37-2:38
+unit OwnerOne.scala, package b
+def b.X.f()  @OwnerOne.scala:3:28
+  body
+    Int 2 : 2  @3:37-3:38
+// nodes 5; with no type 0; CallMethod 1/0; CallStatic 1/0; Int 2/0; Module 1/0; holding an inference variable, instantiated/open 0/0
+=== OwnerOne js tree
+unit OwnerOne.scala, package <empty>
+def Main.main(args)  @OwnerOne.scala:5:7
+  body
+    CallStatic -> scala.println : <no type>  @synthetic
+      CallMethod -> a.X.f : <no type>  @synthetic
+        receiver
+          Module a.X : <no type>  @synthetic
+unit OwnerOne.scala, package a
+def a.X.f()  @OwnerOne.scala:2:28
+  body
+    Int 1 : <no type>  @synthetic
+unit OwnerOne.scala, package b
+def b.X.f()  @OwnerOne.scala:3:28
+  body
+    Int 2 : <no type>  @synthetic
+// nodes 5; with no type 5; CallMethod 1/1; CallStatic 1/1; Int 2/2; Module 1/1; holding an inference variable, instantiated/open 0/0
+=== OwnerOne js-products tree
+unit OwnerOne.scala, package <empty>
+def Main.main(args)  @OwnerOne.scala:5:7
+  body
+    CallStatic -> scala.println : Unit  @5:41-5:55
+      CallMethod -> a.X.f : Int  @5:49-5:54
+        receiver
+          Module a.X : X  @5:49-5:52
+unit OwnerOne.scala, package a
+def a.X.f()  @OwnerOne.scala:2:28
+  body
+    Int 1 : 1  @2:37-2:38
+unit OwnerOne.scala, package b
+def b.X.f()  @OwnerOne.scala:3:28
+  body
+    Int 2 : 2  @3:37-3:38
+// nodes 5; with no type 0; CallMethod 1/0; CallStatic 1/0; Int 2/0; Module 1/0; holding an inference variable, instantiated/open 0/0
+=== OwnerOne products nodes
+# unit OwnerOne.scala, package <empty>
+# def Main.main(args)  @OwnerOne.scala:5:7
+# body
+1	0	CallMethod	-> scala.Predef.println	Unit	5:41-5:55
+2	1	Module	scala.Predef	<no type>	synthetic
+3	1	CallMethod	-> a.X.f	Int	5:49-5:54
+4	3	Module	a.X	X	5:49-5:52
+# unit OwnerOne.scala, package a
+# def a.X.f()  @OwnerOne.scala:2:28
+# body
+1	0	Int	1	1	2:37-2:38
+# unit OwnerOne.scala, package b
+# def b.X.f()  @OwnerOne.scala:3:28
+# body
+1	0	Int	2	2	3:37-3:38
+// nodes 6; with no type 1; CallMethod 2/0; Int 2/0; Module 2/1; holding an inference variable, instantiated/open 0/0
+=== OwnerOne products tree
+unit OwnerOne.scala, package <empty>
+def Main.main(args)  @OwnerOne.scala:5:7
+  body
+    CallMethod -> scala.Predef.println : Unit  @5:41-5:55
+      receiver
+        Module scala.Predef : <no type>  @synthetic
+      CallMethod -> a.X.f : Int  @5:49-5:54
+        receiver
+          Module a.X : X  @5:49-5:52
+unit OwnerOne.scala, package a
+def a.X.f()  @OwnerOne.scala:2:28
+  body
+    Int 1 : 1  @2:37-2:38
+unit OwnerOne.scala, package b
+def b.X.f()  @OwnerOne.scala:3:28
+  body
+    Int 2 : 2  @3:37-3:38
+// nodes 6; with no type 1; CallMethod 2/0; Int 2/0; Module 2/1; holding an inference variable, instantiated/open 0/0
+=== OwnerTwo check tree
+unit OwnerTwo.scala, package <empty>
+def Main.main(args)  @OwnerTwo.scala:5:7
+  body
+    CallStatic -> scala.println : <no type>  @synthetic
+      CallMethod -> b.X.f : <no type>  @synthetic
+        receiver
+          Module b.X : <no type>  @synthetic
+unit OwnerTwo.scala, package a
+def a.X.f()  @OwnerTwo.scala:2:28
+  body
+    Int 1 : <no type>  @synthetic
+unit OwnerTwo.scala, package b
+def b.X.f()  @OwnerTwo.scala:3:28
+  body
+    Int 2 : <no type>  @synthetic
+// nodes 5; with no type 5; CallMethod 1/1; CallStatic 1/1; Int 2/2; Module 1/1; holding an inference variable, instantiated/open 0/0
+=== OwnerTwo interp tree
+unit OwnerTwo.scala, package <empty>
+def Main.main(args)  @OwnerTwo.scala:5:7
+  body
+    CallStatic -> scala.println : Unit  @5:41-5:55
+      CallMethod -> b.X.f : Int  @5:49-5:54
+        receiver
+          Module b.X : X  @5:49-5:52
+unit OwnerTwo.scala, package a
+def a.X.f()  @OwnerTwo.scala:2:28
+  body
+    Int 1 : 1  @2:37-2:38
+unit OwnerTwo.scala, package b
+def b.X.f()  @OwnerTwo.scala:3:28
+  body
+    Int 2 : 2  @3:37-3:38
+// nodes 5; with no type 0; CallMethod 1/0; CallStatic 1/0; Int 2/0; Module 1/0; holding an inference variable, instantiated/open 0/0
+=== OwnerTwo js tree
+unit OwnerTwo.scala, package <empty>
+def Main.main(args)  @OwnerTwo.scala:5:7
+  body
+    CallStatic -> scala.println : <no type>  @synthetic
+      CallMethod -> b.X.f : <no type>  @synthetic
+        receiver
+          Module b.X : <no type>  @synthetic
+unit OwnerTwo.scala, package a
+def a.X.f()  @OwnerTwo.scala:2:28
+  body
+    Int 1 : <no type>  @synthetic
+unit OwnerTwo.scala, package b
+def b.X.f()  @OwnerTwo.scala:3:28
+  body
+    Int 2 : <no type>  @synthetic
+// nodes 5; with no type 5; CallMethod 1/1; CallStatic 1/1; Int 2/2; Module 1/1; holding an inference variable, instantiated/open 0/0
+=== OwnerTwo js-products tree
+unit OwnerTwo.scala, package <empty>
+def Main.main(args)  @OwnerTwo.scala:5:7
+  body
+    CallStatic -> scala.println : Unit  @5:41-5:55
+      CallMethod -> b.X.f : Int  @5:49-5:54
+        receiver
+          Module b.X : X  @5:49-5:52
+unit OwnerTwo.scala, package a
+def a.X.f()  @OwnerTwo.scala:2:28
+  body
+    Int 1 : 1  @2:37-2:38
+unit OwnerTwo.scala, package b
+def b.X.f()  @OwnerTwo.scala:3:28
+  body
+    Int 2 : 2  @3:37-3:38
+// nodes 5; with no type 0; CallMethod 1/0; CallStatic 1/0; Int 2/0; Module 1/0; holding an inference variable, instantiated/open 0/0
+=== OwnerTwo products nodes
+# unit OwnerTwo.scala, package <empty>
+# def Main.main(args)  @OwnerTwo.scala:5:7
+# body
+1	0	CallMethod	-> scala.Predef.println	Unit	5:41-5:55
+2	1	Module	scala.Predef	<no type>	synthetic
+3	1	CallMethod	-> b.X.f	Int	5:49-5:54
+4	3	Module	b.X	X	5:49-5:52
+# unit OwnerTwo.scala, package a
+# def a.X.f()  @OwnerTwo.scala:2:28
+# body
+1	0	Int	1	1	2:37-2:38
+# unit OwnerTwo.scala, package b
+# def b.X.f()  @OwnerTwo.scala:3:28
+# body
+1	0	Int	2	2	3:37-3:38
+// nodes 6; with no type 1; CallMethod 2/0; Int 2/0; Module 2/1; holding an inference variable, instantiated/open 0/0
+=== OwnerTwo products tree
+unit OwnerTwo.scala, package <empty>
+def Main.main(args)  @OwnerTwo.scala:5:7
+  body
+    CallMethod -> scala.Predef.println : Unit  @5:41-5:55
+      receiver
+        Module scala.Predef : <no type>  @synthetic
+      CallMethod -> b.X.f : Int  @5:49-5:54
+        receiver
+          Module b.X : X  @5:49-5:52
+unit OwnerTwo.scala, package a
+def a.X.f()  @OwnerTwo.scala:2:28
+  body
+    Int 1 : 1  @2:37-2:38
+unit OwnerTwo.scala, package b
+def b.X.f()  @OwnerTwo.scala:3:28
+  body
+    Int 2 : 2  @3:37-3:38
+// nodes 6; with no type 1; CallMethod 2/0; Int 2/0; Module 2/1; holding an inference variable, instantiated/open 0/0
+=== P23 check tree
+unit P23.scala, package <empty>
+def P23_named.f(a, b)  @P23.scala:3:7
+  body
+    Prim IntSub : <no type>  @synthetic
+      Local a(P23.scala:3:9) : <no type>  @synthetic
+      Local b(P23.scala:3:17) : <no type>  @synthetic
+def P23_named.m(x)  @P23.scala:4:7
+  body
+    CallMethod -> P23_named.f : <no type>  @synthetic
+      receiver
+        This : <no type>  @synthetic
+      Local x(P23.scala:4:9) : <no type>  @synthetic
+      Local x(P23.scala:4:9) : <no type>  @synthetic
+// nodes 7; with no type 7; CallMethod 1/1; Local 4/4; Prim 1/1; This 1/1; holding an inference variable, instantiated/open 0/0
+=== P23 products nodes
+# unit P23.scala, package <empty>
+# def P23_named.f(a, b)  @P23.scala:3:7
+# body
+1	0	Prim	IntSub	Int	3:32-3:37
+2	1	Local	a(P23.scala:3:9)	Int	3:32-3:33
+3	1	Local	b(P23.scala:3:17)	Int	3:36-3:37
+# def P23_named.m(x)  @P23.scala:4:7
+# body
+1	0	CallMethod	-> P23_named.f	Int	4:24-4:44
+2	1	This		P23_named	synthetic
+3	1	Local	x(P23.scala:4:9)	Int	4:42-4:43
+4	1	Local	x(P23.scala:4:9)	Int	4:32-4:33
+// nodes 7; with no type 0; CallMethod 1/0; Local 4/0; Prim 1/0; This 1/0; holding an inference variable, instantiated/open 0/0
+=== P23 products tree
+unit P23.scala, package <empty>
+def P23_named.f(a, b)  @P23.scala:3:7
+  body
+    Prim IntSub : Int  @3:32-3:37
+      Local a(P23.scala:3:9) : Int  @3:32-3:33
+      Local b(P23.scala:3:17) : Int  @3:36-3:37
+def P23_named.m(x)  @P23.scala:4:7
+  body
+    CallMethod -> P23_named.f : Int  @4:24-4:44
+      receiver
+        This : P23_named  @synthetic
+      Local x(P23.scala:4:9) : Int  @4:42-4:43
+      Local x(P23.scala:4:9) : Int  @4:32-4:33
+// nodes 7; with no type 0; CallMethod 1/0; Local 4/0; Prim 1/0; This 1/0; holding an inference variable, instantiated/open 0/0
+=== P61 check tree
+unit P61.scala, package <empty>
+def P61_intvalue.m(x)  @P61.scala:3:7
+  body
+    Local x(P61.scala:3:9) : <no type>  @synthetic
+// nodes 1; with no type 1; Local 1/1; holding an inference variable, instantiated/open 0/0
+=== P61 products nodes
+# unit P61.scala, package <empty>
+# def P61_intvalue.m(x)  @P61.scala:3:7
+# body
+1	0	Local	x(P61.scala:3:9)	Int	3:24-3:25
+// nodes 1; with no type 0; Local 1/0; holding an inference variable, instantiated/open 0/0
+=== P61 products tree
+unit P61.scala, package <empty>
+def P61_intvalue.m(x)  @P61.scala:3:7
+  body
+    Local x(P61.scala:3:9) : Int  @3:24-3:25
+// nodes 1; with no type 0; Local 1/0; holding an inference variable, instantiated/open 0/0
+=== QuoteOne check tree
+unit QuoteOne.scala, package <empty>
+def Main.q(x$1)  @QuoteOne.scala:4:7
+  body
+    Js "$quote" : Expr[Int]  @4:36-4:42
+      Int 0 : <no type>  @synthetic
+def Main.main(args)  @QuoteOne.scala:5:7
+  body
+    CallStatic -> scala.println : Unit  @5:41-5:52
+      Int 20 : 20  @5:49-5:51
+quote 0
+  body
+    Int 1 : 1  @QuoteOne.scala:4:39-4:40
+  quotes
+    Local x$1(QuoteOne.scala:4:15) : Quotes  @QuoteOne.scala:4:42-4:42
+// nodes 6; with no type 1; CallStatic 1/0; Int 3/1; Js 1/0; Local 1/0; holding an inference variable, instantiated/open 0/0
+=== QuoteOne interp tree
+unit QuoteOne.scala, package <empty>
+def Main.q(x$1)  @QuoteOne.scala:4:7
+  body
+    Js "$quote" : Expr[Int]  @4:36-4:42
+      Int 0 : <no type>  @synthetic
+def Main.main(args)  @QuoteOne.scala:5:7
+  body
+    CallStatic -> scala.println : Unit  @5:41-5:52
+      Int 20 : 20  @5:49-5:51
+quote 0
+  body
+    Int 1 : 1  @QuoteOne.scala:4:39-4:40
+  quotes
+    Local x$1(QuoteOne.scala:4:15) : Quotes  @QuoteOne.scala:4:42-4:42
+// nodes 6; with no type 1; CallStatic 1/0; Int 3/1; Js 1/0; Local 1/0; holding an inference variable, instantiated/open 0/0
+=== QuoteOne js tree
+unit QuoteOne.scala, package <empty>
+def Main.q(x$1)  @QuoteOne.scala:4:7
+  body
+    Js "$quote" : Expr[Int]  @4:36-4:42
+      Int 0 : <no type>  @synthetic
+def Main.main(args)  @QuoteOne.scala:5:7
+  body
+    CallStatic -> scala.println : Unit  @5:41-5:52
+      Int 20 : 20  @5:49-5:51
+quote 0
+  body
+    Int 1 : 1  @QuoteOne.scala:4:39-4:40
+  quotes
+    Local x$1(QuoteOne.scala:4:15) : Quotes  @QuoteOne.scala:4:42-4:42
+// nodes 6; with no type 1; CallStatic 1/0; Int 3/1; Js 1/0; Local 1/0; holding an inference variable, instantiated/open 0/0
+=== QuoteOne js-products tree
+unit QuoteOne.scala, package <empty>
+def Main.q(x$1)  @QuoteOne.scala:4:7
+  body
+    Js "$quote" : Expr[Int]  @4:36-4:42
+      Int 0 : <no type>  @synthetic
+def Main.main(args)  @QuoteOne.scala:5:7
+  body
+    CallStatic -> scala.println : Unit  @5:41-5:52
+      Int 20 : 20  @5:49-5:51
+quote 0
+  body
+    Int 1 : 1  @QuoteOne.scala:4:39-4:40
+  quotes
+    Local x$1(QuoteOne.scala:4:15) : Quotes  @QuoteOne.scala:4:42-4:42
+// nodes 6; with no type 1; CallStatic 1/0; Int 3/1; Js 1/0; Local 1/0; holding an inference variable, instantiated/open 0/0
+=== QuoteOne products nodes
+# unit QuoteOne.scala, package <empty>
+# def Main.q(x$1)  @QuoteOne.scala:4:7
+# body
+1	0	Js	"$quote"	Expr[Int]	4:36-4:42
+2	1	Int	0	<no type>	synthetic
+# def Main.main(args)  @QuoteOne.scala:5:7
+# body
+1	0	CallMethod	-> scala.Predef.println	Unit	5:41-5:52
+2	1	Module	scala.Predef	<no type>	synthetic
+3	1	Int	20	20	5:49-5:51
+# quote 0
+# body
+1	0	Int	1	1	QuoteOne.scala:4:39-4:40
+# quotes
+2	0	Local	x$1(QuoteOne.scala:4:15)	Quotes	QuoteOne.scala:4:42-4:42
+// nodes 7; with no type 2; CallMethod 1/0; Int 3/1; Js 1/0; Local 1/0; Module 1/1; holding an inference variable, instantiated/open 0/0
+=== QuoteOne products tree
+unit QuoteOne.scala, package <empty>
+def Main.q(x$1)  @QuoteOne.scala:4:7
+  body
+    Js "$quote" : Expr[Int]  @4:36-4:42
+      Int 0 : <no type>  @synthetic
+def Main.main(args)  @QuoteOne.scala:5:7
+  body
+    CallMethod -> scala.Predef.println : Unit  @5:41-5:52
+      receiver
+        Module scala.Predef : <no type>  @synthetic
+      Int 20 : 20  @5:49-5:51
+quote 0
+  body
+    Int 1 : 1  @QuoteOne.scala:4:39-4:40
+  quotes
+    Local x$1(QuoteOne.scala:4:15) : Quotes  @QuoteOne.scala:4:42-4:42
+// nodes 7; with no type 2; CallMethod 1/0; Int 3/1; Js 1/0; Local 1/0; Module 1/1; holding an inference variable, instantiated/open 0/0
+=== QuoteTwo check tree
+unit QuoteTwo.scala, package <empty>
+def Main.q(x$1)  @QuoteTwo.scala:4:7
+  body
+    Js "$quote" : Expr[Int]  @4:36-4:42
+      Int 0 : <no type>  @synthetic
+def Main.main(args)  @QuoteTwo.scala:5:7
+  body
+    CallStatic -> scala.println : Unit  @5:41-5:52
+      Int 20 : 20  @5:49-5:51
+quote 0
+  body
+    Int 2 : 2  @QuoteTwo.scala:4:39-4:40
+  quotes
+    Local x$1(QuoteTwo.scala:4:15) : Quotes  @QuoteTwo.scala:4:42-4:42
+// nodes 6; with no type 1; CallStatic 1/0; Int 3/1; Js 1/0; Local 1/0; holding an inference variable, instantiated/open 0/0
+=== QuoteTwo interp tree
+unit QuoteTwo.scala, package <empty>
+def Main.q(x$1)  @QuoteTwo.scala:4:7
+  body
+    Js "$quote" : Expr[Int]  @4:36-4:42
+      Int 0 : <no type>  @synthetic
+def Main.main(args)  @QuoteTwo.scala:5:7
+  body
+    CallStatic -> scala.println : Unit  @5:41-5:52
+      Int 20 : 20  @5:49-5:51
+quote 0
+  body
+    Int 2 : 2  @QuoteTwo.scala:4:39-4:40
+  quotes
+    Local x$1(QuoteTwo.scala:4:15) : Quotes  @QuoteTwo.scala:4:42-4:42
+// nodes 6; with no type 1; CallStatic 1/0; Int 3/1; Js 1/0; Local 1/0; holding an inference variable, instantiated/open 0/0
+=== QuoteTwo js tree
+unit QuoteTwo.scala, package <empty>
+def Main.q(x$1)  @QuoteTwo.scala:4:7
+  body
+    Js "$quote" : Expr[Int]  @4:36-4:42
+      Int 0 : <no type>  @synthetic
+def Main.main(args)  @QuoteTwo.scala:5:7
+  body
+    CallStatic -> scala.println : Unit  @5:41-5:52
+      Int 20 : 20  @5:49-5:51
+quote 0
+  body
+    Int 2 : 2  @QuoteTwo.scala:4:39-4:40
+  quotes
+    Local x$1(QuoteTwo.scala:4:15) : Quotes  @QuoteTwo.scala:4:42-4:42
+// nodes 6; with no type 1; CallStatic 1/0; Int 3/1; Js 1/0; Local 1/0; holding an inference variable, instantiated/open 0/0
+=== QuoteTwo js-products tree
+unit QuoteTwo.scala, package <empty>
+def Main.q(x$1)  @QuoteTwo.scala:4:7
+  body
+    Js "$quote" : Expr[Int]  @4:36-4:42
+      Int 0 : <no type>  @synthetic
+def Main.main(args)  @QuoteTwo.scala:5:7
+  body
+    CallStatic -> scala.println : Unit  @5:41-5:52
+      Int 20 : 20  @5:49-5:51
+quote 0
+  body
+    Int 2 : 2  @QuoteTwo.scala:4:39-4:40
+  quotes
+    Local x$1(QuoteTwo.scala:4:15) : Quotes  @QuoteTwo.scala:4:42-4:42
+// nodes 6; with no type 1; CallStatic 1/0; Int 3/1; Js 1/0; Local 1/0; holding an inference variable, instantiated/open 0/0
+=== QuoteTwo products nodes
+# unit QuoteTwo.scala, package <empty>
+# def Main.q(x$1)  @QuoteTwo.scala:4:7
+# body
+1	0	Js	"$quote"	Expr[Int]	4:36-4:42
+2	1	Int	0	<no type>	synthetic
+# def Main.main(args)  @QuoteTwo.scala:5:7
+# body
+1	0	CallMethod	-> scala.Predef.println	Unit	5:41-5:52
+2	1	Module	scala.Predef	<no type>	synthetic
+3	1	Int	20	20	5:49-5:51
+# quote 0
+# body
+1	0	Int	2	2	QuoteTwo.scala:4:39-4:40
+# quotes
+2	0	Local	x$1(QuoteTwo.scala:4:15)	Quotes	QuoteTwo.scala:4:42-4:42
+// nodes 7; with no type 2; CallMethod 1/0; Int 3/1; Js 1/0; Local 1/0; Module 1/1; holding an inference variable, instantiated/open 0/0
+=== QuoteTwo products tree
+unit QuoteTwo.scala, package <empty>
+def Main.q(x$1)  @QuoteTwo.scala:4:7
+  body
+    Js "$quote" : Expr[Int]  @4:36-4:42
+      Int 0 : <no type>  @synthetic
+def Main.main(args)  @QuoteTwo.scala:5:7
+  body
+    CallMethod -> scala.Predef.println : Unit  @5:41-5:52
+      receiver
+        Module scala.Predef : <no type>  @synthetic
+      Int 20 : 20  @5:49-5:51
+quote 0
+  body
+    Int 2 : 2  @QuoteTwo.scala:4:39-4:40
+  quotes
+    Local x$1(QuoteTwo.scala:4:15) : Quotes  @QuoteTwo.scala:4:42-4:42
+// nodes 7; with no type 2; CallMethod 1/0; Int 3/1; Js 1/0; Local 1/0; Module 1/1; holding an inference variable, instantiated/open 0/0
+=== R check tree
+unit R.scala, package <empty>
+inline def R.size(xs)  @R.scala:3:26
+  body
+    CallMethod -> scala.SeqOps.size : <no type>  @synthetic
+      receiver
+        Local xs(R.scala:3:38) : <no type>  @synthetic
+def R.m(xs)  @R.scala:4:7
+  body
+    CallMethod -> scala.SeqOps.size : <no type>  @synthetic
+      receiver
+        CallStatic -> scala.genericWrapArray : <no type>  @synthetic
+          Local xs(R.scala:4:9) : <no type>  @synthetic
+// nodes 5; with no type 5; CallMethod 2/2; CallStatic 1/1; Local 2/2; holding an inference variable, instantiated/open 0/0
+=== R products nodes
+# unit R.scala, package <empty>
+# inline def R.size(xs)  @R.scala:3:26
+# body
+1	0	CallMethod	-> scala.collection.SeqOps.size	Int	3:55-3:62
+2	1	Local	xs(R.scala:3:38)	Seq[Int]	3:55-3:57
+# def R.m(xs)  @R.scala:4:7
+# body
+1	0	CallMethod	-> scala.collection.SeqOps.size	Int	3:55-3:62
+2	1	CallMethod	-> scala.LowPriorityImplicits2.copyArrayToImmutableIndexedSeq	Seq[Int]	synthetic
+3	2	Module	scala.Predef	<no type>	synthetic
+4	2	Local	xs(R.scala:4:9)	Array[Int]	4:37-4:39
+// nodes 6; with no type 1; CallMethod 3/0; Local 2/0; Module 1/1; holding an inference variable, instantiated/open 0/0
+=== R products tree
+unit R.scala, package <empty>
+inline def R.size(xs)  @R.scala:3:26
+  body
+    CallMethod -> scala.collection.SeqOps.size : Int  @3:55-3:62
+      receiver
+        Local xs(R.scala:3:38) : Seq[Int]  @3:55-3:57
+def R.m(xs)  @R.scala:4:7
+  body
+    CallMethod -> scala.collection.SeqOps.size : Int  @3:55-3:62
+      receiver
+        CallMethod -> scala.LowPriorityImplicits2.copyArrayToImmutableIndexedSeq : Seq[Int]  @synthetic
+          receiver
+            Module scala.Predef : <no type>  @synthetic
+          Local xs(R.scala:4:9) : Array[Int]  @4:37-4:39
+// nodes 6; with no type 1; CallMethod 3/0; Local 2/0; Module 1/1; holding an inference variable, instantiated/open 0/0
+=== RetainedOne check tree
+unit RetainedOne.scala, package <empty>
+inline def Main.retained(x)  @RetainedOne.scala:3:13
+  body
+    Prim IntAdd : <no type>  @synthetic
+      Local x(RetainedOne.scala:3:22) : <no type>  @synthetic
+      Int 1 : <no type>  @synthetic
+def Main.main(args)  @RetainedOne.scala:4:6
+  body
+    CallStatic -> scala.println : <no type>  @synthetic
+      Int 20 : <no type>  @synthetic
+// nodes 5; with no type 5; CallStatic 1/1; Int 2/2; Local 1/1; Prim 1/1; holding an inference variable, instantiated/open 0/0
+=== RetainedOne interp tree
+unit RetainedOne.scala, package <empty>
+inline def Main.retained(x)  @RetainedOne.scala:3:13
+  body
+    Prim IntAdd : Int  @3:37-3:42
+      Local x(RetainedOne.scala:3:22) : Int  @3:37-3:38
+      Int 1 : 1  @3:41-3:42
+def Main.main(args)  @RetainedOne.scala:4:6
+  body
+    CallStatic -> scala.println : Unit  @4:40-4:51
+      Int 20 : 20  @4:48-4:50
+// nodes 5; with no type 0; CallStatic 1/0; Int 2/0; Local 1/0; Prim 1/0; holding an inference variable, instantiated/open 0/0
+=== RetainedOne js tree
+unit RetainedOne.scala, package <empty>
+inline def Main.retained(x)  @RetainedOne.scala:3:13
+  body
+    Prim IntAdd : <no type>  @synthetic
+      Local x(RetainedOne.scala:3:22) : <no type>  @synthetic
+      Int 1 : <no type>  @synthetic
+def Main.main(args)  @RetainedOne.scala:4:6
+  body
+    CallStatic -> scala.println : <no type>  @synthetic
+      Int 20 : <no type>  @synthetic
+// nodes 5; with no type 5; CallStatic 1/1; Int 2/2; Local 1/1; Prim 1/1; holding an inference variable, instantiated/open 0/0
+=== RetainedOne js-products tree
+unit RetainedOne.scala, package <empty>
+inline def Main.retained(x)  @RetainedOne.scala:3:13
+  body
+    Prim IntAdd : Int  @3:37-3:42
+      Local x(RetainedOne.scala:3:22) : Int  @3:37-3:38
+      Int 1 : 1  @3:41-3:42
+def Main.main(args)  @RetainedOne.scala:4:6
+  body
+    CallStatic -> scala.println : Unit  @4:40-4:51
+      Int 20 : 20  @4:48-4:50
+// nodes 5; with no type 0; CallStatic 1/0; Int 2/0; Local 1/0; Prim 1/0; holding an inference variable, instantiated/open 0/0
+=== RetainedOne products nodes
+# unit RetainedOne.scala, package <empty>
+# inline def Main.retained(x)  @RetainedOne.scala:3:13
+# body
+1	0	Prim	IntAdd	Int	3:37-3:42
+2	1	Local	x(RetainedOne.scala:3:22)	Int	3:37-3:38
+3	1	Int	1	1	3:41-3:42
+# def Main.main(args)  @RetainedOne.scala:4:6
+# body
+1	0	CallMethod	-> scala.Predef.println	Unit	4:40-4:51
+2	1	Module	scala.Predef	<no type>	synthetic
+3	1	Int	20	20	4:48-4:50
+// nodes 6; with no type 1; CallMethod 1/0; Int 2/0; Local 1/0; Module 1/1; Prim 1/0; holding an inference variable, instantiated/open 0/0
+=== RetainedOne products tree
+unit RetainedOne.scala, package <empty>
+inline def Main.retained(x)  @RetainedOne.scala:3:13
+  body
+    Prim IntAdd : Int  @3:37-3:42
+      Local x(RetainedOne.scala:3:22) : Int  @3:37-3:38
+      Int 1 : 1  @3:41-3:42
+def Main.main(args)  @RetainedOne.scala:4:6
+  body
+    CallMethod -> scala.Predef.println : Unit  @4:40-4:51
+      receiver
+        Module scala.Predef : <no type>  @synthetic
+      Int 20 : 20  @4:48-4:50
+// nodes 6; with no type 1; CallMethod 1/0; Int 2/0; Local 1/0; Module 1/1; Prim 1/0; holding an inference variable, instantiated/open 0/0
+=== RetainedTwo check tree
+unit RetainedTwo.scala, package <empty>
+inline def Main.retained(x)  @RetainedTwo.scala:3:13
+  body
+    Prim IntAdd : <no type>  @synthetic
+      Local x(RetainedTwo.scala:3:22) : <no type>  @synthetic
+      Int 2 : <no type>  @synthetic
+def Main.main(args)  @RetainedTwo.scala:4:6
+  body
+    CallStatic -> scala.println : <no type>  @synthetic
+      Int 20 : <no type>  @synthetic
+// nodes 5; with no type 5; CallStatic 1/1; Int 2/2; Local 1/1; Prim 1/1; holding an inference variable, instantiated/open 0/0
+=== RetainedTwo interp tree
+unit RetainedTwo.scala, package <empty>
+inline def Main.retained(x)  @RetainedTwo.scala:3:13
+  body
+    Prim IntAdd : Int  @3:37-3:42
+      Local x(RetainedTwo.scala:3:22) : Int  @3:37-3:38
+      Int 2 : 2  @3:41-3:42
+def Main.main(args)  @RetainedTwo.scala:4:6
+  body
+    CallStatic -> scala.println : Unit  @4:40-4:51
+      Int 20 : 20  @4:48-4:50
+// nodes 5; with no type 0; CallStatic 1/0; Int 2/0; Local 1/0; Prim 1/0; holding an inference variable, instantiated/open 0/0
+=== RetainedTwo js tree
+unit RetainedTwo.scala, package <empty>
+inline def Main.retained(x)  @RetainedTwo.scala:3:13
+  body
+    Prim IntAdd : <no type>  @synthetic
+      Local x(RetainedTwo.scala:3:22) : <no type>  @synthetic
+      Int 2 : <no type>  @synthetic
+def Main.main(args)  @RetainedTwo.scala:4:6
+  body
+    CallStatic -> scala.println : <no type>  @synthetic
+      Int 20 : <no type>  @synthetic
+// nodes 5; with no type 5; CallStatic 1/1; Int 2/2; Local 1/1; Prim 1/1; holding an inference variable, instantiated/open 0/0
+=== RetainedTwo js-products tree
+unit RetainedTwo.scala, package <empty>
+inline def Main.retained(x)  @RetainedTwo.scala:3:13
+  body
+    Prim IntAdd : Int  @3:37-3:42
+      Local x(RetainedTwo.scala:3:22) : Int  @3:37-3:38
+      Int 2 : 2  @3:41-3:42
+def Main.main(args)  @RetainedTwo.scala:4:6
+  body
+    CallStatic -> scala.println : Unit  @4:40-4:51
+      Int 20 : 20  @4:48-4:50
+// nodes 5; with no type 0; CallStatic 1/0; Int 2/0; Local 1/0; Prim 1/0; holding an inference variable, instantiated/open 0/0
+=== RetainedTwo products nodes
+# unit RetainedTwo.scala, package <empty>
+# inline def Main.retained(x)  @RetainedTwo.scala:3:13
+# body
+1	0	Prim	IntAdd	Int	3:37-3:42
+2	1	Local	x(RetainedTwo.scala:3:22)	Int	3:37-3:38
+3	1	Int	2	2	3:41-3:42
+# def Main.main(args)  @RetainedTwo.scala:4:6
+# body
+1	0	CallMethod	-> scala.Predef.println	Unit	4:40-4:51
+2	1	Module	scala.Predef	<no type>	synthetic
+3	1	Int	20	20	4:48-4:50
+// nodes 6; with no type 1; CallMethod 1/0; Int 2/0; Local 1/0; Module 1/1; Prim 1/0; holding an inference variable, instantiated/open 0/0
+=== RetainedTwo products tree
+unit RetainedTwo.scala, package <empty>
+inline def Main.retained(x)  @RetainedTwo.scala:3:13
+  body
+    Prim IntAdd : Int  @3:37-3:42
+      Local x(RetainedTwo.scala:3:22) : Int  @3:37-3:38
+      Int 2 : 2  @3:41-3:42
+def Main.main(args)  @RetainedTwo.scala:4:6
+  body
+    CallMethod -> scala.Predef.println : Unit  @4:40-4:51
+      receiver
+        Module scala.Predef : <no type>  @synthetic
+      Int 20 : 20  @4:48-4:50
+// nodes 6; with no type 1; CallMethod 1/0; Int 2/0; Local 1/0; Module 1/1; Prim 1/0; holding an inference variable, instantiated/open 0/0
+=== Roots check tree
+unit Roots.scala, package <empty>
+object Roots$package  @Roots.scala:8:5
+  val top
+    Int 3 : 3  @8:11-8:12
+class T  @Roots.scala:10:7
+  field seen
+    Prim IntAdd : Int  @10:34-10:39
+      Field -> T.t : Int  @10:34-10:35
+        This : T  @synthetic
+      Int 1 : 1  @10:38-10:39
+def side(n)  @Roots.scala:12:5
+  body
+    Prim IntMul : Int  @12:25-12:30
+      Local n(Roots.scala:12:10) : Int  @12:25-12:26
+      Int 2 : 2  @12:29-12:30
+class C  @Roots.scala:13:7
+  parent prelude
+    val b$2(Roots.scala:13:17)
+      CallStatic -> side : Int  @13:23-13:30
+        Int 1 : 1  @13:28-13:29
+    val a$1(Roots.scala:13:17)
+      CallStatic -> side : Int  @13:36-13:43
+        Int 2 : 2  @13:41-13:42
+  parent argument
+    Local a$1(Roots.scala:13:17) : <no type>  @synthetic
+  parent argument
+    Local b$2(Roots.scala:13:17) : <no type>  @synthetic
+  parent T
+    Int 4 : 4  @13:52-13:53
+class W  @Roots.scala:15:7
+  parent U
+    prelude
+      val d$2(Roots.scala:15:17)
+        CallStatic -> side : Int  @15:23-15:30
+          Int 3 : 3  @15:28-15:29
+      val c$1(Roots.scala:15:17)
+        CallStatic -> side : Int  @15:36-15:43
+          Int 4 : 4  @15:41-15:42
+    Local c$1(Roots.scala:15:17) : <no type>  @synthetic
+    Local d$2(Roots.scala:15:17) : <no type>  @synthetic
+class D  @Roots.scala:16:7
+  constructor default 1
+    Int 5 : 5  @16:22-16:23
+  statement
+    CallStatic -> side : Int  @16:27-16:34
+      Local D.x : Int  @16:32-16:33
+class K  @Roots.scala:18:8
+  field Limit
+    Int 10 : 10  @18:30-18:32
+  constant Limit
+    Int 10 : 10  @18:30-18:32
+def Main.made(x)  @Roots.scala:23:14
+  default 1
+    Int 4 : 4  @23:28-23:29
+inline def Main.made(x)  @Roots.scala:23:14
+  body
+    New $stored(Roots.scala:23:40) : Shape  @23:40-23:66
+      Local x(Roots.scala:23:19) : <no type>  @synthetic
+  default getter 1
+    Int 4 : 4  @23:28-23:29
+  class $stored(Roots.scala:23:40): method $stored(Roots.scala:23:40).area (its body apart)
+def $stored(Roots.scala:23:40).area()  @Roots.scala:23:56
+  body
+    Local x(Roots.scala:23:19) : Int  @23:63-23:64
+def Main$$anon$o3up9m_971$o3up9m_1546(Roots.scala:23:40).area()  @Roots.scala:23:56
+  body
+    Local x(Roots.scala:30:104) : Int  @synthetic
+inline def Main.aliased(v)  @Roots.scala:24:14
+  body
+    Block : Int  @24:37-24:65
+      result
+        Field -> Box.value : Int  @24:62-24:63
+          Local v(Roots.scala:24:22) : <no type>  @synthetic
+  alias a(Roots.scala:24:46)
+    Field -> Box.value : <no type>  @synthetic
+      Local v(Roots.scala:24:22) : <no type>  @synthetic
+def Main.q(x$1)  @Roots.scala:25:7
+  body
+    Js "$quote" : Expr[Int]  @25:36-25:57
+      Int 0 : <no type>  @synthetic
+      CallMethod -> scala.quoted.Expr.apply : Expr[Int]  @25:46-25:53
+        receiver
+          Module scala.quoted.Expr : <no type>  @synthetic
+        Int 2 : 2  @25:51-25:52
+        New scala.quoted.ToExpr.IntToExpr : IntToExpr[Int]  @25:53-25:53
+        Local x$1(Roots.scala:25:15) : Quotes  @25:53-25:53
+def Main.typed(e, evidence$1, x$2)  @Roots.scala:26:7
+  body
+    Js "$quote" : Expr[List[A]]  @26:65-26:78
+      Int 1 : <no type>  @synthetic
+      Local e(Roots.scala:26:22) : Expr[A]  @26:74-26:75
+      Local evidence$1(Roots.scala:26:13) : Type[A]  @26:78-26:78
+def Main.matched(e, x$2)  @Roots.scala:27:7
+  body
+    Match : 1 | 0  @27:50-27:103
+      case u$0(Roots.scala:27:65)(scala.Some(x))
+        Int 1 : 1  @27:87-27:88
+      case _
+        Int 0 : 0  @27:100-27:101
+      scrutinee
+        Local e(Roots.scala:27:15) : Expr[Int]  @27:50-27:51
+def Main.matchedAt(e, evidence$1, x$2)  @Roots.scala:28:7
+  body
+    Match : 1 | 0  @28:59-28:104
+      case u$0(Roots.scala:28:74)(scala.Some(y))
+        Int 1 : 1  @28:88-28:89
+      case _
+        Int 0 : 0  @28:101-28:102
+      scrutinee
+        Local e(Roots.scala:28:26) : Expr[A]  @28:59-28:60
+def Main.old()  @Roots.scala:29:31
+  body
+    Int 1 : 1  @29:37-29:38
+def Main.main(args)  @Roots.scala:30:7
+  body
+    CallStatic -> scala.println : Unit  @30:41-30:138
+      Prim IntAdd : Int  @30:49-30:137
+        Prim IntAdd : Int  @30:49-30:115
+          Prim IntAdd : Int  @30:49-30:101
+            Prim IntAdd : Int  @30:49-30:91
+              Prim IntAdd : Int  @30:49-30:79
+                Prim IntAdd : Int  @30:49-30:67
+                  Static -> top : Int  @30:49-30:52
+                  Field -> T.seen : Int  @30:55-30:67
+                    New C : C  @30:55-30:62
+                Field -> U.c : Int  @30:70-30:79
+                  New W : W  @30:70-30:77
+              Field -> D.x : Int  @30:82-30:91
+                New D : D  @30:82-30:89
+                  Default D.<init> #0 : Int  @synthetic
+            Int 10 : 10  @30:94-30:101
+          CallMethod -> Shape.area : Int  @30:104-30:115
+            receiver
+              Block : Shape  @30:104-30:110
+                val x(Roots.scala:30:104)
+                  Default Main.made #0 : Int  @synthetic
+                    This : Main  @synthetic
+                result
+                  New Main$$anon$o3up9m_971$o3up9m_1546(Roots.scala:23:40) : Shape  @synthetic
+                    Local x(Roots.scala:30:104) : <no type>  @synthetic
+        Block : Int  @30:118-30:137
+          val v(Roots.scala:30:118)
+            New Box : Box  @30:126-30:136
+              Int 5 : 5  @30:134-30:135
+          result
+            Field -> Box.value : Int  @24:62-24:63
+              Local v(Roots.scala:30:118) : Box  @synthetic
+quote 0
+  body
+    Prim IntAdd : Int  @Roots.scala:25:39-25:55
+      Int 1 : 1  @Roots.scala:25:39-25:40
+      Local hole$0(Roots.scala:25:43) : Int  @Roots.scala:25:43-25:55
+  hole hole$0(Roots.scala:25:43)
+    CallMethod -> scala.quoted.Expr.apply : Expr[Int]  @Roots.scala:25:46-25:53
+      receiver
+        Module scala.quoted.Expr : <no type>  @synthetic
+      Int 2 : 2  @Roots.scala:25:51-25:52
+      New scala.quoted.ToExpr.IntToExpr : IntToExpr[Int]  @Roots.scala:25:53-25:53
+      Local x$1(Roots.scala:25:15) : Quotes  @Roots.scala:25:53-25:53
+  quotes
+    Local x$1(Roots.scala:25:15) : Quotes  @Roots.scala:25:57-25:57
+quote 1
+  body
+    CallMethod -> scala.List.apply : List[A]  @Roots.scala:26:68-26:76
+      receiver
+        Module scala.List : <no type>  @synthetic
+      SeqLit : Seq[A]  @synthetic
+        Local hole$0(Roots.scala:26:73) : A  @Roots.scala:26:73-26:75
+  hole hole$0(Roots.scala:26:73)
+    Local e(Roots.scala:26:22) : Expr[A]  @Roots.scala:26:74-26:75
+  type A
+    Local evidence$1(Roots.scala:26:13) : Type[A]  @Roots.scala:26:78-26:78
+  quotes
+    Local x$2(Roots.scala:26:40) : Quotes  @Roots.scala:26:78-26:78
+quote pattern 0
+  body
+    Prim IntAdd : Int  @Roots.scala:27:68-27:81
+      Local hole$0(Roots.scala:27:69) : Int  @Roots.scala:27:69-27:71
+      Int 1 : 1  @Roots.scala:27:80-27:81
+quote pattern 1
+  body
+    Local hole$0(Roots.scala:28:77) : A  @Roots.scala:28:77-28:79
+  type A
+    Local evidence$1(Roots.scala:28:17) : Type[A]  @Roots.scala:28:84-28:84
+// nodes 105; with no type 14; Block 3/0; CallMethod 4/0; CallStatic 6/0; Default 2/0; Field 7/1; Int 26/2; Js 2/0; Local 28/8; Match 2/0; Module 3/3; New 8/0; Prim 10/0; SeqLit 1/0; Static 1/0; This 2/0; holding an inference variable, instantiated/open 1/0 (SeqLit 1/0)
+=== Roots products nodes
+# unit Roots.scala, package <empty>
+# object Roots$package  @Roots.scala:8:5
+# val top
+1	0	Int	3	3	8:11-8:12
+# class T  @Roots.scala:10:7
+# field seen
+1	0	Prim	IntAdd	Int	10:34-10:39
+2	1	Field	-> T.t	Int	10:34-10:35
+3	2	This		T	synthetic
+4	1	Int	1	1	10:38-10:39
+# def side(n)  @Roots.scala:12:5
+# body
+1	0	Prim	IntMul	Int	12:25-12:30
+2	1	Local	n(Roots.scala:12:10)	Int	12:25-12:26
+3	1	Int	2	2	12:29-12:30
+# class C  @Roots.scala:13:7
+# parent prelude
+# val b$2(Roots.scala:13:17)
+1	0	CallStatic	-> side	Int	13:23-13:30
+2	1	Int	1	1	13:28-13:29
+# val a$1(Roots.scala:13:17)
+3	0	CallStatic	-> side	Int	13:36-13:43
+4	3	Int	2	2	13:41-13:42
+# parent argument
+5	0	Local	a$1(Roots.scala:13:17)	<no type>	synthetic
+# parent argument
+6	0	Local	b$2(Roots.scala:13:17)	<no type>	synthetic
+# parent T
+7	0	Int	4	4	13:52-13:53
+# class W  @Roots.scala:15:7
+# parent U
+# prelude
+# val d$2(Roots.scala:15:17)
+1	0	CallStatic	-> side	Int	15:23-15:30
+2	1	Int	3	3	15:28-15:29
+# val c$1(Roots.scala:15:17)
+3	0	CallStatic	-> side	Int	15:36-15:43
+4	3	Int	4	4	15:41-15:42
+5	0	Local	c$1(Roots.scala:15:17)	<no type>	synthetic
+6	0	Local	d$2(Roots.scala:15:17)	<no type>	synthetic
+# class D  @Roots.scala:16:7
+# constructor default 1
+1	0	Int	5	5	16:22-16:23
+# statement
+2	0	CallStatic	-> side	Int	16:27-16:34
+3	2	Local	D.x	Int	16:32-16:33
+# class K  @Roots.scala:18:8
+# field Limit
+1	0	Int	10	10	18:30-18:32
+# constant Limit
+2	0	Int	10	10	18:30-18:32
+# def Main.made(x)  @Roots.scala:23:14
+# default 1
+1	0	Int	4	4	23:28-23:29
+# inline def Main.made(x)  @Roots.scala:23:14
+# body
+1	0	New	$stored(Roots.scala:23:40)	Shape	23:40-23:66
+2	1	Local	x(Roots.scala:23:19)	<no type>	synthetic
+# default getter 1
+3	0	Int	4	4	23:28-23:29
+# class $stored(Roots.scala:23:40): method $stored(Roots.scala:23:40).area (its body apart)
+# def $stored(Roots.scala:23:40).area()  @Roots.scala:23:56
+# body
+1	0	Local	x(Roots.scala:23:19)	Int	23:63-23:64
+# def Main$$anon$o3up9m_971$o3up9m_1546(Roots.scala:23:40).area()  @Roots.scala:23:56
+# body
+1	0	Local	x(Roots.scala:30:104)	Int	synthetic
+# inline def Main.aliased(v)  @Roots.scala:24:14
+# body
+1	0	Block		Int	24:37-24:65
+2	1	Field	-> Box.value	Int	24:62-24:63
+3	2	Local	v(Roots.scala:24:22)	<no type>	synthetic
+# alias a(Roots.scala:24:46)
+4	0	Field	-> Box.value	<no type>	synthetic
+5	4	Local	v(Roots.scala:24:22)	<no type>	synthetic
+# def Main.q(x$1)  @Roots.scala:25:7
+# body
+1	0	Js	"$quote"	Expr[Int]	25:36-25:57
+2	1	Int	0	<no type>	synthetic
+3	1	CallMethod	-> scala.quoted.Expr.apply	Expr[Int]	25:46-25:53
+4	3	Module	scala.quoted.Expr	<no type>	synthetic
+5	3	Int	2	2	25:51-25:52
+6	3	New	scala.quoted.ToExpr.IntToExpr	IntToExpr[Int]	25:53-25:53
+7	3	Local	x$1(Roots.scala:25:15)	Quotes	25:53-25:53
+# def Main.typed(e, evidence$1, x$2)  @Roots.scala:26:7
+# body
+1	0	Js	"$quote"	Expr[List[A]]	26:65-26:78
+2	1	Int	1	<no type>	synthetic
+3	1	Local	e(Roots.scala:26:22)	Expr[A]	26:74-26:75
+4	1	Local	evidence$1(Roots.scala:26:13)	Type[A]	26:78-26:78
+# def Main.matched(e, x$2)  @Roots.scala:27:7
+# body
+1	0	Match		1 | 0	27:50-27:103
+# case u$0(Roots.scala:27:65)(scala.Some(x))
+2	1	Int	1	1	27:87-27:88
+# case _
+3	1	Int	0	0	27:100-27:101
+4	1	Local	e(Roots.scala:27:15)	Expr[Int]	27:50-27:51
+# def Main.matchedAt(e, evidence$1, x$2)  @Roots.scala:28:7
+# body
+1	0	Match		1 | 0	28:59-28:104
+# case u$0(Roots.scala:28:74)(scala.Some(y))
+2	1	Int	1	1	28:88-28:89
+# case _
+3	1	Int	0	0	28:101-28:102
+4	1	Local	e(Roots.scala:28:26)	Expr[A]	28:59-28:60
+# annotation  @Roots.scala:29:3
+# tree
+1	0	New	scala.deprecated	deprecated	29:3-29:26
+2	1	Str	"old"	"old"	29:15-29:20
+3	1	Str	"1"	"1"	29:22-29:25
+# def Main.old()  @Roots.scala:29:31
+# body
+1	0	Int	1	1	29:37-29:38
+# def Main.main(args)  @Roots.scala:30:7
+# body
+1	0	CallMethod	-> scala.Predef.println	Unit	30:41-30:138
+2	1	Module	scala.Predef	<no type>	synthetic
+3	1	Prim	IntAdd	Int	30:49-30:137
+4	3	Prim	IntAdd	Int	30:49-30:115
+5	4	Prim	IntAdd	Int	30:49-30:101
+6	5	Prim	IntAdd	Int	30:49-30:91
+7	6	Prim	IntAdd	Int	30:49-30:79
+8	7	Prim	IntAdd	Int	30:49-30:67
+9	8	Static	-> top	Int	30:49-30:52
+10	8	Field	-> T.seen	Int	30:55-30:67
+11	10	New	C	C	30:55-30:62
+12	7	Field	-> U.c	Int	30:70-30:79
+13	12	New	W	W	30:70-30:77
+14	6	Field	-> D.x	Int	30:82-30:91
+15	14	New	D	D	30:82-30:89
+16	15	Default	D.<init> #0	Int	synthetic
+17	5	Int	10	10	30:94-30:101
+18	4	CallMethod	-> Shape.area	Int	30:104-30:115
+19	18	Block		Shape	30:104-30:110
+# val x(Roots.scala:30:104)
+20	19	Default	Main.made #0	Int	synthetic
+21	20	This		Main	synthetic
+22	19	New	Main$$anon$o3up9m_971$o3up9m_1546(Roots.scala:23:40)	Shape	synthetic
+23	22	Local	x(Roots.scala:30:104)	<no type>	synthetic
+24	3	Block		Int	30:118-30:137
+# val v(Roots.scala:30:118)
+25	24	New	Box	Box	30:126-30:136
+26	25	Int	5	5	30:134-30:135
+27	24	Field	-> Box.value	Int	24:62-24:63
+28	27	Local	v(Roots.scala:30:118)	Box	synthetic
+# quote 0
+# body
+1	0	Prim	IntAdd	Int	Roots.scala:25:39-25:55
+2	1	Int	1	1	Roots.scala:25:39-25:40
+3	1	Local	hole$0(Roots.scala:25:43)	Int	Roots.scala:25:43-25:55
+# hole hole$0(Roots.scala:25:43)
+4	0	CallMethod	-> scala.quoted.Expr.apply	Expr[Int]	Roots.scala:25:46-25:53
+5	4	Module	scala.quoted.Expr	<no type>	synthetic
+6	4	Int	2	2	Roots.scala:25:51-25:52
+7	4	New	scala.quoted.ToExpr.IntToExpr	IntToExpr[Int]	Roots.scala:25:53-25:53
+8	4	Local	x$1(Roots.scala:25:15)	Quotes	Roots.scala:25:53-25:53
+# quotes
+9	0	Local	x$1(Roots.scala:25:15)	Quotes	Roots.scala:25:57-25:57
+# quote 1
+# body
+1	0	CallMethod	-> scala.collection.IterableFactory.apply	List[A]	Roots.scala:26:68-26:76
+2	1	Module	scala.collection.immutable.List	<no type>	synthetic
+3	1	SeqLit		Seq[A]	synthetic
+4	3	Local	hole$0(Roots.scala:26:73)	A	Roots.scala:26:73-26:75
+# hole hole$0(Roots.scala:26:73)
+5	0	Local	e(Roots.scala:26:22)	Expr[A]	Roots.scala:26:74-26:75
+# type A
+6	0	Local	evidence$1(Roots.scala:26:13)	Type[A]	Roots.scala:26:78-26:78
+# quotes
+7	0	Local	x$2(Roots.scala:26:40)	Quotes	Roots.scala:26:78-26:78
+# quote pattern 0
+# body
+1	0	Prim	IntAdd	Int	Roots.scala:27:68-27:81
+2	1	Local	hole$0(Roots.scala:27:69)	Int	Roots.scala:27:69-27:71
+3	1	Int	1	1	Roots.scala:27:80-27:81
+# quotes
+4	0	Local	x$2(Roots.scala:27:35)	Quotes	Roots.scala:27:83-27:83
+# quote pattern 1
+# body
+1	0	Local	hole$0(Roots.scala:28:77)	A	Roots.scala:28:77-28:79
+# type A
+2	0	Local	evidence$1(Roots.scala:28:17)	Type[A]	Roots.scala:28:84-28:84
+# quotes
+3	0	Local	x$2(Roots.scala:28:44)	Quotes	Roots.scala:28:84-28:84
+// nodes 111; with no type 15; Block 3/0; CallMethod 5/0; CallStatic 5/0; Default 2/0; Field 7/1; Int 26/2; Js 2/0; Local 30/8; Match 2/0; Module 4/4; New 9/0; Prim 10/0; SeqLit 1/0; Static 1/0; Str 2/0; This 2/0; holding an inference variable, instantiated/open 1/0 (SeqLit 1/0)
+=== Roots products tree
+unit Roots.scala, package <empty>
+object Roots$package  @Roots.scala:8:5
+  val top
+    Int 3 : 3  @8:11-8:12
+class T  @Roots.scala:10:7
+  field seen
+    Prim IntAdd : Int  @10:34-10:39
+      Field -> T.t : Int  @10:34-10:35
+        This : T  @synthetic
+      Int 1 : 1  @10:38-10:39
+def side(n)  @Roots.scala:12:5
+  body
+    Prim IntMul : Int  @12:25-12:30
+      Local n(Roots.scala:12:10) : Int  @12:25-12:26
+      Int 2 : 2  @12:29-12:30
+class C  @Roots.scala:13:7
+  parent prelude
+    val b$2(Roots.scala:13:17)
+      CallStatic -> side : Int  @13:23-13:30
+        Int 1 : 1  @13:28-13:29
+    val a$1(Roots.scala:13:17)
+      CallStatic -> side : Int  @13:36-13:43
+        Int 2 : 2  @13:41-13:42
+  parent argument
+    Local a$1(Roots.scala:13:17) : <no type>  @synthetic
+  parent argument
+    Local b$2(Roots.scala:13:17) : <no type>  @synthetic
+  parent T
+    Int 4 : 4  @13:52-13:53
+class W  @Roots.scala:15:7
+  parent U
+    prelude
+      val d$2(Roots.scala:15:17)
+        CallStatic -> side : Int  @15:23-15:30
+          Int 3 : 3  @15:28-15:29
+      val c$1(Roots.scala:15:17)
+        CallStatic -> side : Int  @15:36-15:43
+          Int 4 : 4  @15:41-15:42
+    Local c$1(Roots.scala:15:17) : <no type>  @synthetic
+    Local d$2(Roots.scala:15:17) : <no type>  @synthetic
+class D  @Roots.scala:16:7
+  constructor default 1
+    Int 5 : 5  @16:22-16:23
+  statement
+    CallStatic -> side : Int  @16:27-16:34
+      Local D.x : Int  @16:32-16:33
+class K  @Roots.scala:18:8
+  field Limit
+    Int 10 : 10  @18:30-18:32
+  constant Limit
+    Int 10 : 10  @18:30-18:32
+def Main.made(x)  @Roots.scala:23:14
+  default 1
+    Int 4 : 4  @23:28-23:29
+inline def Main.made(x)  @Roots.scala:23:14
+  body
+    New $stored(Roots.scala:23:40) : Shape  @23:40-23:66
+      Local x(Roots.scala:23:19) : <no type>  @synthetic
+  default getter 1
+    Int 4 : 4  @23:28-23:29
+  class $stored(Roots.scala:23:40): method $stored(Roots.scala:23:40).area (its body apart)
+def $stored(Roots.scala:23:40).area()  @Roots.scala:23:56
+  body
+    Local x(Roots.scala:23:19) : Int  @23:63-23:64
+def Main$$anon$o3up9m_971$o3up9m_1546(Roots.scala:23:40).area()  @Roots.scala:23:56
+  body
+    Local x(Roots.scala:30:104) : Int  @synthetic
+inline def Main.aliased(v)  @Roots.scala:24:14
+  body
+    Block : Int  @24:37-24:65
+      result
+        Field -> Box.value : Int  @24:62-24:63
+          Local v(Roots.scala:24:22) : <no type>  @synthetic
+  alias a(Roots.scala:24:46)
+    Field -> Box.value : <no type>  @synthetic
+      Local v(Roots.scala:24:22) : <no type>  @synthetic
+def Main.q(x$1)  @Roots.scala:25:7
+  body
+    Js "$quote" : Expr[Int]  @25:36-25:57
+      Int 0 : <no type>  @synthetic
+      CallMethod -> scala.quoted.Expr.apply : Expr[Int]  @25:46-25:53
+        receiver
+          Module scala.quoted.Expr : <no type>  @synthetic
+        Int 2 : 2  @25:51-25:52
+        New scala.quoted.ToExpr.IntToExpr : IntToExpr[Int]  @25:53-25:53
+        Local x$1(Roots.scala:25:15) : Quotes  @25:53-25:53
+def Main.typed(e, evidence$1, x$2)  @Roots.scala:26:7
+  body
+    Js "$quote" : Expr[List[A]]  @26:65-26:78
+      Int 1 : <no type>  @synthetic
+      Local e(Roots.scala:26:22) : Expr[A]  @26:74-26:75
+      Local evidence$1(Roots.scala:26:13) : Type[A]  @26:78-26:78
+def Main.matched(e, x$2)  @Roots.scala:27:7
+  body
+    Match : 1 | 0  @27:50-27:103
+      case u$0(Roots.scala:27:65)(scala.Some(x))
+        Int 1 : 1  @27:87-27:88
+      case _
+        Int 0 : 0  @27:100-27:101
+      scrutinee
+        Local e(Roots.scala:27:15) : Expr[Int]  @27:50-27:51
+def Main.matchedAt(e, evidence$1, x$2)  @Roots.scala:28:7
+  body
+    Match : 1 | 0  @28:59-28:104
+      case u$0(Roots.scala:28:74)(scala.Some(y))
+        Int 1 : 1  @28:88-28:89
+      case _
+        Int 0 : 0  @28:101-28:102
+      scrutinee
+        Local e(Roots.scala:28:26) : Expr[A]  @28:59-28:60
+annotation  @Roots.scala:29:3
+  tree
+    New scala.deprecated : deprecated  @29:3-29:26
+      Str "old" : "old"  @29:15-29:20
+      Str "1" : "1"  @29:22-29:25
+def Main.old()  @Roots.scala:29:31
+  body
+    Int 1 : 1  @29:37-29:38
+def Main.main(args)  @Roots.scala:30:7
+  body
+    CallMethod -> scala.Predef.println : Unit  @30:41-30:138
+      receiver
+        Module scala.Predef : <no type>  @synthetic
+      Prim IntAdd : Int  @30:49-30:137
+        Prim IntAdd : Int  @30:49-30:115
+          Prim IntAdd : Int  @30:49-30:101
+            Prim IntAdd : Int  @30:49-30:91
+              Prim IntAdd : Int  @30:49-30:79
+                Prim IntAdd : Int  @30:49-30:67
+                  Static -> top : Int  @30:49-30:52
+                  Field -> T.seen : Int  @30:55-30:67
+                    New C : C  @30:55-30:62
+                Field -> U.c : Int  @30:70-30:79
+                  New W : W  @30:70-30:77
+              Field -> D.x : Int  @30:82-30:91
+                New D : D  @30:82-30:89
+                  Default D.<init> #0 : Int  @synthetic
+            Int 10 : 10  @30:94-30:101
+          CallMethod -> Shape.area : Int  @30:104-30:115
+            receiver
+              Block : Shape  @30:104-30:110
+                val x(Roots.scala:30:104)
+                  Default Main.made #0 : Int  @synthetic
+                    This : Main  @synthetic
+                result
+                  New Main$$anon$o3up9m_971$o3up9m_1546(Roots.scala:23:40) : Shape  @synthetic
+                    Local x(Roots.scala:30:104) : <no type>  @synthetic
+        Block : Int  @30:118-30:137
+          val v(Roots.scala:30:118)
+            New Box : Box  @30:126-30:136
+              Int 5 : 5  @30:134-30:135
+          result
+            Field -> Box.value : Int  @24:62-24:63
+              Local v(Roots.scala:30:118) : Box  @synthetic
+quote 0
+  body
+    Prim IntAdd : Int  @Roots.scala:25:39-25:55
+      Int 1 : 1  @Roots.scala:25:39-25:40
+      Local hole$0(Roots.scala:25:43) : Int  @Roots.scala:25:43-25:55
+  hole hole$0(Roots.scala:25:43)
+    CallMethod -> scala.quoted.Expr.apply : Expr[Int]  @Roots.scala:25:46-25:53
+      receiver
+        Module scala.quoted.Expr : <no type>  @synthetic
+      Int 2 : 2  @Roots.scala:25:51-25:52
+      New scala.quoted.ToExpr.IntToExpr : IntToExpr[Int]  @Roots.scala:25:53-25:53
+      Local x$1(Roots.scala:25:15) : Quotes  @Roots.scala:25:53-25:53
+  quotes
+    Local x$1(Roots.scala:25:15) : Quotes  @Roots.scala:25:57-25:57
+quote 1
+  body
+    CallMethod -> scala.collection.IterableFactory.apply : List[A]  @Roots.scala:26:68-26:76
+      receiver
+        Module scala.collection.immutable.List : <no type>  @synthetic
+      SeqLit : Seq[A]  @synthetic
+        Local hole$0(Roots.scala:26:73) : A  @Roots.scala:26:73-26:75
+  hole hole$0(Roots.scala:26:73)
+    Local e(Roots.scala:26:22) : Expr[A]  @Roots.scala:26:74-26:75
+  type A
+    Local evidence$1(Roots.scala:26:13) : Type[A]  @Roots.scala:26:78-26:78
+  quotes
+    Local x$2(Roots.scala:26:40) : Quotes  @Roots.scala:26:78-26:78
+quote pattern 0
+  body
+    Prim IntAdd : Int  @Roots.scala:27:68-27:81
+      Local hole$0(Roots.scala:27:69) : Int  @Roots.scala:27:69-27:71
+      Int 1 : 1  @Roots.scala:27:80-27:81
+  quotes
+    Local x$2(Roots.scala:27:35) : Quotes  @Roots.scala:27:83-27:83
+quote pattern 1
+  body
+    Local hole$0(Roots.scala:28:77) : A  @Roots.scala:28:77-28:79
+  type A
+    Local evidence$1(Roots.scala:28:17) : Type[A]  @Roots.scala:28:84-28:84
+  quotes
+    Local x$2(Roots.scala:28:44) : Quotes  @Roots.scala:28:84-28:84
+// nodes 111; with no type 15; Block 3/0; CallMethod 5/0; CallStatic 5/0; Default 2/0; Field 7/1; Int 26/2; Js 2/0; Local 30/8; Match 2/0; Module 4/4; New 9/0; Prim 10/0; SeqLit 1/0; Static 1/0; Str 2/0; This 2/0; holding an inference variable, instantiated/open 1/0 (SeqLit 1/0)
+=== S check tree
+unit S.scala, package <empty>
+def S.m(x)  @S.scala:2:16
+  body
+    ToStr Call(Str) : <no type>  @synthetic
+      Local x(S.scala:2:18) : <no type>  @synthetic
+// nodes 2; with no type 2; Local 1/1; ToStr 1/1; holding an inference variable, instantiated/open 0/0
+=== S products nodes
+# unit S.scala, package <empty>
+# def S.m(x)  @S.scala:2:16
+# body
+1	0	ToStr	Call(Str)	String	2:39-2:49
+2	1	Local	x(S.scala:2:18)	String	2:39-2:40
+// nodes 2; with no type 0; Local 1/0; ToStr 1/0; holding an inference variable, instantiated/open 0/0
+=== S products tree
+unit S.scala, package <empty>
+def S.m(x)  @S.scala:2:16
+  body
+    ToStr Call(Str) : String  @2:39-2:49
+      Local x(S.scala:2:18) : String  @2:39-2:40
+// nodes 2; with no type 0; Local 1/0; ToStr 1/0; holding an inference variable, instantiated/open 0/0
+=== Stdout products tree
+exit 0
+the same as U's dump to a file: yes
+=== TopValOne check tree
+unit TopValOne.scala, package <empty>
+object TopValOne$package  @TopValOne.scala:2:5
+  val top
+    Int 1 : <no type>  @synthetic
+def Main.main(args)  @TopValOne.scala:3:19
+  body
+    CallStatic -> scala.println : <no type>  @synthetic
+      Static -> top : <no type>  @synthetic
+// nodes 3; with no type 3; CallStatic 1/1; Int 1/1; Static 1/1; holding an inference variable, instantiated/open 0/0
+=== TopValOne interp tree
+unit TopValOne.scala, package <empty>
+object TopValOne$package  @TopValOne.scala:2:5
+  val top
+    Int 1 : 1  @2:11-2:12
+def Main.main(args)  @TopValOne.scala:3:19
+  body
+    CallStatic -> scala.println : Unit  @3:53-3:65
+      Static -> top : Int  @3:61-3:64
+// nodes 3; with no type 0; CallStatic 1/0; Int 1/0; Static 1/0; holding an inference variable, instantiated/open 0/0
+=== TopValOne js tree
+unit TopValOne.scala, package <empty>
+object TopValOne$package  @TopValOne.scala:2:5
+  val top
+    Int 1 : <no type>  @synthetic
+def Main.main(args)  @TopValOne.scala:3:19
+  body
+    CallStatic -> scala.println : <no type>  @synthetic
+      Static -> top : <no type>  @synthetic
+// nodes 3; with no type 3; CallStatic 1/1; Int 1/1; Static 1/1; holding an inference variable, instantiated/open 0/0
+=== TopValOne js-products tree
+unit TopValOne.scala, package <empty>
+object TopValOne$package  @TopValOne.scala:2:5
+  val top
+    Int 1 : 1  @2:11-2:12
+def Main.main(args)  @TopValOne.scala:3:19
+  body
+    CallStatic -> scala.println : Unit  @3:53-3:65
+      Static -> top : Int  @3:61-3:64
+// nodes 3; with no type 0; CallStatic 1/0; Int 1/0; Static 1/0; holding an inference variable, instantiated/open 0/0
+=== TopValOne products nodes
+# unit TopValOne.scala, package <empty>
+# object TopValOne$package  @TopValOne.scala:2:5
+# val top
+1	0	Int	1	1	2:11-2:12
+# def Main.main(args)  @TopValOne.scala:3:19
+# body
+1	0	CallMethod	-> scala.Predef.println	Unit	3:53-3:65
+2	1	Module	scala.Predef	<no type>	synthetic
+3	1	Static	-> top	Int	3:61-3:64
+// nodes 4; with no type 1; CallMethod 1/0; Int 1/0; Module 1/1; Static 1/0; holding an inference variable, instantiated/open 0/0
+=== TopValOne products tree
+unit TopValOne.scala, package <empty>
+object TopValOne$package  @TopValOne.scala:2:5
+  val top
+    Int 1 : 1  @2:11-2:12
+def Main.main(args)  @TopValOne.scala:3:19
+  body
+    CallMethod -> scala.Predef.println : Unit  @3:53-3:65
+      receiver
+        Module scala.Predef : <no type>  @synthetic
+      Static -> top : Int  @3:61-3:64
+// nodes 4; with no type 1; CallMethod 1/0; Int 1/0; Module 1/1; Static 1/0; holding an inference variable, instantiated/open 0/0
+=== TopValTwo check tree
+unit TopValTwo.scala, package <empty>
+object TopValTwo$package  @TopValTwo.scala:2:5
+  val top
+    Int 2 : <no type>  @synthetic
+def Main.main(args)  @TopValTwo.scala:3:19
+  body
+    CallStatic -> scala.println : <no type>  @synthetic
+      Static -> top : <no type>  @synthetic
+// nodes 3; with no type 3; CallStatic 1/1; Int 1/1; Static 1/1; holding an inference variable, instantiated/open 0/0
+=== TopValTwo interp tree
+unit TopValTwo.scala, package <empty>
+object TopValTwo$package  @TopValTwo.scala:2:5
+  val top
+    Int 2 : 2  @2:11-2:12
+def Main.main(args)  @TopValTwo.scala:3:19
+  body
+    CallStatic -> scala.println : Unit  @3:53-3:65
+      Static -> top : Int  @3:61-3:64
+// nodes 3; with no type 0; CallStatic 1/0; Int 1/0; Static 1/0; holding an inference variable, instantiated/open 0/0
+=== TopValTwo js tree
+unit TopValTwo.scala, package <empty>
+object TopValTwo$package  @TopValTwo.scala:2:5
+  val top
+    Int 2 : <no type>  @synthetic
+def Main.main(args)  @TopValTwo.scala:3:19
+  body
+    CallStatic -> scala.println : <no type>  @synthetic
+      Static -> top : <no type>  @synthetic
+// nodes 3; with no type 3; CallStatic 1/1; Int 1/1; Static 1/1; holding an inference variable, instantiated/open 0/0
+=== TopValTwo js-products tree
+unit TopValTwo.scala, package <empty>
+object TopValTwo$package  @TopValTwo.scala:2:5
+  val top
+    Int 2 : 2  @2:11-2:12
+def Main.main(args)  @TopValTwo.scala:3:19
+  body
+    CallStatic -> scala.println : Unit  @3:53-3:65
+      Static -> top : Int  @3:61-3:64
+// nodes 3; with no type 0; CallStatic 1/0; Int 1/0; Static 1/0; holding an inference variable, instantiated/open 0/0
+=== TopValTwo products nodes
+# unit TopValTwo.scala, package <empty>
+# object TopValTwo$package  @TopValTwo.scala:2:5
+# val top
+1	0	Int	2	2	2:11-2:12
+# def Main.main(args)  @TopValTwo.scala:3:19
+# body
+1	0	CallMethod	-> scala.Predef.println	Unit	3:53-3:65
+2	1	Module	scala.Predef	<no type>	synthetic
+3	1	Static	-> top	Int	3:61-3:64
+// nodes 4; with no type 1; CallMethod 1/0; Int 1/0; Module 1/1; Static 1/0; holding an inference variable, instantiated/open 0/0
+=== TopValTwo products tree
+unit TopValTwo.scala, package <empty>
+object TopValTwo$package  @TopValTwo.scala:2:5
+  val top
+    Int 2 : 2  @2:11-2:12
+def Main.main(args)  @TopValTwo.scala:3:19
+  body
+    CallMethod -> scala.Predef.println : Unit  @3:53-3:65
+      receiver
+        Module scala.Predef : <no type>  @synthetic
+      Static -> top : Int  @3:61-3:64
+// nodes 4; with no type 1; CallMethod 1/0; Int 1/0; Module 1/1; Static 1/0; holding an inference variable, instantiated/open 0/0
+=== TwoModules products nodes
+# unit Client.scala, package <empty>
+# def Client.m(x)  @Client.scala:3:7
+# body
+1	0	Block		Int	3:24-3:34
+# val r(elsewhere)
+2	1	Local	x(Client.scala:3:9)	Int	3:32-3:33
+3	1	Local	r(elsewhere)	Int	elsewhere
+// nodes 3; with no type 0; Block 1/0; Local 2/0; holding an inference variable, instantiated/open 0/0
+=== TwoModules products tree
+unit Client.scala, package <empty>
+def Client.m(x)  @Client.scala:3:7
+  body
+    Block : Int  @3:24-3:34
+      val r(elsewhere)
+        Local x(Client.scala:3:9) : Int  @3:32-3:33
+      result
+        Local r(elsewhere) : Int  @elsewhere
+// nodes 3; with no type 0; Block 1/0; Local 2/0; holding an inference variable, instantiated/open 0/0
+=== TypeError products tree
+exit 1
+dump written: no
+diagnostics and exit as without the option: yes
+TypeError.scala:3:18: error: Found:    "one"
+Required: Int
+    def m(): Int = "one"
+                   ^^^^^
+1 error found
+=== U check tree
+unit U.scala, package <empty>
+def U.m(x)  @U.scala:2:16
+  body
+    Local x(U.scala:2:18) : <no type>  @synthetic
+// nodes 1; with no type 1; Local 1/1; holding an inference variable, instantiated/open 0/0
+=== U products nodes
+# unit U.scala, package <empty>
+# def U.m(x)  @U.scala:2:16
+# body
+1	0	Local	x(U.scala:2:18)	Int	2:34-2:35
+// nodes 1; with no type 0; Local 1/0; holding an inference variable, instantiated/open 0/0
+=== U products tree
+unit U.scala, package <empty>
+def U.m(x)  @U.scala:2:16
+  body
+    Local x(U.scala:2:18) : Int  @2:34-2:35
+// nodes 1; with no type 0; Local 1/0; holding an inference variable, instantiated/open 0/0
+=== Vars products nodes
+# unit Vars.scala, package <empty>
+# def Vars.m(x)  @Vars.scala:3:7
+# body
+1	0	CallMethod	-> scala.collection.IterableFactory.apply	List[Int]	3:30-3:40
+2	1	Module	scala.collection.immutable.List	<no type>	synthetic
+3	1	SeqLit		Seq[Int]	synthetic
+4	3	Local	x(Vars.scala:3:9)	Int	3:35-3:36
+5	3	Int	2	2	3:38-3:39
+// nodes 5; with no type 1; CallMethod 1/0; Int 1/0; Local 1/0; Module 1/1; SeqLit 1/0; holding an inference variable, instantiated/open 1/0 (SeqLit 1/0)
+=== Vars products tree
+unit Vars.scala, package <empty>
+def Vars.m(x)  @Vars.scala:3:7
+  body
+    CallMethod -> scala.collection.IterableFactory.apply : List[Int]  @3:30-3:40
+      receiver
+        Module scala.collection.immutable.List : <no type>  @synthetic
+      SeqLit : Seq[Int]  @synthetic
+        Local x(Vars.scala:3:9) : Int  @3:35-3:36
+        Int 2 : 2  @3:38-3:39
+// nodes 5; with no type 1; CallMethod 1/0; Int 1/0; Local 1/0; Module 1/1; SeqLit 1/0; holding an inference variable, instantiated/open 1/0 (SeqLit 1/0)
+=== refused-classfile - -
+exit 2
+--typed-tree belongs to `teq compiler build`, `teq compiler check` and `teq interp`
+then the usage of `teq classfile`
+dump written: no
+=== refused-dump-defs - -
+exit 2
+--typed-tree belongs to `teq compiler build`, `teq compiler check` and `teq interp`, without --dump-defs
+then the usage of `teq compiler`
+dump written: no
+=== refused-fix - -
+exit 2
+teq compiler fix: --typed-tree belongs to `teq compiler build`, `teq compiler check` and `teq interp`
+then the usage of `teq compiler fix`
+dump written: no
+=== refused-format-alone - -
+exit 2
+then the usage of `teq compiler`
+dump written: no
+=== refused-lsp - -
+exit 2
+--typed-tree belongs to `teq compiler build`, `teq compiler check` and `teq interp`
+then the usage of `teq lsp`
+dump written: no
+=== refused-malformed - -
+exit 2
+then the usage of `teq compiler`
+dump written: no
+=== refused-nir - -
+exit 2
+--typed-tree belongs to `teq compiler build`, `teq compiler check` and `teq interp`
+then the usage of `teq nir`
+dump written: no
+=== refused-products-alone - -
+exit 2
+--typed-tree belongs to `teq compiler build`, `teq compiler check` and `teq interp`, with sources to type
+then the usage of `teq compiler`
+dump written: no
+=== refused-tasty - -
+exit 2
+--typed-tree belongs to `teq compiler build`, `teq compiler check` and `teq interp`
+then the usage of `teq tasty`
+dump written: no
+=== refused-watch - -
+exit 2
+--typed-tree belongs to `teq compiler build`, `teq compiler check` and `teq interp`
+then the usage of `teq compiler`
+dump written: no

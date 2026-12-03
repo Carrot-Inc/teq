@@ -118,7 +118,10 @@ fn link(args: &[String], lowers: bool) -> ! {
             Some(("--lib-dir", dir)) if !lowers => lib_dirs.push(PathBuf::from(dir)),
             Some(("--threads", "true")) => threads = Some(true),
             Some(("--threads", "false")) => threads = Some(false),
-            _ if arg.starts_with("--") => usage(),
+            _ if arg.starts_with("--") => {
+                crate::typer::dump::tell_refusal([arg.as_str()]);
+                usage()
+            }
             _ => plain.push(arg.as_str()),
         }
     }
@@ -255,7 +258,11 @@ pub fn run(args: &[String]) -> ! {
     let (input, filter) = match rest {
         [input] if !input.starts_with("--") => (input, None),
         [input, filter] if !input.starts_with("--") && !filter.starts_with("--") => (input, Some(filter.as_str())),
-        _ => usage(),
+        _ => {
+            // A reader of NIR types nothing: the typed tree's dump (`compile`) is refused by name.
+            crate::typer::dump::tell_refusal(rest.iter().map(String::as_str));
+            usage()
+        }
     };
     let items = items(input, filter).unwrap_or_else(|e| fail(e));
     if items.is_empty() {

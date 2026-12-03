@@ -1,0 +1,131 @@
+# Where the typed tree's dump prints each field of the program that holds an expression and that a consumer reads
+# (tests/typed-tree/roots.py lists them from the source and holds every one to a line here): <Struct::field> or
+# <Struct::*> (every field of a struct), a tab, the verdict, a tab, what. The verdicts: `root`, a root of the dump's
+# root list (`Worker::dump_roots`), its labels in backquotes before the first `;` (each label starts a line of a record,
+# which the suite requires of some record) and then where it is printed; `part`, printed as a part of a node or a
+# root, which the line names; `unreached`, expressions the program holds and a consumer writes that no root of the dump
+# reaches: the dump prints less than the program holds there; `record`, a record the program holds on nodes the dump
+# prints (which nodes, their kept types, a note), which the dump does not print; `not held`, no record of the program
+# when the dump runs (a typing step's state, a value a reader computes, a table emptied before the dump), the place
+# that shows it named.
+#
+# The roots.
+Program::funs	root	`def <member>(<params>)`; every function of the program's files, a local function's as its own
+TFun::body	root	`body`; under `def`
+TFun::defaults	root	`default <k>`; under `def`
+Program::classes	root	`class <class>`; every class of the program's files, a local class's as one class of its own, by its definition's place
+TClass::parent_prelude	root	`parent prelude`; under `class`: the statements that run before the parent's arguments
+TClass::parent_args	root	`parent argument`; under `class`
+JavaEnumCompletion::args	root	`Java enum argument`; under `class`: the arguments a Java-style enum's constructor adds to the written ones
+TClass::ctor_defaults	root	`constructor default <k>`; under `class`
+TClass::init	root	`field <name>`, `statement`, `parent <trait>`; under `class`, its initialisers in their order (a field's, a statement, an ancestor trait's call)
+ParentCall::prelude	root	`prelude`; under `parent <trait>`
+ParentCall::args	root	`parent <trait>`; its arguments under it
+TClassLists::constants	root	`constant <name>`; under `class`: a constant val's literal, which a getter answers
+Program::top_vals	root	`object <module>$package`, `val <name>`; the top-level vals under the module of their file and package (`given`, `var` for those kinds)
+Worker::inline_definitions	root	`inline def <member>(<params>)`; an inline method's definition, typed once at its definition
+InlineDefinition::body	root	`body`; under `inline def`
+InlineDefinition::defaults	root	`default <k>`; under `inline def`: the definition check's typing of a default
+Worker::val_init	root	`default getter <k>`; under `inline def` (through `Worker::getters`): an inline method's default getter's own tree, which no function record holds; every other initialiser it holds is a node of another root (a top-level val's, a field's, a default getter's its method's record holds), and the dump fails (`LOST`) where one is not
+StoredAlias::tree	root	`alias <local>`; under `inline def`: the selection a name its blocks bind to a value's member stands for
+InlineDefinition::classes	root	`class <class>: method <member> (<held>)`; under `inline def`: each class the body makes, its methods named (printed as functions, or `no body`) and its roots as a class's after `class <class>: `
+Program::quotes	root	`quote <n>`; after the units, by its number (the template's `Int`): no file holds a quote
+TQuote::body	root	`body`; under `quote <n>`
+TQuote::holes	root	`hole <local>`; under `quote <n>`: the expression that fills a splice's hole (also an argument of the template's call)
+TQuote::types	root	`type <param>`; under `quote <n>`: the `Type` value of a type parameter (also an argument of the template's call)
+TQuote::quotes	root	`quotes`; under `quote <n>`: the `Quotes` the given search found, which the pickle applies the quote to
+Program::quote_pats	root	`quote pattern <n>`; after the quotes, by its number
+TQuotePat::body	root	`body`; under `quote pattern <n>`
+TQuotePat::types	root	`type <param>`; under `quote pattern <n>`
+TQuotePat::quotes	root	`quotes`; under `quote pattern <n>`
+Capture::annotations	root	`annotation`, `tree`; at its `new`, in a build that captures: an annotation's tree as typed
+#
+# Printed as parts of a node.
+TTry::body	part	the `Try` node's `try`
+TTry::finalizer	part	the `Try` node's `finally`
+TTry::cases	part	the `Try` node's `catch` cases, one walk with a match's (`dump_cases`)
+TCase::guard	part	a case's `guard`, of a match and of a catch alike (`dump_cases`)
+TCase::body	part	a case's body (`dump_cases`)
+Program::expr_lists	part	the nodes' lists of children, printed with each node (`expr_list`)
+#
+# Unreached: expressions the program holds and a consumer writes, which no root of the dump reaches.
+Capture::receivers	unreached	the receiver a node reached its member through and leaves out (a `Quotes`, a `q.reflect`), which scalac's pickle selects through (tir/capture.rs)
+Capture::evidence	unreached	the evidence a call of a `@jvmEvidence` member passes where its signature leaves it out, which scalac's pickle passes (tir/capture.rs)
+Capture::inline_calls	unreached	the inline calls an expansion stands for, their receivers and arguments (`InlineCall`), which the pickle writes as the `Inlined` call (tir/capture.rs)
+Capture::builtin_calls	unreached	a call the typer replaced by what it computes, its receiver and arguments (`BuiltinCall`), which the pickle writes (tir/capture.rs)
+InlineCall::*	unreached	an inline call's receiver and arguments, `Capture::inline_calls`'s records
+BuiltinCall::*	unreached	a replaced call's receiver and arguments, `Capture::builtin_calls`'s records
+Published::receivers	unreached	a quote body's records published for the other workers and kept after the merge (`Capture::records_of` reads them): as `Capture::receivers`
+Published::evidence	unreached	as `Capture::evidence`, of a quote body's records published (`Capture::records_of`)
+Published::inline_calls	unreached	as `Capture::inline_calls`, of a quote body's records published (`Capture::records_of`)
+Published::builtin_calls	unreached	as `Capture::builtin_calls`, of a quote body's records published (`Capture::records_of`)
+Worker::folded_paths	unreached	a node's folded path, which the pickle writes in the node's place (tasty/write/pickle/term.rs)
+Program::expansions	unreached	an inline expansion's record on the node it gave: its callee and the call it replaced (`Expansion::replaced`), which the JavaScript output and the JVM back end read
+Expansion::replaced	unreached	the call an expansion stands for, its own typed arguments and receiver, which the JVM back end reads
+#
+# Records on the nodes the dump prints, which it does not print.
+InlineDefinition::reducible	record	the nodes of the body an expansion reduces (`inline if`, `inline match`)
+InlineDefinition::deferred	record	the call nodes of the body an expansion makes
+InlineDefinition::type_args	record	the type arguments of the body's calls, which the nodes leave out
+InlineDefinition::type_trees	record	the body's other type trees, which the nodes leave out
+InlineDefinition::splices	record	the body's top-level `Splice` nodes
+InlineDefinition::leaves	record	the nodes of the body an expansion takes from its call site
+InlineDefinition::widened	record	the body's nodes typed at a type that is no literal type, which an expansion's copies keep marked
+InlineDefinition::opaque	record	the body's plain inline calls `Program::opaque_bits` marks
+InlineDefinition::spread	record	the body's arrays spread into a varargs
+InlineDefinition::ascribed	record	the body's ascriptions `Program::ascribed_bits` marks
+InlineDefinition::removed	record	the body's statements `Program::removed_bits` marks
+InlineDefinition::written_this	record	the body's nodes the inline `this` decision has a note for, with the note
+InlineDefinition::tuple_index	record	the body's checks of a tuple's index `Program::tuple_index_bits` marks
+InlineDefinition::erased	record	the body's calls of `erasedValue`
+InlineDefinition::node_types	record	the static type of every node of the body and of its defaults, the record's own in every build (a check that records no type keeps them aside for it): the dump prints each node's `type_of`, `<no type>` in a check
+InlineDefinition::blocks	record	which classes a block of the body declares (the classes are printed, `class <class>: ...`)
+InlineDefinition::written_type_args	record	the body's calls whose type arguments the source wrote
+StoredAlias::block	record	the block of the body a name its blocks bind to a value's member stands in
+BlockImport::block	record	the block of the body an import stands in, with the import
+TQuote::blocks	record	which classes a block of the quote's body declares (the classes are printed)
+Program::block_classes	record	which named classes a block declares (each class is printed as one class of its own)
+ForwardNotes::*	record	the forward-reference check's notes on nodes
+Capture::targs	record	a node's type arguments, as scalac's pickle writes them
+Capture::wraps	record	a node's wrappers as written (an ascription, a cast, a named argument), as scalac's pickle writes them
+Capture::trees	record	the pickle's tree a node was typed from
+Capture::block_classes	record	which named classes a block declares, in source order
+Published::targs	record	as `Capture::targs`, of a quote body's records published (`Capture::records_of`)
+Published::wraps	record	as `Capture::wraps`, of a quote body's records published
+Published::trees	record	as `Capture::trees`, of a quote body's records published
+Published::block_classes	record	as `Capture::block_classes`, of a quote body's records published
+Worker::withheld_notes	record	a diagnostic held back on a node until the interpreter reaches it
+Worker::expr_marks	record	marks on nodes, which the pickle reads
+Worker::interpolations	record	the string concatenations that are interpolations
+Worker::erased_values	record	the values `erasedValue` made, with where each was called and where the inlined code holds it, which the unit's end reports
+#
+# Not held when the dump runs.
+Capture::pending	not held	the copies a worker made of another worker's nodes, emptied by `finish_capture` (`Capture::settle_copies`), which main.rs runs before the dump
+NodeRecords::*	not held	a value `Capture::records_of` makes of one node's records
+TailJumps::*	not held	a value `Program::tail_jumps` makes of a function's body for its reader
+Worker::returns	not held	the `return` nodes of the body being typed, taken and given back around each body (typer/check.rs `walk_body`)
+Worker::inline_unboxes	not held	the inline calls consumed as a primitive, waiting for their expansions to be placed (`Worker::apply_inline_unboxes`)
+Worker::ascription_constants	not held	cleared at the merge of the workers (typer/merge.rs), before the dump
+# The typer's own state while it types or expands a body: a typing step's values, held by no field of the program the
+# consumers read (each count of a consumer's reads of their names is another struct's field of that name).
+ForMapMark::*	not held	a typing step's value (typer/apply.rs)
+ForMapInlined::*	not held	a typing step's value (typer/apply.rs)
+DenotationMarks::*	not held	a typing step's value (typer/apply.rs, `Worker::denotation_marks`)
+MethodCall::*	not held	a typing step's value (typer/apply.rs)
+CallPlan::*	not held	a typing step's value (typer/elaborate.rs)
+ContextualOrder::*	not held	a typing step's value (typer/expr.rs)
+Index::*	not held	the language server's navigation index (typer/index.rs), no build's program
+InlineState::*	not held	the inliner's state while it expands a call (typer/inline.rs, `Worker::inline`)
+InlineArg::*	not held	an inline call's argument while it is expanded (typer/inline.rs)
+BoundParam::*	not held	an inline call's argument while it is expanded (typer/inline.rs)
+Bindings::*	not held	an expansion's bindings while it is made (typer/inline_definition.rs)
+Instance::*	not held	an expansion's copy of a definition while it is made (typer/inline_definition.rs)
+Kept::*	not held	the inlining's state while it types (typer/inlining.rs)
+Inlining::*	not held	the inlining's state while it types (typer/inlining.rs, `Worker::inlining`)
+QuoteState::*	not held	the quotes' state while they are typed (typer/quoted.rs, `Worker::quote`)
+MacroRun::*	not held	a macro's run while it expands (typer/quoted.rs)
+CopyMap::*	not held	a quote copier's map while it copies (typer/quoted.rs)
+CopyPart::*	not held	a quote copier's part while it copies (typer/quoted.rs)
+StoredCopy::*	not held	a stored body's copy while it is made (typer/quoted.rs)
+PendingInline::*	not held	a typing attempt's pending inline call (typer/state.rs)
+PendingCall::*	not held	a typing attempt's pending call (typer/state.rs)

@@ -156,6 +156,10 @@ jobs:
             suites: worker-count
             minutes: 15
             jars: true
+          - group: typed-tree
+            suites: typed-tree
+            minutes: 20
+            jars: true
           - group: box-ancestry
             suites: box-ancestry
             minutes: 15

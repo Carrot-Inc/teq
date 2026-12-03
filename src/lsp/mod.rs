@@ -698,6 +698,8 @@ struct Server {
 
 pub fn run(args: &[String]) -> ! {
     if !args.is_empty() && args.iter().any(|a| a != "--stdio") {
+        // A session's builds never reach the typed tree's dump (`compile`): its options are refused by name.
+        crate::typer::dump::tell_refusal(args.iter().map(String::as_str));
         eprintln!("usage: teq lsp [--stdio]: a language server over stdin and stdout");
         std::process::exit(2);
     }
