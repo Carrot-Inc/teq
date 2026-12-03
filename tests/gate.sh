@@ -50,7 +50,12 @@
 # comparison where it has fewer machines than lines (`extra_machine`): only where master's and the reference's builds
 # are kept there (~/teq-bin, asked before it is prepared; one without them is released at once), and the measure never
 # waits for it: one not waiting to measure when the lines are dealt is dealt none and ended at once in whatever state
-# it is, a claim still in flight awaited alone (`end_extra`). A comparison machine's job, its processes and theirs, is
+# it is, a claim still in flight awaited alone (`end_extra`). The measure waits for the jobs that share a host with the
+# comparison: a machine's look names its host (GATE_HOST in its own login environment); where every comparison
+# machine names one, the lines are dealt once no shard and no projects' machine on those hosts runs (`hosts_quiet`), the
+# shards elsewhere going on, and no shard is charged an allowance for the comparison (it is off their path); where any
+# names none, it shares the gate host with the pool and waits for the pool's shards and the projects, as before.
+# A comparison machine's job, its processes and theirs, is
 # ended before its claim is released, on every path that leaves it running (`end_job`): one that cannot be ended is
 # said, a failure. Every side is a
 # plain release build stamped with its revision: master's (the revision --master-rev names, by default the head's
@@ -1057,10 +1062,12 @@ extra_machine() {
     handle=$("$ra/claim.sh" "gate-$head" "$host" 2> "$tmp/claim-err.extra") || { rm -f "$tmp/extra.claiming"; continue; }
     echo "$handle" > "$tmp/xclaim.$host"
     rm -f "$tmp/extra.claiming"
-    if [ -n "$("$ra/run.sh" "$handle" teq -t 30 'echo "${GATE_KIND:-}"' 2> /dev/null | tail -1)" ]; then
+    "$ra/run.sh" "$handle" teq -t 30 'echo "kind ${GATE_KIND:-}"; echo "host ${GATE_HOST:-}"' > "$tmp/look.$host" 2> /dev/null
+    if [ -n "$(sed -n 's/^kind \(..*\)$/\1/p' "$tmp/look.$host" | tail -1)" ]; then
       release "$handle"
       continue
     fi
+    where_of "$tmp/look.$host" "$tmp/cwhere.$host" || :
     kept=$("$ra/run.sh" "$handle" teq -t 30 "ls ~/teq-bin/$master_source-*/teq ~/teq-bin/$reference_source-*/teq 2> /dev/null | wc -l" 2> /dev/null | tail -1)
     # said before the release, so that a stop after the release never loses the line
     if [ "${kept:-0}" -lt 2 ]; then
@@ -1105,11 +1112,13 @@ compare_half() {
       if handle=$("$ra/claim.sh" "gate-$head" "$host" 2> "$tmp/claim-err.compare"); then
         # A machine whose login environment names a kind (GATE_KIND: another host's) runs no timing line: released at
         # once and never asked again by this half (its record, gclaim, released at the exit if this release failed).
-        if [ -n "$("$ra/run.sh" "$handle" teq -t 30 'echo "${GATE_KIND:-}"' 2> /dev/null | tail -1)" ]; then
+        "$ra/run.sh" "$handle" teq -t 30 'echo "kind ${GATE_KIND:-}"; echo "host ${GATE_HOST:-}"' > "$tmp/look.$host" 2> /dev/null
+        if [ -n "$(sed -n 's/^kind \(..*\)$/\1/p' "$tmp/look.$host" | tail -1)" ]; then
           echo "$handle" > "$tmp/gclaim.$host"
           release "$handle"
           result compare "$host" 0 0 "not a comparison machine: its kind is named (GATE_KIND), and no timing line runs on another host's kind; released" "$file"
         else
+          where_of "$tmp/look.$host" "$tmp/cwhere.$host" || :
           echo "$handle $(($(now) - s))" > "$tmp/cclaim.$host"
         fi
       fi
@@ -1144,7 +1153,7 @@ compare_half() {
   echo "$(clock) comparison: $(echo $held) prepared for$lines"
   for host in $held; do
     read -r handle j < "$tmp/cclaim.$host"
-    result compare "$host" "$j" 0 "claim: waited ${j}s for a comparison machine, $handle" "$file"
+    result compare "$host" "$j" 0 "claim: waited ${j}s for a comparison machine, $handle$(w=$(cat "$tmp/cwhere.$host" 2> /dev/null); [ -z "$w" ] || echo ", on the host $w")" "$file"
     compare_on "$handle" "$lines" &
   done
   # The measure: once the suites of the pool's shards (a named kind's machines are another host's) and the projects'
@@ -1158,7 +1167,7 @@ compare_half() {
       extra_machine "$lines" &
       echo $! > "$tmp/extra.pid"
     fi
-    if [ -e "$tmp/pool.ended" ] && { [ -z "$projects" ] || [ -e "$out/projects.ended" ]; }; then
+    if hosts_quiet; then
       pending=0
       for host in $held; do
         grep -q '^measure-wanted ' "$tmp/compare-$host/status" 2> /dev/null || [ "$(tail -1 "$tmp/compare-$host/status" 2> /dev/null)" = done ] || pending=1
@@ -1226,6 +1235,52 @@ end_job() {
   else
     echo "no job of it running"
   fi
+}
+# where_of <look file> <file>: the host a machine's look names (`host <name>`), else `kind:<kind>` for a machine whose
+# look names a kind (another host's, as before), else an empty line: the gate host, the pool's; published to <file>
+# whole, at once (written beside it, then moved). A look that does not hold both its lines (`kind ...` and `host ...`:
+# one that did not run, or ran and said nothing) and a parse that fails publish nothing: the machine's host stays
+# unknown, which the measure's condition reads as on every comparison host.
+where_of() {
+  local h k
+  grep -q '^kind ' "$1" 2> /dev/null && grep -q '^host ' "$1" 2> /dev/null || return 1
+  h=$(sed -n 's/^host \([A-Za-z0-9_.-][A-Za-z0-9_.-]*\)$/\1/p' "$1") || return 1
+  k=$(sed -n 's/^kind \([A-Za-z0-9_-][A-Za-z0-9_-]*\)$/\1/p' "$1") || return 1
+  h=$(echo "$h" | tail -1)
+  k=$(echo "$k" | tail -1)
+  { if [ -n "$h" ]; then echo "$h"; elif [ -n "$k" ]; then echo "kind:$k"; else echo; fi; } > "$2.new" && mv "$2.new" "$2"
+}
+# off_host: whether every comparison machine held names its host ($tmp/cwhere.<machine>), so that the comparison
+# shares no host with the pool; false with none held.
+off_host() {
+  local f any=0
+  for f in "$tmp"/cclaim.*; do
+    [ -e "$f" ] || continue
+    any=1
+    [ -n "$(cat "$tmp/cwhere.${f#$tmp/cclaim.}" 2> /dev/null)" ] || return 1
+  done
+  [ $any = 1 ]
+}
+# hosts_quiet: whether the comparison may measure now. Off the gate host: once the shards have started (or none) and
+# the projects' claims are settled (or none), no machine busy with the gate's jobs ($tmp/busy.<machine>) is on a
+# comparison machine's host, one whose host is not read yet counting as on it. On the gate host: once the pool's shards
+# and the projects have ended, as before.
+hosts_quiet() {
+  local f m w hs
+  if ! off_host; then
+    [ -e "$tmp/pool.ended" ] && { [ -z "$projects" ] || [ -e "$out/projects.ended" ]; }
+    return
+  fi
+  { [ -e "$tmp/shards.launched" ] || [ -e "$tmp/shards.none" ]; } && { [ -z "$projects" ] || [ -e "$tmp/projects.settled" ]; } || return 1
+  # each comparison host between single spaces (tr ends each with one): an empty host, the gate host's, never matches
+  hs=" $(for f in "$tmp"/cclaim.*; do cat "$tmp/cwhere.${f#$tmp/cclaim.}"; done | tr '\n' ' ')"
+  for f in "$tmp"/busy.*; do
+    [ -e "$f" ] || continue
+    m=${f#$tmp/busy.}
+    [ -e "$tmp/where.$m" ] || return 1
+    w=$(cat "$tmp/where.$m")
+    case $hs in *" $w "*) return 1 ;; esac
+  done
 }
 # end_tree <pid>: the process and every process under it ended at once, the tree stopped first so that none starts another.
 end_tree() {
@@ -1514,6 +1569,15 @@ if chosen:
 PY
 }
 # project_machine <machine> <handle> <projects>: the machine's chains run, polled and collected, the machine released.
+# project_on <host> <handle> <projects>: the projects' machine's host read (its look; a look that does not run leaves it
+# unread, so that it counts as on every comparison host), its chains run (project_machine), and its busy mark removed
+# at their end.
+project_on() {
+  "$ra/run.sh" "$2" teq -t 30 'echo "kind ${GATE_KIND:-}"; echo "host ${GATE_HOST:-}"' > "$tmp/look.$1" 2> /dev/null &&
+    where_of "$tmp/look.$1" "$tmp/where.$1"
+  project_machine "$@"
+  rm -f "$tmp/busy.$1"
+}
 project_machine() {
   local host=$1 handle=$2 ps=$3 file=$out/projects-$1.results p list= i seen=0 answered=0 deadline left envs runner name code secs last
   for p in $ps; do list="$list$(project_entries "$p")"$'\n'; done
@@ -1592,7 +1656,9 @@ projects_half() {
       # a machine taken meanwhile: its projects are dealt again at the next ask
       [ -n "$handle" ] || continue
       result projects "$host" $(($(now) - s)) 0 "claim: waited $(($(now) - s))s for $host, holding $ps: $handle" "$out/projects-$host.results"
-      project_machine "$host" "$handle" "$ps" &
+      # busy from its claim on, its host read before its chains: until then it counts as on every comparison host
+      touch "$tmp/busy.$host"
+      project_on "$host" "$handle" "$ps" &
       pids+=($!)
       np=
       for q in $pending; do [[ " $ps " == *" $q "* ]] || np="$np $q"; done
@@ -1759,6 +1825,7 @@ if [ $n -gt 0 ]; then
     echo "cpus ${GATE_CPUS:-$(nproc)}"
     '"$machine_start"'
     echo "kind ${GATE_KIND:-}"
+    echo "host ${GATE_HOST:-}"
     m=$(python3 tests/mill-export/held.py --line 2> /dev/null); echo "mill ${m:-unread}"'
   pids=()
   # with the head kept, its binary goes with each machine's first sync (ship), so that no shard waits for it
@@ -1824,7 +1891,8 @@ if [ $n -gt 0 ]; then
   # pool's: the comparison's lines by their rows dealt over every machine it holds (none without a comparison), and
   # may end as late as the comparison does; the gate says so.
   allow=0
-  if [ $compare_selected = 1 ] && ls "$tmp"/cclaim.* > /dev/null 2>&1; then
+  # off the gate host, the comparison measures beside the shards and no shard is charged for it
+  if [ $compare_selected = 1 ] && ls "$tmp"/cclaim.* > /dev/null 2>&1 && ! off_host; then
     allow=$(python3 - "$tmp/times" "$(ls "$tmp"/cclaim.* | wc -l)" $(for name in $compare; do selected $name && echo $name; done) <<'PY'
 import sys
 times = {l.split()[0]: int(l.split()[1]) for l in open(sys.argv[1]) if l.strip() and not l.startswith("#")}
@@ -1938,10 +2006,13 @@ PY
     [ -z "$JOBS" ] || envs="$envs JOBS=$(printf %q "$JOBS")"
     [ -z "$GATE_SUITE_SECONDS" ] || envs="$envs GATE_SUITE_SECONDS=$(printf %q "$GATE_SUITE_SECONDS")"
     [ -z "$ref" ] || [ "$s" != "$ref_shard" ] || envs="$envs GATE_REF=$ref"
+    where_of "$tmp/sync.$i" "$tmp/where.${hosts[$i]}" || :
+    touch "$tmp/busy.${hosts[$i]}"
     "$ra/run.sh" "${handles[$i]}" teq -t 60 "rm -rf out/gate$([ -n "$keep" ] || echo " ../teq-head") && mkdir -p out/gate && echo $runner | base64 -d > out/gate/shard.sh && echo $list | base64 -d > out/gate/suites && { $envs nohup bash out/gate/shard.sh out/gate/suites > out/gate/shard.out 2>&1 < /dev/null & }" > "$tmp/launch.$i" 2>&1 ||
       echo "gate: the shard on ${hosts[$i]} did not start: $(tail -1 "$tmp/launch.$i")"
     echo "$(clock) ${hosts[$i]}: $([ "$i" = "$builder" ] && echo "the head's build, then ")$(awk '{printf "%s%s", sep, $1; sep = " "}' "$tmp/list.$i")"
   done
+  touch "$tmp/shards.launched"
   [ -z "$kept_revision" ] ||
     result ship kept 0 0 "the kept head's binary ($(cut -c1-12 "$tmp/head.digest"), built from $kept_revision) to $(cat "$tmp"/kept-ship.* 2> /dev/null | grep -c -x 0) machines at their sync"
   # Polled every 30 s (GATE_POLL_SECONDS) until GATE_MACHINE_SECONDS (default 2700) have passed since the shards
@@ -1997,6 +2068,8 @@ PY
         running=${running/ $i / }
         echo "$(clock) ${hosts[$i]}: shard done after $(($(now) - machines_started))s"
         collect "$i"
+        # quiet only once its logs are fetched and its claim released (collect)
+        rm -f "$tmp/busy.${hosts[$i]}"
         pool_check
       fi
     done
@@ -2005,7 +2078,7 @@ PY
     [ $left -gt 0 ] || break
     sleep $((left < poll ? left : poll))
   done
-  for i in $running; do collect "$i"; done
+  for i in $running; do collect "$i"; rm -f "$tmp/busy.${hosts[$i]}"; done
 fi
 [ -e "$tmp/head.ready" ] || touch "$tmp/head.failed"
 touch "$tmp/pool.ended" "$tmp/shards.ended"

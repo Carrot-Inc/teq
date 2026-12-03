@@ -172,7 +172,7 @@ cd "$(dirname "$0")/.." || exit 1
 # The units, in the order this script runs them: a group of cells, or one run of the gate's driver that its cells read.
 # A piece of them (--piece <k>/<n>; --pieces <n> lists them) runs its units alone, each building the trees it reads
 # (need_stand, need_driver); the gate deals the pieces as lines of their own (tests/gate.sh's `pieced`).
-suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-extra driver-extra-faults driver-keys driver-kept driver-pieces driver-contract board board-cap outcomes pending-cases tools members-self ref-form-self library-vals-self tail; }
+suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-extra driver-extra-faults driver-keys driver-kept driver-host driver-pieces driver-contract board board-cap outcomes pending-cases tools members-self ref-form-self library-vals-self tail; }
 ! pieces_option gate-scripts "$1" "$2" || shift 2
 pieces_refuse gate-scripts "$@"
 [ $# = 0 ] || { echo "tests/gate-scripts.sh: no argument $1" >&2; pieces_usage; }
@@ -2343,7 +2343,8 @@ extra_pool=$(printf 'm1 free\nm2 free\nh1 free holds=lila')
 only_lila_failed() { [ "$(grep -E "^[a-z0-9./@-]+ +[^ ]+ +[0-9]+ +FAIL " "$1" | awk '{print $1}' | sort -u | tr '\n' ' ')" = "lila-export " ]; }
 # extra_parser: the landing's parser a stand-in that ends once $agent/parser-waits says so: a line `<file> <text>` waits
 # for the file to hold the text, `gone <file>` for it to be gone, each in turn, at most 150 s in all (then it fails,
-# naming what never came); committed in the landing, whose state the unit puts back at its end
+# naming what never came); `absent <file> <seconds>` fails the line if the file appears within those seconds;
+# committed in the landing, whose state the unit puts back at its end
 extra_parser() {
   extra_base=$(git -C "$landing" rev-parse HEAD)
   cat > "$landing/tests/parser.sh" << EOF
@@ -2351,6 +2352,12 @@ extra_parser() {
 # the gate-scripts driver's parser line: it ends once each condition of $agent/parser-waits holds, in turn
 end=\$((\$(date +%s) + 150))
 while read -r a b; do
+  if [ "\$a" = absent ]; then
+    # looked at before the window and after each second of it, so that nothing appears unseen at its end
+    [ ! -e "\${b% *}" ] || { echo "FAIL parser stand-in: \${b% *} appeared while the line ran"; exit 1; }
+    for i in \$(seq 1 "\${b##* }"); do sleep 1; [ ! -e "\${b% *}" ] || { echo "FAIL parser stand-in: \${b% *} appeared while the line ran"; exit 1; }; done
+    continue
+  fi
   until if [ "\$a" = gone ]; then [ ! -e "\$b" ]; else grep -q -- "\$b" "\$a" 2> /dev/null; fi; do
     [ \$(date +%s) -lt \$end ] || { echo "FAIL parser stand-in: never: \$a \$b"; exit 1; }
     sleep 1
@@ -2415,7 +2422,8 @@ need_driver
 # The extra machine and the comparison's jobs under faults planted in the stand-in agent (tests/gate-agent/run.sh's
 # GATE_AGENT_HOLD_KIND, _STOP_FAILS, _LOSE_MEASURE), the review's four reproducers of (b)'s part, each against its own
 # expectation and each red on the gate before its round:
-# - late: h1's answer to the kind question held until m1 is dealt its lines (the deal made while h1 is being claimed):
+# - late: h1's answer to the kind question (its second look: the projects' machine's own look is its first) held until m1
+#   is dealt its lines (the deal made while h1 is being claimed):
 #   h1 is ended at the deal, never built, released, and the gate does not wait for it;
 # - stopped: the gate stopped (TERM) while h1's kind question is unanswered: every claim released, h1's among them;
 # - cannot stop: h1 still building at the deal and the stop of its job cannot start there: said, a failure, the job
@@ -2423,7 +2431,7 @@ need_driver
 # - lost lines: m1's lines never reach it, its job waits out GATE_COMPARE_SECONDS: the job ended before the release.
 extra_parser
 echo "$agent/marks/h1-kind held" > "$agent/parser-waits"
-GATE_AGENT_HOLD_KIND="h1:$agent/machines/m1/rw/teq/out/compare/measure" kept=h1 slow=240 compare_machines=1 \
+GATE_AGENT_HOLD_KIND="h1:$agent/machines/m1/rw/teq/out/compare/measure:2" kept=h1 slow=240 compare_machines=1 \
   gate "$work/driver-extra-late.log" "$extra_pool" --only parser,budget,runtime,lila-export --master-rev HEAD
 code=$?
 log=$work/driver-extra-late.log
@@ -2434,7 +2442,7 @@ check "driver: the extra machine whose claim is answered after the deal is ended
   grep -q -E "^compare .* ok +measure: the lines on 1 of 1 machines ready" "$log" && [ ! -e "$agent/machines/h1/slow-build-started" ] &&
   [ -z "$left" ] && [ ! -e "$agent/claims/h1" ]'
 echo "$agent/never held" > "$agent/parser-waits"
-GATE_AGENT_HOLD_KIND="h1:$agent/never" kept=h1 compare_machines=1 stop_at=$agent/marks/h1-kind \
+GATE_AGENT_HOLD_KIND="h1:$agent/never:2" kept=h1 compare_machines=1 stop_at=$agent/marks/h1-kind \
   gate "$work/driver-extra-stopped.log" "$extra_pool" --only parser,budget,runtime,lila-export --master-rev HEAD
 code=$?
 log=$work/driver-extra-stopped.log
@@ -2608,6 +2616,169 @@ check "kept: a wrong build kept under the head's key is refused at the gate's lo
   grep -q "^gate: the kept build $kept_src-[^ ]* refused: its revision $kept_other.s compiler inputs are not the sources $kept_src; the builder builds the head$" "$log" &&
   ! grep -q "^gate: the head.s binary: kept" "$log" && row build "m[12]" "$log" | grep -q " ok .*Finished"'
 git -C "$landing" reset -q --hard "$kept_base"
+fi
+if piece_has driver-host; then
+piece_ran driver-host
+need_driver
+# The comparison off the shards' host (tests/gate.sh's hosts_quiet, off_host): a machine's look names its host
+# (GATE_HOST). Five machines: m1 a guest (claimed for the comparison, released: its kind is named), m2, m3 and m4 the
+# comparison's three, m5 the pool's one shard. The deal's rows planted as driver-guest-compare's.
+# - The comparison machines on the host `third`, m5 on the gate host: the lines are dealt while m5's shard runs (its
+#   parser line ends only once m2 has been dealt its lines, which it never would if the measure waited for the pool),
+#   no shard is charged an allowance for the comparison, and the claims name the host.
+# - Every machine on `third`, m5's shard among them: the deal waits for m5's shard (its parser line fails if m2 is
+#   dealt its lines within six seconds of m2 waiting to measure).
+# - The control, no machine naming a host: the comparison measures once the pool's shards have ended, the guest
+#   charged from the comparison's seconds, as before (driver-guest-compare's cell).
+host_base=$(git -C "$landing" rev-parse HEAD)
+plant_row() { grep -q "^$1 " "$landing/tests/gate-times.txt" && sed -i "s|^$1 .*|$1 $2|" "$landing/tests/gate-times.txt" || echo "$1 $2" >> "$landing/tests/gate-times.txt"; }
+for r in "budget 150" "runtime 60" "sentinel 90" "head-wait 40" "head-wait@guest 160" "parser 30" "parser@guest 1" "fold 1" "fold@guest 2"; do plant_row $r; done
+git -C "$landing" -c user.name=gate-scripts -c user.email=gate-scripts@localhost commit -q -a -m "the deal's rows planted"
+extra_parser
+host_pool=$(printf 'm1 free\nm2 free\nm3 free\nm4 free\nm5 free')
+echo "$agent/machines/m2/rw/teq/out/compare/measure ." > "$agent/parser-waits"
+GATE_ENV_m1="export GATE_KIND=guest" GATE_ENV_m2="export GATE_HOST=third" GATE_ENV_m3="export GATE_HOST=third" GATE_ENV_m4="export GATE_HOST=third" \
+  gate "$work/driver-host-off.log" "$host_pool" --only parser,fold,budget,runtime,sentinel --master-rev HEAD
+code=$?
+log=$work/driver-host-off.log
+check "host: a comparison on a host of its own measures while the pool's shard runs, and no shard is charged for it" "$log" eval '[ $code = 0 ] &&
+  row parser m5 "$log" | grep -q " ok " && [ "$(grep -E "^(budget|runtime|sentinel) " "$log" | grep -c " ok ")" = 3 ] &&
+  ! grep -q "^gate: the named kinds. shards charged from" "$log" &&
+  [ "$(grep -c -E "^compare +m[234] .* ok +claim: waited [0-9]+s for a comparison machine, .*, on the host third$" "$log")" = 3 ] &&
+  c=$(grep -n "comparison: measure: " "$log" | head -1 | cut -d: -f1) && d=$(grep -n "m5: shard done after" "$log" | head -1 | cut -d: -f1) &&
+  [ -n "$c" ] && [ -n "$d" ] && [ "$c" -lt "$d" ]'
+printf '%s\n' "$agent/machines/m2/rw/teq/out/compare/status measure-wanted" "absent $agent/machines/m2/rw/teq/out/compare/measure 6" > "$agent/parser-waits"
+GATE_ENV_m1="export GATE_KIND=guest" GATE_ENV_m2="export GATE_HOST=third" GATE_ENV_m3="export GATE_HOST=third" GATE_ENV_m4="export GATE_HOST=third" \
+  GATE_ENV_m5="export GATE_HOST=third" gate "$work/driver-host-shared.log" "$host_pool" --only parser,fold,budget,runtime,sentinel --master-rev HEAD
+code=$?
+log=$work/driver-host-shared.log
+check "host: a shard on the comparison's host holds its measure until it ends" "$log" eval '[ $code = 0 ] &&
+  row parser m5 "$log" | grep -q " ok " && [ "$(grep -E "^(budget|runtime|sentinel) " "$log" | grep -c " ok ")" = 3 ] &&
+  c=$(grep -n "comparison: measure: " "$log" | head -1 | cut -d: -f1) && d=$(grep -n "m5: shard done after" "$log" | head -1 | cut -d: -f1) &&
+  [ -n "$c" ] && [ -n "$d" ] && [ "$d" -lt "$c" ]'
+# The round of its review. (1) A machine's host is known only from a whole look, published at once: the review's
+# interleavings over tests/gate.sh's own where_of, off_host, hosts_quiet and project_on, a projects' machine h1 busy, the
+# comparison on `third`: its host's parse paused after the file would have been opened, a look that runs and says
+# nothing, a look that cannot run, a parse that fails: in each the measure waits (it measured in each before).
+race=$work/host-race
+host_race() {  # host_race <mode>: WAIT or MEASURE, and OVERLAP where the project's work met the measure
+  local mode=$1 tmp=$race/$1/tmp out=$race/$1/out ra=$race/$1/agent projects=lila fn job mark i
+  mkdir -p "$tmp" "$out" "$ra"
+  for fn in where_of off_host hosts_quiet project_on; do eval "$(sed -n "/^$fn() {$/,/^}/p" tests/gate.sh)"; done
+  printf '#!/bin/bash\nprintf "kind \\nhost third\\n"\n' > "$ra/run.sh"
+  case $1 in
+    empty) printf '#!/bin/bash\nexit 0\n' > "$ra/run.sh" ;;
+    failed) printf '#!/bin/bash\nexit 127\n' > "$ra/run.sh" ;;
+  esac
+  chmod +x "$ra/run.sh"
+  printf 'm/claim 0\n' > "$tmp/cclaim.m"
+  printf 'third\n' > "$tmp/cwhere.m"
+  touch "$tmp/shards.launched" "$tmp/projects.settled" "$tmp/busy.h1"
+  sed() {
+    if [ "${@: -1}" = "$tmp/look.h1" ]; then
+      [ "$mode" != parser-failed ] || return 127
+      if [ "$mode" = publication ]; then
+        touch "$tmp/parser-paused"
+        for i in $(seq 1 500); do [ ! -e "$tmp/resume" ] || break; sleep .01; done
+      fi
+    fi
+    command sed "$@"
+  }
+  project_machine() {
+    touch "$tmp/job-started"
+    for i in $(seq 1 500); do [ ! -e "$tmp/resume" ] || break; sleep .01; done
+    [ ! -e "$tmp/measuring" ] || echo OVERLAP
+  }
+  project_on h1 h1/claim lila & job=$!
+  mark=job-started; [ "$1" != publication ] || mark=parser-paused
+  for i in $(seq 1 500); do [ ! -e "$tmp/$mark" ] || break; sleep .01; done
+  [ -e "$tmp/$mark" ] || { echo "no setup"; return; }
+  if hosts_quiet; then echo MEASURE; touch "$tmp/measuring"; else echo WAIT; fi
+  touch "$tmp/resume"
+  wait "$job"
+  unset -f sed project_machine
+}
+: > "$work/host-race.log"
+for mode in publication empty failed parser-failed; do
+  got=$( (ra=$race/$mode/agent; host_race $mode) 2>&1 | tr '\n' ' ')
+  [ "$got" = "WAIT " ] || echo "$mode: $got" >> "$work/host-race.log"
+done
+check "host: a projects' machine's host is unknown until a whole look is published, so the measure waits through the review's four interleavings" "$work/host-race.log" eval '[ ! -s "$work/host-race.log" ]'
+# (2) A shard is quiet only once collected: every machine on `third`, m5's collection (the fetch of its out/gate) held
+# for eight seconds, watching m2's measure file: the lines are not dealt until it ends (it measured during it before).
+printf '%s\n' "$agent/machines/m2/rw/teq/out/compare/status measure-wanted" > "$agent/parser-waits"
+GATE_AGENT_WATCH_GET="m5:$agent/machines/m2/rw/teq/out/compare/measure:8" GATE_ENV_m1="export GATE_KIND=guest" \
+  GATE_ENV_m2="export GATE_HOST=third" GATE_ENV_m3="export GATE_HOST=third" GATE_ENV_m4="export GATE_HOST=third" \
+  GATE_ENV_m5="export GATE_HOST=third" gate "$work/driver-host-collect.log" "$host_pool" --only parser,fold,budget,runtime,sentinel --master-rev HEAD
+code=$?
+log=$work/driver-host-collect.log
+check "host: a shard on the comparison's host holds its measure until its collection ends" "$log" eval '[ $code = 0 ] &&
+  [ ! -e "$agent/marks/m5-dealt-in-collect" ] && [ "$(grep -E "^(budget|runtime|sentinel) " "$log" | grep -c " ok ")" = 3 ]'
+# (1) through the whole gate: the projects' machine h1 (lila) answers its look with nothing once m1 has the head, and
+# its collection is held eight seconds watching m1's measure file; m1, m2 and m3 the comparison's, on `third`: with
+# h1's host unknown the lines are not dealt while its projects run (they were dealt before, h1 read as the gate host).
+: > "$agent/parser-waits"
+GATE_AGENT_EMPTY_LOOK="h1:$agent/machines/m1/rw/teq/out/compare/head-ready" \
+  GATE_AGENT_WATCH_GET="h1:$agent/machines/m1/rw/teq/out/compare/measure:8" GATE_ENV_m1="export GATE_HOST=third" \
+  GATE_ENV_m2="export GATE_HOST=third" GATE_ENV_m3="export GATE_HOST=third" compare_machines=3 \
+  gate "$work/driver-host-empty-look.log" "$(printf 'm1 free\nm2 free\nm3 free\nm4 free\nh1 free holds=lila')" \
+  --only parser,budget,runtime,sentinel,lila-export --master-rev HEAD
+code=$?
+log=$work/driver-host-empty-look.log
+check "host: a projects' machine whose look answers nothing holds the comparison on its host until its projects end" "$log" eval '[ $code = 1 ] &&
+  only_lila_failed "$log" && [ ! -e "$agent/marks/h1-dealt-in-collect" ] && [ "$(grep -E "^(budget|runtime|sentinel) " "$log" | grep -c " ok ")" = 3 ]'
+# (1)'s publication through the whole gate: h1 (lila) and the comparison's m1, m2 and m3 on `third`; the gate's own
+# parse of h1's look held by a `sed` first on its PATH (until the comparison's head is on m1, then 15 seconds
+# watching m1's measure file): with h1's host not published while its look is parsed, the lines are not dealt then
+# (they were before: the host file stood empty, read as the gate host's). The hold marks that h1 was busy as it began.
+slow=$work/slow-sed
+mkdir -p "$slow"
+cat > "$slow/sed" << EOF
+#!/bin/bash
+case \${@: -1} in
+  */look.h1)
+    if mkdir "$slow/held" 2> /dev/null; then
+      [ ! -e "\$(dirname "\${@: -1}")/busy.h1" ] || touch "$slow/held/busy"
+      for i in \$(seq 1 60); do [ ! -e "$agent/machines/m1/rw/teq/out/compare/head-ready" ] || break; sleep 1; done
+      for i in \$(seq 0 15); do
+        [ ! -e "$agent/machines/m1/rw/teq/out/compare/measure" ] || { touch "$slow/dealt-in-parse"; break; }
+        sleep 1
+      done
+    fi ;;
+esac
+exec $(command -v sed) "\$@"
+EOF
+chmod +x "$slow/sed"
+: > "$agent/parser-waits"
+PATH="$slow:$PATH" GATE_ENV_h1="export GATE_HOST=third" GATE_ENV_m1="export GATE_HOST=third" \
+  GATE_ENV_m2="export GATE_HOST=third" GATE_ENV_m3="export GATE_HOST=third" compare_machines=3 \
+  gate "$work/driver-host-publication.log" "$(printf 'm1 free\nm2 free\nm3 free\nm4 free\nh1 free holds=lila')" \
+  --only parser,budget,runtime,sentinel,lila-export --master-rev HEAD
+code=$?
+log=$work/driver-host-publication.log
+held="did not begin with h1 busy"
+[ ! -e "$slow/held/busy" ] || held="began with h1 busy"
+dealt=no
+[ ! -e "$slow/dealt-in-parse" ] || dealt=yes
+echo "the hold of h1's look's parse: $held; the lines dealt during it: $dealt" >> "$log"
+check "host: a projects' machine's host is not published while the gate parses its look, so the lines wait through the parse" "$log" eval '[ $code = 1 ] &&
+  only_lila_failed "$log" && [ -e "$slow/held/busy" ] && [ ! -e "$slow/dealt-in-parse" ] &&
+  [ "$(grep -E "^(budget|runtime|sentinel) " "$log" | grep -c " ok ")" = 3 ]'
+# (3) The parser stand-in's absence window is looked at after its last second too: a file appearing 0.3 s into a
+# one-second window fails the line (it passed before); with no file the line passes.
+absent_file=$work/absent-mark
+printf 'absent %s 1\n' "$absent_file" > "$agent/parser-waits"
+rm -f "$absent_file"
+( sleep 0.3; touch "$absent_file" ) &
+(cd "$landing" && timeout 30 tests/parser.sh) > "$work/absent-seen.log" 2>&1
+absent_seen=$?
+wait
+rm -f "$absent_file"
+(cd "$landing" && timeout 30 tests/parser.sh) > "$work/absent-none.log" 2>&1
+absent_none=$?
+check "host: the parser stand-in's absence window fails a file appearing within its last second, and passes without one" "$work/absent-seen.log" eval '
+  [ $absent_seen = 1 ] && grep -q "appeared while the line ran" "$work/absent-seen.log" && [ $absent_none = 0 ]'
+git -C "$landing" reset -q --hard "$host_base"
 fi
 if piece_has driver-pieces; then
 piece_ran driver-pieces

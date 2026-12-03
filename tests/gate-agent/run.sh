@@ -40,16 +40,26 @@ if [ -n "$GATE_AGENT_STALE_DONE" ]; then
 fi
 # The cells' planted faults (tests/gate-scripts.sh's driver-extra units), each naming its machine, and the marks they
 # wait on in $GATE_AGENT_ROOT/marks:
-#   GATE_AGENT_HOLD_KIND=<machine>:<file>  its kind question (GATE_KIND) marks <machine>-kind and is held until <file>
+#   GATE_AGENT_HOLD_KIND=<machine>:<file>[:<n>]  its n-th look (a command reading GATE_KIND; the first by default)
+#                                          marks <machine>-kind and is held until <file>
 #                                          exists, at most 100 s
 #   GATE_AGENT_STOP_FAILS=<machine>        a stop of its comparison's job (the earlier job's end alone, no launch) cannot
 #                                          start: exit 127
 #   GATE_AGENT_LOSE_MEASURE=<machine>      the lines dealt to it are acknowledged and never written
+#   GATE_AGENT_EMPTY_LOOK=<machine>:<file>  its look waits for <file> and answers nothing (a look that runs and says nothing)
 # and, whatever is planted, a machine asked for its kept builds marks <machine>-kept-asked.
 case $5 in 'ls ~/teq-bin/'*) mkdir -p "$GATE_AGENT_ROOT/marks" && echo asked > "$GATE_AGENT_ROOT/marks/$m-kept-asked" ;; esac
-if [ "${GATE_AGENT_HOLD_KIND%%:*}" = "$m" ] && [ "$5" = 'echo "${GATE_KIND:-}"' ]; then
+if [ "${GATE_AGENT_HOLD_KIND%%:*}" = "$m" ] && case $5 in *'${GATE_KIND:-}'*) true ;; *) false ;; esac &&
+  [ "$(flock "$home/looks.lock" bash -c 'n=$(($(cat "$1" 2> /dev/null || echo 0) + 1)); echo $n > "$1"; echo $n' - "$home/looks")" = \
+    "$(echo "$GATE_AGENT_HOLD_KIND" | awk -F: '{print (NF > 2 ? $3 : 1)}')" ]; then
   mkdir -p "$GATE_AGENT_ROOT/marks" && echo held > "$GATE_AGENT_ROOT/marks/$m-kind"
-  for i in $(seq 1 100); do [ ! -e "${GATE_AGENT_HOLD_KIND#*:}" ] || break; sleep 1; done
+  hold=${GATE_AGENT_HOLD_KIND#*:}
+  for i in $(seq 1 100); do [ ! -e "${hold%%:*}" ] || break; sleep 1; done
+fi
+# GATE_AGENT_EMPTY_LOOK=<machine>:<file>: its look waits for <file> (60 s at most) and answers nothing, exit 0
+if [ "${GATE_AGENT_EMPTY_LOOK%%:*}" = "$m" ] && case $5 in *'${GATE_KIND:-}'*) true ;; *) false ;; esac; then
+  for i in $(seq 1 60); do [ ! -e "${GATE_AGENT_EMPTY_LOOK#*:}" ] || break; sleep 1; done
+  exit 0
 fi
 if [ "${GATE_AGENT_STOP_FAILS:-}" = "$m" ]; then
   case $5 in *"an earlier gate's job"*) case $5 in *nohup*) ;; *) echo "stand-in: the stop cannot start (planted)" >&2; exit 127 ;; esac ;; esac
