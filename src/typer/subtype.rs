@@ -3100,23 +3100,28 @@ impl<'a> Worker<'a> {
         Some(rest.iter().fold(first, |acc, &t| self.types.inter(acc, t)))
     }
 
-    /// dotty's `isTransparent(traitOnly = true)`: a trait declared `transparent` (`Product`,
-    /// `scala.reflect.Enum`) or assumed so (`java.io.Serializable`, `java.lang.Comparable`).
+    /// dotty's `isTransparent(traitOnly = true)` over a class type: its class a trait and `isTransparentClass`.
     fn is_transparent_trait_type(&self, t: TypeId) -> bool {
         let Type::Class(c, _) = self.types.get(t) else { return false };
+        self.syms.class(c).kind == ClassKind::Trait && self.is_transparent_class(c)
+    }
+
+    /// dotty's `isTransparentClass` (SymDenotations.scala 1262-1263 at 3.8.4): a class declared `transparent` (the std
+    /// declares `Product` and `scala.reflect.Enum` so, as scala-library 3.8.4 does), or `isAssumedTransparent`: its
+    /// simple name a key of `assumedTransparentNames` (Definitions.scala 2032-2047) and its owner one of that key's
+    /// package symbols (`pkgs.contains(sym.owner)`), compared by the package's identity, the one `java.io` and
+    /// `java.lang` resolve to, never by the text of a path: a package of one segment named `java.io` is no `java.io`.
+    fn is_transparent_class(&self, c: ClassId) -> bool {
         let info = self.syms.class(c);
-        if info.kind != ClassKind::Trait {
-            return false;
-        }
-        if info.mods & crate::ast::mods::TRANSPARENT != 0 || Some(c) == self.b.product || Some(c) == self.b.reflect_enum {
+        if info.mods & crate::ast::mods::TRANSPARENT != 0 {
             return true;
         }
-        let assumed = match self.interner.get(info.name) {
-            "Serializable" => "java.io",
-            "Comparable" => "java.lang",
+        let assumed = match info.name {
+            crate::names::SERIALIZABLE => self.java_sub_pkg(crate::names::IO),
+            crate::names::COMPARABLE => self.java_lang_pkg(),
             _ => return false,
         };
-        matches!(info.owner, Owner::Package(p) if self.pkg_path(p) == assumed)
+        matches!((info.owner, assumed), (Owner::Package(p), Some(a)) if p == a)
     }
 
     fn lub_as_class(&mut self, a: TypeId, b: TypeId, c: ClassId) -> Option<TypeId> {

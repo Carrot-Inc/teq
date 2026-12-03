@@ -602,7 +602,7 @@ object Map extends MapFactory[Map]:
     def removed(key: K): Map[K, V] = entries.removed(key)
 
 // What sets share, with `C` as the type of the set that the operations give back.
-trait SetOps[A, +C] extends IterableOnce[A]:
+transparent trait SetOps[A, +C] extends IterableOnce[A]:
   def contains(elem: A): Boolean
   def incl(elem: A): C
   def excl(elem: A): C

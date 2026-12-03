@@ -3692,9 +3692,17 @@ trait_reabstracted_member	pass	-
 trait_state	pass	-	
 trait_storage	pass	-	
 trait_vals_mixed	pass	-	
+transparent_assumed_real_java_dropped	pass	-	
+transparent_assumed_single_segment_java_io	pass	-	
+transparent_assumed_single_segment_java_lang	pass	-	
 transparent_given_local	pass	-	
 transparent_inline_enclosing_parameter	pass	-	
+transparent_lean_indexed_seq_ops	pass	-	
+transparent_lean_iterable_ops	pass	-	
+transparent_lean_seq_ops	pass	-	
 transparent_match_constant_branch	pass	-	
+transparent_source_reflect_enum_unflagged	pass	-	
+transparent_source_scala_product_unflagged	pass	-	
 transparent_widened_ascription	pass	-	
 try_collect_lazy_zip	pass	-	
 try_constructor_argument_uninitialised	pass	-	

@@ -243,7 +243,7 @@ trait Equals extends Any:
   @js("$canEqual($0, $1)")
   def canEqual(that: Any): Boolean
 
-trait Product extends Any with Equals:
+transparent trait Product extends Any with Equals:
   @js("$productArity($0)")
   @jvm("$0:L invokeinterface scala/Product.productArity()I")
   def productArity: Int

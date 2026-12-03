@@ -4,7 +4,7 @@
 // library's abstract declarations.
 package scala
 
-trait Product extends Any with Equals:
+transparent trait Product extends Any with Equals:
   @js("$productArity($0)")
   @jvm("$0:L invokeinterface scala/Product.productArity()I")
   def productArity: Int

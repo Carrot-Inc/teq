@@ -73,7 +73,7 @@ def joinStrings(xs: IterableOnce[Any], start: String, sep: String, end: String):
 // Everything a collection offers beyond traversal. `CC` is the collection type that `map` and
 // friends build, `C` the type of the collection itself; a class only has to provide `foreach`
 // and `buildCC`. Traversals that may stop early go through `iterator`.
-trait IterableOps[+A, +CC[_], +C] extends IterableOnce[A]:
+transparent trait IterableOps[+A, +CC[_], +C] extends IterableOnce[A]:
   def buildCC[B](items: RawBuffer[B]): CC[B]
   // scala-library's `IterableOnceOps.foreach`, over the iterator: a library's collection class
   // (scalajs-dom's `DOMListSeq`) defines `iterator` alone.
@@ -452,7 +452,7 @@ object Iterable:
   def from[A](source: IterableOnce[A]): Iterable[A] = List.from(source)
   def fill[A](n: Int)(elem: => A): Iterable[A] = List.fill(n)(elem)
 
-trait SeqOps[+A, +CC[_], +C] extends IterableOps[A, CC, C]:
+transparent trait SeqOps[+A, +CC[_], +C] extends IterableOps[A, CC, C]:
   def length: Int
   def apply(i: Int): A
   override def className: String = "Seq"
@@ -629,10 +629,10 @@ object Seq:
 
 // The traits a library's sequence class mixes in beside `IndexedSeq` (zio's `Chunk`): the
 // operations are `SeqOps`'s, over `apply` and `length`.
-trait IndexedSeqOps[+A, +CC[_], +C] extends SeqOps[A, CC, C]:
+transparent trait IndexedSeqOps[+A, +CC[_], +C] extends SeqOps[A, CC, C]:
   override def className: String = "IndexedSeq"
-trait StrictOptimizedIterableOps[+A, +CC[_], +C] extends IterableOps[A, CC, C]
-trait StrictOptimizedSeqOps[+A, +CC[_], +C] extends SeqOps[A, CC, C], StrictOptimizedIterableOps[A, CC, C]
+transparent trait StrictOptimizedIterableOps[+A, +CC[_], +C] extends IterableOps[A, CC, C]
+transparent trait StrictOptimizedSeqOps[+A, +CC[_], +C] extends SeqOps[A, CC, C], StrictOptimizedIterableOps[A, CC, C]
 // A library's collection builds through its companion, as scala-library's `fromSpecific` does.
 trait IterableFactoryDefaults[+A, +CC[_]] extends IterableOps[A, CC, CC[A]]:
   def iterableFactory: IterableFactory[CC]

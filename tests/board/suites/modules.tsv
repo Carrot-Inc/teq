@@ -604,6 +604,7 @@ traitparentinfer	pass	-
 traitsuper	pass	-	
 traitsuperinlinedefault	fail	-	traitsuperinlinedefault build
 traitvolatile	pass	-	
+transparentflag	pass	-	
 transparenttostring	pass	-	
 tupleemptyalias	pass	-	
 tupleselectioncast	pass	-	

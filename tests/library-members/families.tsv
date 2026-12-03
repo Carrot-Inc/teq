@@ -3452,6 +3452,12 @@ traitvolatile	module field	3	2
 traitvolatile	plain method	1	1
 traitvolatile	trait static helper	1	0
 traitvolatile	unplaced	23	13
+transparentflag	Java member	2	0
+transparentflag	Scala 2 member	1	0
+transparentflag	constructor	2	0
+transparentflag	module field	2	1
+transparentflag	plain method	1	1
+transparentflag	unplaced	4	1
 transparenttostring	Java member	2	0
 transparenttostring	Scala 2 member	4	0
 transparenttostring	module field	9	1

@@ -7327,6 +7327,8 @@ traitvolatile_a tva.Flags stop pending
 traitvolatile_b tvb.Use$package run pending
 traitvolatile_b tvb.Worker round pending
 traitvolatile_b tvb.Worker stop pending
+transparentflag_b tfb.Use$package main pending
+transparentflag_b tfb.Use$package tagOf pending
 transparenttostring_a tcoa.Fmt plain pending
 transparenttostring_a tcoa.Fmt show pending
 transparenttostring_b usedName tcob.Use + pending teq Default

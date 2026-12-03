@@ -1743,6 +1743,10 @@ impl<'w, 'a> P<'w, 'a> {
         if info.kind == ClassKind::Trait {
             out.push(TRAIT);
         }
+        // `transparent trait` and `transparent class`: TreePickler.pickleFlags 897, `Transparent` as `TRANSPARENT`.
+        if m & mods::TRANSPARENT != 0 {
+            out.push(TRANSPARENT);
+        }
         if m & mods::OPEN != 0 {
             out.push(OPEN);
         }
