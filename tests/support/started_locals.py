@@ -11,11 +11,14 @@ that name, and sent every comparison machine an empty command. This check finds 
 - its commands in order (cut at ; & | && || and line ends), each command's reads before its assignments: `$x`,
   `${x...}` and `: ${x:=1}` read x (an escaped `\\$x` and a single-quoted one never do, nor a quoted heredoc's body);
   `x=`, `local x`, `declare x`, `read x`, `printf -v x`, `mapfile x`, `readarray x` and `for x in` give x a value;
+  the quotes read as the shell nests them (a substitution inside double quotes a fresh context, an unquoted
+  heredoc's body expanding with its quotes text), and a body the reader cannot follow failing as not read;
 - the functions each starts with `&`, and every function they call, in order: a read of a name before the function
   (or the one that called it at that point) gave it a value is a read of the caller's.
 A started function's such read of a name a function above it on the stack declares local fails, named with both
 functions. A deliberate read is written as an argument instead. Exits 1 on a failure. --self-test plants the six
-forms, each with and without the fault, an escaped dollar and the original shadow, and counts them."""
+forms, each with and without the fault, an escaped dollar, the original shadow, the nested quotes and heredocs, and
+two bodies it cannot read, and counts them."""
 import re
 import sys
 
@@ -26,6 +29,10 @@ READ = re.compile(r"\$\{?(" + NAME + r")")
 DEFAULT = re.compile(r"\$\{(" + NAME + r"):?=")
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)(" + NAME + r")\1")
 SPECIAL = {"0", "1", "@", "*", "#", "?", "$", "!", "-", "_"}
+
+
+class Unreadable(Exception):
+    """A body the reader cannot follow as the shell would: the check refuses it rather than read it wrongly."""
 
 
 def literal_free(line):
@@ -52,7 +59,7 @@ def parse(text):
         lines.append(raw)
     funcs = {}
 
-    def read_body(i, indent):
+    def read_body(i, indent, name):
         body = []
         while i < len(lines):
             line = lines[i]
@@ -61,7 +68,7 @@ def parse(text):
             m = FUNC.match(line)
             o = ONE_LINE.match(line)
             if m:
-                inner, i = read_body(i + 1, m.group(1))
+                inner, i = read_body(i + 1, m.group(1), m.group(2))
                 funcs[m.group(2)] = inner
                 continue
             if o:
@@ -70,14 +77,14 @@ def parse(text):
                 continue
             body.append(line)
             i += 1
-        return body, i
+        raise Unreadable("%s: no line `}` at its opening line's indentation closes it" % name)
 
     i = 0
     while i < len(lines):
         m = FUNC.match(lines[i])
         o = ONE_LINE.match(lines[i])
         if m:
-            body, i = read_body(i + 1, m.group(1))
+            body, i = read_body(i + 1, m.group(1), m.group(2))
             funcs[m.group(2)] = body
             continue
         if o:
@@ -86,11 +93,102 @@ def parse(text):
     return funcs
 
 
+def literal_free_body(body):
+    """The body's lines with what never expands taken out, read as the shell reads them across lines and in nesting: a
+    single-quoted string spanning lines (an awk or a python program) is taken out whole; inside double quotes an
+    apostrophe or a hash is text, and a command substitution `$( )` or backquotes open a fresh context whose quotes
+    are its own until they close; an ANSI-C string `$'...'` is taken out, its escaped apostrophes within it; an unquoted heredoc's body expands and its quotes and hashes are text (a quoted one's
+    lines are gone already, `parse`); an escaped character is no expansion; a comment runs to its line's end. A quote
+    or a substitution still open at the body's end raises Unreadable."""
+    text, out, i, n = "\n".join(body), [], 0, len("\n".join(body))
+    # the contexts: None, code at the top; an int, code inside a substitution opened within double quotes (its
+    # parentheses still open); '`', code inside backquotes; '"', double quotes
+    stack, tags = [None], []
+    while i < n:
+        c, top = text[i], stack[-1]
+        if c == "\\" and i + 1 < n:
+            i += 2
+            continue
+        if top == '"':
+            if c == '"':
+                stack.pop()
+            elif text.startswith("$(", i):
+                stack.append(1)
+                out.append("$(")
+                i += 2
+                continue
+            elif c == "`":
+                stack.append("`")
+            out.append(c)
+            i += 1
+            continue
+        if text.startswith("$'", i):
+            # an ANSI-C string: no expansion, a backslash escapes its next character, an apostrophe among them
+            j = i + 2
+            while j < n and text[j] != "'":
+                j += 2 if text[j] == "\\" else 1
+            if j >= n:
+                raise Unreadable("an ANSI-C string open at its end")
+            out.append("''")
+            i = j + 1
+            continue
+        if c == "'":
+            j = text.find("'", i + 1)
+            if j < 0:
+                raise Unreadable("a single quote open at its end")
+            out.append("''")
+            i = j + 1
+            continue
+        if c == '"':
+            stack.append('"')
+        elif c == "`":
+            if top == "`":
+                stack.pop()
+            else:
+                stack.append("`")
+        elif c == "#" and (i == 0 or text[i - 1] in " \t\n;("):
+            j = text.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        elif isinstance(top, int) and c == "(":
+            stack[-1] += 1
+        elif isinstance(top, int) and c == ")":
+            stack[-1] -= 1
+            if stack[-1] == 0:
+                stack.pop()
+        elif text.startswith("<<", i) and not text.startswith("<<<", i):
+            m = re.match(r"<<(-?)\s*(['\"]?)(" + NAME + r")\2", text[i:])
+            if m and not m.group(2):
+                tags.append((m.group(3), m.group(1) == "-"))
+        elif c == "\n" and tags:
+            # the bodies of the heredocs this line opened, a line each: their expansions read, their quotes, hashes and
+            # backquotes text
+            out.append(c)
+            i += 1
+            for tag, tabs in tags:
+                while True:
+                    if i >= n:
+                        raise Unreadable("a heredoc's body without its line " + tag)
+                    j = text.find("\n", i)
+                    j = n if j < 0 else j
+                    line, i = text[i:j], j + 1
+                    if (line.lstrip("\t") if tabs else line) == tag:
+                        break
+                    out.append(re.sub(r"\\.", "", line).translate(str.maketrans("", "", "'\"#`")) + "\n")
+            tags = []
+            continue
+        out.append(c)
+        i += 1
+    if stack != [None]:
+        raise Unreadable({'"': "a double quote open at its end", "`": "a backquote open at its end"}.get(
+            stack[-1], "a substitution inside double quotes open at its end"))
+    return "".join(out).split("\n")
+
+
 def commands(body):
     """The body's commands in order, each (its text, whether it is started in the background)."""
     out = []
-    for line in body:
-        text = literal_free(line)
+    for text in literal_free_body(body):
         parts = re.split(r"(&&|\|\||;;|[;&|])", text)
         for k in range(0, len(parts), 2):
             cmd = parts[k].strip()
@@ -140,7 +238,17 @@ def reads(cmd):
 
 
 def check(path, text=None):
-    funcs = parse(text if text is not None else open(path).read())
+    try:
+        funcs = parse(text if text is not None else open(path).read())
+    except Unreadable as e:
+        return ["%s: %s: the check refuses what it cannot follow" % (path, e)], 0, 0
+    unread = []
+    for f in sorted(funcs):
+        try:
+            commands(funcs[f])
+        except Unreadable as e:
+            unread.append("%s: %s: its body is not read (%s): the check refuses what it cannot follow" % (path, f, e))
+            funcs[f] = []
     names = set(funcs)
     local = {}
     for f, body in funcs.items():
@@ -200,7 +308,7 @@ def check(path, text=None):
                         shadowing.setdefault(n, h)
                 for n in sorted(outside(g) & set(shadowing)):
                     fails.append("%s: %s, started by %s, reads `%s` before giving it a value, which %s declares local" % (path, g, f, n, shadowing[n]))
-    fails = sorted(set(fails))
+    fails = sorted(set(fails)) + unread
     return fails, len(funcs), pairs
 
 
@@ -221,6 +329,9 @@ def self_test():
         ("the original shadow: a read of the caller's local", "child() {\n  echo \"$x\"\n}\n", True),
         ("an escaped dollar is no read", "child() {\n  printf \"%s\\n\" \"\\$x\"\n}\n", False),
         ("a single-quoted dollar is no read", "child() {\n  echo '$x'\n}\n", False),
+        ("a dollar in a single-quoted program over lines is no read",
+         "child() {\n  echo a | awk '\n    { print $x }'\n}\n", False),
+        ("a dollar after an apostrophe inside double quotes is a read", "child() {\n  echo \"it's $x\"\n}\n", True),
         ("read gives a value first", "child() {\n  read -r x <<< \"7\"\n  echo \"$x\"\n}\n", False),
         ("read after the read of the caller's", "child() {\n  echo \"$x\"\n  read -r x <<< \"7\"\n}\n", True),
         ("printf -v gives a value first", "child() {\n  printf -v x '%s' 7\n  echo \"$x\"\n}\n", False),
@@ -236,6 +347,20 @@ def self_test():
         ("local after the first read", "child() {\n  echo \"$x\"\n  local x=30\n}\n", True),
         ("a one-line function's read", "child() { echo \"$x\"; }\n", True),
         ("a quoted heredoc's dollar is no read", "child() {\n  cat <<'EOF'\n$x\nEOF\n}\n", False),
+        # a substitution inside double quotes is a fresh context: its quotes are its own
+        ("a read after a quoted apostrophe in a substitution inside double quotes",
+         "child() {\n  y=\"$(printf \"%s\" \"'\")\"\n  echo \"$x\"\n}\n", True),
+        ("a single-quoted dollar in a substitution inside double quotes is no read", "child() {\n  y=\"$(echo '$x')\"\n}\n", False),
+        ("a read in a substitution inside double quotes", "child() {\n  y=\"$(echo \"$x\")\"\n}\n", True),
+        # an unquoted heredoc's body expands, its apostrophes text
+        ("a read after an unquoted heredoc whose body holds an apostrophe",
+         "child() {\n  cat <<EOF\nit's\nEOF\n  echo \"$x\"\n}\n", True),
+        ("a read in an unquoted heredoc's body", "child() {\n  cat <<-EOF\n\t$x\n\tEOF\n}\n", True),
+    ]
+    # what the reader cannot follow is refused, named
+    refused = [
+        ("a substitution inside double quotes open at the body's end", "child() {\n  y=\"$(printf x\n}\n"),
+        ("a heredoc whose body has no end line", "child() {\n  cat <<EOF\n$y\n}\n"),
     ]
     wrong = []
     red = green = 0
@@ -249,9 +374,14 @@ def self_test():
             green += 1
             if fails:
                 wrong.append("%s: found %s" % (what, fails))
+    for what, child in refused:
+        red += 1
+        fails, _, _ = check("<plant>", child + parent)
+        if not any(f.startswith("<plant>: child: its body is not read (") for f in fails):
+            wrong.append("%s: not refused (%s)" % (what, fails))
     for w in wrong:
         print("FAIL started-locals self-test: " + w)
-    print("started-locals self-test: %d failed; plants: red %d, green %d" % (len(wrong), red, green))
+    print("started-locals self-test: %d failed, %d of the red refused as unread; plants: red %d, green %d" % (len(wrong), len(refused), red, green))
     return 1 if wrong else 0
 
 

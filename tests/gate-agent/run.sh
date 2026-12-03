@@ -38,6 +38,25 @@ if [ -n "$GATE_AGENT_STALE_DONE" ]; then
     echo "$5" >> "$dir/after-done"
   fi
 fi
+# The cells' planted faults (tests/gate-scripts.sh's driver-extra units), each naming its machine, and the marks they
+# wait on in $GATE_AGENT_ROOT/marks:
+#   GATE_AGENT_HOLD_KIND=<machine>:<file>  its kind question (GATE_KIND) marks <machine>-kind and is held until <file>
+#                                          exists, at most 100 s
+#   GATE_AGENT_STOP_FAILS=<machine>        a stop of its comparison's job (the earlier job's end alone, no launch) cannot
+#                                          start: exit 127
+#   GATE_AGENT_LOSE_MEASURE=<machine>      the lines dealt to it are acknowledged and never written
+# and, whatever is planted, a machine asked for its kept builds marks <machine>-kept-asked.
+case $5 in 'ls ~/teq-bin/'*) mkdir -p "$GATE_AGENT_ROOT/marks" && echo asked > "$GATE_AGENT_ROOT/marks/$m-kept-asked" ;; esac
+if [ "${GATE_AGENT_HOLD_KIND%%:*}" = "$m" ] && [ "$5" = 'echo "${GATE_KIND:-}"' ]; then
+  mkdir -p "$GATE_AGENT_ROOT/marks" && echo held > "$GATE_AGENT_ROOT/marks/$m-kind"
+  for i in $(seq 1 100); do [ ! -e "${GATE_AGENT_HOLD_KIND#*:}" ] || break; sleep 1; done
+fi
+if [ "${GATE_AGENT_STOP_FAILS:-}" = "$m" ]; then
+  case $5 in *"an earlier gate's job"*) case $5 in *nohup*) ;; *) echo "stand-in: the stop cannot start (planted)" >&2; exit 127 ;; esac ;; esac
+fi
+if [ "${GATE_AGENT_LOSE_MEASURE:-}" = "$m" ]; then
+  case $5 in 'echo '*'> out/compare/measure') exit 0 ;; esac
+fi
 keep=()
 for v in USER LOGNAME LANG LC_ALL TERM TMPDIR COURSIER_CACHE JAVA_HOME GATE_AGENT_ROOT GATE_AGENT_TEQ; do
   [ -z "${!v+x}" ] || keep+=("$v=${!v}")

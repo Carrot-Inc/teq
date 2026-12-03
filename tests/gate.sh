@@ -44,8 +44,15 @@
 # the head's binary come beside the suites, on one machine a line (at most GATE_COMPARE_MACHINES), the first free ones
 # of the pool, claimed before the shards are dealt the others, one of them at least left to the shards (`prepare`).
 # When the suites have ended, the lines go to as few of those as end the gate within GATE_COMPARE_TARGET seconds
-# (default 1800) by the time it has taken and the lines' recorded times, one machine and its lines one after another
-# when that fits (`deal_lines`); the shards take the other free machines but those the projects hold. Every side is a
+# (default 1620, the landing's admission of twenty-seven minutes) by the time it has taken and the lines' recorded
+# times, one machine and its lines one after another when that fits (`deal_lines`); the shards take the other free
+# machines but those the projects hold. Once the projects have ended, one more machine free then is taken for the
+# comparison where it has fewer machines than lines (`extra_machine`): only where master's and the reference's builds
+# are kept there (~/teq-bin, asked before it is prepared; one without them is released at once), and the measure never
+# waits for it: one not waiting to measure when the lines are dealt is dealt none and ended at once in whatever state
+# it is, a claim still in flight awaited alone (`end_extra`). A comparison machine's job, its processes and theirs, is
+# ended before its claim is released, on every path that leaves it running (`end_job`): one that cannot be ended is
+# said, a failure. Every side is a
 # plain release build stamped with its revision: master's (the revision --master-rev names, by default the head's
 # merge base with master) and the reference's are kept on each machine under ~/teq-bin by the hash of their sources
 # and the toolchain, built there on first use; the head's is the builder's, or built there when no shard ran or its
@@ -154,7 +161,7 @@ gate_started=$(date +%s)
 poll=${GATE_POLL_SECONDS:-30}
 cpoll=$(( ${GATE_POLL_SECONDS:-30} / 2 > 0 ? ${GATE_POLL_SECONDS:-30} / 2 : 1 ))
 # The gate's end the comparison's deal aims at, in seconds, and the most machines it prepares (deal_lines, prepare)
-compare_target=${GATE_COMPARE_TARGET:-1800}
+compare_target=${GATE_COMPARE_TARGET:-1620}
 compare_most=${GATE_COMPARE_MACHINES:-}
 [[ $compare_target =~ ^[0123456789]{1,6}$ && $compare_most =~ ^([123456789][0123456789]{0,2})?$ ]] ||
   { echo "gate: GATE_COMPARE_TARGET is seconds (six digits at most), GATE_COMPARE_MACHINES a count of 1 to 999" >&2; exit 2; }
@@ -536,7 +543,7 @@ finish() {
   touch "$tmp/stop"
   for p in "$compare_pid" "$projects_pid"; do
     [ -n "$p" ] && kill -0 "$p" 2> /dev/null || continue
-    for i in $(seq 1 200); do [ -e "$tmp/compare.claiming" ] || [ -e "$tmp/projects.claiming" ] || break; sleep 3; done
+    for i in $(seq 1 200); do [ -e "$tmp/compare.claiming" ] || [ -e "$tmp/extra.claiming" ] || [ -e "$tmp/projects.claiming" ] || break; sleep 3; done
     kill_tree "$p"
   done
   [ ${#claimers[@]} = 0 ] || echo "gate: waiting for ${#claimers[@]} claims in flight before releasing" >&2
@@ -546,7 +553,7 @@ finish() {
   # ends the claim, not the processes a shard's runner started. Each machine's account in the log.
   if [ $code = 130 ]; then
     local stops=()
-    for f in "$tmp"/claim.* "$tmp"/cclaim.* "$tmp"/pclaim.* "$tmp"/gclaim.*; do
+    for f in "$tmp"/claim.* "$tmp"/cclaim.* "$tmp"/pclaim.* "$tmp"/gclaim.* "$tmp"/xclaim.*; do
       [ -e "$f" ] || continue
       read -r h _ < "$f"
       [ -e "$tmp/released.$(mark "$h")" ] && continue
@@ -565,7 +572,27 @@ finish() {
       fi
     done
   fi
-  for f in "$tmp"/claim.* "$tmp"/cclaim.* "$tmp"/pclaim.* "$tmp"/gclaim.*; do
+  # a comparison machine's job still there (a gate stopped, its comparison's processes here ended) is ended before its
+  # claim is released, all the machines at once, each bounded; one left running is said and fails the gate
+  local ends=() seen=
+  for f in "$tmp"/cclaim.* "$tmp"/xclaim.*; do
+    [ -e "$f" ] || continue
+    read -r h _ < "$f"
+    [ -e "$tmp/released.$(mark "$h")" ] && continue
+    case " $seen " in *" $h "*) continue ;; esac
+    seen="$seen $h"
+    mkdir -p "$tmp/end.$(mark "$h")"
+    end_job "$h" "$tmp/end.$(mark "$h")" > "$tmp/end.$(mark "$h")/said" &
+    ends+=($!)
+  done
+  for p in "${ends[@]}"; do wait "$p" 2> /dev/null; done
+  for f in "$tmp"/end.*/said; do
+    [ -e "$f" ] || continue
+    h=${f%/said}
+    h=${h#$tmp/end.}
+    case $(cat "$f") in "its job left running"*) echo "gate: FAIL: $h: $(cat "$f")" >&2; code=1 ;; esac
+  done
+  for f in "$tmp"/claim.* "$tmp"/cclaim.* "$tmp"/pclaim.* "$tmp"/gclaim.* "$tmp"/xclaim.*; do
     [ -e "$f" ] || continue
     read -r h _ < "$f"
     [ -e "$tmp/released.$(mark "$h")" ] || release "$h" || { echo "gate: FAIL: could not release $h: $(tail -1 "$tmp/release.$(mark "$h")")" >&2; code=1; }
@@ -999,6 +1026,43 @@ else:
 PY
 }
 
+# extra_machine <lines>: once the projects have ended, one more free machine for the comparison where it holds fewer
+# than its lines: claimed, a named kind's released (no timing line runs on another host's kind), and kept only where
+# master's and the reference's builds are kept under its ~/teq-bin by their sources (tests/gate-compare.sh's
+# `artifact`); then prepared as the others are (compare_on), marked $tmp/extra.<machine>. The measure does not wait for
+# it (compare_half, end_extra). Its claim is announced as the comparison's others are ($tmp/extra.claiming, which a
+# stop waits for, claim.sh bounding itself) and none starts once the gate stops or the lines are dealt; the handle is
+# recorded ($tmp/xclaim.<machine>) before any question to the machine, so that every exit releases it.
+extra_machine() {
+  local lines=$1 file=$out/compare.results answer host handle kept s=$(now)
+  answer=$(timeout 60 "$ra/pool.sh" 2>&1) || return 0
+  for host in $(pool_hosts all "$answer"); do
+    [ ! -e "$tmp/cclaim.$host" ] && [ ! -e "$tmp/gclaim.$host" ] || continue
+    touch "$tmp/extra.claiming"
+    [ ! -e "$tmp/stop" ] && [ ! -e "$tmp/compare.dealt" ] || { rm -f "$tmp/extra.claiming"; return 0; }
+    handle=$("$ra/claim.sh" "gate-$head" "$host" 2> "$tmp/claim-err.extra") || { rm -f "$tmp/extra.claiming"; continue; }
+    echo "$handle" > "$tmp/xclaim.$host"
+    rm -f "$tmp/extra.claiming"
+    if [ -n "$("$ra/run.sh" "$handle" teq -t 30 'echo "${GATE_KIND:-}"' 2> /dev/null | tail -1)" ]; then
+      release "$handle"
+      continue
+    fi
+    kept=$("$ra/run.sh" "$handle" teq -t 30 "ls ~/teq-bin/$(sources "$crev")-*/teq ~/teq-bin/$(sources "$refrev")-*/teq 2> /dev/null | wc -l" 2> /dev/null | tail -1)
+    # said before the release, so that a stop after the release never loses the line
+    if [ "${kept:-0}" -lt 2 ]; then
+      result compare "$host" $(($(now) - s)) 0 "not a fourth comparison machine: master's and the reference's builds are not kept there (~/teq-bin); released" "$file"
+      release "$handle" || result compare "$host" 0 1 "release: $handle not released: $(tail -1 "$tmp/release.$(mark "$handle")")" "$file"
+      return 0
+    fi
+    echo "$handle $(($(now) - s))" > "$tmp/cclaim.$host"
+    touch "$tmp/extra.$host"
+    echo "$(clock) comparison: $host taken once the projects ended, its builds kept, prepared for$lines"
+    result compare "$host" $(($(now) - s)) 0 "claim: $host taken once the projects ended, master's and the reference's builds kept there, $handle" "$file"
+    compare_on "$handle" "$lines"
+    return 0
+  done
+}
+
 # The comparison's half, in the background beside the shards: its results go to their own file. The shards hand it
 # the head's binary through $tmp: the directory $tmp/teq-head (mirrored to a machine as the project teq-head) and
 # $tmp/head.ready once it holds the builder's build ($tmp/head.digest its digest), $tmp/head.failed when no shard
@@ -1071,9 +1135,15 @@ compare_half() {
   done
   # The measure: once the suites of the pool's shards (a named kind's machines are another host's) and the projects'
   # have ended and every machine held waits to measure or has ended, the lines go to as few of the machines ready as
-  # end the gate within thirty minutes, by the time it has taken so far and the lines' recorded times (deal_lines);
+  # end the gate within GATE_COMPARE_TARGET, by the time it has taken so far and the lines' recorded times (deal_lines);
   # the others measure nothing.
   while :; do
+    if [ -n "$projects" ] && [ -e "$out/projects.ended" ] && [ ! -e "$tmp/pool.ended" ] && [ ! -e "$tmp/extra.asked" ] &&
+      [ "$(echo $held | wc -w)" -lt "$(echo $lines | wc -w)" ]; then
+      touch "$tmp/extra.asked"
+      extra_machine "$lines" &
+      echo $! > "$tmp/extra.pid"
+    fi
     if [ -e "$tmp/pool.ended" ] && { [ -z "$projects" ] || [ -e "$out/projects.ended" ]; }; then
       pending=0
       for host in $held; do
@@ -1084,18 +1154,104 @@ compare_half() {
     [ $(now) -lt $((s + ${GATE_COMPARE_SECONDS:-3600})) ] || break
     sleep $cpoll
   done
+  # the machines held, and the one taken once the projects ended where it is waiting to measure by now
+  held=$(for f in "$tmp"/cclaim.*; do echo "${f#$tmp/cclaim.}"; done)
   ready=$(for host in $held; do grep -q '^measure-wanted ' "$tmp/compare-$host/status" 2> /dev/null && echo $host; done)
   deal_lines $(($(now) - gate_started)) "$(echo $ready)" "$lines" > "$tmp/compare.assign.new" && mv "$tmp/compare.assign.new" "$tmp/compare.assign"
+  touch "$tmp/compare.dealt"
+  end_extra "$(echo $ready)"
   result compare - 0 0 "$(sed -n 's/^# //p' "$tmp/compare.assign")" "$file"
   echo "$(clock) comparison: $(sed -n 's/^# //p' "$tmp/compare.assign")"
   wait
   now > "$out/compare.ended"
 }
-# earlier_job: run on a comparison machine before its job starts: a job an aborted gate left running there (the pid
+# earlier_job: run on a comparison machine before its job starts, and to end it (end_job): the job there (the pid
 # out/compare/pid names, a live process whose command is out/compare/gate-compare.sh, so that a pid the system has
-# given another process since is never one) is ended with its children, so that no two jobs share out/compare: the
-# old one would append to the new one's status, take its measure file and, at its end, remove its pid file.
-earlier_job='p=$(cat out/compare/pid 2> /dev/null); if [ -n "$p" ] && ps -o args= -p "$p" 2> /dev/null | grep -q "out/compare/gate-compare\.sh"; then pkill -TERM -P "$p" 2> /dev/null; kill -TERM "$p" 2> /dev/null; echo "an earlier gate'"'"'s job ended: pid $p"; fi'
+# given another process since is never one) is ended with every process under it (the whole tree stopped first, so
+# that none starts another, then ended), so that no two jobs share out/compare: the old one would append to the new
+# one's status, take its measure file and, at its end, remove its pid file. It says "an earlier gate's job ended: pid
+# <p>" once none of them lives (at most ten seconds, then KILL), "... still running: pids ..." otherwise.
+read -r -d '' earlier_job << 'EOF' || :
+p=$(cat out/compare/pid 2> /dev/null)
+if [ -n "$p" ] && ps -o args= -p "$p" 2> /dev/null | grep -q "out/compare/gate-compare\.sh"; then
+  all=$p; new=$p
+  while [ -n "$new" ]; do
+    kill -STOP $new 2> /dev/null
+    new=$(for q in $new; do pgrep -P "$q"; done | tr '\n' ' '); all="$all $new"
+  done
+  kill -TERM $all 2> /dev/null; kill -CONT $all 2> /dev/null
+  for i in 1 2 3 4 5 6 7 8 9 10 11; do
+    alive=; for q in $all; do kill -0 "$q" 2> /dev/null && alive="$alive $q"; done
+    [ -n "$alive" ] || break
+    [ $i -lt 10 ] || kill -KILL $alive 2> /dev/null
+    sleep 1
+  done
+  if [ -n "$alive" ]; then echo "an earlier gate's job still running: pids$alive"; else echo "an earlier gate's job ended: pid $p"; fi
+fi
+EOF
+# end_job <handle> <dir>: the comparison's job on that claim's machine ended (earlier_job) before the claim is
+# released; on stdout "its job ended (pid <p>)" or "no job of it running", exit 0; or, where the stop command did not
+# run (twice) or a process of the job outlived it, "its job left running: ...", exit 1.
+end_job() {
+  local i last left ended
+  for i in 1 2; do
+    "$ra/run.sh" "$1" teq -t 30 "$earlier_job; echo stop-ran" > "$2/stopped" 2>&1
+    grep -q -x stop-ran "$2/stopped" && break
+  done
+  last=$(grep -v -x '' "$2/stopped" | tail -1 | cut -c1-120)
+  left=$(sed -n "s/^an earlier gate's job still running: //p" "$2/stopped" | head -1)
+  ended=$(sed -n "s/^an earlier gate's job ended: //p" "$2/stopped" | head -1)
+  if ! grep -q -x stop-ran "$2/stopped"; then
+    echo "its job left running: the stop did not run, twice ($last)"
+    return 1
+  elif [ -n "$left" ]; then
+    echo "its job left running: $left"
+    return 1
+  elif [ -n "$ended" ]; then
+    echo "its job ended ($ended)"
+  else
+    echo "no job of it running"
+  fi
+}
+# end_tree <pid>: the process and every process under it ended at once, the tree stopped first so that none starts another.
+end_tree() {
+  local all=$1 new=$1 q
+  while [ -n "$new" ]; do
+    kill -STOP $new 2> /dev/null
+    new=$(for q in $new; do pgrep -P "$q"; done | tr '\n' ' ')
+    all="$all $new"
+  done
+  kill -TERM $all 2> /dev/null
+  kill -CONT $all 2> /dev/null
+}
+# end_extra <ready>: the machine taken once the projects ended (extra_machine), where the deal found it not waiting to
+# measure, ended in whatever state it is, never waited for: only its claim still in flight is awaited (claim.sh bounds
+# itself), then its process here (end_tree), its job there (end_job) and its claim; each said.
+end_extra() {
+  local f host h why code i file=$out/compare.results s=$(now)
+  [ -e "$tmp/extra.pid" ] || return 0
+  for f in "$tmp"/extra.*; do
+    host=${f#$tmp/extra.}
+    case $host in asked | pid | claiming) continue ;; esac
+    case " $1 " in *" $host "*) return 0 ;; esac
+  done
+  for i in $(seq 1 300); do [ -e "$tmp/extra.claiming" ] || break; sleep 1; done
+  end_tree "$(cat "$tmp/extra.pid")"
+  for f in "$tmp"/xclaim.*; do
+    [ -e "$f" ] || continue
+    host=${f#$tmp/xclaim.}
+    read -r h _ < "$f"
+    [ ! -e "$tmp/released.$(mark "$h")" ] || continue
+    mkdir -p "$tmp/compare-$host"
+    why=$(end_job "$h" "$tmp/compare-$host")
+    code=$?
+    if release "$h"; then
+      result compare "$host" $(($(now) - s)) $code "not dealt, not ready at the deal: $why; released" "$file"
+    else
+      result compare "$host" $(($(now) - s)) 1 "not dealt, not ready at the deal: $why; $h not released: $(tail -1 "$tmp/release.$(mark "$h")")" "$file"
+    fi
+  done
+}
 # machine_start: what a machine prints at its start, `pressure <file> <its first line>`, the machine's own CPU pressure
 # where it has one (its cgroup's, /sys/fs/cgroup/cpu.pressure in a container), else the system's (/proc/pressure/cpu,
 # a container's host's), `pressure ` alone where neither gives a line (GATE_PRESSURE, set, a stand-in's planted
@@ -1146,7 +1302,7 @@ compare_on() {
   envs="$envs GATE_MEASURE_AFTER=1"
   [ -z "$from" ] || envs="$envs GATE_HEAD_FROM=here"
   "$ra/run.sh" "$handle" teq -t 60 "$earlier_job; rm -rf out/compare ../teq-head && mkdir -p out/compare && echo $job | base64 -d > out/compare/gate-compare.sh && { $envs nohup bash out/compare/gate-compare.sh > out/compare/job.out 2>&1 < /dev/null & }" > "$t/launch" 2>&1 ||
-    { result compare "$host" 0 1 "the job did not start: $(tail -1 "$t/launch")" "$file"; release "$handle"; return; }
+    { result compare "$host" 0 1 "the job did not start: $(tail -1 "$t/launch"); $(end_job "$handle" "$t")" "$file"; release "$handle"; return; }
   grep -h "^an earlier gate's job ended" "$t/launch" | sed "s/^/$(clock) $host (comparison): /"
   # Polled every 15 s (half of GATE_POLL_SECONDS) until GATE_COMPARE_SECONDS (default 3600) have passed since the
   # job started, or until the job is dead: its status has not grown for GATE_COMPARE_STALL seconds (300) and the
@@ -1191,6 +1347,9 @@ compare_on() {
   done
   mkdir -p "$logs"
   "$ra/get.sh" "$handle" teq out/compare/logs "$logs" > "$t/get" 2>&1 || result compare "$host" 0 1 "collect: the comparison's logs did not come back: $(tail -1 "$t/get")" "$file"
+  # a job without its done line (out of time, or gone) is ended before the machine is released
+  local stopped=
+  [ "$(tail -1 "$t/status")" = done ] || stopped=$(end_job "$handle" "$t")
   release "$handle" || result compare "$host" 0 1 "release: $handle not released: $(tail -1 "$tmp/release.$(mark "$handle")")" "$file"
   cp "$t/status" "$logs/status"
   while read -r name code secs last; do
@@ -1201,9 +1360,9 @@ compare_on() {
     esac
   done < "$t/status"
   if [ -n "$gone" ]; then
-    result compare "$host" $(($(now) - s)) 1 "the job on $host ended without its done line: its process is gone (pid ${gone#gone }); its last status line, unchanged for $(($(now) - moved)) s: $(tail -1 "$t/status" | cut -c1-160)" "$file"
+    result compare "$host" $(($(now) - s)) 1 "the job on $host ended without its done line: its process is gone (pid ${gone#gone }); its last status line, unchanged for $(($(now) - moved)) s: $(tail -1 "$t/status" | cut -c1-160); $stopped" "$file"
   elif [ "$(tail -1 "$t/status")" != done ]; then
-    result compare "$host" $(($(now) - s)) 1 "the job did not end within GATE_COMPARE_SECONDS" "$file"
+    result compare "$host" $(($(now) - s)) 1 "the job did not end within GATE_COMPARE_SECONDS; $stopped" "$file"
   fi
 }
 compare_started=$(now)

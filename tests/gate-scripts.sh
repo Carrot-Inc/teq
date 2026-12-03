@@ -172,7 +172,7 @@ cd "$(dirname "$0")/.." || exit 1
 # The units, in the order this script runs them: a group of cells, or one run of the gate's driver that its cells read.
 # A piece of them (--piece <k>/<n>; --pieces <n> lists them) runs its units alone, each building the trees it reads
 # (need_stand, need_driver); the gate deals the pieces as lines of their own (tests/gate.sh's `pieced`).
-suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-pieces driver-contract board board-cap outcomes pending-cases tools members-self ref-form-self library-vals-self tail; }
+suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-extra driver-extra-faults driver-pieces driver-contract board board-cap outcomes pending-cases tools members-self ref-form-self library-vals-self tail; }
 ! pieces_option gate-scripts "$1" "$2" || shift 2
 pieces_refuse gate-scripts "$@"
 [ $# = 0 ] || { echo "tests/gate-scripts.sh: no argument $1" >&2; pieces_usage; }
@@ -228,9 +228,9 @@ stand_in() {
 }
 # need_stand: the stand-in binaries of the long suites' pieces (a teq whose sessions answer at once and whose builds
 # fail, a node that runs the language server's driver as a list of its scenarios, a java and a scala-cli that fail),
-# once a run.
+# once a run: made where `stand` is not its own directory yet, whatever another unit left in that name.
 need_stand() {
-  [ -z "$stand" ] || return 0
+  [ "$stand" != "$work/stand" ] || return 0
   stand=$work/stand
   mkdir -p "$stand"
   printf '%s\n' '#!/bin/bash' 'case "$1 $2" in' \
@@ -489,12 +489,12 @@ printf '#!/bin/sh\n[ "$1" = link ] && exit 2\nexit 0\n' > "$work/mill/nons/lofai
 printf '#!/bin/sh\n[ "$1" = link ] && exit 0\nprintf "1: lo: <LOOPBACK,UP>\\n2: eth0: <UP>\\n"\n' > "$work/mill/nons/eth/ip"
 chmod +x "$work"/mill/nons/*/unshare "$work"/mill/nons/*/ip
 : > "$work/mill-nons.log"
-for stand in "refused|no network namespace: unshare --user --map-current-user --keep-caps --net: unshare: unshare failed: Operation not permitted" \
+for nons_case in "refused|no network namespace: unshare --user --map-current-user --keep-caps --net: unshare: unshare failed: Operation not permitted" \
   "lofail|no network namespace: its loopback could not be brought up" "eth|no network namespace: interfaces up besides its loopback: lo eth0"; do
-  out=$(PATH=$work/mill/nons/${stand%%|*}:$PATH timeout 30 tests/mill-export/no-network.sh touch "$work/mill/nons/ran-${stand%%|*}" 2>&1)
+  out=$(PATH=$work/mill/nons/${nons_case%%|*}:$PATH timeout 30 tests/mill-export/no-network.sh touch "$work/mill/nons/ran-${nons_case%%|*}" 2>&1)
   code=$?
-  [ $code = 1 ] && [ "$out" = "${stand#*|}" ] && [ ! -e "$work/mill/nons/ran-${stand%%|*}" ] ||
-    echo "${stand%%|*}: exit $code, ran $([ -e "$work/mill/nons/ran-${stand%%|*}" ] && echo yes || echo no): $out" >> "$work/mill-nons.log"
+  [ $code = 1 ] && [ "$out" = "${nons_case#*|}" ] && [ ! -e "$work/mill/nons/ran-${nons_case%%|*}" ] ||
+    echo "${nons_case%%|*}: exit $code, ran $([ -e "$work/mill/nons/ran-${nons_case%%|*}" ] && echo yes || echo no): $out" >> "$work/mill-nons.log"
 done
 check "mill-export: where no network namespace can be made, or the one made is not loopback alone, nothing runs and the helper says why" "$work/mill-nons.log" eval '[ ! -s "$work/mill-nons.log" ]'
 # tests/support/jars.sh builds a jar once however many ask for it at once, from the inputs as they stand, and the same
@@ -1532,6 +1532,7 @@ mkdir -p "$agent/bin" "$agent/scala3/tests"
 printf '%s\n' '#!/bin/bash' 'case $1 in' \
   '  -V) echo "cargo 1.0.0 (stand-in)" ;;' \
   '  build) dir=${CARGO_TARGET_DIR:-target}; profile=release; prev=; for a in "$@"; do [ "$prev" != --target-dir ] || dir=$a; [ "$prev" != --profile ] || profile=$a; prev=$a; done' \
+  '    [ ! -e "$HOME/slow-build" ] || { echo started > "$HOME/slow-build-started"; for i in $(seq 1 "$(cat "$HOME/slow-build")"); do [ ! -e "$HOME/build-go" ] || break; sleep 1; done; echo ended > "$HOME/slow-build-ended"; }' \
   '    case $profile in *checks) [ ! -e checks-fail ] || { echo "error: a planted failure of the assertion-enabled build" >&2; exit 101; } ;; esac' \
   '    kind=; case $profile in *checks) kind=" assertions"; [ -e "$dir/$profile/teq" ] || echo "   Compiling a-dependency v0.0.0 (stand-in)"; echo "   Compiling teq v0.1.8 (stand-in)" ;; esac' \
   '    mkdir -p "$dir/$profile" && printf "#!/bin/bash\\n[ \"\$1\" != --version ] || { echo \"teq 0.1.8 %s%s\"; exit 0; }\\nexec \"%s\" \"\$@\"\\n" "$TEQ_REVISION" "$kind" "$GATE_AGENT_TEQ" > "$dir/$profile/teq" && chmod +x "$dir/$profile/teq"' \
@@ -1593,13 +1594,23 @@ fi
 gate() {
   local log=$1 pool=$2
   shift 2
-  rm -rf "$agent/machines" "$agent/claims"
+  rm -rf "$agent/machines" "$agent/claims" "$agent/marks"
   printf '%s\n' "$pool" > "$agent/pool"
   # a stand-in is a machine of eight CPUs, whatever this one's (its look's `cpus`, which the deal and --record read),
   # but where a cell plants another (GATE_ENV_<machine>)
   for m in $(awk '{print $1}' "$agent/pool"); do mkdir -p "$agent/machines/$m"; printf 'export SCALA3=%s\nexport GATE_CPUS=8\n' "$agent/scala3" > "$agent/machines/$m/env"; done
   # a machine's own login assignments (a project's checkout), GATE_ENV_<machine>
   for m in $(awk '{print $1}' "$agent/pool"); do v=GATE_ENV_$m; [ -z "${!v}" ] || echo "${!v}" >> "$agent/machines/$m/env"; done
+  # a machine where master's and the reference's builds are kept (kept=<machine>: their directories under its
+  # ~/teq-bin by their sources, as tests/gate-compare.sh keeps them), and one whose builds wait slow=<seconds> for a
+  # build-go file in its home that no cell writes (the stand-in cargo marks slow-build-started and slow-build-ended there)
+  for m in ${kept:-}; do
+    for r in HEAD "$(awk '$1 == "reference" || $1 == "advance" {r = $2} END {print r}' "$landing/bench/reference.txt")"; do
+      k=$(git -C "$landing" ls-tree "$r" -- src std runtime build.rs Cargo.toml Cargo.lock .cargo rust-toolchain.toml | git hash-object --stdin | cut -c1-12)
+      mkdir -p "$agent/machines/$m/teq-bin/$k-planted" && : > "$agent/machines/$m/teq-bin/$k-planted/teq"
+    done
+  done
+  for m in ${kept:-}; do [ -z "${slow:-}" ] || echo "$slow" > "$agent/machines/$m/slow-build"; done
   # the gate's own settings and the machine contract's variables of this machine's shell are not the stand-ins'; their
   # temporary directory is the cell's own, so that what a stand-in leaves there (tests/support/jars.sh's directory of
   # its checkout, a mirror's that no later run reuses) goes with the cell's work
@@ -1609,7 +1620,18 @@ gate() {
     GATE_CLAIM_WAIT=6 GATE_CLAIM_SECONDS=6 GATE_HEAD_WAIT=120 ${suite_seconds:+GATE_SUITE_SECONDS=$suite_seconds} \
     ${compare_stall:+GATE_COMPARE_STALL=$compare_stall} ${compare_target:+GATE_COMPARE_TARGET=$compare_target} \
     ${compare_machines:+GATE_COMPARE_MACHINES=$compare_machines} ${expected_refusals:+APP_EXPECTED_REFUSALS=$expected_refusals} \
-    ${app_cypress:+APP_CYPRESS=$app_cypress} timeout 300 "${driver:-.}/tests/gate.sh" "$landing" "$@") > "$log" 2>&1
+    ${compare_seconds:+GATE_COMPARE_SECONDS=$compare_seconds} ${app_cypress:+APP_CYPRESS=$app_cypress} \
+    timeout 300 "${driver:-.}/tests/gate.sh" "$landing" "$@") > "$log" 2>&1 &
+  local run=$! watch= code
+  # stop_at=<file>: the gate stopped as a kill of its run stops it (TERM) the moment the file appears, at most 200 s on
+  if [ -n "${stop_at:-}" ]; then
+    { for i in $(seq 1 200); do [ ! -e "$stop_at" ] || { pkill -TERM -P "$run"; break; }; sleep 1; done; } &
+    watch=$!
+  fi
+  wait "$run"
+  code=$?
+  [ -z "$watch" ] || kill "$watch" 2> /dev/null
+  return $code
 }
 row() { grep -E "^$1 +$2 " "$3"; }
 if piece_has driver-ship; then
@@ -2260,6 +2282,131 @@ check "driver: a setting holding a digit other than ASCII's, under en_US.UTF-8, 
   grep -q "^gate: GATE_COMPARE_TARGET is seconds (six digits at most)" "$work/driver-cap-digit.log" &&
   ! grep -q -E "^(compare|claim) " "$work/driver-target-digit.log" "$work/driver-cap-digit.log"'
 
+fi
+# The extra machine's units' own: their pool, the one failed line they expect, a parser line the cells end, and a
+# job's processes left on a stand-in machine.
+extra_pool=$(printf 'm1 free\nm2 free\nh1 free holds=lila')
+only_lila_failed() { [ "$(grep -E "^[a-z0-9./@-]+ +[^ ]+ +[0-9]+ +FAIL " "$1" | awk '{print $1}' | sort -u | tr '\n' ' ')" = "lila-export " ]; }
+# extra_parser: the landing's parser a stand-in that ends once $agent/parser-waits says so: a line `<file> <text>` waits
+# for the file to hold the text, `gone <file>` for it to be gone, each in turn, at most 150 s in all (then it fails,
+# naming what never came); committed in the landing, whose state the unit puts back at its end
+extra_parser() {
+  extra_base=$(git -C "$landing" rev-parse HEAD)
+  cat > "$landing/tests/parser.sh" << EOF
+#!/bin/bash
+# the gate-scripts driver's parser line: it ends once each condition of $agent/parser-waits holds, in turn
+end=\$((\$(date +%s) + 150))
+while read -r a b; do
+  until if [ "\$a" = gone ]; then [ ! -e "\$b" ]; else grep -q -- "\$b" "\$a" 2> /dev/null; fi; do
+    [ \$(date +%s) -lt \$end ] || { echo "FAIL parser stand-in: never: \$a \$b"; exit 1; }
+    sleep 1
+  done
+done < "$agent/parser-waits"
+echo "parser recovery tests passed"
+EOF
+  git -C "$landing" -c user.name=gate-scripts -c user.email=gate-scripts@localhost commit -q -a -m "a parser line the cells end"
+}
+# job_left <machine>: the comparison's job there, or a process under it, still alive after the gate (its pid file kept
+# where the job was ended, not finished); each such process then ended, so that no cell leaves one
+job_left() {
+  local p all= new q
+  p=$(cat "$agent/machines/$1/rw/teq/out/compare/pid" 2> /dev/null)
+  [ -n "$p" ] && kill -0 "$p" 2> /dev/null || return 1
+  new=$p; all=$p
+  while [ -n "$new" ]; do new=$(for q in $new; do pgrep -P "$q"; done | tr '\n' ' '); all="$all $new"; done
+  kill -KILL $all 2> /dev/null
+  return 0
+}
+if piece_has driver-extra; then
+piece_ran driver-extra
+need_driver
+# One more comparison machine once the projects have ended (tests/gate.sh's extra_machine): a cap of one comparison
+# machine (GATE_COMPARE_MACHINES 1) and two timing lines, the projects' machine h1 free once its project ends (lila's,
+# failing at once without a checkout: the gate's one failed line, exit 1). The shards' line is a stand-in parser whose
+# end the cell decides (extra_parser), so that the lines are dealt after the extra machine's state the cell is about,
+# on any host's load. Where h1 keeps master's and the reference's builds and is waiting to measure, it is taken and,
+# with a target no deal fits (every machine ready measures), measures one of the two lines; where it keeps none, it is
+# released at once and the one machine measures both; where its build has started and not ended, the lines are dealt
+# without it and the gate ends without waiting for it, its job's processes ended there (the build never ends).
+extra_parser
+echo "$agent/machines/h1/rw/teq/out/compare/status measure-wanted" > "$agent/parser-waits"
+kept=h1 compare_target=1 compare_machines=1 gate "$work/driver-extra-kept.log" "$extra_pool" --only parser,budget,runtime,lila-export --master-rev HEAD
+code=$?
+log=$work/driver-extra-kept.log
+check "driver: the projects' machine, its builds kept, taken once the projects end and dealt a line beside the comparison's one" "$log" eval '[ $code = 1 ] && only_lila_failed "$log" &&
+  grep -q -E "^[0-9:]+ comparison: h1 taken once the projects ended, its builds kept, prepared for budget runtime$" "$log" &&
+  grep -q -E "^compare .* ok +measure: the lines on 2 of 2 machines ready" "$log" && row "(budget|runtime)" h1 "$log" | grep -q " ok "'
+printf '%s\n' "$agent/marks/h1-kept-asked asked" "gone $agent/claims/h1" > "$agent/parser-waits"
+compare_machines=1 gate "$work/driver-extra-none.log" "$extra_pool" --only parser,budget,runtime,lila-export --master-rev HEAD
+code=$?
+log=$work/driver-extra-none.log
+check "driver: the projects' machine without kept builds released at once, the comparison's one machine measuring both" "$log" eval '[ $code = 1 ] && only_lila_failed "$log" &&
+  grep -q -E "^compare +h1 .* ok +not a fourth comparison machine: master.s and the reference.s builds are not kept there" "$log" &&
+  grep -q -E "^compare .* ok +measure: the lines on 1 of 1 machines ready" "$log" && ! row "(budget|runtime)" h1 "$log" | grep -q .'
+echo "$agent/machines/h1/slow-build-started started" > "$agent/parser-waits"
+kept=h1 slow=240 compare_machines=1 gate "$work/driver-extra-slow.log" "$extra_pool" --only parser,budget,runtime,lila-export --master-rev HEAD
+code=$?
+log=$work/driver-extra-slow.log
+left=$(job_left h1 && echo yes)
+echo "a process of the job left on h1 after the gate: ${left:-no}" >> "$log"
+check "driver: the projects' machine still building when the lines are dealt is dealt none, its job's processes ended there, the gate not waiting for its build" "$log" eval '[ $code = 1 ] && only_lila_failed "$log" &&
+  grep -q -E "^compare +h1 .* ok +not dealt, not ready at the deal: its job ended \(pid [0-9]+\); released" "$log" &&
+  grep -q -E "^compare .* ok +measure: the lines on 1 of 1 machines ready" "$log" && [ ! -e "$agent/machines/h1/slow-build-ended" ] && [ -z "$left" ] &&
+  [ ! -e "$agent/claims/h1" ]'
+git -C "$landing" reset -q --hard "$extra_base"
+fi
+if piece_has driver-extra-faults; then
+piece_ran driver-extra-faults
+need_driver
+# The extra machine and the comparison's jobs under faults planted in the stand-in agent (tests/gate-agent/run.sh's
+# GATE_AGENT_HOLD_KIND, _STOP_FAILS, _LOSE_MEASURE), the review's four reproducers of (b)'s part, each against its own
+# expectation and each red on the gate before its round:
+# - late: h1's answer to the kind question held until m1 is dealt its lines (the deal made while h1 is being claimed):
+#   h1 is ended at the deal, never built, released, and the gate does not wait for it;
+# - stopped: the gate stopped (TERM) while h1's kind question is unanswered: every claim released, h1's among them;
+# - cannot stop: h1 still building at the deal and the stop of its job cannot start there: said, a failure, the job
+#   named as left running;
+# - lost lines: m1's lines never reach it, its job waits out GATE_COMPARE_SECONDS: the job ended before the release.
+extra_parser
+echo "$agent/marks/h1-kind held" > "$agent/parser-waits"
+GATE_AGENT_HOLD_KIND="h1:$agent/machines/m1/rw/teq/out/compare/measure" kept=h1 slow=240 compare_machines=1 \
+  gate "$work/driver-extra-late.log" "$extra_pool" --only parser,budget,runtime,lila-export --master-rev HEAD
+code=$?
+log=$work/driver-extra-late.log
+left=$(job_left h1 && echo yes)
+echo "a process of the job left on h1 after the gate: ${left:-no}" >> "$log"
+check "driver: the extra machine whose claim is answered after the deal is ended at the deal, never built, released, not waited for" "$log" eval '[ $code = 1 ] && only_lila_failed "$log" &&
+  grep -q -E "^compare +h1 .* ok +not dealt, not ready at the deal: no job of it running; released" "$log" &&
+  grep -q -E "^compare .* ok +measure: the lines on 1 of 1 machines ready" "$log" && [ ! -e "$agent/machines/h1/slow-build-started" ] &&
+  [ -z "$left" ] && [ ! -e "$agent/claims/h1" ]'
+echo "$agent/never held" > "$agent/parser-waits"
+GATE_AGENT_HOLD_KIND="h1:$agent/never" kept=h1 compare_machines=1 stop_at=$agent/marks/h1-kind \
+  gate "$work/driver-extra-stopped.log" "$extra_pool" --only parser,budget,runtime,lila-export --master-rev HEAD
+code=$?
+log=$work/driver-extra-stopped.log
+check "driver: a gate stopped while the extra machine's kind question is unanswered releases every claim, the extra one's among them" "$log" eval '[ $code != 0 ] && [ -e "$agent/marks/h1-kind" ] &&
+  [ -z "$(ls "$agent/claims" 2> /dev/null)" ]'
+echo "$agent/machines/h1/slow-build-started started" > "$agent/parser-waits"
+GATE_AGENT_STOP_FAILS=h1 kept=h1 slow=240 compare_machines=1 \
+  gate "$work/driver-extra-nostop.log" "$extra_pool" --only parser,budget,runtime,lila-export --master-rev HEAD
+code=$?
+log=$work/driver-extra-nostop.log
+left=$(job_left h1 && echo yes)
+echo "a process of the job left on h1 after the gate: ${left:-no}" >> "$log"
+check "driver: an extra machine's job whose stop cannot start is said left running, a failure, not ended" "$log" eval '[ $code = 1 ] &&
+  row compare h1 "$log" | grep -q -E " FAIL +not dealt, not ready at the deal: its job left running: the stop did not run, twice \(stand-in: the stop cannot start \(planted\)\); released" &&
+  [ "$left" = yes ]'
+: > "$agent/parser-waits"
+GATE_AGENT_LOSE_MEASURE=m1 compare_seconds=40 compare_machines=1 \
+  gate "$work/driver-extra-lost.log" "$(printf 'm1 free\nm2 free')" --only parser,budget,runtime --master-rev HEAD
+code=$?
+log=$work/driver-extra-lost.log
+left=$(job_left m1 && echo yes)
+echo "a process of the job left on m1 after the gate: ${left:-no}" >> "$log"
+check "driver: a comparison job out of time is ended before its machine is released" "$log" eval '[ $code = 1 ] &&
+  row compare m1 "$log" | grep -q -E " FAIL +the job did not end within GATE_COMPARE_SECONDS; its job ended \(pid [0-9]+\)" &&
+  [ -z "$left" ] && [ ! -e "$agent/claims/m1" ]'
+git -C "$landing" reset -q --hard "$extra_base"
 fi
 if piece_has driver-pieces; then
 piece_ran driver-pieces
@@ -4076,19 +4223,22 @@ check "refused reads: the judge's planted records judged as they must be" "$work
 check "gate's rows: every line dealt to the shards has its row in tests/gate-times.txt" "$work/gate-rows.log" \
   eval 'python3 tests/support/gate_rows.py --self-test > "$work/gate-rows.log" 2>&1 && python3 tests/support/gate_rows.py tests/gate.sh tests/gate-times.txt >> "$work/gate-rows.log" 2>&1'
 # A comparison job left running by an aborted gate, on the machine a later gate's job starts on (tests/gate.sh's
-# earlier_job): ended with its children, a process its pid file names whose command is not a job's left alone (a pid
+# earlier_job): ended with every process under it (its child's child among them), a process its pid file names whose
+# command is not a job's left alone (a pid
 # the system gave another process since); and a job's end (tests/gate-compare.sh's finish) removes the pid file while
 # it is its own, and leaves a later job's.
 ej=$work/earlier-job
 mkdir -p "$ej/out/compare"
-eval "$(sed -n '/^earlier_job=/p' tests/gate.sh)"
-(exec -a "bash out/compare/gate-compare.sh" sleep 300) &
+eval "$(sed -n "/^read -r -d '' earlier_job << 'EOF'/,/^EOF\$/p" tests/gate.sh)"
+(exec -a "bash out/compare/gate-compare.sh" bash -c 'bash -c "sleep 300 & echo \$! > $1; wait" & wait' - "$ej/grandchild") &
 fake=$!
 sleep 1
 echo $fake > "$ej/out/compare/pid"
 ej_said=$(cd "$ej" && bash -c "$earlier_job")
 sleep 1
 if kill -0 $fake 2> /dev/null; then ej_fake=alive; kill $fake; else ej_fake=ended; fi
+grandchild=$(cat "$ej/grandchild" 2> /dev/null)
+if [ -n "$grandchild" ] && kill -0 "$grandchild" 2> /dev/null; then ej_grand=alive; kill "$grandchild"; else ej_grand=ended; fi
 sleep 300 &
 other=$!
 echo $other > "$ej/out/compare/pid"
@@ -4101,9 +4251,9 @@ echo 1 > "$ej/out/compare/pid"
 ej_later=$([ -s "$ej/out/compare/pid" ] && echo kept || echo removed)
 (out=$ej/out/compare status=$ej/out/compare/status; echo $$ > "$out/pid"; finish 0) > /dev/null 2>&1
 ej_own=$([ -e "$ej/out/compare/pid" ] && echo kept || echo removed)
-echo "fake $ej_fake ($ej_said); unrelated $ej_other ($ej_other_said); a later job's pid file $ej_later; its own $ej_own" > "$work/earlier-job.log"
+echo "fake $ej_fake ($ej_said), its child's child ${grandchild:-unread} $ej_grand; unrelated $ej_other ($ej_other_said); a later job's pid file $ej_later; its own $ej_own" > "$work/earlier-job.log"
 check "comparison: an aborted gate's job ended at a later gate's start, another process left, a job's end removing its own pid file alone" "$work/earlier-job.log" \
-  eval '[ $ej_fake = ended ] && [ "$ej_said" = "an earlier gate'"'"'s job ended: pid $fake" ] && [ $ej_other = alive ] && [ -z "$ej_other_said" ] &&
+  eval '[ $ej_fake = ended ] && [ -n "$grandchild" ] && [ $ej_grand = ended ] && [ "$ej_said" = "an earlier gate'"'"'s job ended: pid $fake" ] && [ $ej_other = alive ] && [ -z "$ej_other_said" ] &&
     [ $ej_later = kept ] && [ $ej_own = removed ]'
 
 # The table of inline methods called through an export from a third module (tests/support/export_inline.py, run
