@@ -34,10 +34,16 @@
 # frontend in turn. Before them a session under `--own`, which answers the classes of the owned
 # files for a build tool's discovery. Every session types its full builds at the automatic count and
 # every fresh session it is compared with by one worker (tests/support/sessions.sh); the last line
-# says which sessions forked.
+# says which sessions forked. First of all, two kinds of fresh processes: the command lines a session refuses
+# before it starts (no target; a JVM session with no directory, or given a jar), and a check whose capture the
+# environment forces without products (TEQ_CAPTURE, its line under --time; TEQ_CAPTURE_CENSUS, its census) over a
+# client of a library compiled to its own products, every check's status held and the census's records read, with the
+# plants of those two cells after them; with REF=<binary>, each is also compared with that binary's stdout, stderr
+# and status, or its capture line and census.
 cd "$(dirname "$0")/.."
 TEQ=${TEQ:-./target/release/teq}
 TEQ=$(cd "$(dirname "$TEQ")" && pwd)/$(basename "$TEQ")
+[ -z "${REF:-}" ] || REF=$(cd "$(dirname "$REF")" && pwd)/$(basename "$REF")
 . tests/support/jars.sh
 . tests/support/sessions.sh
 pass=0
@@ -62,6 +68,142 @@ work=$(mktemp -d)
 trap 'stop; rm -rf "$work"' EXIT
 sessions_log "$work/workers.log"
 WPID=
+
+# refused <what> <stderr's line> <command line..>: nothing on stdout, the one line on stderr, status 2.
+refused() {
+  local what=$1 line=$2 bin out status lines
+  shift 2
+  for bin in "$TEQ" ${REF:+"$REF"}; do
+    out=$(cd "$work" && timeout 60 "$bin" "$@" < /dev/null 2> "$work/refused.err")
+    status=$?
+    lines=$(wc -l < "$work/refused.err" | tr -d ' ')
+    expect "$what ($bin)" "$out|$(cat "$work/refused.err")|$lines|$status" "|$line|1|2"
+  done
+}
+refused "a session with no target" "teq compiler watch needs --split dir, -o file, -o dir with --target jvm, or --check" compiler watch Main.scala
+refused "a JVM session with no directory" "teq compiler watch --target jvm needs -o dir, a directory of class files" compiler watch Main.scala --target jvm
+refused "a JVM session given a jar" "teq compiler watch --target jvm needs -o dir, a directory of class files" compiler watch Main.scala --target jvm -o never.jar
+
+cap=$work/capture
+mkdir -p "$cap/lib" "$cap/client"
+printf 'package lib\nobject Lib:\n  inline def twice(x: Int): Int = x + x\n' > "$cap/lib/Lib.scala"
+printf 'object Client:\n  def main(args: Array[String]): Unit = println(lib.Lib.twice(args.length))\n' > "$cap/client/Client.scala"
+client=$cap/client/Client.scala
+# captured <binary> <client>: the capture's records and those dropped, as `--time` reports them, of the client's
+# check by the binary with TEQ_CAPTURE set; `FAULT <why>` where the check does not end 0 or no capture with a
+# record finished.
+captured() {
+  local status line
+  TEQ_CAPTURE=1 timeout 120 "$1" compiler check --classpath "$cap/products" "$2" --time > /dev/null 2> "$cap/time.err"
+  status=$?
+  if [ $status -ne 0 ]; then
+    echo "FAULT the check ended $status"
+    return
+  fi
+  line=$(sed -n 's/^capture: finished in [0-9.]* ms, \([0-9]*\) records in .*, \([0-9]*\) dropped with their typings$/\1 \2/p' "$cap/time.err")
+  case "$line" in [1-9]*) echo "$line" ;; *) echo "FAULT no capture finished: found '$line'" ;; esac
+}
+# census_fault <file>: what is wrong with a census, nothing for the records the compiler writes (`row`, its
+# construct and five counts, at least one; `orphans`, `discarded` and `unsolved` with a count, once each; `missing`
+# with a construct and a place) and no orphan.
+census_fault() {
+  awk -F '\t' '
+    function stop(why) { if (!said) print why; said = 1 }
+    $1 == "row" {
+      if (NF != 7 || $2 == "") stop("a row without its fields: " $0)
+      for (i = 3; i <= 7; i++) if ($i !~ /^[0-9]+$/) stop("a row without its fields: " $0)
+      rows++
+      next
+    }
+    $1 == "orphans" || $1 == "discarded" || $1 == "unsolved" {
+      if (NF != 2 || $2 !~ /^[0-9]+$/) stop("a total without its count: " $0)
+      else if ($1 == "orphans" && $2 != 0) stop("orphans: " $2)
+      totals[$1]++
+      next
+    }
+    $1 == "missing" && NF == 3 { next }
+    { stop("no census record: " $0) }
+    END {
+      if (!rows) stop("no row")
+      if (totals["orphans"] != 1 || totals["discarded"] != 1 || totals["unsolved"] != 1) stop("not one each of orphans, discarded and unsolved")
+    }
+  ' "$1"
+}
+# censused <binary> <client> <census>: the census of the client's check by the binary, written to the file, which
+# is removed first (the compiler appends to it); `FAULT <why>` where the check does not end 0 or the census is
+# not one (`census_fault`), else nothing.
+censused() {
+  local status fault
+  rm -f "$3"
+  TEQ_CAPTURE_CENSUS="$3" timeout 120 "$1" compiler check --classpath "$cap/products" "$2" > /dev/null 2>&1
+  status=$?
+  if [ $status -ne 0 ]; then
+    echo "FAULT the check ended $status"
+  elif [ ! -s "$3" ]; then
+    echo "FAULT no census written"
+  else
+    fault=$(census_fault "$3")
+    [ -z "$fault" ] || echo "FAULT $fault"
+  fi
+}
+# planted <what> <the fault it must be caught by> <what was found>: a plant is caught by its own fault, whose name
+# stands alone or before `: ` and what was read.
+planted() {
+  case "$3" in "FAULT $2" | "FAULT $2: "*) ok ;; *) bad "plant: $1: expected the fault '$2', found '${3:-no fault}'" ;; esac
+}
+# census_plant <what> <sed script> <the fault>: a census's own judgment, over the client's census changed by the script.
+census_plant() {
+  sed "$2" "$cap/census.teq" > "$cap/census.plant"
+  planted "a census with $1" "$3" "FAULT $(census_fault "$cap/census.plant")"
+}
+if ! timeout 120 "$TEQ" compiler check --products "$cap/products" "$cap/lib/Lib.scala" > "$cap/lib.log" 2>&1; then
+  bad "the inline library's products: $(head -c 300 "$cap/lib.log")"
+else
+  line=$(captured "$TEQ" "$client")
+  case "$line" in FAULT*) bad "TEQ_CAPTURE without products: ${line#FAULT }" ;; *) ok ;; esac
+  if [ -n "${REF:-}" ]; then
+    ref=$(captured "$REF" "$client")
+    case "$ref" in FAULT*) bad "TEQ_CAPTURE without products, REF: ${ref#FAULT }" ;; *) expect "TEQ_CAPTURE without products, as REF" "$line" "$ref" ;; esac
+  fi
+  fault=$(censused "$TEQ" "$client" "$cap/census.teq")
+  if [ -z "$fault" ]; then ok; else bad "TEQ_CAPTURE_CENSUS without products: ${fault#FAULT } ($(head -c 300 "$cap/census.teq" 2> /dev/null))"; fi
+  if [ -n "${REF:-}" ]; then
+    ref=$(censused "$REF" "$client" "$cap/census.ref")
+    if [ -n "$ref" ]; then bad "TEQ_CAPTURE_CENSUS without products, REF: ${ref#FAULT }"; else expect "TEQ_CAPTURE_CENSUS without products, as REF" "$(cat "$cap/census.teq")" "$(cat "$cap/census.ref")"; fi
+  fi
+  # The plants of the two cells above, each caught by its own line (the cells themselves are the control): a
+  # compiler that ends 19 after its whole run, one that never starts, one that ends 0 and writes nothing (a census
+  # of an earlier run left in place), a client with a type error, and a tool that writes `row` and no orphan.
+  printf '#!/usr/bin/env bash\n%q "$@"\nexit 19\n' "$TEQ" > "$cap/ends-19"
+  printf '#!/bin/sh\nexit 0\n' > "$cap/writes-nothing"
+  cat > "$cap/bare-row" << 'EOF'
+#!/bin/sh
+[ -z "$TEQ_CAPTURE_CENSUS" ] || printf 'row\norphans\t0\n' >> "$TEQ_CAPTURE_CENSUS"
+exit 0
+EOF
+  chmod +x "$cap/ends-19" "$cap/writes-nothing" "$cap/bare-row"
+  printf 'object Client:\n  def main(args: Array[String]): Unit = println(lib.Lib.twice("three"))\n' > "$cap/client/Mistyped.scala"
+  planted "a capture whose compiler ends 19" "the check ended 19" "$(captured "$cap/ends-19" "$client")"
+  planted "a census whose compiler ends 19" "the check ended 19" "$(censused "$cap/ends-19" "$client" "$cap/census.plant")"
+  planted "a capture whose compiler never starts" "the check ended 127" "$(captured "$cap/no-such-compiler" "$client")"
+  cp "$cap/census.teq" "$cap/census.plant"
+  planted "a census whose compiler never starts, an earlier one in place" "the check ended 127" "$(censused "$cap/no-such-compiler" "$client" "$cap/census.plant")"
+  planted "a capture whose compiler writes nothing" "no capture finished" "$(captured "$cap/writes-nothing" "$client")"
+  cp "$cap/census.teq" "$cap/census.plant"
+  planted "a census whose compiler writes nothing, an earlier one in place" "no census written" "$(censused "$cap/writes-nothing" "$client" "$cap/census.plant")"
+  planted "a capture of a client with a type error" "the check ended 1" "$(captured "$TEQ" "$cap/client/Mistyped.scala")"
+  planted "a census of a client with a type error" "the check ended 1" "$(censused "$TEQ" "$cap/client/Mistyped.scala" "$cap/census.plant")"
+  planted "a census of a bare row" "a row without its fields" "$(censused "$cap/bare-row" "$client" "$cap/census.plant")"
+  census_plant "a row lacking a count" $'1s/\t[0-9]*$//' "a row without its fields"
+  census_plant "a row whose count is no number" $'1s/\t[0-9]*$/\tmany/' "a row without its fields"
+  census_plant "a row with no construct" $'1s/^row\t[^\t]*/row\t/' "a row without its fields"
+  census_plant "an orphan" $'s/^orphans\t0$/orphans\t1/' "orphans"
+  census_plant "no row" '/^row/d' "no row"
+  census_plant "a total lacking its count" $'s/^discarded\t[0-9]*$/discarded/' "a total without its count"
+  census_plant "no total of orphans" '/^orphans/d' "not one each of orphans, discarded and unsolved"
+  census_plant "its records twice" 'p' "not one each of orphans, discarded and unsolved"
+  census_plant "a line that is no record" $'1s/^/note\t/' "no census record"
+fi
 # Starts a check session on the given teq arguments; commands go to fd 3, answers come from fd 4.
 start() {
   rm -f "$work/cmd" "$work/ans"

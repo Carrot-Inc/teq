@@ -209,7 +209,7 @@ pub enum Positions {
 
 /// The texts handed in with `text`, by canonical path: read in the place of the files on disk.
 #[derive(Default)]
-struct Overlays {
+pub(crate) struct Overlays {
     texts: FxMap<PathBuf, String>,
     /// The canonical path of each path a text came for, so that the text is found again by the
     /// path as given once the file is gone and no longer resolves.
@@ -251,7 +251,7 @@ fn canonical(path: &str) -> PathBuf {
 /// A program file between builds: its text and, when parsed for that text, its ASTs. While a
 /// build's stores hold the text, `text` is empty; `reparse` marks a text that was replaced there
 /// without its AST.
-struct Entry {
+pub(crate) struct Entry {
     path: String,
     /// The canonical path, by which the texts of `text` are found; the path itself when the
     /// file cannot be resolved.
@@ -280,7 +280,7 @@ struct Timings {
 }
 
 #[derive(Default)]
-struct Report {
+pub(crate) struct Report {
     ok: bool,
     changed: Vec<String>,
     /// The class files of a JVM build that the previous build wrote and this one has no class for.
@@ -318,7 +318,7 @@ struct Report {
 }
 
 /// What a session builds after typing.
-enum Target {
+pub(crate) enum Target {
     /// The split JavaScript build into the directory.
     Js(String),
     /// The one-file JavaScript build into the file (`-o` without `--split`), a script or, where
@@ -333,7 +333,7 @@ enum Target {
 /// The class files a JVM session wrote, kept so that a build that changed nothing still puts
 /// back what another tool deleted, and a hash of each as written.
 #[derive(Default)]
-struct JvmState {
+pub(crate) struct JvmState {
     written: FxMap<String, (u64, std::sync::Arc<Vec<u8>>)>,
     last: Vec<jvm::Emitted>,
     /// The class files per unit, which a retype's build takes again where nothing they were made
@@ -399,26 +399,10 @@ pub fn run(opts: &Options) -> ! {
     if let Some(v) = opts.analysis_version {
         let _ = ANALYSIS_VERSION.set(v);
     }
-    let target = if opts.check {
-        Target::Check
-    } else if opts.jvm {
-        match opts.output.clone() {
-            Some(dir) if !dir.ends_with(".jar") => Target::Jvm(dir),
-            _ => {
-                eprintln!("teq compiler watch --target jvm needs -o dir, a directory of class files");
-                std::process::exit(2);
-            }
-        }
-    } else {
-        match (opts.split.clone(), opts.output.clone()) {
-            (Some(dir), _) => Target::Js(dir),
-            (None, Some(file)) => Target::JsFile(file),
-            (None, None) => {
-                eprintln!("teq compiler watch needs --split dir, -o file, -o dir with --target jvm, or --check");
-                std::process::exit(2);
-            }
-        }
-    };
+    let target = session_target(opts).unwrap_or_else(|message| {
+        eprintln!("{}", message);
+        std::process::exit(2);
+    });
     write::for_parent();
     // What a build's merges hand to threads of their own to drop is freed before the session goes
     // idle (`next_command`).
@@ -480,41 +464,7 @@ pub fn run(opts: &Options) -> ! {
         let mut report = Report { fallback: Some(std::mem::take(&mut reason)), build: build_id, ..Report::default() };
         report.ms.attempt = retry.as_ref().map(|r| r.attempt);
         let mut diags = Diagnostics::default();
-        let paths = crate::collect_program_paths(opts);
-        let mut next: Vec<Entry> = Vec::with_capacity(paths.len());
-        let mut previous: FxMap<String, Entry> = entries.drain(..).map(|e| (e.path.clone(), e)).collect();
-        let mut unreadable = None;
-        for path in &paths {
-            match previous.remove(path) {
-                Some(mut e) => {
-                    // A text handed in since the entry was read stands in for it here too, and
-                    // an entry read from a text since withdrawn or named by the request that
-                    // took this path (no modification time), or whose file was modified since,
-                    // is read from disk again.
-                    let fresh = match overlays.get(&e.canonical) {
-                        Some(text) => Some((text.clone(), None)),
-                        None if e.mtime.is_none() || modified(&e.path) != e.mtime => read_file(&e.canonical, &e.path, &overlays).ok(),
-                        None => None,
-                    };
-                    if let Some((text, mtime)) = fresh {
-                        if text != e.text {
-                            e.text = text;
-                            e.asts = None;
-                        }
-                        e.mtime = mtime;
-                    }
-                    next.push(e)
-                }
-                None => {
-                    let canonical = canonical(path);
-                    match read_file(&canonical, path, &overlays) {
-                        Ok((text, mtime)) => next.push(Entry { path: path.clone(), canonical, text, asts: None, mtime, reparse: false }),
-                        Err(e) => unreadable = Some(format!("cannot read {}: {}", path, e)),
-                    }
-                }
-            }
-        }
-        let mut removed: Vec<String> = previous.into_keys().collect();
+        let (mut removed, unreadable, canon) = read_session_entries(opts, &mut entries, &overlays);
         // The files the attempt found gone are the answer's, with what went since.
         if let Some(r) = &mut retry {
             removed.append(&mut r.removed);
@@ -522,20 +472,9 @@ pub fn run(opts: &Options) -> ! {
         removed.sort();
         removed.dedup();
         report.removed = removed;
-        entries = next;
-        let canon = canonical_index(&entries);
         report.ms.read = t_read.elapsed();
         let t_open = Instant::now();
-        // A jar that cannot be opened fails the build as an unreadable input does: the session
-        // answers and waits for the next build, which opens the jars again. A jar that carries
-        // products' manifest is refused so, at every build (`Classpath::open_for`).
-        let (cp, unreadable) = match unreadable {
-            Some(msg) => (None, Some(msg)),
-            None => match crate::try_open_jars_for(opts, Some(&crate::products::started_by())) {
-                Ok(cp) => (cp, None),
-                Err(msg) => (None, Some(msg)),
-            },
-        };
+        let (cp, unreadable) = open_session_classpath(opts, unreadable);
         let opening = t_open.elapsed();
         if let Some(msg) = unreadable {
             report.errors.push(json_object(&[("message", JsonValue::Str(&msg))]));
@@ -562,172 +501,24 @@ pub fn run(opts: &Options) -> ! {
         }
 
         let t_parse = Instant::now();
-        let std = crate::std_layout(opts, cp.as_ref());
-        let n_std = std.len();
-        if std_asts.len() != n_std {
-            std_asts = (0..n_std).map(|_| None).collect();
-        }
-        let mut files: Vec<SourceFile> = std.iter().map(|s| SourceFile { path: s.index.path.to_string(), text: String::new(), is_std: true, key: s.index.path.to_string() }).collect();
-        let mut slots: Vec<Option<Vec<Ast>>> = std_asts.iter_mut().map(Option::take).collect();
-        let keys = crate::program_keys(opts, entries.iter().map(|e| e.path.as_str()));
-        for (e, key) in entries.iter_mut().zip(keys) {
-            files.push(SourceFile { path: e.path.clone(), text: std::mem::take(&mut e.text), is_std: false, key });
-            slots.push(e.asts.take());
-        }
-        let parallel = frontend::parallel(&files);
-        let program_bytes: usize = files[n_std..].iter().map(|f| f.text.len()).sum();
-        let mut used = frontend::UsedNames::default();
-        // The files parsed now have their syntax diagnostics replaced; a file whose tree was
-        // kept keeps its own, and a file gone takes its own with it.
-        let parsed_now: Vec<usize> = (n_std..files.len()).filter(|&f| slots[f].is_none()).collect();
-        frontend::parse_files(&files, n_std..files.len(), &mut slots, &mut interner, &mut diags, Some(&mut used), parallel, usize::MAX, opts.syntax, &opts.source_at, &[]);
-        for &f in &parsed_now {
-            syntax.remove(&entries[f - n_std].canonical);
-        }
-        for d in diags.items.drain(..) {
-            syntax.entry(entries[d.file.0 as usize - n_std].canonical.clone()).or_default().push(d);
-        }
-        syntax.retain(|c, _| canon.contains_key(c));
-        // A file parsed for an earlier build of the session stays parsed: its names are known.
-        for (i, e) in entries.iter().enumerate() {
-            if e.asts.is_none() && slots[n_std + i].is_some() {
-                for ast in slots[n_std + i].as_ref().unwrap() {
-                    frontend::note_used_names(ast, &mut used, &interner);
-                }
-            }
-        }
-        let scalajs_unlocked = opts.classpath.iter().any(|p| p.contains("_sjs1_")) || frontend::names_scalajs(&used, &interner);
-        let mut selected = frontend::select_std(&std, &used, &interner, scalajs_unlocked);
-        for i in 0..n_std {
-            selected[i] |= slots[i].is_some();
-        }
-        for i in (0..n_std).filter(|&i| selected[i]) {
-            files[i].text = std[i].text.to_string();
-        }
-        // The std's trees keep the names' spans where the index records them (`Syntax::index`).
-        let std_syntax = crate::parser::Syntax { index: opts.index, ..Default::default() };
-        let parsed_before: Vec<bool> = slots[..n_std].iter().map(Option::is_some).collect();
-        frontend::parse_files(&files, (0..n_std).filter(|&i| selected[i]), &mut slots, &mut interner, &mut diags, None, parallel, frontend::STD_WORKERS, std_syntax, &[], &[]);
-        if opts.index {
-            for (slot, _) in slots[..n_std].iter_mut().zip(&parsed_before).filter(|(_, &before)| !before) {
-                slot.iter_mut().flatten().for_each(Ast::shrink_index_spans);
-            }
-        }
-        let (mut flat, blocks_of) = frontend::lay_out(&mut files, slots, &std);
-        let largest_unit = frontend::largest_unit_bytes(&files, &flat, &blocks_of);
-        let (jar_files, jdk_file) = crate::jar_pseudo_files(opts, &mut files, &mut flat);
-        let asts = Asts::new(flat);
-        let sources = Sources::new(files);
+        let (asts, sources, n_std, blocks_of, std, selected, scalajs_unlocked, program_bytes, largest_unit, jar_files, jdk_file) =
+            parse_session_inputs(opts, cp.as_ref(), &mut entries, &mut std_asts, &mut syntax, &canon, &mut interner, &mut diags);
         report.ms.parse = t_parse.elapsed();
-        // A std file's path is its document's (`attach::std_document_path`), where a language
-        // server's session locates the std's declarations and records.
-        let std_document = |slot: usize| if opts.index { crate::typer::loader::attach::std_document_path(&sources[slot].path) } else { None };
-        let query_files = crate::typer::index::Files {
-            paths: (0..sources.len())
-                .map(|f| {
-                    let entry = if f < n_std { None } else { entry_of_file(f, n_std, entries.len(), &blocks_of) };
-                    match entry {
-                        Some(i) => Some(entries[i].canonical.clone()),
-                        None => (0..n_std).find(|&i| i == f || blocks_of[i].contains(&f)).and_then(std_document),
-                    }
-                })
-                .collect(),
-            positions: opts.positions,
-        };
-        let scalajs_unlocked = scalajs_unlocked && !used.defines_scalajs;
+        let query_files = session_query_files(opts, &sources, &entries, n_std, &blocks_of);
 
         let mut typer: Option<Typer> = None;
         // The last build's reach, while the retypes since leave it as it was (`emit::kept`).
         let mut kept_reach: Option<emit::kept::Kept> = None;
         emit_cache = emit::Cache::default();
         let mut std_parsed: Vec<bool> = selected.clone();
-        // The file each unit's classes are reported under: a `package p:` block's is its file's.
-        let mut unit_file: Vec<FileId> = (0..sources.len()).map(|i| FileId(i as u32)).collect();
-        for (file, blocks) in blocks_of.iter().enumerate() {
-            for &b in blocks {
-                unit_file[b] = FileId(file as u32);
-            }
-        }
+        let unit_file = session_unit_files(&sources, &blocks_of);
         {
             let t_type = Instant::now();
             session_inventory(full_builds, "before the typer", &interner, &[]);
             let mut t = Typer::new(&asts, &sources, &mut interner);
-            // A session's texts change: what the parser recovered may come and go with any edit.
-            t.recovered = true;
-            // Whether the program has a syntax error, before its bodies are typed: what a decision
-            // reading whether an error was reported reads (`Worker::history`), as dotty's parser
-            // reports it ahead of the typer, on every worker.
-            t.diags.syntax_errors = syntax_has_errors(&syntax);
-            if let Some((types, lists)) = store_hint {
-                t.types.reserve(types + types / 4, lists + lists / 4);
-            }
-            let (threads, automatic) = match &retry {
-                Some(r) if !r.products => (1, false),
-                _ => match full_build_threads(opts, full_builds, program_bytes, largest_unit) {
-                    (_, true) if gave_way => (1, false),
-                    counted => counted,
-                },
-            };
-            t.threads = threads;
-            #[cfg(debug_assertions)]
-            if let Some(r) = &retry {
-                assert_attempt_left_nothing(r);
-            }
-            crate::install_std(&mut t, std, &selected, &blocks_of, scalajs_unlocked);
-            crate::open_classpath(opts, &mut t, cp, jar_files, jdk_file);
-            if let Some(main) = &opts.main {
-                t.set_main_name(main);
-            }
-            t.cacheable_state = opts.cacheable_state.clone();
-            t.known_caches = !opts.no_known_caches;
-            t.macro_state_per_worker = opts.macro_state_per_worker;
-            t.dialect = opts.dialect;
-            // This full build's policy, fixed until it ends (`Diagnostics::policy`): a retype keeps it.
-            t.diags.policy = std::sync::Arc::new(opts.policy());
-            // The unused imports: warnings under the flag, else a language server's hints.
-            t.unused.mode = match (opts.wunused_imports, opts.index) {
-                (true, _) => crate::typer::unused::Mode::Warn,
-                (false, true) => crate::typer::unused::Mode::Hint,
-                (false, false) => crate::typer::unused::Mode::Off,
-            };
-            t.unused.defs = crate::typer::unused::DefKinds::of(&t.diags.policy.unused);
-            t.inline.max_depth = opts.max_inlines;
-            t.inline.max_trees = opts.max_inlined_trees;
-            t.inline.retain_trees = opts.retain_trees;
-            t.inline.production = opts.release;
-            // A JVM session writes every entry point's class, as `--all-mains` does.
-            let js = matches!(target, Target::Js(_) | Target::JsFile(_));
-            t.inline.es_modules = matches!(target, Target::Js(_));
-            t.inline.outlines = js && !opts.no_outline;
-            t.choose_entry = js;
-            // A resident check reports and emits nothing, as a check does (`main`): what only the
-            // backends read, the selectors' bodies and a companion's mirror members, waits for a
-            // first use, a macro's.
-            t.emits_bodies = !matches!(target, Target::Check) || opts.analysis_version.is_some();
-            if opts.jvm {
-                t.set_jvm();
-            }
-            if !opts.classpath.is_empty() || crate::frontend::uses_quotes(&asts, sources.as_slice()) {
-                t.prog.record_types = true;
-            }
-            if crate::typer::capture::forced() || opts.analysis_version.is_some() {
-                t.enable_capture(None);
-            }
-            if opts.analysis_version == Some(jvm::api::WITH_DEPS) {
-                t.deps = Some(Box::default());
-            }
-            t.profile.set_on(opts.profile);
-            if opts.index {
-                t.index = Some(Box::default());
-                // Completion reads the type of a receiver's node (`typer::complete`); a session
-                // that keeps no types otherwise keeps no sources of expressions for it.
-                if !t.prog.record_types {
-                    t.prog.record_types = true;
-                    t.prog.types_only = true;
-                }
-            }
-            #[cfg(debug_assertions)]
-            let numbers_taken = crate::typer::thread::run(crate::shared::numbers_taken_by_others);
+            let automatic = prepare_session_typer(&mut t, opts, &syntax, store_hint, retry.as_ref(), full_builds, gave_way, program_bytes, largest_unit, std, &selected, &blocks_of, scalajs_unlocked, cp, jar_files, jdk_file);
+            configure_session_typer(&mut t, opts, &target, &asts, &sources, &crate::typer::capture::forced);
+            let start = attempt_start();
             t.run();
             if crate::measure::inventory_on() {
                 let (bodies, body_bytes) = asts.bodies();
@@ -750,50 +541,38 @@ pub fn run(opts: &Options) -> ! {
             // A thread of the typing's the system refused (`types::note_worker_refused`): the workers' starts gave the
             // build way; a merge thread's merge ran its share on the caller's thread and is not kept either.
             let refusal = crate::types::take_worker_refused();
-            if t.serial.is_needed() || refusal.is_some() {
-                let why = t.serial.reason().or(refusal).unwrap_or_default();
-                crate::types::view::gave_way(&why);
-                // `TEQ_SERIAL_TRACE`: why, whatever the count and the reason, as a build's own trace prints it.
-                if std::env::var_os("TEQ_SERIAL_TRACE").is_some() {
-                    eprintln!("teq: typed again by one worker: {}", why);
+            let attempt = crate::attempt_of(&t, refusal, || products_changed_within(&t, product_retries));
+            match &attempt {
+                crate::Attempt::GaveWay(why) => {
+                    crate::types::view::gave_way(why);
+                    // `TEQ_SERIAL_TRACE`: why, whatever the count and the reason, as a build's own trace prints it.
+                    if std::env::var_os("TEQ_SERIAL_TRACE").is_some() {
+                        eprintln!("teq: typed again by one worker: {}", why);
+                    }
+                    if automatic && !t.serial.of_diagnostics() {
+                        let module = t.serial.undeclared_module().filter(|(name, c)| t.on_thread(|w| w.declared_by(name, *c))).map(|(name, _)| name);
+                        let until = module.as_ref().map(|m| format!(", until the session restarts with {m} declared")).unwrap_or_default();
+                        eprintln!("{}; later full builds of this session type with one worker{until}", crate::give_way_note(why, module.as_deref()));
+                        gave_way = true;
+                    }
+                    retry = Some(start.retry(&attempt, t0, t0.elapsed(), t.threads, std::mem::take(&mut report.removed)));
                 }
-                if automatic && !t.serial.of_diagnostics() {
-                    let module = t.serial.undeclared_module().filter(|(name, c)| t.on_thread(|w| w.declared_by(name, *c))).map(|(name, _)| name);
-                    let until = module.as_ref().map(|m| format!(", until the session restarts with {m} declared")).unwrap_or_default();
-                    eprintln!("{}; later full builds of this session type with one worker{until}", crate::give_way_note(&why, module.as_deref()));
-                    gave_way = true;
+                crate::Attempt::ProductsChanged(dir) => {
+                    // A directory of products another build published into while this one read it:
+                    // typed again at once from what it holds now, before it is answered.
+                    product_retries += 1;
+                    report.fallback = Some(format!("the products of {} changed", dir));
+                    retry = Some(start.retry(&attempt, t0, t0.elapsed(), t.threads, std::mem::take(&mut report.removed)));
                 }
-                retry = Some(Retry {
-                    requested: t0,
-                    attempt: t0.elapsed(),
-                    threads: t.threads,
-                    removed: std::mem::take(&mut report.removed),
-                    products: false,
-                    #[cfg(debug_assertions)]
-                    numbers_taken,
-                });
-            } else if let Some(dir) = (product_retries < 3).then(|| t.loaded.as_ref().and_then(|l| l.cp.products_changed()).map(str::to_string)).flatten() {
-                // A directory of products another build published into while this one read it:
-                // typed again at once from what it holds now, before it is answered.
-                product_retries += 1;
-                report.fallback = Some(format!("the products of {} changed", dir));
-                retry = Some(Retry {
-                    requested: t0,
-                    attempt: t0.elapsed(),
-                    threads: t.threads,
-                    removed: std::mem::take(&mut report.removed),
-                    products: true,
-                    #[cfg(debug_assertions)]
-                    numbers_taken,
-                });
-            } else {
-                product_retries = 0;
-                full_builds += 1;
-                log_full_build(&t, full_builds - 1, retry.take().filter(|r| !r.products).map(|r| r.threads));
+                crate::Attempt::MergeFailed | crate::Attempt::Accepted => {
+                    product_retries = 0;
+                    full_builds += 1;
+                    log_full_build(&t, full_builds - 1, retry.take().filter(|r| !r.products).map(|r| r.threads));
+                }
             }
             if retry.is_some() {
                 // Not answered: the attempt's typer, trees and texts go as a compaction's do.
-            } else if t.merge_failed {
+            } else if matches!(attempt, crate::Attempt::MergeFailed) {
                 // The merge's check refused the merged program: its
                 // error is the build's answer, nothing reads the program, and the next build is a
                 // full one. So does a build the admission refused (`emit::admit`): what it typed and
@@ -801,16 +580,13 @@ pub fn run(opts: &Options) -> ! {
                 report.ms.type_check = t_type.elapsed() + opening;
                 check_report(&t, &sources, opts, &mut report);
             } else {
-                t.on_thread(|w| w.finish_capture());
-                t.flush_infos();
+                finish_session_attempt(&mut t);
                 store_hint = Some(t.types.len());
                 report.ms.type_check = t_type.elapsed() + opening;
                 if opts.profile {
                     crate::typer::thread::run(|| crate::print_profile(&mut t, report.ms.type_check, opts.profile_json.as_deref()));
                 }
-                present_syntax(&mut t, &syntax, &canon, n_std);
-                let names = jvm_target_names(&mut t, &target);
-                if finish(&mut t, &sources, &asts, &target, opts, &mut report, &mut written, &mut emit_cache, &mut jvm_state, None, &unit_file, &mut kept_reach, false, names) {
+                if answer_full_build(&mut t, &syntax, &canon, n_std, &sources, &asts, &target, opts, &mut report, &mut written, &mut emit_cache, &mut jvm_state, &unit_file, &mut kept_reach) {
                     typer = Some(t);
                 }
             }
@@ -1578,7 +1354,7 @@ fn full_build_threads(opts: &Options, full_builds: usize, program_bytes: usize, 
 
 /// A full build whose parallel attempt gave way: the request it answers, and the attempt's time
 /// and workers.
-struct Retry {
+pub(crate) struct Retry {
     requested: Instant,
     attempt: Duration,
     threads: usize,
@@ -1600,6 +1376,362 @@ fn assert_attempt_left_nothing(r: &Retry) {
     let (numbers, depth, staged, overlay) = crate::typer::thread::run(|| (crate::shared::numbers_taken_by_others(), crate::shared::lock_depth(), crate::shared::staged_completions(), crate::types::in_overlay()));
     assert_eq!(numbers, r.numbers_taken, "the attempt's workers kept their threads' numbers");
     assert_eq!((depth, staged, overlay), (0, 0, false), "the attempt left the loader's lock held, completions staged or an overlay entered");
+}
+
+/// A full build's program files, by the paths the options give: each one's entry of the last build (`entries`),
+/// its text read again where it changed, else a new entry read now; then the entries by canonical path. The
+/// paths the last build had and this one has not, and why a file could not be read.
+pub(crate) fn read_session_entries(opts: &Options, entries: &mut Vec<Entry>, overlays: &Overlays) -> (Vec<String>, Option<String>, FxMap<PathBuf, usize>) {
+    let paths = crate::collect_program_paths(opts);
+    let mut next: Vec<Entry> = Vec::with_capacity(paths.len());
+    let mut previous: FxMap<String, Entry> = entries.drain(..).map(|e| (e.path.clone(), e)).collect();
+    let mut unreadable = None;
+    for path in &paths {
+        match previous.remove(path) {
+            Some(mut e) => {
+                // A text handed in since the entry was read stands in for it here too, and
+                // an entry read from a text since withdrawn or named by the request that
+                // took this path (no modification time), or whose file was modified since,
+                // is read from disk again.
+                let fresh = match overlays.get(&e.canonical) {
+                    Some(text) => Some((text.clone(), None)),
+                    None if e.mtime.is_none() || modified(&e.path) != e.mtime => read_file(&e.canonical, &e.path, overlays).ok(),
+                    None => None,
+                };
+                if let Some((text, mtime)) = fresh {
+                    if text != e.text {
+                        e.text = text;
+                        e.asts = None;
+                    }
+                    e.mtime = mtime;
+                }
+                next.push(e)
+            }
+            None => {
+                let canonical = canonical(path);
+                match read_file(&canonical, path, overlays) {
+                    Ok((text, mtime)) => next.push(Entry { path: path.clone(), canonical, text, asts: None, mtime, reparse: false }),
+                    Err(e) => unreadable = Some(format!("cannot read {}: {}", path, e)),
+                }
+            }
+        }
+    }
+    let removed: Vec<String> = previous.into_keys().collect();
+    *entries = next;
+    let canon = canonical_index(entries);
+    (removed, unreadable, canon)
+}
+
+/// A full build's class path, unless a program file could not be read. A jar that cannot be opened fails the
+/// build as an unreadable input does: the session answers and waits for the next build, which opens the jars
+/// again. A jar that carries products' manifest is refused so, at every build (`Classpath::open_for`).
+pub(crate) fn open_session_classpath(opts: &Options, unreadable: Option<String>) -> (Option<crate::classpath::Classpath>, Option<String>) {
+    match unreadable {
+        Some(msg) => (None, Some(msg)),
+        None => match crate::try_open_jars_for(opts, Some(&crate::products::started_by())) {
+            Ok(cp) => (cp, None),
+            Err(msg) => (None, Some(msg)),
+        },
+    }
+}
+
+/// What a full build's attempt has to leave as it found it when the build is typed again at once
+/// (`assert_attempt_left_nothing`): the threads' numbers other threads than the typing thread took before it.
+pub(crate) struct AttemptStart {
+    #[cfg(debug_assertions)]
+    numbers_taken: usize,
+}
+
+/// Taken just before a full build's typing runs.
+pub(crate) fn attempt_start() -> AttemptStart {
+    AttemptStart {
+        #[cfg(debug_assertions)]
+        numbers_taken: crate::typer::thread::run(crate::shared::numbers_taken_by_others),
+    }
+}
+
+impl AttemptStart {
+    /// The record of a full build typed again at once after its attempt ended as `attempt`: when it was asked for,
+    /// what the attempt took and its workers, the files it found gone, and whether it was a directory of products
+    /// that changed, whose build keeps its workers.
+    pub(crate) fn retry(self, attempt: &crate::Attempt, requested: Instant, took: Duration, threads: usize, removed: Vec<String>) -> Retry {
+        Retry {
+            requested,
+            attempt: took,
+            threads,
+            removed,
+            products: matches!(attempt, crate::Attempt::ProductsChanged(_)),
+            #[cfg(debug_assertions)]
+            numbers_taken: self.numbers_taken,
+        }
+    }
+}
+
+/// An accepted full build's answer: the program's syntax diagnostics presented with the typer's, then what the
+/// session builds of the program (`finish`) into `report`. Whether the typed program is kept for the retypes.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn answer_full_build(
+    t: &mut Typer<'_>,
+    syntax: &Syntax,
+    canon: &FxMap<PathBuf, usize>,
+    n_std: usize,
+    sources: &Sources,
+    asts: &Asts,
+    target: &Target,
+    opts: &Options,
+    report: &mut Report,
+    written: &mut FxMap<String, String>,
+    cache: &mut emit::Cache,
+    jvm_state: &mut JvmState,
+    unit_file: &[FileId],
+    kept: &mut Option<emit::kept::Kept>,
+) -> bool {
+    present_syntax(t, syntax, canon, n_std);
+    let names = jvm_target_names(t, target);
+    finish(t, sources, asts, target, opts, report, written, cache, jvm_state, None, unit_file, kept, false, names)
+}
+
+/// What a session builds, by its options, or the line it refuses them with.
+pub(crate) fn session_target(opts: &Options) -> Result<Target, String> {
+    Ok(if opts.check {
+        Target::Check
+    } else if opts.jvm {
+        match opts.output.clone() {
+            Some(dir) if !dir.ends_with(".jar") => Target::Jvm(dir),
+            _ => return Err("teq compiler watch --target jvm needs -o dir, a directory of class files".to_string()),
+        }
+    } else {
+        match (opts.split.clone(), opts.output.clone()) {
+            (Some(dir), _) => Target::Js(dir),
+            (None, Some(file)) => Target::JsFile(file),
+            (None, None) => return Err("teq compiler watch needs --split dir, -o file, -o dir with --target jvm, or --check".to_string()),
+        }
+    })
+}
+
+/// A full build's files and trees: the program's `entries` with the trees they kept, and the std's slots with
+/// those of earlier builds (`std_asts`), parsed where they have none, the program's syntax diagnostics kept by
+/// file in `syntax`, then laid out as the batch build lays them out (`frontend::lay_out`). The trees, the texts,
+/// the std's count of slots, the package blocks of each file, the std's inputs and which of them are parsed,
+/// whether the Scala.js layer is unlocked, the program's bytes, its largest unit's, and the class path's pseudo
+/// files.
+#[allow(clippy::type_complexity, clippy::too_many_arguments)]
+pub(crate) fn parse_session_inputs(
+    opts: &Options,
+    cp: Option<&crate::classpath::Classpath>,
+    entries: &mut [Entry],
+    std_asts: &mut Vec<Option<Vec<Ast>>>,
+    syntax: &mut Syntax,
+    canon: &FxMap<PathBuf, usize>,
+    interner: &mut Interner,
+    diags: &mut Diagnostics,
+) -> (Asts, Sources, usize, Vec<Vec<usize>>, Vec<frontend::StdInput>, Vec<bool>, bool, usize, usize, Vec<FileId>, FileId) {
+    let std = crate::std_layout(opts, cp);
+    let n_std = std.len();
+    if std_asts.len() != n_std {
+        *std_asts = (0..n_std).map(|_| None).collect();
+    }
+    let mut files: Vec<SourceFile> = std.iter().map(|s| SourceFile { path: s.index.path.to_string(), text: String::new(), is_std: true, key: s.index.path.to_string() }).collect();
+    let mut slots: Vec<Option<Vec<Ast>>> = std_asts.iter_mut().map(Option::take).collect();
+    let keys = crate::program_keys(opts, entries.iter().map(|e| e.path.as_str()));
+    for (e, key) in entries.iter_mut().zip(keys) {
+        files.push(SourceFile { path: e.path.clone(), text: std::mem::take(&mut e.text), is_std: false, key });
+        slots.push(e.asts.take());
+    }
+    let parallel = frontend::parallel(&files);
+    let program_bytes: usize = files[n_std..].iter().map(|f| f.text.len()).sum();
+    let mut used = frontend::UsedNames::default();
+    // The files parsed now have their syntax diagnostics replaced; a file whose tree was
+    // kept keeps its own, and a file gone takes its own with it.
+    let parsed_now: Vec<usize> = (n_std..files.len()).filter(|&f| slots[f].is_none()).collect();
+    frontend::parse_files(&files, n_std..files.len(), &mut slots, interner, diags, Some(&mut used), parallel, usize::MAX, opts.syntax, &opts.source_at, &[]);
+    for &f in &parsed_now {
+        syntax.remove(&entries[f - n_std].canonical);
+    }
+    for d in diags.items.drain(..) {
+        syntax.entry(entries[d.file.0 as usize - n_std].canonical.clone()).or_default().push(d);
+    }
+    syntax.retain(|c, _| canon.contains_key(c));
+    // A file parsed for an earlier build of the session stays parsed: its names are known.
+    for (i, e) in entries.iter().enumerate() {
+        if e.asts.is_none() && slots[n_std + i].is_some() {
+            for ast in slots[n_std + i].as_ref().unwrap() {
+                frontend::note_used_names(ast, &mut used, interner);
+            }
+        }
+    }
+    let scalajs_unlocked = opts.classpath.iter().any(|p| p.contains("_sjs1_")) || frontend::names_scalajs(&used, interner);
+    let mut selected = frontend::select_std(&std, &used, interner, scalajs_unlocked);
+    for i in 0..n_std {
+        selected[i] |= slots[i].is_some();
+    }
+    for i in (0..n_std).filter(|&i| selected[i]) {
+        files[i].text = std[i].text.to_string();
+    }
+    // The std's trees keep the names' spans where the index records them (`Syntax::index`).
+    let std_syntax = crate::parser::Syntax { index: opts.index, ..Default::default() };
+    let parsed_before: Vec<bool> = slots[..n_std].iter().map(Option::is_some).collect();
+    frontend::parse_files(&files, (0..n_std).filter(|&i| selected[i]), &mut slots, interner, diags, None, parallel, frontend::STD_WORKERS, std_syntax, &[], &[]);
+    if opts.index {
+        for (slot, _) in slots[..n_std].iter_mut().zip(&parsed_before).filter(|(_, &before)| !before) {
+            slot.iter_mut().flatten().for_each(Ast::shrink_index_spans);
+        }
+    }
+    let (mut flat, blocks_of) = frontend::lay_out(&mut files, slots, &std);
+    let largest_unit = frontend::largest_unit_bytes(&files, &flat, &blocks_of);
+    let (jar_files, jdk_file) = crate::jar_pseudo_files(opts, &mut files, &mut flat);
+    let asts = Asts::new(flat);
+    let sources = Sources::new(files);
+    let scalajs_unlocked = scalajs_unlocked && !used.defines_scalajs;
+    (asts, sources, n_std, blocks_of, std, selected, scalajs_unlocked, program_bytes, largest_unit, jar_files, jdk_file)
+}
+
+/// The paths a session's queries name each file by: a program file's (or its package block's) canonical path, and
+/// in a language server's session a std file's document.
+pub(crate) fn session_query_files(opts: &Options, sources: &Sources, entries: &[Entry], n_std: usize, blocks_of: &[Vec<usize>]) -> crate::typer::index::Files {
+    // A std file's path is its document's (`attach::std_document_path`), where a language
+    // server's session locates the std's declarations and records.
+    let std_document = |slot: usize| if opts.index { crate::typer::loader::attach::std_document_path(&sources[slot].path) } else { None };
+    crate::typer::index::Files {
+        paths: (0..sources.len())
+            .map(|f| {
+                let entry = if f < n_std { None } else { entry_of_file(f, n_std, entries.len(), blocks_of) };
+                match entry {
+                    Some(i) => Some(entries[i].canonical.clone()),
+                    None => (0..n_std).find(|&i| i == f || blocks_of[i].contains(&f)).and_then(std_document),
+                }
+            })
+            .collect(),
+        positions: opts.positions,
+    }
+}
+
+/// The file each unit's classes are reported under: a `package p:` block's is its file's.
+pub(crate) fn session_unit_files(sources: &Sources, blocks_of: &[Vec<usize>]) -> Vec<FileId> {
+    let mut unit_file: Vec<FileId> = (0..sources.len()).map(|i| FileId(i as u32)).collect();
+    for (file, blocks) in blocks_of.iter().enumerate() {
+        for &b in blocks {
+            unit_file[b] = FileId(file as u32);
+        }
+    }
+    unit_file
+}
+
+/// A full build's typer handed what the session keeps and its parse left: whether the program has a syntax error,
+/// the store's size from the last build, its workers, its std, its class path and its entry point's name. Whether
+/// the rule chose the count of workers (`full_build_threads`).
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn prepare_session_typer(
+    t: &mut Typer<'_>,
+    opts: &Options,
+    syntax: &Syntax,
+    store_hint: Option<(usize, usize)>,
+    retry: Option<&Retry>,
+    full_builds: usize,
+    gave_way: bool,
+    program_bytes: usize,
+    largest_unit: usize,
+    std: Vec<frontend::StdInput>,
+    selected: &[bool],
+    blocks_of: &[Vec<usize>],
+    scalajs_unlocked: bool,
+    cp: Option<crate::classpath::Classpath>,
+    jar_files: Vec<FileId>,
+    jdk_file: FileId,
+) -> bool {
+    // A session's texts change: what the parser recovered may come and go with any edit.
+    t.recovered = true;
+    // Whether the program has a syntax error, before its bodies are typed: what a decision
+    // reading whether an error was reported reads (`Worker::history`), as dotty's parser
+    // reports it ahead of the typer, on every worker.
+    t.diags.syntax_errors = syntax_has_errors(syntax);
+    if let Some((types, lists)) = store_hint {
+        t.types.reserve(types + types / 4, lists + lists / 4);
+    }
+    let (threads, automatic) = match retry {
+        Some(r) if !r.products => (1, false),
+        _ => match full_build_threads(opts, full_builds, program_bytes, largest_unit) {
+            (_, true) if gave_way => (1, false),
+            counted => counted,
+        },
+    };
+    t.threads = threads;
+    #[cfg(debug_assertions)]
+    if let Some(r) = retry {
+        assert_attempt_left_nothing(r);
+    }
+    crate::install_std(t, std, selected, blocks_of, scalajs_unlocked);
+    crate::open_classpath(opts, t, cp, jar_files, jdk_file);
+    if let Some(main) = &opts.main {
+        t.set_main_name(main);
+    }
+    automatic
+}
+
+/// A full build's settings, by the options and what the session builds (`target`), `forced` read for whether the
+/// environment forces the capture (`capture::forced`), at the place where the analysis enables it.
+pub(crate) fn configure_session_typer(t: &mut Typer<'_>, opts: &Options, target: &Target, asts: &Asts, sources: &Sources, forced: &dyn Fn() -> bool) {
+    t.cacheable_state = opts.cacheable_state.clone();
+    t.known_caches = !opts.no_known_caches;
+    t.macro_state_per_worker = opts.macro_state_per_worker;
+    t.dialect = opts.dialect;
+    // This full build's policy, fixed until it ends (`Diagnostics::policy`): a retype keeps it.
+    t.diags.policy = std::sync::Arc::new(opts.policy());
+    // The unused imports: warnings under the flag, else a language server's hints.
+    t.unused.mode = match (opts.wunused_imports, opts.index) {
+        (true, _) => crate::typer::unused::Mode::Warn,
+        (false, true) => crate::typer::unused::Mode::Hint,
+        (false, false) => crate::typer::unused::Mode::Off,
+    };
+    t.unused.defs = crate::typer::unused::DefKinds::of(&t.diags.policy.unused);
+    t.inline.max_depth = opts.max_inlines;
+    t.inline.max_trees = opts.max_inlined_trees;
+    t.inline.retain_trees = opts.retain_trees;
+    t.inline.production = opts.release;
+    // A JVM session writes every entry point's class, as `--all-mains` does.
+    let js = matches!(target, Target::Js(_) | Target::JsFile(_));
+    t.inline.es_modules = matches!(target, Target::Js(_));
+    t.inline.outlines = js && !opts.no_outline;
+    t.choose_entry = js;
+    // A resident check reports and emits nothing, as a check does (`main`): what only the
+    // backends read, the selectors' bodies and a companion's mirror members, waits for a
+    // first use, a macro's.
+    t.emits_bodies = !matches!(target, Target::Check) || opts.analysis_version.is_some();
+    if opts.jvm {
+        t.set_jvm();
+    }
+    if !opts.classpath.is_empty() || crate::frontend::uses_quotes(asts, sources.as_slice()) {
+        t.prog.record_types = true;
+    }
+    if forced() || opts.analysis_version.is_some() {
+        t.enable_capture(None);
+    }
+    if opts.analysis_version == Some(jvm::api::WITH_DEPS) {
+        t.deps = Some(Box::default());
+    }
+    t.profile.set_on(opts.profile);
+    if opts.index {
+        t.index = Some(Box::default());
+        // Completion reads the type of a receiver's node (`typer::complete`); a session
+        // that keeps no types otherwise keeps no sources of expressions for it.
+        if !t.prog.record_types {
+            t.prog.record_types = true;
+            t.prog.types_only = true;
+        }
+    }
+}
+
+/// The directory of products another build published into while this full build read it, while the full builds
+/// typed again for that in a row (`product_retries`) are fewer than three.
+pub(crate) fn products_changed_within(t: &Worker<'_>, product_retries: usize) -> Option<String> {
+    (product_retries < 3).then(|| t.loaded.as_ref().and_then(|l| l.cp.products_changed()).map(str::to_string)).flatten()
+}
+
+/// What a session does to an accepted attempt before anything reads its program: the capture finished and the
+/// infos flushed in their order.
+pub(crate) fn finish_session_attempt(t: &mut Typer<'_>) {
+    t.on_thread(|w| w.finish_capture());
+    t.flush_infos();
 }
 
 /// `TEQ_SESSION_WORKERS_LOG=<file>`: a line per full build the session answers, appended, `<pid>
@@ -3010,6 +3142,40 @@ fn print_report(r: &Report) {
     let mut out = std::io::stdout().lock();
     let _ = writeln!(out, "{}", json_object(&fields));
     let _ = out.flush();
+}
+
+#[cfg(test)]
+mod modes_tests;
+
+/// What a test reads of an answer, as the answer's line says it (`print_report`).
+#[cfg(test)]
+impl Report {
+    pub(crate) fn ok(&self) -> bool {
+        self.ok
+    }
+
+    pub(crate) fn errors(&self) -> &[String] {
+        &self.errors
+    }
+
+    pub(crate) fn diagnostics(&self) -> Option<&[String]> {
+        self.diagnostics.as_deref()
+    }
+
+    pub(crate) fn changed(&self) -> &[String] {
+        &self.changed
+    }
+
+    pub(crate) fn es_module(&self) -> Option<bool> {
+        self.es_module
+    }
+}
+
+/// `f` on a thread with the typer's deep stack, one test at a time (the allocator's tests read its counts).
+#[cfg(test)]
+fn on_deep_stack<R: Send>(f: impl FnOnce() -> R + Send) -> R {
+    let _serial = crate::alloc::serial_test();
+    std::thread::scope(|scope| std::thread::Builder::new().stack_size(crate::alloc::DEEP_STACK).spawn_scoped(scope, f).expect("the test's thread").join().expect("the test's typing panicked"))
 }
 
 #[cfg(test)]

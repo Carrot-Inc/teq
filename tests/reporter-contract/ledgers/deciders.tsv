@@ -16,15 +16,15 @@ src/interp/quoted.rs	install_context	diags.items.len	1
 src/jvm/analysis.rs	resolve_annotations	diags.items.len	1
 src/jvm/runtime.rs	runtime_calls_resolve_in_the_runtime_file	has_errors	1
 src/main.rs	build_jvm	errors_found	3
-src/main.rs	compile	error_count	1
 src/main.rs	compile	errors_found	4
-src/main.rs	compile	flush_infos	1
 src/main.rs	compile	has_errors	1
 src/main.rs	compile	report_diags	2
 src/main.rs	compile	report_new_diags	1
 src/main.rs	drop	has_errors	1
+src/main.rs	finish_accepted	flush_infos	1
 src/main.rs	run_interp	has_errors	1
 src/main.rs	run_interp	report_new_diags	1
+src/main.rs	split_syntax_diagnostics	error_count	1
 src/source.rs	error_count	(its definition)	1
 src/source.rs	errors_found	(its definition)	1
 src/source.rs	fails	(its definition)	2
@@ -218,5 +218,7 @@ src/watch.rs	finish_build	fails	1
 src/watch.rs	finish_file	fails	1
 src/watch.rs	finish_jvm	diags.items.len	1
 src/watch.rs	finish_jvm	fails	1
+src/watch.rs	finish_session_attempt	flush_infos	1
 src/watch.rs	run	fails	1
-src/watch.rs	run	flush_infos	1
+src/watch/modes_tests.rs	a_batch_check_reports_what_a_session_check_does_not	report_diags	2
+src/watch/modes_tests.rs	batch_builds_type_their_program	report_diags	2

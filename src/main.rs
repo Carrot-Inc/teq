@@ -189,9 +189,105 @@ pub(crate) fn read_program_from(opts: &Options, paths: Vec<String>, roots: &inte
     Ok(program)
 }
 
+/// The parse's diagnostics split: the warnings, which the typer presents with its own under the build's policy, are
+/// returned, the errors stay in `diags`, and their count.
+pub(crate) fn split_syntax_diagnostics(diags: &mut Diagnostics) -> (Vec<source::Diagnostic>, usize) {
+    let (syntax_warnings, syntax_errors): (Vec<_>, Vec<_>) = std::mem::take(&mut diags.items).into_iter().partition(|d| d.is_warning);
+    diags.items = syntax_errors;
+    (syntax_warnings, diags.error_count())
+}
+
+/// A batch build's typer handed what its parse left: the syntax's warnings and whether it recovered from an error,
+/// its workers, its std, its class path and its entry point's name. The count of workers `--threads` asked for.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn prepare_typer(
+    typer: &mut typer::Typer<'_>,
+    opts: &Options,
+    syntax_warnings: Vec<source::Diagnostic>,
+    parse_errors: usize,
+    program_bytes: usize,
+    largest_unit: usize,
+    std: Vec<frontend::StdInput>,
+    selected: &[bool],
+    blocks_of: &[Vec<usize>],
+    scalajs_unlocked: bool,
+    cp: Option<classpath::Classpath>,
+    jar_files: Vec<source::FileId>,
+    jdk_file: source::FileId,
+) -> Option<usize> {
+    typer.diags.extend(syntax_warnings);
+    typer.recovered = parse_errors > 0;
+    typer.diags.syntax_errors = parse_errors > 0;
+    // The build again by one worker, after a parallel attempt gave way (`serial_again`).
+    let requested = frontend::requested_threads(opts.threads);
+    typer.threads = if serial_attempt() { 1 } else { requested.unwrap_or_else(|| frontend::automatic_threads(program_bytes, largest_unit)) };
+    install_std(typer, std, selected, blocks_of, scalajs_unlocked);
+    typer.profile.set_on(opts.profile);
+    let p = typer.phase(typer::profile::Phase::Classpath);
+    open_classpath(opts, typer, cp, jar_files, jdk_file);
+    typer.phase_end(p);
+    // `--main`, else the script run, the first of the inputs (Scala CLI runs the script named).
+    if let Some(main) = &opts.main {
+        typer.set_main_name(main);
+    } else if let Some(run) = opts.inputs.iter().find(|i| script::is_script(i)) {
+        typer.set_main_name(&script::main_object(run));
+    }
+    requested
+}
+
+/// How a typing's run ended for the command that started it: only an accepted attempt, once finished, is a
+/// program the command publishes.
+#[derive(Debug, PartialEq)]
+pub(crate) enum Attempt {
+    /// One worker types the build again: why the attempt gave way.
+    GaveWay(String),
+    /// A directory of products changed while the build read them: it is typed again from what they hold now.
+    ProductsChanged(String),
+    /// The merge's check refused the merged program.
+    MergeFailed,
+    Accepted,
+}
+
+/// How the run of `typer` ended, given the refusal of a worker's thread the command took after it
+/// (`types::take_worker_refused`) and, where the attempt neither gave way nor was refused, the products' directory
+/// that `products_changed` finds changed.
+pub(crate) fn attempt_of(typer: &typer::Worker<'_>, refusal: Option<String>, products_changed: impl FnOnce() -> Option<String>) -> Attempt {
+    if typer.serial.is_needed() || refusal.is_some() {
+        return Attempt::GaveWay(typer.serial.reason().or(refusal).unwrap_or_default());
+    }
+    if let Some(dir) = products_changed() {
+        return Attempt::ProductsChanged(dir);
+    }
+    if typer.merge_failed {
+        Attempt::MergeFailed
+    } else {
+        Attempt::Accepted
+    }
+}
+
+/// What a batch build does to an accepted attempt before anything reads its program: the capture finished (its time
+/// under `--time`) and its census written (`TEQ_CAPTURE_CENSUS`), and the infos flushed in their order.
+pub(crate) fn finish_accepted(typer: &mut typer::Typer<'_>, opts: &Options) {
+    let t_capture = Instant::now();
+    typer.on_thread(|w| w.finish_capture());
+    if opts.timings {
+        if let Some(c) = typer.prog.capture.as_deref() {
+            eprintln!("capture: finished in {:.2} ms, {} records in {}, {} dropped with their typings", t_capture.elapsed().as_secs_f64() * 1000.0, c.records(), report::bytes(c.held() as u64), c.discarded);
+        }
+    }
+    typer.on_thread(|w| w.capture_census());
+    typer.flush_infos();
+}
+
 /// The typer's settings `opts` gives, past its workers, its std, its class path and its entry point's name: what
 /// `compile` and `teq fix`'s typing of a configuration (`fix::engine`) set alike.
 pub(crate) fn configure_typer(typer: &mut typer::Typer<'_>, opts: &Options, asts: &Asts, files: &Sources) {
+    configure_typer_with(typer, opts, asts, files, &typer::capture::forced);
+}
+
+/// `configure_typer` with `forced` read for whether the environment forces the capture (`capture::forced`), at
+/// the place where the products' modes and the analysis enable it.
+pub(crate) fn configure_typer_with(typer: &mut typer::Typer<'_>, opts: &Options, asts: &Asts, files: &Sources, forced: &dyn Fn() -> bool) {
     typer.cacheable_state = opts.cacheable_state.clone();
     typer.known_caches = !opts.no_known_caches;
     typer.macro_state_per_worker = opts.macro_state_per_worker;
@@ -236,7 +332,7 @@ pub(crate) fn configure_typer(typer: &mut typer::Typer<'_>, opts: &Options, asts
     // The product modes keep the typed form of their bodies and annotations for the pickles, an
     // analysis's API reads the annotations from them, and an answer with the dependencies reads
     // the bodies.
-    if opts.products.is_some() || typer::capture::forced() || opts.analysis_version.is_some() {
+    if opts.products.is_some() || forced() || opts.analysis_version.is_some() {
         let owned = owned_files(&opts, typer.w.files.as_slice());
         typer.enable_capture(owned.as_deref());
     }
@@ -2130,32 +2226,13 @@ fn compile() -> i32 {
     // The recovered trees are typed whatever the parser reported, as scalac's typer runs; the
     // syntax errors come first, as scalac prints them. A parallel attempt that gave way printed
     // them before it typed (`serial_again`).
-    // The syntax's warnings are presented with the typer's, under the build's policy.
-    let (syntax_warnings, syntax_errors): (Vec<_>, Vec<_>) = std::mem::take(&mut diags.items).into_iter().partition(|d| d.is_warning);
-    diags.items = syntax_errors;
-    let parse_errors = diags.error_count();
+    let (syntax_warnings, parse_errors) = split_syntax_diagnostics(&mut diags);
     if parse_errors > 0 && !serial_attempt() {
         eprint!("{}", diags.render(files.as_slice()));
     }
 
     let mut typer = typer::Typer::new(&asts, &files, &mut interner);
-    typer.diags.extend(syntax_warnings);
-    typer.recovered = parse_errors > 0;
-    typer.diags.syntax_errors = parse_errors > 0;
-    // The build again by one worker, after a parallel attempt gave way (`serial_again`).
-    let requested = frontend::requested_threads(opts.threads);
-    typer.threads = if serial_attempt() { 1 } else { requested.unwrap_or_else(|| frontend::automatic_threads(program_bytes, largest_unit)) };
-    install_std(&mut typer, std, &selected, &blocks_of, scalajs_unlocked);
-    typer.profile.set_on(opts.profile);
-    let p = typer.phase(typer::profile::Phase::Classpath);
-    open_classpath(&opts, &mut typer, cp, jar_files, jdk_file);
-    typer.phase_end(p);
-    // `--main`, else the script run, the first of the inputs (Scala CLI runs the script named).
-    if let Some(main) = &opts.main {
-        typer.set_main_name(main);
-    } else if let Some(run) = opts.inputs.iter().find(|i| script::is_script(i)) {
-        typer.set_main_name(&script::main_object(run));
-    }
+    let requested = prepare_typer(&mut typer, &opts, syntax_warnings, parse_errors, program_bytes, largest_unit, std, &selected, &blocks_of, scalajs_unlocked, cp, jar_files, jdk_file);
     configure_typer(&mut typer, &opts, &asts, &files);
     measure::enable(opts.timings);
     measure::enable_parts(opts.timings);
@@ -2168,13 +2245,13 @@ fn compile() -> i32 {
     // A thread of the typing's the system refused (`types::note_worker_refused`): the workers' starts gave the build
     // way; a merge thread's merge ran its share on the caller's thread and is not kept either.
     let refusal = types::take_worker_refused();
-    if typer.serial.is_needed() || refusal.is_some() {
-        let why = typer.serial.reason().or(refusal).unwrap_or_default();
+    let attempt = attempt_of(&typer, refusal, || None);
+    if let Attempt::GaveWay(why) = &attempt {
         if requested.is_none() && !typer.serial.of_diagnostics() {
             let module = typer.serial.undeclared_module().filter(|(name, c)| typer.declared_by(name, *c)).map(|(name, _)| name);
-            eprintln!("{}", give_way_note(&why, module.as_deref()));
+            eprintln!("{}", give_way_note(why, module.as_deref()));
         }
-        return serial_again(&why, t_start.elapsed(), opts.timings);
+        return serial_again(why, t_start.elapsed(), opts.timings);
     }
     // The parallel attempt went to its end: with the trace, how many reads the forced refusal counted
     // (`shake::refuse`), as a build given to one worker says, so that a read named past them is known as not reached.
@@ -2182,21 +2259,13 @@ fn compile() -> i32 {
         eprintln!("teq: reads under the loader's lock counted: {}", shake::reads());
     }
     // The merge's check refused the merged program: nothing reads it.
-    if typer.merge_failed {
+    if let Attempt::MergeFailed = attempt {
         let (shown, n, _) = typer.report_diags();
         eprint!("{}", shown);
         source::errors_found(n);
         std::process::exit(1);
     }
-    let t_capture = Instant::now();
-    typer.on_thread(|w| w.finish_capture());
-    if opts.timings {
-        if let Some(c) = typer.prog.capture.as_deref() {
-            eprintln!("capture: finished in {:.2} ms, {} records in {}, {} dropped with their typings", t_capture.elapsed().as_secs_f64() * 1000.0, c.records(), report::bytes(c.held() as u64), c.discarded);
-        }
-    }
-    typer.on_thread(|w| w.capture_census());
-    typer.flush_infos();
+    finish_accepted(&mut typer, &opts);
     planted::spin_type_phase(t_parse);
     let t_type = Instant::now();
     if opts.analysis_version.is_some() {
