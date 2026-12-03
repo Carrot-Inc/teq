@@ -871,7 +871,7 @@ program_case() {
   sources=$(case_files "$src")
   flags=$(printf '%s\n' "$sources" | xargs -r grep -h -o '^// teq: .*' 2>/dev/null | head -1 | sed 's|^// teq: ||')
   jars_of "$src" jvm
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$(basename "$case" .scala)"; then
     not_run "$(basename "$case" .scala)" "not in the coursier cache:$JARS_MISSING"
     return
   fi

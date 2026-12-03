@@ -125,7 +125,7 @@ run_one() {
   flags=$(grep -h -o '^// teq: .*' "$src" "$src"/*.scala 2>/dev/null | head -1 | sed 's|^// teq: ||')
   . tests/support/jars.sh
   jars_of "$src" jvm
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     echo "nojar $name" > "$out/$name.result"
     echo "$name" > "$out/$name.nojar"
     return
@@ -160,7 +160,10 @@ run_one() {
 export -f run_one
 export TEQ VERSION out JDK_MAJOR
 
+. tests/support/jars.sh
+export JARS_FATAL; JARS_FATAL=$(mktemp "${TMPDIR:-/tmp}/jars-fatal.XXXXXX")
 case_sources tests/cases TEQ_CASES | xargs -P "$JOBS" -I{} bash -c 'run_one {}'
+jars_fatal_check
 # a case whose run_one ended before writing its result (killed, out of memory) fails, named
 case_sources tests/cases TEQ_CASES | while read -r src; do
   name=$(basename "$src" .scala)
@@ -296,7 +299,7 @@ jar_companion_touch() {
   local src=tests/support/jar_companion_touch/jar_companion_touch.scala work=$out/jar_companion_touch
   . tests/support/jars.sh
   jars_of "$src" jvm
-  [ -z "$JARS_MISSING" ] || { aux_not_run jar_companion_touch "not in the coursier cache:$JARS_MISSING"; return 0; }
+  jars_require jar_companion_touch || { aux_not_run jar_companion_touch "not in the coursier cache:$JARS_MISSING"; return 0; }
   rm -rf "$work"
   if ! timeout 120 "$TEQ" compiler build "$src" --target jvm --products "$work" --classpath "$JARS_CP" > "$work.log" 2>&1; then
     echo "JAR COMPANION TOUCH: the fixture does not build (see $work.log)"
@@ -314,7 +317,7 @@ library_value_reads() {
   local src=tests/support/library_value_reads/library_value_reads.scala work t
   . tests/support/jars.sh
   jars_of "$src" jvm
-  [ -z "$JARS_MISSING" ] || { aux_not_run library_value_reads "not in the coursier cache:$JARS_MISSING"; return 0; }
+  jars_require library_value_reads || { aux_not_run library_value_reads "not in the coursier cache:$JARS_MISSING"; return 0; }
   for t in 1 8; do
     work=$out/library_value_reads.$t
     rm -rf "$work"
@@ -334,7 +337,7 @@ library_value_names() {
   local src=tests/support/library_value_names/library_value_names.scala work t
   . tests/support/jars.sh
   jars_of "$src" jvm
-  [ -z "$JARS_MISSING" ] || { aux_not_run library_value_names "not in the coursier cache:$JARS_MISSING"; return 0; }
+  jars_require library_value_names || { aux_not_run library_value_names "not in the coursier cache:$JARS_MISSING"; return 0; }
   python3 tests/support/library_value_names/names.py --self-test > /dev/null || { echo "LIBRARY VALUE NAMES: the comparison's self-test fails"; return 1; }
   for t in 1 8; do
     work=$out/library_value_names.$t

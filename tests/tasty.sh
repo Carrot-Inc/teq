@@ -236,7 +236,7 @@ reader_tmp=$(mktemp -d "${TMPDIR:-/tmp}/tasty-reader.XXXXXX") || { echo "tasty: 
 for src in tests/classpath/js/reader_*.scala; do
   name=$(basename "$src" .scala)
   jars_of "$src"
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "reader $name"; then
     fail=$((fail + 1))
     said_fail "reader $name: not in the coursier cache:$JARS_MISSING (incomplete validation)"
     continue
@@ -386,7 +386,7 @@ declare -A probe_cp
 for src in tests/tasty/probes/*.scala; do
   name=$(basename "$src" .scala)
   jars_of "$src"
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "probe $name"; then
     echo "skip probe $name: not in the coursier cache:$JARS_MISSING"
     continue
   fi

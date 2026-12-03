@@ -40,6 +40,9 @@
 # bounded at JVM_ASSERTIONS_SECONDS (120). Before any build the judge runs on a planted corpus, scripts standing in
 # for the two compilers (`jvm-assertions self-test: ...`).
 cd "$(dirname "$0")/.."
+# jars.sh's helpers (jars_require, jars_fatal_check) are the parent's before anything calls build_all, the self-test
+# included.
+. tests/support/jars.sh
 export LC_COLLATE=C
 export TZ=UTC
 
@@ -104,7 +107,7 @@ build_one() {
   flags=$(grep -h -o '^// teq: .*' "$src" "$src"/*.scala 2> /dev/null | head -1 | sed 's|^// teq: ||')
   . tests/support/jars.sh
   jars_of "$src" jvm
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     printf 'nojar %s\t%s\n' "$name" "$JARS_MISSING" > "$DIR/$name.$KIND"
     return
   fi
@@ -141,7 +144,11 @@ export HERE_OS
 # build_all <binary> <kind> <the programs, a file>: each built by it, JOBS at once, the outcomes $DIR/*.<kind>; its
 # status xargs's, not 0 where a worker was killed or failed (xargs then starts no further build).
 build_all() {
+  export JARS_FATAL; JARS_FATAL=$(mktemp "${TMPDIR:-/tmp}/jars-fatal.XXXXXX")
   BIN=$1 KIND=$2 xargs -P "$JOBS" -I{} bash -c 'build_one {}' < "$3"
+  local built=$?
+  jars_fatal_check
+  return $built
 }
 
 # select_inputs <cases directory> <file>: the programs of the run into the file, a path a line: every case of the

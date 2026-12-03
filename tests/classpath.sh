@@ -12,10 +12,16 @@ SL=$M2/org/scala-lang/scala-library/3.8.4/scala-library-3.8.4.jar
 with_scala_library() {
   case ":$1" in *"/scala-library-"*) echo "$1" ;; *) echo "$SL${1:+:$1}" ;; esac
 }
-# And the fixtures' class files after the TASTy-only fixtures jar, which the JVM runs.
+# And the fixtures' class files after the TASTy-only fixtures jar, which the JVM runs ($FIXTURES_JVM, built in the
+# suite's own shell by require_fixture_classes, so that a build that failed ends the suite).
+require_fixture_classes() {
+  case ":$1:" in
+    */fixtures.jar:*) [ -n "${FIXTURES_JVM:-}" ] || FIXTURES_JVM=$(jar_of fixtures-jvm) || { echo "FAIL $2: fixture not built: fixtures-jvm"; exit 1; } ;;
+  esac
+}
 with_fixture_classes() {
   case ":$1:" in
-    */fixtures.jar:*) echo "$1" | sed "s|\([^:]*/fixtures\.jar\)|\1:$(jar_of fixtures-jvm)|" ;;
+    */fixtures.jar:*) echo "$1" | sed "s|\([^:]*/fixtures\.jar\)|\1:$FIXTURES_JVM|" ;;
     *) echo "$1" ;;
   esac
 }
@@ -52,7 +58,7 @@ diagnostics() {
 for src in tests/classpath/*.scala; do
   name=$(basename "$src" .scala)
   jars_of "$src"
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     echo "skip $src: not in the coursier cache:$JARS_MISSING"
     skipped=$((skipped + 1))
     pending_skip "$name" "not in the coursier cache:$JARS_MISSING"
@@ -87,7 +93,7 @@ for dir in tests/classpath/forked/*/; do
   [ -d "$dir" ] || continue
   dir=${dir%/}
   jars_of "$dir"
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$dir"; then
     echo "skip $dir: not in the coursier cache:$JARS_MISSING"
     skipped=$((skipped + 1))
     continue
@@ -123,7 +129,7 @@ for src in tests/classpath/jvm/*.scala tests/classpath/jvm/*/; do
     fi
   fi
   jars_of "$src" jvm
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "jvm/$name"; then
     echo "skip $src: not in the coursier cache:$JARS_MISSING"
     skipped=$((skipped + 1))
     pending_skip "jvm/$name" "not in the coursier cache:$JARS_MISSING"
@@ -241,7 +247,7 @@ for src in tests/classpath/js/*.scala tests/classpath/js/*/; do
     *" jvm "*) jars_of "$src" jvm ;;
     *) jars_of "$src" ;;
   esac
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "js/$name"; then
     echo "skip $src: not in the coursier cache:$JARS_MISSING"
     skipped=$((skipped + 1))
     pending_skip "js/$name" "not in the coursier cache:$JARS_MISSING"
@@ -255,6 +261,7 @@ for src in tests/classpath/js/*.scala tests/classpath/js/*/; do
     cp=$JARS_COMMON_CP
     if [ "$target" = jvm ]; then
       std_flag=
+      require_fixture_classes "$JARS_CP" "$name"
       cp=$(with_scala_library "$(with_fixture_classes "$JARS_CP")")
     fi
     # The interpreter runs on the lean std and takes no --std (`teq interp` refuses it).
@@ -289,7 +296,7 @@ for src in tests/classpath/js/*.scala tests/classpath/js/*/; do
 done
 # A TASTy entry the search for reflectively instantiatable classes cannot read is an error, in
 # every build: its contents are not made up and kept in the jar cache.
-lib=$(jar_of reflect-lib)
+lib=$(jar_of reflect-lib) || { echo "FAIL the reflective registrations' checks: fixture not built: reflect-lib"; exit 1; }
 if [ -f "$lib" ]; then
   work=$(mktemp -d)
   python3 - "$lib" "$work/bad.jar" <<'EOF'

@@ -14,7 +14,7 @@ pending_begin interop-jvm "$out" "$@"
 for src in tests/interop-jvm/*.scala; do
   name=$(basename "$src" .scala)
   jars_of "$src" jvm
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     echo "skip $name: not in the coursier cache:$JARS_MISSING"
     pending_skip "$name" "not in the coursier cache:$JARS_MISSING"
     continue

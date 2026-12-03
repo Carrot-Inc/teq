@@ -431,7 +431,7 @@ one() {
   . tests/support/jars.sh
   jars_of "$src" "$kind"
   # not run: no program of identical outputs, counted apart
-  [ -z "$JARS_MISSING" ] || { echo "notrun $name jars missing:$JARS_MISSING"; return 0; }
+  jars_require "$name" || { echo "notrun $name jars missing:$JARS_MISSING"; return 0; }
   local side code launch=
   for side in ref new; do
     run_side "$kind" "$src" "$side" "$out/$kind/$side/$name"
@@ -463,7 +463,9 @@ for kind in ${kinds//,/ }; do
   fi
   void=$(void_line "$kind" "$canary" "$out/canary/$kind/$canary" "the reference binary")
   [ -z "$void" ] || { echo "$void"; status=1; continue; }
+  export JARS_FATAL; JARS_FATAL=$(mktemp "${TMPDIR:-/tmp}/jars-fatal.XXXXXX")
   echo "$srcs" | xargs -P "$JOBS" -I{} bash -c "one $kind {}" > "$out/$kind.results"
+  jars_fatal_check
   sed -n 's/^differs //p' "$out/$kind.results" | sort > "$out/$kind.differ"
   sed -n 's/^notrun //p' "$out/$kind.results" | sort > "$out/$kind.notrun"
   s=$(grep -c '^same ' "$out/$kind.results") d=$(wc -l < "$out/$kind.differ" | tr -d ' ') nr=$(wc -l < "$out/$kind.notrun" | tr -d ' ')

@@ -64,7 +64,7 @@ produce_one() {
   local -a args entries
   . tests/support/jars.sh
   jars_of "$src" "$kind"
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$kind $name"; then
     if [ -n "$skips" ] && grep -qx "$kind $name" "$skips"; then echo "skip $kind $name$JARS_MISSING"; else echo "missing $kind $name:$JARS_MISSING"; fi
     return 0
   fi
@@ -169,8 +169,10 @@ if [ "$across" = produce ]; then
     [ -z "$canary" ] || produce_one "$kind" "$canary" "tests/cases/$canary.scala" "canary/$kind" > /dev/null
     void=$(void_line "$kind" "$canary" "$work/canary/$kind/$canary" "the reference binary")
     [ -z "$void" ] || { echo "$void"; status=1; continue; }
+    export JARS_FATAL; JARS_FATAL=$(mktemp "${TMPDIR:-/tmp}/jars-fatal.XXXXXX")
     xargs -P "$JOBS" -n 3 bash -c 'produce_one "$@"' _ < "$work/$kind.programs" > "$work/$kind.results"
     launched=$?
+    jars_fatal_check
     grep -v '^built ' "$work/$kind.results" > "$work/$kind.refused"
     LC_ALL=C sort "$work/$kind.refused" | sed 's/^/identity: /'
     awk '{ print $2 }' "$work/$kind.programs" > "$work/$kind.names"

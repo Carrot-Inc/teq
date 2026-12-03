@@ -444,7 +444,7 @@ same_output cast_target 3 run tests/workers/cast_target
 # package and its turn at the loader: the loader has nothing to enter for it, and the entries
 # are read again (without, "value Macros is not a member of sourcecode" at sixteen workers).
 jars_of tests/workers/package_reread
-if [ -n "$JARS_MISSING" ]; then
+if ! jars_require "package_reread"; then
   not_run "package_reread" "not in the coursier cache:$JARS_MISSING"
 else
   same_output package_reread 4 run tests/workers/package_reread --classpath "$JARS_CP"
@@ -455,7 +455,7 @@ fi
 # entries (without, an interpolated pattern's binders are "not found" in 2 of 8 runs at
 # sixteen workers, on master as well).
 jars_of tests/workers/type_reread
-if [ -n "$JARS_MISSING" ]; then
+if ! jars_require "type_reread"; then
   not_run "type_reread" "not in the coursier cache:$JARS_MISSING"
 else
   same_output type_reread 4 check tests/workers/type_reread --std=scala-library --classpath "$JARS_CP"
@@ -467,7 +467,7 @@ fi
 one_jar() {
   local name=$1 want=$2 trials=$3 counts=${4:-"2 4 8"} t i said
   jars_of tests/workers/$name jvm
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     not_run "$name" "not in the coursier cache:$JARS_MISSING"
     return
   fi
@@ -521,7 +521,7 @@ one_jar jdk_parent_program_class "1 jdkparent.Spot java.awt.Point" 5
 # On the JVM against scalac's line; on JavaScript over scala-library against one worker's output.
 one_jar library_given_summon "11 3 true st k 1.5" 5
 jars_of tests/workers/library_given_summon
-if [ -n "$JARS_MISSING" ]; then
+if ! jars_require "library_given_summon_js"; then
   not_run "library_given_summon_js" "not in the coursier cache:$JARS_MISSING"
 else
   same_output library_given_summon_js 3 run tests/workers/library_given_summon --std scala-library --classpath "$JARS_CP"
@@ -533,7 +533,7 @@ fi
 # typing's `defaultValueAnns` (without, the shared map kept the first typing's local, and "the local
 # defaultValueAnns is not in scope" when another worker runs the macro, at two workers and on master).
 jars_of tests/cases/bson_macros.scala
-if [ -n "$JARS_MISSING" ]; then
+if ! jars_require "library_block_retyped"; then
   not_run "library_block_retyped" "not in the coursier cache:$JARS_MISSING"
 else
   same_output library_block_retyped 2 interp tests/cases/bson_macros.scala --classpath "$JARS_CP"
@@ -546,7 +546,7 @@ fi
 # method" in every run at sixteen workers once literal types stopped giving these builds to one worker, and now and
 # then "no builtin for the template $quoted" in magnolia's `Macro.isObject`).
 jars_of tests/workers/jar_module_wait/zio30.scala
-if [ -n "$JARS_MISSING" ]; then
+if ! jars_require "jar_module_wait"; then
   not_run "jar_module_wait" "not in the coursier cache:$JARS_MISSING"
 else
   same_output jar_module_wait 4 run tests/workers/jar_module_wait --classpath "$JARS_CP"
@@ -558,7 +558,7 @@ fi
 # "scala.math.Ordering$Int$ has no member reverse" on the other workers in 2 of 3 runs at sixteen, which the API
 # met in izumi's `Tag`).
 jars_of tests/workers/mixin_supers
-if [ -n "$JARS_MISSING" ]; then
+if ! jars_require "mixin_supers"; then
   not_run "mixin_supers" "not in the coursier cache:$JARS_MISSING"
 else
   same_output mixin_supers 4 check tests/workers/mixin_supers --std=scala-library --classpath "$JARS_CP"
@@ -570,7 +570,7 @@ fi
 # the value's were made, which the order of the typing decides: none of the nineteen here at any count, some of
 # `ChronoUnit`'s in the application's export, other ones at another count; scalac's classes have it, 16 and 3).
 jars_of tests/workers/enum_singleton_mirror
-if [ -n "$JARS_MISSING" ]; then
+if ! jars_require "enum_singleton_mirror"; then
   not_run "enum_singleton_mirror" "not in the coursier cache:$JARS_MISSING"
 else
   mirrored=ok
@@ -589,7 +589,7 @@ fi
 # class of a block: the merge numbers the class again, and the JVM's companion reads the name by the new number at
 # every count (dotty's `enumClass.fullName`, under the file's object).
 jars_of tests/workers/local_enum_lookup_message.scala jvm
-if [ -n "$JARS_MISSING" ]; then
+if ! jars_require "local_enum_lookup_message"; then
   not_run "local_enum_lookup_message" "not in the coursier cache:$JARS_MISSING"
 else
   named=ok
@@ -851,7 +851,7 @@ fi
 # no other unit's kept call (without, the object was made for the run and the build went to one
 # worker at two, eight and sixteen). One worker prints scalac's output.
 jars_of tests/workers/phase_fork_receiver
-if [ -n "$JARS_MISSING" ]; then
+if ! jars_require "phase_fork_receiver"; then
   not_run "phase_fork_receiver" "not in the coursier cache:$JARS_MISSING"
 else
   same_output phase_fork_receiver 3 run tests/workers/phase_fork_receiver --classpath "$JARS_CP"
@@ -1250,7 +1250,7 @@ fi
 for c in cases/macro_suspended_after_std_demand classpath/js/macro_suspended_library_demand_reaches_output classpath/js/macro_suspended_other_file_first; do
   name=phase_fork_$(basename $c)
   jars_of tests/$c
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     not_run "$name" "not in the coursier cache:$JARS_MISSING"
     continue
   fi
@@ -1451,7 +1451,7 @@ done
 # pool's, and the next run that takes a buffer and writes it stays on its worker; with the known
 # caches off as well, its plain macro's runs being the inlining phase's on one worker after the merge.
 jars_of tests/workers/pool_buffers jvm
-if [ -n "$JARS_MISSING" ]; then
+if ! jars_require pool_buffers; then
   not_run pool_buffers "not in the coursier cache:$JARS_MISSING"
 else
   same_output pool_buffers 2 run tests/workers/pool_buffers --classpath "$JARS_CP" --std scala-library --target jvm
@@ -1824,7 +1824,7 @@ COUNTS=$saved_counts
 # class nested in a class, one forked worker included, on master too). Under the hook at two and eight workers; the
 # release builds carry no such check, so the case proves nothing there.
 jars_of tests/classpath/jvm/nested_object_codec.scala jvm
-if [ -n "$JARS_MISSING" ]; then
+if ! jars_require "base_memo_view"; then
   not_run "base_memo_view" "not in the coursier cache:$JARS_MISSING"
 else
   for t in 2 8; do

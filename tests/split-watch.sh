@@ -1616,7 +1616,7 @@ fi
 rm -rf "$work/out" "$src"
 cp -r tests/split/retype_bridges "$src"
 jars_of "$src/lib"
-if [ -n "$JARS_MISSING" ]; then
+if ! jars_require "the retype_bridges sessions"; then
   not_run "the retype_bridges sessions" "not in the coursier cache:$JARS_MISSING" "retype_bridges (lib page)" "retype_bridges (page lib)"
 else
   for order in "lib page" "page lib"; do
@@ -1645,7 +1645,7 @@ fi
 rm -rf "$work/out" "$src"
 cp -r tests/split/reader "$src"
 jars_of "$src"
-if [ -n "$JARS_MISSING" ]; then
+if ! jars_require "the reader session"; then
   not_run "the reader session" "not in the coursier cache:$JARS_MISSING" reader
 else
   start "$src" --classpath "$JARS_CP" --split "$work/out"
@@ -1708,7 +1708,7 @@ for case in tests/cases/*.scala tests/cases/*/ tests/interop/*.scala tests/inter
   sources=$(case_files "$src")
   flags=$(printf '%s\n' "$sources" | xargs -r grep -h -o '^// teq: .*' 2>/dev/null | head -1 | sed 's|^// teq: ||')
   jars_of "$src"
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     not_run "$name" "not in the coursier cache:$JARS_MISSING" "$name"
     continue
   fi

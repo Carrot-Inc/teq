@@ -102,7 +102,7 @@ for src in tests/cases/*.scala tests/cases/*/ tests/split/*/; do
     *" --target jvm "*) mode=(compiler build --target jvm); jars_of "$src" jvm ;;
     *) mode=(compiler check); jars_of "$src" ;;
   esac
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     left+=("$name (jars)")
     continue
   fi

@@ -4279,23 +4279,50 @@ check "outcomes: identity passes a program failed alike that the lists fail, cou
   grep -q -x "identity js: 2 of 2 programs identical (1 built on both sides, 1 failed alike of 1 the lists allow), 0 differing, 0 not run" "$oc/identity-allowed.log" &&
   ! grep -q "^FAIL" "$oc/identity-allowed.log"'
 lists pass
-# identity: a program not run for want of its jars fails the run, unless IDENTITY_SKIPS lists it; a FAIL under TEQ_GATE
-printf '// jars: nosuch\nobject Lonely\n' > "$id/tests/cases/lonely.scala"
-timeout 200 bash "$id/tests/support/identity.sh" "$standin" "$standin" "$oc/id-out" js > "$oc/identity-jars.log" 2>&1
+# identity: a program not run for want of its jars fails the run, unless IDENTITY_SKIPS lists it; a FAIL under TEQ_GATE.
+# Its jar is a library one (tests/support/jars.sh's maven_jar) under an empty cache, the machine's want of it.
+printf '// jars: zio-jvm\nobject Lonely\n' > "$id/tests/cases/lonely.scala"
+COURSIER_CACHE=$oc/empty-cache timeout 200 bash "$id/tests/support/identity.sh" "$standin" "$standin" "$oc/id-out" js > "$oc/identity-jars.log" 2>&1
 code=$?
 check "outcomes: identity fails on a program not run for want of its jars, naming it" "$oc/identity-jars.log" eval '[ $code = 1 ] &&
-  grep -q "^not run js lonely: jars missing: nosuch$" "$oc/identity-jars.log" &&
+  grep -q "^not run js lonely: jars missing: zio-jvm$" "$oc/identity-jars.log" &&
   grep -q "^identity js: 2 of 3 programs identical (2 built on both sides, 0 failed alike of 1 the lists allow), 0 differing, 1 not run (jars missing)$" "$oc/identity-jars.log" &&
   ! grep -q "^FAIL" "$oc/identity-jars.log"'
 printf 'js lonely\n' > "$oc/identity-skips"
-IDENTITY_SKIPS=$oc/identity-skips timeout 200 bash "$id/tests/support/identity.sh" "$standin" "$standin" "$oc/id-out" js > "$oc/identity-skips.log" 2>&1
+COURSIER_CACHE=$oc/empty-cache IDENTITY_SKIPS=$oc/identity-skips timeout 200 bash "$id/tests/support/identity.sh" "$standin" "$standin" "$oc/id-out" js > "$oc/identity-skips.log" 2>&1
 code=$?
 check "outcomes: identity passes a program not run that IDENTITY_SKIPS lists" "$oc/identity-skips.log" eval '[ $code = 0 ] &&
-  grep -q "^not run js lonely: jars missing: nosuch (listed in IDENTITY_SKIPS)$" "$oc/identity-skips.log"'
-TEQ_GATE=1 timeout 200 bash "$id/tests/support/identity.sh" "$standin" "$standin" "$oc/id-out" js > "$oc/identity-gate.log" 2>&1
+  grep -q "^not run js lonely: jars missing: zio-jvm (listed in IDENTITY_SKIPS)$" "$oc/identity-skips.log"'
+COURSIER_CACHE=$oc/empty-cache TEQ_GATE=1 timeout 200 bash "$id/tests/support/identity.sh" "$standin" "$standin" "$oc/id-out" js > "$oc/identity-gate.log" 2>&1
 code=$?
 check "outcomes: identity under TEQ_GATE fails a program not run with a FAIL line" "$oc/identity-gate.log" eval '[ $code = 1 ] &&
   grep -q "^FAIL identity js: 1 programs not run for want of their jars, a gate.s want of what it needs$" "$oc/identity-gate.log"'
+# a name that names no jar (neither a library's nor one the tree builds) is the program's own error: red by its own
+# words, never a program not run, whatever IDENTITY_SKIPS lists
+printf '// jars: nosuch\nobject Lonely\n' > "$id/tests/cases/lonely.scala"
+IDENTITY_SKIPS=$oc/identity-skips timeout 200 bash "$id/tests/support/identity.sh" "$standin" "$standin" "$oc/id-out" js > "$oc/identity-unknown.log" 2>&1
+code=$?
+check "outcomes: identity fails on a program whose jar name names no jar, by that name, never as not run" "$oc/identity-unknown.log" eval '[ $code = 1 ] &&
+  grep -q "^FAIL lonely: unknown jar: nosuch$" "$oc/identity-unknown.log" &&
+  ! grep -q "fixture not built" "$oc/identity-unknown.log" && ! grep -q "^not run" "$oc/identity-unknown.log"'
+# jars.sh knows the names it builds by bash's own listing of jar_build (jar_builds): that listing gives the arms the
+# source writes, every one, on this bash; a library name is known, an unknown one and an empty one are not
+(
+  scratch=$oc/known-names; mkdir -p "$scratch"
+  . tests/support/jars.sh
+  set -f
+  jar_builds fixtures; echo "fixtures builds: $?"
+  printf '%s\n' $JAR_BUILT_NAMES | sort > "$oc/known-listed.txt"
+  sed -n '/^jar_build() {$/,/^}$/p' tests/support/jars.sh | sed '1d' | sed -n 's/^ *\([^ #*][^ ]*\)) .*/\1/p' | sort > "$oc/known-written.txt"
+  echo "listed $(wc -l < "$oc/known-listed.txt"), written $(wc -l < "$oc/known-written.txt")"
+  jar_known zio-jvm; echo "zio-jvm known: $?"
+  jar_known nosuch; echo "nosuch known: $?"
+  jar_known ""; echo "empty known: $?"
+) > "$oc/known-names.log" 2>&1
+check "outcomes: jars.sh reads every arm of jar_build's dispatch as a name it builds, on this bash; a library name is known, no other" "$oc/known-names.log" eval '
+  grep -q -x "fixtures builds: 0" "$oc/known-names.log" && cmp -s "$oc/known-listed.txt" "$oc/known-written.txt" &&
+  [ "$(wc -l < "$oc/known-written.txt")" -gt 50 ] && grep -q -x "zio-jvm known: 0" "$oc/known-names.log" &&
+  grep -q -x "nosuch known: 1" "$oc/known-names.log" && grep -q -x "empty known: 1" "$oc/known-names.log"'
 # workers: a check whose command did not run fails it, never an absent pattern's pass
 mkdir -p "$oc/killed-teq" && printf '#!/bin/bash\n[ "$1" = --help ] && exit 0\nkill -9 $$\n' > "$oc/killed-teq/teq" && chmod +x "$oc/killed-teq/teq"
 (

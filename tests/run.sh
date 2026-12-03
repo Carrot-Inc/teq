@@ -163,7 +163,7 @@ for src in $(case_sources "$dir" TEQ_CASES); do
   fi
   flags=$(grep -h -o '^// teq: .*' "$src" "$src"/*.scala 2>/dev/null | head -1 | sed 's|^// teq: ||')
   jars_of "$src"
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     echo "skip $name: not in the coursier cache:$JARS_MISSING"
     printf 'skip %s\tnot in the coursier cache:%s\n' "$name" "$JARS_MISSING" >> "$out/results.txt"
     continue

@@ -7,7 +7,8 @@
 # excluded, and an exclusion without its reason. And the same of the landing gate, tests/gate.sh: its lines (the
 # machines' suites, the comparison's and the local ones) and its own `# excluded: <suite> <reason>` lines against
 # tests/all.sh's suites. Reads the three files alone. Then every tests/*.sh is run by something or says why it
-# is a tool (tests/support/scripts_run.py, its list tests/support/script-runners.txt), and every directory of tests/
+# is a tool (tests/support/scripts_run.py, its list tests/support/script-runners.txt), every script that reads a
+# test's jars goes through jars_require (tests/support/fixture_readers.py), and every directory of tests/
 # that holds programs or expectations, nested ones each on their own, is proved run by its suite's run record (a board
 # row names it) or counted by suite on tests/support/dirs-unproven.txt, a list that only shrinks
 # (tests/support/dirs_read.py): their lines come first, the suites' summary last, and any failing fails the script.
@@ -22,6 +23,12 @@ runs=$?
 selftest=$(python3 tests/support/scripts_run.py --self-test)
 [ $? = 0 ] && [[ $(echo "$selftest" | tail -1) =~ plants:\ red\ [1-9][0-9]*,\ green\ [1-9][0-9]*$ ]] ||
   { echo "$selftest"; echo "FAIL tests/support/scripts_run.py --self-test"; runs=1; }
+# Every script that reads a test's jars goes through jars.sh's one rule, jars_require (tests/support/fixture_readers.py):
+# no reader tests JARS_MISSING by its own words, none calls jars_of without it; its own plants, each kind counted.
+python3 tests/support/fixture_readers.py || runs=1
+selftest=$(python3 tests/support/fixture_readers.py --self-test)
+[ $? = 0 ] && [[ $(echo "$selftest" | tail -1) =~ plants:\ red\ [1-9][0-9]*,\ green\ [1-9][0-9]*$ ]] ||
+  { echo "$selftest"; echo "FAIL tests/support/fixture_readers.py --self-test"; runs=1; }
 locals=0
 python3 tests/support/started_locals.py tests/gate.sh || locals=1
 plant=$(mktemp -d) || exit 1

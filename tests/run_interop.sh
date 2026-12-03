@@ -44,7 +44,7 @@ for src in tests/interop/*.scala tests/interop/*/; do
     extra=$STUB
   fi
   jars_of "$src"
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     echo "skip $name: not in the coursier cache:$JARS_MISSING"
     pending_skip "$name" "not in the coursier cache:$JARS_MISSING"
     continue

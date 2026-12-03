@@ -41,7 +41,15 @@ def writes_qualifier(text):
 JARS = {}
 def jar_of(name):
     if name not in JARS:
-        r = subprocess.run(['bash', '-c', f'. tests/support/jars.sh; jar_of {name}'], capture_output=True, text=True, cwd=ROOT)
+        known = subprocess.run(['bash', '-c', '. tests/support/jars.sh; jar_known "$1"', 'jar_known', name], capture_output=True, text=True, cwd=ROOT)
+        if known.returncode != 0:
+            # A name that names no jar (jars.sh's jar_known): the case's own error, by its own words.
+            sys.exit(f"FAIL java-lang-names: unknown jar: {name}")
+        r = subprocess.run(['bash', '-c', '. tests/support/jars.sh; jar_of "$1"', 'jar_of', name], capture_output=True, text=True, cwd=ROOT)
+        if r.returncode != 0 or not r.stdout.strip():
+            # A jar of the tree's builders that was not built is the tree's failure (jars_require's rule): both
+            # builds without it would be equal and prove nothing.
+            sys.exit(f"FAIL java-lang-names: fixture not built: {name}")
         JARS[name] = r.stdout.strip()
     return JARS[name]
 # the programs: each cell as a file of its own, each case of tests/cases (a file, or a directory of files)

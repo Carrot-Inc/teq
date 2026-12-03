@@ -6,7 +6,7 @@ set -euo pipefail
 teq=${TEQ:-./target/release/teq}
 out=${TEQ_TEST_OUT:-out/classpath/mixed-package}
 mkdir -p "$out"
-scala2=$(jar_of scala2-lib)
+scala2=$(jar_of scala2-lib) || { echo "FAIL mixed_package: fixture not built: scala2-lib"; exit 1; }
 scala=$(jar_of scala-library)
 case_dir=tests/classpath/mixed_package
 # Keep the upstream products on a separate path from the Scala 2 library too.

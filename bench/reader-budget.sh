@@ -28,6 +28,7 @@ mkdir -p out/reader-budget/master out/reader-budget/landing
 one() {
   local src=tests/classpath/js/$3.scala
   jars_of "$src"
+  jars_require "$src" || return 1
   TEQ_CACHE_DIR=$2 timeout 120 "$1" $(compiler_words "$1") build "$src" --classpath "$JARS_CP" -o "$tmp/out.js" --profile > "$tmp/profile.txt" 2>&1 || return 1
   TEQ_CACHE_DIR=$2 timeout 120 /usr/bin/time "${peak_flags[@]}" "$1" $(compiler_words "$1") build "$src" --classpath "$JARS_CP" -o "$tmp/out.js" --time > "$tmp/time.txt" 2>&1 || return 1
   local decode convert bodies peak

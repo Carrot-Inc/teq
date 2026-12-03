@@ -147,7 +147,7 @@ for src in $(split_programs); do
   fi
   flags=$(grep -h -o '^// teq: .*' "$src" "$src"/*.scala 2>/dev/null | head -1 | sed 's|^// teq: ||')
   jars_of "$src"
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     not_run "$name" "not in the coursier cache:$JARS_MISSING"
     continue
   fi
@@ -559,7 +559,7 @@ if piece_has exports-order; then
   for prog in tests/cases/exports_order_jar tests/cases/exports_order_facade tests/cases/exports_order_import_cycle tests/errors/exports_order_excluded tests/errors/exports_order_cycle tests/errors/exports_cycle_alone.scala tests/errors/exports_cycle_split; do
     name=$(basename "$prog" .scala)
     jars_of "$prog"
-    if [ -n "$JARS_MISSING" ]; then
+    if ! jars_require "$name"; then
       not_run "$name" "not in the coursier cache:$JARS_MISSING"
       continue
     fi

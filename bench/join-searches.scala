@@ -33,7 +33,7 @@ import java.nio.file.{Files, Path, Paths}
   Files.createDirectories(out)
   val jarLine = out.resolve("jars.scala")
   Files.writeString(jarLine, "// jars: scala-library tapir-core-jvm magnolia123-jvm sttp-model-core-jvm sttp-shared-core-jvm sttp-shared-ws-jvm\n")
-  val jars = Sh("bash", "-c", ". tests/support/jars.sh; jars_of \"$1\"; printf '%s\\n%s\\n' \"$JARS_MISSING\" \"$JARS_CP\"", "jars", jarLine.toString).run().lines
+  val jars = Sh("bash", "-c", ". tests/support/jars.sh; jars_of \"$1\"; { jars_require \"$1\" || :; } >&2; printf '%s\\n%s\\n' \"$JARS_MISSING\" \"$JARS_CP\"", "jars", jarLine.toString).run().lines
   if jars.headOption.exists(_.trim.nonEmpty) then
     System.err.println(s"join-searches: not in the coursier cache:${jars.head}")
     Script.exit(2)

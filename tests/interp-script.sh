@@ -96,8 +96,12 @@ refusal_lib() {
   local name=$1 file=$2
   shift 2
   [ $mode = record ] && return
-  local cp="" jar
-  for jar in "$@"; do cp="$cp:$(. tests/support/jars.sh && jar_of "$jar")"; done
+  local cp="" jar path
+  . tests/support/jars.sh
+  for jar in "$@"; do
+    path=$(jar_of "$jar") || { echo "FAIL $name: fixture not built: $jar"; exit 1; }
+    cp="$cp:$path"
+  done
   timeout 120 "$TEQ" interp "tests/scripts/$file" --classpath "${cp#:}" > "$out/$name.actual" 2> "$out/$name.err"
   local s=$?
   : > "$out/$name.empty"

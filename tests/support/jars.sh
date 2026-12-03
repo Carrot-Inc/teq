@@ -1303,7 +1303,9 @@ places_lib_build() {
   local src=tests/support/places_lib
   local dir=$scratch/places
   local stamp=$dir/built
-  if [ ! -f "$stamp" ] || [ -n "$(find "$src" -newer "$stamp" -name '*.scala')" ]; then
+  # A jar of the three gone (jar_of_unlocked clears one another build left) is built again, as any builder's is.
+  if [ ! -f "$stamp" ] || [ ! -f "$dir/with-sources/places-lib-1.0.jar" ] || [ ! -f "$dir/without-sources/places-lib-1.0.jar" ] ||
+    [ ! -f "$dir/places-decl-1.0.jar" ] || [ -n "$(find "$src" -newer "$stamp" -name '*.scala')" ]; then
     local work=$dir.$$
     rm -rf "$work" && mkdir -p "$work/with-sources" "$work/without-sources" "$work/ws"
     local s=${SCALA_VERSION:-3.8.4}
@@ -1349,7 +1351,8 @@ places_decl_jar() {
 jar_of() {
   local name=$1 dir=$scratch/locks before now path code
   maven_jar "$name" && return 0
-  command -v flock > /dev/null 2>&1 && mkdir -p "$dir" 2> /dev/null || { jar_of_unlocked "$name"; return; }
+  # asked without the lock, so the stamp is jar_of_unlocked's to write, even inside a builder that a locked jar_of runs
+  command -v flock > /dev/null 2>&1 && mkdir -p "$dir" 2> /dev/null || { JAR_STAMP_BY_LOCK= jar_of_unlocked "$name"; return; }
   # what this asker sees when it asks, before it waits: the jar's stamp and the inputs (the fingerprint taken outside
   # the lock, so that the askers of one jar do not wait for each other's)
   before=$(jar_stamp "$dir/$name.built")
@@ -1363,17 +1366,61 @@ jar_of() {
       echo "$built"
       exit 0
     fi
-    built=$(jar_of_unlocked "$name") || exit $?
-    printf '%s\t%s\n' "$built" "$now" > "$dir/$name.built.$BASHPID" && mv -f "$dir/$name.built.$BASHPID" "$dir/$name.built"
+    built=$(JAR_INPUTS_NOW=$now JAR_STAMP_BY_LOCK=1 jar_of_unlocked "$name") || exit $?
+    # the build's stamp, published under the lock: what the askers waiting on it read (`after` above)
+    jar_record "$name" "$built" "$now"
     echo "$built"
   )
   code=$?
-  [ $code != 99 ] || { jar_of_unlocked "$name"; return; }
+  [ $code != 99 ] || { JAR_STAMP_BY_LOCK= jar_of_unlocked "$name"; return; }
   [ -z "$path" ] || echo "$path"
   return $code
 }
+# A jar of the tree's own builders is the tree's to make, from the inputs of this asking (a coursier jar not in the
+# cache is `maven_jar`'s path, which jars_of tells apart). jar_build is the dispatch. Its file stands where THIS call
+# wrote it, or where the stamp of the last build of this name (`$scratch/locks/<name>.built`, the path and the inputs
+# it was made from) names it with the inputs seen now: a builder that keeps its last jar and fails to make a new one
+# never hands that jar on. A file of another build is removed and the builder runs again; a builder that then leaves
+# no file prints nothing and fails, naming the jar on stderr. A source directory (`javafixdir`) is no build.
+# JAR_INPUTS_NOW: the inputs jar_of read before it waited (computed here where unset). The stamp is written by whoever
+# holds the asking: jar_of under its lock (JAR_STAMP_BY_LOCK), else this function, asked without one.
 jar_of_unlocked() {
   maven_jar "$1" && return 0
+  local built start inputs=${JAR_INPUTS_NOW:-}
+  start=$(date +%s.%N)
+  built=$(jar_build "$1") || return $?
+  [ -d "$built" ] && { echo "$built"; return 0; }
+  if [ -e "$built" ] && ! jar_written_since "$built" "$start"; then
+    [ -n "$inputs" ] || inputs=$(jar_inputs)
+    if ! jar_made_from "$1" "$built" "$inputs"; then
+      rm -f -- "${built:?}"
+      start=$(date +%s.%N)
+      built=$(jar_build "$1") || return $?
+    fi
+  fi
+  [ -e "$built" ] || { echo "jars: $1 not built: its builder left no $built" >&2; return 1; }
+  [ -n "${JAR_STAMP_BY_LOCK:-}" ] || jar_record "$1" "$built" "${inputs:-$(jar_inputs)}"
+  echo "$built"
+}
+# jar_written_since <file> <seconds since the epoch, with a fraction>: whether the file's modification is that time
+# or later (a build of this call; a published jar is renamed into place, its time its writing's).
+jar_written_since() {
+  local m
+  m=$(stat -c '%.9Y' "$1" 2> /dev/null || stat -f '%Fm' "$1" 2> /dev/null) || return 1
+  awk -v m="$m" -v s="$2" 'BEGIN { exit !(m + 0 >= s + 0) }'
+}
+# jar_made_from <name> <path> <inputs>: whether the last build of the name recorded that path from those inputs.
+jar_made_from() {
+  local recorded built inputs
+  recorded=$scratch/locks/$1.built
+  [ -f "$recorded" ] && IFS=$'\t' read -r built inputs < "$recorded" && [ "$built" = "$2" ] && [ -n "$3" ] && [ "$inputs" = "$3" ]
+}
+# jar_record <name> <path> <inputs>: the build's stamp, renamed into place.
+jar_record() {
+  local dir=$scratch/locks
+  mkdir -p "$dir" 2> /dev/null && printf '%s\t%s\n' "$2" "$3" > "$dir/$1.built.$BASHPID" && mv -f "$dir/$1.built.$BASHPID" "$dir/$1.built"
+}
+jar_build() {
   case $1 in
     fixtures) fixtures_jar ;;
     fixtures-shadow) fixtures_shadow_jar ;;
@@ -1471,6 +1518,22 @@ jar_of_unlocked() {
     places-decl) places_decl_jar ;;
     *) echo "unknown jar $1" >&2; exit 2 ;;
   esac
+}
+# jar_builds <name>: whether the tree builds a jar of that name, that is, whether jar_build's dispatch has an arm for
+# it. The arms are read from the dispatch itself (bash's own listing of the function, a pattern a line), so that the
+# names are written once, where their builders are.
+jar_builds() {
+  [ -n "$1" ] || return 1
+  [ -n "${JAR_BUILT_NAMES:-}" ] || JAR_BUILT_NAMES=" $(declare -f jar_build | sed -n 's/^ *\([^ (*][^)]*\))$/\1/p' | tr '|\n' '  ' | tr -s ' ') "
+  case $JAR_BUILT_NAMES in
+    *" $1 "*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+# jar_known <name>: whether the name names a jar: one of the Maven cache (maven_jar) or one the tree builds
+# (jar_builds). Any other name names nothing to fetch or build.
+jar_known() {
+  maven_jar "$1" > /dev/null || jar_builds "$1"
 }
 # maven_jar <name>: the jar of a name that is a file of the Maven cache (its coordinates' path under M2), which this
 # file never builds (bench/actions/jars.sh fetch fetches them); nothing, and a failure, for any other name. jar_of
@@ -1656,10 +1719,22 @@ set_of() {
 jars_of() {
   JARS_CP=""
   JARS_MISSING=""
+  JARS_FAILED=""
+  JARS_UNKNOWN=""
   local name path
   for name in $(set_of $(grep -h -o '^// jars: .*' "$1" "$1"/*.scala 2> /dev/null | head -1 | sed 's|^// jars: ||')); do
+    # Three answers, each by its own name. A coursier jar not in the cache is the machine's want (JARS_MISSING). A
+    # jar of the tree's own builders that is not there is the tree's failure (JARS_FAILED). A name that is neither
+    # (jar_known) names no jar at all, which nothing builds or fetches (JARS_UNKNOWN).
+    if ! jar_known "$name"; then
+      JARS_UNKNOWN="$JARS_UNKNOWN $name"
+      continue
+    fi
     path=$(jar_of "$name")
-    [ -e "$path" ] || JARS_MISSING="$JARS_MISSING $name"
+    if [ -n "$path" ] && [ -e "$path" ]; then :
+    elif maven_jar "$name" > /dev/null; then JARS_MISSING="$JARS_MISSING $name"
+    else JARS_FAILED="$JARS_FAILED $name"
+    fi
     JARS_CP="$JARS_CP:$path"
   done
   JARS_CP=${JARS_CP#:}
@@ -1669,6 +1744,31 @@ jars_of() {
     [ -z "$DEPS_CP" ] || JARS_CP="${JARS_CP:+$JARS_CP:}$DEPS_CP"
     JARS_MISSING="$JARS_MISSING$DEPS_MISSING"
   fi
+}
+# jars_require <test>: after jars_of, one rule for every suite. A jar of the tree's own builders that is not there is the
+# tree's failure, which no list may hold: it prints `FAIL <test>: fixture not built: <names>` and exits the suite 1
+# (the rest of the suite is not run; its line is red by the jar's name). A name that names no jar is the test's own
+# error, held the same way by its own words: `FAIL <test>: unknown jar: <names>`. A coursier jar not in the cache is
+# the machine's want: it returns 1 for the suite's own skip. Otherwise it returns 0. Call it in the suite's own shell,
+# never inside $(...) or a background job, where its exit would end only that.
+jars_require() {
+  local why=""
+  [ -z "${JARS_FAILED:-}" ] || why="fixture not built:$JARS_FAILED"
+  [ -z "${JARS_UNKNOWN:-}" ] || why="${why:+$why; }unknown jar:$JARS_UNKNOWN"
+  if [ -n "$why" ]; then
+    echo "FAIL $1: $why"
+    [ -z "${JARS_FATAL:-}" ] || echo "FAIL $1: $why" >> "$JARS_FATAL"
+    exit 1
+  fi
+  [ -z "${JARS_MISSING:-}" ]
+}
+# A suite that asks jars_require in child processes (xargs -P, background jobs), where its exit ends the child alone,
+# exports JARS_FATAL (an empty file of its run) before them and calls jars_fatal_check after them: each fixture not
+# built is printed again and the suite exits 1.
+jars_fatal_check() {
+  [ -s "${JARS_FATAL:-/dev/null}" ] || return 0
+  cat "$JARS_FATAL"
+  exit 1
 }
 dependency_coordinates() {
   local directive='// jvm-dep:'

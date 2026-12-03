@@ -113,7 +113,7 @@ run_one() {
     JARS_MISSING="$JARS_MISSING$DEPS_MISSING"
     JARS_CP="${JARS_CP:+$JARS_CP:}$DEPS_CP"
   fi
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     echo "nojar $name" > "$out/$name.result"
     echo "$name" > "$out/$name.nojar"
     return
@@ -141,7 +141,10 @@ run_one() {
 export -f run_one
 export TEQ
 
+. tests/support/jars.sh
+export JARS_FATAL; JARS_FATAL=$(mktemp "${TMPDIR:-/tmp}/jars-fatal.XXXXXX")
 case_sources tests/cases TEQ_CASES | xargs -P "$JOBS" -I{} bash -c 'run_one {}'
+jars_fatal_check
 # a case whose run_one ended before writing its result (killed, out of memory) fails, named
 case_sources tests/cases TEQ_CASES | while read -r src; do
   name=$(basename "$src" .scala)

@@ -128,7 +128,7 @@ for src in tests/split/*/; do
   name=$(basename "$src")
   flags=$(grep -h -o '^// teq: .*' "$src"/*.scala 2>/dev/null | head -1 | sed 's|^// teq: ||')
   jars_of "$src"
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     not_run "$name" "not in the coursier cache:$JARS_MISSING"
     continue
   fi

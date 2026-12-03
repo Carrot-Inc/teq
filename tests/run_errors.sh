@@ -49,7 +49,8 @@ cases_filter_begin errors tests/errors TEQ_ERRORS $update $add ${write_base:+--w
 python3 tests/support/expects.py test || fail=1
 python3 tests/support/rewording.py test || fail=1
 # run_program <teq> <records>: the program at $src under <teq>, its exit and output to <records>/<name>.out ($out,
-# $code); a program whose jars are missing is skipped ($JARS_MISSING set).
+# $code); a program missing a coursier jar is skipped ($JARS_MISSING set), and one whose jar of the tree's builders
+# could not be built ends the suite (jars_require).
 run_program() {
   local teq=$1 dir=$2
   flags=$(grep -h -o '^// teq: .*' "$src" "$src"/*.scala 2>/dev/null | head -1 | sed 's|^// teq: ||')
@@ -57,7 +58,7 @@ run_program() {
     *" --target jvm "*) jars_of "$src" jvm ;;
     *) jars_of "$src" ;;
   esac
-  [ -n "$JARS_MISSING" ] && return
+  jars_require "$(basename "$src" .scala)" || return 0
   [ -n "$JARS_CP" ] && flags="$flags --classpath $JARS_CP"
   command=$(grep -h -o '^// command: .*' "$src" "$src"/*.scala 2>/dev/null | head -1 | sed 's|^// command: ||')
   [ "$command" = build ] && mkdir -p out && flags="$flags -o out/errors.js"
@@ -88,7 +89,7 @@ for src in $(case_sources tests/errors TEQ_ERRORS); do
   name=$(basename "$src" .scala)
   why=
   run_program "$TEQ" "$records"
-  if [ -n "$JARS_MISSING" ]; then
+  if ! jars_require "$name"; then
     echo "skip $src: not in the coursier cache:$JARS_MISSING"
     printf 'skip %s\tnot in the coursier cache:%s\n' "$name" "$JARS_MISSING" >> "$records/results.txt"
     # its whole diagnostics' test (below) is not run either

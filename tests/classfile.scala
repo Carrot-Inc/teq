@@ -484,7 +484,25 @@ import java.nio.file.{Files, Path, Paths}
         fail += 1
         println(s"FAIL owners: the interpreter's run of the Java fixture's program, exit code ${interpreted.status}")
         (interpreted.out.linesIterator ++ interpreted.err.linesIterator).take(5).foreach(println)
-    else println("skip owners: the Java fixture's jars do not build (javac or scala-cli missing)")
+    else
+      // A fixture the tree builds and could not, with its tools present, is the tree's failure (jars_require's rule);
+      // without javac or scala-cli the part skips, as the machine's want.
+      val missing = List("hiddenowner-lib" -> hidden, "bridgetrait-lib" -> bridge, "inlineabi-v1" -> inlineV1, "inlineabi-v2" -> inlineV2,
+        "throwsclone-lib" -> throwsLib, "javadefault-lib" -> javaDefault, "javadefault-scalac" -> javaDefaultScalac,
+        "genericclone-lib" -> genericLib, "genericclone-scalac" -> genericScalac, "polyclone-lib" -> polyLib,
+        "polyclone-scalac" -> polyScalac, "mixedclone-lib" -> mixedLib, "privateclone-lib" -> privateLib,
+        "privateclone-scalac" -> privateScalac, "parammeta-lib" -> paramLib, "parammeta-scalac" -> paramScalac)
+        .collect { case (n, p) if !Files.isRegularFile(p) => n }
+      // A tool is there as the builder finds it (tests/support/jars.sh's fixture_javac: JAVAC, else JAVA_HOME's
+      // javac, else `javac`; scala-cli by name): a name with a slash is that file, a bare name is found on PATH,
+      // as the shell finds it. A tool found that ran and failed is the fixture's failure, by the jar's name.
+      def found(tool: String): Boolean = if tool.contains('/') then Files.isExecutable(Paths.get(tool)) else Sh.which(tool).isDefined
+      val javacTool = sys.env.get("JAVAC").filter(_.nonEmpty)
+        .orElse(sys.env.get("JAVA_HOME").filter(_.nonEmpty).map(h => s"$h/bin/javac")).getOrElse("javac")
+      if found("scala-cli") && found(javacTool) then
+        fail += 1
+        println(s"FAIL owners: fixture not built: ${missing.mkString(" ")}")
+      else println("skip owners: the Java fixture's jars do not build (javac or scala-cli missing)")
   else println("skip owners: no javap, or scala-library not in the coursier cache")
   println(s"classfile: $pass passed, $fail failed")
   Script.exit(if fail == 0 then 0 else 1)

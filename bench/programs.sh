@@ -48,12 +48,15 @@ with_jars realistic-frontend "$app_missing"
 with_jars realistic-api "$app_missing"
 jars_of bench/derive/zio30.scala
 derive_cp=$JARS_CP
+jars_require derive30 || :
 with_jars derive30 "$JARS_MISSING"
 jars_of bench/derive/kittens30.scala
 kittens_cp=$JARS_CP
+jars_require kittens30 || :
 with_jars kittens30 "$JARS_MISSING"
 jars_of bench/derive/schema30.scala
 schema_cp=$JARS_CP
+jars_require schema30 || :
 with_jars schema30 "$JARS_MISSING"
 
 program_args() {
