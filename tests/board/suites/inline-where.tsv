@@ -1,0 +1,1286 @@
+# test	verdict	the other ways	the first line of the difference
+anc_capture_min	fail	-	as-scalac as-scalac as-scalac differs differs differs
+anc_recursive_two	fail	-	differs differs differs differs differs differs
+rev_conditions	fail	-	differs differs differs differs differs differs
+rev_elision	fail	-	differs differs differs differs differs differs
+rev_package	fail	-	differs differs differs differs differs differs
+w_c_own_init_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_anon_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_branch_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_byname_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_casebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_own_init_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_own_init_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_direct_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_finally_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_own_init_forfilter_named	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_own_init_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_formap_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_guard_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_inlinearg_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_lambda_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_lazyinit_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_localclass_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_init_localdef_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_anon_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_branch_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_byname_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_casebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_own_noinit_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_own_noinit_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_direct_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_finally_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_own_noinit_forfilter_named	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_own_noinit_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_formap_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_guard_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_inlinearg_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_lambda_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_lazyinit_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_localclass_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_own_noinit_localdef_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_anon_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_branch_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_byname_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_casebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_plain_init_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_plain_init_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_direct_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_finally_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_plain_init_forfilter_named	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_plain_init_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_formap_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_guard_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_inlinearg_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_lambda_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_lazyinit_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_localclass_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_init_localdef_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_anon_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_branch_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_byname_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_casebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_plain_noinit_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_plain_noinit_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_direct_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_finally_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_plain_noinit_forfilter_named	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_plain_noinit_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_formap_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_guard_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_inlinearg_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_lambda_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_lazyinit_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_localclass_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_plain_noinit_localdef_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_anon_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_branch_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_byname_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_casebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_topq_init_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_topq_init_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_direct_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_finally_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_topq_init_forfilter_named	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_topq_init_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_formap_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_guard_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_inlinearg_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_lambda_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_lazyinit_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_localclass_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_init_localdef_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_anon_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_branch_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_byname_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_casebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_topq_noinit_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_topq_noinit_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_direct_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_finally_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_topq_noinit_forfilter_named	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_topq_noinit_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_formap_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_guard_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_inlinearg_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_lambda_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_lazyinit_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_localclass_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_topq_noinit_localdef_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_anon_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_branch_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_byname_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_casebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_tplain_init_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_tplain_init_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_direct_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_finally_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_tplain_init_forfilter_named	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_tplain_init_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_formap_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_guard_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_inlinearg_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_lambda_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_lazyinit_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_localclass_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_init_localdef_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_anon_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_branch_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_byname_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_casebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_tplain_noinit_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_c_tplain_noinit_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_direct_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_finally_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_tplain_noinit_forfilter_named	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_c_tplain_noinit_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_formap_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_guard_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_inlinearg_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_lambda_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_lazyinit_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_localclass_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_c_tplain_noinit_localdef_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_init_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_branch_named	fail	-	differs differs differs differs differs differs
+w_d_own_init_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_init_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_init_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_d_own_init_default_named	fail	-	differs differs differs refused refused refused
+w_d_own_init_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_init_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_init_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_d_own_init_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_d_own_init_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_init_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_init_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_init_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_init_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_init_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_init_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_init_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_noinit_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_branch_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_branch_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_noinit_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_noinit_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_d_own_noinit_default_named	fail	-	differs differs differs refused refused refused
+w_d_own_noinit_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_noinit_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_noinit_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_d_own_noinit_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_d_own_noinit_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_noinit_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_noinit_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_noinit_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_noinit_inlinebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_noinit_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_noinit_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_noinit_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_own_noinit_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_own_noinit_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_anon_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_branch_bare	fail	-	differs differs differs differs differs differs
+w_d_plain_init_branch_named	fail	-	differs differs differs differs differs differs
+w_d_plain_init_byname_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_casebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_default_bare	fail	-	differs differs differs refused refused refused
+w_d_plain_init_default_named	fail	-	differs differs differs refused refused refused
+w_d_plain_init_direct_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_finally_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_forfilter_bare	fail	-	differs differs differs as-scalac refused refused
+w_d_plain_init_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_d_plain_init_formap_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_guard_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_inlinearg_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_inlinebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_inlinebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_lambda_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_lazyinit_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_localclass_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_localdef_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_init_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_anon_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_branch_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_branch_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_byname_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_casebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_default_bare	fail	-	differs differs differs refused refused refused
+w_d_plain_noinit_default_named	fail	-	differs differs differs refused refused refused
+w_d_plain_noinit_direct_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_finally_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_forfilter_bare	fail	-	differs differs differs as-scalac refused refused
+w_d_plain_noinit_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_d_plain_noinit_formap_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_guard_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_inlinearg_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_inlinebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_inlinebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_lambda_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_lazyinit_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_localclass_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_localdef_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_plain_noinit_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_init_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_init_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_branch_named	fail	-	differs differs differs differs differs differs
+w_d_topq_init_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_init_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_init_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_d_topq_init_default_named	fail	-	differs differs differs refused refused refused
+w_d_topq_init_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_init_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_init_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_d_topq_init_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_d_topq_init_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_init_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_init_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_init_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_init_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_init_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_init_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_init_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_noinit_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_branch_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_branch_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_noinit_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_noinit_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_d_topq_noinit_default_named	fail	-	differs differs differs refused refused refused
+w_d_topq_noinit_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_noinit_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_noinit_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_d_topq_noinit_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_d_topq_noinit_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_noinit_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_noinit_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_noinit_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_noinit_inlinebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_noinit_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_noinit_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_noinit_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_topq_noinit_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_d_topq_noinit_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_anon_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_branch_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_branch_named	fail	-	differs differs differs differs differs differs
+w_d_tplain_init_byname_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_casebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_default_bare	fail	-	differs differs differs refused refused refused
+w_d_tplain_init_default_named	fail	-	differs differs differs refused refused refused
+w_d_tplain_init_direct_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_finally_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_forfilter_bare	fail	-	differs differs differs as-scalac refused refused
+w_d_tplain_init_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_d_tplain_init_formap_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_guard_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_inlinearg_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_inlinebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_inlinebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_lambda_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_lazyinit_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_localclass_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_localdef_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_init_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_anon_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_branch_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_branch_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_byname_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_casebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_default_bare	fail	-	differs differs differs refused refused refused
+w_d_tplain_noinit_default_named	fail	-	differs differs differs refused refused refused
+w_d_tplain_noinit_direct_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_finally_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_forfilter_bare	fail	-	differs differs differs as-scalac refused refused
+w_d_tplain_noinit_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_d_tplain_noinit_formap_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_guard_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_inlinearg_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_inlinebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_inlinebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_lambda_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_lazyinit_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_localclass_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_localdef_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_d_tplain_noinit_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_e_own_init_anon_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_anon_named	fail	-	differs differs differs differs differs differs
+w_e_own_init_branch_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_branch_named	fail	-	differs differs differs differs differs differs
+w_e_own_init_byname_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_byname_named	fail	-	differs differs differs differs differs differs
+w_e_own_init_casebody_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_casebody_named	fail	-	differs differs differs differs differs differs
+w_e_own_init_default_bare	fail	-	differs differs differs refused refused refused
+w_e_own_init_default_named	fail	-	differs differs differs refused refused refused
+w_e_own_init_direct_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_direct_named	fail	-	differs differs differs differs differs differs
+w_e_own_init_finally_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_finally_named	fail	-	differs differs differs differs differs differs
+w_e_own_init_forfilter_bare	fail	-	differs differs differs differs refused refused
+w_e_own_init_forfilter_named	fail	-	differs differs differs differs refused refused
+w_e_own_init_formap_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_formap_named	fail	-	differs differs differs differs differs differs
+w_e_own_init_guard_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_guard_named	fail	-	differs differs differs differs differs differs
+w_e_own_init_inlinearg_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_inlinearg_named	fail	-	differs differs differs differs differs differs
+w_e_own_init_inlinebody_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_inlinebody_named	fail	-	differs differs differs differs differs differs
+w_e_own_init_lambda_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_lambda_named	fail	-	differs differs differs differs differs differs
+w_e_own_init_lazyinit_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_lazyinit_named	fail	-	differs differs differs differs differs differs
+w_e_own_init_localclass_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_localclass_named	fail	-	differs differs differs differs differs differs
+w_e_own_init_localdef_bare	fail	-	differs differs differs differs differs differs
+w_e_own_init_localdef_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_anon_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_anon_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_branch_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_branch_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_byname_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_byname_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_casebody_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_casebody_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_default_bare	fail	-	differs differs differs refused refused refused
+w_e_own_noinit_default_named	fail	-	differs differs differs refused refused refused
+w_e_own_noinit_direct_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_direct_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_finally_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_finally_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_forfilter_bare	fail	-	differs differs differs differs refused refused
+w_e_own_noinit_forfilter_named	fail	-	differs differs differs differs refused refused
+w_e_own_noinit_formap_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_formap_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_guard_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_guard_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_inlinearg_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_inlinearg_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_inlinebody_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_inlinebody_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_lambda_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_lambda_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_lazyinit_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_lazyinit_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_localclass_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_localclass_named	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_localdef_bare	fail	-	differs differs differs differs differs differs
+w_e_own_noinit_localdef_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_anon_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_anon_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_branch_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_branch_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_byname_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_byname_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_casebody_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_casebody_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_default_bare	fail	-	differs differs differs refused refused refused
+w_e_plain_init_default_named	fail	-	differs differs differs refused refused refused
+w_e_plain_init_direct_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_direct_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_finally_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_finally_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_forfilter_bare	fail	-	differs differs differs differs refused refused
+w_e_plain_init_forfilter_named	fail	-	differs differs differs differs refused refused
+w_e_plain_init_formap_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_formap_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_guard_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_guard_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_inlinearg_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_inlinearg_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_inlinebody_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_inlinebody_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_lambda_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_lambda_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_lazyinit_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_lazyinit_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_localclass_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_localclass_named	fail	-	differs differs differs differs differs differs
+w_e_plain_init_localdef_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_init_localdef_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_anon_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_anon_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_branch_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_branch_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_byname_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_byname_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_casebody_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_casebody_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_default_bare	fail	-	differs differs differs refused refused refused
+w_e_plain_noinit_default_named	fail	-	differs differs differs refused refused refused
+w_e_plain_noinit_direct_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_direct_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_finally_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_finally_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_forfilter_bare	fail	-	differs differs differs differs refused refused
+w_e_plain_noinit_forfilter_named	fail	-	differs differs differs differs refused refused
+w_e_plain_noinit_formap_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_formap_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_guard_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_guard_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_inlinearg_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_inlinearg_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_inlinebody_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_inlinebody_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_lambda_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_lambda_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_lazyinit_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_lazyinit_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_localclass_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_localclass_named	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_localdef_bare	fail	-	differs differs differs differs differs differs
+w_e_plain_noinit_localdef_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_anon_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_anon_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_branch_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_branch_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_byname_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_byname_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_casebody_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_casebody_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_default_bare	fail	-	differs differs differs refused refused refused
+w_e_topq_init_default_named	fail	-	differs differs differs refused refused refused
+w_e_topq_init_direct_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_direct_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_finally_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_finally_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_forfilter_bare	fail	-	differs differs differs differs refused refused
+w_e_topq_init_forfilter_named	fail	-	differs differs differs differs refused refused
+w_e_topq_init_formap_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_formap_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_guard_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_guard_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_inlinearg_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_inlinearg_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_inlinebody_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_inlinebody_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_lambda_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_lambda_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_lazyinit_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_lazyinit_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_localclass_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_localclass_named	fail	-	differs differs differs differs differs differs
+w_e_topq_init_localdef_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_init_localdef_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_anon_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_anon_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_branch_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_branch_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_byname_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_byname_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_casebody_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_casebody_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_default_bare	fail	-	differs differs differs refused refused refused
+w_e_topq_noinit_default_named	fail	-	differs differs differs refused refused refused
+w_e_topq_noinit_direct_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_direct_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_finally_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_finally_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_forfilter_bare	fail	-	differs differs differs differs refused refused
+w_e_topq_noinit_forfilter_named	fail	-	differs differs differs differs refused refused
+w_e_topq_noinit_formap_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_formap_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_guard_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_guard_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_inlinearg_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_inlinearg_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_inlinebody_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_inlinebody_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_lambda_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_lambda_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_lazyinit_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_lazyinit_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_localclass_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_localclass_named	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_localdef_bare	fail	-	differs differs differs differs differs differs
+w_e_topq_noinit_localdef_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_anon_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_anon_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_branch_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_branch_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_byname_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_byname_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_casebody_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_casebody_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_default_bare	fail	-	differs differs differs refused refused refused
+w_e_tplain_init_default_named	fail	-	differs differs differs refused refused refused
+w_e_tplain_init_direct_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_direct_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_finally_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_finally_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_forfilter_bare	fail	-	differs differs differs differs refused refused
+w_e_tplain_init_forfilter_named	fail	-	differs differs differs differs refused refused
+w_e_tplain_init_formap_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_formap_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_guard_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_guard_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_inlinearg_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_inlinearg_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_inlinebody_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_inlinebody_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_lambda_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_lambda_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_lazyinit_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_lazyinit_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_localclass_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_localclass_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_localdef_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_init_localdef_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_anon_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_anon_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_branch_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_branch_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_byname_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_byname_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_casebody_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_casebody_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_default_bare	fail	-	differs differs differs refused refused refused
+w_e_tplain_noinit_default_named	fail	-	differs differs differs refused refused refused
+w_e_tplain_noinit_direct_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_direct_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_finally_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_finally_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_forfilter_bare	fail	-	differs differs differs differs refused refused
+w_e_tplain_noinit_forfilter_named	fail	-	differs differs differs differs refused refused
+w_e_tplain_noinit_formap_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_formap_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_guard_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_guard_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_inlinearg_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_inlinearg_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_inlinebody_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_inlinebody_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_lambda_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_lambda_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_lazyinit_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_lazyinit_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_localclass_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_localclass_named	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_localdef_bare	fail	-	differs differs differs differs differs differs
+w_e_tplain_noinit_localdef_named	fail	-	differs differs differs differs differs differs
+w_f_own_init_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_init_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_branch_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_init_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_init_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_init_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_f_own_init_default_named	fail	-	differs differs differs refused refused refused
+w_f_own_init_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_init_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_init_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_f_own_init_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_f_own_init_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_init_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_init_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_init_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_init_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_init_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_init_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_init_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_noinit_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_noinit_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_branch_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_noinit_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_noinit_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_noinit_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_f_own_noinit_default_named	fail	-	differs differs differs refused refused refused
+w_f_own_noinit_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_noinit_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_noinit_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_f_own_noinit_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_f_own_noinit_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_noinit_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_noinit_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_noinit_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_noinit_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_noinit_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_own_noinit_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_own_noinit_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_anon_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_branch_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_branch_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_byname_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_casebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_default_bare	fail	-	differs differs differs refused refused refused
+w_f_plain_init_default_named	fail	-	differs differs differs refused refused refused
+w_f_plain_init_direct_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_finally_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_forfilter_bare	fail	-	differs differs differs as-scalac refused refused
+w_f_plain_init_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_f_plain_init_formap_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_guard_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_inlinearg_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_inlinebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_inlinebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_lambda_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_lazyinit_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_localclass_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_localdef_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_init_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_anon_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_branch_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_branch_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_byname_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_casebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_default_bare	fail	-	differs differs differs refused refused refused
+w_f_plain_noinit_default_named	fail	-	differs differs differs refused refused refused
+w_f_plain_noinit_direct_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_finally_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_forfilter_bare	fail	-	differs differs differs as-scalac refused refused
+w_f_plain_noinit_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_f_plain_noinit_formap_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_guard_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_inlinearg_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_inlinebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_inlinebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_lambda_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_lazyinit_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_localclass_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_localdef_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_plain_noinit_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_init_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_init_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_branch_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_init_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_init_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_init_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_f_topq_init_default_named	fail	-	differs differs differs refused refused refused
+w_f_topq_init_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_init_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_init_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_f_topq_init_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_f_topq_init_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_init_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_init_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_init_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_init_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_init_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_init_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_init_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_noinit_anon_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_noinit_branch_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_branch_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_noinit_byname_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_noinit_casebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_noinit_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_f_topq_noinit_default_named	fail	-	differs differs differs refused refused refused
+w_f_topq_noinit_direct_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_noinit_finally_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_noinit_forfilter_bare	fail	-	as-scalac as-scalac as-scalac differs refused refused
+w_f_topq_noinit_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_f_topq_noinit_formap_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_noinit_guard_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_noinit_inlinearg_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_noinit_inlinebody_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_inlinebody_named	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_lambda_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_noinit_lazyinit_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_noinit_localclass_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_topq_noinit_localdef_bare	fail	-	as-scalac as-scalac as-scalac differs differs differs
+w_f_topq_noinit_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_anon_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_branch_bare	fail	-	differs differs differs differs differs differs
+w_f_tplain_init_branch_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_byname_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_casebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_default_bare	fail	-	differs differs differs refused refused refused
+w_f_tplain_init_default_named	fail	-	differs differs differs refused refused refused
+w_f_tplain_init_direct_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_finally_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_forfilter_bare	fail	-	differs differs differs as-scalac refused refused
+w_f_tplain_init_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_f_tplain_init_formap_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_guard_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_inlinearg_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_inlinebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_inlinebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_lambda_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_lazyinit_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_localclass_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_localdef_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_init_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_anon_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_anon_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_branch_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_branch_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_byname_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_byname_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_casebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_casebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_default_bare	fail	-	differs differs differs refused refused refused
+w_f_tplain_noinit_default_named	fail	-	differs differs differs refused refused refused
+w_f_tplain_noinit_direct_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_direct_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_finally_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_finally_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_forfilter_bare	fail	-	differs differs differs as-scalac refused refused
+w_f_tplain_noinit_forfilter_named	fail	-	differs differs differs as-scalac refused refused
+w_f_tplain_noinit_formap_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_formap_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_guard_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_guard_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_inlinearg_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_inlinearg_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_inlinebody_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_inlinebody_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_lambda_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_lambda_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_lazyinit_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_lazyinit_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_localclass_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_localclass_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_localdef_bare	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_f_tplain_noinit_localdef_named	fail	-	differs differs differs as-scalac as-scalac as-scalac
+w_g_own_init_anon_bare	pass	-	
+w_g_own_init_anon_named	pass	-	
+w_g_own_init_branch_bare	fail	-	differs differs differs differs differs differs
+w_g_own_init_branch_named	pass	-	
+w_g_own_init_byname_bare	pass	-	
+w_g_own_init_byname_named	pass	-	
+w_g_own_init_casebody_bare	pass	-	
+w_g_own_init_casebody_named	pass	-	
+w_g_own_init_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_own_init_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_own_init_direct_bare	pass	-	
+w_g_own_init_direct_named	pass	-	
+w_g_own_init_finally_bare	pass	-	
+w_g_own_init_finally_named	pass	-	
+w_g_own_init_forfilter_bare	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_own_init_forfilter_named	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_own_init_formap_bare	pass	-	
+w_g_own_init_formap_named	pass	-	
+w_g_own_init_guard_bare	pass	-	
+w_g_own_init_guard_named	pass	-	
+w_g_own_init_inlinearg_bare	pass	-	
+w_g_own_init_inlinearg_named	pass	-	
+w_g_own_init_inlinebody_bare	pass	-	
+w_g_own_init_inlinebody_named	pass	-	
+w_g_own_init_lambda_bare	pass	-	
+w_g_own_init_lambda_named	pass	-	
+w_g_own_init_lazyinit_bare	pass	-	
+w_g_own_init_lazyinit_named	pass	-	
+w_g_own_init_localclass_bare	pass	-	
+w_g_own_init_localclass_named	pass	-	
+w_g_own_init_localdef_bare	pass	-	
+w_g_own_init_localdef_named	pass	-	
+w_g_own_noinit_anon_bare	pass	-	
+w_g_own_noinit_anon_named	pass	-	
+w_g_own_noinit_branch_bare	pass	-	
+w_g_own_noinit_branch_named	pass	-	
+w_g_own_noinit_byname_bare	pass	-	
+w_g_own_noinit_byname_named	pass	-	
+w_g_own_noinit_casebody_bare	pass	-	
+w_g_own_noinit_casebody_named	pass	-	
+w_g_own_noinit_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_own_noinit_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_own_noinit_direct_bare	pass	-	
+w_g_own_noinit_direct_named	pass	-	
+w_g_own_noinit_finally_bare	pass	-	
+w_g_own_noinit_finally_named	pass	-	
+w_g_own_noinit_forfilter_bare	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_own_noinit_forfilter_named	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_own_noinit_formap_bare	pass	-	
+w_g_own_noinit_formap_named	pass	-	
+w_g_own_noinit_guard_bare	pass	-	
+w_g_own_noinit_guard_named	pass	-	
+w_g_own_noinit_inlinearg_bare	pass	-	
+w_g_own_noinit_inlinearg_named	pass	-	
+w_g_own_noinit_inlinebody_bare	pass	-	
+w_g_own_noinit_inlinebody_named	pass	-	
+w_g_own_noinit_lambda_bare	pass	-	
+w_g_own_noinit_lambda_named	pass	-	
+w_g_own_noinit_lazyinit_bare	pass	-	
+w_g_own_noinit_lazyinit_named	pass	-	
+w_g_own_noinit_localclass_bare	pass	-	
+w_g_own_noinit_localclass_named	pass	-	
+w_g_own_noinit_localdef_bare	pass	-	
+w_g_own_noinit_localdef_named	pass	-	
+w_g_plain_init_anon_bare	pass	-	
+w_g_plain_init_anon_named	pass	-	
+w_g_plain_init_branch_bare	pass	-	
+w_g_plain_init_branch_named	pass	-	
+w_g_plain_init_byname_bare	pass	-	
+w_g_plain_init_byname_named	pass	-	
+w_g_plain_init_casebody_bare	pass	-	
+w_g_plain_init_casebody_named	pass	-	
+w_g_plain_init_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_plain_init_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_plain_init_direct_bare	pass	-	
+w_g_plain_init_direct_named	pass	-	
+w_g_plain_init_finally_bare	pass	-	
+w_g_plain_init_finally_named	pass	-	
+w_g_plain_init_forfilter_bare	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_plain_init_forfilter_named	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_plain_init_formap_bare	pass	-	
+w_g_plain_init_formap_named	pass	-	
+w_g_plain_init_guard_bare	pass	-	
+w_g_plain_init_guard_named	pass	-	
+w_g_plain_init_inlinearg_bare	pass	-	
+w_g_plain_init_inlinearg_named	pass	-	
+w_g_plain_init_inlinebody_bare	pass	-	
+w_g_plain_init_inlinebody_named	pass	-	
+w_g_plain_init_lambda_bare	pass	-	
+w_g_plain_init_lambda_named	pass	-	
+w_g_plain_init_lazyinit_bare	pass	-	
+w_g_plain_init_lazyinit_named	pass	-	
+w_g_plain_init_localclass_bare	pass	-	
+w_g_plain_init_localclass_named	pass	-	
+w_g_plain_init_localdef_bare	pass	-	
+w_g_plain_init_localdef_named	pass	-	
+w_g_plain_noinit_anon_bare	pass	-	
+w_g_plain_noinit_anon_named	pass	-	
+w_g_plain_noinit_branch_bare	pass	-	
+w_g_plain_noinit_branch_named	pass	-	
+w_g_plain_noinit_byname_bare	pass	-	
+w_g_plain_noinit_byname_named	pass	-	
+w_g_plain_noinit_casebody_bare	pass	-	
+w_g_plain_noinit_casebody_named	pass	-	
+w_g_plain_noinit_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_plain_noinit_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_plain_noinit_direct_bare	pass	-	
+w_g_plain_noinit_direct_named	pass	-	
+w_g_plain_noinit_finally_bare	pass	-	
+w_g_plain_noinit_finally_named	pass	-	
+w_g_plain_noinit_forfilter_bare	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_plain_noinit_forfilter_named	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_plain_noinit_formap_bare	pass	-	
+w_g_plain_noinit_formap_named	pass	-	
+w_g_plain_noinit_guard_bare	pass	-	
+w_g_plain_noinit_guard_named	pass	-	
+w_g_plain_noinit_inlinearg_bare	pass	-	
+w_g_plain_noinit_inlinearg_named	pass	-	
+w_g_plain_noinit_inlinebody_bare	pass	-	
+w_g_plain_noinit_inlinebody_named	pass	-	
+w_g_plain_noinit_lambda_bare	pass	-	
+w_g_plain_noinit_lambda_named	pass	-	
+w_g_plain_noinit_lazyinit_bare	pass	-	
+w_g_plain_noinit_lazyinit_named	pass	-	
+w_g_plain_noinit_localclass_bare	pass	-	
+w_g_plain_noinit_localclass_named	pass	-	
+w_g_plain_noinit_localdef_bare	pass	-	
+w_g_plain_noinit_localdef_named	pass	-	
+w_g_topq_init_anon_bare	pass	-	
+w_g_topq_init_anon_named	pass	-	
+w_g_topq_init_branch_bare	fail	-	differs differs differs differs differs differs
+w_g_topq_init_branch_named	pass	-	
+w_g_topq_init_byname_bare	pass	-	
+w_g_topq_init_byname_named	pass	-	
+w_g_topq_init_casebody_bare	pass	-	
+w_g_topq_init_casebody_named	pass	-	
+w_g_topq_init_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_topq_init_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_topq_init_direct_bare	pass	-	
+w_g_topq_init_direct_named	pass	-	
+w_g_topq_init_finally_bare	pass	-	
+w_g_topq_init_finally_named	pass	-	
+w_g_topq_init_forfilter_bare	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_topq_init_forfilter_named	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_topq_init_formap_bare	pass	-	
+w_g_topq_init_formap_named	pass	-	
+w_g_topq_init_guard_bare	pass	-	
+w_g_topq_init_guard_named	pass	-	
+w_g_topq_init_inlinearg_bare	pass	-	
+w_g_topq_init_inlinearg_named	pass	-	
+w_g_topq_init_inlinebody_bare	pass	-	
+w_g_topq_init_inlinebody_named	pass	-	
+w_g_topq_init_lambda_bare	pass	-	
+w_g_topq_init_lambda_named	pass	-	
+w_g_topq_init_lazyinit_bare	pass	-	
+w_g_topq_init_lazyinit_named	pass	-	
+w_g_topq_init_localclass_bare	pass	-	
+w_g_topq_init_localclass_named	pass	-	
+w_g_topq_init_localdef_bare	pass	-	
+w_g_topq_init_localdef_named	pass	-	
+w_g_topq_noinit_anon_bare	pass	-	
+w_g_topq_noinit_anon_named	pass	-	
+w_g_topq_noinit_branch_bare	pass	-	
+w_g_topq_noinit_branch_named	pass	-	
+w_g_topq_noinit_byname_bare	pass	-	
+w_g_topq_noinit_byname_named	pass	-	
+w_g_topq_noinit_casebody_bare	pass	-	
+w_g_topq_noinit_casebody_named	pass	-	
+w_g_topq_noinit_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_topq_noinit_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_topq_noinit_direct_bare	pass	-	
+w_g_topq_noinit_direct_named	pass	-	
+w_g_topq_noinit_finally_bare	pass	-	
+w_g_topq_noinit_finally_named	pass	-	
+w_g_topq_noinit_forfilter_bare	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_topq_noinit_forfilter_named	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_topq_noinit_formap_bare	pass	-	
+w_g_topq_noinit_formap_named	pass	-	
+w_g_topq_noinit_guard_bare	pass	-	
+w_g_topq_noinit_guard_named	pass	-	
+w_g_topq_noinit_inlinearg_bare	pass	-	
+w_g_topq_noinit_inlinearg_named	pass	-	
+w_g_topq_noinit_inlinebody_bare	pass	-	
+w_g_topq_noinit_inlinebody_named	pass	-	
+w_g_topq_noinit_lambda_bare	pass	-	
+w_g_topq_noinit_lambda_named	pass	-	
+w_g_topq_noinit_lazyinit_bare	pass	-	
+w_g_topq_noinit_lazyinit_named	pass	-	
+w_g_topq_noinit_localclass_bare	pass	-	
+w_g_topq_noinit_localclass_named	pass	-	
+w_g_topq_noinit_localdef_bare	pass	-	
+w_g_topq_noinit_localdef_named	pass	-	
+w_g_tplain_init_anon_bare	pass	-	
+w_g_tplain_init_anon_named	pass	-	
+w_g_tplain_init_branch_bare	fail	-	differs differs differs differs differs differs
+w_g_tplain_init_branch_named	pass	-	
+w_g_tplain_init_byname_bare	pass	-	
+w_g_tplain_init_byname_named	pass	-	
+w_g_tplain_init_casebody_bare	pass	-	
+w_g_tplain_init_casebody_named	pass	-	
+w_g_tplain_init_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_tplain_init_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_tplain_init_direct_bare	pass	-	
+w_g_tplain_init_direct_named	pass	-	
+w_g_tplain_init_finally_bare	pass	-	
+w_g_tplain_init_finally_named	pass	-	
+w_g_tplain_init_forfilter_bare	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_tplain_init_forfilter_named	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_tplain_init_formap_bare	pass	-	
+w_g_tplain_init_formap_named	pass	-	
+w_g_tplain_init_guard_bare	pass	-	
+w_g_tplain_init_guard_named	pass	-	
+w_g_tplain_init_inlinearg_bare	pass	-	
+w_g_tplain_init_inlinearg_named	pass	-	
+w_g_tplain_init_inlinebody_bare	pass	-	
+w_g_tplain_init_inlinebody_named	pass	-	
+w_g_tplain_init_lambda_bare	pass	-	
+w_g_tplain_init_lambda_named	pass	-	
+w_g_tplain_init_lazyinit_bare	pass	-	
+w_g_tplain_init_lazyinit_named	pass	-	
+w_g_tplain_init_localclass_bare	pass	-	
+w_g_tplain_init_localclass_named	pass	-	
+w_g_tplain_init_localdef_bare	pass	-	
+w_g_tplain_init_localdef_named	pass	-	
+w_g_tplain_noinit_anon_bare	pass	-	
+w_g_tplain_noinit_anon_named	pass	-	
+w_g_tplain_noinit_branch_bare	pass	-	
+w_g_tplain_noinit_branch_named	pass	-	
+w_g_tplain_noinit_byname_bare	pass	-	
+w_g_tplain_noinit_byname_named	pass	-	
+w_g_tplain_noinit_casebody_bare	pass	-	
+w_g_tplain_noinit_casebody_named	pass	-	
+w_g_tplain_noinit_default_bare	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_tplain_noinit_default_named	fail	-	as-scalac as-scalac as-scalac refused refused refused
+w_g_tplain_noinit_direct_bare	pass	-	
+w_g_tplain_noinit_direct_named	pass	-	
+w_g_tplain_noinit_finally_bare	pass	-	
+w_g_tplain_noinit_finally_named	pass	-	
+w_g_tplain_noinit_forfilter_bare	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_tplain_noinit_forfilter_named	fail	-	as-scalac as-scalac as-scalac as-scalac refused refused
+w_g_tplain_noinit_formap_bare	pass	-	
+w_g_tplain_noinit_formap_named	pass	-	
+w_g_tplain_noinit_guard_bare	pass	-	
+w_g_tplain_noinit_guard_named	pass	-	
+w_g_tplain_noinit_inlinearg_bare	pass	-	
+w_g_tplain_noinit_inlinearg_named	pass	-	
+w_g_tplain_noinit_inlinebody_bare	pass	-	
+w_g_tplain_noinit_inlinebody_named	pass	-	
+w_g_tplain_noinit_lambda_bare	pass	-	
+w_g_tplain_noinit_lambda_named	pass	-	
+w_g_tplain_noinit_lazyinit_bare	pass	-	
+w_g_tplain_noinit_lazyinit_named	pass	-	
+w_g_tplain_noinit_localclass_bare	pass	-	
+w_g_tplain_noinit_localclass_named	pass	-	
+w_g_tplain_noinit_localdef_bare	pass	-	
+w_g_tplain_noinit_localdef_named	pass	-	

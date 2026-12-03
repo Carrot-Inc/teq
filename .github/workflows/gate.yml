@@ -182,6 +182,25 @@ jobs:
             minutes: 15
             jars: true
             online: true
+          # The trailing inline map's full table (tests/for-map-inline.sh --full): 71 cells on four legs (the
+          # interpreter, JavaScript on teq's std and on scala-library's, the JVM) at five counts (@1 @fork @2 @4 @8),
+          # 1,420 tests held to scalac 3.8.4's record in the tree (made by --record, never at run time); out of the
+          # landing gate, about three minutes on a loaded sixteen, and a required check at the head of landings that
+          # carry compiler source. It needs node, java and scala-library's jar, no scala-cli.
+          - group: for-map-inline-full
+            suites: for-map-inline-full
+            minutes: 30
+            jars: true
+          # The inline receiver tables (tests/inline-bindings.sh): where in an inline body an object's `this` stands
+          # (1,285 cells, 7,710 legs) and what the body reads through which receiver (487 cells, 5,844 legs), teq's legs
+          # held to scalac 3.8.4's answers in the tree; the receiver table's library jars compiled by scalac, whose
+          # compiler `cs fetch` takes into the cache (INLINE_BINDINGS_ONLINE). Out of the landing gate, about eight
+          # minutes on a loaded sixteen.
+          - group: inline-bindings
+            suites: inline-bindings
+            minutes: 40
+            jars: true
+            online: true
           - group: inline-match
             suites: inline-match
             minutes: 15
@@ -459,7 +478,7 @@ jobs:
       - run: |
           export COURSIER_CACHE="$HOME/.cache/coursier/v1"
           export SCALA3="$HOME/teq-ref/scala3"
-          if [ "${{ matrix.online }}" = true ]; then export EXTENSION_MEMBERS_ONLINE=1 CONSTRAINT_ONLINE=1; fi
+          if [ "${{ matrix.online }}" = true ]; then export EXTENSION_MEMBERS_ONLINE=1 CONSTRAINT_ONLINE=1 INLINE_BINDINGS_ONLINE=1; fi
           tests/all.sh ${{ matrix.suites }}
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

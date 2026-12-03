@@ -1,3 +1,4 @@
+# scalac 3.8.4, the for-map-inline record: cell, build, step, outcome
 int_call_implicit_member	whole	run	ok:box|map ran|2
 int_call_nested_implicit_member	whole	run	ok:box|map ran|2
 int_call_nested_this	whole	run	ok:box|2

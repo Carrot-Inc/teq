@@ -21,6 +21,7 @@ fold	1	no record	every program directory proved by a run record: a record of the
 function-xxl	4	no record	every program directory proved by a run record: a record of the names it runs
 gate-agent	1	no record	every program directory proved by a run record: a record of the names it runs
 init-view	1	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+inline-bindings	6	rows	every program directory proved by a run record: the tables' boards attach to tests/inline-bindings and their cells name their directories
 inline-match	30	no record	every program directory proved by a run record: a record of the names it runs
 interop	8	rows	every program directory proved by a run record: the rule from its rows' names to its directories
 interp-script	11	rows	every program directory proved by a run record: the rule from its rows' names to its directories

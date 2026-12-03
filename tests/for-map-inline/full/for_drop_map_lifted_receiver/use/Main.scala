@@ -1,0 +1,1 @@
+../../../../cases/for_drop_map_lifted_receiver.scala

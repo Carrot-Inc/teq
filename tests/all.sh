@@ -93,6 +93,8 @@ suite cases         ./tests/run.sh
 suite pending-cases ./tests/run.sh --dir=tests/pending-cases
 suite cases-threads ./tests/cases_threads.sh
 suite for-map-inline ./tests/for-map-inline.sh
+suite for-map-inline-full ./tests/for-map-inline.sh --full
+suite inline-bindings ./tests/inline-bindings.sh
 suite eval-order ./tests/eval-order.sh
 suite extension-members ./tests/extension-members/run.sh
 suite constraint   ./tests/constraint.sh

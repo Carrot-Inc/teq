@@ -30,15 +30,19 @@ cases@16 242
 pending-cases 13
 pending-cases@16 5
 pending-cases@guest -1
-# measured: cases-threads (tests/cases_threads.sh) and for-map-inline (tests/for-map-inline.sh), the larger of two runs
-# each on a quiet machine of each kind, the release of 206cda1940 (29 Nov): cases-threads 170 and 147 s on eight CPUs,
-# 168 and 145 on sixteen; for-map-inline 17 s in all four; kept off the kind guest (-1) until a gate measures them
-# there, as a line new to a kind is
+# measured: cases-threads (tests/cases_threads.sh), the larger of two runs on a quiet machine of each kind, the release
+# of 206cda1940 (29 Nov): 170 and 147 s on eight CPUs, 168 and 145 on sixteen; kept off the kind guest (-1) until a
+# gate measures it there, as a line new to a kind is
 cases-threads 288
 cases-threads@16 323
 cases-threads@guest -1
-for-map-inline 18
-for-map-inline@16 19
+# measured: for-map-inline (tests/for-map-inline.sh) with its forked count (@fork beside @1 @2 @4 @8) and its 71 cells,
+# three runs of master's release of db20974a8 (2 Dec) on a machine of sixteen CPUs, 42, 30 and 35 s, the first two
+# while its host ran at a load of 58 to 85: the larger, for both kinds, as the line before them stood near equal on
+# both in gates' logs (18 s on an eight at ninety's, 19 on a sixteen), until a gate's --record writes them; kept off
+# the kind guest (-1) until a gate measures it there
+for-map-inline 42
+for-map-inline@16 42
 for-map-inline@guest -1
 # measured: eval-order (tests/eval-order.sh) on quiet machines, 24 s on eight CPUs and 27 s on sixteen (29 Nov); kept
 # off the guest kind until measured there

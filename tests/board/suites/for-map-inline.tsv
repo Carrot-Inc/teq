@@ -1,269 +1,1421 @@
 # test	verdict	the other ways	the first line of the difference
+for_drop_map_3_8@1	pass	-	
+for_drop_map_3_8@1/js	pass	-	
+for_drop_map_3_8@1/js-sl	pass	-	
+for_drop_map_3_8@1/jvm	pass	-	
+for_drop_map_3_8@2	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@2/js	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@2/js-sl	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@2/jvm	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@4	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@4/js	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@4/js-sl	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@4/jvm	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@8	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@8/js	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@8/js-sl	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@8/jvm	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@fork	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@fork/js	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@fork/js-sl	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_3_8@fork/jvm	fail	-	expected any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14), got any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|inline this.v map|5|inline ext map|6|my map|MySome(())|my map|MySome(2)|my map|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_lifted_receiver@1	pass	-	
+for_drop_map_lifted_receiver@1/js	pass	-	
+for_drop_map_lifted_receiver@1/js-sl	pass	-	
+for_drop_map_lifted_receiver@1/jvm	pass	-	
+for_drop_map_lifted_receiver@2	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@2/js	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@2/js-sl	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@2/jvm	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@4	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@4/js	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@4/js-sl	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@4/jvm	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@8	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@8/js	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@8/js-sl	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@8/jvm	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@fork	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@fork/js	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@fork/js-sl	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_drop_map_lifted_receiver@fork/jvm	fail	-	expected receiver|1|receiver|map|2, got receiver|map|1|receiver|map|2
+for_map_inline_merge@1	pass	-	
+for_map_inline_merge@1/js	pass	-	
+for_map_inline_merge@1/js-sl	pass	-	
+for_map_inline_merge@1/jvm	pass	-	
+for_map_inline_merge@2	fail	-	expected 2, got inline map|2
+for_map_inline_merge@2/js	fail	-	expected 2, got inline map|2
+for_map_inline_merge@2/js-sl	fail	-	expected 2, got inline map|2
+for_map_inline_merge@2/jvm	fail	-	expected 2, got inline map|2
+for_map_inline_merge@4	fail	-	expected 2, got inline map|2
+for_map_inline_merge@4/js	fail	-	expected 2, got inline map|2
+for_map_inline_merge@4/js-sl	fail	-	expected 2, got inline map|2
+for_map_inline_merge@4/jvm	fail	-	expected 2, got inline map|2
+for_map_inline_merge@8	fail	-	expected 2, got inline map|2
+for_map_inline_merge@8/js	fail	-	expected 2, got inline map|2
+for_map_inline_merge@8/js-sl	fail	-	expected 2, got inline map|2
+for_map_inline_merge@8/jvm	fail	-	expected 2, got inline map|2
+for_map_inline_merge@fork	fail	-	expected 2, got inline map|2
+for_map_inline_merge@fork/js	fail	-	expected 2, got inline map|2
+for_map_inline_merge@fork/js-sl	fail	-	expected 2, got inline map|2
+for_map_inline_merge@fork/jvm	fail	-	expected 2, got inline map|2
 int_call_implicit_member@1	fail	-	expected box|map ran|2, got box|2
+int_call_implicit_member@1/js	fail	-	expected box|map ran|2, got box|2
+int_call_implicit_member@1/js-sl	fail	-	expected box|map ran|2, got box|2
+int_call_implicit_member@1/jvm	fail	-	expected box|map ran|2, got box|2
 int_call_implicit_member@2	pass	-	
+int_call_implicit_member@2/js	pass	-	
+int_call_implicit_member@2/js-sl	pass	-	
+int_call_implicit_member@2/jvm	pass	-	
 int_call_implicit_member@4	pass	-	
+int_call_implicit_member@4/js	pass	-	
+int_call_implicit_member@4/js-sl	pass	-	
+int_call_implicit_member@4/jvm	pass	-	
 int_call_implicit_member@8	pass	-	
+int_call_implicit_member@8/js	pass	-	
+int_call_implicit_member@8/js-sl	pass	-	
+int_call_implicit_member@8/jvm	pass	-	
+int_call_implicit_member@fork	pass	-	
+int_call_implicit_member@fork/js	pass	-	
+int_call_implicit_member@fork/js-sl	pass	-	
+int_call_implicit_member@fork/jvm	pass	-	
 int_call_nested_implicit_member@1	fail	-	expected box|map ran|2, got box|2
+int_call_nested_implicit_member@1/js	fail	-	expected box|map ran|2, got box|2
+int_call_nested_implicit_member@1/js-sl	fail	-	expected box|map ran|2, got box|2
+int_call_nested_implicit_member@1/jvm	fail	-	expected box|map ran|2, got box|2
 int_call_nested_implicit_member@2	pass	-	
+int_call_nested_implicit_member@2/js	pass	-	
+int_call_nested_implicit_member@2/js-sl	pass	-	
+int_call_nested_implicit_member@2/jvm	pass	-	
 int_call_nested_implicit_member@4	pass	-	
+int_call_nested_implicit_member@4/js	pass	-	
+int_call_nested_implicit_member@4/js-sl	pass	-	
+int_call_nested_implicit_member@4/jvm	pass	-	
 int_call_nested_implicit_member@8	pass	-	
+int_call_nested_implicit_member@8/js	pass	-	
+int_call_nested_implicit_member@8/js-sl	pass	-	
+int_call_nested_implicit_member@8/jvm	pass	-	
+int_call_nested_implicit_member@fork	pass	-	
+int_call_nested_implicit_member@fork/js	pass	-	
+int_call_nested_implicit_member@fork/js-sl	pass	-	
+int_call_nested_implicit_member@fork/jvm	pass	-	
 int_call_nested_this@1	pass	-	
+int_call_nested_this@1/js	pass	-	
+int_call_nested_this@1/js-sl	pass	-	
+int_call_nested_this@1/jvm	pass	-	
 int_call_nested_this@2	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@2/js	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@2/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@2/jvm	fail	-	expected box|2, got box|map ran|2
 int_call_nested_this@4	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@4/js	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@4/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@4/jvm	fail	-	expected box|2, got box|map ran|2
 int_call_nested_this@8	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@8/js	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@8/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@8/jvm	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@fork	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@fork/js	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@fork/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_nested_this@fork/jvm	fail	-	expected box|2, got box|map ran|2
 int_call_nested_this_member@1	fail	-	expected box|map ran|2, got box|2
+int_call_nested_this_member@1/js	fail	-	expected box|map ran|2, got box|2
+int_call_nested_this_member@1/js-sl	fail	-	expected box|map ran|2, got box|2
+int_call_nested_this_member@1/jvm	fail	-	expected box|map ran|2, got box|2
 int_call_nested_this_member@2	pass	-	
+int_call_nested_this_member@2/js	pass	-	
+int_call_nested_this_member@2/js-sl	pass	-	
+int_call_nested_this_member@2/jvm	pass	-	
 int_call_nested_this_member@4	pass	-	
+int_call_nested_this_member@4/js	pass	-	
+int_call_nested_this_member@4/js-sl	pass	-	
+int_call_nested_this_member@4/jvm	pass	-	
 int_call_nested_this_member@8	pass	-	
+int_call_nested_this_member@8/js	pass	-	
+int_call_nested_this_member@8/js-sl	pass	-	
+int_call_nested_this_member@8/jvm	pass	-	
+int_call_nested_this_member@fork	pass	-	
+int_call_nested_this_member@fork/js	pass	-	
+int_call_nested_this_member@fork/js-sl	pass	-	
+int_call_nested_this_member@fork/jvm	pass	-	
 int_call_no_use@1	pass	-	
+int_call_no_use@1/js	pass	-	
+int_call_no_use@1/js-sl	pass	-	
+int_call_no_use@1/jvm	pass	-	
 int_call_no_use@2	pass	-	
+int_call_no_use@2/js	pass	-	
+int_call_no_use@2/js-sl	pass	-	
+int_call_no_use@2/jvm	pass	-	
 int_call_no_use@4	pass	-	
+int_call_no_use@4/js	pass	-	
+int_call_no_use@4/js-sl	pass	-	
+int_call_no_use@4/jvm	pass	-	
 int_call_no_use@8	pass	-	
+int_call_no_use@8/js	pass	-	
+int_call_no_use@8/js-sl	pass	-	
+int_call_no_use@8/jvm	pass	-	
+int_call_no_use@fork	pass	-	
+int_call_no_use@fork/js	pass	-	
+int_call_no_use@fork/js-sl	pass	-	
+int_call_no_use@fork/jvm	pass	-	
 int_call_this_alone@1	pass	-	
+int_call_this_alone@1/js	pass	-	
+int_call_this_alone@1/js-sl	pass	-	
+int_call_this_alone@1/jvm	pass	-	
 int_call_this_alone@2	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@2/js	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@2/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@2/jvm	fail	-	expected box|2, got box|map ran|2
 int_call_this_alone@4	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@4/js	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@4/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@4/jvm	fail	-	expected box|2, got box|map ran|2
 int_call_this_alone@8	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@8/js	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@8/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@8/jvm	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@fork	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@fork/js	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@fork/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_this_alone@fork/jvm	fail	-	expected box|2, got box|map ran|2
 int_call_this_member@1	pass	-	
+int_call_this_member@1/js	pass	-	
+int_call_this_member@1/js-sl	pass	-	
+int_call_this_member@1/jvm	pass	-	
 int_call_this_member@2	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@2/js	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@2/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@2/jvm	fail	-	expected box|2, got box|map ran|2
 int_call_this_member@4	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@4/js	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@4/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@4/jvm	fail	-	expected box|2, got box|map ran|2
 int_call_this_member@8	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@8/js	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@8/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@8/jvm	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@fork	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@fork/js	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@fork/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_this_member@fork/jvm	fail	-	expected box|2, got box|map ran|2
 int_call_twice_implicit_member@1	fail	-	expected box|map ran|2, got box|2
+int_call_twice_implicit_member@1/js	fail	-	expected box|map ran|2, got box|2
+int_call_twice_implicit_member@1/js-sl	fail	-	expected box|map ran|2, got box|2
+int_call_twice_implicit_member@1/jvm	fail	-	expected box|map ran|2, got box|2
 int_call_twice_implicit_member@2	pass	-	
+int_call_twice_implicit_member@2/js	pass	-	
+int_call_twice_implicit_member@2/js-sl	pass	-	
+int_call_twice_implicit_member@2/jvm	pass	-	
 int_call_twice_implicit_member@4	pass	-	
+int_call_twice_implicit_member@4/js	pass	-	
+int_call_twice_implicit_member@4/js-sl	pass	-	
+int_call_twice_implicit_member@4/jvm	pass	-	
 int_call_twice_implicit_member@8	pass	-	
+int_call_twice_implicit_member@8/js	pass	-	
+int_call_twice_implicit_member@8/js-sl	pass	-	
+int_call_twice_implicit_member@8/jvm	pass	-	
+int_call_twice_implicit_member@fork	pass	-	
+int_call_twice_implicit_member@fork/js	pass	-	
+int_call_twice_implicit_member@fork/js-sl	pass	-	
+int_call_twice_implicit_member@fork/jvm	pass	-	
 int_call_twice_this_member@1	pass	-	
+int_call_twice_this_member@1/js	pass	-	
+int_call_twice_this_member@1/js-sl	pass	-	
+int_call_twice_this_member@1/jvm	pass	-	
 int_call_twice_this_member@2	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@2/js	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@2/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@2/jvm	fail	-	expected box|2, got box|map ran|2
 int_call_twice_this_member@4	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@4/js	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@4/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@4/jvm	fail	-	expected box|2, got box|map ran|2
 int_call_twice_this_member@8	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@8/js	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@8/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@8/jvm	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@fork	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@fork/js	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@fork/js-sl	fail	-	expected box|2, got box|map ran|2
+int_call_twice_this_member@fork/jvm	fail	-	expected box|2, got box|map ran|2
 int_ctor_implicit_member@1	fail	-	expected map ran|2, got 2
+int_ctor_implicit_member@1/js	fail	-	expected map ran|2, got 2
+int_ctor_implicit_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_ctor_implicit_member@1/jvm	fail	-	expected map ran|2, got 2
 int_ctor_implicit_member@2	pass	-	
+int_ctor_implicit_member@2/js	pass	-	
+int_ctor_implicit_member@2/js-sl	pass	-	
+int_ctor_implicit_member@2/jvm	pass	-	
 int_ctor_implicit_member@4	pass	-	
+int_ctor_implicit_member@4/js	pass	-	
+int_ctor_implicit_member@4/js-sl	pass	-	
+int_ctor_implicit_member@4/jvm	pass	-	
 int_ctor_implicit_member@8	pass	-	
+int_ctor_implicit_member@8/js	pass	-	
+int_ctor_implicit_member@8/js-sl	pass	-	
+int_ctor_implicit_member@8/jvm	pass	-	
+int_ctor_implicit_member@fork	pass	-	
+int_ctor_implicit_member@fork/js	pass	-	
+int_ctor_implicit_member@fork/js-sl	pass	-	
+int_ctor_implicit_member@fork/jvm	pass	-	
 int_ctor_nested_implicit_member@1	fail	-	expected map ran|2, got 2
+int_ctor_nested_implicit_member@1/js	fail	-	expected map ran|2, got 2
+int_ctor_nested_implicit_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_ctor_nested_implicit_member@1/jvm	fail	-	expected map ran|2, got 2
 int_ctor_nested_implicit_member@2	pass	-	
+int_ctor_nested_implicit_member@2/js	pass	-	
+int_ctor_nested_implicit_member@2/js-sl	pass	-	
+int_ctor_nested_implicit_member@2/jvm	pass	-	
 int_ctor_nested_implicit_member@4	pass	-	
+int_ctor_nested_implicit_member@4/js	pass	-	
+int_ctor_nested_implicit_member@4/js-sl	pass	-	
+int_ctor_nested_implicit_member@4/jvm	pass	-	
 int_ctor_nested_implicit_member@8	pass	-	
+int_ctor_nested_implicit_member@8/js	pass	-	
+int_ctor_nested_implicit_member@8/js-sl	pass	-	
+int_ctor_nested_implicit_member@8/jvm	pass	-	
+int_ctor_nested_implicit_member@fork	pass	-	
+int_ctor_nested_implicit_member@fork/js	pass	-	
+int_ctor_nested_implicit_member@fork/js-sl	pass	-	
+int_ctor_nested_implicit_member@fork/jvm	pass	-	
 int_ctor_nested_this@1	fail	-	expected map ran|2, got 2
+int_ctor_nested_this@1/js	fail	-	expected map ran|2, got 2
+int_ctor_nested_this@1/js-sl	fail	-	expected map ran|2, got 2
+int_ctor_nested_this@1/jvm	fail	-	expected map ran|2, got 2
 int_ctor_nested_this@2	pass	-	
+int_ctor_nested_this@2/js	pass	-	
+int_ctor_nested_this@2/js-sl	pass	-	
+int_ctor_nested_this@2/jvm	pass	-	
 int_ctor_nested_this@4	pass	-	
+int_ctor_nested_this@4/js	pass	-	
+int_ctor_nested_this@4/js-sl	pass	-	
+int_ctor_nested_this@4/jvm	pass	-	
 int_ctor_nested_this@8	pass	-	
+int_ctor_nested_this@8/js	pass	-	
+int_ctor_nested_this@8/js-sl	pass	-	
+int_ctor_nested_this@8/jvm	pass	-	
+int_ctor_nested_this@fork	pass	-	
+int_ctor_nested_this@fork/js	pass	-	
+int_ctor_nested_this@fork/js-sl	pass	-	
+int_ctor_nested_this@fork/jvm	pass	-	
 int_ctor_nested_this_member@1	fail	-	expected map ran|2, got 2
+int_ctor_nested_this_member@1/js	fail	-	expected map ran|2, got 2
+int_ctor_nested_this_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_ctor_nested_this_member@1/jvm	fail	-	expected map ran|2, got 2
 int_ctor_nested_this_member@2	pass	-	
+int_ctor_nested_this_member@2/js	pass	-	
+int_ctor_nested_this_member@2/js-sl	pass	-	
+int_ctor_nested_this_member@2/jvm	pass	-	
 int_ctor_nested_this_member@4	pass	-	
+int_ctor_nested_this_member@4/js	pass	-	
+int_ctor_nested_this_member@4/js-sl	pass	-	
+int_ctor_nested_this_member@4/jvm	pass	-	
 int_ctor_nested_this_member@8	pass	-	
+int_ctor_nested_this_member@8/js	pass	-	
+int_ctor_nested_this_member@8/js-sl	pass	-	
+int_ctor_nested_this_member@8/jvm	pass	-	
+int_ctor_nested_this_member@fork	pass	-	
+int_ctor_nested_this_member@fork/js	pass	-	
+int_ctor_nested_this_member@fork/js-sl	pass	-	
+int_ctor_nested_this_member@fork/jvm	pass	-	
 int_ctor_no_use@1	pass	-	
+int_ctor_no_use@1/js	pass	-	
+int_ctor_no_use@1/js-sl	pass	-	
+int_ctor_no_use@1/jvm	pass	-	
 int_ctor_no_use@2	pass	-	
+int_ctor_no_use@2/js	pass	-	
+int_ctor_no_use@2/js-sl	pass	-	
+int_ctor_no_use@2/jvm	pass	-	
 int_ctor_no_use@4	pass	-	
+int_ctor_no_use@4/js	pass	-	
+int_ctor_no_use@4/js-sl	pass	-	
+int_ctor_no_use@4/jvm	pass	-	
 int_ctor_no_use@8	pass	-	
+int_ctor_no_use@8/js	pass	-	
+int_ctor_no_use@8/js-sl	pass	-	
+int_ctor_no_use@8/jvm	pass	-	
+int_ctor_no_use@fork	pass	-	
+int_ctor_no_use@fork/js	pass	-	
+int_ctor_no_use@fork/js-sl	pass	-	
+int_ctor_no_use@fork/jvm	pass	-	
 int_ctor_this_alone@1	fail	-	expected map ran|2, got 2
+int_ctor_this_alone@1/js	fail	-	expected map ran|2, got 2
+int_ctor_this_alone@1/js-sl	fail	-	expected map ran|2, got 2
+int_ctor_this_alone@1/jvm	fail	-	expected map ran|2, got 2
 int_ctor_this_alone@2	pass	-	
+int_ctor_this_alone@2/js	pass	-	
+int_ctor_this_alone@2/js-sl	pass	-	
+int_ctor_this_alone@2/jvm	pass	-	
 int_ctor_this_alone@4	pass	-	
+int_ctor_this_alone@4/js	pass	-	
+int_ctor_this_alone@4/js-sl	pass	-	
+int_ctor_this_alone@4/jvm	pass	-	
 int_ctor_this_alone@8	pass	-	
+int_ctor_this_alone@8/js	pass	-	
+int_ctor_this_alone@8/js-sl	pass	-	
+int_ctor_this_alone@8/jvm	pass	-	
+int_ctor_this_alone@fork	pass	-	
+int_ctor_this_alone@fork/js	pass	-	
+int_ctor_this_alone@fork/js-sl	pass	-	
+int_ctor_this_alone@fork/jvm	pass	-	
 int_ctor_this_member@1	fail	-	expected map ran|2, got 2
+int_ctor_this_member@1/js	fail	-	expected map ran|2, got 2
+int_ctor_this_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_ctor_this_member@1/jvm	fail	-	expected map ran|2, got 2
 int_ctor_this_member@2	pass	-	
+int_ctor_this_member@2/js	pass	-	
+int_ctor_this_member@2/js-sl	pass	-	
+int_ctor_this_member@2/jvm	pass	-	
 int_ctor_this_member@4	pass	-	
+int_ctor_this_member@4/js	pass	-	
+int_ctor_this_member@4/js-sl	pass	-	
+int_ctor_this_member@4/jvm	pass	-	
 int_ctor_this_member@8	pass	-	
+int_ctor_this_member@8/js	pass	-	
+int_ctor_this_member@8/js-sl	pass	-	
+int_ctor_this_member@8/jvm	pass	-	
+int_ctor_this_member@fork	pass	-	
+int_ctor_this_member@fork/js	pass	-	
+int_ctor_this_member@fork/js-sl	pass	-	
+int_ctor_this_member@fork/jvm	pass	-	
 int_ctor_twice_implicit_member@1	fail	-	expected map ran|2, got 2
+int_ctor_twice_implicit_member@1/js	fail	-	expected map ran|2, got 2
+int_ctor_twice_implicit_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_ctor_twice_implicit_member@1/jvm	fail	-	expected map ran|2, got 2
 int_ctor_twice_implicit_member@2	pass	-	
+int_ctor_twice_implicit_member@2/js	pass	-	
+int_ctor_twice_implicit_member@2/js-sl	pass	-	
+int_ctor_twice_implicit_member@2/jvm	pass	-	
 int_ctor_twice_implicit_member@4	pass	-	
+int_ctor_twice_implicit_member@4/js	pass	-	
+int_ctor_twice_implicit_member@4/js-sl	pass	-	
+int_ctor_twice_implicit_member@4/jvm	pass	-	
 int_ctor_twice_implicit_member@8	pass	-	
+int_ctor_twice_implicit_member@8/js	pass	-	
+int_ctor_twice_implicit_member@8/js-sl	pass	-	
+int_ctor_twice_implicit_member@8/jvm	pass	-	
+int_ctor_twice_implicit_member@fork	pass	-	
+int_ctor_twice_implicit_member@fork/js	pass	-	
+int_ctor_twice_implicit_member@fork/js-sl	pass	-	
+int_ctor_twice_implicit_member@fork/jvm	pass	-	
 int_ctor_twice_this_member@1	fail	-	expected map ran|2, got 2
+int_ctor_twice_this_member@1/js	fail	-	expected map ran|2, got 2
+int_ctor_twice_this_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_ctor_twice_this_member@1/jvm	fail	-	expected map ran|2, got 2
 int_ctor_twice_this_member@2	pass	-	
+int_ctor_twice_this_member@2/js	pass	-	
+int_ctor_twice_this_member@2/js-sl	pass	-	
+int_ctor_twice_this_member@2/jvm	pass	-	
 int_ctor_twice_this_member@4	pass	-	
+int_ctor_twice_this_member@4/js	pass	-	
+int_ctor_twice_this_member@4/js-sl	pass	-	
+int_ctor_twice_this_member@4/jvm	pass	-	
 int_ctor_twice_this_member@8	pass	-	
+int_ctor_twice_this_member@8/js	pass	-	
+int_ctor_twice_this_member@8/js-sl	pass	-	
+int_ctor_twice_this_member@8/jvm	pass	-	
+int_ctor_twice_this_member@fork	pass	-	
+int_ctor_twice_this_member@fork/js	pass	-	
+int_ctor_twice_this_member@fork/js-sl	pass	-	
+int_ctor_twice_this_member@fork/jvm	pass	-	
 int_gen2_call_implicit_member@1	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_implicit_member@1/js	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_implicit_member@1/js-sl	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_implicit_member@1/jvm	fail	-	expected box|map ran|2, got box|2
 int_gen2_call_implicit_member@2	pass	-	
+int_gen2_call_implicit_member@2/js	pass	-	
+int_gen2_call_implicit_member@2/js-sl	pass	-	
+int_gen2_call_implicit_member@2/jvm	pass	-	
 int_gen2_call_implicit_member@4	pass	-	
+int_gen2_call_implicit_member@4/js	pass	-	
+int_gen2_call_implicit_member@4/js-sl	pass	-	
+int_gen2_call_implicit_member@4/jvm	pass	-	
 int_gen2_call_implicit_member@8	pass	-	
+int_gen2_call_implicit_member@8/js	pass	-	
+int_gen2_call_implicit_member@8/js-sl	pass	-	
+int_gen2_call_implicit_member@8/jvm	pass	-	
+int_gen2_call_implicit_member@fork	pass	-	
+int_gen2_call_implicit_member@fork/js	pass	-	
+int_gen2_call_implicit_member@fork/js-sl	pass	-	
+int_gen2_call_implicit_member@fork/jvm	pass	-	
 int_gen2_call_nested_implicit_member@1	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_nested_implicit_member@1/js	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_nested_implicit_member@1/js-sl	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_nested_implicit_member@1/jvm	fail	-	expected box|map ran|2, got box|2
 int_gen2_call_nested_implicit_member@2	pass	-	
+int_gen2_call_nested_implicit_member@2/js	pass	-	
+int_gen2_call_nested_implicit_member@2/js-sl	pass	-	
+int_gen2_call_nested_implicit_member@2/jvm	pass	-	
 int_gen2_call_nested_implicit_member@4	pass	-	
+int_gen2_call_nested_implicit_member@4/js	pass	-	
+int_gen2_call_nested_implicit_member@4/js-sl	pass	-	
+int_gen2_call_nested_implicit_member@4/jvm	pass	-	
 int_gen2_call_nested_implicit_member@8	pass	-	
+int_gen2_call_nested_implicit_member@8/js	pass	-	
+int_gen2_call_nested_implicit_member@8/js-sl	pass	-	
+int_gen2_call_nested_implicit_member@8/jvm	pass	-	
+int_gen2_call_nested_implicit_member@fork	pass	-	
+int_gen2_call_nested_implicit_member@fork/js	pass	-	
+int_gen2_call_nested_implicit_member@fork/js-sl	pass	-	
+int_gen2_call_nested_implicit_member@fork/jvm	pass	-	
 int_gen2_call_nested_this@1	pass	-	
+int_gen2_call_nested_this@1/js	pass	-	
+int_gen2_call_nested_this@1/js-sl	pass	-	
+int_gen2_call_nested_this@1/jvm	pass	-	
 int_gen2_call_nested_this@2	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@2/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@2/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@2/jvm	fail	-	expected box|2, got box|map ran|2
 int_gen2_call_nested_this@4	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@4/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@4/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@4/jvm	fail	-	expected box|2, got box|map ran|2
 int_gen2_call_nested_this@8	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@8/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@8/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@8/jvm	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@fork	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@fork/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@fork/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_nested_this@fork/jvm	fail	-	expected box|2, got box|map ran|2
 int_gen2_call_nested_this_member@1	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_nested_this_member@1/js	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_nested_this_member@1/js-sl	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_nested_this_member@1/jvm	fail	-	expected box|map ran|2, got box|2
 int_gen2_call_nested_this_member@2	pass	-	
+int_gen2_call_nested_this_member@2/js	pass	-	
+int_gen2_call_nested_this_member@2/js-sl	pass	-	
+int_gen2_call_nested_this_member@2/jvm	pass	-	
 int_gen2_call_nested_this_member@4	pass	-	
+int_gen2_call_nested_this_member@4/js	pass	-	
+int_gen2_call_nested_this_member@4/js-sl	pass	-	
+int_gen2_call_nested_this_member@4/jvm	pass	-	
 int_gen2_call_nested_this_member@8	pass	-	
+int_gen2_call_nested_this_member@8/js	pass	-	
+int_gen2_call_nested_this_member@8/js-sl	pass	-	
+int_gen2_call_nested_this_member@8/jvm	pass	-	
+int_gen2_call_nested_this_member@fork	pass	-	
+int_gen2_call_nested_this_member@fork/js	pass	-	
+int_gen2_call_nested_this_member@fork/js-sl	pass	-	
+int_gen2_call_nested_this_member@fork/jvm	pass	-	
 int_gen2_call_no_use@1	pass	-	
+int_gen2_call_no_use@1/js	pass	-	
+int_gen2_call_no_use@1/js-sl	pass	-	
+int_gen2_call_no_use@1/jvm	pass	-	
 int_gen2_call_no_use@2	pass	-	
+int_gen2_call_no_use@2/js	pass	-	
+int_gen2_call_no_use@2/js-sl	pass	-	
+int_gen2_call_no_use@2/jvm	pass	-	
 int_gen2_call_no_use@4	pass	-	
+int_gen2_call_no_use@4/js	pass	-	
+int_gen2_call_no_use@4/js-sl	pass	-	
+int_gen2_call_no_use@4/jvm	pass	-	
 int_gen2_call_no_use@8	pass	-	
+int_gen2_call_no_use@8/js	pass	-	
+int_gen2_call_no_use@8/js-sl	pass	-	
+int_gen2_call_no_use@8/jvm	pass	-	
+int_gen2_call_no_use@fork	pass	-	
+int_gen2_call_no_use@fork/js	pass	-	
+int_gen2_call_no_use@fork/js-sl	pass	-	
+int_gen2_call_no_use@fork/jvm	pass	-	
 int_gen2_call_this_alone@1	pass	-	
+int_gen2_call_this_alone@1/js	pass	-	
+int_gen2_call_this_alone@1/js-sl	pass	-	
+int_gen2_call_this_alone@1/jvm	pass	-	
 int_gen2_call_this_alone@2	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@2/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@2/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@2/jvm	fail	-	expected box|2, got box|map ran|2
 int_gen2_call_this_alone@4	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@4/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@4/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@4/jvm	fail	-	expected box|2, got box|map ran|2
 int_gen2_call_this_alone@8	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@8/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@8/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@8/jvm	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@fork	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@fork/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@fork/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_alone@fork/jvm	fail	-	expected box|2, got box|map ran|2
 int_gen2_call_this_member@1	pass	-	
+int_gen2_call_this_member@1/js	pass	-	
+int_gen2_call_this_member@1/js-sl	pass	-	
+int_gen2_call_this_member@1/jvm	pass	-	
 int_gen2_call_this_member@2	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@2/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@2/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@2/jvm	fail	-	expected box|2, got box|map ran|2
 int_gen2_call_this_member@4	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@4/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@4/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@4/jvm	fail	-	expected box|2, got box|map ran|2
 int_gen2_call_this_member@8	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@8/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@8/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@8/jvm	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@fork	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@fork/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@fork/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_this_member@fork/jvm	fail	-	expected box|2, got box|map ran|2
 int_gen2_call_twice_implicit_member@1	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_twice_implicit_member@1/js	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_twice_implicit_member@1/js-sl	fail	-	expected box|map ran|2, got box|2
+int_gen2_call_twice_implicit_member@1/jvm	fail	-	expected box|map ran|2, got box|2
 int_gen2_call_twice_implicit_member@2	pass	-	
+int_gen2_call_twice_implicit_member@2/js	pass	-	
+int_gen2_call_twice_implicit_member@2/js-sl	pass	-	
+int_gen2_call_twice_implicit_member@2/jvm	pass	-	
 int_gen2_call_twice_implicit_member@4	pass	-	
+int_gen2_call_twice_implicit_member@4/js	pass	-	
+int_gen2_call_twice_implicit_member@4/js-sl	pass	-	
+int_gen2_call_twice_implicit_member@4/jvm	pass	-	
 int_gen2_call_twice_implicit_member@8	pass	-	
+int_gen2_call_twice_implicit_member@8/js	pass	-	
+int_gen2_call_twice_implicit_member@8/js-sl	pass	-	
+int_gen2_call_twice_implicit_member@8/jvm	pass	-	
+int_gen2_call_twice_implicit_member@fork	pass	-	
+int_gen2_call_twice_implicit_member@fork/js	pass	-	
+int_gen2_call_twice_implicit_member@fork/js-sl	pass	-	
+int_gen2_call_twice_implicit_member@fork/jvm	pass	-	
 int_gen2_call_twice_this_member@1	pass	-	
+int_gen2_call_twice_this_member@1/js	pass	-	
+int_gen2_call_twice_this_member@1/js-sl	pass	-	
+int_gen2_call_twice_this_member@1/jvm	pass	-	
 int_gen2_call_twice_this_member@2	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@2/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@2/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@2/jvm	fail	-	expected box|2, got box|map ran|2
 int_gen2_call_twice_this_member@4	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@4/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@4/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@4/jvm	fail	-	expected box|2, got box|map ran|2
 int_gen2_call_twice_this_member@8	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@8/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@8/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@8/jvm	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@fork	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@fork/js	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@fork/js-sl	fail	-	expected box|2, got box|map ran|2
+int_gen2_call_twice_this_member@fork/jvm	fail	-	expected box|2, got box|map ran|2
 int_gen2_ctor_implicit_member@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_implicit_member@1/js	fail	-	expected map ran|2, got 2
+int_gen2_ctor_implicit_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_gen2_ctor_implicit_member@1/jvm	fail	-	expected map ran|2, got 2
 int_gen2_ctor_implicit_member@2	pass	-	
+int_gen2_ctor_implicit_member@2/js	pass	-	
+int_gen2_ctor_implicit_member@2/js-sl	pass	-	
+int_gen2_ctor_implicit_member@2/jvm	pass	-	
 int_gen2_ctor_implicit_member@4	pass	-	
+int_gen2_ctor_implicit_member@4/js	pass	-	
+int_gen2_ctor_implicit_member@4/js-sl	pass	-	
+int_gen2_ctor_implicit_member@4/jvm	pass	-	
 int_gen2_ctor_implicit_member@8	pass	-	
+int_gen2_ctor_implicit_member@8/js	pass	-	
+int_gen2_ctor_implicit_member@8/js-sl	pass	-	
+int_gen2_ctor_implicit_member@8/jvm	pass	-	
+int_gen2_ctor_implicit_member@fork	pass	-	
+int_gen2_ctor_implicit_member@fork/js	pass	-	
+int_gen2_ctor_implicit_member@fork/js-sl	pass	-	
+int_gen2_ctor_implicit_member@fork/jvm	pass	-	
 int_gen2_ctor_nested_implicit_member@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_nested_implicit_member@1/js	fail	-	expected map ran|2, got 2
+int_gen2_ctor_nested_implicit_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_gen2_ctor_nested_implicit_member@1/jvm	fail	-	expected map ran|2, got 2
 int_gen2_ctor_nested_implicit_member@2	pass	-	
+int_gen2_ctor_nested_implicit_member@2/js	pass	-	
+int_gen2_ctor_nested_implicit_member@2/js-sl	pass	-	
+int_gen2_ctor_nested_implicit_member@2/jvm	pass	-	
 int_gen2_ctor_nested_implicit_member@4	pass	-	
+int_gen2_ctor_nested_implicit_member@4/js	pass	-	
+int_gen2_ctor_nested_implicit_member@4/js-sl	pass	-	
+int_gen2_ctor_nested_implicit_member@4/jvm	pass	-	
 int_gen2_ctor_nested_implicit_member@8	pass	-	
+int_gen2_ctor_nested_implicit_member@8/js	pass	-	
+int_gen2_ctor_nested_implicit_member@8/js-sl	pass	-	
+int_gen2_ctor_nested_implicit_member@8/jvm	pass	-	
+int_gen2_ctor_nested_implicit_member@fork	pass	-	
+int_gen2_ctor_nested_implicit_member@fork/js	pass	-	
+int_gen2_ctor_nested_implicit_member@fork/js-sl	pass	-	
+int_gen2_ctor_nested_implicit_member@fork/jvm	pass	-	
 int_gen2_ctor_nested_this@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_nested_this@1/js	fail	-	expected map ran|2, got 2
+int_gen2_ctor_nested_this@1/js-sl	fail	-	expected map ran|2, got 2
+int_gen2_ctor_nested_this@1/jvm	fail	-	expected map ran|2, got 2
 int_gen2_ctor_nested_this@2	pass	-	
+int_gen2_ctor_nested_this@2/js	pass	-	
+int_gen2_ctor_nested_this@2/js-sl	pass	-	
+int_gen2_ctor_nested_this@2/jvm	pass	-	
 int_gen2_ctor_nested_this@4	pass	-	
+int_gen2_ctor_nested_this@4/js	pass	-	
+int_gen2_ctor_nested_this@4/js-sl	pass	-	
+int_gen2_ctor_nested_this@4/jvm	pass	-	
 int_gen2_ctor_nested_this@8	pass	-	
+int_gen2_ctor_nested_this@8/js	pass	-	
+int_gen2_ctor_nested_this@8/js-sl	pass	-	
+int_gen2_ctor_nested_this@8/jvm	pass	-	
+int_gen2_ctor_nested_this@fork	pass	-	
+int_gen2_ctor_nested_this@fork/js	pass	-	
+int_gen2_ctor_nested_this@fork/js-sl	pass	-	
+int_gen2_ctor_nested_this@fork/jvm	pass	-	
 int_gen2_ctor_nested_this_member@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_nested_this_member@1/js	fail	-	expected map ran|2, got 2
+int_gen2_ctor_nested_this_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_gen2_ctor_nested_this_member@1/jvm	fail	-	expected map ran|2, got 2
 int_gen2_ctor_nested_this_member@2	pass	-	
+int_gen2_ctor_nested_this_member@2/js	pass	-	
+int_gen2_ctor_nested_this_member@2/js-sl	pass	-	
+int_gen2_ctor_nested_this_member@2/jvm	pass	-	
 int_gen2_ctor_nested_this_member@4	pass	-	
+int_gen2_ctor_nested_this_member@4/js	pass	-	
+int_gen2_ctor_nested_this_member@4/js-sl	pass	-	
+int_gen2_ctor_nested_this_member@4/jvm	pass	-	
 int_gen2_ctor_nested_this_member@8	pass	-	
+int_gen2_ctor_nested_this_member@8/js	pass	-	
+int_gen2_ctor_nested_this_member@8/js-sl	pass	-	
+int_gen2_ctor_nested_this_member@8/jvm	pass	-	
+int_gen2_ctor_nested_this_member@fork	pass	-	
+int_gen2_ctor_nested_this_member@fork/js	pass	-	
+int_gen2_ctor_nested_this_member@fork/js-sl	pass	-	
+int_gen2_ctor_nested_this_member@fork/jvm	pass	-	
 int_gen2_ctor_no_use@1	pass	-	
+int_gen2_ctor_no_use@1/js	pass	-	
+int_gen2_ctor_no_use@1/js-sl	pass	-	
+int_gen2_ctor_no_use@1/jvm	pass	-	
 int_gen2_ctor_no_use@2	pass	-	
+int_gen2_ctor_no_use@2/js	pass	-	
+int_gen2_ctor_no_use@2/js-sl	pass	-	
+int_gen2_ctor_no_use@2/jvm	pass	-	
 int_gen2_ctor_no_use@4	pass	-	
+int_gen2_ctor_no_use@4/js	pass	-	
+int_gen2_ctor_no_use@4/js-sl	pass	-	
+int_gen2_ctor_no_use@4/jvm	pass	-	
 int_gen2_ctor_no_use@8	pass	-	
+int_gen2_ctor_no_use@8/js	pass	-	
+int_gen2_ctor_no_use@8/js-sl	pass	-	
+int_gen2_ctor_no_use@8/jvm	pass	-	
+int_gen2_ctor_no_use@fork	pass	-	
+int_gen2_ctor_no_use@fork/js	pass	-	
+int_gen2_ctor_no_use@fork/js-sl	pass	-	
+int_gen2_ctor_no_use@fork/jvm	pass	-	
 int_gen2_ctor_this_alone@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_this_alone@1/js	fail	-	expected map ran|2, got 2
+int_gen2_ctor_this_alone@1/js-sl	fail	-	expected map ran|2, got 2
+int_gen2_ctor_this_alone@1/jvm	fail	-	expected map ran|2, got 2
 int_gen2_ctor_this_alone@2	pass	-	
+int_gen2_ctor_this_alone@2/js	pass	-	
+int_gen2_ctor_this_alone@2/js-sl	pass	-	
+int_gen2_ctor_this_alone@2/jvm	pass	-	
 int_gen2_ctor_this_alone@4	pass	-	
+int_gen2_ctor_this_alone@4/js	pass	-	
+int_gen2_ctor_this_alone@4/js-sl	pass	-	
+int_gen2_ctor_this_alone@4/jvm	pass	-	
 int_gen2_ctor_this_alone@8	pass	-	
+int_gen2_ctor_this_alone@8/js	pass	-	
+int_gen2_ctor_this_alone@8/js-sl	pass	-	
+int_gen2_ctor_this_alone@8/jvm	pass	-	
+int_gen2_ctor_this_alone@fork	pass	-	
+int_gen2_ctor_this_alone@fork/js	pass	-	
+int_gen2_ctor_this_alone@fork/js-sl	pass	-	
+int_gen2_ctor_this_alone@fork/jvm	pass	-	
 int_gen2_ctor_this_member@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_this_member@1/js	fail	-	expected map ran|2, got 2
+int_gen2_ctor_this_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_gen2_ctor_this_member@1/jvm	fail	-	expected map ran|2, got 2
 int_gen2_ctor_this_member@2	pass	-	
+int_gen2_ctor_this_member@2/js	pass	-	
+int_gen2_ctor_this_member@2/js-sl	pass	-	
+int_gen2_ctor_this_member@2/jvm	pass	-	
 int_gen2_ctor_this_member@4	pass	-	
+int_gen2_ctor_this_member@4/js	pass	-	
+int_gen2_ctor_this_member@4/js-sl	pass	-	
+int_gen2_ctor_this_member@4/jvm	pass	-	
 int_gen2_ctor_this_member@8	pass	-	
+int_gen2_ctor_this_member@8/js	pass	-	
+int_gen2_ctor_this_member@8/js-sl	pass	-	
+int_gen2_ctor_this_member@8/jvm	pass	-	
+int_gen2_ctor_this_member@fork	pass	-	
+int_gen2_ctor_this_member@fork/js	pass	-	
+int_gen2_ctor_this_member@fork/js-sl	pass	-	
+int_gen2_ctor_this_member@fork/jvm	pass	-	
 int_gen2_ctor_twice_implicit_member@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_twice_implicit_member@1/js	fail	-	expected map ran|2, got 2
+int_gen2_ctor_twice_implicit_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_gen2_ctor_twice_implicit_member@1/jvm	fail	-	expected map ran|2, got 2
 int_gen2_ctor_twice_implicit_member@2	pass	-	
+int_gen2_ctor_twice_implicit_member@2/js	pass	-	
+int_gen2_ctor_twice_implicit_member@2/js-sl	pass	-	
+int_gen2_ctor_twice_implicit_member@2/jvm	pass	-	
 int_gen2_ctor_twice_implicit_member@4	pass	-	
+int_gen2_ctor_twice_implicit_member@4/js	pass	-	
+int_gen2_ctor_twice_implicit_member@4/js-sl	pass	-	
+int_gen2_ctor_twice_implicit_member@4/jvm	pass	-	
 int_gen2_ctor_twice_implicit_member@8	pass	-	
+int_gen2_ctor_twice_implicit_member@8/js	pass	-	
+int_gen2_ctor_twice_implicit_member@8/js-sl	pass	-	
+int_gen2_ctor_twice_implicit_member@8/jvm	pass	-	
+int_gen2_ctor_twice_implicit_member@fork	pass	-	
+int_gen2_ctor_twice_implicit_member@fork/js	pass	-	
+int_gen2_ctor_twice_implicit_member@fork/js-sl	pass	-	
+int_gen2_ctor_twice_implicit_member@fork/jvm	pass	-	
 int_gen2_ctor_twice_this_member@1	fail	-	expected map ran|2, got 2
+int_gen2_ctor_twice_this_member@1/js	fail	-	expected map ran|2, got 2
+int_gen2_ctor_twice_this_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_gen2_ctor_twice_this_member@1/jvm	fail	-	expected map ran|2, got 2
 int_gen2_ctor_twice_this_member@2	pass	-	
+int_gen2_ctor_twice_this_member@2/js	pass	-	
+int_gen2_ctor_twice_this_member@2/js-sl	pass	-	
+int_gen2_ctor_twice_this_member@2/jvm	pass	-	
 int_gen2_ctor_twice_this_member@4	pass	-	
+int_gen2_ctor_twice_this_member@4/js	pass	-	
+int_gen2_ctor_twice_this_member@4/js-sl	pass	-	
+int_gen2_ctor_twice_this_member@4/jvm	pass	-	
 int_gen2_ctor_twice_this_member@8	pass	-	
+int_gen2_ctor_twice_this_member@8/js	pass	-	
+int_gen2_ctor_twice_this_member@8/js-sl	pass	-	
+int_gen2_ctor_twice_this_member@8/jvm	pass	-	
+int_gen2_ctor_twice_this_member@fork	pass	-	
+int_gen2_ctor_twice_this_member@fork/js	pass	-	
+int_gen2_ctor_twice_this_member@fork/js-sl	pass	-	
+int_gen2_ctor_twice_this_member@fork/jvm	pass	-	
 int_new_implicit_member@1	fail	-	expected map ran|2, got 2
+int_new_implicit_member@1/js	fail	-	expected map ran|2, got 2
+int_new_implicit_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_new_implicit_member@1/jvm	fail	-	expected map ran|2, got 2
 int_new_implicit_member@2	pass	-	
+int_new_implicit_member@2/js	pass	-	
+int_new_implicit_member@2/js-sl	pass	-	
+int_new_implicit_member@2/jvm	pass	-	
 int_new_implicit_member@4	pass	-	
+int_new_implicit_member@4/js	pass	-	
+int_new_implicit_member@4/js-sl	pass	-	
+int_new_implicit_member@4/jvm	pass	-	
 int_new_implicit_member@8	pass	-	
+int_new_implicit_member@8/js	pass	-	
+int_new_implicit_member@8/js-sl	pass	-	
+int_new_implicit_member@8/jvm	pass	-	
+int_new_implicit_member@fork	pass	-	
+int_new_implicit_member@fork/js	pass	-	
+int_new_implicit_member@fork/js-sl	pass	-	
+int_new_implicit_member@fork/jvm	pass	-	
 int_new_nested_implicit_member@1	fail	-	expected map ran|2, got 2
+int_new_nested_implicit_member@1/js	fail	-	expected map ran|2, got 2
+int_new_nested_implicit_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_new_nested_implicit_member@1/jvm	fail	-	expected map ran|2, got 2
 int_new_nested_implicit_member@2	pass	-	
+int_new_nested_implicit_member@2/js	pass	-	
+int_new_nested_implicit_member@2/js-sl	pass	-	
+int_new_nested_implicit_member@2/jvm	pass	-	
 int_new_nested_implicit_member@4	pass	-	
+int_new_nested_implicit_member@4/js	pass	-	
+int_new_nested_implicit_member@4/js-sl	pass	-	
+int_new_nested_implicit_member@4/jvm	pass	-	
 int_new_nested_implicit_member@8	pass	-	
+int_new_nested_implicit_member@8/js	pass	-	
+int_new_nested_implicit_member@8/js-sl	pass	-	
+int_new_nested_implicit_member@8/jvm	pass	-	
+int_new_nested_implicit_member@fork	pass	-	
+int_new_nested_implicit_member@fork/js	pass	-	
+int_new_nested_implicit_member@fork/js-sl	pass	-	
+int_new_nested_implicit_member@fork/jvm	pass	-	
 int_new_nested_this@1	fail	-	expected map ran|2, got 2
+int_new_nested_this@1/js	fail	-	expected map ran|2, got 2
+int_new_nested_this@1/js-sl	fail	-	expected map ran|2, got 2
+int_new_nested_this@1/jvm	fail	-	expected map ran|2, got 2
 int_new_nested_this@2	pass	-	
+int_new_nested_this@2/js	pass	-	
+int_new_nested_this@2/js-sl	pass	-	
+int_new_nested_this@2/jvm	pass	-	
 int_new_nested_this@4	pass	-	
+int_new_nested_this@4/js	pass	-	
+int_new_nested_this@4/js-sl	pass	-	
+int_new_nested_this@4/jvm	pass	-	
 int_new_nested_this@8	pass	-	
+int_new_nested_this@8/js	pass	-	
+int_new_nested_this@8/js-sl	pass	-	
+int_new_nested_this@8/jvm	pass	-	
+int_new_nested_this@fork	pass	-	
+int_new_nested_this@fork/js	pass	-	
+int_new_nested_this@fork/js-sl	pass	-	
+int_new_nested_this@fork/jvm	pass	-	
 int_new_nested_this_member@1	fail	-	expected map ran|2, got 2
+int_new_nested_this_member@1/js	fail	-	expected map ran|2, got 2
+int_new_nested_this_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_new_nested_this_member@1/jvm	fail	-	expected map ran|2, got 2
 int_new_nested_this_member@2	pass	-	
+int_new_nested_this_member@2/js	pass	-	
+int_new_nested_this_member@2/js-sl	pass	-	
+int_new_nested_this_member@2/jvm	pass	-	
 int_new_nested_this_member@4	pass	-	
+int_new_nested_this_member@4/js	pass	-	
+int_new_nested_this_member@4/js-sl	pass	-	
+int_new_nested_this_member@4/jvm	pass	-	
 int_new_nested_this_member@8	pass	-	
+int_new_nested_this_member@8/js	pass	-	
+int_new_nested_this_member@8/js-sl	pass	-	
+int_new_nested_this_member@8/jvm	pass	-	
+int_new_nested_this_member@fork	pass	-	
+int_new_nested_this_member@fork/js	pass	-	
+int_new_nested_this_member@fork/js-sl	pass	-	
+int_new_nested_this_member@fork/jvm	pass	-	
 int_new_no_use@1	pass	-	
+int_new_no_use@1/js	pass	-	
+int_new_no_use@1/js-sl	pass	-	
+int_new_no_use@1/jvm	pass	-	
 int_new_no_use@2	pass	-	
+int_new_no_use@2/js	pass	-	
+int_new_no_use@2/js-sl	pass	-	
+int_new_no_use@2/jvm	pass	-	
 int_new_no_use@4	pass	-	
+int_new_no_use@4/js	pass	-	
+int_new_no_use@4/js-sl	pass	-	
+int_new_no_use@4/jvm	pass	-	
 int_new_no_use@8	pass	-	
+int_new_no_use@8/js	pass	-	
+int_new_no_use@8/js-sl	pass	-	
+int_new_no_use@8/jvm	pass	-	
+int_new_no_use@fork	pass	-	
+int_new_no_use@fork/js	pass	-	
+int_new_no_use@fork/js-sl	pass	-	
+int_new_no_use@fork/jvm	pass	-	
 int_new_this_alone@1	fail	-	expected map ran|2, got 2
+int_new_this_alone@1/js	fail	-	expected map ran|2, got 2
+int_new_this_alone@1/js-sl	fail	-	expected map ran|2, got 2
+int_new_this_alone@1/jvm	fail	-	expected map ran|2, got 2
 int_new_this_alone@2	pass	-	
+int_new_this_alone@2/js	pass	-	
+int_new_this_alone@2/js-sl	pass	-	
+int_new_this_alone@2/jvm	pass	-	
 int_new_this_alone@4	pass	-	
+int_new_this_alone@4/js	pass	-	
+int_new_this_alone@4/js-sl	pass	-	
+int_new_this_alone@4/jvm	pass	-	
 int_new_this_alone@8	pass	-	
+int_new_this_alone@8/js	pass	-	
+int_new_this_alone@8/js-sl	pass	-	
+int_new_this_alone@8/jvm	pass	-	
+int_new_this_alone@fork	pass	-	
+int_new_this_alone@fork/js	pass	-	
+int_new_this_alone@fork/js-sl	pass	-	
+int_new_this_alone@fork/jvm	pass	-	
 int_new_this_member@1	fail	-	expected map ran|2, got 2
+int_new_this_member@1/js	fail	-	expected map ran|2, got 2
+int_new_this_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_new_this_member@1/jvm	fail	-	expected map ran|2, got 2
 int_new_this_member@2	pass	-	
+int_new_this_member@2/js	pass	-	
+int_new_this_member@2/js-sl	pass	-	
+int_new_this_member@2/jvm	pass	-	
 int_new_this_member@4	pass	-	
+int_new_this_member@4/js	pass	-	
+int_new_this_member@4/js-sl	pass	-	
+int_new_this_member@4/jvm	pass	-	
 int_new_this_member@8	pass	-	
+int_new_this_member@8/js	pass	-	
+int_new_this_member@8/js-sl	pass	-	
+int_new_this_member@8/jvm	pass	-	
+int_new_this_member@fork	pass	-	
+int_new_this_member@fork/js	pass	-	
+int_new_this_member@fork/js-sl	pass	-	
+int_new_this_member@fork/jvm	pass	-	
 int_new_twice_implicit_member@1	fail	-	expected map ran|2, got 2
+int_new_twice_implicit_member@1/js	fail	-	expected map ran|2, got 2
+int_new_twice_implicit_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_new_twice_implicit_member@1/jvm	fail	-	expected map ran|2, got 2
 int_new_twice_implicit_member@2	pass	-	
+int_new_twice_implicit_member@2/js	pass	-	
+int_new_twice_implicit_member@2/js-sl	pass	-	
+int_new_twice_implicit_member@2/jvm	pass	-	
 int_new_twice_implicit_member@4	pass	-	
+int_new_twice_implicit_member@4/js	pass	-	
+int_new_twice_implicit_member@4/js-sl	pass	-	
+int_new_twice_implicit_member@4/jvm	pass	-	
 int_new_twice_implicit_member@8	pass	-	
+int_new_twice_implicit_member@8/js	pass	-	
+int_new_twice_implicit_member@8/js-sl	pass	-	
+int_new_twice_implicit_member@8/jvm	pass	-	
+int_new_twice_implicit_member@fork	pass	-	
+int_new_twice_implicit_member@fork/js	pass	-	
+int_new_twice_implicit_member@fork/js-sl	pass	-	
+int_new_twice_implicit_member@fork/jvm	pass	-	
 int_new_twice_this_member@1	fail	-	expected map ran|2, got 2
+int_new_twice_this_member@1/js	fail	-	expected map ran|2, got 2
+int_new_twice_this_member@1/js-sl	fail	-	expected map ran|2, got 2
+int_new_twice_this_member@1/jvm	fail	-	expected map ran|2, got 2
 int_new_twice_this_member@2	pass	-	
+int_new_twice_this_member@2/js	pass	-	
+int_new_twice_this_member@2/js-sl	pass	-	
+int_new_twice_this_member@2/jvm	pass	-	
 int_new_twice_this_member@4	pass	-	
+int_new_twice_this_member@4/js	pass	-	
+int_new_twice_this_member@4/js-sl	pass	-	
+int_new_twice_this_member@4/jvm	pass	-	
 int_new_twice_this_member@8	pass	-	
+int_new_twice_this_member@8/js	pass	-	
+int_new_twice_this_member@8/js-sl	pass	-	
+int_new_twice_this_member@8/jvm	pass	-	
+int_new_twice_this_member@fork	pass	-	
+int_new_twice_this_member@fork/js	pass	-	
+int_new_twice_this_member@fork/js-sl	pass	-	
+int_new_twice_this_member@fork/jvm	pass	-	
 int_stable_implicit_member@1	pass	-	
+int_stable_implicit_member@1/js	pass	-	
+int_stable_implicit_member@1/js-sl	pass	-	
+int_stable_implicit_member@1/jvm	pass	-	
 int_stable_implicit_member@2	pass	-	
+int_stable_implicit_member@2/js	pass	-	
+int_stable_implicit_member@2/js-sl	pass	-	
+int_stable_implicit_member@2/jvm	pass	-	
 int_stable_implicit_member@4	pass	-	
+int_stable_implicit_member@4/js	pass	-	
+int_stable_implicit_member@4/js-sl	pass	-	
+int_stable_implicit_member@4/jvm	pass	-	
 int_stable_implicit_member@8	pass	-	
+int_stable_implicit_member@8/js	pass	-	
+int_stable_implicit_member@8/js-sl	pass	-	
+int_stable_implicit_member@8/jvm	pass	-	
+int_stable_implicit_member@fork	pass	-	
+int_stable_implicit_member@fork/js	pass	-	
+int_stable_implicit_member@fork/js-sl	pass	-	
+int_stable_implicit_member@fork/jvm	pass	-	
 int_stable_nested_implicit_member@1	pass	-	
+int_stable_nested_implicit_member@1/js	pass	-	
+int_stable_nested_implicit_member@1/js-sl	pass	-	
+int_stable_nested_implicit_member@1/jvm	pass	-	
 int_stable_nested_implicit_member@2	pass	-	
+int_stable_nested_implicit_member@2/js	pass	-	
+int_stable_nested_implicit_member@2/js-sl	pass	-	
+int_stable_nested_implicit_member@2/jvm	pass	-	
 int_stable_nested_implicit_member@4	pass	-	
+int_stable_nested_implicit_member@4/js	pass	-	
+int_stable_nested_implicit_member@4/js-sl	pass	-	
+int_stable_nested_implicit_member@4/jvm	pass	-	
 int_stable_nested_implicit_member@8	pass	-	
+int_stable_nested_implicit_member@8/js	pass	-	
+int_stable_nested_implicit_member@8/js-sl	pass	-	
+int_stable_nested_implicit_member@8/jvm	pass	-	
+int_stable_nested_implicit_member@fork	pass	-	
+int_stable_nested_implicit_member@fork/js	pass	-	
+int_stable_nested_implicit_member@fork/js-sl	pass	-	
+int_stable_nested_implicit_member@fork/jvm	pass	-	
 int_stable_nested_this@1	fail	-	expected 2, got map ran|2
+int_stable_nested_this@1/js	fail	-	expected 2, got map ran|2
+int_stable_nested_this@1/js-sl	fail	-	expected 2, got map ran|2
+int_stable_nested_this@1/jvm	fail	-	expected 2, got map ran|2
 int_stable_nested_this@2	fail	-	expected 2, got map ran|2
+int_stable_nested_this@2/js	fail	-	expected 2, got map ran|2
+int_stable_nested_this@2/js-sl	fail	-	expected 2, got map ran|2
+int_stable_nested_this@2/jvm	fail	-	expected 2, got map ran|2
 int_stable_nested_this@4	fail	-	expected 2, got map ran|2
+int_stable_nested_this@4/js	fail	-	expected 2, got map ran|2
+int_stable_nested_this@4/js-sl	fail	-	expected 2, got map ran|2
+int_stable_nested_this@4/jvm	fail	-	expected 2, got map ran|2
 int_stable_nested_this@8	fail	-	expected 2, got map ran|2
+int_stable_nested_this@8/js	fail	-	expected 2, got map ran|2
+int_stable_nested_this@8/js-sl	fail	-	expected 2, got map ran|2
+int_stable_nested_this@8/jvm	fail	-	expected 2, got map ran|2
+int_stable_nested_this@fork	fail	-	expected 2, got map ran|2
+int_stable_nested_this@fork/js	fail	-	expected 2, got map ran|2
+int_stable_nested_this@fork/js-sl	fail	-	expected 2, got map ran|2
+int_stable_nested_this@fork/jvm	fail	-	expected 2, got map ran|2
 int_stable_nested_this_member@1	pass	-	
+int_stable_nested_this_member@1/js	pass	-	
+int_stable_nested_this_member@1/js-sl	pass	-	
+int_stable_nested_this_member@1/jvm	pass	-	
 int_stable_nested_this_member@2	pass	-	
+int_stable_nested_this_member@2/js	pass	-	
+int_stable_nested_this_member@2/js-sl	pass	-	
+int_stable_nested_this_member@2/jvm	pass	-	
 int_stable_nested_this_member@4	pass	-	
+int_stable_nested_this_member@4/js	pass	-	
+int_stable_nested_this_member@4/js-sl	pass	-	
+int_stable_nested_this_member@4/jvm	pass	-	
 int_stable_nested_this_member@8	pass	-	
+int_stable_nested_this_member@8/js	pass	-	
+int_stable_nested_this_member@8/js-sl	pass	-	
+int_stable_nested_this_member@8/jvm	pass	-	
+int_stable_nested_this_member@fork	pass	-	
+int_stable_nested_this_member@fork/js	pass	-	
+int_stable_nested_this_member@fork/js-sl	pass	-	
+int_stable_nested_this_member@fork/jvm	pass	-	
 int_stable_no_use@1	pass	-	
+int_stable_no_use@1/js	pass	-	
+int_stable_no_use@1/js-sl	pass	-	
+int_stable_no_use@1/jvm	pass	-	
 int_stable_no_use@2	pass	-	
+int_stable_no_use@2/js	pass	-	
+int_stable_no_use@2/js-sl	pass	-	
+int_stable_no_use@2/jvm	pass	-	
 int_stable_no_use@4	pass	-	
+int_stable_no_use@4/js	pass	-	
+int_stable_no_use@4/js-sl	pass	-	
+int_stable_no_use@4/jvm	pass	-	
 int_stable_no_use@8	pass	-	
+int_stable_no_use@8/js	pass	-	
+int_stable_no_use@8/js-sl	pass	-	
+int_stable_no_use@8/jvm	pass	-	
+int_stable_no_use@fork	pass	-	
+int_stable_no_use@fork/js	pass	-	
+int_stable_no_use@fork/js-sl	pass	-	
+int_stable_no_use@fork/jvm	pass	-	
 int_stable_this_alone@1	fail	-	expected 2, got map ran|2
+int_stable_this_alone@1/js	fail	-	expected 2, got map ran|2
+int_stable_this_alone@1/js-sl	fail	-	expected 2, got map ran|2
+int_stable_this_alone@1/jvm	fail	-	expected 2, got map ran|2
 int_stable_this_alone@2	fail	-	expected 2, got map ran|2
+int_stable_this_alone@2/js	fail	-	expected 2, got map ran|2
+int_stable_this_alone@2/js-sl	fail	-	expected 2, got map ran|2
+int_stable_this_alone@2/jvm	fail	-	expected 2, got map ran|2
 int_stable_this_alone@4	fail	-	expected 2, got map ran|2
+int_stable_this_alone@4/js	fail	-	expected 2, got map ran|2
+int_stable_this_alone@4/js-sl	fail	-	expected 2, got map ran|2
+int_stable_this_alone@4/jvm	fail	-	expected 2, got map ran|2
 int_stable_this_alone@8	fail	-	expected 2, got map ran|2
+int_stable_this_alone@8/js	fail	-	expected 2, got map ran|2
+int_stable_this_alone@8/js-sl	fail	-	expected 2, got map ran|2
+int_stable_this_alone@8/jvm	fail	-	expected 2, got map ran|2
+int_stable_this_alone@fork	fail	-	expected 2, got map ran|2
+int_stable_this_alone@fork/js	fail	-	expected 2, got map ran|2
+int_stable_this_alone@fork/js-sl	fail	-	expected 2, got map ran|2
+int_stable_this_alone@fork/jvm	fail	-	expected 2, got map ran|2
 int_stable_this_member@1	fail	-	expected 2, got map ran|2
+int_stable_this_member@1/js	fail	-	expected 2, got map ran|2
+int_stable_this_member@1/js-sl	fail	-	expected 2, got map ran|2
+int_stable_this_member@1/jvm	fail	-	expected 2, got map ran|2
 int_stable_this_member@2	fail	-	expected 2, got map ran|2
+int_stable_this_member@2/js	fail	-	expected 2, got map ran|2
+int_stable_this_member@2/js-sl	fail	-	expected 2, got map ran|2
+int_stable_this_member@2/jvm	fail	-	expected 2, got map ran|2
 int_stable_this_member@4	fail	-	expected 2, got map ran|2
+int_stable_this_member@4/js	fail	-	expected 2, got map ran|2
+int_stable_this_member@4/js-sl	fail	-	expected 2, got map ran|2
+int_stable_this_member@4/jvm	fail	-	expected 2, got map ran|2
 int_stable_this_member@8	fail	-	expected 2, got map ran|2
+int_stable_this_member@8/js	fail	-	expected 2, got map ran|2
+int_stable_this_member@8/js-sl	fail	-	expected 2, got map ran|2
+int_stable_this_member@8/jvm	fail	-	expected 2, got map ran|2
+int_stable_this_member@fork	fail	-	expected 2, got map ran|2
+int_stable_this_member@fork/js	fail	-	expected 2, got map ran|2
+int_stable_this_member@fork/js-sl	fail	-	expected 2, got map ran|2
+int_stable_this_member@fork/jvm	fail	-	expected 2, got map ran|2
 int_stable_twice_implicit_member@1	pass	-	
+int_stable_twice_implicit_member@1/js	pass	-	
+int_stable_twice_implicit_member@1/js-sl	pass	-	
+int_stable_twice_implicit_member@1/jvm	pass	-	
 int_stable_twice_implicit_member@2	pass	-	
+int_stable_twice_implicit_member@2/js	pass	-	
+int_stable_twice_implicit_member@2/js-sl	pass	-	
+int_stable_twice_implicit_member@2/jvm	pass	-	
 int_stable_twice_implicit_member@4	pass	-	
+int_stable_twice_implicit_member@4/js	pass	-	
+int_stable_twice_implicit_member@4/js-sl	pass	-	
+int_stable_twice_implicit_member@4/jvm	pass	-	
 int_stable_twice_implicit_member@8	pass	-	
+int_stable_twice_implicit_member@8/js	pass	-	
+int_stable_twice_implicit_member@8/js-sl	pass	-	
+int_stable_twice_implicit_member@8/jvm	pass	-	
+int_stable_twice_implicit_member@fork	pass	-	
+int_stable_twice_implicit_member@fork/js	pass	-	
+int_stable_twice_implicit_member@fork/js-sl	pass	-	
+int_stable_twice_implicit_member@fork/jvm	pass	-	
 int_stable_twice_this_member@1	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@1/js	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@1/js-sl	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@1/jvm	fail	-	expected 2, got map ran|2
 int_stable_twice_this_member@2	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@2/js	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@2/js-sl	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@2/jvm	fail	-	expected 2, got map ran|2
 int_stable_twice_this_member@4	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@4/js	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@4/js-sl	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@4/jvm	fail	-	expected 2, got map ran|2
 int_stable_twice_this_member@8	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@8/js	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@8/js-sl	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@8/jvm	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@fork	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@fork/js	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@fork/js-sl	fail	-	expected 2, got map ran|2
+int_stable_twice_this_member@fork/jvm	fail	-	expected 2, got map ran|2
+lift_bindings_shapes@1	pass	-	
+lift_bindings_shapes@1/js	pass	-	
+lift_bindings_shapes@1/js-sl	pass	-	
+lift_bindings_shapes@1/jvm	pass	-	
+lift_bindings_shapes@2	pass	-	
+lift_bindings_shapes@2/js	pass	-	
+lift_bindings_shapes@2/js-sl	pass	-	
+lift_bindings_shapes@2/jvm	pass	-	
+lift_bindings_shapes@4	pass	-	
+lift_bindings_shapes@4/js	pass	-	
+lift_bindings_shapes@4/js-sl	pass	-	
+lift_bindings_shapes@4/jvm	pass	-	
+lift_bindings_shapes@8	pass	-	
+lift_bindings_shapes@8/js	pass	-	
+lift_bindings_shapes@8/js-sl	pass	-	
+lift_bindings_shapes@8/jvm	pass	-	
+lift_bindings_shapes@fork	pass	-	
+lift_bindings_shapes@fork/js	pass	-	
+lift_bindings_shapes@fork/js-sl	pass	-	
+lift_bindings_shapes@fork/jvm	pass	-	
 review_nested_min@1	fail	-	expected map ran|2, got 2
+review_nested_min@1/js	fail	-	expected map ran|2, got 2
+review_nested_min@1/js-sl	fail	-	expected map ran|2, got 2
+review_nested_min@1/jvm	fail	-	expected map ran|2, got 2
 review_nested_min@2	pass	-	
+review_nested_min@2/js	pass	-	
+review_nested_min@2/js-sl	pass	-	
+review_nested_min@2/jvm	pass	-	
 review_nested_min@4	pass	-	
+review_nested_min@4/js	pass	-	
+review_nested_min@4/js-sl	pass	-	
+review_nested_min@4/jvm	pass	-	
 review_nested_min@8	pass	-	
+review_nested_min@8/js	pass	-	
+review_nested_min@8/js-sl	pass	-	
+review_nested_min@8/jvm	pass	-	
+review_nested_min@fork	pass	-	
+review_nested_min@fork/js	pass	-	
+review_nested_min@fork/js-sl	pass	-	
+review_nested_min@fork/jvm	pass	-	
 unit_call_implicit_member@1	fail	-	expected box|map ran|unit, got box|unit
+unit_call_implicit_member@1/js	fail	-	expected box|map ran|unit, got box|unit
+unit_call_implicit_member@1/js-sl	fail	-	expected box|map ran|unit, got box|unit
+unit_call_implicit_member@1/jvm	fail	-	expected box|map ran|unit, got box|unit
 unit_call_implicit_member@2	pass	-	
+unit_call_implicit_member@2/js	pass	-	
+unit_call_implicit_member@2/js-sl	pass	-	
+unit_call_implicit_member@2/jvm	pass	-	
 unit_call_implicit_member@4	pass	-	
+unit_call_implicit_member@4/js	pass	-	
+unit_call_implicit_member@4/js-sl	pass	-	
+unit_call_implicit_member@4/jvm	pass	-	
 unit_call_implicit_member@8	pass	-	
+unit_call_implicit_member@8/js	pass	-	
+unit_call_implicit_member@8/js-sl	pass	-	
+unit_call_implicit_member@8/jvm	pass	-	
+unit_call_implicit_member@fork	pass	-	
+unit_call_implicit_member@fork/js	pass	-	
+unit_call_implicit_member@fork/js-sl	pass	-	
+unit_call_implicit_member@fork/jvm	pass	-	
 unit_call_nested_implicit_member@1	fail	-	expected box|map ran|unit, got box|unit
+unit_call_nested_implicit_member@1/js	fail	-	expected box|map ran|unit, got box|unit
+unit_call_nested_implicit_member@1/js-sl	fail	-	expected box|map ran|unit, got box|unit
+unit_call_nested_implicit_member@1/jvm	fail	-	expected box|map ran|unit, got box|unit
 unit_call_nested_implicit_member@2	pass	-	
+unit_call_nested_implicit_member@2/js	pass	-	
+unit_call_nested_implicit_member@2/js-sl	pass	-	
+unit_call_nested_implicit_member@2/jvm	pass	-	
 unit_call_nested_implicit_member@4	pass	-	
+unit_call_nested_implicit_member@4/js	pass	-	
+unit_call_nested_implicit_member@4/js-sl	pass	-	
+unit_call_nested_implicit_member@4/jvm	pass	-	
 unit_call_nested_implicit_member@8	pass	-	
+unit_call_nested_implicit_member@8/js	pass	-	
+unit_call_nested_implicit_member@8/js-sl	pass	-	
+unit_call_nested_implicit_member@8/jvm	pass	-	
+unit_call_nested_implicit_member@fork	pass	-	
+unit_call_nested_implicit_member@fork/js	pass	-	
+unit_call_nested_implicit_member@fork/js-sl	pass	-	
+unit_call_nested_implicit_member@fork/jvm	pass	-	
 unit_call_this_alone@1	pass	-	
+unit_call_this_alone@1/js	pass	-	
+unit_call_this_alone@1/js-sl	pass	-	
+unit_call_this_alone@1/jvm	pass	-	
 unit_call_this_alone@2	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@2/js	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@2/js-sl	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@2/jvm	fail	-	expected box|unit, got box|map ran|unit
 unit_call_this_alone@4	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@4/js	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@4/js-sl	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@4/jvm	fail	-	expected box|unit, got box|map ran|unit
 unit_call_this_alone@8	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@8/js	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@8/js-sl	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@8/jvm	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@fork	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@fork/js	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@fork/js-sl	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_alone@fork/jvm	fail	-	expected box|unit, got box|map ran|unit
 unit_call_this_member@1	pass	-	
+unit_call_this_member@1/js	pass	-	
+unit_call_this_member@1/js-sl	pass	-	
+unit_call_this_member@1/jvm	pass	-	
 unit_call_this_member@2	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@2/js	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@2/js-sl	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@2/jvm	fail	-	expected box|unit, got box|map ran|unit
 unit_call_this_member@4	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@4/js	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@4/js-sl	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@4/jvm	fail	-	expected box|unit, got box|map ran|unit
 unit_call_this_member@8	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@8/js	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@8/js-sl	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@8/jvm	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@fork	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@fork/js	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@fork/js-sl	fail	-	expected box|unit, got box|map ran|unit
+unit_call_this_member@fork/jvm	fail	-	expected box|unit, got box|map ran|unit
 unit_ctor_implicit_member@1	fail	-	expected map ran|unit, got unit
+unit_ctor_implicit_member@1/js	fail	-	expected map ran|unit, got unit
+unit_ctor_implicit_member@1/js-sl	fail	-	expected map ran|unit, got unit
+unit_ctor_implicit_member@1/jvm	fail	-	expected map ran|unit, got unit
 unit_ctor_implicit_member@2	pass	-	
+unit_ctor_implicit_member@2/js	pass	-	
+unit_ctor_implicit_member@2/js-sl	pass	-	
+unit_ctor_implicit_member@2/jvm	pass	-	
 unit_ctor_implicit_member@4	pass	-	
+unit_ctor_implicit_member@4/js	pass	-	
+unit_ctor_implicit_member@4/js-sl	pass	-	
+unit_ctor_implicit_member@4/jvm	pass	-	
 unit_ctor_implicit_member@8	pass	-	
+unit_ctor_implicit_member@8/js	pass	-	
+unit_ctor_implicit_member@8/js-sl	pass	-	
+unit_ctor_implicit_member@8/jvm	pass	-	
+unit_ctor_implicit_member@fork	pass	-	
+unit_ctor_implicit_member@fork/js	pass	-	
+unit_ctor_implicit_member@fork/js-sl	pass	-	
+unit_ctor_implicit_member@fork/jvm	pass	-	
 unit_ctor_nested_implicit_member@1	fail	-	expected map ran|unit, got unit
+unit_ctor_nested_implicit_member@1/js	fail	-	expected map ran|unit, got unit
+unit_ctor_nested_implicit_member@1/js-sl	fail	-	expected map ran|unit, got unit
+unit_ctor_nested_implicit_member@1/jvm	fail	-	expected map ran|unit, got unit
 unit_ctor_nested_implicit_member@2	pass	-	
+unit_ctor_nested_implicit_member@2/js	pass	-	
+unit_ctor_nested_implicit_member@2/js-sl	pass	-	
+unit_ctor_nested_implicit_member@2/jvm	pass	-	
 unit_ctor_nested_implicit_member@4	pass	-	
+unit_ctor_nested_implicit_member@4/js	pass	-	
+unit_ctor_nested_implicit_member@4/js-sl	pass	-	
+unit_ctor_nested_implicit_member@4/jvm	pass	-	
 unit_ctor_nested_implicit_member@8	pass	-	
+unit_ctor_nested_implicit_member@8/js	pass	-	
+unit_ctor_nested_implicit_member@8/js-sl	pass	-	
+unit_ctor_nested_implicit_member@8/jvm	pass	-	
+unit_ctor_nested_implicit_member@fork	pass	-	
+unit_ctor_nested_implicit_member@fork/js	pass	-	
+unit_ctor_nested_implicit_member@fork/js-sl	pass	-	
+unit_ctor_nested_implicit_member@fork/jvm	pass	-	
 unit_ctor_this_alone@1	fail	-	expected map ran|unit, got unit
+unit_ctor_this_alone@1/js	fail	-	expected map ran|unit, got unit
+unit_ctor_this_alone@1/js-sl	fail	-	expected map ran|unit, got unit
+unit_ctor_this_alone@1/jvm	fail	-	expected map ran|unit, got unit
 unit_ctor_this_alone@2	pass	-	
+unit_ctor_this_alone@2/js	pass	-	
+unit_ctor_this_alone@2/js-sl	pass	-	
+unit_ctor_this_alone@2/jvm	pass	-	
 unit_ctor_this_alone@4	pass	-	
+unit_ctor_this_alone@4/js	pass	-	
+unit_ctor_this_alone@4/js-sl	pass	-	
+unit_ctor_this_alone@4/jvm	pass	-	
 unit_ctor_this_alone@8	pass	-	
+unit_ctor_this_alone@8/js	pass	-	
+unit_ctor_this_alone@8/js-sl	pass	-	
+unit_ctor_this_alone@8/jvm	pass	-	
+unit_ctor_this_alone@fork	pass	-	
+unit_ctor_this_alone@fork/js	pass	-	
+unit_ctor_this_alone@fork/js-sl	pass	-	
+unit_ctor_this_alone@fork/jvm	pass	-	
 unit_ctor_this_member@1	fail	-	expected map ran|unit, got unit
+unit_ctor_this_member@1/js	fail	-	expected map ran|unit, got unit
+unit_ctor_this_member@1/js-sl	fail	-	expected map ran|unit, got unit
+unit_ctor_this_member@1/jvm	fail	-	expected map ran|unit, got unit
 unit_ctor_this_member@2	pass	-	
+unit_ctor_this_member@2/js	pass	-	
+unit_ctor_this_member@2/js-sl	pass	-	
+unit_ctor_this_member@2/jvm	pass	-	
 unit_ctor_this_member@4	pass	-	
+unit_ctor_this_member@4/js	pass	-	
+unit_ctor_this_member@4/js-sl	pass	-	
+unit_ctor_this_member@4/jvm	pass	-	
 unit_ctor_this_member@8	pass	-	
+unit_ctor_this_member@8/js	pass	-	
+unit_ctor_this_member@8/js-sl	pass	-	
+unit_ctor_this_member@8/jvm	pass	-	
+unit_ctor_this_member@fork	pass	-	
+unit_ctor_this_member@fork/js	pass	-	
+unit_ctor_this_member@fork/js-sl	pass	-	
+unit_ctor_this_member@fork/jvm	pass	-	
 unit_stable_implicit_member@1	pass	-	
+unit_stable_implicit_member@1/js	pass	-	
+unit_stable_implicit_member@1/js-sl	pass	-	
+unit_stable_implicit_member@1/jvm	pass	-	
 unit_stable_implicit_member@2	pass	-	
+unit_stable_implicit_member@2/js	pass	-	
+unit_stable_implicit_member@2/js-sl	pass	-	
+unit_stable_implicit_member@2/jvm	pass	-	
 unit_stable_implicit_member@4	pass	-	
+unit_stable_implicit_member@4/js	pass	-	
+unit_stable_implicit_member@4/js-sl	pass	-	
+unit_stable_implicit_member@4/jvm	pass	-	
 unit_stable_implicit_member@8	pass	-	
+unit_stable_implicit_member@8/js	pass	-	
+unit_stable_implicit_member@8/js-sl	pass	-	
+unit_stable_implicit_member@8/jvm	pass	-	
+unit_stable_implicit_member@fork	pass	-	
+unit_stable_implicit_member@fork/js	pass	-	
+unit_stable_implicit_member@fork/js-sl	pass	-	
+unit_stable_implicit_member@fork/jvm	pass	-	
 unit_stable_nested_implicit_member@1	pass	-	
+unit_stable_nested_implicit_member@1/js	pass	-	
+unit_stable_nested_implicit_member@1/js-sl	pass	-	
+unit_stable_nested_implicit_member@1/jvm	pass	-	
 unit_stable_nested_implicit_member@2	pass	-	
+unit_stable_nested_implicit_member@2/js	pass	-	
+unit_stable_nested_implicit_member@2/js-sl	pass	-	
+unit_stable_nested_implicit_member@2/jvm	pass	-	
 unit_stable_nested_implicit_member@4	pass	-	
+unit_stable_nested_implicit_member@4/js	pass	-	
+unit_stable_nested_implicit_member@4/js-sl	pass	-	
+unit_stable_nested_implicit_member@4/jvm	pass	-	
 unit_stable_nested_implicit_member@8	pass	-	
+unit_stable_nested_implicit_member@8/js	pass	-	
+unit_stable_nested_implicit_member@8/js-sl	pass	-	
+unit_stable_nested_implicit_member@8/jvm	pass	-	
+unit_stable_nested_implicit_member@fork	pass	-	
+unit_stable_nested_implicit_member@fork/js	pass	-	
+unit_stable_nested_implicit_member@fork/js-sl	pass	-	
+unit_stable_nested_implicit_member@fork/jvm	pass	-	
 unit_stable_this_alone@1	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@1/js	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@1/js-sl	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@1/jvm	fail	-	expected unit, got map ran|unit
 unit_stable_this_alone@2	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@2/js	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@2/js-sl	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@2/jvm	fail	-	expected unit, got map ran|unit
 unit_stable_this_alone@4	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@4/js	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@4/js-sl	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@4/jvm	fail	-	expected unit, got map ran|unit
 unit_stable_this_alone@8	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@8/js	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@8/js-sl	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@8/jvm	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@fork	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@fork/js	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@fork/js-sl	fail	-	expected unit, got map ran|unit
+unit_stable_this_alone@fork/jvm	fail	-	expected unit, got map ran|unit
 unit_stable_this_member@1	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@1/js	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@1/js-sl	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@1/jvm	fail	-	expected unit, got map ran|unit
 unit_stable_this_member@2	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@2/js	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@2/js-sl	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@2/jvm	fail	-	expected unit, got map ran|unit
 unit_stable_this_member@4	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@4/js	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@4/js-sl	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@4/jvm	fail	-	expected unit, got map ran|unit
 unit_stable_this_member@8	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@8/js	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@8/js-sl	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@8/jvm	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@fork	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@fork/js	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@fork/js-sl	fail	-	expected unit, got map ran|unit
+unit_stable_this_member@fork/jvm	fail	-	expected unit, got map ran|unit

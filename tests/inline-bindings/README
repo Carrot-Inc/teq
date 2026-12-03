@@ -1,0 +1,101 @@
+The cells of an inline method of a static object called through a receiver, held to scalac 3.8.4: where in the
+inline body a reference to the class's `this` stands, what the body reads and through which receiver, and the
+programs written by hand that probe the same expansion. tests/inline-bindings.sh runs them: it generates the
+tables, runs teq's legs, judges them against oracle/ and holds the result to tests/pending/inline-<table>.txt, the
+lists written by its --add at master's release of 22077bcd5c (where: 1,064 of 1,285 cells listed; receiver: 423 of
+487), each cell's row on the board (tests/board/suites/inline-<table>.tsv). It is out of the landing gate (462 s on a
+sixteen-CPU machine at a host load of 84 to 100, the receiver table's 487 library jars compiled by scalac included)
+and runs as a job of the GitHub gate.
+
+gen.py      writes the two tables' cells into the directory it is given (under out/): where/, 1,285 cells of 6 legs
+            (7,710), and receiver/, 487 cells of 12 legs (5,844), each cell src/<cell>/{Lib,Main}.scala, its package
+            the cell's name, and each table its manifest.json (the cells, builds, targets and scalac's oracles, the
+            doc of every axis). Its docstring names the axes.
+judge.py    judges teq's records of a table against scalac's (scalac's records, or the oracle's tsv), a verdict a leg:
+            AS SCALAC, DIFFERS, REFUSED, scalac REFUSES, NOT JUDGED; writes table.tsv and table.md, and a binary's
+            record: a cell a line, only the cells with a leg not as scalac, the legs' verdicts in a fixed order on
+            the line; and `--hold <suite>` holds a run's cells to tests/pending/<suite>.txt leg by leg, where
+            pending.py compares names alone. `judge.py --self-test` runs its self-test alone (it runs first on every
+            run): planted records good and bad (missing, empty, cut, past their bound, wrong, doubled, stray,
+            holding a machine's path), an oracle tsv missing or with a line missing, twice, stray or cut, pins of an
+            absent cell or one not judged, the record's lines, and listed lines held to a run's (a leg away from
+            as-scalac, a leg from differs to refused, legs now as scalac, a line of the legs in another order, a
+            cell with a leg not judged, a cell leaving the list)
+run.py      runs teq's legs of a table's cells, each cell alone and every command under its bound, into
+            records/<who>/<cell>.json; the binary named by its sha256 (records/binary-<who>.json), each record by
+            that digest and by its sources' (src/<cell>/), which the judge holds it to, so that no record made from
+            other sources is judged (gen.py leaves records as they are when it writes the cells again);
+            what a run captured placeless. `--commands` prints the legs' commands and runs nothing. Its self-test
+            runs stand-ins of teq, java and node, over the receiver table's builds
+scalac.py   scalac's side: --from-records writes oracle/<table>.tsv from scalac's records of an earlier run of the
+            same sources (their commands dropped, their captured paths placeless); --lib-jars compiles the libraries
+            into the jars the scalacjar build reads; --regenerate runs scalac over every cell (a heavy run, only when
+            asked) and writes the oracle from its records
+common.py   what run.py and scalac.py share: a bounded command, a record written whole, a machine's paths as the
+            placeholders <out>, <repo>, <home> and <tmp>, and the one way a JVM is started (java and scala-cli's
+            JVMs with -XX:-UsePerfData -Xlog:disable -Xlog:all=warning:stderr, so that nothing a JVM writes of its
+            own enters a record; scala-cli's own `java -version` probe takes no option)
+oracle/     scalac 3.8.4's answers, a line per cell and oracle: where.tsv (5,140 lines) and receiver.tsv (1,948),
+            converted from the records of the run the tables were first judged by, whose sources are these byte for
+            byte.
+programs/   the programs as their authors wrote them, the sources alone:
+  anchors/           capture_min and recursive_two, a program a file: the where table's anc_ cells, split at
+                     `@main def run()` into a library and an entry
+  review/            Conditions, Elision and Package: canElideThis's cases, the where table's rev_ cells, split at
+                     their entry object
+  receiver-anchors/  own_opaque_nullcast, local_null and block_null, each a Lib.scala and a Main.scala of
+                     `package probe`: the receiver table's anc_ cells, their package line renamed
+perf/       gen.py, the programs of five shapes whose compile cost is measured on an object's inline methods called
+            through a receiver (below); baseline.sh, their measurement by a probe binary with the expansion's
+            counters (a patch kept outside the tree), and BASELINE.md, master's figures
+
+The programs of the cost measurements (perf/gen.py)
+
+perf/gen.py writes the programs a measurement of the expansion's cost compiles: five shapes at three sizes, 15
+programs, each a function of its shape and size alone (the same bytes on every run and machine, no path in them).
+`perf/gen.py --list` names them, a line each (name, shape, size, what one site holds); `perf/gen.py generate <dir>`
+writes <dir>/src/<program>/ and <dir>/manifest.json (a directory under out/, new or its own: its mark file), then
+holds what it wrote to its checks; `perf/gen.py --self-test` generates three times (in its own process and in two of
+other hash seeds) and holds the trees to each other byte for byte and to the checks: every listed program written
+and nothing else, its ten files there, not empty and of its package, 64 sites, the size its name says as read from
+its text, sizes and bytes growing within a shape, dup_N matched to depth_N, no nesting past 32, no two programs
+alike, no machine's path, the manifest. Then it plants bad trees, each to be caught by its check (exit 2 when wrong).
+
+A program is `package <program>`: Lib.scala (Trace, the object O, receiver()), which compiles alone for a build
+against its jar; Sites0.scala to Sites7.scala, 8 sites each, eight units for the workers; Main.scala, `@main def
+perf`, which runs the sites in order and prints `<program> checksum <c> receivers <r>`: the checksum is what a run
+under teq is held to scalac's by, the receiver's evaluations stand beside it. A site is
+`Trace.mix(<i> + receiver().<call>)`. receiver() is a def call returning O, and O declares an opaque type, so each
+expansion binds O's opaque proxy and this-proxy (a static object without one has its `this` elided, and no proxy is
+made). scalac never evaluates that receiver (the this-proxy's right side is O itself) and prints `receivers 0`;
+whether teq does is the receiver table's question (its e cells), not these programs'. No site instantiates a kept
+class or reads a value of the opaque type.
+
+  depth_8, depth_16, depth_32         N inline methods, each calling the one below through `this` and adding a read
+                                      of O.this.n: N expansions nested N deep, a read and a proxy pair kept a level.
+                                      32 is scalac's -Xmax-inlines, the deepest nesting it expands
+  dup_8, dup_16, dup_32               `rep(inline x) = x + x + ...` (N copies), `dup = rep(this.leaf)`,
+                                      `leaf = this.n`: an inline call through `this` copied N times as an inline
+                                      argument (Mechanisms' nestedTwice at N)
+  unused_8, unused_16, unused_32      N nested methods, each binding its parameter to `new Link(<the enclosing
+                                      one's>)`, none read: a chain of elideable bindings, dropped from the innermost
+                                      out; O here is NoInits, so the top opaque proxy goes too
+  typeonly_1, typeonly_8, typeonly_64 K vals `val x<j>: Option[T] = None`: O.this in types alone (Mechanisms'
+                                      typesOnly at K)
+  kept_1, kept_4, kept_16             K local classes reading O.this, never instantiated, each kept (Mechanisms'
+                                      kept at K); 16 is the top, each copy a class of its own (1,024 at 64 sites)
+
+How the sizes are matched. dup_N is matched to depth_N by construction: a site of each keeps N reads of O's n, each
+through a proxy pair of its own, and N - 1 additions; dup_N has one proxy pair more (dup's own) and nests 3 deep
+where depth_N nests N deep, so the two differ in the nesting a drop's count walks over, not in what stays. depth_N
+and unused_N nest alike, the one keeping a read a level, the other dropping every binding. typeonly and kept are not
+matched to another shape: they grow by what one expansion holds. What a site keeps is read from dotty's code
+(Inliner.scala's computeThisBindings, addOpaqueProxies, canElideThis and dropUnusedDefs; the docstring names the
+lines), not from a print: no print of scalac's in this directory has an inline method calling another through its
+object's `this`.
+bench/features.py's depth_D (a member through a chain of traits) and inl_K (inline calls nested in an object
+called by its name, no proxy) are other shapes.
+
+Not yet measured.
+- What each expansion binds: no table here holds an expansion's bindings to scalac's; that judge waits for the typed
+  tree's node of an expansion, which teq's typed program does not keep (an expansion is a plain block).

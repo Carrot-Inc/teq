@@ -1,0 +1,5 @@
+# scalac 3.8.4, the for-map-inline record: cell, build, step, outcome
+for_drop_map_3_8	whole	run	ok:any map|true|conv map|false|1|implicit def map|false|2|true|true|true|true|inline map|false|5|6|MySome(())|MySome(2)|MySome((2,3))|Map(43 -> 31)|List(13, 14)
+for_drop_map_lifted_receiver	whole	run	ok:receiver|1|receiver|map|2
+for_map_inline_merge	whole	run	ok:2
+lift_bindings_shapes	whole	run	ok:receiver 1|2|argument 2|4|receiver 3|3:s|mk 4|8|outer 5|inner 5|10
