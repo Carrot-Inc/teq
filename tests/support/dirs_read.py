@@ -38,6 +38,15 @@ keeps none (a record of the names it ran is to come). The list only shrinks: a s
 than its count fails by name, each named; one with fewer fails until the commit that proved them writes the list
 again (--update); a suite with unproved directories and no line fails. Exit 1 on a failure.
 
+DECLARED BY HAND: a suite's kind and part written by a part, not computed, stand on a comment line directly above its
+line, `# by hand: <suite><TAB><kind><TAB><part><TAB><why>` (the kind this check would compute is not the suite's, its
+why said). The check fails by name where the line below it is another suite's or none, or its kind or part differs
+from the declaration, where a `# by hand:` line is not of that form (refused by --update too, before the list is
+written, its bytes kept), and where the check now computes the declared kind and part itself (the declaration says
+nothing the check does not: it is taken out by hand, so none outlives its why). --update keeps a declared suite's
+declaration, kind and part, and writes its count alone; it drops the declaration with the line when the suite has no
+unproved directory left.
+
 --self-test plants each way of being proved and of not being, on planted trees, and counts them."""
 import os
 import re
@@ -186,12 +195,49 @@ def read_list():
     return counts, fails
 
 
-def write_list(unproved, kinds):
+DECLARED = re.compile(r"# by hand: ([^\t]+)\t(rows|no record)\t([^\t]+)\t(.+)")
+
+
+def read_declarations():
+    """The list's declarations by hand -> ({suite: (kind, part, why)}, the failures: a declaration not directly above
+    its suite's line, or above a line of another kind or part; the malformed declarations' failures)."""
+    decls, fails, malformed = {}, [], []
+    if not os.path.exists(LIST):
+        return decls, fails, malformed
+    with open(LIST, encoding="utf-8") as fh:
+        lines = fh.read().splitlines()
+    for n, line in enumerate(lines, 1):
+        m = DECLARED.fullmatch(line)
+        if not m:
+            if line.startswith("# by hand:"):
+                malformed.append(f"{LIST}:{n}: not `# by hand: <suite>\\t<kind>\\t<part>\\t<why>`: {line}")
+            continue
+        suite, kind, part, why = m.groups()
+        decls[suite] = (kind, part, why)
+        below = lines[n].split("\t") if n < len(lines) else []
+        if len(below) != 4 or below[0] != suite:
+            fails.append(f"{LIST}:{n}: the declaration by hand of {suite} stands above no line of {suite}")
+        elif (below[2], below[3]) != (kind, part):
+            fails.append(f"{LIST}:{n + 1}: {suite}'s line is of the kind `{below[2]}` and the part `{below[3]}`, where its "
+                         f"declaration by hand says `{kind}` and `{part}` ({why})")
+    return decls, fails, malformed
+
+
+def computed_part(kind):
+    """The part --update writes for a suite of the kind it computes."""
+    what = "the rule from its rows' names to its directories" if kind == "rows" else "a record of the names it runs"
+    return f"{PART}: {what}"
+
+
+def write_list(unproved, kinds, decls):
     with open(LIST, "w", encoding="utf-8") as fh:
         fh.write(HEADER)
         for t in sorted(unproved):
-            what = "the rule from its rows' names to its directories" if kinds[t] == "rows" else "a record of the names it runs"
-            fh.write(f"{t}\t{len(unproved[t])}\t{kinds[t]}\t{PART}: {what}\n")
+            if t in decls:
+                kind, part, why = decls[t]
+                fh.write(f"# by hand: {t}\t{kind}\t{part}\t{why}\n{t}\t{len(unproved[t])}\t{kind}\t{part}\n")
+                continue
+            fh.write(f"{t}\t{len(unproved[t])}\t{kinds[t]}\t{computed_part(kinds[t])}\n")
 
 
 def check(update=False):
@@ -202,9 +248,19 @@ def check(update=False):
         print("dirs-read: the tree could not be listed; 1 failed")
         return 1
     if update:
-        write_list(unproved, kinds)
+        decls, _fails, malformed = read_declarations()
+        if malformed:   # a declaration --update cannot read is refused before the list is written: its bytes stay
+            for f in malformed:
+                print("FAIL dirs-read: " + f)
+            print(f"dirs-read: --update refused: {LIST} holds a declaration by hand it cannot read; the list is left as it is")
+            return 1
+        write_list(unproved, kinds, decls)
     counts, fails = read_list()
-    fails += refused
+    decls, decl_fails, malformed = read_declarations()
+    fails += malformed + decl_fails + refused
+    for t, (kind, part, _why) in sorted(decls.items()):
+        if t in kinds and (kinds[t], computed_part(kinds[t])) == (kind, part):
+            fails.append(f"{t}'s declaration by hand is what the check computes now ({kind}, {part}): take it out")
     for t in sorted(set(unproved) | set(counts)):
         have, listed = len(unproved.get(t, [])), counts.get(t)
         if listed is None:
@@ -285,6 +341,41 @@ def self_test():
         ("a row `z@1` whose test names no directory of its suite, beside a row that proves",
          {"tests/one/x/A.scala": prog, f"{BOARD}/one.tsv": row("x@1", "z@1/js")},
          "tests/board/suites/one.tsv: the row `z@1/js` names the test `z`, which names no directory of tests/one", "refused"),
+        ("a line declared by hand written over with another kind",
+         {"tests/one/A.scala": prog, LIST: listed(f"# by hand: one\trows\tits ending\tits why\n", f"one\t1\tno record\tits ending\n")},
+         "one's line is of the kind `no record` and the part `its ending`, where its declaration by hand says `rows`"),
+        ("a line declared by hand written over with another part",
+         {"tests/one/A.scala": prog, LIST: listed(f"# by hand: one\trows\tits ending\tits why\n", f"one\t1\trows\t{PART}: x\n")},
+         "where its declaration by hand says `rows` and `its ending`"),
+        ("a declaration by hand above another suite's line",
+         {"tests/one/A.scala": prog, "tests/two/B.scala": prog,
+          LIST: listed(f"# by hand: one\trows\tits ending\tits why\n", f"two\t1\tno record\t{PART}: y\n", f"one\t1\trows\tits ending\n")},
+         "the declaration by hand of one stands above no line of one"),
+        ("a declaration by hand above no line, the list's last",
+         {"tests/one/A.scala": prog, LIST: listed(f"one\t1\trows\tits ending\n", f"# by hand: one\trows\tits ending\tits why\n")},
+         "the declaration by hand of one stands above no line of one"),
+        ("a declaration by hand of what the check computes now, its suite's board attached",
+         {"tests/one/A.scala": prog, f"{BOARD}/one.tsv": row("B"),
+          LIST: listed(f"# by hand: one\trows\t{computed_part('rows')}\tits why\n", f"one\t1\trows\t{computed_part('rows')}\n")},
+         "one's declaration by hand is what the check computes now (rows, ", "refused"),
+        ("a declaration by hand of three fields, its why missing",
+         {"tests/one/A.scala": prog, LIST: listed(f"# by hand: one\trows\tits ending\n", f"one\t1\trows\tits ending\n")},
+         "not `# by hand: <suite>\\t<kind>\\t<part>\\t<why>`: # by hand: one", "malformed"),
+        ("a declaration by hand of `no record` the check computes now, its suite with no board",
+         {"tests/one/A.scala": prog,
+          LIST: listed(f"# by hand: one\tno record\t{computed_part('no record')}\tits why\n", f"one\t1\tno record\t{computed_part('no record')}\n")},
+         "one's declaration by hand is what the check computes now (no record, ", "refused"),
+        ("a line declared by hand, which --update keeps",
+         {"tests/one/A.scala": prog, LIST: listed(f"# by hand: one\trows\tits ending\tits why\n", f"one\t1\trows\tits ending\n")},
+         None, "keeps", "# by hand: one\trows\tits ending\tits why\none\t1\trows\tits ending\n"),
+        ("a line declared by hand, one directory more than its line, whose --update writes the new number alone",
+         {"tests/one/A.scala": prog, "tests/one/b/B.scala": prog,
+          LIST: listed(f"# by hand: one\trows\tits ending\tits why\n", f"one\t1\trows\tits ending\n")},
+         "tests/one: 2 directories no run record proves", "keeps", "# by hand: one\trows\tits ending\tits why\none\t2\trows\tits ending\n"),
+        ("a line declared by hand of a suite with no unproved directory left, whose --update drops both",
+         {"tests/one/A.scala": prog, f"{BOARD}/one.tsv": row("A"),
+          LIST: listed(f"# by hand: one\trows\tits ending\tits why\n", f"one\t1\trows\tits ending\n")},
+         "fewer than the 1", "keeps", ""),
     ]
     wrong, red, green = [], 0, 0
     for what, files, wanted, *why in cases:
@@ -318,9 +409,36 @@ def self_test():
                     wrong.append(f"{what}, its --update: exit {u.returncode}: {u.stdout.strip()}")
                 if again.returncode != 1 or wanted not in again.stdout:
                     wrong.append(f"{what}, after --update: exit {again.returncode}: {again.stdout.strip()}")
+            # a malformed declaration: --update refuses it by name before writing, the list's bytes kept, and the check
+            # after it is still red
+            if why[:1] == ["malformed"]:
+                with open(os.path.join(d, LIST), "rb") as fh:
+                    before = fh.read()
+                u = subprocess.run([sys.executable, "tests/support/dirs_read.py", "--update"], cwd=d, capture_output=True, text=True, timeout=60)
+                with open(os.path.join(d, LIST), "rb") as fh:
+                    after = fh.read()
+                again = subprocess.run([sys.executable, "tests/support/dirs_read.py"], cwd=d, capture_output=True, text=True, timeout=60)
+                red += 3
+                if u.returncode != 1 or wanted not in u.stdout:
+                    wrong.append(f"{what}, its --update: exit {u.returncode}: {u.stdout.strip()}")
+                if after != before:
+                    wrong.append(f"{what}, its --update wrote the list: {after.decode('utf-8', 'replace')[-200:]!r}")
+                if again.returncode != 1 or wanted not in again.stdout:
+                    wrong.append(f"{what}, after --update: exit {again.returncode}: {again.stdout.strip()}")
+            # a declaration by hand: --update keeps it with its kind and part and writes the number alone, the list then
+            # exactly the header and the wanted lines, and the check after it passes
+            if why[:1] == ["keeps"]:
+                u = subprocess.run([sys.executable, "tests/support/dirs_read.py", "--update"], cwd=d, capture_output=True, text=True, timeout=60)
+                again = subprocess.run([sys.executable, "tests/support/dirs_read.py"], cwd=d, capture_output=True, text=True, timeout=60)
+                with open(os.path.join(d, LIST), encoding="utf-8") as fh:
+                    written = fh.read()
+                green += 1
+                if u.returncode != 0 or again.returncode != 0 or written != HEADER + why[1]:
+                    wrong.append(f"{what}, the list written by --update: exit {u.returncode} then {again.returncode}: "
+                                 f"{written[len(HEADER):]!r}")
             # --update writes the list the tree then holds to: the check after it passes (not for a refused row, which
             # no list holds)
-            if wanted is not None and "count" not in what and "twice" not in what and why != ["refused"]:
+            elif wanted is not None and "count" not in what and "twice" not in what and why not in (["refused"], ["malformed"]):
                 u = subprocess.run([sys.executable, "tests/support/dirs_read.py", "--update"], cwd=d, capture_output=True, text=True, timeout=60)
                 again = subprocess.run([sys.executable, "tests/support/dirs_read.py"], cwd=d, capture_output=True, text=True, timeout=60)
                 green += 1
