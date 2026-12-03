@@ -277,6 +277,14 @@ jobs:
             suites: erasure
             minutes: 30
             jars: true
+          - group: lifted-members
+            suites: lifted-members
+            minutes: 30
+            jars: true
+          - group: class-oracle
+            suites: class-oracle
+            minutes: 20
+            jars: true
           - group: scalac-rows
             suites: scalac-rows
             minutes: 30

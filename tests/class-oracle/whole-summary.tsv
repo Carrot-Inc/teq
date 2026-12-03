@@ -1,0 +1,53 @@
+# The whole form's summary at master (tests/class-oracle/moved.py): `rule\t<rule>\t<rows>\t<cells>` and `state\t<state>\t<cells>`; written by run.sh --whole --capture DIR --record
+# binding: {"population":"3610cb00f4525785","scalac":"aefd703524670a58","tools":{"tests/board/dotty.py":"b41bcd2c230cab19","tests/class-oracle/compare.py":"b9c8c214fdceacfd","tests/class-oracle/moved.py":"2fd38103e587d291","tests/class-oracle/population.py":"7cb2c0272c21bdcd","tests/class-oracle/rules.py":"33ba8c1f46f01366","tests/class-oracle/run.py":"98554062b462987c","tests/class-oracle/sides.py":"de7f29b251f41a9f","tests/lifted-members/Members.scala":"9b6817a46ca1a78f","tests/lifted-members/lifted_rows.py":"b3a3bedfc8631a01","tests/lifted-members/observe.py":"48d2676623e54549","tests/lifted-members/scalac_side.py":"bf963a36201f08c0","tests/support/class_file_rows.py":"8dc01025b16bf53d","tests/support/classdiff.py":"76aded16f4308d37","tests/support/program_observation.py":"024128c1fdd733d0"}}
+rule	ArrayApply's array and List/Seq literals	1735	991
+rule	CapturedVars' cell class	260	125
+rule	CompleteJavaEnums' static case fields of a Java-defined enum	24	9
+rule	Constructors' retention of a parameter field (a parameter accessor no member but the constructor uses is no field)	187	96
+rule	ElimErasedValueType's check of inherited erased-signature clashes	1	1
+rule	Erasure's boxing through BoxesRunTime	10563	2381
+rule	Erasure's casts	5147	1609
+rule	Erasure's signature of a closure method (its primitive result and parameters kept, adaptClosure)	3208	780
+rule	ExpandPrivate's expansion of a private member reached from another class	32	23
+rule	ExplicitOuter's outer accessors, outer fields and outer parameters	660	145
+rule	LambdaLift's and Flatten's name of a local class	2114	751
+rule	LambdaLift's flags of a lifted method	6071	1157
+rule	LambdaLift's lifted closure method	2440	525
+rule	LambdaLift's receiver of a lifted method (its logical owner)	845	257
+rule	LazyVals' members of a lazy val	144	74
+rule	MainProxies' wrapper class of a @main method (its catch of CommandLineParser.ParseError)	1832	1832
+rule	Memoize's erasable bottom field (no field of type Null, Nothing or Unit)	20	14
+rule	Memoize's field and its flags through the back end (final unless a mutable var)	3283	1131
+rule	Memoize's release fence of a class that mixes in a trait's val	23	16
+rule	Memoize's setters	46	42
+rule	Mixin's forwarders, trait helpers and trait setters	7079	720
+rule	NonLocalReturns' handler of a non-local return	2	2
+rule	RepeatableAnnotations' container of a repeated Java annotation	2	2
+rule	SpecializeFunctions' specialized apply	477	269
+rule	SyntheticMembers' Mirror parent of a sum's or product's companion	15	15
+rule	SyntheticMembers' writeReplace of a serializable module	6637	2876
+rule	does not link	3	3
+rule	not explained	33745	2875
+rule	the back end's InnerClasses and EnclosingMethod	9227	2674
+rule	the back end's MethodParameters	31848	2875
+rule	the back end's SourceFile	6496	2874
+rule	the back end's TASTY attribute (on a top-level module's mirror class, else on the class itself)	1832	1832
+rule	the back end's deprecation of a member	7	3
+rule	the back end's flags of a constructor (private only where Private or a top-level module's primary constructor)	672	306
+rule	the back end's flags of a static initialiser (public static)	6208	2844
+rule	the back end's generic signature	36541	2876
+rule	the back end's place of a static initialiser among the methods	5411	2805
+rule	the back end's serializable lambda: $deserializeLambda$	1195	1018
+rule	the back end's static forwarders of a mirror class	290	122
+rule	the back end's static module class: its fields static, its body in the static initialiser	2690	564
+rule	the back end's universal equality through BoxesRunTime	344	181
+rule	the closure's handle kind and bootstrap	3895	1213
+rule	the parser's annotations of a primary constructor (refused here; ExpandPrivate's `@publicInBinary` constructor waits on their declaration: another part's to build)	2	2
+rule	the typer's check that no user template extends PolyFunction	1	1
+state	both build	2876
+state	does not link	3
+state	neither	38
+state	no oracle	3
+state	refused here	103
+state	refused with no record	14
+state	scalac rejects	6

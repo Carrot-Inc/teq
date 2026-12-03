@@ -179,6 +179,13 @@ suite scala3-typing python3 tests/scala3-typing/harness.py
 suite conversion-matrix python3 tests/conversion-matrix/run.py --tenth
 suite array-classes tests/array-classes/run.sh --whole --claim tests/array-classes/claim.json
 suite erasure       tests/erasure/run.sh --whole
+# What lifting leaves in a class file (tests/lifted-members/run.py): the lifted methods, local classes, expanded
+# private members and outer members of the cells and of tests/cases' one-file programs, scalac 3.8.4's record its oracle.
+suite lifted-members tests/lifted-members/run.sh --whole
+# The class-file oracle (tests/class-oracle/run.py): every class of the cells' sources read whole by
+# tests/support/class_file_rows.py, this compiler's against scalac 3.8.4's record, each difference named by the
+# mechanism that turns it. Its whole form reads a scalac capture and is run by hand, not by this line.
+suite class-oracle tests/class-oracle/run.sh
 suite scalac-rows tests/scalac-rows/run.sh --whole
 suite worker-count tests/worker-count/run.sh --whole
 # The typed tree's dump (tests/typed-tree/run.py): its records held to expected.txt, then the first 300 one-file

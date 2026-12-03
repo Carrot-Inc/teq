@@ -205,6 +205,20 @@ typed-tree@guest -1
 erasure 25
 erasure@16 23
 erasure@guest -1
+# lifted-members (tests/lifted-members/run.sh, the cells with its self-test), measured: the gate's own command by the
+# wall on a machine of twenty CPUs at a load of 2.6 to 4.4, held to eight CPUs and to sixteen: 12.2, 12.1 and 12.1 s
+# on eight and 12.5, 12.5 and 12.5 s on sixteen with Java 24 and Node 25; 11.8, 11.8 and 14.0 s on eight and 12.2,
+# 12.5 and 12.5 s on sixteen with Temurin 21 and Node 22. Kept off the guest until a gate measures it there.
+lifted-members 14
+lifted-members@16 13
+lifted-members@guest -1
+# class-oracle (tests/class-oracle/run.sh, its self-test and the 76 cells it builds with this compiler alone),
+# measured the same way at that load: 10.3, 9.8 and 9.7 s on eight CPUs and 9.7, 9.8 and 9.7 s on sixteen with Java 24
+# and Node 25; 9.5, 9.4 and 9.5 s on eight and 9.5, 9.5 and 9.5 s on sixteen with Temurin 21 and Node 22. Kept off the
+# guest until a gate measures it there.
+class-oracle 10
+class-oracle@16 10
+class-oracle@guest -1
 # library-members on sixteen CPUs: the COLD run's seconds (a machine may lose its cache, so the row is the cold one),
 # estimated from quiet runs as this file's history gives them, until a gate measures it there; kept off guest until
 # measured there

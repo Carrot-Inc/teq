@@ -308,6 +308,8 @@ machine=(
   "conversion-matrix python3 tests/conversion-matrix/run.py --tenth"
   "array-classes tests/array-classes/run.sh --tenth"
   "erasure tests/erasure/run.sh --tenth"
+  "lifted-members tests/lifted-members/run.sh"
+  "class-oracle tests/class-oracle/run.sh"
   "scalac-rows tests/scalac-rows/run.sh --sample"
   "worker-count tests/worker-count/run.sh --sample"
   "typed-tree tests/typed-tree/run.sh --sample"
