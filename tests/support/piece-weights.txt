@@ -87,6 +87,7 @@ gate-scripts driver-compare 197
 gate-scripts driver-extra 90
 gate-scripts driver-extra-faults 120
 gate-scripts driver-keys 30
+gate-scripts driver-kept 60
 gate-scripts driver-pieces 35
 # measured: the agent's contract's unit alone, 36 s on a machine of 16 CPUs (2 Dec), its stop's and usage's cells in
 gate-scripts driver-contract 36

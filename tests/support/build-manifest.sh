@@ -21,6 +21,13 @@
 #                                      describes, is that build of <revision> with that digest and runs here as a
 #                                      plain build naming <revision>; why not on stdout
 #   toolchain_key <tree>               the toolchain and configuration part of an artifact's key under ~/teq-bin
+#   toolchain_lines <tree>             the toolchain and configuration lines of a manifest made for <tree> here (rustc,
+#                                      cargo, target, config), to hold a build's manifest to this machine's toolchain
+#   kept_proof <dir> <source hash> <repository>  whether <dir>, a kept build (teq and its manifest), is a build of those
+#                                      sources: its manifest's source is the hash; its digest and kind are its
+#                                      manifest's; it runs here as a plain build naming the revision its manifest names;
+#                                      that revision is known to <repository> and its compiler inputs there are the hash.
+#                                      The revision on stdout, else why not
 build_env_problem() {
   env | grep -E '^(RUSTFLAGS|RUSTDOCFLAGS|RUSTC|RUSTC_WRAPPER|RUSTC_WORKSPACE_WRAPPER|CARGO_ENCODED_RUSTFLAGS|CARGO_INCREMENTAL|CARGO_BUILD_[A-Z0-9_]*|CARGO_PROFILE_[A-Z0-9_]*|CARGO_TARGET_[A-Z0-9_]*|CARGO_UNSTABLE_[A-Z0-9_]*)=' |
     cut -d= -f1 | grep -v -x CARGO_TARGET_DIR | tr '\n' ' '
@@ -52,22 +59,27 @@ build_teq() {
     { echo "refused: $tree/target/release/teq is ${v:-no build}, not a plain build of $rev"; return 1; }
 }
 manifest() {
-  local v src
+  local src
   src=$(python3 "$(dirname "${BASH_SOURCE[0]}")/compiler_inputs.py" key-tree "$1") && source_key_ok "$src" > /dev/null ||
     { echo "manifest: the compiler inputs of $1 were not read (tests/support/compiler_inputs.py key-tree)" >&2; return 1; }
-  v=$(cd "$1" && rustc -vV)
   echo "revision $2"
   echo "source $src"
-  echo "rustc $(echo "$v" | sed -n 's/^release: //p') $(echo "$v" | sed -n 's/^commit-hash: //p') LLVM $(echo "$v" | sed -n 's/^LLVM version: //p')"
-  echo "cargo $(cd "$1" && cargo -V)"
-  echo "target $(echo "$v" | sed -n 's/^host: //p')"
+  toolchain_lines "$1" | sed -n '1,3p'
   echo "profile release, the tree's target directory"
   echo "kind plain"
   echo "flags none"
-  echo "config $(config_hash "$1")"
+  toolchain_lines "$1" | sed -n '4p'
   echo "sha256 $(sha256sum "$1/target/release/teq" | cut -d' ' -f1)"
   echo "needs $(ldd "$1/target/release/teq" 2> /dev/null | awk '{print $1}' | LC_ALL=C sort | tr '\n' ' ')glibc $(objdump -T "$1/target/release/teq" 2> /dev/null | grep -o 'GLIBC_[0-9.]*' | sort -u -V | tail -1 | sed 's/GLIBC_//')"
   echo "built $(date -u +%Y-%m-%dT%H:%MZ) on $(hostname)"
+}
+toolchain_lines() {
+  local v
+  v=$(cd "$1" && rustc -vV)
+  echo "rustc $(echo "$v" | sed -n 's/^release: //p') $(echo "$v" | sed -n 's/^commit-hash: //p') LLVM $(echo "$v" | sed -n 's/^LLVM version: //p')"
+  echo "cargo $(cd "$1" && cargo -V)"
+  echo "target $(echo "$v" | sed -n 's/^host: //p')"
+  echo "config $(config_hash "$1")"
 }
 same_build() {
   [ "$(grep -E '^(rustc|cargo|target|profile|kind|flags|config) ' "$1")" = "$(grep -E '^(rustc|cargo|target|profile|kind|flags|config) ' "$2")" ]
@@ -90,6 +102,21 @@ received() {
   v=$("$1/teq" --version 2>&1 | head -1)
   [ "$(echo "$v" | awk '{print $3}')" = "$2" ] && [ -z "$(echo "$v" | awk '{print $4}')" ] ||
     { echo "it does not run here as a plain build of $2: ${v:-no output} (this machine: $(ldd --version 2>&1 | head -1))"; return 1; }
+}
+kept_proof() {
+  local v r full
+  [ -x "$1/teq" ] && [ -f "$1/manifest" ] || { echo "no binary or no manifest in $1"; return 1; }
+  of_sources "$1/manifest" "$2" || return 1
+  grep -q -x "sha256 $(sha256sum "$1/teq" | cut -d' ' -f1)" "$1/manifest" || { echo "its digest is not its manifest's"; return 1; }
+  grep -q -x "kind plain" "$1/manifest" || { echo "its manifest is not a plain build's"; return 1; }
+  v=$("$1/teq" --version 2>&1 | head -1)
+  r=$(echo "$v" | awk '{print $3}')
+  [ -n "$r" ] && [ -z "$(echo "$v" | awk '{print $4}')" ] || { echo "it does not run here as a plain build: ${v:-no output}"; return 1; }
+  grep -q -x "revision $r" "$1/manifest" || { echo "its manifest's revision is not the binary's, $r"; return 1; }
+  full=$(git -C "$3" rev-parse --verify -q "$r^{commit}") || { echo "its revision $r is not known to the landing's repository"; return 1; }
+  [ "$(cd "$3" && python3 "$(dirname "${BASH_SOURCE[0]}")/compiler_inputs.py" key "$full")" = "$2" ] ||
+    { echo "its revision $r's compiler inputs are not the sources $2"; return 1; }
+  echo "$r"
 }
 toolchain_key() {
   local v

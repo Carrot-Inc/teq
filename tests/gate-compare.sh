@@ -97,6 +97,9 @@ master=$(cat $out/master.dir 2> /dev/null)
 reference=$(cat $out/reference.dir 2> /dev/null)
 
 head=$PWD/target/release/teq
+# the revision the head's binary is to name: the head's commit for a build here, the revision the gate's kept build
+# names (GATE_HEAD_REVISION, of the head's sources) for the binary taken from the shards
+head_rev=$GATE_HEAD
 s=$(now)
 if [ -n "$hpid" ]; then
   wait $hpid || finish 1
@@ -109,10 +112,11 @@ else
   if [ -e $out/head-ready ]; then
     read -r from digest < $out/head-ready
     chmod +x ../teq-head/teq 2> /dev/null
-    if ! why=$(received ../teq-head "$GATE_HEAD" "$GATE_HEAD_SOURCE" "$digest"); then
+    if ! why=$(received ../teq-head "${GATE_HEAD_REVISION:-$GATE_HEAD}" "$GATE_HEAD_SOURCE" "$digest"); then
       build_head "$from's build is refused here: $why" || finish 1
     elif [ -z "$master" ] || same_build ../teq-head/manifest "$master/manifest"; then
       head=$(cd ../teq-head && pwd)/teq
+      head_rev=${GATE_HEAD_REVISION:-$GATE_HEAD}
       cp ../teq-head/manifest "$logs/head.manifest"
       step head 0 $s "copied from $from after $(($(now) - s))s"
     else
@@ -127,8 +131,8 @@ else
   fi
 fi
 version=$("$head" --version 2> /dev/null)
-[ "$(echo "$version" | awk '{print $3}')" = "$GATE_HEAD" ] && [ -z "$(echo "$version" | awk '{print $4}')" ] ||
-  { step head 1 $(now) "$head is ${version:-no build}, not a plain build of the head $GATE_HEAD"; finish 1; }
+[ "$(echo "$version" | awk '{print $3}')" = "$head_rev" ] && [ -z "$(echo "$version" | awk '{print $4}')" ] ||
+  { step head 1 $(now) "$head is ${version:-no build}, not a plain build of the head $head_rev"; finish 1; }
 
 # Every pair about to be compared is one build configuration; a line whose pair is not is refused.
 # differs <name> <manifest>: whether that build's manifest and the head's disagree, the difference kept.

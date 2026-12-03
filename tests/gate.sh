@@ -1307,7 +1307,7 @@ compare_on() {
   [ -e "$tmp/shards.none" ] && from=here
   [ -e "$tmp/shards.asked" ] && [ ! -e "$tmp/shards.claimed" ] && from=here
   job=$(base64 < tests/gate-compare.sh | tr -d '\n')
-  envs="GATE_HEAD=$head GATE_HEAD_SOURCE=$head_source GATE_MASTER=$crev GATE_MASTER_SOURCE=$master_source GATE_MASTER_TREE=../teq-master"
+  envs="GATE_HEAD=$head GATE_HEAD_REVISION=${kept_revision:-$head} GATE_HEAD_SOURCE=$head_source GATE_MASTER=$crev GATE_MASTER_SOURCE=$master_source GATE_MASTER_TREE=../teq-master"
   envs="$envs GATE_REFERENCE=$refrev GATE_REFERENCE_SOURCE=$reference_source GATE_REFERENCE_TREE=$reftree GATE_LINES=$(printf %q "$lines")"
   envs="$envs GATE_MEASURE_AFTER=1"
   [ -z "$from" ] || envs="$envs GATE_HEAD_FROM=here"
@@ -1375,6 +1375,33 @@ compare_on() {
     result compare "$host" $(($(now) - s)) 1 "the job did not end within GATE_COMPARE_SECONDS; $stopped" "$file"
   fi
 }
+# The head's kept build: a build of the head's sources kept on this machine under GATE_KEPT_DIR (default the landing's
+# out/kept), in <source hash>-<toolchain key>/ (this machine's toolchain key, the pool's being the same), taken as the
+# builder's where tests/support/build-manifest.sh's kept_proof proves it a build of the head's sources: its manifest's
+# source the head's, its binary running here as a plain build of the revision its manifest names, that revision's
+# compiler inputs in the landing's repository the head's. Then no machine builds the head: every shard has it with its
+# first sync, the comparison's and the projects' machines from $tmp as before, and the shards are dealt with no wait for
+# it. Otherwise the builder builds it as before, and its build is kept there for the next gate of the same sources (a
+# gate run again, a stack without compiler source), where its toolchain is this machine's.
+kept_dir=${GATE_KEPT_DIR:-$wt/out/kept}
+kept_revision=
+kept_key=
+if [ $remote_selected = 1 ]; then
+  kept_key=$head_source-$(toolchain_key "$wt")
+  if [ ! -d "$kept_dir/$kept_key" ]; then
+    echo "gate: no kept build of the head's sources (none kept as $kept_key): the builder builds it"
+  elif ! kept_why=$(kept_proof "$kept_dir/$kept_key" "$head_source" "$wt"); then
+    echo "gate: the kept build $kept_key refused: $kept_why; the builder builds the head"
+  else
+    kept_revision=$kept_why
+    mkdir -p "$tmp/teq-head" && git -C "$tmp/teq-head" init -q && cp "$kept_dir/$kept_key/teq" "$kept_dir/$kept_key/manifest" "$tmp/teq-head/" &&
+      chmod +x "$tmp/teq-head/teq" && sha256 "$tmp/teq-head/teq" > "$tmp/head.digest" && echo kept > "$tmp/head.from" &&
+      echo "$kept_revision" > "$tmp/head.revision" && touch "$tmp/head.ready" ||
+      { echo "gate: the kept build $kept_key could not be taken into $tmp/teq-head: the builder builds the head"; kept_revision=; rm -f "$tmp/head.ready"; }
+    [ -z "$kept_revision" ] ||
+      echo "gate: the head's binary: kept, built from $kept_revision$([ "$(git -C "$wt" rev-parse "$kept_revision^{commit}")" = "$full" ] || echo " of the same sources") ($kept_key)"
+  fi
+fi
 compare_started=$(now)
 if [ $compare_selected = 1 ]; then
   { compare_half; rc=$?; echo "$rc" > "$out/compare.exit"; exit "$rc"; } &
@@ -1494,7 +1521,11 @@ project_machine() {
   # the head's origin is decided once the shards' first claim is over: theirs, or built here
   for i in $(seq 1 120); do [ -e "$tmp/shards.asked" ] && break; sleep 5; done
   envs="GATE_REVISION=$head GATE_SOURCE=$head_source GATE_SUITE_SECONDS=3700"
-  if [ -e "$tmp/shards.claimed" ] && [ ! -e "$tmp/shards.none" ]; then envs="$envs GATE_HEAD_DIR=../teq-head"; else answered=1; fi
+  if [ -n "$kept_revision" ] || { [ -e "$tmp/shards.claimed" ] && [ ! -e "$tmp/shards.none" ]; }; then
+    envs="$envs GATE_HEAD_DIR=../teq-head GATE_HEAD_REVISION=${kept_revision:-$head}"
+  else
+    answered=1
+  fi
   runner=$(base64 < tests/gate-shard.sh | tr -d '\n')
   "$ra/run.sh" "$handle" teq -t 60 "rm -rf out/gate ../teq-head && mkdir -p out/gate && echo $runner | base64 -d > out/gate/shard.sh && echo $(printf '%s' "$list" | base64 | tr -d '\n') | base64 -d > out/gate/suites && { $envs nohup bash out/gate/shard.sh out/gate/suites > out/gate/shard.out 2>&1 < /dev/null & }" > "$tmp/projects.$host.launch" 2>&1 ||
     { result projects "$host" 0 1 "the job did not start: $(tail -1 "$tmp/projects.$host.launch")" "$file"; release "$handle"; return; }
@@ -1635,7 +1666,25 @@ take_head() {
   chmod +x "$tmp/teq-head/teq"
   echo "$digest" > "$tmp/head.digest"
   echo "${hosts[$i]}" > "$tmp/head.from"
+  echo "$head" > "$tmp/head.revision"
   touch "$tmp/head.ready"
+  keep_head
+}
+# keep_head: the builder's build of the head kept under GATE_KEPT_DIR, <source>-<toolchain key>/, where none is and its
+# manifest's toolchain lines are this machine's (toolchain_lines); the four newest kept, the older removed.
+keep_head() {
+  local d=$kept_dir/$kept_key n=0 k
+  [ -n "$kept_key" ] && [ ! -e "$d" ] || return 0
+  if [ "$(grep -E '^(rustc|cargo|target|config) ' "$tmp/teq-head/manifest")" != "$(toolchain_lines "$wt")" ]; then
+    echo "gate: the head's build not kept: its toolchain is not this machine's"
+    return 0
+  fi
+  mkdir -p "$kept_dir" && rm -rf "$d.new" && mkdir "$d.new" && cp "$tmp/teq-head/teq" "$tmp/teq-head/manifest" "$d.new/" && mv "$d.new" "$d" &&
+    echo "gate: the head's build kept as $kept_key" || { echo "gate: the head's build could not be kept in $kept_dir"; return 0; }
+  for k in $(ls -t "$kept_dir"); do
+    n=$((n + 1))
+    [ $n -le 4 ] || rm -rf "${kept_dir:?}/$k"
+  done
 }
 machines_started=$(now)
 synced=
@@ -1708,9 +1757,11 @@ if [ $n -gt 0 ]; then
     echo "kind ${GATE_KIND:-}"
     m=$(python3 tests/mill-export/held.py --line 2> /dev/null); echo "mill ${m:-unread}"'
   pids=()
+  # with the head kept, its binary goes with each machine's first sync (ship), so that no shard waits for it
   for i in "${!handles[@]}"; do
     ("$ra/sync.sh" "${handles[$i]}" "$wt" > "$tmp/sync.$i" 2>&1 && "$ra/run.sh" "${handles[$i]}" teq -t 60 "$ready" >> "$tmp/sync.$i" 2>&1
-      echo $? > "$tmp/sync-exit.$i") &
+      echo $? > "$tmp/sync-exit.$i"
+      [ -z "$kept_revision" ] || { ship "${handles[$i]}" "$tmp/ship.$i"; echo $? > "$tmp/kept-ship.$i"; }) &
     pids+=($!)
   done
   wait "${pids[@]}"
@@ -1781,7 +1832,7 @@ PY
 )
     allow=${allow:-0}
   fi
-  python3 - "$tmp/want" "$tmp/times" "$n" "$tmp/cpus" "$tmp/kinds" "$allow" > "$tmp/deal" 2> "$tmp/deal.off" <<'PY'
+  python3 - "$tmp/want" "$tmp/times" "$n" "$tmp/cpus" "$tmp/kinds" "$allow" "${kept_revision:+kept}" > "$tmp/deal" 2> "$tmp/deal.off" <<'PY'
 import sys
 want = [l.rstrip("\n") for l in open(sys.argv[1]) if l.strip()]
 times = {}
@@ -1807,7 +1858,10 @@ def off(name, s):
         return f"marked -1 for the kind {kinds[s]}, its row there to be measured first"
     return None
 allow = int(sys.argv[6])
+kept = len(sys.argv) > 7 and sys.argv[7] == "kept"
 def start(s):
+    if kept:
+        return -allow if kinds[s] else 0
     if s == 0:
         return 0
     return times.get(f"head-wait@{kinds[s]}", times.get("head-wait", 0)) - allow if kinds[s] else times.get("head-wait", 0)
@@ -1855,23 +1909,37 @@ PY
       result split-determinism "${hosts[$i]}" 0 1 "not run: master's sources for REF did not reach the machine: $(tail -1 "$tmp/sync-ref")"
     fi
   fi
-  # The first shard's machine builds the head (the builder); the others wait for its binary.
+  # The first shard's machine builds the head (the builder); the others wait for its binary. With the head kept, none
+  # builds: each takes the kept build, shipped to it as soon as its shard starts.
   builder=${good[0]}
+  [ -z "$kept_revision" ] || builder=
   runner=$(base64 < tests/gate-shard.sh | tr -d '\n')
   for s in $(seq 0 $((n - 1))); do
     i=${good[$s]}
     awk -v s=$s '$1 == s {$1 = ""; sub(/^ /, ""); print}' "$tmp/deal" > "$tmp/list.$i"
     list=$(base64 < "$tmp/list.$i" | tr -d '\n')
     envs="GATE_SKIPS=$(printf %q "$skips") GATE_ALLOWED=$(printf %q "$allowed") GATE_REVISION=$head GATE_SOURCE=$head_source"
-    if [ "$i" = "$builder" ]; then envs="$envs GATE_BUILD=1"; else envs="$envs GATE_HEAD_DIR=../teq-head"; fi
+    keep=
+    if [ "$i" = "$builder" ]; then
+      envs="$envs GATE_BUILD=1"
+    elif [ -n "$kept_revision" ] && [ "$(cat "$tmp/kept-ship.$i" 2> /dev/null)" != 0 ]; then
+      # the kept build did not reach it at its sync: it builds the head itself, and says so
+      envs="$envs GATE_BUILD=1"
+      echo "gate: the kept head did not reach ${hosts[$i]} at its sync ($(tail -1 "$tmp/ship.$i" 2> /dev/null)): it builds the head"
+    else
+      envs="$envs GATE_HEAD_DIR=../teq-head GATE_HEAD_REVISION=${kept_revision:-$head}"
+      [ -z "$kept_revision" ] || keep=1
+    fi
     # the settings of the suites and their bound, as the gate was given them
     [ -z "$JOBS" ] || envs="$envs JOBS=$(printf %q "$JOBS")"
     [ -z "$GATE_SUITE_SECONDS" ] || envs="$envs GATE_SUITE_SECONDS=$(printf %q "$GATE_SUITE_SECONDS")"
     [ -z "$ref" ] || [ "$s" != "$ref_shard" ] || envs="$envs GATE_REF=$ref"
-    "$ra/run.sh" "${handles[$i]}" teq -t 60 "rm -rf out/gate ../teq-head && mkdir -p out/gate && echo $runner | base64 -d > out/gate/shard.sh && echo $list | base64 -d > out/gate/suites && { $envs nohup bash out/gate/shard.sh out/gate/suites > out/gate/shard.out 2>&1 < /dev/null & }" > "$tmp/launch.$i" 2>&1 ||
+    "$ra/run.sh" "${handles[$i]}" teq -t 60 "rm -rf out/gate$([ -n "$keep" ] || echo " ../teq-head") && mkdir -p out/gate && echo $runner | base64 -d > out/gate/shard.sh && echo $list | base64 -d > out/gate/suites && { $envs nohup bash out/gate/shard.sh out/gate/suites > out/gate/shard.out 2>&1 < /dev/null & }" > "$tmp/launch.$i" 2>&1 ||
       echo "gate: the shard on ${hosts[$i]} did not start: $(tail -1 "$tmp/launch.$i")"
     echo "$(clock) ${hosts[$i]}: $([ "$i" = "$builder" ] && echo "the head's build, then ")$(awk '{printf "%s%s", sep, $1; sep = " "}' "$tmp/list.$i")"
   done
+  [ -z "$kept_revision" ] ||
+    result ship kept 0 0 "the kept head's binary ($(cut -c1-12 "$tmp/head.digest"), built from $kept_revision) to $(cat "$tmp"/kept-ship.* 2> /dev/null | grep -c -x 0) machines at their sync"
   # Polled every 30 s (GATE_POLL_SECONDS) until GATE_MACHINE_SECONDS (default 2700) have passed since the shards
   # started, every call and wait bounded by what is left; a shard's machine is released as soon as it ends, the rest
   # at the deadline.

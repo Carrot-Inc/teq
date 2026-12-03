@@ -61,10 +61,12 @@ if [ -n "$GATE_HEAD_DIR" ] && [ "$GATE_BUILD" != 1 ]; then
   done
   if [ -e "$GATE_HEAD_DIR/ready" ]; then
     read -r from digest < "$GATE_HEAD_DIR/ready"
-    if why=$(received "$GATE_HEAD_DIR" "$GATE_REVISION" "$GATE_SOURCE" "$digest"); then
+    # the head's binary is a build of GATE_HEAD_REVISION: the head's commit, or the revision of the same sources the
+    # gate's kept build names (tests/gate.sh proved its sources the head's)
+    if why=$(received "$GATE_HEAD_DIR" "${GATE_HEAD_REVISION:-$GATE_REVISION}" "$GATE_SOURCE" "$digest"); then
       export TEQ=$(cd "$GATE_HEAD_DIR" && pwd)/teq
       cp "$GATE_HEAD_DIR/manifest" $gate/build.manifest
-      echo "the head's binary from $from after $(($(now) - started))s, its digest $digest, glibc here $(ldd --version 2>&1 | head -1 | awk '{print $NF}')" >> $gate/build.log
+      echo "the head's binary from $from after $(($(now) - started))s$(h=${GATE_HEAD_REVISION:-$GATE_REVISION}; [[ $h == "$GATE_REVISION"* || $GATE_REVISION == "$h"* ]] || echo ", built from $h of the same sources"), its digest $digest, glibc here $(ldd --version 2>&1 | head -1 | awk '{print $NF}')" >> $gate/build.log
       code=0
     else
       build_here

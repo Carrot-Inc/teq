@@ -172,7 +172,7 @@ cd "$(dirname "$0")/.." || exit 1
 # The units, in the order this script runs them: a group of cells, or one run of the gate's driver that its cells read.
 # A piece of them (--piece <k>/<n>; --pieces <n> lists them) runs its units alone, each building the trees it reads
 # (need_stand, need_driver); the gate deals the pieces as lines of their own (tests/gate.sh's `pieced`).
-suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-extra driver-extra-faults driver-keys driver-pieces driver-contract board board-cap outcomes pending-cases tools members-self ref-form-self library-vals-self tail; }
+suite_units() { printf '%s\n' early pieces-lists pieces-stamps pieces-merge records setup pieces-mutants driver-ship driver-unheld driver-record driver-wait driver-cpus driver-steps driver-checks driver-kind driver-off driver-guest-compare driver-holders driver-held-later driver-unnamed driver-without driver-two-holders driver-record-step driver-compare driver-extra driver-extra-faults driver-keys driver-kept driver-pieces driver-contract board board-cap outcomes pending-cases tools members-self ref-form-self library-vals-self tail; }
 ! pieces_option gate-scripts "$1" "$2" || shift 2
 pieces_refuse gate-scripts "$@"
 [ $# = 0 ] || { echo "tests/gate-scripts.sh: no argument $1" >&2; pieces_usage; }
@@ -1595,6 +1595,8 @@ gate() {
   local log=$1 pool=$2
   shift 2
   rm -rf "$agent/machines" "$agent/claims" "$agent/marks"
+  # the head's kept builds (tests/gate.sh's GATE_KEPT_DIR) are each gate's own, but where a cell keeps them (keep_kept)
+  [ -n "${keep_kept:-}" ] || rm -rf "$agent/kept"
   printf '%s\n' "$pool" > "$agent/pool"
   # a stand-in is a machine of eight CPUs, whatever this one's (its look's `cpus`, which the deal and --record read),
   # but where a cell plants another (GATE_ENV_<machine>)
@@ -1616,7 +1618,8 @@ gate() {
   # its checkout, a mirror's that no later run reuses) goes with the cell's work
   mkdir -p "$agent/tmp"
   (cd "$landing" && for v in $(compgen -e | grep -E '^(GATE_|LILA_|APP_|CHAIN_KNOWN$|SCALAC_KNOWN$|NODE$)' | grep -v '^GATE_AGENT_'); do unset "$v"; done &&
-    env -u JOBS TMPDIR="$agent/tmp" REMOTE_AGENT="${remote_agent:-$scripts}" GATE_AGENT_ROOT="$agent" GATE_AGENT_TEQ="$TEQ" GATE_POLL_SECONDS=2 \
+    env -u JOBS PATH="$agent/bin:$PATH" TMPDIR="$agent/tmp" REMOTE_AGENT="${remote_agent:-$scripts}" GATE_AGENT_ROOT="$agent" GATE_AGENT_TEQ="$TEQ" \
+    CARGO_HOME="$agent/cargo-home" GATE_KEPT_DIR="$agent/kept" GATE_POLL_SECONDS=2 \
     GATE_CLAIM_WAIT=6 GATE_CLAIM_SECONDS=6 GATE_HEAD_WAIT=120 ${suite_seconds:+GATE_SUITE_SECONDS=$suite_seconds} \
     ${compare_stall:+GATE_COMPARE_STALL=$compare_stall} ${compare_target:+GATE_COMPARE_TARGET=$compare_target} \
     ${compare_machines:+GATE_COMPARE_MACHINES=$compare_machines} ${expected_refusals:+APP_EXPECTED_REFUSALS=$expected_refusals} \
@@ -2508,6 +2511,103 @@ done
 (. tests/support/build-manifest.sh && of_sources "$ak/user/teq-bin/0123456789ab-tk/manifest" 0123456789ab) > /dev/null ||
   echo "of_sources refuses its manifest's own key" >> "$work/keys-refuse.log"
 check "keys: of_sources and received refuse an empty or malformed key, of_sources taking the manifest's own" "$work/keys-refuse.log" eval '[ ! -s "$work/keys-refuse.log" ]'
+fi
+if piece_has driver-kept; then
+piece_ran driver-kept
+need_driver
+# The head's kept build (tests/gate.sh, tests/support/build-manifest.sh's kept_proof). A gate builds the head and keeps
+# the build under GATE_KEPT_DIR by the head's sources and the machine's toolchain; the next gate of the same head takes
+# it, no machine building it and the shards dealt no wait for it; after a commit that changes no compiler input the
+# head's sources are the same, and the kept build is taken as that revision's, the shards told so. Then kept_proof
+# over planted kept builds: the build of the head's sources taken, its revision said; a build of other sources, a
+# manifest whose source line names the head's over another revision's binary, a revision the landing does not know, a
+# pgo build, a digest that is not the manifest's and a binary that does not run, each refused by name. The comparison
+# takes the kept build too, measuring with it: as the same commit under a ten-character stamp (the pre-check's form) and
+# as an earlier revision of the same sources. And a wrong build kept under the head's key is refused at the gate's own
+# lookup (a planted build of other sources whose manifest names the head's), the builder building the head.
+kept_base=$(git -C "$landing" rev-parse HEAD)
+kept_first=$(git -C "$landing" rev-parse --short HEAD)
+kept_src=$(cd "$landing" && python3 tests/support/compiler_inputs.py key HEAD)
+kept_pool=$(printf 'm1 free\nm2 free')
+gate "$work/kept-1.log" "$kept_pool" --only fold,planted
+kept_code1=$?
+keep_kept=1 gate "$work/kept-2.log" "$kept_pool" --only fold,planted
+kept_code2=$?
+# the kept build restamped with the commit's first ten hex digits (the pre-check's stamp), its manifest so written
+kept_dir=$(ls -d "$agent/kept/$kept_src-"*/ | head -1)
+kept_ten=$(git -C "$landing" rev-parse --short=10 HEAD)
+cp -r "$kept_dir" "$work/kept-saved"
+sed -i "s/teq 0.1.8 $kept_first/teq 0.1.8 $kept_ten/" "$kept_dir/teq"
+sed -i -e "s/^revision .*/revision $kept_ten/" -e "s/^sha256 .*/sha256 $(sha256sum "$kept_dir/teq" | cut -d' ' -f1)/" "$kept_dir/manifest"
+kept_cmp_pool=$(printf 'm1 free\nm2 free\nm3 free')
+keep_kept=1 compare_machines=1 gate "$work/kept-ten.log" "$kept_cmp_pool" --only fold,planted,budget,runtime --master-rev HEAD
+kept_code_ten=$?
+rm -rf "$kept_dir" && cp -r "$work/kept-saved" "${kept_dir%/}"
+echo "a note of the tests alone" > "$landing/tests/kept-note.txt"
+git -C "$landing" add tests/kept-note.txt && git -C "$landing" -c user.name=gate-scripts -c user.email=gate-scripts@localhost commit -q -m "a note"
+keep_kept=1 compare_machines=1 gate "$work/kept-3.log" "$kept_cmp_pool" --only fold,planted,budget,runtime --master-rev HEAD
+kept_code3=$?
+log=$work/kept-1.log
+check "kept: a gate with none kept builds the head and keeps its build by the head's sources" "$log" eval '[ $kept_code1 = 0 ] &&
+  grep -q "^gate: no kept build of the head.s sources (none kept as $kept_src-" "$log" && grep -q "^gate: the head.s build kept as $kept_src-" "$log" &&
+  row build "m[12]" "$log" | grep -q " ok .*Finished" && [ -x "$(ls -d "$agent/kept/$kept_src-"*/ | head -1)teq" ]'
+log=$work/kept-2.log
+check "kept: the next gate of the same head takes the kept build, no machine building it, every shard having it at its start" "$log" eval '[ $kept_code2 = 0 ] &&
+  grep -q "^gate: the head.s binary: kept, built from $kept_first ($kept_src-" "$log" && ! grep -q "Finished" "$log" &&
+  [ "$(row build "m[12]" "$log" | grep -c " ok .*the head.s binary from kept after ")" = 2 ] && row ship kept "$log" | grep -q " ok .*to 2 machines at their sync$"'
+log=$work/kept-ten.log
+check "kept: the kept build under a ten-character stamp, the same commit, taken by the shards and measured with by the comparison" "$log" eval '[ $kept_code_ten = 0 ] &&
+  grep -q "^gate: the head.s binary: kept, built from $kept_ten ($kept_src-" "$log" &&
+  [ "$(row build "m[23]" "$log" | grep -c " ok .*the head.s binary from kept after [0-9]*s, its digest")" = 2 ] &&
+  row compare m1 "$log" | grep -q " ok .*head: copied from kept" && [ "$(grep -E "^(budget|runtime) +m1 " "$log" | grep -c " ok ")" = 2 ]'
+log=$work/kept-3.log
+check "kept: after a commit of the tests alone, the kept build taken as the revision of the same sources it was built from, the comparison measuring with it" "$log" eval '[ $kept_code3 = 0 ] &&
+  grep -q "^gate: the head.s binary: kept, built from $kept_first of the same sources ($kept_src-" "$log" &&
+  row compare m1 "$log" | grep -q " ok .*head: copied from kept" && [ "$(grep -E "^(budget|runtime) +m1 " "$log" | grep -c " ok ")" = 2 ] &&
+  [ "$(row build "m[23]" "$log" | grep -c " ok .*, built from $kept_first of the same sources, its digest")" = 2 ]'
+# kept_proof over planted kept builds, against the landing's repository: the head's sources' build, and each refusal
+kp=$work/kept-proof
+mkdir -p "$kp"
+printf 'other\n' > "$landing/src/kept_other.rs"
+git -C "$landing" add src/kept_other.rs && git -C "$landing" -c user.name=gate-scripts -c user.email=gate-scripts@localhost commit -q -m "other sources"
+kept_other=$(git -C "$landing" rev-parse --short HEAD)
+kept_other_src=$(cd "$landing" && python3 tests/support/compiler_inputs.py key HEAD)
+git -C "$landing" reset -q --hard "$kept_base"
+# plant <name> <what the binary prints> <the manifest's revision> <its source> [<digest>]: a kept build
+plant_kept() {
+  mkdir -p "$kp/$1"
+  printf '#!/bin/sh\n[ -n "%s" ] || exit 1\necho "%s"\n' "$2" "$2" > "$kp/$1/teq" && chmod +x "$kp/$1/teq"
+  printf 'revision %s\nsource %s\nkind plain\nsha256 %s\n' "$3" "$4" "${5:-$(sha256sum "$kp/$1/teq" | cut -d' ' -f1)}" > "$kp/$1/manifest"
+}
+plant_kept good "teq 0.1.8 $kept_first" "$kept_first" "$kept_src"
+plant_kept other "teq 0.1.8 $kept_other" "$kept_other" "$kept_other_src"
+plant_kept lying "teq 0.1.8 $kept_other" "$kept_other" "$kept_src"
+plant_kept unknown "teq 0.1.8 0123abcd45" "0123abcd45" "$kept_src"
+plant_kept pgo "teq 0.1.8 $kept_first pgo" "$kept_first" "$kept_src"
+plant_kept digest "teq 0.1.8 $kept_first" "$kept_first" "$kept_src" 0000000000000000000000000000000000000000000000000000000000000000
+plant_kept silent "" "$kept_first" "$kept_src"
+: > "$work/kept-proof.log"
+for k in good other lying unknown pgo digest silent; do
+  echo "$k: $(cd "$landing" && bash -c '. tests/support/build-manifest.sh && kept_proof "$@"; echo "exit $?"' _ "$kp/$k" "$kept_src" "$landing" | tr '\n' ' ')" >> "$work/kept-proof.log"
+done
+check "kept: kept_proof takes the head's sources' build and refuses other sources, a lying source line, an unknown revision, a pgo build, a digest and a binary that does not run, by name" "$work/kept-proof.log" eval '
+  grep -q -x "good: $kept_first exit 0 " "$work/kept-proof.log" &&
+  grep -q -x "other: the tree built is not of the sources $kept_src: its compiler inputs. key is $kept_other_src (tests/support/compiler_inputs.py) exit 1 " "$work/kept-proof.log" &&
+  grep -q -x "lying: its revision $kept_other.s compiler inputs are not the sources $kept_src exit 1 " "$work/kept-proof.log" &&
+  grep -q -x "unknown: its revision 0123abcd45 is not known to the landing.s repository exit 1 " "$work/kept-proof.log" &&
+  grep -q -x "pgo: it does not run here as a plain build: teq 0.1.8 $kept_first pgo exit 1 " "$work/kept-proof.log" &&
+  grep -q -x "digest: its digest is not its manifest.s exit 1 " "$work/kept-proof.log" &&
+  grep -q -x "silent: it does not run here as a plain build: no output exit 1 " "$work/kept-proof.log"'
+# the gate's own lookup proves what it takes: a build of other sources whose manifest names the head's sources (the
+# planted `lying` one), kept under the head's key, is refused there, and the builder builds the head
+rm -rf "$kept_dir" && mkdir -p "${kept_dir%/}" && cp "$kp/lying/teq" "$kp/lying/manifest" "$kept_dir"
+keep_kept=1 gate "$work/kept-wrong.log" "$kept_pool" --only fold,planted
+kept_code_wrong=$?
+log=$work/kept-wrong.log
+check "kept: a wrong build kept under the head's key is refused at the gate's lookup, and the builder builds the head" "$log" eval '[ $kept_code_wrong = 0 ] &&
+  grep -q "^gate: the kept build $kept_src-[^ ]* refused: its revision $kept_other.s compiler inputs are not the sources $kept_src; the builder builds the head$" "$log" &&
+  ! grep -q "^gate: the head.s binary: kept" "$log" && row build "m[12]" "$log" | grep -q " ok .*Finished"'
+git -C "$landing" reset -q --hard "$kept_base"
 fi
 if piece_has driver-pieces; then
 piece_ran driver-pieces
