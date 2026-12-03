@@ -13,12 +13,11 @@ conversion-matrix	1	rows	every program directory proved by a run record: the rul
 dce	4	no record	every program directory proved by a run record: a record of the names it runs
 default-getters	11	rows	every program directory proved by a run record: the rule from its rows' names to its directories
 erasure	2	no record	every program directory proved by a run record: a record of the names it runs
-eval-order	87	rows	every program directory proved by a run record: the rule from its rows' names to its directories
+eval-order	1	rows	every program directory proved by a run record: the rule from its rows' names to its directories
 extension-members	506	no record	every program directory proved by a run record: a record of the names it runs
 fix	378	no record	every program directory proved by a run record: a record of the names it runs
 fix-guard	2	no record	every program directory proved by a run record: a record of the names it runs
 fold	1	no record	every program directory proved by a run record: a record of the names it runs
-for-map-inline	67	rows	every program directory proved by a run record: the rule from its rows' names to its directories
 function-xxl	4	no record	every program directory proved by a run record: a record of the names it runs
 gate-agent	1	no record	every program directory proved by a run record: a record of the names it runs
 init-view	1	rows	every program directory proved by a run record: the rule from its rows' names to its directories

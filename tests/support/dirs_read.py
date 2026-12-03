@@ -12,8 +12,21 @@ PROVED: a board row of the directory's own suite names it. Its suite: tests/<top
 board list is named `<top>-<more>` (tests/board/suites/<suite>.tsv, the list tests/support/pending.py holds to every
 run of the suite: a row for each test the run judged, none for a test it did not). The row names one of the
 directory's programs (its file name without the extension), the directory itself, or a directory above it under
-tests/<top>. A row of another suite proves nothing, and neither does a mention of the directory in a script or a
+tests/<top>, by its name or by its path from the top (`p/q`). A row that names one of these WHOLE is that name, an `@`
+in it or not (`hello@world` names the program hello@world.scala). A row that names none whole and holds an `@`
+(`<test>@<count>`, `<test>@<count>/<leg>`, `<test>@<leg>`: a test run at a worker count, on a leg) says the test
+`<test>` ran, the part before its last `@`, a path for a test below the top (`p/q@1/js`), and proves what a row
+`<test>` proves; what follows its `@` names nothing. One function (`row_reading`) decides a row, for proof and refusal
+alike. A row of another suite proves nothing, and neither does a mention of the directory in a script or a
 declaration: what a run did is what its record says.
+
+KNOWN WRONG PROOF, kept as the check stood: a row with no `@` is also read by its last path component, so `x/js`
+proves any directory of the suite named `js`, run or not. A row read as `<test>@...` takes that component from its
+test alone.
+
+REFUSED: a row that names nothing whole, holds an `@`, and whose `<test>` names no directory of its suite (no
+program, no directory under its tests/<top>) fails by name: a test so named proves nothing, and is not left to
+unprove silently; --update does not take it away.
 
 EXCEPTED: a program tests/support/not-runnable.txt records as not runnable (`<top>/<program>`): its directory and the
 directories under it.
@@ -76,13 +89,54 @@ def suites_of(top, rows):
     return sorted(s for s in rows if s == top or s.startswith(top + "-"))
 
 
-def proved(d, files, rows):
-    """The suite whose row proves the directory, or None."""
-    top = top_of(d)
+def dir_names(d, files):
+    """What a row may name of the directory `d` holding `files`: its programs, itself and the directories above it
+    under its tests/<top>, each by its name and by its path from the top (`p`, `q`, `p/q` for tests/<top>/p/q)."""
     below = d.split("/")[2:]
-    names = {os.path.splitext(f)[0] for f in files} | set(below) | ({"/".join(below)} if below else set())
-    for s in suites_of(top, rows):
-        if names & (rows[s] | {n.split("/")[-1] for n in rows[s]}):
+    return {os.path.splitext(f)[0] for f in files} | set(below) | {"/".join(below[:i]) for i in range(1, len(below) + 1)}
+
+
+def names_by_top(dirs):
+    """{top: every name a row may give a directory of tests/<top>}."""
+    names = {}
+    for d, files in dirs.items():
+        names.setdefault(top_of(d), set()).update(dir_names(d, files))
+    return names
+
+
+def row_reading(row, known):
+    """What a board row proves, and the test it is refused for: (names, None) or (empty, test). `known` is every name of
+    its suite's directories. A row that names one of them whole is that name, `@` or not; a row with no `@` is read as
+    it stands (its last path component too: the known wrong proof the module's docstring names); a row that names
+    nothing whole and holds an `@` says its test ran, the part before its last `@`, which proves by its own name and
+    its own last component, never by the leg after the `@`, and is refused where it names nothing."""
+    if row in known or "@" not in row:
+        return {row, row.split("/")[-1]}, None
+    test = row.rsplit("@", 1)[0]
+    if test in known:
+        return {test, test.split("/")[-1]}, None
+    return set(), test
+
+
+def read_rows(s, rows, names):
+    """A suite's board rows read: (the names they prove, the refused rows' failures)."""
+    tops = sorted(t for t in names if s == t or s.startswith(t + "-"))
+    known = set().union(*(names[t] for t in tops)) if tops else set()
+    proves, fails = set(), []
+    for row in sorted(rows):
+        got, test = row_reading(row, known)
+        proves |= got
+        if test is not None:
+            where = " ".join(f"tests/{p}" for p in tops) if tops else f"tests/{s}, which holds no program"
+            fails.append(f"{BOARD}/{s}.tsv: the row `{row}` names the test `{test}`, which names no directory of {where}")
+    return proves, fails
+
+
+def proved(d, files, rows, readings):
+    """The suite whose row proves the directory, or None."""
+    names = dir_names(d, files)
+    for s in suites_of(top_of(d), rows):
+        if names & readings[s][0]:
             return s
     return None
 
@@ -99,19 +153,22 @@ def excepted():
 
 
 def census():
-    """{suite: [its unproved directories]}, {suite: its kind}, how many proved, how many excepted, how listed."""
+    """{suite: [its unproved directories]}, {suite: its kind}, how many proved, how many excepted, how listed, and the
+    refused rows' failures."""
     rows, exc = board_rows(), excepted()
     unproved, n_proved, n_excepted = {}, 0, 0
     how, dirs = program_dirs()
+    names = names_by_top(dirs)
+    readings = {s: read_rows(s, rows[s], names) for s in rows}
     for d, files in sorted(dirs.items()):
         if any(d == e or d.startswith(e + "/") for e in exc):
             n_excepted += 1
-        elif proved(d, files, rows):
+        elif proved(d, files, rows, readings):
             n_proved += 1
         else:
             unproved.setdefault(top_of(d), []).append(d)
     kinds = {t: ("rows" if suites_of(t, rows) else "no record") for t in unproved}
-    return unproved, kinds, n_proved, n_excepted, how
+    return unproved, kinds, n_proved, n_excepted, how, [f for s in sorted(readings) for f in readings[s][1]]
 
 
 def read_list():
@@ -139,7 +196,7 @@ def write_list(unproved, kinds):
 
 def check(update=False):
     try:
-        unproved, kinds, n_proved, n_excepted, how = census()
+        unproved, kinds, n_proved, n_excepted, how, refused = census()
     except tree_files.ListingError as e:
         print("FAIL dirs-read: " + str(e))
         print("dirs-read: the tree could not be listed; 1 failed")
@@ -147,6 +204,7 @@ def check(update=False):
     if update:
         write_list(unproved, kinds)
     counts, fails = read_list()
+    fails += refused
     for t in sorted(set(unproved) | set(counts)):
         have, listed = len(unproved.get(t, [])), counts.get(t)
         if listed is None:
@@ -199,9 +257,37 @@ def self_test():
          {"tests/one/p/A.scala": prog, "tests/one/p/q/B.scala": prog, NOT_RUNNABLE: "one/p\tits reason\n"}, None),
         ("a directory beside the one recorded not runnable", {"tests/one/p/A.scala": prog, "tests/one/r/B.scala": prog, NOT_RUNNABLE: "one/p\tits reason\n"},
          "tests/one: 1 directories of programs no run record proves"),
+        ("a directory its suite's rows `x@1` and `x@8/js` name by their test",
+         {"tests/one/x/use/A.scala": prog, f"{BOARD}/one.tsv": row("x@1", "x@8/js")}, None),
+        ("a directory below its top a row `p/q@1/js` names by its path",
+         {"tests/one/p/q/A.scala": prog, f"{BOARD}/one.tsv": row("p/q@1/js")}, None),
+        ("a directory its suite's row `x@js-std` names by its test on a leg",
+         {"tests/one/x/A.scala": prog, f"{BOARD}/one.tsv": row("x@js-std")}, None),
+        ("a directory below a test's directory a row `p/q@1/js` names by the test's path (an ancestor)",
+         {"tests/one/p/q/js/Main.scala": prog, f"{BOARD}/one.tsv": row("p/q@1/js")}, None),
+        ("an unrun directory p/r beside the test p/q a row `p/q@1/js` names by its path",
+         {"tests/one/p/q/A.scala": prog, "tests/one/p/r/B.scala": prog, f"{BOARD}/one.tsv": row("p/q@1/js")},
+         "tests/one: 1 directories of programs no run record proves, and tests/support/dirs-unproven.txt has no line for it: tests/one/p/r"),
+        ("a program whose name holds an `@`, which its row `hello@world` names whole",
+         {"tests/one/hello@world.scala": prog, f"{BOARD}/one.tsv": row("hello@world")}, None),
+        ("an unrun directory hello beside the program hello@world, which its row names whole",
+         {"tests/one/hello@world.scala": prog, "tests/one/hello/B.scala": prog, f"{BOARD}/one.tsv": row("hello@world")},
+         "tests/one: 1 directories of programs no run record proves, and tests/support/dirs-unproven.txt has no line for it: tests/one/hello"),
+        ("an unrun directory js named as the leg of a row `x@8/js`",
+         {"tests/one/x/A.scala": prog, "tests/one/js/B.scala": prog, f"{BOARD}/one.tsv": row("x@8/js")},
+         "tests/one: 1 directories of programs no run record proves, and tests/support/dirs-unproven.txt has no line for it: tests/one/js"),
+        ("an unrun directory x beside a row `xy@1` of the directory xy",
+         {"tests/one/x/A.scala": prog, "tests/one/xy/B.scala": prog, f"{BOARD}/one.tsv": row("xy@1")},
+         "tests/one: 1 directories of programs no run record proves, and tests/support/dirs-unproven.txt has no line for it: tests/one/x"),
+        ("a directory whose test no row names, beside one a row `y@1` names",
+         {"tests/one/x/A.scala": prog, "tests/one/y/B.scala": prog, f"{BOARD}/one.tsv": row("y@1")},
+         "tests/one: 1 directories of programs no run record proves, and tests/support/dirs-unproven.txt has no line for it: tests/one/x"),
+        ("a row `z@1` whose test names no directory of its suite, beside a row that proves",
+         {"tests/one/x/A.scala": prog, f"{BOARD}/one.tsv": row("x@1", "z@1/js")},
+         "tests/board/suites/one.tsv: the row `z@1/js` names the test `z`, which names no directory of tests/one", "refused"),
     ]
     wrong, red, green = [], 0, 0
-    for what, files, wanted in cases:
+    for what, files, wanted, *why in cases:
         d = tempfile.mkdtemp(prefix="dirs-read-self-test.")
         try:
             for path, text in files.items():
@@ -223,8 +309,18 @@ def self_test():
                 red += 1
                 if r.returncode != 1 or wanted not in out:
                     wrong.append(f"{what}: exit {r.returncode}: {out.strip()}")
-            # --update writes the list the tree then holds to: the check after it passes
-            if wanted is not None and "count" not in what and "twice" not in what:
+            # a refused row: --update writes the list and the refusal stands, by name
+            if why == ["refused"]:
+                u = subprocess.run([sys.executable, "tests/support/dirs_read.py", "--update"], cwd=d, capture_output=True, text=True, timeout=60)
+                again = subprocess.run([sys.executable, "tests/support/dirs_read.py"], cwd=d, capture_output=True, text=True, timeout=60)
+                red += 2
+                if u.returncode != 1 or wanted not in u.stdout:
+                    wrong.append(f"{what}, its --update: exit {u.returncode}: {u.stdout.strip()}")
+                if again.returncode != 1 or wanted not in again.stdout:
+                    wrong.append(f"{what}, after --update: exit {again.returncode}: {again.stdout.strip()}")
+            # --update writes the list the tree then holds to: the check after it passes (not for a refused row, which
+            # no list holds)
+            if wanted is not None and "count" not in what and "twice" not in what and why != ["refused"]:
                 u = subprocess.run([sys.executable, "tests/support/dirs_read.py", "--update"], cwd=d, capture_output=True, text=True, timeout=60)
                 again = subprocess.run([sys.executable, "tests/support/dirs_read.py"], cwd=d, capture_output=True, text=True, timeout=60)
                 green += 1
