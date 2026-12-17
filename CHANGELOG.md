@@ -7,6 +7,11 @@ notes of its GitHub release, which carries the binaries (`teq-<version>-<classif
 
 ## Unreleased
 
+- An argument of an overloaded method whose alternatives each take a function or a partial function of the same
+  parameter types is typed against that function type before an alternative is chosen, whatever the argument is, as
+  under scalac: a method with a by-name parameter passed to `PartialFunction.andThen` (`recover.andThen(pure)` for a
+  `pure[A](a: => A)`) and `"ab".map(identity)` as a `String` compile, where teq refused them ("Found: (=> Any) =>
+  Option[Any]").
 - An access to a protected member that scalac refuses ("illegal access to protected ...", where no accessor can be
   made) is refused whatever the number of workers typing the program. With two or more, teq accepted it.
 - A program's own annotation class named `jvm`, `jvmLink`, `js` or `jvmEvidence`, defined or imported where the

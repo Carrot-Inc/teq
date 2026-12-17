@@ -2738,6 +2738,7 @@ cases/overload_members	pass	-
 cases/overload_named_lambda_partial	pass	-	
 cases/overload_operators	pass	-	
 cases/overload_partial_functions	pass	-	
+cases/overload_pretyped_method_reference	pass	-	
 cases/overload_protected_alternative	pass	-	
 cases/overload_resolution	pass	-	
 cases/overload_result_next_list	pass	-	

@@ -2798,6 +2798,7 @@ overload_members	pass	-
 overload_named_lambda_partial	pass	-	
 overload_operators	pass	-	
 overload_partial_functions	pass	-	
+overload_pretyped_method_reference	pass	-	
 overload_protected_alternative	pass	-	
 overload_resolution	pass	-	
 overload_result_next_list	pass	-	

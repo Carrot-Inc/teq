@@ -4045,49 +4045,10 @@ impl<'a> Worker<'a> {
             }
             let is_lambda = matches!(shapes[j].shape, Shape::Lambda(..) | Shape::ContextLambda(_));
             let is_cases = matches!(shapes[j].shape, Shape::Lambda(_, true));
-            let mut common: Option<(TypeId, Vec<TypeId>)> = None;
             // A `{ case ... }` literal is typed as a partial function when a candidate takes one
             // (dotty's `pretypeArgs`, `Applications.scala` 2862 to 2869), and the typed literal
             // goes to whichever candidate is chosen, a partial function being a function.
-            let mut any_partial = false;
-            for (ci, &i) in cands.iter().enumerate() {
-                let alt = &alts[i];
-                let agreed = (|| {
-                    let mapping = mappings[ci].as_ref()?;
-                    let p = &alt.clause(k)?.params[mapping.param(j)];
-                    let mut pty = self.types.subst(p.ty, &alt.owner_subst);
-                    // Explicit type arguments are every alternative's (dotty's `PolyProto` case,
-                    // `resolveMapped` over `alt.widen.appliedTo(targs)`), and its formals are
-                    // compared with them applied.
-                    if !explicit.is_empty() && explicit.len() == alt.sig.tparams.len() {
-                        let targs: Subst = alt.sig.tparams.iter().copied().zip(explicit.iter().copied()).collect();
-                        pty = self.types.subst(pty, &targs);
-                    }
-                    let (key, params) = if is_lambda {
-                        let params = match self.as_partial_function(pty) {
-                            Some((a, _)) => {
-                                any_partial = true;
-                                vec![a]
-                            }
-                            None => self.as_function(pty)?.0,
-                        };
-                        (self.tuple_or_unit(&params), params)
-                    } else {
-                        (pty, Vec::new())
-                    };
-                    if self.mentions_type_params(key, &alt.sig.tparams) {
-                        return None;
-                    }
-                    match &common {
-                        Some((t, _)) if !self.same_type(*t, key) => None,
-                        _ => Some((key, params)),
-                    }
-                })();
-                common = agreed;
-                if common.is_none() {
-                    break;
-                }
-            }
+            let (common, any_partial) = self.agreed_formal(alts, cands, &mappings, k, j, explicit, is_lambda);
             let e = match list.args[j] {
                 ArgSrc::Ast(e) | ArgSrc::Hoisted(e) => e,
                 ArgSrc::Typed(te, ty) | ArgSrc::Named(_, te, ty) => {
@@ -4164,7 +4125,32 @@ impl<'a> Worker<'a> {
             // ahead (`FunProto.typedArgs`), such a name stays overloaded. One with a parameterless
             // alternative is typed ahead as that alternative, which `isAsSpecific` prefers to
             // every method.
-            let Some((te, ty, literal)) = self.pretype_value(value, common.map(|(t, _)| t), open) else { continue };
+            // Where the candidates agree on no type for it, an argument that is no function literal is
+            // typed as one is: against the function of the parameter types they agree on and a
+            // wildcard's result (dotty's `pretypeArgs` takes every argument, `Applications.scala` 2841
+            // to 2876), so that a method named there is expanded with those types. No by-name or
+            // repeated parameter's formal is a function type there (2846 to 2848), and a function of
+            // no parameters gives none to agree on (2852).
+            let plain = cands.iter().enumerate().all(|(ci, &i)| {
+                let p = mappings[ci].as_ref().and_then(|m| Some(&alts[i].clause(k)?.params[m.param(j)]));
+                p.is_some_and(|p| !p.by_name && !p.repeated)
+            });
+            let function = match common {
+                None if plain => self.agreed_formal(alts, cands, &mappings, k, j, explicit, true).0.filter(|(_, params)| !params.is_empty()),
+                _ => None,
+            };
+            let pretyped = match function {
+                Some((_, params)) => {
+                    let (result, v) = self.fresh_var_id();
+                    let expected = self.fun_type(&params, result);
+                    self.wildcard_results.push(v);
+                    let pretyped = self.pretype_value(value, Some(expected), open);
+                    self.wildcard_results.pop();
+                    pretyped
+                }
+                None => self.pretype_value(value, common.map(|(t, _)| t), open),
+            };
+            let Some((te, ty, literal)) = pretyped else { continue };
             if let Some(lit) = literal {
                 literals.resize(shapes.len(), None);
                 literals[j] = Some(lit);
@@ -4194,6 +4180,56 @@ impl<'a> Worker<'a> {
             types[j] = Some(self.proxy_declared(te).unwrap_or(ty));
         }
         ListInfo { shapes, types, literals, lambdas, function_names }
+    }
+
+    /// What the candidates agree on for argument `j` of list `k`: its parameter's type, or with
+    /// `function` the parameter types of the function or partial function each takes for it
+    /// (dotty's `pretypeArgs`, `Applications.scala` 2844 to 2860), as one type to compare by and as
+    /// the list; and whether a candidate takes a partial function. None where the type names a type
+    /// parameter of its candidate or two candidates differ, in the number of parameters too (2853).
+    #[allow(clippy::too_many_arguments)]
+    fn agreed_formal(&mut self, alts: &[Alt], cands: &[usize], mappings: &[Option<Mapping>], k: usize, j: usize, explicit: &[TypeId], function: bool) -> (Option<(TypeId, Vec<TypeId>)>, bool) {
+        let mut common: Option<(TypeId, Vec<TypeId>)> = None;
+        let mut any_partial = false;
+        for (ci, &i) in cands.iter().enumerate() {
+            let alt = &alts[i];
+            let agreed = (|| {
+                let mapping = mappings[ci].as_ref()?;
+                let p = &alt.clause(k)?.params[mapping.param(j)];
+                let mut pty = self.types.subst(p.ty, &alt.owner_subst);
+                // Explicit type arguments are every alternative's (dotty's `PolyProto` case,
+                // `resolveMapped` over `alt.widen.appliedTo(targs)`), and its formals are
+                // compared with them applied.
+                if !explicit.is_empty() && explicit.len() == alt.sig.tparams.len() {
+                    let targs: Subst = alt.sig.tparams.iter().copied().zip(explicit.iter().copied()).collect();
+                    pty = self.types.subst(pty, &targs);
+                }
+                let (key, params) = if function {
+                    let params = match self.as_partial_function(pty) {
+                        Some((a, _)) => {
+                            any_partial = true;
+                            vec![a]
+                        }
+                        None => self.as_function(pty)?.0,
+                    };
+                    (self.tuple_or_unit(&params), params)
+                } else {
+                    (pty, Vec::new())
+                };
+                if self.mentions_type_params(key, &alt.sig.tparams) {
+                    return None;
+                }
+                match &common {
+                    Some((t, ps)) if ps.len() != params.len() || !self.same_type(*t, key) => None,
+                    _ => Some((key, params)),
+                }
+            })();
+            common = agreed;
+            if common.is_none() {
+                break;
+            }
+        }
+        (common, any_partial)
     }
 
     /// An argument's value typed before an alternative is chosen, once (dotty's
