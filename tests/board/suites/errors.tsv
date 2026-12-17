@@ -346,6 +346,7 @@ erased_value_copied_jvm	pass	-
 erased_value_once	pass	-	
 erased_value_unusable_reads	pass	-	
 erased_value_used	pass	-	
+eta_by_name_open_expected	pass	-	
 eta_function_types	pass	-	
 eta_open_expected_method_types	pass	-	
 eta_poly_bottom_refused	pass	-	

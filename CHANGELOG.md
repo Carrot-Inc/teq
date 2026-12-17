@@ -7,6 +7,9 @@ notes of its GitHub release, which carries the binaries (`teq-<version>-<classif
 
 ## Unreleased
 
+- A method with a by-name parameter and nothing of its type to infer, named where a function type with an open result
+  is expected (`List("a").map(m)` for an `m(a: => String)`), is refused as scalac refuses it ("Found: (=> String) =>
+  Option[String]"), where teq accepted it.
 - An argument of an overloaded method whose alternatives each take a function or a partial function of the same
   parameter types is typed against that function type before an alternative is chosen, whatever the argument is, as
   under scalac: a method with a by-name parameter passed to `PartialFunction.andThen` (`recover.andThen(pure)` for a

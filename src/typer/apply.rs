@@ -6477,7 +6477,9 @@ impl<'a> Worker<'a> {
                                 let z = self.zonk(t);
                                 !self.types.has_vars(z)
                             });
-                            defined || clause.params.iter().any(|p| {
+                            // The method's type is its parameters from this clause on and its
+                            // result (`isFullyDefined(wtp, ForceDegree.none)`, Typer.scala 4916).
+                            defined || self.types.has_vars(ret_ty) || sig.clauses[ci..].iter().flat_map(|c| &c.params).any(|p| {
                                 let t = self.types.subst(p.ty, &subst);
                                 self.types.has_vars(t)
                             })
@@ -6511,8 +6513,12 @@ impl<'a> Worker<'a> {
                         }
                         // Without an expected parameter type a by-name parameter stays one, as
                         // `EtaExpansion.etaExpand` declares the method's own parameter types:
-                        // `twice` is a `(=> Int) => Int`.
-                        if p.by_name && expected_param.is_none() {
+                        // `twice` is a `(=> Int) => Int`. So it does against a function type not
+                        // fully defined where the method's type is, the expansion given the arity 0
+                        // (`adaptNoArgs`, Typer.scala 4915 to 4919): `xs.map(m)` for an
+                        // `m(a: => String)` is a `(=> String) => R`. A trait with one method is no
+                        // function type there.
+                        if p.by_name && (expected_param.is_none() || (!from_expected && eta_sam.is_none())) {
                             let (s, arg, ty) = self.eta_by_name_param(pty, pty, true, call.sym, (first_index + i) as u32, span);
                             args_out.push(arg);
                             syms.push(s);
