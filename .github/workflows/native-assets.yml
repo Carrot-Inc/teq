@@ -1,7 +1,7 @@
 # The assets the native target fetches from teq's releases, each under a tag of its own, a pre-release, none made by
 # hand (docs/DEVELOPING.md, "The native assets"): upstream's zig 0.16.0 for every host bench/zig.sh pins, its
 # signature verified with zig's minisign key and its digest held to the pin, copied byte for byte (zig-0.16.0); the
-# static archives of the C libraries, built from their pinned sources by bench/native-libs.scala (native-libs-1); the
+# static archives of the C libraries, built from their pinned sources by bench/native-libs.scala (native-libs-2); the
 # JDK's signatures of the releases 17 to 24, cut from a pinned JDK's ct.sym by bench/jdk-signatures.scala
 # (jdk-signatures-1). Run by hand, from master. Two runners make the assets apart (`make`, its matrix), each running
 # the scripts under the teq it builds from the commit; `publish` releases the first runner's under each tag that has
@@ -34,7 +34,7 @@ jobs:
       - run: timeout 300 tar -xJf out/assets/zig-0.16.0/zig-x86_64-linux-0.16.0.tar.xz -C "$RUNNER_TEMP"
       - run: |
           timeout 2400 target/release/teq interp bench/native-libs.scala -- --zig "$RUNNER_TEMP/zig-x86_64-linux-0.16.0/zig" --out out/libs --jobs "$(nproc)"
-          mv out/libs/assets out/assets/native-libs-1
+          mv out/libs/assets out/assets/native-libs-2
       - run: |
           timeout 2400 target/release/teq interp bench/jdk-signatures.scala -- --out out/jdk
           mv out/jdk/assets out/assets/jdk-signatures-1

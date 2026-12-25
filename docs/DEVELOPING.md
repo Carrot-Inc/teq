@@ -1022,4 +1022,4 @@ pinned sources by `bench/native-libs.scala`; `jdk-signatures-<n>`, the JDK's sig
 from a pinned JDK by `bench/jdk-signatures.scala`. Two runners make the assets apart, each with the teq it builds
 from the commit: the first's are published under each tag that has no release yet, a tag that has one is never
 touched, and the second's are compared byte for byte with what the releases hold, a difference failing the run
-(`bench/native-assets.scala`, which prints each asset's digest). A new set is a new tag (`native-libs-2`).
+(`bench/native-assets.scala`, which prints each asset's digest). A new set is a new tag (`native-libs-3`).

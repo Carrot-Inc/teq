@@ -4,8 +4,8 @@
 // lib/lib<name>.a, built with no debug information (-g0), the public headers a binding's C code includes under
 // include/ and the library's licence texts under licenses/, nothing else. Each library is built from its
 // source tarball, pinned below by its URL and SHA-256 and verified before it is unpacked, by its own build (zlib's
-// configure, OpenSSL's Configure under perl, s2n-tls's cmake, all through make) with the pinned zig as compiler and
-// archiver. Run from the repository's root:
+// configure, OpenSSL's Configure under perl, s2n-tls's and brotli's cmake, all through make) with the pinned zig as
+// compiler and archiver. Run from the repository's root:
 //
 //   ./teq interp bench/native-libs.scala -- --zig <zig 0.16.0> --out <dir> [--sources <dir>] [--jobs <n>]
 //   ./teq interp bench/native-libs.scala -- --self-test
@@ -27,10 +27,11 @@ import java.nio.file.{Files, Path, Paths}
 final case class Source(url: String, sha256: String, dir: String, licenses: Vector[String]):
   def file: String = url.substring(url.lastIndexOf('/') + 1)
 
-final case class Library(name: String, version: String, source: Source)
+/// `needs` are the libraries its code calls, which a static archive names nowhere.
+final case class Library(name: String, version: String, source: Source, needs: Vector[String] = Vector())
 
 /// The tag the archives are published under: a new set of archives is a new tag.
-val tag = "native-libs-1"
+val tag = "native-libs-2"
 val zigVersion = "0.16.0"
 /// zig's name of the target and OpenSSL's and cmake's of the machine.
 val target = "x86_64-linux-musl"
@@ -45,7 +46,14 @@ val z = Library("z", "1.3.1", Source("https://github.com/madler/zlib/releases/do
 val crypto = Library("crypto", "3.5.9", Source("https://github.com/openssl/openssl/releases/download/openssl-3.5.9/openssl-3.5.9.tar.gz",
   "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a", "openssl-3.5.9", Vector("LICENSE.txt")))
 val s2n = Library("s2n", "1.5.27", Source("https://github.com/aws/s2n-tls/archive/refs/tags/v1.5.27.tar.gz",
-  "95d6e5ada2d66108653e91de3ceea800987fde9eb190ef219034ab4fd06b114c", "s2n-tls-1.5.27", Vector("LICENSE", "NOTICE")))
+  "95d6e5ada2d66108653e91de3ceea800987fde9eb190ef219034ab4fd06b114c", "s2n-tls-1.5.27", Vector("LICENSE", "NOTICE")), Vector("crypto"))
+val brotliSource = Source("https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz",
+  "98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f", "brotli-1.2.1", Vector("LICENSE"))
+val brotliCommon = Library("brotlicommon", "1.2.1", brotliSource)
+val brotliDec = Library("brotlidec", "1.2.1", brotliSource, Vector("brotlicommon"))
+val brotliEnc = Library("brotlienc", "1.2.1", brotliSource, Vector("brotlicommon"))
+val utf8proc = Library("utf8proc", "2.12.0", Source("https://github.com/JuliaStrings/utf8proc/releases/download/v2.12.0/utf8proc-2.12.0.tar.gz",
+  "a393fbef160835fb315bc3e91ba8d86f7a73a7cec9e6198b6c60b848b498bfeb", "utf8proc-2.12.0", Vector("LICENSE.md")))
 
 def sha256(bytes: Array[Byte]): String =
   java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(bytes))
@@ -133,6 +141,14 @@ def wrappersHold(): Boolean =
     phase(library, "unpack", 120, out, "tar", "-xzf", tarball.toString, "-C", into.toString)
     into.resolve(library.source.dir)
 
+  /// A library configured by its cmake for the target, with `settings` of its own, and built.
+  def cmake(library: Library, source: Path, into: Path, settings: String*): Unit =
+    val shared = Vector("-DCMAKE_SYSTEM_NAME=Linux", s"-DCMAKE_SYSTEM_PROCESSOR=$cmakeProcessor", "-DCMAKE_C_COMPILER=teq-cc",
+      "-DCMAKE_AR=" + bin.resolve("teq-ar"), "-DCMAKE_RANLIB=" + bin.resolve("teq-ranlib"), s"-DCMAKE_C_FLAGS=$commonFlags",
+      "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=OFF") ++ settings
+    phase(library, "configure", 300, out, (Vector("cmake", "-S", source.toString, "-B", into.toString, "-G", "Unix Makefiles") ++ shared)*)
+    phase(library, "build", 900, out, "cmake", "--build", into.toString, "-j", jobs.toString)
+
   /// Each library's archive, the directory its public headers are copied from, and its source tree.
   val archives = Vector.newBuilder[(Library, Path, Path, Path)]
 
@@ -157,15 +173,23 @@ def wrappersHold(): Boolean =
 
   val s2nSource = unpacked(s2n)
   val s2nBuild = build.resolve("s2n")
-  phase(s2n, "configure", 300, out, "cmake", "-S", s2nSource.toString, "-B", s2nBuild.toString, "-G", "Unix Makefiles",
-    "-DCMAKE_SYSTEM_NAME=Linux", s"-DCMAKE_SYSTEM_PROCESSOR=$cmakeProcessor", "-DCMAKE_C_COMPILER=teq-cc", "-DCMAKE_AR=" + bin.resolve("teq-ar"),
-    "-DCMAKE_RANLIB=" + bin.resolve("teq-ranlib"), s"-DCMAKE_C_FLAGS=$commonFlags", "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=OFF",
-    "-DBUILD_TESTING=OFF", s"-DCMAKE_PREFIX_PATH=$installed", s"-DCMAKE_FIND_ROOT_PATH=$installed",
+  cmake(s2n, s2nSource, s2nBuild, "-DBUILD_TESTING=OFF", s"-DCMAKE_PREFIX_PATH=$installed", s"-DCMAKE_FIND_ROOT_PATH=$installed",
     "-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY", "-DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY", "-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY",
     s"-Dcrypto_INCLUDE_DIR=$installed/include", s"-Dcrypto_STATIC_LIBRARY=$installed/lib/libcrypto.a")
-  phase(s2n, "build", 900, out, "cmake", "--build", s2nBuild.toString, "-j", jobs.toString)
   phase(s2n, "install", 120, out, "cmake", "--install", s2nBuild.toString, "--prefix", stage.resolve("s2n").toString)
   archives += ((s2n, s2nBuild.resolve("lib/libs2n.a"), stage.resolve("s2n/include"), s2nSource))
+
+  val brotliTree = unpacked(brotliCommon)
+  val brotliBuild = build.resolve("brotli")
+  cmake(brotliCommon, brotliTree, brotliBuild, "-DBROTLI_BUILD_TOOLS=OFF", "-DBROTLI_DISABLE_TESTS=ON")
+  for library <- Vector(brotliCommon, brotliDec, brotliEnc) do
+    archives += ((library, brotliBuild.resolve(s"lib${library.name}.a"), brotliTree.resolve("c/include"), brotliTree))
+
+  val utf8procSource = unpacked(utf8proc)
+  phaseWith(Vector("CFLAGS" -> s"-O2 $commonFlags"), utf8proc, "build", 300, utf8procSource, "make", "libutf8proc.a")
+  val utf8procHeaders = Files.createDirectories(stage.resolve("utf8proc/include"))
+  Files.copy(utf8procSource.resolve("utf8proc.h"), utf8procHeaders.resolve("utf8proc.h"))
+  archives += ((utf8proc, utf8procSource.resolve("libutf8proc.a"), utf8procHeaders, utf8procSource))
 
   /// The files under `dir`, by their paths relative to it, in their names' order.
   def tree(dir: Path, under: String): Vector[(String, Path)] =
@@ -189,5 +213,5 @@ def wrappersHold(): Boolean =
     for license <- library.source.licenses do entry(s"licenses/$license", source.resolve(license))
     stream.close()
     val bytes = Files.readAllBytes(zip)
-    println(s"native-libs lib${library.name} ${library.version} $target $tag/$file ${sha256(bytes)} ${bytes.length}")
+    println(s"native-libs lib${library.name} ${library.version} $target $tag/$file ${sha256(bytes)} ${bytes.length}${library.needs.map(" " + _).mkString}")
 }
